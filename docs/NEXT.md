@@ -1,0 +1,62 @@
+# Handover: where things stand and what's next
+
+Last updated: 2026-12-20, end of the first build session.
+
+## State
+
+| Part | State |
+| --- | --- |
+| Integration (`custom_components/privacy_data_map`) | Phase 1 complete, running on the maintainer's live Home Assistant from `main`. No release tagged yet |
+| Knowledge base (`kb/`) | 40 entries: 38 draft, 2 incomplete (`netatmo`, `smartthings`). Covers all 25 cloud integrations on the maintainer's instance plus 15 more |
+| Site ([privacydatamap.org](https://privacydatamap.org)) | Live. Built from `site/` by Cloudflare Workers Builds on every push to `main` |
+| Reviews | Email (1 point) and GitHub (2 points) both live. One real review so far: `alexa_devices`, Bronze |
+| Medals in the panel | Snapshot `kb/medals.json`, refreshed every other Monday by `refresh-medals.yml`, only when a medal level changes |
+| CI | `validate.yml` (hassfest, HACS, tests, lint, bundle check, site build, Worker tests), CodeQL, Dependabot (actions, pip, npm in `site/`) |
+
+## Infrastructure
+
+| Item | Detail |
+| --- | --- |
+| Domains | `privacydatamap.org` (main), `privacydatamap.com` and `www.` redirect. Cloudflare Registrar, locked, auto-renew, WHOIS privacy |
+| DNSSEC | Turned on 2026-12-20, pending at the time of writing. Do not toggle it; check it went active |
+| TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
+| Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER` |
+| Database | D1 `privacydatamap-reviews` |
+| Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
+| Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk |
+| Email in | `privacy@privacydatamap.org` forwards to the maintainer; everything else is dropped |
+| GitHub | Cloudflare Workers and Pages app has access to this repository (needed for automatic deploys). Label `kb-review` exists |
+
+## Decided, so don't reopen
+
+- One branch: `main`.
+- The integration makes no network calls; medals ship as a snapshot.
+- Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
+- Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
+- Medal snapshot every two weeks, only on a level change.
+
+## Next, in order
+
+1. **Requests from the site.** Somewhere on privacydatamap.org for anyone to ask for an integration to be added
+   (proposal below). Not built yet.
+2. **Decide: first release before or after expanding the knowledge base.** Recommendation: tag v0.1.0 first.
+3. **Fix the two incomplete entries**: `smartthings` (now live on the maintainer's instance) and `netatmo`.
+4. **Expand the knowledge base, batch 3**: about 50 of the most-installed cloud integrations without an entry,
+   using Home Assistant's public install counts. Same process as batches 1 and 2: draft from the vendor's own
+   policy, check every statement against its source a second time, fix, build, deploy.
+5. **Test a real GitHub review** end to end (open an issue from the `kb_review` template).
+6. **Merge open Dependabot pull requests.**
+7. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry.
+
+## Proposal: requesting an integration
+
+- A "Request an integration" form on the knowledge-base page and on a page of its own.
+- Fields: integration domain or name (required), optional link to its Home Assistant docs page, optional note.
+  No email and no account: Turnstile only, so no personal data is collected.
+- Requests for the same domain add up, giving a public "Most requested" list that also sets the order of work.
+- Stored in a new D1 table `requests` (domain, count, first and last requested, a network fingerprint per request
+  for rate limiting, cleared after 30 days). Rate limited per network.
+- A scheduled workflow could read the public list and open a GitHub issue once a request passes a threshold
+  (for example 3), using the workflow's own token. The Worker holds no GitHub credentials, and shouldn't.
+- GitHub users can still use the existing `kb_entry` issue template.
+- The privacy notice needs a line for requests.

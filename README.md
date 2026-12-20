@@ -114,6 +114,7 @@ Analytics only counts as sending data when sharing is switched on.
 
 ## Documentation
 
+- [Where things stand and what's next](docs/NEXT.md)
 - [Design](docs/DESIGN.md)
 - [Decision log](docs/DECISIONS.md)
 - [Knowledge base and how to contribute](kb/README.md)
