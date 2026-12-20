@@ -7,6 +7,11 @@
 const CONFIRM_WINDOW_MS = 30 * 60 * 1000;
 const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
 const IP_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const NET_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+const MAX_PER_ADDRESS_PER_DAY = 3; // unclicked confirmation links to one address
+const MAX_EMAILS_PER_DAY = 150; // site-wide, below Cloudflare's 200/day allowance
+const MIN_REVIEW_MS = 60 * 1000;
+const GOLD_MIN_NETWORKS = 3;
 const MAX_BODY = 32 * 1024;
 const MAX_PER_IP_PER_HOUR = 10;
 const BURST_WINDOW_MS = 10 * 60 * 1000;
@@ -46,6 +51,24 @@ const enc = new TextEncoder();
 const b64url = (bytes) =>
   btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// The block of addresses a connection belongs to: IPv4 /24 or IPv6 /48.
+// Only a keyed hash of this is stored; the address itself never is.
+export function networkPrefix(ip) {
+  const addr = String(ip || "").trim();
+  if (!addr) return null;
+  if (addr.includes(":")) {
+    const [head, tail = ""] = addr.split("::");
+    const h = head ? head.split(":") : [];
+    const t = addr.includes("::") && tail ? tail.split(":") : [];
+    const groups = addr.includes("::") ? [...h, ...Array(8 - h.length - t.length).fill("0"), ...t] : h;
+    if (groups.length !== 8) return null;
+    return `${groups.slice(0, 3).map((g) => parseInt(g || "0", 16).toString(16)).join(":")}::/48`;
+  }
+  const p = addr.split(".");
+  if (p.length !== 4 || p.some((x) => !/^\d{1,3}$/.test(x))) return null;
+  return `${p[0]}.${p[1]}.${p[2]}.0/24`;
+}
 
 async function sha256(text) {
   return hex(await crypto.subtle.digest("SHA-256", enc.encode(text)));
@@ -155,6 +178,12 @@ async function submitReview(request, env, ctx) {
   if (keys.length !== entry.statements.length || !entry.statements.every((id) => ANSWERS.has(answers[id])))
     return json(400, { error: "Answer every statement before sending." });
   const comment = typeof body.comment === "string" ? body.comment.slice(0, 1000) : "";
+  // Effort signals, reported by the page. They only decide whether a review is held for a person to look at.
+  const elapsed = Number(body.elapsed_ms);
+  const opened = Number(body.opened);
+  let heldReason = null;
+  if (!(elapsed >= MIN_REVIEW_MS)) heldReason = "quick";
+  else if (!(opened >= 1)) heldReason = "no_sources";
 
   const ip = request.headers.get("cf-connecting-ip") || "";
   if (!body.turnstile || !(await verifyTurnstile(env, String(body.turnstile), ip)))
@@ -170,6 +199,18 @@ async function submitReview(request, env, ctx) {
   const now = Date.now();
   const reviewer = await hmac(env.PEPPER, `email:${email.normalised}`);
   const ipHash = ip ? await hmac(env.PEPPER, `ip:${ip}`) : null;
+  const prefix = networkPrefix(ip);
+  const netHash = prefix ? await hmac(env.PEPPER, `net:${prefix}`) : null;
+
+  const day = now - 24 * 60 * 60 * 1000;
+  const sentToday = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE source = 'email' AND created_at > ?").bind(day).first();
+  if (sentToday.n >= MAX_EMAILS_PER_DAY) {
+    console.warn("daily email cap reached");
+    return json(503, { error: "We've sent as many confirmation emails as we can today. Please try again tomorrow." });
+  }
+  const toAddress = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE reviewer_hash = ? AND status = 'pending' AND created_at > ?").bind(reviewer, day).first();
+  if (toAddress.n >= MAX_PER_ADDRESS_PER_DAY)
+    return json(429, { error: "We've already sent several confirmation links to this address today. Use one of those, or try again tomorrow." });
 
   if (ipHash) {
     const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE ip_hash = ? AND created_at > ?")
@@ -186,9 +227,9 @@ async function submitReview(request, env, ctx) {
   const token = b64url(tokenBytes);
   const id = crypto.randomUUID();
   await env.DB.prepare(
-    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, ip_hash, status, token_hash, created_at)
-     VALUES (?, ?, ?, 'email', ?, ?, ?, ?, 'pending', ?, ?)`,
-  ).bind(id, body.domain, entry.hash, reviewer, JSON.stringify(answers), comment, ipHash, await sha256(token), now).run();
+    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, ip_hash, net_hash, held_reason, status, token_hash, created_at)
+     VALUES (?, ?, ?, 'email', ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+  ).bind(id, body.domain, entry.hash, reviewer, JSON.stringify(answers), comment, ipHash, netHash, heldReason, await sha256(token), now).run();
 
   const link = `${url.origin}/review/confirm?t=${token}`;
   try {
@@ -258,15 +299,22 @@ async function confirmReview(request, env) {
     await env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(row.id).run();
     return Response.redirect(`${url.origin}/review/confirmed/`, 303);
   }
-  let status = "confirmed";
-  if (row.ip_hash) {
+  let reason = row.held_reason;
+  if (!reason && row.net_hash) {
+    // One counted review per network per entry version; a second (a partner, an office) waits for a person.
+    const sameNet = await env.DB.prepare(
+      "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND net_hash = ? AND status = 'confirmed' AND id != ?",
+    ).bind(row.domain, row.entry_hash, row.net_hash, row.id).first();
+    if (sameNet) reason = "network";
+  }
+  if (!reason && row.ip_hash) {
     const burst = await env.DB.prepare(
       "SELECT COUNT(*) AS n FROM reviews WHERE domain = ? AND ip_hash = ? AND created_at > ? AND id != ?",
     ).bind(row.domain, row.ip_hash, now - BURST_WINDOW_MS, row.id).first();
-    if (burst.n >= BURST_LIMIT - 1) status = "held";
+    if (burst.n >= BURST_LIMIT - 1) reason = "burst";
   }
-  await env.DB.prepare("UPDATE reviews SET status = ?, confirmed_at = ?, token_hash = NULL WHERE id = ?")
-    .bind(status, now, row.id).run();
+  await env.DB.prepare("UPDATE reviews SET status = ?, held_reason = ?, confirmed_at = ?, token_hash = NULL WHERE id = ?")
+    .bind(reason ? "held" : "confirmed", reason, now, row.id).run();
   return Response.redirect(`${url.origin}/review/confirmed/`, 303);
 }
 
@@ -293,7 +341,9 @@ async function githubKeys(force = false) {
 
 const b64urlDecode = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 
-export async function verifyGithubToken(token, audience, now = Date.now()) {
+export const HELD_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/held-reviews.yml@refs/heads/main` };
+
+export async function verifyGithubToken(token, audience, now = Date.now(), expect = { events: ["issues"], workflow: GH_WORKFLOW }) {
   const parts = String(token).split(".");
   if (parts.length !== 3) throw new Error("malformed token");
   const header = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[0])));
@@ -312,8 +362,8 @@ export async function verifyGithubToken(token, audience, now = Date.now()) {
   if (!(claims.exp > t) || (claims.nbf && claims.nbf > t + 60)) throw new Error("expired");
   if (claims.repository !== GH_REPO) throw new Error("repository");
   if (claims.ref !== "refs/heads/main") throw new Error("ref");
-  if (claims.event_name !== "issues") throw new Error("event");
-  if (claims.job_workflow_ref !== GH_WORKFLOW) throw new Error("workflow");
+  if (!expect.events.includes(claims.event_name)) throw new Error("event");
+  if (claims.job_workflow_ref !== expect.workflow) throw new Error("workflow");
   return claims;
 }
 
@@ -368,9 +418,9 @@ async function githubReview(request, env) {
   return json(200, { status: body.all_match ? "counted" : "disputed", medal: medal.medal, points: medal.points });
 }
 
-export function medalFor(points, disputed) {
+export function medalFor(points, disputed, broad = true) {
   if (disputed) return "disputed";
-  if (points >= 5) return "gold";
+  if (points >= 5 && broad) return "gold";
   if (points >= 2) return "silver";
   if (points >= 1) return "bronze";
   return "none";
@@ -378,9 +428,17 @@ export function medalFor(points, disputed) {
 
 async function medalsData(env) {
   const entries = await kb(env, env.SITE_ORIGIN);
-  const { results } = await env.DB.prepare("SELECT domain, entry_hash, source, answers FROM reviews WHERE status = 'confirmed'").all();
+  const { results } = await env.DB.prepare(
+    "SELECT id, domain, entry_hash, source, answers, net_hash FROM reviews WHERE status = 'confirmed'",
+  ).all();
+  const held = (await env.DB.prepare("SELECT domain, COUNT(*) AS n FROM reviews WHERE status = 'held' GROUP BY domain").all()).results;
   const out = {};
-  for (const [domain, entry] of Object.entries(entries)) out[domain] = { points: 0, reviewers: 0, disputed: false };
+  const nets = {};
+  for (const [domain] of Object.entries(entries)) {
+    out[domain] = { points: 0, reviewers: 0, disputed: false, held: 0, github: false };
+    nets[domain] = new Set();
+  }
+  for (const h of held) if (out[h.domain]) out[h.domain].held = h.n;
   for (const r of results) {
     const e = entries[r.domain];
     const o = out[r.domain];
@@ -392,13 +450,38 @@ async function medalsData(env) {
     }
     o.points += POINTS[r.source] || 0;
     o.reviewers += 1;
+    if (r.source === "github") o.github = true;
+    else nets[r.domain].add(r.net_hash || r.id); // hashes older than 90 days are cleared: count each as its own network
   }
-  for (const o of Object.values(out)) o.medal = medalFor(o.points, o.disputed);
+  for (const [domain, o] of Object.entries(out)) {
+    o.networks = nets[domain].size;
+    o.medal = medalFor(o.points, o.disputed, o.github || o.networks >= GOLD_MIN_NETWORKS);
+  }
   return out;
 }
 
 async function medals(_request, env) {
-  return json(200, { generated: new Date().toISOString(), entries: await medalsData(env) }, { "cache-control": "public, max-age=60" });
+  const entries = {};
+  // Public view: the held count and GitHub flag stay private.
+  for (const [domain, o] of Object.entries(await medalsData(env))) {
+    entries[domain] = { medal: o.medal, points: o.points, reviewers: o.reviewers, networks: o.networks, disputed: o.disputed };
+  }
+  return json(200, { generated: new Date().toISOString(), entries }, { "cache-control": "public, max-age=60" });
+}
+
+// Held reviews waiting for a person. Only the held-reviews workflow on main can ask.
+async function heldReviews(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  try {
+    await verifyGithubToken(auth.replace(/^Bearer\s+/i, ""), env.SITE_ORIGIN, Date.now(), HELD_TOKEN);
+  } catch (err) {
+    console.warn("held: token rejected", err.message);
+    return json(401, { error: "Not allowed." });
+  }
+  const { results } = await env.DB.prepare(
+    "SELECT domain, COALESCE(held_reason, 'burst') AS reason, COUNT(*) AS n, MIN(confirmed_at) AS oldest FROM reviews WHERE status = 'held' GROUP BY domain, reason ORDER BY domain",
+  ).all();
+  return json(200, { held: results });
 }
 
 async function cleanup(env) {
@@ -406,6 +489,7 @@ async function cleanup(env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM reviews WHERE status = 'pending' AND created_at < ?").bind(now - PENDING_TTL_MS),
     env.DB.prepare("UPDATE reviews SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?").bind(now - IP_TTL_MS),
+    env.DB.prepare("UPDATE reviews SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - NET_TTL_MS),
   ]);
 }
 
@@ -424,6 +508,10 @@ export default {
       if (url.pathname === "/api/github-review") {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
         return await githubReview(request, env);
+      }
+      if (url.pathname === "/api/held") {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        return await heldReviews(request, env);
       }
       if (url.pathname === "/api/medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });

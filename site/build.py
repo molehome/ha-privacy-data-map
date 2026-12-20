@@ -553,7 +553,7 @@ REVIEWS = f"""
     <tr><td><span class="medal medal-none">Needs review</span></td><td>0</td><td>Drafted from the company's own policy. No person has checked it yet.</td></tr>
     <tr><td><span class="medal medal-bronze">Bronze</span></td><td>1</td><td>One person confirmed every statement.</td></tr>
     <tr><td><span class="medal medal-silver">Silver</span></td><td>2 to 4</td><td>Confirmed more than once, or by a GitHub reviewer.</td></tr>
-    <tr><td><span class="medal medal-gold">Gold</span></td><td>5 or more</td><td>Well established.</td></tr>
+    <tr><td><span class="medal medal-gold">Gold</span></td><td>5 or more</td><td>Well established. Needs reviews from at least three different networks, or one from GitHub.</td></tr>
     <tr><td><span class="medal medal-disputed">Disputed</span></td><td>-</td><td>Someone found a statement the source doesn't support. The medal returns once it is fixed.</td></tr>
   </tbody>
 </table>
@@ -569,7 +569,10 @@ integration never contacts this site.</p>
   <li>One review per person per entry.</li>
   <li>A review only counts if every statement is answered.</li>
   <li>When an entry changes, for example because the company updated its policy, its medal starts again. Reviews of old wording don't vouch for new wording.</li>
-  <li>Bursts of reviews from one network are held for a person to look at.</li>
+  <li>Only one review of an entry counts from each household or office network. Others wait for a person to look at them.</li>
+  <li>Reviews sent within a minute, or without opening any source, also wait for a person.</li>
+  <li>Bursts of reviews from one connection are held too.</li>
+  <li>To stop the form being used to spam people, one address can have at most three unclicked confirmation links in a day.</li>
 </ul>
 <h2>Review on GitHub</h2>
 <p>If you have a GitHub account, <a href="{REPO}/issues/new?template=kb_review.yml">open a review there</a>. It counts double.

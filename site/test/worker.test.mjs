@@ -1,7 +1,7 @@
 // node --test site/test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyGithubToken, normaliseEmail, medalFor } from "../worker/index.js";
+import { verifyGithubToken, normaliseEmail, medalFor, networkPrefix, HELD_TOKEN } from "../worker/index.js";
 
 const enc = new TextEncoder();
 const b64url = (buf) => Buffer.from(buf).toString("base64url");
@@ -70,4 +70,26 @@ test("normalises email addresses for duplicate checks", () => {
 test("medal thresholds", () => {
   assert.deepEqual([0, 1, 2, 4, 5, 9].map((p) => medalFor(p, false)), ["none", "bronze", "silver", "silver", "gold", "gold"]);
   assert.equal(medalFor(7, true), "disputed");
+});
+
+const held = { ...good, event_name: "schedule", job_workflow_ref: HELD_TOKEN.workflow };
+
+test("held-reviews endpoint accepts only the held-reviews workflow", async () => {
+  await verifyGithubToken(await sign(real.privateKey, "k1", held), AUD, Date.now(), HELD_TOKEN);
+  await assert.rejects(verifyGithubToken(await sign(real.privateKey, "k1", good), AUD, Date.now(), HELD_TOKEN));
+  await assert.rejects(verifyGithubToken(await sign(real.privateKey, "k1", held), AUD));
+});
+
+test("Gold needs breadth: three networks or a GitHub review", () => {
+  assert.equal(medalFor(5, false, false), "silver");
+  assert.equal(medalFor(5, false, true), "gold");
+});
+
+test("network prefixes keep only the block, never the address", () => {
+  assert.equal(networkPrefix("203.0.113.77"), "203.0.113.0/24");
+  assert.equal(networkPrefix("2001:db8:abcd:12::1"), "2001:db8:abcd::/48");
+  assert.equal(networkPrefix("2001:db8::1"), "2001:db8:0::/48");
+  assert.equal(networkPrefix("::1"), "0:0:0::/48");
+  assert.equal(networkPrefix(""), null);
+  assert.equal(networkPrefix("not.an.ip.x"), null);
 });

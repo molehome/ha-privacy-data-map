@@ -24,20 +24,41 @@ TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 
 ## Production
 
-- Deployed by Cloudflare Workers Builds from `main` (root `site`, build `pip install pyyaml && python3 build.py`, deploy `npx wrangler deploy`).
+- Deployed by Cloudflare Workers Builds from `main` (root `site`, build `pip install --quiet pyyaml==6.0.3 && python3 build.py`, deploy `npx wrangler deploy`).
 - Secrets on the Worker: `TURNSTILE_SECRET`, `PEPPER`. `PEPPER` keys every fingerprint; rotating it resets duplicate detection.
 - No email address is ever stored. See `src/privacy.html`.
 
 ## Moderation
 
-Reviews from a burst on one network are stored with status `held` and don't count. To see them:
+A confirmed review is stored with status `held`, and doesn't count, when `held_reason` is:
+
+| Reason | Meaning |
+| --- | --- |
+| `network` | Another review of the same entry version already counts from the same network block (IPv4 /24, IPv6 /48) |
+| `burst` | Several reviews from one connection within the burst window |
+| `quick` | Sent less than 60 seconds after the form opened |
+| `no_sources` | Sent without opening any source link |
+
+`held-reviews.yml` opens a GitHub issue ("Reviews waiting for you", label `held-reviews`) when any exist and closes it
+when none are left. To see them:
 
 ```sh
 npx wrangler d1 execute privacydatamap-reviews --remote --command \
-  "SELECT id, domain, answers, comment, datetime(created_at/1000,'unixepoch') FROM reviews WHERE status='held'"
+  "SELECT id, domain, held_reason, answers, comment, datetime(created_at/1000,'unixepoch') FROM reviews WHERE status='held'"
 ```
 
-Release one with `UPDATE reviews SET status='confirmed' WHERE id='…'`, or delete it.
+Release one with `UPDATE reviews SET status='confirmed', held_reason=NULL WHERE id='…'`, or delete it.
+
+## Limits
+
+| Limit | Value | Where |
+| --- | --- | --- |
+| Unclicked confirmation links per address | 3 per 24 h | `MAX_PER_ADDRESS_PER_DAY` |
+| Confirmation emails, whole site | 150 per 24 h | `MAX_EMAILS_PER_DAY` |
+| Minimum time on the form | 60 s | `MIN_REVIEW_MS` |
+| Networks needed for Gold (without GitHub) | 3 | `GOLD_MIN_NETWORKS` |
+| Network fingerprint kept | 90 days | `NET_TTL_MS` |
+| Connection fingerprint kept | 30 days | `IP_TTL_MS` |
 
 ## GitHub reviews
 

@@ -83,7 +83,7 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 
 - **Email review (1 point):** the reviewer checks every statement, passes Turnstile and clicks a one-time confirmation link. The address is used only to send that email and is never stored; a keyed fingerprint prevents duplicates.
 - **GitHub review (2 points):** an issue from the `kb_review` template. `.github/workflows/kb-review.yml` sends it to the site with a GitHub Actions OIDC token, which the Worker verifies (this repository, `main`, that workflow, `issues` event), so no shared secret exists. Accounts must be 30+ days old.
-- **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+; any unsupported statement makes it Disputed. Bursts from one network are held for a person.
+- **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+ from at least 3 networks (or with a GitHub review); any unsupported statement makes it Disputed. A second review from the same network, bursts, and reviews sent too fast or without opening sources are held for a person.
 - **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); the panel shows them with "Review this entry" links. The integration itself never contacts the site.
 
 ## Architecture
@@ -124,4 +124,4 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | HA internal APIs change | Pin minimum HA version, CI against beta, degrade to Unknown |
 | Copycat forks | Signed releases, clear provenance, checkable no-network guarantee |
 | Maintainer workload | Anyone can review; medals replace maintainer sign-off; automation flags changes |
-| Gamed reviews | One per person per entry version, bots blocked, disposable emails refused, network bursts held, GitHub accounts 30+ days old, any dispute pauses the medal |
+| Gamed reviews | One per person per entry version, bots blocked, disposable emails refused, one counted review per network, rushed reviews held, email sends capped, GitHub accounts 30+ days old, any dispute pauses the medal |

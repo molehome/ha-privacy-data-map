@@ -1,6 +1,6 @@
 # Handover: where things stand and what's next
 
-Last updated: 2026-12-20, end of the first build session.
+Last updated: 2026-12-20, end of the first build session (after the security review and its fixes).
 
 ## State
 
@@ -11,6 +11,7 @@ Last updated: 2026-12-20, end of the first build session.
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. Built from `site/` by Cloudflare Workers Builds on every push to `main` |
 | Reviews | Email (1 point) and GitHub (2 points) both live. One real review so far: `alexa_devices`, Bronze |
 | Medals in the panel | Snapshot `kb/medals.json`, refreshed every other Monday by `refresh-medals.yml`, only when a medal level changes |
+| Review protections | Security review done 2026-12-20; all findings fixed (see below) |
 | CI | `validate.yml` (hassfest, HACS, tests, lint, bundle check, site build, Worker tests), CodeQL, Dependabot (actions, pip, npm in `site/`) |
 
 ## Infrastructure
@@ -25,7 +26,8 @@ Last updated: 2026-12-20, end of the first build session.
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
 | Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk |
 | Email in | `privacy@privacydatamap.org` forwards to the maintainer; everything else is dropped |
-| GitHub | Cloudflare Workers and Pages app has access to this repository (needed for automatic deploys). Label `kb-review` exists |
+| GitHub | Cloudflare Workers and Pages app has access to this repository (needed for automatic deploys). Labels `kb-review`, `held-reviews` exist |
+| Build command | `pip install --quiet pyyaml==6.0.3 && python3 build.py` (PyYAML pinned; bump it here and in the Cloudflare trigger together) |
 
 ## Decided, so don't reopen
 
@@ -34,6 +36,20 @@ Last updated: 2026-12-20, end of the first build session.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
 - Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.
+- Gold also needs breadth: reviews from at least 3 different networks, or one GitHub review. Otherwise 5+ points shows Silver.
+- Network block fingerprint (IPv4 /24, IPv6 /48) is kept 90 days; only the keyed hash, never the address. One counted review per network per entry version.
+
+## Security review, 2026-12-20 (all fixed)
+
+| Finding | Fix |
+| --- | --- |
+| M1 Form could mail-bomb an address, or exhaust the daily email allowance | Max 3 unclicked links per address per 24 h; site-wide 150 emails per 24 h (Cloudflare allows 200) |
+| M2 Several email addresses from one person could make Gold | Network fingerprint, one counted review per network per entry; reviews under 60 s or with no source opened are held; Gold needs 3 networks or GitHub |
+| L1 Bot comments echoed the issue's domain as typed | Only echoed if it matches `^[a-z0-9_]{1,64}$` |
+| L2 Unpinned PyYAML in the deploy build | Pinned to 6.0.3 in the Cloudflare build trigger |
+| L3 Held reviews sat unseen | `held-reviews.yml` runs daily at 07:23 UTC, asks `POST /api/held` (OIDC, that workflow only) and opens, updates or closes the "Reviews waiting for you" issue |
+
+Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` plus the database could test guessed addresses; the Origin check only stops browser CSRF (Turnstile is the real control). Someone with five addresses on five networks can still make Gold; a single dispute pauses it.
 
 ## Next, in order
 

@@ -60,6 +60,14 @@
     const msg = form.querySelector("[data-msg]");
     const button = form.querySelector("button[type=submit]");
     const say = (text, error = false) => { msg.textContent = text; msg.classList.toggle("error", error); };
+    // Effort signals sent with the review: time on the form and how many sources were opened.
+    const started = Date.now();
+    const opened = new Set();
+    form.querySelectorAll("a.src").forEach((a) => {
+      const mark = () => opened.add(a.href);
+      a.addEventListener("click", mark);
+      a.addEventListener("auxclick", mark);
+    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -100,6 +108,8 @@
             comment: form.comment.value.trim(),
             email,
             turnstile: token.value,
+            elapsed_ms: Date.now() - started,
+            opened: opened.size,
           }),
         });
         const body = await res.json().catch(() => ({}));

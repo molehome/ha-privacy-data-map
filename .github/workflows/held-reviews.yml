@@ -1,0 +1,23 @@
+name: Held reviews
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write   # proves to privacydatamap.org that this workflow is asking
+      issues: write     # opens, updates or closes the tracking issue
+    steps:
+      - name: Check for held reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o held_reviews.py "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/.github/scripts/held_reviews.py"
+          python3 held_reviews.py

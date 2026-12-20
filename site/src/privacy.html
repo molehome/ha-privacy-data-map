@@ -37,8 +37,21 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     </tr>
     <tr>
       <td>A fingerprint of your network address</td>
-      <td>To slow down automated or repeated submissions.</td>
+      <td>To slow down automated or repeated submissions. Only the fingerprint is kept: a one-way, keyed code.
+      <strong>Your network address itself is never stored.</strong></td>
       <td>30 days, then deleted.</td>
+    </tr>
+    <tr>
+      <td>A fingerprint of your network block (the first three parts of an IPv4 address, or the first three groups of an IPv6 address)</td>
+      <td>So that several reviews of the same entry from one household or office count once, and the rest wait for a person
+      to look at them. Only the fingerprint is kept, never the address or the block.</td>
+      <td>90 days, then deleted.</td>
+    </tr>
+    <tr>
+      <td>How long the form was open, and how many sources you opened</td>
+      <td>Reviews sent very quickly, or without opening any source, wait for a person to look at them. We keep only
+      whether a review was held and why, not the timings or which links you opened.</td>
+      <td>As long as the review is kept.</td>
     </tr>
     <tr>
       <td>Bot check (Cloudflare Turnstile)</td>

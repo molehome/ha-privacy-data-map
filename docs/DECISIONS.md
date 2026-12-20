@@ -32,6 +32,9 @@ Newest first.
 | 2026-12-20 | `connection_override` lets an entry correct a wrong manifest `iot_class` from config entry data (Overkiz cloud API) | The manifest describes the best case; the entry describes this home's setup |
 | 2026-12-20 | AI services are described by their API/commercial terms, not consumer terms | Home Assistant uses the user's own API key |
 
+| 2026-12-20 | Keep a keyed hash of each review's network block (IPv4 /24, IPv6 /48) for 90 days; one counted review per network per entry; Gold needs 3 networks or a GitHub review | Stops one person making Gold with several email addresses, without cookies or browser fingerprinting |
+| 2026-12-20 | Cap unclicked confirmation links at 3 per address per day, and all confirmation email at 150 per day | Stops the form being used to spam a stranger or exhaust the email allowance |
+
 ## Open
 
 - Report format: the panel exports Markdown today; decide whether PDF is needed
