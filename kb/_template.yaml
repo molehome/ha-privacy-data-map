@@ -1,0 +1,18 @@
+# Copy to kb/<domain>.yaml. Leave out anything the vendor does not publish.
+domain: example_integration
+vendor: Example Ltd
+controller: "<legal entity named in the privacy policy>"
+privacy_policy: https://example.com/privacy
+last_verified: 2026-12-20
+verified_by: "@github-handle"
+cloud_required: true
+local_alternative: null
+regions: []
+sub_processors: []
+#  - name: "<as published>"
+#    purpose: hosting
+retention: null
+claims: []
+#  - field: regions
+#    source: https://example.com/privacy#transfers
+#    quote: "<short quote, under 25 words>"
