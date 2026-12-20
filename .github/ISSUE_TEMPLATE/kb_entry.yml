@@ -1,5 +1,5 @@
 name: Knowledge-base entry
-description: Request or correct an entry for an integration
+description: Request or correct an entry for an integration. To check an existing entry, use "Review a knowledge-base entry" instead.
 labels: [knowledge-base]
 body:
   - type: input
@@ -13,10 +13,11 @@ body:
     id: policy
     attributes:
       label: Link to the vendor's privacy policy
+      description: If you know it
     validations:
-      required: true
+      required: false
   - type: textarea
     id: details
     attributes:
       label: What should the entry say?
-      description: Link a source for each claim. Short quotes only.
+      description: Link the vendor's own page for each statement. Paraphrase; short quotes only. Leave blank if you're only asking for an entry.

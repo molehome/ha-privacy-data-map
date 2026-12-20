@@ -14,7 +14,7 @@ Newest first.
 | 2026-12-20 | One repository for everything, including the knowledge base (`kb/`) | Simpler to maintain; the knowledge base is still licensed separately (CC BY 4.0) for reuse |
 | 2026-12-20 | Phased delivery: Phase 1 inventory and exposures (no knowledge base), Phase 2 knowledge base and report, Phase 3 DNS observation | Phase 1 is useful on its own and proves the adapters first |
 | 2026-12-20 | No release until Phase 1 is tested on a throwaway Home Assistant instance and approved | Avoid shipping untested code to users |
-| 2026-12-20 | Knowledge base pilot: 25 entries on the `kb-pilot` branch, not merged until Phase 1 is tested live | Keeps `main` installable while the schema settles |
+| 2026-12-20 | Knowledge base pilot: 25 entries on the `kb-pilot` branch, not merged until Phase 1 is tested live. *Superseded: merged into `main` the same day* | Keeps `main` installable while the schema settles |
 | 2026-12-20 | Work on one branch: the knowledge base is merged into `main` and `kb-pilot` is deleted; entries stay labelled AI draft until reviewed, and nothing is released until then | Two branches were confusing; the draft label and the no-release rule do the job the branch did |
 | 2026-12-20 | Connection evidence is labelled Declared (manifest), From your setup (config changes the answer) or Unknown; Observed is kept for DNS evidence | "Observed" implied traffic had been watched when it had not |
 | 2026-12-20 | Unreviewed entries show "Needs review" instead of "AI draft · not reviewed"; the tooltip and `checked_by` still say who drafted it | Shorter and points at the action; provenance stays visible |
@@ -27,7 +27,7 @@ Newest first.
 | 2026-12-20 | Medals reach the integration as a bundled snapshot of medal levels only, refreshed every two weeks and only when a level changes | Keeps the no-network-calls promise without an update, and a restart, for every extra review |
 | 2026-12-20 | Site serves `no-transform` and a strict CSP | Stops Cloudflare injecting its analytics beacon, which the privacy notice rules out |
 | 2026-12-20 | Schema stores sourced statements (`statement` + `source`), not ratings; "Not stated in the policy" is a valid answer | Silence in a policy is a finding; scores would be opinion |
-| 2026-12-20 | Entries carry `status` (draft, incomplete, reviewed); only a named person can mark one reviewed | AI drafts are useful but must be labelled as such in the panel |
+| 2026-12-20 | Entries carry `status` (draft, incomplete, reviewed); only a named person can mark one reviewed. *Superseded the same day by review medals* | AI drafts are useful but must be labelled as such in the panel |
 | 2026-12-20 | YAML is the source; `scripts/build_kb.py` bundles it to `kb.json`, and CI fails if the two differ | No YAML parsing or schema library at runtime; the integration only reads one JSON file |
 | 2026-12-20 | `connection_override` lets an entry correct a wrong manifest `iot_class` from config entry data (Overkiz cloud API) | The manifest describes the best case; the entry describes this home's setup |
 | 2026-12-20 | AI services are described by their API/commercial terms, not consumer terms | Home Assistant uses the user's own API key |

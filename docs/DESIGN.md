@@ -17,7 +17,7 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 
 1. Inventory every configured integration: local or cloud, core or custom.
 2. Infer the categories of personal data each one handles.
-3. Name the recipient (vendor legal entity, regions, sub-processors, retention) with a dated source for every claim.
+3. Name the recipient (company responsible, regions, transfers, recipients, retention) with a dated source for every statement.
 4. Show non-integration exposures.
 5. Alert when a change creates a new outbound data flow.
 6. Export a readable report.
@@ -31,7 +31,7 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 
 ## Outputs
 
-1. **Record of processing**: one row per integration — integration, connection, data categories, data subjects, recipient, regions and sub-processors, retention, flags, source.
+1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, and links to the policy and to review the entry.
 2. **Exposures view** (below).
 3. **Report**: dated export of the record and exposures.
 4. **Change alerts**: a repair issue and an event when a new integration, exposed entity or LLM agent adds a flow.
@@ -59,7 +59,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | `lock`, `alarm_control_panel` | Home security state |
 | Weight, body composition, blood pressure, sleep sensors | Health (special category) |
 
-**Mismatch flag:** traffic to a vendor domain from an integration declared `local_*`, or to a domain no installed integration accounts for, is flagged for review.
+**Mismatch flag (Phase 3, not built):** traffic to a vendor domain from an integration declared `local_*`, or to a domain no installed integration accounts for, is flagged for review.
 
 ## Exposures
 
@@ -68,10 +68,10 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | Voice assistants | Entities exposed per assistant, with categories | Exposed states go to Amazon or Google |
 | LLM agents and AI Tasks | Agents, whether they can control the home, entities they can see | Entity states go to the model provider |
 | Voice pipeline | STT and TTS local or cloud | Recorded speech may leave the house |
-| Remote access | Nabu Casa remote UI; other tunnels via `external_url` | A path in from outside |
+| Remote access | Home Assistant Link (Nabu Casa) remote access; whether an `external_url` is set | A path in from outside |
 | Backups | Each location, off-site or not, encrypted or not | A full copy of the home's history |
 | Companion apps | Each device and the sensors it sends | Location history of each phone user |
-| Recorder | `purge_keep_days`, database size | How long local history is kept |
+| Recorder | `purge_keep_days` | How long local history is kept |
 
 ## Knowledge base
 
@@ -93,7 +93,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Manifests via `homeassistant.loader.async_get_integration()`: `iot_class`, `integration_type`, custom or core.
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
-- UI: sidebar panel plus config-flow options.
+- UI: an admin-only sidebar panel. Setup has a single confirmation step and no options.
 - Runs at startup and on registry change events; stores categories and counts only.
 
 ## Design principles
@@ -118,7 +118,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 
 | Risk | Mitigation |
 | --- | --- |
-| Knowledge base goes stale or wrong | Dated claims, staleness flags, named reviewers, Unknown over guesses |
+| Knowledge base goes stale or wrong | Dated statements, staleness flags, review medals that reset when an entry changes, Unknown over guesses |
 | Vendors object to how they are described | Quote or closely paraphrase published policy, always linked; no ratings |
 | Read as legal advice | Clear disclaimer; no compliance language |
 | HA internal APIs change | Pin minimum HA version, CI against beta, degrade to Unknown |
