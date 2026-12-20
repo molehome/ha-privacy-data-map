@@ -141,6 +141,8 @@ p, li, dd { max-width: var(--measure); }
 .entry-head .lede { margin: 0 0 0.6rem; }
 .entry-head .meta { margin: 0; color: var(--muted); font-size: 0.95rem; display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
 .entry-medal { display: flex; flex-direction: column; align-items: flex-end; gap: 0.9rem; }
+.medal-note { margin: -0.4rem 0 0; font-size: 0.85rem; color: var(--muted); max-width: 18rem; text-align: right; }
+@media (max-width: 860px) { .medal-note { text-align: left; } }
 .entry section { margin-bottom: 2.5rem; }
 .notice { background: #fff6e5; border-left: 4px solid var(--amber); padding: 0.8rem 1rem; color: var(--amber-ink); max-width: none; }
 .ledger { margin: 0; }

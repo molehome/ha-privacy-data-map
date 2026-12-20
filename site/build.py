@@ -456,6 +456,7 @@ def entry_page(x: dict) -> str:
       <p class="meta"><code>{e(x["domain"])}</code> Checked {e(x["last_checked"])} by {e(x["checked_by"])}</p>
     </div>
     <div class="entry-medal">{medal_html(x["domain"])}
+      <p class="medal-note">Live on this site. Home Assistant shows medals as of its last update.</p>
       <a class="btn primary" href="/review/{e(x["domain"])}/">Review this entry</a></div>
   </header>
   {f'<p class="notice">{e(status_note)}</p>' if status_note else ""}
@@ -558,6 +559,11 @@ REVIEWS = f"""
 </table>
 <p>A review confirmed by email is worth 1 point. A review from a GitHub account is worth 2. Drafts written by AI, and
 reviews by an entry's own author, are worth nothing.</p>
+<h2 id="when-medals-change">When medals change</h2>
+<p><strong>On this site</strong>, within about a minute of a review counting.</p>
+<p><strong>In Home Assistant</strong>, the panel's medals are copied into the integration every two weeks, and only when
+an entry's medal has changed. They appear after you update Privacy Data Map in Marketplace and restart. The
+integration never contacts this site.</p>
 <h2>Keeping it fair</h2>
 <ul>
   <li>One review per person per entry.</li>
@@ -569,8 +575,6 @@ reviews by an entry's own author, are worth nothing.</p>
 <p>If you have a GitHub account, <a href="{REPO}/issues/new?template=kb_review.yml">open a review there</a>. It counts double.
 It's recorded automatically within a minute or two, and the result is posted on your issue.
 Accounts need to be at least 30 days old. Closing your issue as "not planned" withdraws the review.</p>
-<p>Medals also appear in the Home Assistant panel. The integration never contacts this site; a snapshot of the
-medals is copied into it every two weeks, when a medal has changed.</p>
 """
 
 CREDITS = f"""
@@ -667,7 +671,7 @@ def main() -> None:
         "review/confirmed/index.html",
         simple(
             "Review confirmed",
-            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
+            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p>The medal on this site updates within a minute. Home Assistant picks up medal changes every two weeks. <a href="/reviews/#when-medals-change">How updates work</a>.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
             "/review/confirmed/",
             "Your review has been confirmed.",
         ),
