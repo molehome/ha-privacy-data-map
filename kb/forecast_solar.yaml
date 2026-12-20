@@ -1,0 +1,32 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: forecast_solar
+name: Forecast.Solar
+vendor: Forecast.Solar (Knut Kohl Consulting)
+status: incomplete
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Forecast.Solar privacy page
+  url: https://forecast.solar/privacy
+  version: Not dated
+controllers:
+- name: Knut Kohl . Consulting (named as publisher)
+  country: Not stated
+  role: not stated
+  source: https://forecast.solar/privacy
+categories:
+- location
+- energy
+stated_data:
+  statement: 'Sent by the integration: latitude and longitude, panel tilt and direction, and total peak power.'
+  source: https://www.home-assistant.io/integrations/forecast_solar/
+regions:
+  statement: Not stated in the policy.
+  source: https://forecast.solar/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://forecast.solar/privacy
+retention: []
+gaps:
+- The privacy page contains no statement about API logging, coordinates, retention or hosting.

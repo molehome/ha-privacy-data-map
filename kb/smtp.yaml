@@ -1,0 +1,26 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: smtp
+name: SMTP
+vendor: Your email provider (configured by you)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SMTP integration documentation
+  url: https://www.home-assistant.io/integrations/smtp/
+  version: Not dated
+controllers: []
+categories: []
+stated_data:
+  statement: 'Sent by the integration: the notifications you send, including any HTML, images or attachments, to
+    the SMTP server you configure.'
+  source: https://www.home-assistant.io/integrations/smtp/
+regions:
+  statement: Depends on your email provider.
+  source: https://www.home-assistant.io/integrations/smtp/
+retention: []
+notes:
+- 'The recipient is whatever host you set; check that provider''s own policy. Connection security can be STARTTLS,
+  TLS or none: https://www.home-assistant.io/integrations/smtp/'
+- 'Email bodies often contain personal content: camera snapshots, alarm states, presence.'

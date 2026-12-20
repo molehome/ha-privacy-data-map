@@ -1,0 +1,23 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: feedparser
+name: Feedparser (custom integration)
+vendor: The feed publishers you choose
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Feedparser project
+  url: https://github.com/custom-components/feedparser
+  version: Not dated
+controllers: []
+categories: []
+stated_data:
+  statement: 'Sent by the integration: an ordinary download of each feed URL you configure.'
+  source: https://github.com/custom-components/feedparser
+regions:
+  statement: Depends on each feed's publisher.
+  source: https://github.com/custom-components/feedparser
+retention: []
+notes:
+- Each publisher sees your IP address and polling pattern, nothing more.

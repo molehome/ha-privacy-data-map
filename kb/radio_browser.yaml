@@ -1,0 +1,24 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: radio_browser
+name: Radio Browser
+vendor: radio-browser.info (community-run)
+status: incomplete
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Radio Browser integration documentation
+  url: https://www.home-assistant.io/integrations/radio_browser/
+  version: Not dated
+controllers: []
+categories:
+- media
+stated_data:
+  statement: 'Sent by the integration: the station directory is fetched live each time you browse it.'
+  source: https://www.home-assistant.io/integrations/radio_browser/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.home-assistant.io/integrations/radio_browser/
+retention: []
+gaps:
+- No privacy policy from radio-browser.info was found.

@@ -1,0 +1,26 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: marketplace
+name: Marketplace
+vendor: GitHub / Open Home Foundation
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Marketplace documentation
+  url: https://www.home-assistant.io/integrations/marketplace/
+  version: Not dated
+controllers: []
+categories: []
+stated_data:
+  statement: 'Sent by the integration: requests for the catalog and downloads, which come from GitHub by default.
+    A connected GitHub account gives Home Assistant a token with read-only access to public information.'
+  source: https://www.home-assistant.io/integrations/marketplace/
+regions:
+  statement: Not stated.
+  source: https://www.home-assistant.io/integrations/marketplace/
+retention: []
+notes:
+- 'Optional China relays (hasscn.top and third-party fallbacks) see everything downloaded when chosen: https://www.home-assistant.io/integrations/marketplace/'
+gaps:
+- GitHub's own privacy statement is not yet linked.

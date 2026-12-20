@@ -135,6 +135,46 @@
    ],
    "vendor": "Amazon"
   },
+  "analytics": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "analytics",
+   "last_checked": "2026-12-20",
+   "name": "Analytics",
+   "notes": [
+    "Sends nothing unless sharing is turned on in Settings > System > Analytics; the panel shows which."
+   ],
+   "policies": [
+    {
+     "title": "Analytics integration documentation",
+     "url": "https://www.home-assistant.io/integrations/analytics/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.home-assistant.io/integrations/analytics/",
+    "statement": "Home Assistant Analytics Receiver; diagnostics go to Sentry. Only aggregated totals are public."
+   },
+   "regions": {
+    "source": "https://www.home-assistant.io/integrations/analytics/",
+    "statement": "Stored in Cloudflare's Key-Value store."
+   },
+   "retention": [
+    {
+     "data": "Analytics payloads",
+     "period": "Up to 60 days after the last update",
+     "source": "https://www.home-assistant.io/integrations/analytics/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/analytics/",
+    "statement": "Basic: unique installation ID, version, installation type, country. Usage: integration names and custom integration versions. Statistics: counts only. Diagnostics: crash reports."
+   },
+   "status": "draft",
+   "vendor": "Home Assistant (Open Home Foundation)"
+  },
   "anthropic": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -326,6 +366,51 @@
    },
    "vendor": "BMW"
   },
+  "carbon_intensity": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "National Energy System Operator Limited",
+     "role": "owns the API",
+     "source": "https://github.com/carbon-intensity/terms"
+    }
+   ],
+   "domain": "carbon_intensity",
+   "gaps": [
+    "The API terms do not mention logging or personal data."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Carbon Intensity (custom integration)",
+   "notes": [
+    "Public, unauthenticated API: the only personal data is your IP address on each request."
+   ],
+   "policies": [
+    {
+     "title": "Carbon Intensity API terms",
+     "url": "https://github.com/carbon-intensity/terms",
+     "version": "Not dated"
+    },
+    {
+     "title": "NESO privacy notice",
+     "url": "https://www.neso.energy/privacy-notice",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://github.com/carbon-intensity/terms",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://github.com/BottlecapDave/HomeAssistant-CarbonIntensity/blob/develop/custom_components/carbon_intensity/api_client/__init__.py",
+    "statement": "Sent by the integration: requests for your GB region's forecast by region number, not your postcode."
+   },
+   "status": "draft",
+   "vendor": "NESO (Carbon Intensity API)"
+  },
   "cloud": {
    "categories": [
     "audio"
@@ -387,6 +472,39 @@
    },
    "vendor": "Nabu Casa"
   },
+  "dnsip": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "dnsip",
+   "gaps": [
+    "OpenDNS's own privacy statement is not yet linked."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "DNS IP",
+   "notes": [
+    "The resolver and hostname can be changed; with a custom hostname it is an ordinary DNS lookup."
+   ],
+   "policies": [
+    {
+     "title": "DNS IP integration documentation",
+     "url": "https://www.home-assistant.io/integrations/dnsip/",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://www.home-assistant.io/integrations/dnsip/",
+    "statement": "Not stated."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/dnsip/",
+    "statement": "Sent by the integration: by default a lookup of myip.opendns.com to OpenDNS nameservers, which reveals your public IP address, every two minutes."
+   },
+   "status": "draft",
+   "vendor": "Cisco OpenDNS (default resolver)"
+  },
   "ecobee": {
    "categories": [
     "occupancy",
@@ -440,6 +558,80 @@
     "statement": "Safeguards where required by law."
    },
    "vendor": "ecobee (Generac)"
+  },
+  "feedparser": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "feedparser",
+   "last_checked": "2026-12-20",
+   "name": "Feedparser (custom integration)",
+   "notes": [
+    "Each publisher sees your IP address and polling pattern, nothing more."
+   ],
+   "policies": [
+    {
+     "title": "Feedparser project",
+     "url": "https://github.com/custom-components/feedparser",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://github.com/custom-components/feedparser",
+    "statement": "Depends on each feed's publisher."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://github.com/custom-components/feedparser",
+    "statement": "Sent by the integration: an ordinary download of each feed URL you configure."
+   },
+   "status": "draft",
+   "vendor": "The feed publishers you choose"
+  },
+  "forecast_solar": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Knut Kohl . Consulting (named as publisher)",
+     "role": "not stated",
+     "source": "https://forecast.solar/privacy"
+    }
+   ],
+   "domain": "forecast_solar",
+   "gaps": [
+    "The privacy page contains no statement about API logging, coordinates, retention or hosting."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Forecast.Solar",
+   "policies": [
+    {
+     "title": "Forecast.Solar privacy page",
+     "url": "https://forecast.solar/privacy",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://forecast.solar/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/forecast_solar/",
+    "statement": "Sent by the integration: latitude and longitude, panel tilt and direction, and total peak power."
+   },
+   "status": "incomplete",
+   "transfers": {
+    "source": "https://forecast.solar/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Forecast.Solar (Knut Kohl Consulting)"
   },
   "google_generative_ai_conversation": {
    "categories": [],
@@ -677,6 +869,39 @@
    },
    "vendor": "Kia"
   },
+  "marketplace": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "marketplace",
+   "gaps": [
+    "GitHub's own privacy statement is not yet linked."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Marketplace",
+   "notes": [
+    "Optional China relays (hasscn.top and third-party fallbacks) see everything downloaded when chosen: https://www.home-assistant.io/integrations/marketplace/"
+   ],
+   "policies": [
+    {
+     "title": "Marketplace documentation",
+     "url": "https://www.home-assistant.io/integrations/marketplace/",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://www.home-assistant.io/integrations/marketplace/",
+    "statement": "Not stated."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/marketplace/",
+    "statement": "Sent by the integration: requests for the catalog and downloads, which come from GitHub by default. A connected GitHub account gives Home Assistant a token with read-only access to public information."
+   },
+   "status": "draft",
+   "vendor": "GitHub / Open Home Foundation"
+  },
   "met": {
    "categories": [
     "location"
@@ -792,6 +1017,36 @@
     "statement": "Outside UK/EU: 'controls and safeguards' without named countries."
    },
    "vendor": "myenergi"
+  },
+  "national_grid": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "national_grid",
+   "last_checked": "2026-12-20",
+   "name": "National Grid (custom integration)",
+   "notes": [
+    "Public grid data; nothing about your home is sent beyond your IP address and the optional region."
+   ],
+   "policies": [
+    {
+     "title": "HA-NationalGrid documentation",
+     "url": "https://github.com/JRascagneres/HA-NationalGrid",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://github.com/JRascagneres/HA-NationalGrid",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://github.com/JRascagneres/HA-NationalGrid",
+    "statement": "Sent by the integration: requests to Elexon's BMRS API, NESO's data portal and the Carbon Intensity API for grid-wide figures; an optional region for regional carbon intensity."
+   },
+   "status": "draft",
+   "vendor": "Elexon and NESO (public data)"
   },
   "nest": {
    "categories": [
@@ -1081,6 +1336,38 @@
    },
    "vendor": "Somfy"
   },
+  "radio_browser": {
+   "categories": [
+    "media"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "radio_browser",
+   "gaps": [
+    "No privacy policy from radio-browser.info was found."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Radio Browser",
+   "policies": [
+    {
+     "title": "Radio Browser integration documentation",
+     "url": "https://www.home-assistant.io/integrations/radio_browser/",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://www.home-assistant.io/integrations/radio_browser/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/radio_browser/",
+    "statement": "Sent by the integration: the station directory is fetched live each time you browse it."
+   },
+   "status": "incomplete",
+   "vendor": "radio-browser.info (community-run)"
+  },
   "renault": {
    "categories": [
     "location",
@@ -1301,6 +1588,37 @@
     "statement": "Not read."
    },
    "vendor": "Samsung"
+  },
+  "smtp": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "smtp",
+   "last_checked": "2026-12-20",
+   "name": "SMTP",
+   "notes": [
+    "The recipient is whatever host you set; check that provider's own policy. Connection security can be STARTTLS, TLS or none: https://www.home-assistant.io/integrations/smtp/",
+    "Email bodies often contain personal content: camera snapshots, alarm states, presence."
+   ],
+   "policies": [
+    {
+     "title": "SMTP integration documentation",
+     "url": "https://www.home-assistant.io/integrations/smtp/",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://www.home-assistant.io/integrations/smtp/",
+    "statement": "Depends on your email provider."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/smtp/",
+    "statement": "Sent by the integration: the notifications you send, including any HTML, images or attachments, to the SMTP server you configure."
+   },
+   "status": "draft",
+   "vendor": "Your email provider (configured by you)"
   },
   "spotify": {
    "categories": [
@@ -1585,6 +1903,98 @@
    },
    "vendor": "Tuya"
   },
+  "vesync": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Vesync (US) Corporation, Vesync Technology Corporation and Arovast Corporation",
+     "role": "controller",
+     "source": "https://levoit.com/policies/privacy-policy"
+    },
+    {
+     "country": "DE/GB",
+     "name": "Vesync Germany GmbH (EEA) and VESYNC (UK) LIMITED (UK)",
+     "role": "representatives",
+     "source": "https://levoit.com/policies/privacy-policy"
+    }
+   ],
+   "domain": "vesync",
+   "last_checked": "2026-12-20",
+   "name": "VeSync",
+   "notes": [
+    "The integration signs in with your VeSync email and password and polls the VeSync cloud every 60 seconds; two-factor authentication must be off: https://www.home-assistant.io/integrations/vesync/"
+   ],
+   "policies": [
+    {
+     "title": "VeSync Privacy Policy",
+     "url": "https://levoit.com/policies/privacy-policy",
+     "version": "Last modified and effective 31 August 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://levoit.com/policies/privacy-policy",
+    "statement": "Service providers (hosting, analytics, payments, IT, support, email), advertising and analytics providers, VeSync group affiliates."
+   },
+   "regions": {
+    "source": "https://levoit.com/policies/privacy-policy",
+    "statement": "Not named; wellness data is stored on the app's cloud server and processing may be subcontracted outside your country."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "As long as reasonably necessary; backups may persist for a limited time after deletion",
+     "source": "https://levoit.com/policies/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://levoit.com/policies/privacy-policy",
+    "statement": "Device model, device ID, MAC and IP address, Wi-Fi name; history of device operation; precise location; wellness data from compatible devices."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://levoit.com/policies/privacy-policy",
+    "statement": "EU-US Data Privacy Framework, including the UK Extension."
+   },
+   "vendor": "VeSync (Levoit, Cosori, Etekcity)"
+  },
+  "waste_collection_schedule": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "waste_collection_schedule",
+   "last_checked": "2026-12-20",
+   "name": "Waste Collection Schedule (custom integration)",
+   "notes": [
+    "A UPRN identifies your exact address. The council is the recipient; check its privacy notice."
+   ],
+   "policies": [
+    {
+     "title": "Waste Collection Schedule project",
+     "url": "https://github.com/mampfes/hacs_waste_collection_schedule",
+     "version": "Not dated"
+    }
+   ],
+   "regions": {
+    "source": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py",
+    "statement": "Depends on the council and its web platform."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py",
+    "statement": "Sent by the integration: each source queries the council's own site. Example: the Elmbridge source sends your property's UPRN to elmbridge-self.achieveservice.com."
+   },
+   "status": "draft",
+   "vendor": "Your local council (varies by source)"
+  },
   "withings": {
    "categories": [
     "health"
@@ -1652,6 +2062,72 @@
     "statement": "Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only exceptions for ECG services."
    },
    "vendor": "Withings"
+  },
+  "xbox": {
+   "categories": [
+    "media",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Microsoft Corporation",
+     "role": "controller",
+     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement"
+    },
+    {
+     "country": "IE",
+     "name": "Microsoft Ireland Operations Limited",
+     "role": "also a controller for EEA, UK and Swiss users",
+     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement"
+    }
+   ],
+   "domain": "xbox",
+   "last_checked": "2026-12-20",
+   "name": "Xbox",
+   "notes": [
+    "Signs in through Home Assistant Link's account-linking service (Nabu Casa) by default: https://www.home-assistant.io/integrations/xbox/",
+    "Reads console status, what is playing, presence for you and friends, Gamerscore and storage; sends remote commands and app launches: https://www.home-assistant.io/integrations/xbox/"
+   ],
+   "policies": [
+    {
+     "title": "Microsoft Privacy Statement",
+     "url": "https://www.microsoft.com/en-gb/privacy/privacystatement",
+     "version": "Last updated September 2026"
+    },
+    {
+     "title": "Data collection summary for Xbox",
+     "url": "https://www.microsoft.com/en-gb/privacy/data-collection-xbox",
+     "version": "October 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.microsoft.com/en-gb/privacy/data-collection-xbox",
+    "statement": "May share information with game or app publishers."
+   },
+   "regions": {
+    "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
+    "statement": "Your region, the US, or anywhere Microsoft, its affiliates or service providers have facilities; major data centres in 19 countries including the UK and Ireland."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "As long as needed; varies by data type (shorter for precise geolocation)",
+     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.microsoft.com/en-gb/privacy/data-collection-xbox",
+    "statement": "Name, age, gamertag and country; device settings and network configuration; actions in Xbox apps such as content viewed, purchases and wish lists."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
+    "statement": "Standard contractual clauses; EU-US Data Privacy Framework, UK Extension and Swiss-US framework."
+   },
+   "vendor": "Microsoft"
   }
  },
  "version": 1

@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: vesync
+name: VeSync
+vendor: VeSync (Levoit, Cosori, Etekcity)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: VeSync Privacy Policy
+  url: https://levoit.com/policies/privacy-policy
+  version: Last modified and effective 31 August 2026
+controllers:
+- name: Vesync (US) Corporation, Vesync Technology Corporation and Arovast Corporation
+  country: US
+  role: controller
+  source: https://levoit.com/policies/privacy-policy
+- name: Vesync Germany GmbH (EEA) and VESYNC (UK) LIMITED (UK)
+  country: DE/GB
+  role: representatives
+  source: https://levoit.com/policies/privacy-policy
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Device model, device ID, MAC and IP address, Wi-Fi name; history of device operation; precise location;
+    wellness data from compatible devices.
+  source: https://levoit.com/policies/privacy-policy
+recipients:
+  statement: Service providers (hosting, analytics, payments, IT, support, email), advertising and analytics providers,
+    VeSync group affiliates.
+  source: https://levoit.com/policies/privacy-policy
+regions:
+  statement: Not named; wellness data is stored on the app's cloud server and processing may be subcontracted outside
+    your country.
+  source: https://levoit.com/policies/privacy-policy
+transfers:
+  statement: EU-US Data Privacy Framework, including the UK Extension.
+  source: https://levoit.com/policies/privacy-policy
+retention:
+- data: General
+  period: As long as reasonably necessary; backups may persist for a limited time after deletion
+  source: https://levoit.com/policies/privacy-policy
+notes:
+- 'The integration signs in with your VeSync email and password and polls the VeSync cloud every 60 seconds; two-factor
+  authentication must be off: https://www.home-assistant.io/integrations/vesync/'

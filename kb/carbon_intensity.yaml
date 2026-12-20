@@ -1,0 +1,32 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: carbon_intensity
+name: Carbon Intensity (custom integration)
+vendor: NESO (Carbon Intensity API)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Carbon Intensity API terms
+  url: https://github.com/carbon-intensity/terms
+  version: Not dated
+- title: NESO privacy notice
+  url: https://www.neso.energy/privacy-notice
+  version: Not dated
+controllers:
+- name: National Energy System Operator Limited
+  country: GB
+  role: owns the API
+  source: https://github.com/carbon-intensity/terms
+categories: []
+stated_data:
+  statement: 'Sent by the integration: requests for your GB region''s forecast by region number, not your postcode.'
+  source: https://github.com/BottlecapDave/HomeAssistant-CarbonIntensity/blob/develop/custom_components/carbon_intensity/api_client/__init__.py
+regions:
+  statement: Not stated in the policy.
+  source: https://github.com/carbon-intensity/terms
+retention: []
+notes:
+- 'Public, unauthenticated API: the only personal data is your IP address on each request.'
+gaps:
+- The API terms do not mention logging or personal data.

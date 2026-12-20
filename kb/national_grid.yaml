@@ -1,0 +1,24 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: national_grid
+name: National Grid (custom integration)
+vendor: Elexon and NESO (public data)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: HA-NationalGrid documentation
+  url: https://github.com/JRascagneres/HA-NationalGrid
+  version: Not dated
+controllers: []
+categories: []
+stated_data:
+  statement: 'Sent by the integration: requests to Elexon''s BMRS API, NESO''s data portal and the Carbon Intensity
+    API for grid-wide figures; an optional region for regional carbon intensity.'
+  source: https://github.com/JRascagneres/HA-NationalGrid
+regions:
+  statement: Not stated in the policy.
+  source: https://github.com/JRascagneres/HA-NationalGrid
+retention: []
+notes:
+- Public grid data; nothing about your home is sent beyond your IP address and the optional region.

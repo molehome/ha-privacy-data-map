@@ -1,0 +1,30 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: analytics
+name: Analytics
+vendor: Home Assistant (Open Home Foundation)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Analytics integration documentation
+  url: https://www.home-assistant.io/integrations/analytics/
+  version: Not dated
+controllers: []
+categories: []
+stated_data:
+  statement: 'Basic: unique installation ID, version, installation type, country. Usage: integration names and custom
+    integration versions. Statistics: counts only. Diagnostics: crash reports.'
+  source: https://www.home-assistant.io/integrations/analytics/
+recipients:
+  statement: Home Assistant Analytics Receiver; diagnostics go to Sentry. Only aggregated totals are public.
+  source: https://www.home-assistant.io/integrations/analytics/
+regions:
+  statement: Stored in Cloudflare's Key-Value store.
+  source: https://www.home-assistant.io/integrations/analytics/
+retention:
+- data: Analytics payloads
+  period: Up to 60 days after the last update
+  source: https://www.home-assistant.io/integrations/analytics/
+notes:
+- Sends nothing unless sharing is turned on in Settings > System > Analytics; the panel shows which.

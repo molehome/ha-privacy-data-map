@@ -1,0 +1,49 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: xbox
+name: Xbox
+vendor: Microsoft
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Microsoft Privacy Statement
+  url: https://www.microsoft.com/en-gb/privacy/privacystatement
+  version: Last updated September 2026
+- title: Data collection summary for Xbox
+  url: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
+  version: October 2026
+controllers:
+- name: Microsoft Corporation
+  country: US
+  role: controller
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+- name: Microsoft Ireland Operations Limited
+  country: IE
+  role: also a controller for EEA, UK and Swiss users
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+categories:
+- media
+- occupancy
+stated_data:
+  statement: Name, age, gamertag and country; device settings and network configuration; actions in Xbox apps such
+    as content viewed, purchases and wish lists.
+  source: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
+recipients:
+  statement: May share information with game or app publishers.
+  source: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
+regions:
+  statement: Your region, the US, or anywhere Microsoft, its affiliates or service providers have facilities; major
+    data centres in 19 countries including the UK and Ireland.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+transfers:
+  statement: Standard contractual clauses; EU-US Data Privacy Framework, UK Extension and Swiss-US framework.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+retention:
+- data: General
+  period: As long as needed; varies by data type (shorter for precise geolocation)
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+notes:
+- 'Signs in through Home Assistant Link''s account-linking service (Nabu Casa) by default: https://www.home-assistant.io/integrations/xbox/'
+- 'Reads console status, what is playing, presence for you and friends, Gamerscore and storage; sends remote commands
+  and app launches: https://www.home-assistant.io/integrations/xbox/'

@@ -1,0 +1,25 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: waste_collection_schedule
+name: Waste Collection Schedule (custom integration)
+vendor: Your local council (varies by source)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Waste Collection Schedule project
+  url: https://github.com/mampfes/hacs_waste_collection_schedule
+  version: Not dated
+controllers: []
+categories:
+- location
+stated_data:
+  statement: 'Sent by the integration: each source queries the council''s own site. Example: the Elmbridge source
+    sends your property''s UPRN to elmbridge-self.achieveservice.com.'
+  source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
+regions:
+  statement: Depends on the council and its web platform.
+  source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
+retention: []
+notes:
+- A UPRN identifies your exact address. The council is the recipient; check its privacy notice.
