@@ -55,14 +55,32 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
 
 1. **Requests from the site.** Somewhere on privacydatamap.org for anyone to ask for an integration to be added
    (proposal below). Not built yet.
-2. **Decide: first release before or after expanding the knowledge base.** Recommendation: tag v0.1.0 first.
-3. **Fix the two incomplete entries**: `smartthings` (now live on the maintainer's instance) and `netatmo`.
-4. **Expand the knowledge base, batch 3**: about 50 of the most-installed cloud integrations without an entry,
+2. **Show the panel on the site.** The site explains the knowledge base but never shows what the integration
+   looks like in Home Assistant (proposal below). Not built yet.
+3. **Decide: first release before or after expanding the knowledge base.** Recommendation: tag v0.1.0 first.
+4. **Fix the two incomplete entries**: `smartthings` (now live on the maintainer's instance) and `netatmo`.
+5. **Expand the knowledge base, batch 3**: about 50 of the most-installed cloud integrations without an entry,
    using Home Assistant's public install counts. Same process as batches 1 and 2: draft from the vendor's own
    policy, check every statement against its source a second time, fix, build, deploy.
-5. **Test a real GitHub review** end to end (open an issue from the `kb_review` template).
-6. **Merge open Dependabot pull requests.**
-7. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry.
+6. **Test a real GitHub review** end to end (open an issue from the `kb_review` template).
+7. **Merge open Dependabot pull requests.**
+8. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry.
+
+## Proposal: showing the panel on the site
+
+Requested by the maintainer on 2026-12-20: the website needs an example of the dashboard to show what this
+actually does.
+
+| Question | Proposal |
+| --- | --- |
+| Where | On the home page, straight after the hero: a "See it in Home Assistant" section. The same images can go at the top of the README |
+| What | Screenshots of the panel: the Record of processing table (the main one), plus Exposures and the data-category breakdown. Each with one line saying what it shows |
+| Whose data | The test Home Assistant instance in the workspace, set up with a believable demo home (Alexa, Ring, Nest, Octopus Energy, a BMW, a local Zigbee hub). **Never the maintainer's live instance**: it would show his integrations, devices and counts |
+| How it's made | Captured with Playwright from the test instance, in light and dark themes, at 2x for sharp text; saved as WebP and AVIF in `site/src/img/`, self-hosted (the content security policy allows only the site's own images) |
+| Accessibility | Full alt text describing what each screenshot shows; the light or dark image picked by `prefers-color-scheme` |
+| Keeping it current | A script (`site/scripts/screenshots.mjs`) re-captures them, so they can be refreshed whenever the panel changes, rather than going stale |
+| Not doing | No live or interactive demo: it would need a hosted Home Assistant, and a static image tells the story |
+| Optional | An annotated version of the Record of processing shot, with three numbered callouts: the connection, the company and region, the medal you can select to review the entry |
 
 ## Proposal: requesting an integration
 
