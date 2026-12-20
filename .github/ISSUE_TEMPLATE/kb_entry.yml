@@ -1,0 +1,22 @@
+name: Knowledge-base entry
+description: Request or correct an entry for an integration
+labels: [knowledge-base]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Integration domain
+      placeholder: e.g. hive
+    validations:
+      required: true
+  - type: input
+    id: policy
+    attributes:
+      label: Link to the vendor's privacy policy
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should the entry say?
+      description: Link a source for each claim. Short quotes only.
