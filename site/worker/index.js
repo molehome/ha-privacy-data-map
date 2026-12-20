@@ -16,7 +16,7 @@ const ANSWERS = new Set(["yes", "no", "missing"]);
 
 const API_HEADERS = {
   "content-type": "application/json; charset=utf-8",
-  "cache-control": "no-store",
+  "cache-control": "no-store, no-transform",
   "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff",
   "referrer-policy": "no-referrer",
@@ -26,7 +26,7 @@ const API_HEADERS = {
 
 const PAGE_HEADERS = {
   "content-type": "text/html; charset=utf-8",
-  "cache-control": "no-store",
+  "cache-control": "no-store, no-transform",
   "content-security-policy":
     "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff",
