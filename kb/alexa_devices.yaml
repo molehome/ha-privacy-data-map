@@ -1,0 +1,49 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: alexa_devices
+name: Alexa Devices
+vendor: Amazon
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Amazon.co.uk Privacy Notice
+  url: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  version: Last updated 1 August 2024
+- title: Alexa, Echo Devices and Your Privacy
+  url: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+  version: Not dated
+controllers:
+- name: Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital UK Limited
+  country: LU/GB
+  role: controller
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+categories:
+- audio
+- media
+- occupancy
+stated_data:
+  statement: Alexa voice recordings and transcripts, device and service interactions.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+recipients:
+  statement: Amazon.com, Inc. and subsidiaries it controls, as described in the notice.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+regions:
+  statement: Not stated in the policy.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+transfers:
+  statement: Outside the UK/EEA under adequacy decisions or standard contractual clauses; Amazon.com, Inc. and certain
+    US affiliates participate in the EU-US Data Privacy Framework.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+retention:
+- data: Voice recordings
+  period: 'User choice: delete automatically after 3 or 18 months, or don''t save recordings at all'
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+user_controls:
+- statement: Review and delete voice history; choose automatic deletion after 3 or 18 months.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+notes:
+- 'Built-in integration that signs in to your Amazon account (cloud polling, with push updates): https://www.home-assistant.io/integrations/alexa_devices/'
+- 'Sends announcements, spoken text and commands to Echo devices; receives sensor readings and, for each voice request,
+  the intent, the words spoken, Alexa''s reply and, with Voice ID, the speaker''s first name: https://www.home-assistant.io/integrations/alexa_devices/'
+- amazon.co.uk help pages block automated reading; sources are the same pages on Amazon's own help mirror.

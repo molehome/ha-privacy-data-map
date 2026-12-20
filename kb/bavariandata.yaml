@@ -1,0 +1,50 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: bavariandata
+name: BavarianData (custom BMW CarData integration)
+vendor: BMW
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: BMW UK privacy policy
+  url: https://www.bmw.co.uk/global/privacy-policy
+  version: Not dated
+- title: BMW CarData data protection information
+  url: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+  version: August 2021
+controllers:
+- name: BMW (UK) Limited
+  country: GB
+  role: controller (websites, My BMW accounts, ConnectedDrive)
+  source: https://www.bmw.co.uk/global/privacy-policy
+- name: Bayerische Motoren Werke AG
+  country: DE
+  role: controller for My BMW app; joint controller for technical provision of Connected Services
+  source: https://www.bmw.co.uk/global/privacy-policy
+categories:
+- location
+- energy
+stated_data:
+  statement: 'Telematics data from ConnectedDrive (examples given: mileage, check-control messages; full list in
+    the My BMW telematics catalogue).'
+  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+recipients:
+  statement: 'BMW; third parties the customer authorises via CarData (examples: insurers, independent workshops).'
+  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+regions:
+  statement: Not stated in the policy.
+  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+transfers:
+  statement: Only that the national sales company transfers data to BMW.
+  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+retention:
+- data: CarData
+  period: Not stated in the policy.
+  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+notes:
+- 'Custom integration (JustChr/BavarianData). By default it talks only to BMW CarData (REST and a live MQTT stream)
+  and sends nothing to its author: https://justchr.github.io/BavarianData/docs/privacy/'
+- 'Optional, off by default: OpenStreetMap Nominatim (trip end points outside your zones), Open-Meteo (rounded trip
+  positions), BMW''s public configurator, ABRP/Iternio (charge, range, odometer, speed; position separately), Spritmonitor.de
+  (per-charge data), your own MQTT broker, and your Assist conversation agent: https://justchr.github.io/BavarianData/docs/privacy/'

@@ -1,5 +1,73 @@
 {
  "entries": {
+  "alexa_devices": {
+   "categories": [
+    "audio",
+    "media",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "LU/GB",
+     "name": "Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital UK Limited",
+     "role": "controller",
+     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ"
+    }
+   ],
+   "domain": "alexa_devices",
+   "last_checked": "2026-12-20",
+   "name": "Alexa Devices",
+   "notes": [
+    "Built-in integration that signs in to your Amazon account (cloud polling, with push updates): https://www.home-assistant.io/integrations/alexa_devices/",
+    "Sends announcements, spoken text and commands to Echo devices; receives sensor readings and, for each voice request, the intent, the words spoken, Alexa's reply and, with Voice ID, the speaker's first name: https://www.home-assistant.io/integrations/alexa_devices/",
+    "amazon.co.uk help pages block automated reading; sources are the same pages on Amazon's own help mirror."
+   ],
+   "policies": [
+    {
+     "title": "Amazon.co.uk Privacy Notice",
+     "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+     "version": "Last updated 1 August 2024"
+    },
+    {
+     "title": "Alexa, Echo Devices and Your Privacy",
+     "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "statement": "Amazon.com, Inc. and subsidiaries it controls, as described in the notice."
+   },
+   "regions": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Voice recordings",
+     "period": "User choice: delete automatically after 3 or 18 months, or don't save recordings at all",
+     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
+    "statement": "Alexa voice recordings and transcripts, device and service interactions."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "statement": "Outside the UK/EEA under adequacy decisions or standard contractual clauses; Amazon.com, Inc. and certain US affiliates participate in the EU-US Data Privacy Framework."
+   },
+   "user_controls": [
+    {
+     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
+     "statement": "Review and delete voice history; choose automatic deletion after 3 or 18 months."
+    }
+   ],
+   "vendor": "Amazon"
+  },
   "alexa_media": {
    "categories": [
     "audio",
@@ -126,6 +194,72 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Anthropic"
+  },
+  "bavariandata": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "BMW (UK) Limited",
+     "role": "controller (websites, My BMW accounts, ConnectedDrive)",
+     "source": "https://www.bmw.co.uk/global/privacy-policy"
+    },
+    {
+     "country": "DE",
+     "name": "Bayerische Motoren Werke AG",
+     "role": "controller for My BMW app; joint controller for technical provision of Connected Services",
+     "source": "https://www.bmw.co.uk/global/privacy-policy"
+    }
+   ],
+   "domain": "bavariandata",
+   "last_checked": "2026-12-20",
+   "name": "BavarianData (custom BMW CarData integration)",
+   "notes": [
+    "Custom integration (JustChr/BavarianData). By default it talks only to BMW CarData (REST and a live MQTT stream) and sends nothing to its author: https://justchr.github.io/BavarianData/docs/privacy/",
+    "Optional, off by default: OpenStreetMap Nominatim (trip end points outside your zones), Open-Meteo (rounded trip positions), BMW's public configurator, ABRP/Iternio (charge, range, odometer, speed; position separately), Spritmonitor.de (per-charge data), your own MQTT broker, and your Assist conversation agent: https://justchr.github.io/BavarianData/docs/privacy/"
+   ],
+   "policies": [
+    {
+     "title": "BMW UK privacy policy",
+     "url": "https://www.bmw.co.uk/global/privacy-policy",
+     "version": "Not dated"
+    },
+    {
+     "title": "BMW CarData data protection information",
+     "url": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+     "version": "August 2021"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "BMW; third parties the customer authorises via CarData (examples: insurers, independent workshops)."
+   },
+   "regions": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "CarData",
+     "period": "Not stated in the policy.",
+     "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "Telematics data from ConnectedDrive (examples given: mileage, check-control messages; full list in the My BMW telematics catalogue)."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "Only that the national sales company transfers data to BMW."
+   },
+   "vendor": "BMW"
   },
   "bmw_connected_drive": {
    "categories": [
@@ -1278,6 +1412,63 @@
     "statement": "May be transferred to and stored in countries outside the EU."
    },
    "vendor": "tado"
+  },
+  "tesla_custom": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "tesla_custom",
+   "gaps": [
+    "Full notice did not render for automated reading; controller, regions and transfers need manual review.",
+    "DPO contact (Amsterdam) seen only on the Malaysian page: https://www.tesla.com/en_my/legal/privacy"
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Tesla Custom Integration",
+   "notes": [
+    "Custom integration (alandtse/tesla) covering vehicles and energy products (Powerwall, solar). Signs in with a refresh token from a third-party token app; commands may go through the Tesla HTTP Proxy add-on: https://github.com/alandtse/tesla",
+    "Fleet API access is account-linked, so data the integration fetches (location, charge, energy) is tied to your account."
+   ],
+   "policies": [
+    {
+     "title": "Tesla Customer Privacy Notice (Ireland)",
+     "url": "https://www.tesla.com/en_ie/legal/privacy",
+     "version": "Not dated in the extract read"
+    },
+    {
+     "title": "Tesla Data Provision Disclosure",
+     "url": "https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Varies by data type and law; schedules reviewed under data minimisation",
+     "source": "https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate driving data with the owner's identity or account. Energy products collect the minimum needed for the in-app experience."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Tesla"
   },
   "tesla_fleet": {
    "categories": [
