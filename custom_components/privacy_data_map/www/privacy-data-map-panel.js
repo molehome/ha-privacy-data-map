@@ -43,6 +43,15 @@ function medalLabel(kb) {
   return MEDAL_LABELS[kb.medal] || "Needs review";
 }
 
+// The medal pill doubles as the link to review the entry on privacydatamap.org.
+function medalPill(cls, label, title, url) {
+  if (!url) return `<span class="pill ${cls}" title="${esc(title)}">${esc(label)}</span>`;
+  const plain = label.replace(/^★\s*/, "");
+  return `<a class="pill ${cls} pill-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"
+    title="${esc(`${title} Review this entry on privacydatamap.org.`)}"
+    aria-label="${esc(`${plain}. Review this entry on privacydatamap.org`)}">${esc(label)}</a>`;
+}
+
 function kbBadge(kb) {
   const asOf = kb.medal_as_of ? ` Medals as of ${kb.medal_as_of}.` : "";
   const badges = [];
@@ -50,9 +59,10 @@ function kbBadge(kb) {
     const title = kb.medal === "disputed"
       ? `A reviewer found a statement the source doesn't support.${asOf}`
       : `Checked by people against the sources.${asOf}`;
-    badges.push(`<span class="pill medal-${esc(kb.medal)}" title="${esc(title)}">${esc(MEDAL_LABELS[kb.medal])}</span>`);
+    badges.push(medalPill(`medal-${esc(kb.medal)}`, MEDAL_LABELS[kb.medal], title, kb.review_url));
   } else {
-    badges.push(`<span class="pill kb-draft" title="Drafted from the vendor's own published policy. No person has checked it yet.">Needs review</span>`);
+    badges.push(medalPill("kb-draft", "Needs review",
+      "Drafted from the vendor's own published policy. No person has checked it yet.", kb.review_url));
   }
   if (kb.status === "incomplete") badges.push(`<span class="pill kb-warn">Incomplete</span>`);
   if (kb.overdue) badges.push(`<span class="pill kb-warn">Check overdue</span>`);
@@ -70,11 +80,7 @@ function kbCell(kb) {
       controller.country && controller.country !== "Not stated" ? ` (${esc(controller.country)})` : ""
     }</div>` : ""}
     <div class="small">${esc(where)}</div>
-    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}${
-      kb.review_url
-        ? ` · <a href="${esc(kb.review_url)}" target="_blank" rel="noopener noreferrer">Review this entry</a>`
-        : ""
-    }</div>`;
+    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}</div>`;
 }
 
 function kbText(kb) {
@@ -715,9 +721,12 @@ const STYLES = `
   .recipient { min-width: 220px; max-width: 340px; }
   .recipient .small { margin-top: 2px; }
   .recipient a { color: var(--primary-color); }
-  .pill.medal-gold { background: rgba(161, 125, 16, 0.18); color: #6e5400; font-size: 11px; }
-  .pill.medal-silver { background: rgba(108, 122, 139, 0.2); color: var(--primary-text-color); font-size: 11px; }
-  .pill.medal-bronze { background: rgba(154, 91, 40, 0.18); color: #6b3b12; font-size: 11px; }
+  .pill.medal-gold { background: rgba(196, 152, 18, 0.32); color: var(--primary-text-color); font-size: 11px; }
+  .pill.medal-silver { background: rgba(120, 136, 155, 0.32); color: var(--primary-text-color); font-size: 11px; }
+  .pill.medal-bronze { background: rgba(176, 104, 46, 0.32); color: var(--primary-text-color); font-size: 11px; }
+  a.pill-link { text-decoration: none; cursor: pointer; }
+  a.pill-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+  a.pill-link:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
   .pill.medal-disputed { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .pill.kb-draft { background: rgba(var(--rgb-warning-color, 255, 166, 0), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .pill.kb-warn { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
