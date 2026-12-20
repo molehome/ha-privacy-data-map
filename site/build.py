@@ -60,25 +60,43 @@ def statements(entry: dict) -> list[dict]:
     """Every checkable statement, with a stable id."""
     out = []
     for i, c in enumerate(entry.get("controllers") or []):
-        out.append({
-            "id": f"controllers.{i}",
-            "label": "Company responsible",
-            "text": f"{c['name']} ({c['country']}): {c['role']}",
-            "source": c["source"],
-        })
+        out.append(
+            {
+                "id": f"controllers.{i}",
+                "label": "Company responsible",
+                "text": f"{c['name']} ({c['country']}): {c['role']}",
+                "source": c["source"],
+            }
+        )
     for key, label in FIELD_LABELS.items():
         item = entry.get(key)
         if item:
-            out.append({"id": key, "label": label, "text": item["statement"], "source": item["source"]})
+            out.append(
+                {
+                    "id": key,
+                    "label": label,
+                    "text": item["statement"],
+                    "source": item["source"],
+                }
+            )
     for i, r in enumerate(entry.get("retention") or []):
-        out.append({
-            "id": f"retention.{i}",
-            "label": "How long it is kept",
-            "text": f"{r['data']}: {r['period']}",
-            "source": r["source"],
-        })
+        out.append(
+            {
+                "id": f"retention.{i}",
+                "label": "How long it is kept",
+                "text": f"{r['data']}: {r['period']}",
+                "source": r["source"],
+            }
+        )
     for i, u in enumerate(entry.get("user_controls") or []):
-        out.append({"id": f"user_controls.{i}", "label": "Your controls", "text": u["statement"], "source": u["source"]})
+        out.append(
+            {
+                "id": f"user_controls.{i}",
+                "label": "Your controls",
+                "text": u["statement"],
+                "source": u["source"],
+            }
+        )
     return out
 
 
@@ -113,13 +131,19 @@ NAV = [
 ]
 
 
-def page(title: str, body: str, *, path: str, description: str, scripts: tuple[str, ...] = ()) -> str:
+def page(
+    title: str, body: str, *, path: str, description: str, scripts: tuple[str, ...] = ()
+) -> str:
     nav = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if path.startswith(href) and href != "/#install" else ""}>{label}</a>'
+        f'<a href="{href}"{' aria-current="page"' if path.startswith(href) and href != "/#install" else ""}>{label}</a>'
         for href, label in NAV
     )
     script_tags = "".join(f'<script src="{s}" defer></script>' for s in scripts)
-    full_title = "Privacy Data Map" if title == "Privacy Data Map" else f"{title} | Privacy Data Map"
+    full_title = (
+        "Privacy Data Map"
+        if title == "Privacy Data Map"
+        else f"{title} | Privacy Data Map"
+    )
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -200,10 +224,50 @@ def hero_svg(entries: dict[str, dict]) -> str:
 
     flows = [
         # (device x, y, exit x, y, label x, y, anchor, title, subtitle)
-        (150, 130, 60, 130, 50, 116, "end", where("withings", "Withings"), "Health, kept in France"),
-        (300, 120, 300, 40, 300, 14, "middle", where("hive", "Hive"), "Heating, region not stated"),
-        (400, 230, 490, 230, 482, 206, "start", where("myenergi", "myenergi"), "EV charging, UK and EU"),
-        (150, 300, 150, 350, 150, 376, "middle", where("met", "MET Norway"), "Your coordinates, logs in Oslo"),
+        (
+            150,
+            130,
+            60,
+            130,
+            50,
+            116,
+            "end",
+            where("withings", "Withings"),
+            "Health, kept in France",
+        ),
+        (
+            300,
+            120,
+            300,
+            40,
+            300,
+            14,
+            "middle",
+            where("hive", "Hive"),
+            "Heating, region not stated",
+        ),
+        (
+            400,
+            230,
+            490,
+            230,
+            482,
+            206,
+            "start",
+            where("myenergi", "myenergi"),
+            "EV charging, UK and EU",
+        ),
+        (
+            150,
+            300,
+            150,
+            350,
+            150,
+            376,
+            "middle",
+            where("met", "MET Norway"),
+            "Your coordinates, logs in Oslo",
+        ),
     ]
     locals_ = [(110, 250), (250, 200), (400, 130), (280, 300)]
     paths = []
@@ -214,7 +278,9 @@ def hero_svg(entries: dict[str, dict]) -> str:
             f'<text class="lbl" x="{lx}" y="{ly}" text-anchor="{anchor}">{e(title)}</text>'
             f'<text class="sub" x="{lx}" y="{ly + 19}" text-anchor="{anchor}">{e(sub)}</text>'
         )
-    stays = "".join(f'<circle class="dev in" cx="{x}" cy="{y}" r="6"/>' for x, y in locals_)
+    stays = "".join(
+        f'<circle class="dev in" cx="{x}" cy="{y}" r="6"/>' for x, y in locals_
+    )
     return f"""<svg class="plan" viewBox="-130 -15 740 420" role="img" aria-labelledby="plan-t plan-d">
 <title id="plan-t">A home floor plan</title>
 <desc id="plan-d">Devices in green stay inside the walls. Four in amber send data out through the walls to named companies.</desc>
@@ -224,7 +290,7 @@ def hero_svg(entries: dict[str, dict]) -> str:
 </g>
 <g class="doors"><path d="M200 160 a40 40 0 0 1 40 40 M330 190 a50 50 0 0 0 -50 50"/></g>
 {stays}
-{''.join(paths)}
+{"".join(paths)}
 </svg>"""
 
 
@@ -310,20 +376,29 @@ def home(entries: list[dict]) -> str:
   </div>
 </section>
 """
-    return page("Privacy Data Map", body, path="/", description="See which Home Assistant integrations send personal data out of your home, and what each company says it does with it.", scripts=("/app.js",))
+    return page(
+        "Privacy Data Map",
+        body,
+        path="/",
+        description="See which Home Assistant integrations send personal data out of your home, and what each company says it does with it.",
+        scripts=("/app.js",),
+    )
 
 
 def kb_index(entries: list[dict]) -> str:
     rows = []
     for x in entries:
         regions = (x.get("regions") or {}).get("statement", "Not stated in the policy.")
-        cats = ", ".join(CATEGORY_LABELS.get(c, c) for c in x.get("categories") or []) or "None detected"
-        rows.append(f"""<tr data-search="{e((x['name'] + ' ' + x['vendor'] + ' ' + x['domain']).lower())}">
-  <th scope="row"><a href="/kb/{e(x['domain'])}/">{e(x['name'])}</a><span class="dom">{e(x['domain'])}</span></th>
-  <td>{e(x['vendor'])}</td>
+        cats = (
+            ", ".join(CATEGORY_LABELS.get(c, c) for c in x.get("categories") or [])
+            or "None detected"
+        )
+        rows.append(f"""<tr data-search="{e((x["name"] + " " + x["vendor"] + " " + x["domain"]).lower())}">
+  <th scope="row"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a><span class="dom">{e(x["domain"])}</span></th>
+  <td>{e(x["vendor"])}</td>
   <td>{e(short(regions))}</td>
   <td>{e(cats)}</td>
-  <td>{medal_html(x['domain'])}</td>
+  <td>{medal_html(x["domain"])}</td>
 </tr>""")
     body = f"""
 <section class="wrap page-head">
@@ -337,18 +412,24 @@ def kb_index(entries: list[dict]) -> str:
   <div class="table-scroll">
   <table class="register">
     <thead><tr><th scope="col">Integration</th><th scope="col">Company</th><th scope="col">Where it says data is kept</th><th scope="col">Personal data</th><th scope="col">Status</th></tr></thead>
-    <tbody>{''.join(rows)}</tbody>
+    <tbody>{"".join(rows)}</tbody>
   </table>
   </div>
   <p class="empty" data-empty hidden>No integration matches that. <a href="{REPO}/issues/new?template=kb_entry.yml">Ask for a new entry</a>.</p>
 </section>"""
-    return page("Knowledge base", body, path="/kb/", description="Vendor privacy statements for Home Assistant integrations, each linked to its source.", scripts=("/app.js",))
+    return page(
+        "Knowledge base",
+        body,
+        path="/kb/",
+        description="Vendor privacy statements for Home Assistant integrations, each linked to its source.",
+        scripts=("/app.js",),
+    )
 
 
 def entry_page(x: dict) -> str:
     rows = "".join(
-        f"""<div class="stmt"><dt>{e(s['label'])}</dt><dd><p>{e(s['text'])}</p>
-<a class="src" href="{e(s['source'])}" rel="noopener noreferrer">Source: {e(host(s['source']))}</a></dd></div>"""
+        f"""<div class="stmt"><dt>{e(s["label"])}</dt><dd><p>{e(s["text"])}</p>
+<a class="src" href="{e(s["source"])}" rel="noopener noreferrer">Source: {e(host(s["source"]))}</a></dd></div>"""
         for s in x["_statements"]
     )
     policies = "".join(
@@ -357,36 +438,45 @@ def entry_page(x: dict) -> str:
     )
     notes = "".join(f"<li>{e(n)}</li>" for n in x.get("notes") or [])
     gaps = "".join(f"<li>{e(g)}</li>" for g in x.get("gaps") or [])
-    cats = "".join(f"<li>{e(CATEGORY_LABELS.get(c, c))}</li>" for c in x.get("categories") or [])
+    cats = "".join(
+        f"<li>{e(CATEGORY_LABELS.get(c, c))}</li>" for c in x.get("categories") or []
+    )
     status_note = (
         "Some of this entry could not be checked against a source. The gaps are listed below."
-        if x.get("status") == "incomplete" else ""
+        if x.get("status") == "incomplete"
+        else ""
     )
     body = f"""
 <article class="wrap entry">
   <p class="crumbs"><a href="/kb/">Knowledge base</a></p>
   <header class="entry-head">
     <div>
-      <h1>{e(x['name'])}</h1>
-      <p class="lede">{e(x['vendor'])}</p>
-      <p class="meta"><code>{e(x['domain'])}</code> Checked {e(x['last_checked'])} by {e(x['checked_by'])}</p>
+      <h1>{e(x["name"])}</h1>
+      <p class="lede">{e(x["vendor"])}</p>
+      <p class="meta"><code>{e(x["domain"])}</code> Checked {e(x["last_checked"])} by {e(x["checked_by"])}</p>
     </div>
-    <div class="entry-medal">{medal_html(x['domain'])}
-      <a class="btn primary" href="/review/{e(x['domain'])}/">Review this entry</a></div>
+    <div class="entry-medal">{medal_html(x["domain"])}
+      <a class="btn primary" href="/review/{e(x["domain"])}/">Review this entry</a></div>
   </header>
-  {f'<p class="notice">{e(status_note)}</p>' if status_note else ''}
+  {f'<p class="notice">{e(status_note)}</p>' if status_note else ""}
   <section>
     <h2>What the company says</h2>
-    <dl class="ledger">{rows or '<p>No statements yet.</p>'}</dl>
+    <dl class="ledger">{rows or "<p>No statements yet.</p>"}</dl>
   </section>
-  {f'<section><h2>Personal data involved</h2><ul class="tags">{cats}</ul></section>' if cats else ''}
-  {f'<section><h2>Notes</h2><ul class="notes">{notes}</ul></section>' if notes else ''}
-  {f'<section><h2>What could not be checked</h2><ul class="notes gaps">{gaps}</ul></section>' if gaps else ''}
+  {f'<section><h2>Personal data involved</h2><ul class="tags">{cats}</ul></section>' if cats else ""}
+  {f'<section><h2>Notes</h2><ul class="notes">{notes}</ul></section>' if notes else ""}
+  {f'<section><h2>What could not be checked</h2><ul class="notes gaps">{gaps}</ul></section>' if gaps else ""}
   <section><h2>Policies used</h2><ul class="policies">{policies}</ul></section>
-  <p class="fine">Spotted something wrong? <a href="/review/{e(x['domain'])}/">Review this entry</a> and mark the statement,
-  or <a href="{REPO}/blob/main/kb/{e(x['domain'])}.yaml">edit it on GitHub</a>.</p>
+  <p class="fine">Spotted something wrong? <a href="/review/{e(x["domain"])}/">Review this entry</a> and mark the statement,
+  or <a href="{REPO}/blob/main/kb/{e(x["domain"])}.yaml">edit it on GitHub</a>.</p>
 </article>"""
-    return page(x["name"], body, path=f"/kb/{x['domain']}/", description=f"What {x['vendor']} says happens to data from the {x['name']} Home Assistant integration.", scripts=("/app.js",))
+    return page(
+        x["name"],
+        body,
+        path=f"/kb/{x['domain']}/",
+        description=f"What {x['vendor']} says happens to data from the {x['name']} Home Assistant integration.",
+        scripts=("/app.js",),
+    )
 
 
 def review_page(x: dict) -> str:
@@ -394,8 +484,8 @@ def review_page(x: dict) -> str:
     for s in x["_statements"]:
         sid = e(s["id"])
         items.append(f"""<fieldset class="check" data-statement="{sid}">
-  <legend><span class="what">{e(s['label'])}</span>{e(s['text'])}</legend>
-  <a class="src" href="{e(s['source'])}" target="_blank" rel="noopener noreferrer">Open the source on {e(host(s['source']))}</a>
+  <legend><span class="what">{e(s["label"])}</span>{e(s["text"])}</legend>
+  <a class="src" href="{e(s["source"])}" target="_blank" rel="noopener noreferrer">Open the source on {e(host(s["source"]))}</a>
   <div class="opts" role="radiogroup">
     <label><input type="radio" name="s:{sid}" value="yes" required> The source says this</label>
     <label><input type="radio" name="s:{sid}" value="no"> The source says something different</label>
@@ -404,12 +494,12 @@ def review_page(x: dict) -> str:
 </fieldset>""")
     body = f"""
 <article class="wrap review">
-  <p class="crumbs"><a href="/kb/{e(x['domain'])}/">{e(x['name'])}</a></p>
-  <h1>Review {e(x['name'])}</h1>
+  <p class="crumbs"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a></p>
+  <h1>Review {e(x["name"])}</h1>
   <p class="lede">Open each source and check that it says what we say it says. It takes about five minutes.
   You don't need to be a privacy expert.</p>
-  <form class="review-form" data-review data-domain="{e(x['domain'])}" data-hash="{e(x['_hash'])}" novalidate>
-    {''.join(items) if items else '<p>This entry has no statements to check yet.</p>'}
+  <form class="review-form" data-review data-domain="{e(x["domain"])}" data-hash="{e(x["_hash"])}" novalidate>
+    {"".join(items) if items else "<p>This entry has no statements to check yet.</p>"}
     <fieldset class="check">
       <legend><span class="what">Anything else</span>Optional: what's wrong or missing?</legend>
       <textarea name="comment" rows="3" maxlength="1000" aria-label="Comment"></textarea>
@@ -424,16 +514,26 @@ def review_page(x: dict) -> str:
     <p class="form-msg" role="status" aria-live="polite" data-msg></p>
     <button class="btn primary" type="submit">Send my review</button>
   </form>
-  <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(x['domain'])}">Review it on GitHub</a>.
+  <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(x["domain"])}">Review it on GitHub</a>.
   A review from a GitHub account counts double.</p>
 </article>"""
-    return page(f"Review {x['name']}", body, path=f"/review/{x['domain']}/",
-                description=f"Check the {x['name']} entry against its sources.",
-                scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"))
+    return page(
+        f"Review {x['name']}",
+        body,
+        path=f"/review/{x['domain']}/",
+        description=f"Check the {x['name']} entry against its sources.",
+        scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"),
+    )
 
 
 def simple(title: str, inner: str, path: str, description: str) -> str:
-    return page(title, f'<article class="wrap prose">{inner}</article>', path=path, description=description, scripts=("/app.js",))
+    return page(
+        title,
+        f'<article class="wrap prose">{inner}</article>',
+        path=path,
+        description=description,
+        scripts=("/app.js",),
+    )
 
 
 REVIEWS = f"""
@@ -513,27 +613,107 @@ def main() -> None:
     for name in ("styles.css", "app.js", "_headers"):
         shutil.copy(SRC / name, DIST / name)
     write("favicon.svg", FAVICON)
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /review/\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(
+        "robots.txt",
+        f"User-agent: *\nAllow: /\nDisallow: /review/\nSitemap: {SITE_URL}/sitemap.xml\n",
+    )
     write(".well-known/security.txt", SECURITY_TXT)
     write("index.html", home(entries))
     write("kb/index.html", kb_index(entries))
     for x in entries:
         write(f"kb/{x['domain']}/index.html", entry_page(x))
         write(f"review/{x['domain']}/index.html", review_page(x))
-    write("reviews/index.html", simple("How reviews work", REVIEWS, "/reviews/", "How anyone can review a knowledge-base entry, and how medals are earned."))
-    write("credits/index.html", simple("Credits", CREDITS, "/credits/", "Typefaces, data and services this site uses."))
-    write("privacy/index.html", simple("Privacy notice", privacy(), "/privacy/", "What this site collects, why, and how long it keeps it."))
-    write("review/sent/index.html", simple("Check your email", "<h1>Check your email</h1><p class=\"lede\">We've sent you a link. Your review counts once you click it. The link works for 30 minutes.</p><p>Nothing arrived? Check spam, or <a href=\"/kb/\">start again</a>.</p>", "/review/sent/", "Confirm your review from your email."))
-    write("review/confirmed/index.html", simple("Review confirmed", "<h1>Thank you. Your review counts.</h1><p class=\"lede\">It now counts towards the entry's medal.</p><p><a class=\"btn\" href=\"/kb/\">Review another entry</a></p>", "/review/confirmed/", "Your review has been confirmed."))
-    write("review/expired/index.html", simple("Link expired", "<h1>That link has expired or was already used.</h1><p class=\"lede\">Links work once, for 30 minutes. Please send the review again.</p><p><a class=\"btn\" href=\"/kb/\">Back to the knowledge base</a></p>", "/review/expired/", "This confirmation link has expired."))
-    write("404.html", simple("Not found", "<h1>That page isn't here.</h1><p class=\"lede\">It may have moved. The <a href=\"/kb/\">knowledge base</a> lists every entry.</p>", "/404", "Page not found."))
-    urls = ["/", "/kb/", "/reviews/", "/privacy/", "/credits/"] + [f"/kb/{x['domain']}/" for x in entries]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-          + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls) + "</urlset>\n")
+    write(
+        "reviews/index.html",
+        simple(
+            "How reviews work",
+            REVIEWS,
+            "/reviews/",
+            "How anyone can review a knowledge-base entry, and how medals are earned.",
+        ),
+    )
+    write(
+        "credits/index.html",
+        simple(
+            "Credits",
+            CREDITS,
+            "/credits/",
+            "Typefaces, data and services this site uses.",
+        ),
+    )
+    write(
+        "privacy/index.html",
+        simple(
+            "Privacy notice",
+            privacy(),
+            "/privacy/",
+            "What this site collects, why, and how long it keeps it.",
+        ),
+    )
+    write(
+        "review/sent/index.html",
+        simple(
+            "Check your email",
+            '<h1>Check your email</h1><p class="lede">We\'ve sent you a link. Your review counts once you click it. The link works for 30 minutes.</p><p>Nothing arrived? Check spam, or <a href="/kb/">start again</a>.</p>',
+            "/review/sent/",
+            "Confirm your review from your email.",
+        ),
+    )
+    write(
+        "review/confirmed/index.html",
+        simple(
+            "Review confirmed",
+            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
+            "/review/confirmed/",
+            "Your review has been confirmed.",
+        ),
+    )
+    write(
+        "review/expired/index.html",
+        simple(
+            "Link expired",
+            '<h1>That link has expired or was already used.</h1><p class="lede">Links work once, for 30 minutes. Please send the review again.</p><p><a class="btn" href="/kb/">Back to the knowledge base</a></p>',
+            "/review/expired/",
+            "This confirmation link has expired.",
+        ),
+    )
+    write(
+        "404.html",
+        simple(
+            "Not found",
+            '<h1>That page isn\'t here.</h1><p class="lede">It may have moved. The <a href="/kb/">knowledge base</a> lists every entry.</p>',
+            "/404",
+            "Page not found.",
+        ),
+    )
+    urls = ["/", "/kb/", "/reviews/", "/privacy/", "/credits/"] + [
+        f"/kb/{x['domain']}/" for x in entries
+    ]
+    write(
+        "sitemap.xml",
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls)
+        + "</urlset>\n",
+    )
     # Data the Worker needs to validate reviews and work out medals.
-    write("data/kb.json", json.dumps({x["domain"]: {"name": x["name"], "hash": x["_hash"],
-          "statements": [s["id"] for s in x["_statements"]]} for x in entries}, separators=(",", ":")))
-    shutil.copy(SITE / "data" / "disposable-domains.txt", DIST / "data" / "disposable-domains.txt")
+    write(
+        "data/kb.json",
+        json.dumps(
+            {
+                x["domain"]: {
+                    "name": x["name"],
+                    "hash": x["_hash"],
+                    "statements": [s["id"] for s in x["_statements"]],
+                }
+                for x in entries
+            },
+            separators=(",", ":"),
+        ),
+    )
+    shutil.copy(
+        SITE / "data" / "disposable-domains.txt",
+        DIST / "data" / "disposable-domains.txt",
+    )
     print(f"Built {len(entries)} entries into {DIST.relative_to(ROOT)}")
 
 
