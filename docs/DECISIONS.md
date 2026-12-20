@@ -17,6 +17,8 @@ Newest first.
 | 2026-12-20 | Knowledge base pilot: 25 entries on the `kb-pilot` branch, not merged until Phase 1 is tested live | Keeps `main` installable while the schema settles |
 | 2026-12-20 | Work on one branch: the knowledge base is merged into `main` and `kb-pilot` is deleted; entries stay labelled AI draft until reviewed, and nothing is released until then | Two branches were confusing; the draft label and the no-release rule do the job the branch did |
 | 2026-12-20 | Connection evidence is labelled Declared (manifest), From your setup (config changes the answer) or Unknown; Observed is kept for DNS evidence | "Observed" implied traffic had been watched when it had not |
+| 2026-12-20 | Unreviewed entries show "Needs review" instead of "AI draft · not reviewed"; the tooltip and `checked_by` still say who drafted it | Shorter and points at the action; provenance stays visible |
+| 2026-12-20 | The `iot_class` value `calculated` is shown as "Internal" | Says what it means: talks to nothing outside Home Assistant |
 | 2026-12-20 | Schema stores sourced statements (`statement` + `source`), not ratings; "Not stated in the policy" is a valid answer | Silence in a policy is a finding; scores would be opinion |
 | 2026-12-20 | Entries carry `status` (draft, incomplete, reviewed); only a named person can mark one reviewed | AI drafts are useful but must be labelled as such in the panel |
 | 2026-12-20 | YAML is the source; `scripts/build_kb.py` bundles it to `kb.json`, and CI fails if the two differ | No YAML parsing or schema library at runtime; the integration only reads one JSON file |

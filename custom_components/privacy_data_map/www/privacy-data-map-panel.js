@@ -42,7 +42,7 @@ function kbBadge(kb) {
     return kb.overdue ? `<span class="pill kb-warn">Check overdue</span>` : "";
   }
   if (kb.status === "incomplete") return `<span class="pill kb-warn">Incomplete</span>`;
-  return `<span class="pill kb-draft">AI draft · not reviewed</span>`;
+  return `<span class="pill kb-draft" title="Drafted from the vendor's own published policy. No person has checked it yet.">Needs review</span>`;
 }
 
 function kbCell(kb) {
@@ -65,7 +65,7 @@ function kbText(kb) {
   const parts = [kb.vendor];
   if (controller) parts.push(controller.name);
   parts.push(kb.regions ? kb.regions.statement : "Region not stated");
-  if (!(kb.status === "reviewed" && kb.reviewed_by)) parts.push("AI draft, not reviewed");
+  if (!(kb.status === "reviewed" && kb.reviewed_by)) parts.push("Needs review");
   if (kb.policy && kb.policy.url) parts.push(kb.policy.url);
   return parts.join(" · ").replace(/\|/g, "/");
 }

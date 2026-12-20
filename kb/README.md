@@ -8,7 +8,7 @@ One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), record
 - **Paraphrase closely, no opinions, no ratings.**
 - **Unknown beats a guess.** If the policy is silent, write `Not stated in the policy.` That is itself useful: it shows the gap.
 - **Status:** `draft` (written, not yet checked by a person), `incomplete` (the policy could not be read in full; see `gaps`), `reviewed` (a named person checked every statement against its source; `reviewed_by` is required).
-- The panel labels every unreviewed entry "AI draft · not reviewed", and any entry checked more than 12 months ago "Check overdue".
+- The panel labels every unreviewed entry "Needs review" (its tooltip says it was drafted from the vendor's policy and not yet checked by a person), and any entry checked more than 12 months ago "Check overdue".
 
 ## Optional fields
 
