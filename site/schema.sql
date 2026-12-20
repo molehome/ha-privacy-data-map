@@ -11,8 +11,10 @@ CREATE TABLE IF NOT EXISTS reviews (
   status        TEXT NOT NULL CHECK (status IN ('pending', 'confirmed', 'held')),
   token_hash    TEXT,                       -- SHA-256 of the confirmation token, cleared on use
   created_at    INTEGER NOT NULL,
-  confirmed_at  INTEGER
+  confirmed_at  INTEGER,
+  ref           TEXT                        -- github:#<issue> for GitHub reviews
 );
 CREATE INDEX IF NOT EXISTS reviews_token ON reviews (token_hash);
 CREATE INDEX IF NOT EXISTS reviews_entry ON reviews (domain, entry_hash, status);
 CREATE INDEX IF NOT EXISTS reviews_ip ON reviews (ip_hash, created_at);
+CREATE UNIQUE INDEX IF NOT EXISTS reviews_ref ON reviews (ref) WHERE ref IS NOT NULL;

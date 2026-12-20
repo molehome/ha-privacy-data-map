@@ -37,12 +37,26 @@ function clip(text, max) {
   return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
 }
 
+const MEDAL_LABELS = { gold: "★ Gold", silver: "★ Silver", bronze: "★ Bronze", disputed: "Disputed" };
+
+function medalLabel(kb) {
+  return MEDAL_LABELS[kb.medal] || "Needs review";
+}
+
 function kbBadge(kb) {
-  if (kb.status === "reviewed" && kb.reviewed_by) {
-    return kb.overdue ? `<span class="pill kb-warn">Check overdue</span>` : "";
+  const asOf = kb.medal_as_of ? ` Medals as of ${kb.medal_as_of}.` : "";
+  const badges = [];
+  if (kb.medal && MEDAL_LABELS[kb.medal]) {
+    const title = kb.medal === "disputed"
+      ? `A reviewer found a statement the source doesn't support.${asOf}`
+      : `Checked by people against the sources (${kb.medal_points} points).${asOf}`;
+    badges.push(`<span class="pill medal-${esc(kb.medal)}" title="${esc(title)}">${esc(MEDAL_LABELS[kb.medal])}</span>`);
+  } else {
+    badges.push(`<span class="pill kb-draft" title="Drafted from the vendor's own published policy. No person has checked it yet.">Needs review</span>`);
   }
-  if (kb.status === "incomplete") return `<span class="pill kb-warn">Incomplete</span>`;
-  return `<span class="pill kb-draft" title="Drafted from the vendor's own published policy. No person has checked it yet.">Needs review</span>`;
+  if (kb.status === "incomplete") badges.push(`<span class="pill kb-warn">Incomplete</span>`);
+  if (kb.overdue) badges.push(`<span class="pill kb-warn">Check overdue</span>`);
+  return badges.join(" ");
 }
 
 function kbCell(kb) {
@@ -56,7 +70,11 @@ function kbCell(kb) {
       controller.country && controller.country !== "Not stated" ? ` (${esc(controller.country)})` : ""
     }</div>` : ""}
     <div class="small">${esc(where)}</div>
-    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}</div>`;
+    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}${
+      kb.review_url
+        ? ` · <a href="${esc(kb.review_url)}" target="_blank" rel="noopener noreferrer">Review this entry</a>`
+        : ""
+    }</div>`;
 }
 
 function kbText(kb) {
@@ -65,7 +83,7 @@ function kbText(kb) {
   const parts = [kb.vendor];
   if (controller) parts.push(controller.name);
   parts.push(kb.regions ? kb.regions.statement : "Region not stated");
-  if (!(kb.status === "reviewed" && kb.reviewed_by)) parts.push("Needs review");
+  parts.push(medalLabel(kb).replace("★ ", ""));
   if (kb.policy && kb.policy.url) parts.push(kb.policy.url);
   return parts.join(" · ").replace(/\|/g, "/");
 }
@@ -697,6 +715,10 @@ const STYLES = `
   .recipient { min-width: 220px; max-width: 340px; }
   .recipient .small { margin-top: 2px; }
   .recipient a { color: var(--primary-color); }
+  .pill.medal-gold { background: rgba(161, 125, 16, 0.18); color: #6e5400; font-size: 11px; }
+  .pill.medal-silver { background: rgba(108, 122, 139, 0.2); color: var(--primary-text-color); font-size: 11px; }
+  .pill.medal-bronze { background: rgba(154, 91, 40, 0.18); color: #6b3b12; font-size: 11px; }
+  .pill.medal-disputed { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .pill.kb-draft { background: rgba(var(--rgb-warning-color, 255, 166, 0), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .pill.kb-warn { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 12px;

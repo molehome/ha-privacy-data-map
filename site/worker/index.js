@@ -270,6 +270,104 @@ async function confirmReview(request, env) {
   return Response.redirect(`${url.origin}/review/confirmed/`, 303);
 }
 
+// ---------------------------------------------------------------- GitHub reviews
+// A workflow in this repository (.github/workflows/kb-review.yml) posts each review
+// issue here with a GitHub Actions OIDC token. Only that workflow, on main, in
+// this repository, can mint a token these checks accept, so no shared secret exists.
+const GH_ISSUER = "https://token.actions.githubusercontent.com";
+const GH_REPO = "molehome/ha-privacy-data-map";
+const GH_WORKFLOW = `${GH_REPO}/.github/workflows/kb-review.yml@refs/heads/main`;
+const MIN_ACCOUNT_AGE_DAYS = 30;
+
+let jwks = null;
+let jwksAt = 0;
+async function githubKeys(force = false) {
+  if (!jwks || force || Date.now() - jwksAt > 60 * 60 * 1000) {
+    const res = await fetch(`${GH_ISSUER}/.well-known/jwks`, { headers: { "user-agent": "privacydatamap.org" } });
+    if (!res.ok) throw new Error(`jwks ${res.status}`);
+    jwks = (await res.json()).keys;
+    jwksAt = Date.now();
+  }
+  return jwks;
+}
+
+const b64urlDecode = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+export async function verifyGithubToken(token, audience, now = Date.now()) {
+  const parts = String(token).split(".");
+  if (parts.length !== 3) throw new Error("malformed token");
+  const header = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[0])));
+  const claims = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[1])));
+  if (header.alg !== "RS256") throw new Error("unexpected alg");
+  let jwk = (await githubKeys()).find((k) => k.kid === header.kid);
+  if (!jwk) jwk = (await githubKeys(true)).find((k) => k.kid === header.kid);
+  if (!jwk) throw new Error("unknown key");
+  const key = await crypto.subtle.importKey("jwk", { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: "RS256", ext: true },
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(parts[2]), enc.encode(`${parts[0]}.${parts[1]}`));
+  if (!ok) throw new Error("bad signature");
+  const t = Math.floor(now / 1000);
+  if (claims.iss !== GH_ISSUER) throw new Error("issuer");
+  if (claims.aud !== audience) throw new Error("audience");
+  if (!(claims.exp > t) || (claims.nbf && claims.nbf > t + 60)) throw new Error("expired");
+  if (claims.repository !== GH_REPO) throw new Error("repository");
+  if (claims.ref !== "refs/heads/main") throw new Error("ref");
+  if (claims.event_name !== "issues") throw new Error("event");
+  if (claims.job_workflow_ref !== GH_WORKFLOW) throw new Error("workflow");
+  return claims;
+}
+
+async function githubReview(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  try {
+    await verifyGithubToken(auth.replace(/^Bearer\s+/i, ""), env.SITE_ORIGIN);
+  } catch (err) {
+    console.warn("github review rejected:", err.message);
+    return json(401, { error: "Not a token from this repository's review workflow." });
+  }
+  const body = await request.json().catch(() => null);
+  if (!body || !Number.isInteger(body.issue) || !Number.isInteger(body.user_id))
+    return json(400, { status: "rejected", reason: "The workflow sent an incomplete review." });
+  const ref = `github:#${body.issue}`;
+
+  if (body.action === "withdraw") {
+    await env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref).run();
+    return json(200, { status: "withdrawn" });
+  }
+
+  const entries = await kb(env, env.SITE_ORIGIN);
+  const entry = entries[String(body.domain || "").trim()];
+  const reject = async (reason) => {
+    await env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref).run();
+    return json(200, { status: "rejected", reason });
+  };
+  if (!entry) return reject(`There is no entry called \`${String(body.domain || "").slice(0, 60)}\`. Use the integration domain shown on its page.`);
+  if (!body.checked_all || !body.not_author) return reject("Both confirmation boxes need ticking.");
+  const ageDays = (Date.now() - Date.parse(body.account_created_at)) / 86400000;
+  if (!(ageDays >= MIN_ACCOUNT_AGE_DAYS)) return reject(`GitHub accounts need to be at least ${MIN_ACCOUNT_AGE_DAYS} days old to review.`);
+  if (entry.author && entry.author.toLowerCase() === `@${String(body.login).toLowerCase()}`)
+    return reject("Authors can't review their own entry.");
+
+  const reviewer = await hmac(env.PEPPER, `github:${body.user_id}`);
+  const other = await env.DB.prepare(
+    "SELECT ref FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND (ref IS NULL OR ref != ?)",
+  ).bind(body.domain, entry.hash, reviewer, ref).first();
+  if (other) return reject("You've already reviewed this version of the entry.");
+
+  const answers = body.all_match
+    ? Object.fromEntries(entry.statements.map((id) => [id, "yes"]))
+    : { github: "no" };
+  const now = Date.now();
+  await env.DB.prepare(
+    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, created_at, confirmed_at, ref)
+     VALUES (?, ?, ?, 'github', ?, ?, ?, 'confirmed', ?, ?, ?)
+     ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
+       reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, confirmed_at = excluded.confirmed_at`,
+  ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, 2000), now, now, ref).run();
+  const medal = (await medalsData(env))[body.domain];
+  return json(200, { status: body.all_match ? "counted" : "disputed", medal: medal.medal, points: medal.points });
+}
+
 export function medalFor(points, disputed) {
   if (disputed) return "disputed";
   if (points >= 5) return "gold";
@@ -278,9 +376,8 @@ export function medalFor(points, disputed) {
   return "none";
 }
 
-async function medals(request, env) {
-  const url = new URL(request.url);
-  const entries = await kb(env, url.origin);
+async function medalsData(env) {
+  const entries = await kb(env, env.SITE_ORIGIN);
   const { results } = await env.DB.prepare("SELECT domain, entry_hash, source, answers FROM reviews WHERE status = 'confirmed'").all();
   const out = {};
   for (const [domain, entry] of Object.entries(entries)) out[domain] = { points: 0, reviewers: 0, disputed: false };
@@ -297,7 +394,11 @@ async function medals(request, env) {
     o.reviewers += 1;
   }
   for (const o of Object.values(out)) o.medal = medalFor(o.points, o.disputed);
-  return json(200, { generated: new Date().toISOString(), entries: out }, { "cache-control": "public, max-age=60" });
+  return out;
+}
+
+async function medals(_request, env) {
+  return json(200, { generated: new Date().toISOString(), entries: await medalsData(env) }, { "cache-control": "public, max-age=60" });
 }
 
 async function cleanup(env) {
@@ -319,6 +420,10 @@ export default {
       if (url.pathname === "/api/confirm") {
         if (request.method !== "POST") return Response.redirect(`${env.SITE_ORIGIN}/review/expired/`, 303);
         return await confirmReview(request, env);
+      }
+      if (url.pathname === "/api/github-review") {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        return await githubReview(request, env);
       }
       if (url.pathname === "/api/medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });

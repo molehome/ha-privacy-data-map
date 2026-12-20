@@ -1,0 +1,33 @@
+name: Refresh medals
+
+# Copies the review medals from privacydatamap.org into the integration's bundled
+# knowledge base, so the panel shows them without making any network calls.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0
+      - run: python scripts/update_medals.py
+      - run: python scripts/build_kb.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "privacydatamap-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kb/medals.json custom_components/privacy_data_map/kb.json
+          git commit -m "Refresh medals from privacydatamap.org"
+          git push

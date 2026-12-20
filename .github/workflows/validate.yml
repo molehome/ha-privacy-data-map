@@ -50,5 +50,7 @@ jobs:
         run: python scripts/build_kb.py --check
       - name: Site builds from the knowledge base
         run: python site/build.py
+      - name: Site Worker tests
+        run: node --test site/test/*.test.mjs
       - name: Tests
         run: python -m pytest -q

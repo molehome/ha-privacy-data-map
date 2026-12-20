@@ -21,6 +21,9 @@ _LOGGER = logging.getLogger(__name__)
 KB_FILE = Path(__file__).parent / "kb.json"
 DATA_KB = "privacy_data_map_kb"
 OVERDUE_DAYS = 365
+# Links the panel shows; the integration itself never contacts this site.
+SITE = "https://privacydatamap.org"
+MEDALS = ("gold", "silver", "bronze", "disputed")
 
 
 def _read() -> dict[str, dict[str, Any]]:
@@ -30,7 +33,14 @@ def _read() -> dict[str, dict[str, Any]]:
         _LOGGER.warning("Knowledge base could not be read: %s", err)
         return {}
     entries = raw.get("entries")
-    return entries if isinstance(entries, dict) else {}
+    if not isinstance(entries, dict):
+        return {}
+    medals = raw.get("medals") if isinstance(raw.get("medals"), dict) else {}
+    as_of = medals.get("as_of")
+    for domain, medal in (medals.get("entries") or {}).items():
+        if domain in entries and isinstance(medal, dict):
+            entries[domain] = {**entries[domain], "_medal": {**medal, "as_of": as_of}}
+    return entries
 
 
 async def async_get_kb(hass: HomeAssistant) -> dict[str, dict[str, Any]]:
@@ -63,11 +73,18 @@ def summarise(entry: dict[str, Any], today: date | None = None) -> dict[str, Any
     overdue = True
     with contextlib.suppress(TypeError, ValueError):
         overdue = (today - date.fromisoformat(checked)).days > OVERDUE_DAYS
+    medal = entry.get("_medal") or {}
+    domain = entry.get("domain")
     policies = entry.get("policies") or []
     first_policy = policies[0] if policies else {}
     return {
         "vendor": entry.get("vendor"),
         "status": entry.get("status"),
+        "medal": medal.get("medal") if medal.get("medal") in MEDALS else "none",
+        "medal_points": medal.get("points", 0),
+        "medal_as_of": medal.get("as_of"),
+        "entry_url": f"{SITE}/kb/{domain}/" if domain else None,
+        "review_url": f"{SITE}/review/{domain}/" if domain else None,
         "reviewed_by": entry.get("reviewed_by"),
         "last_checked": checked,
         "overdue": overdue,

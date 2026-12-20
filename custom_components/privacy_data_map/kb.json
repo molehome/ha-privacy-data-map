@@ -2130,5 +2130,16 @@
    "vendor": "Microsoft"
   }
  },
+ "medals": {
+  "as_of": "2026-12-20",
+  "entries": {
+   "alexa_devices": {
+    "medal": "bronze",
+    "points": 1,
+    "reviewers": 1
+   }
+  },
+  "source": "https://privacydatamap.org/api/medals"
+ },
  "version": 1
 }

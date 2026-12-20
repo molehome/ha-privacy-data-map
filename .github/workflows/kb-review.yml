@@ -1,0 +1,27 @@
+name: Knowledge-base review
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+
+permissions: {}
+
+concurrency:
+  group: kb-review-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: contains(github.event.issue.labels.*.name, 'kb-review')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write   # proves to privacydatamap.org that this workflow sent the review
+      issues: write     # posts the result on the issue
+    steps:
+      - name: Record the review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o kb_review.py "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/.github/scripts/kb_review.py"
+          python3 kb_review.py

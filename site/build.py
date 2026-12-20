@@ -566,7 +566,11 @@ reviews by an entry's own author, are worth nothing.</p>
   <li>Bursts of reviews from one network are held for a person to look at.</li>
 </ul>
 <h2>Review on GitHub</h2>
-<p>If you have a GitHub account, <a href="{REPO}/issues/new?template=kb_review.yml">open a review there</a>. It counts double.</p>
+<p>If you have a GitHub account, <a href="{REPO}/issues/new?template=kb_review.yml">open a review there</a>. It counts double.
+It's recorded automatically within a minute or two, and the result is posted on your issue.
+Accounts need to be at least 30 days old. Closing your issue as "not planned" withdraws the review.</p>
+<p>Medals also appear in the Home Assistant panel. The integration never contacts this site; a snapshot of the
+medals is copied into it each week.</p>
 """
 
 CREDITS = f"""
@@ -704,6 +708,7 @@ def main() -> None:
                     "name": x["name"],
                     "hash": x["_hash"],
                     "statements": [s["id"] for s in x["_statements"]],
+                    "author": x.get("checked_by", ""),
                 }
                 for x in entries
             },

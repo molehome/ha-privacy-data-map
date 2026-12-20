@@ -33,7 +33,9 @@ def _entries() -> dict[str, dict]:
 def test_bundle_matches_yaml() -> None:
     """kb.json is rebuilt whenever kb/*.yaml changes, and every entry passes the schema."""
     build = _build_module()
-    assert kb.KB_FILE.read_text() == build.render(build.load_entries())
+    assert kb.KB_FILE.read_text() == build.render(
+        build.load_entries(), build.load_medals()
+    )
 
 
 def test_every_source_is_https() -> None:
@@ -109,3 +111,30 @@ async def test_overkiz_local_api_stays_local(hass: HomeAssistant, home) -> None:
     assert overkiz.connection == "local"
     assert overkiz.note is None
     assert overkiz.evidence == "declared"
+
+
+def test_medals_from_the_bundled_snapshot(tmp_path, monkeypatch) -> None:
+    """The snapshot's medals reach the panel, with links to the site."""
+    data = {
+        "version": 1,
+        "entries": {"hive": {**_entries()["hive"]}},
+        "medals": {
+            "as_of": "2026-12-20",
+            "entries": {"hive": {"medal": "silver", "points": 3, "reviewers": 2}},
+        },
+    }
+    path = tmp_path / "kb.json"
+    path.write_text(json.dumps(data))
+    monkeypatch.setattr(kb, "KB_FILE", path)
+    summary = kb.summarise(kb._read()["hive"])
+    assert summary["medal"] == "silver"
+    assert summary["medal_points"] == 3
+    assert summary["medal_as_of"] == "2026-12-20"
+    assert summary["review_url"] == "https://privacydatamap.org/review/hive/"
+    assert summary["entry_url"] == "https://privacydatamap.org/kb/hive/"
+
+
+def test_unknown_or_missing_medal_is_needs_review() -> None:
+    entry = _entries()["hive"]
+    assert kb.summarise(entry)["medal"] == "none"
+    assert kb.summarise({**entry, "_medal": {"medal": "platinum"}})["medal"] == "none"

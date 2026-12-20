@@ -41,11 +41,22 @@ def load_entries() -> dict[str, dict]:
     return entries
 
 
-def render(entries: dict[str, dict]) -> str:
+MEDALS = KB_DIR / "medals.json"
+
+
+def load_medals() -> dict:
+    """Snapshot of review medals from privacydatamap.org (see scripts/update_medals.py)."""
+    if not MEDALS.exists():
+        return {"as_of": None, "entries": {}}
+    return json.loads(MEDALS.read_text())
+
+
+def render(entries: dict[str, dict], medals: dict | None = None) -> str:
     """Serialise deterministically."""
+    medals = medals or {"as_of": None, "entries": {}}
     return (
         json.dumps(
-            {"version": 1, "entries": entries},
+            {"version": 1, "entries": entries, "medals": medals},
             indent=1,
             sort_keys=True,
             ensure_ascii=False,
@@ -58,7 +69,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    text = render(load_entries())
+    text = render(load_entries(), load_medals())
     if args.check:
         if not OUT.exists() or OUT.read_text() != text:
             print(
