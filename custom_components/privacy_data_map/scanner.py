@@ -31,7 +31,8 @@ from .const import (
     CONNECTION_LOCAL,
     CONNECTION_UNKNOWN,
     DOMAIN,
-    EVIDENCE_OBSERVED,
+    EVIDENCE_DECLARED,
+    EVIDENCE_SETUP,
     EVIDENCE_UNKNOWN,
 )
 
@@ -199,12 +200,14 @@ async def async_scan(hass: HomeAssistant) -> Report:
             connection = CONNECTION_LOCAL
             note = HARDWARE_NOTE
         entry_kb = knowledge.get(domain)
+        from_setup = False
         if entry_kb and connection != CONNECTION_CLOUD:
             override = kb_module.connection_override(
                 entry_kb, config_entries_by_domain[domain]
             )
             if override:
                 connection, note = CONNECTION_CLOUD, override
+                from_setup = True
         records.append(
             IntegrationRecord(
                 domain=domain,
@@ -218,7 +221,9 @@ async def async_scan(hass: HomeAssistant) -> Report:
                 evidence=(
                     EVIDENCE_UNKNOWN
                     if connection == CONNECTION_UNKNOWN
-                    else EVIDENCE_OBSERVED
+                    else EVIDENCE_SETUP
+                    if from_setup
+                    else EVIDENCE_DECLARED
                 ),
                 leaves_home=(
                     None
@@ -261,8 +266,10 @@ def _apply_opt_ins(hass: HomeAssistant, records: list[IntegrationRecord]) -> Non
             if sharing is False:
                 record.leaves_home = False
                 record.note = "Sharing is turned off"
+                record.evidence = EVIDENCE_SETUP
             elif sharing:
                 record.note = "Sharing is turned on"
+                record.evidence = EVIDENCE_SETUP
 
 
 def _record_sort_key(record: IntegrationRecord) -> tuple[int, str]:

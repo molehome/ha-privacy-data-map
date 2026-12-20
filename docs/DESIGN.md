@@ -42,7 +42,7 @@ Sensors: `sensor.privacy_cloud_integrations`, `sensor.privacy_unknown_integratio
 
 | Layer | Label shown | Source | Covers |
 | --- | --- | --- | --- |
-| Introspection | Observed | Config entries, integration manifests, entity registry | Local vs cloud, core vs custom, data categories, exposures |
+| Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
 | Knowledge base | Vendor states | Bundled YAML per domain, each claim linked and dated | Recipient, regions, sub-processors, retention |
 | Observation (optional) | Observed | DNS logs (Pi-hole, AdGuard Home, TelltaleDNS) filtered to the HA host | Actual destinations; undeclared flows |
 

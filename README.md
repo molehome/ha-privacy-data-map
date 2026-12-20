@@ -57,13 +57,16 @@ automation:
 
 ## How each fact is known
 
-Every field carries one of three labels. Nothing is guessed.
+Each integration's connection carries one of these labels. Nothing is guessed.
 
 | Label | Meaning |
 | --- | --- |
-| Observed | Read from your own Home Assistant setup (or, optionally, your DNS logs) |
-| Vendor states | Taken from the vendor's published privacy policy, linked and dated, in the bundled knowledge base |
-| Unknown | No knowledge-base entry yet. [Contribute one](kb/README.md) |
+| Declared | The integration's own manifest says how it connects. Nothing has watched your network |
+| From your setup | Your configuration decides it, for example Overkiz set to the cloud API, or analytics sharing turned on |
+| Unknown | The integration does not say how it connects |
+| Observed | Reserved for traffic seen in your DNS logs (planned) |
+
+What a vendor says happens to the data comes from the bundled knowledge base: each statement is linked to the vendor's own policy and dated, and unreviewed entries are labelled "AI draft". [Contribute an entry](kb/README.md).
 
 ## Design principles
 

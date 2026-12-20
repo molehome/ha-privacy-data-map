@@ -38,3 +38,11 @@ async def test_custom_hardware_stays_unknown(hass: HomeAssistant, home) -> None:
     record = next(i for i in report.integrations if i.domain == "custom_board")
     assert record.connection == "unknown"
     assert record.note is None
+
+
+async def test_declared_connections_say_so(hass: HomeAssistant, home) -> None:
+    """A manifest's own claim is labelled declared, never observed."""
+    report = await async_scan(hass)
+    hive = next(i for i in report.integrations if i.domain == "hive")
+    assert hive.evidence == "declared"
+    assert all(i.evidence != "observed" for i in report.integrations)

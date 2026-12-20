@@ -97,6 +97,7 @@ async def test_overkiz_cloud_api_counts_as_cloud(hass: HomeAssistant, home) -> N
     assert overkiz.connection == "cloud"
     assert overkiz.leaves_home is True
     assert overkiz.note
+    assert overkiz.evidence == "setup"
     assert report.flows.get("integration:overkiz")
 
 
@@ -107,3 +108,4 @@ async def test_overkiz_local_api_stays_local(hass: HomeAssistant, home) -> None:
     overkiz = next(i for i in report.integrations if i.domain == "overkiz")
     assert overkiz.connection == "local"
     assert overkiz.note is None
+    assert overkiz.evidence == "declared"

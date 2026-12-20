@@ -31,6 +31,11 @@ CONNECTION_LOCAL: Final = "local"
 CONNECTION_CALCULATED: Final = "calculated"
 CONNECTION_UNKNOWN: Final = "unknown"
 
-# Evidence labels shown with each fact.
+# How each connection is known.
+# declared: the integration's own manifest says how it connects.
+# setup: your configuration changes that answer (cloud API chosen, sharing on).
+# observed: reserved for traffic actually seen in DNS logs (Phase 3).
+EVIDENCE_DECLARED: Final = "declared"
+EVIDENCE_SETUP: Final = "setup"
 EVIDENCE_OBSERVED: Final = "observed"
 EVIDENCE_UNKNOWN: Final = "unknown"

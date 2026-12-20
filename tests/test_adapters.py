@@ -160,6 +160,7 @@ async def test_analytics_opt_out(hass: HomeAssistant, loaded: MockConfigEntry) -
     record = next(i for i in report.integrations if i.domain == "analytics")
     assert record.connection == "cloud"
     assert record.leaves_home is False
+    assert record.evidence == "setup"
     assert "analytics" not in [i.domain for i in report.cloud_integrations]
     assert "integration:analytics" not in report.flows
 

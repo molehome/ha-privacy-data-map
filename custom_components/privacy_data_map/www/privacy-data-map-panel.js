@@ -10,8 +10,17 @@ const CONNECTION_LABELS = {
 };
 
 const EVIDENCE_LABELS = {
+  declared: "Declared",
+  setup: "From your setup",
   observed: "Observed",
   unknown: "Unknown",
+};
+
+const EVIDENCE_HELP = {
+  declared: "The integration's own manifest says how it connects. Nothing has watched your network.",
+  setup: "Your configuration decides this, for example the cloud API is selected or sharing is turned on.",
+  observed: "Seen in your DNS logs.",
+  unknown: "The integration does not say how it connects.",
 };
 
 function esc(value) {
@@ -320,7 +329,7 @@ class PrivacyDataMapPanel extends HTMLElement {
                 i.kb ? `<div class="small">Vendor: ${esc(i.kb.vendor)}</div>` : ""
               }`
         }</td>
-        <td><span class="pill ev-${esc(i.evidence)}">${esc(
+        <td><span class="pill ev-${esc(i.evidence)}" title="${esc(EVIDENCE_HELP[i.evidence] || "")}">${esc(
           EVIDENCE_LABELS[i.evidence] || i.evidence
         )}</span></td>
         <td class="num">${i.entity_count}</td>
@@ -683,6 +692,7 @@ const STYLES = `
     background: var(--secondary-background-color); color: var(--primary-text-color); }
   .pill.cloud { background: rgba(239,108,0,.16); }
   .pill.local, .pill.ev-observed { background: rgba(46,125,50,.16); }
+  .pill.ev-setup { background: rgba(2,119,189,.14); }
   .pill.unknown, .pill.ev-unknown { background: rgba(183,28,28,.14); }
   .recipient { min-width: 220px; max-width: 340px; }
   .recipient .small { margin-top: 2px; }
