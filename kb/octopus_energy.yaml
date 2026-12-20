@@ -1,0 +1,50 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: octopus_energy
+name: Octopus Energy (custom integration)
+vendor: Octopus Energy
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Octopus Energy privacy policy
+  url: https://octopus.energy/privacy/
+  version: Version 14, last updated 29 October 2026
+controllers:
+- name: Octopus Energy Group Limited and some subsidiaries, including Octopus Energy Limited
+  country: GB
+  role: controller
+  source: https://octopus.energy/privacy/
+categories:
+- energy
+- location
+stated_data:
+  statement: 'Smart meter consumption, half-hourly data on smart tariffs; for Intelligent Octopus: vehicle location,
+    power consumption and operating preferences; EV make, model and registration on EV tariffs.'
+  source: https://octopus.energy/privacy/
+recipients:
+  statement: Engineers and subcontractors, payment providers, credit reference and fraud prevention agencies, network
+    operators. Data processors for customer data are not named.
+  source: https://octopus.energy/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://octopus.energy/privacy/
+transfers:
+  statement: May store personal information outside the home country, relying on adequacy decisions or specific
+    contractual protections. No countries named.
+  source: https://octopus.energy/privacy/
+retention:
+- data: General
+  period: As long as necessary for the purposes
+  source: https://octopus.energy/privacy/
+- data: Unsuccessful switch applications
+  period: Up to 2 years
+  source: https://octopus.energy/privacy/
+- data: Anonymised data
+  period: May be used indefinitely
+  source: https://octopus.energy/privacy/
+- data: Smart meter and device data
+  period: Not stated in the policy.
+  source: https://octopus.energy/privacy/
+notes:
+- Custom integration (BottlecapDave/HomeAssistant-OctopusEnergy); the data flow is to Octopus's own API.

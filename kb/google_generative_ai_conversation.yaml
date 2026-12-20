@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: google_generative_ai_conversation
+name: Google Gemini
+vendor: Google
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Gemini API Additional Terms of Service
+  url: https://ai.google.dev/gemini-api/terms
+  version: Effective 23 March 2026; updated 28 April 2026
+controllers: []
+categories: []
+stated_data:
+  statement: 'Sent by the integration: prompts and responses; with Assist control on, the names and states of entities
+    exposed to Assist.'
+  source: https://www.home-assistant.io/integrations/google_generative_ai_conversation/
+recipients:
+  statement: Not stated in the policy.
+  source: https://ai.google.dev/gemini-api/terms
+regions:
+  statement: Not stated in the policy.
+  source: https://ai.google.dev/gemini-api/terms
+transfers:
+  statement: Not stated in the policy.
+  source: https://ai.google.dev/gemini-api/terms
+retention:
+- data: Paid services
+  period: Logged for a limited period to detect policy violations (no number given)
+  source: https://ai.google.dev/gemini-api/terms
+- data: Grounding with Google Search
+  period: 30 days
+  source: https://ai.google.dev/gemini-api/terms
+training:
+  statement: 'Paid: prompts and responses not used to improve products. Unpaid: used to improve products and may
+    be read by human reviewers. Apps made available to UK/EEA/Swiss users must use paid services.'
+  source: https://ai.google.dev/gemini-api/terms
+notes:
+- Whether data trains Google's models depends on whether the API key is on a paid billing account.

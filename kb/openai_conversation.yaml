@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: openai_conversation
+name: OpenAI
+vendor: OpenAI
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Data controls in the OpenAI platform
+  url: https://developers.openai.com/api/docs/guides/your-data
+  version: Not dated
+controllers: []
+categories: []
+stated_data:
+  statement: 'Sent by the integration: prompts and responses; with Assist control on, the names and states of entities
+    exposed to Assist.'
+  source: https://www.home-assistant.io/integrations/openai_conversation/
+recipients:
+  statement: Not stated in the policy.
+  source: https://developers.openai.com/api/docs/guides/your-data
+regions:
+  statement: Not stated in the policy.
+  source: https://developers.openai.com/api/docs/guides/your-data
+transfers:
+  statement: Not stated in the policy.
+  source: https://developers.openai.com/api/docs/guides/your-data
+retention:
+- data: Abuse monitoring logs
+  period: Up to 30 days by default; zero data retention available with OpenAI's approval
+  source: https://developers.openai.com/api/docs/guides/your-data
+- data: Responses API application state
+  period: 30 days by default, or when store=true
+  source: https://developers.openai.com/api/docs/guides/your-data
+training:
+  statement: Data sent to the API has not been used to train models since 1 March 2023 unless the customer opts
+    in.
+  source: https://developers.openai.com/api/docs/guides/your-data
+gaps:
+- Controller entity for UK users not captured.

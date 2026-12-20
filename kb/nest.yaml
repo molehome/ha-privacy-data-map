@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: nest
+name: Google Nest
+vendor: Google
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Google Privacy Policy (UK)
+  url: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  version: Effective 10 December 2026
+- title: Google Home & Nest Privacy Hub
+  url: https://support.google.com/googlenest/answer/9415830
+  version: Not checked
+controllers:
+- name: Google LLC (UK users)
+  country: US
+  role: controller
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+- name: Google Ireland Limited (EEA and Swiss users)
+  country: IE
+  role: controller
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+categories:
+- occupancy
+- images
+- audio
+- energy
+stated_data:
+  statement: Sensor data (motion, light, temperature, humidity, CO and smoke), heating usage and device state, audio
+    and video from cameras and microphones.
+  source: https://support.google.com/googlenest/answer/9415830
+recipients:
+  statement: Video, audio and home sensor readings are kept separate from advertising and not used for ad personalisation.
+  source: https://support.google.com/googlenest/answer/9849262
+regions:
+  statement: May be processed on servers outside the user's country.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+transfers:
+  statement: Says it complies with certain legal frameworks on data transfer, listed on a separate page.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+retention:
+- data: General
+  period: Depends on data type and settings; some deleted automatically, some kept until account deletion
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk

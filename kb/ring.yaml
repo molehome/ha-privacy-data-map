@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ring
+name: Ring
+vendor: Ring (Amazon)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Ring Privacy Notice (EU)
+  url: https://ring.com/eu/en/privacy-notice
+  version: Updated 03.04.2026
+controllers:
+- name: Ring LLC
+  country: US
+  role: controller for account data; processor for your recordings
+  source: https://ring.com/eu/en/privacy-notice
+- name: Ring of Security B.V.
+  country: NL
+  role: EU representative
+  source: https://ring.com/eu/en/privacy-notice
+categories:
+- images
+- audio
+- occupancy
+- location
+stated_data:
+  statement: Video and audio recordings and live streams, images, motion and other sensor events; device geolocation
+    only with consent.
+  source: https://ring.com/eu/en/privacy-notice
+recipients:
+  statement: Affiliates, service providers, business partners; disclosures required by law or legal process.
+  source: https://ring.com/eu/en/privacy-notice
+regions:
+  statement: Not stated in the policy.
+  source: https://ring.com/eu/en/privacy-notice
+transfers:
+  statement: To the US and elsewhere; adequacy decisions, standard contractual clauses and the EU-US, UK Extension
+    and Swiss-US Data Privacy Frameworks.
+  source: https://ring.com/eu/en/privacy-notice
+retention:
+- data: Cloud video recordings
+  period: For the subscription's storage period; deletion may take up to 72 hours
+  source: https://ring.com/eu/en/privacy-notice
+notes:
+- For recordings the user is the controller and Ring acts as processor.

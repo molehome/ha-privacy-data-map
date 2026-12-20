@@ -1,0 +1,33 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: netatmo
+name: Netatmo
+vendor: Netatmo (Legrand)
+status: incomplete
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Netatmo privacy policy
+  url: https://www.netatmo.com/en-gb/company
+  version: Not found
+controllers: []
+categories:
+- occupancy
+- images
+- audio
+stated_data:
+  statement: Not read.
+  source: https://www.netatmo.com/en-gb/company
+recipients:
+  statement: Not read.
+  source: https://www.netatmo.com/en-gb/company
+regions:
+  statement: Not read.
+  source: https://www.netatmo.com/en-gb/company
+transfers:
+  statement: Not read.
+  source: https://www.netatmo.com/en-gb/company
+retention: []
+gaps:
+- Netatmo's own privacy policy could not be located; only third-party summaries were found, which do not meet the
+  source rule.

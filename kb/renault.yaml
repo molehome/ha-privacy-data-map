@@ -1,0 +1,47 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: renault
+name: Renault (My Renault)
+vendor: Renault
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Renault connected services data (UK)
+  url: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  version: Not dated
+controllers:
+- name: Not named on the connected-services page (refers to the Group Privacy Policy)
+  country: Not stated
+  role: controller
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+categories:
+- location
+- energy
+stated_data:
+  statement: VIN, range, battery level, connection status and charging history (time, duration, start/end %, kWh);
+    total mileage and tyre pressure; vehicle geolocation at the end of each trip.
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+recipients:
+  statement: For connected navigation, partners Google and TomTom receive a technical identifier, not the VIN. Processors
+    are not listed.
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+retention:
+- data: Vehicle usage data
+  period: 90 days
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Find my car position
+  period: Until a new position is recorded
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Find my car usage logs
+  period: 6 months
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: VIN-to-account link
+  period: Until the vehicle is removed or paired to another account
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html

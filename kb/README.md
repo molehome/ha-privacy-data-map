@@ -1,20 +1,31 @@
 # Knowledge base
 
-One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), describing what the vendor says happens to data sent to its service. It is bundled into each release; the integration never fetches it.
+One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), recording what the vendor itself says happens to data sent to its service. It is bundled into each release as `custom_components/privacy_data_map/kb.json`; the integration never fetches anything.
 
 ## Rules
 
-- **Every claim has a source**: a link to the vendor's own published policy or documentation, and the date it was checked.
-- **Quote or closely paraphrase.** No ratings, no opinions.
-- **Unknown beats a guess.** Leave a field out rather than infer it.
-- Entries older than 12 months are shown as "check overdue".
-- AI-drafted entries are welcome but need a named human reviewer before merge.
+- **Every statement has a source**: an https link to the vendor's own published policy or documentation. The only exception is a "Sent by the integration" line, which cites the Home Assistant integration docs.
+- **Paraphrase closely, no opinions, no ratings.**
+- **Unknown beats a guess.** If the policy is silent, write `Not stated in the policy.` That is itself useful: it shows the gap.
+- **Status:** `draft` (written, not yet checked by a person), `incomplete` (the policy could not be read in full; see `gaps`), `reviewed` (a named person checked every statement against its source; `reviewed_by` is required).
+- The panel labels every unreviewed entry "AI draft · not reviewed", and any entry checked more than 12 months ago "Check overdue".
 
-## Adding an entry
+## Optional fields
 
-1. Copy [`_template.yaml`](_template.yaml) to `kb/<domain>.yaml`.
-2. Fill in only what the vendor publishes, with a source for each claim.
-3. Open a pull request. CI checks it against [`schema.json`](schema.json).
+| Field | Use |
+| --- | --- |
+| `training` | Whether inputs are used to train models (AI services). |
+| `user_controls` | Settings the user can change, such as auto-delete. |
+| `connection_override` | When the manifest's `iot_class` is wrong for some setups. `cloud_when_entry_data` lists config entry keys and values that mean data goes to the vendor's cloud (example: Overkiz with `api_type: cloud`). |
+| `notes` | Context a reader needs, such as "custom integration" or "uses an unofficial API". |
+| `gaps` | What could not be checked, and why. |
+
+## Adding or changing an entry
+
+1. Copy [`_template.yaml`](_template.yaml) to `kb/<domain>.yaml` (the file name must match `domain`).
+2. Fill in only what the vendor publishes, with a source for each statement.
+3. Run `python scripts/build_kb.py` to validate against [`schema.json`](schema.json) and rebuild `kb.json`.
+4. Open a pull request. CI fails if `kb.json` is out of date or an entry breaks the schema.
 
 ## Licence
 

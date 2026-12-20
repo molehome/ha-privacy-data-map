@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: met
+name: Meteorologisk institutt (Met.no)
+vendor: Norwegian Meteorological Institute
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: MET Weather API Terms of Service
+  url: https://docs.api.met.no/doc/TermsOfService
+  version: Last revised 5 November 2026
+- title: MET Norway privacy policy
+  url: https://www.met.no/en/About-us/privacy
+  version: 26 November 2025
+controllers:
+- name: Norwegian Meteorological Institute (MET Norway)
+  country: 'NO'
+  role: controller
+  source: https://www.met.no/en/About-us/privacy
+categories:
+- location
+stated_data:
+  statement: Requests carry the home's coordinates; when called directly, the caller's IP address is stored in logs
+    along with coordinates used in requests.
+  source: https://docs.api.met.no/doc/TermsOfService
+recipients:
+  statement: Not stated in the policy.
+  source: https://docs.api.met.no/doc/TermsOfService
+regions:
+  statement: api.met.no access logs are stored in MET's own data centre in Oslo, Norway.
+  source: https://api.met.no/doc/TermsOfService
+transfers:
+  statement: None stated; logs stay in Oslo.
+  source: https://api.met.no/doc/TermsOfService
+retention:
+- data: Access logs
+  period: Not stated for api.met.no; MET's privacy policy keeps IP addresses up to 90 days for its no-login weather
+    websites
+  source: https://www.met.no/en/About-us/privacy
+notes:
+- MET recommends a proxy because IP addresses plus coordinates are personal data.
+- 'Public-sector service with no account: the only personal data is the request itself.'

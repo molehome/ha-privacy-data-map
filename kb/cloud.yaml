@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: cloud
+name: Home Assistant Link (formerly Home Assistant Cloud)
+vendor: Nabu Casa
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Nabu Casa Privacy Policy
+  url: https://www.nabucasa.com/privacy_policy
+  version: 'Change log: 2018-09-16, 2020-05-28'
+- title: Nabu Casa privacy page
+  url: https://nabucasa.com/privacy/
+  version: Not dated
+controllers:
+- name: Nabu Casa, Inc.
+  country: US
+  role: controller
+  source: https://www.nabucasa.com/privacy_policy
+categories:
+- audio
+stated_data:
+  statement: The policy covers account, transaction and website data only; it does not address remote access traffic,
+    backups, voice or Alexa/Google.
+  source: https://www.nabucasa.com/privacy_policy
+recipients:
+  statement: Speech-to-text and text-to-speech are provided by Microsoft Azure Cognitive Services; Nabu Casa says
+    it does not proxy these requests or have access to audio or text.
+  source: https://nabucasa.com/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.nabucasa.com/privacy_policy
+transfers:
+  statement: Some recipients may be outside your home country.
+  source: https://www.nabucasa.com/privacy_policy
+retention:
+- data: General
+  period: Only stored when required for the ongoing operation of a service
+  source: https://www.nabucasa.com/privacy_policy
+notes:
+- Renamed Home Assistant Link in October 2026; the integration domain is still 'cloud'.
+gaps:
+- The policy predates remote access encryption claims, cloud backups and Assist; current practice is only described
+  on marketing pages.

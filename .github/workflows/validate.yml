@@ -46,5 +46,7 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+      - name: Knowledge base bundle is current
+        run: python scripts/build_kb.py --check
       - name: Tests
         run: python -m pytest -q

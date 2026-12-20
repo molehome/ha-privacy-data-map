@@ -1,0 +1,54 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: kia_uvo
+name: Kia Connect (custom integration)
+vendor: Kia
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Kia Connect Privacy Notice (Great Britain)
+  url: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  version: Last updated 15 July 2024
+controllers:
+- name: Kia Connect GmbH
+  country: DE
+  role: controller
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+- name: Kia Corporation
+  country: KR
+  role: joint controller (cyber security)
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+- name: Kia Europe GmbH
+  country: DE
+  role: joint controller (OTA updates)
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+categories:
+- location
+- energy
+stated_data:
+  statement: GPS location for remote services and Find my Car; charging and state of charge; trip distance, speed
+    and driving time.
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+recipients:
+  statement: Named processors include Hyundai AutoEver Europe, Salesforce, AWS EMEA, Hyundai AutoEver Corp. (Seoul),
+    Cerence, TomTom, HERE; Vodafone as independent controller; Google Ireland for Firebase Crashlytics.
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+regions:
+  statement: Salesforce and AWS servers are in the EU/EEA; no general statement for all data.
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+transfers:
+  statement: South Korea (adequacy decision); USA under the EU-US Data Privacy Framework or SCCs; some Cerence sub-processors
+    may be outside the EU/EEA.
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+retention:
+- data: General
+  period: No longer than necessary for the purposes
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+- data: Firebase crash data
+  period: Deleted within 90 days
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+notes:
+- Custom integration (Hyundai/Kia Connect); a newer Kia Connect notice (May 2026) exists and should be compared.
+gaps:
+- The end of section 16 (Data Retention) was cut off when read; specific periods may follow.

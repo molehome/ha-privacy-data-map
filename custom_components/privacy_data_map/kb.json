@@ -1,0 +1,1467 @@
+{
+ "entries": {
+  "alexa_media": {
+   "categories": [
+    "audio",
+    "media",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "LU/GB",
+     "name": "Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital UK Limited",
+     "role": "controller",
+     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ"
+    }
+   ],
+   "domain": "alexa_media",
+   "last_checked": "2026-12-20",
+   "name": "Alexa Media Player (custom integration)",
+   "notes": [
+    "Unofficial integration using the Alexa app's API; Amazon does not document this use.",
+    "amazon.co.uk help pages block automated reading; sources are the same pages on Amazon's own help mirror."
+   ],
+   "policies": [
+    {
+     "title": "Amazon.co.uk Privacy Notice",
+     "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+     "version": "Last updated 1 August 2024"
+    },
+    {
+     "title": "Alexa, Echo Devices and Your Privacy",
+     "url": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "statement": "Amazon.com, Inc. and subsidiaries it controls, as described in the notice."
+   },
+   "regions": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Voice recordings",
+     "period": "User choice: delete automatically after 3 or 18 months, or don't save recordings at all",
+     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
+    "statement": "Alexa voice recordings and transcripts, device and service interactions."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "statement": "Outside the UK/EEA under adequacy decisions or standard contractual clauses; Amazon.com, Inc. and certain US affiliates participate in the EU-US Data Privacy Framework."
+   },
+   "user_controls": [
+    {
+     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
+     "statement": "Review and delete voice history; choose automatic deletion after 3 or 18 months."
+    }
+   ],
+   "vendor": "Amazon"
+  },
+  "anthropic": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Anthropic (entity not stated in the article)",
+     "role": "processor for API customers",
+     "source": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    }
+   ],
+   "domain": "anthropic",
+   "last_checked": "2026-12-20",
+   "name": "Anthropic (Claude)",
+   "notes": [
+    "The integration uses your own API key, so commercial (API) terms apply, not consumer Claude terms."
+   ],
+   "policies": [
+    {
+     "title": "How long do you store my organization's data? (commercial products and API)",
+     "url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+     "version": "Dated 1 July 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "API inputs and outputs",
+     "period": "Deleted within 30 days, unless longer retention is agreed, needed to enforce the Usage Policy (flagged content up to 2 years), or required by law",
+     "source": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    },
+    {
+     "data": "Feedback submissions",
+     "period": "5 years",
+     "source": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/anthropic/",
+    "statement": "Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed to Assist."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+    "statement": "The 2025 consumer-terms changes (including training on chats) do not apply to services under the Commercial Terms, which include the API."
+   },
+   "transfers": {
+    "source": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Anthropic"
+  },
+  "bmw_connected_drive": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "BMW (UK) Limited",
+     "role": "controller (websites, My BMW accounts, ConnectedDrive)",
+     "source": "https://www.bmw.co.uk/global/privacy-policy"
+    },
+    {
+     "country": "DE",
+     "name": "Bayerische Motoren Werke AG",
+     "role": "controller for My BMW app; joint controller for technical provision of Connected Services",
+     "source": "https://www.bmw.co.uk/global/privacy-policy"
+    }
+   ],
+   "domain": "bmw_connected_drive",
+   "last_checked": "2026-12-20",
+   "name": "BMW Connected Drive / CarData",
+   "notes": [
+    "Applies equally to CarData-based custom integrations; the data flow is to BMW's backend either way."
+   ],
+   "policies": [
+    {
+     "title": "BMW UK privacy policy",
+     "url": "https://www.bmw.co.uk/global/privacy-policy",
+     "version": "Not dated"
+    },
+    {
+     "title": "BMW CarData data protection information",
+     "url": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+     "version": "August 2021"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "BMW; third parties the customer authorises via CarData (examples: insurers, independent workshops)."
+   },
+   "regions": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "CarData",
+     "period": "Not stated in the policy.",
+     "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "Telematics data from ConnectedDrive (examples given: mileage, check-control messages; full list in the My BMW telematics catalogue)."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
+    "statement": "Only that the national sales company transfers data to BMW."
+   },
+   "vendor": "BMW"
+  },
+  "cloud": {
+   "categories": [
+    "audio"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Nabu Casa, Inc.",
+     "role": "controller",
+     "source": "https://www.nabucasa.com/privacy_policy"
+    }
+   ],
+   "domain": "cloud",
+   "gaps": [
+    "The policy predates remote access encryption claims, cloud backups and Assist; current practice is only described on marketing pages."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Home Assistant Link (formerly Home Assistant Cloud)",
+   "notes": [
+    "Renamed Home Assistant Link in October 2026; the integration domain is still 'cloud'."
+   ],
+   "policies": [
+    {
+     "title": "Nabu Casa Privacy Policy",
+     "url": "https://www.nabucasa.com/privacy_policy",
+     "version": "Change log: 2018-09-16, 2020-05-28"
+    },
+    {
+     "title": "Nabu Casa privacy page",
+     "url": "https://nabucasa.com/privacy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://nabucasa.com/privacy/",
+    "statement": "Speech-to-text and text-to-speech are provided by Microsoft Azure Cognitive Services; Nabu Casa says it does not proxy these requests or have access to audio or text."
+   },
+   "regions": {
+    "source": "https://www.nabucasa.com/privacy_policy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Only stored when required for the ongoing operation of a service",
+     "source": "https://www.nabucasa.com/privacy_policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.nabucasa.com/privacy_policy",
+    "statement": "The policy covers account, transaction and website data only; it does not address remote access traffic, backups, voice or Alexa/Google."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.nabucasa.com/privacy_policy",
+    "statement": "Some recipients may be outside your home country."
+   },
+   "vendor": "Nabu Casa"
+  },
+  "ecobee": {
+   "categories": [
+    "occupancy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CA",
+     "name": "ecobee Technologies ULC and ecobee Ltd.",
+     "role": "controller",
+     "source": "https://www.ecobee.com/legal/"
+    }
+   ],
+   "domain": "ecobee",
+   "gaps": [
+    "The Privacy Notice's collection, transfer and retention sections were not fully captured."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "ecobee",
+   "policies": [
+    {
+     "title": "ecobee Privacy Notice & Legal",
+     "url": "https://www.ecobee.com/legal/",
+     "version": "Privacy Notice effective 27 November 2024"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.ecobee.com/legal/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.ecobee.com/legal/",
+    "statement": "Services may be run from the United States, Canada or other jurisdictions."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "As long as reasonably necessary",
+     "source": "https://www.ecobee.com/legal/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.ecobee.com/legal/",
+    "statement": "Sensor readings and usage history; location with consent for location-enabled services."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.ecobee.com/legal/",
+    "statement": "Safeguards where required by law."
+   },
+   "vendor": "ecobee (Generac)"
+  },
+  "google_generative_ai_conversation": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "google_generative_ai_conversation",
+   "last_checked": "2026-12-20",
+   "name": "Google Gemini",
+   "notes": [
+    "Whether data trains Google's models depends on whether the API key is on a paid billing account."
+   ],
+   "policies": [
+    {
+     "title": "Gemini API Additional Terms of Service",
+     "url": "https://ai.google.dev/gemini-api/terms",
+     "version": "Effective 23 March 2026; updated 28 April 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://ai.google.dev/gemini-api/terms",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://ai.google.dev/gemini-api/terms",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Paid services",
+     "period": "Logged for a limited period to detect policy violations (no number given)",
+     "source": "https://ai.google.dev/gemini-api/terms"
+    },
+    {
+     "data": "Grounding with Google Search",
+     "period": "30 days",
+     "source": "https://ai.google.dev/gemini-api/terms"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/google_generative_ai_conversation/",
+    "statement": "Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed to Assist."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://ai.google.dev/gemini-api/terms",
+    "statement": "Paid: prompts and responses not used to improve products. Unpaid: used to improve products and may be read by human reviewers. Apps made available to UK/EEA/Swiss users must use paid services."
+   },
+   "transfers": {
+    "source": "https://ai.google.dev/gemini-api/terms",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Google"
+  },
+  "google_translate": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Google LLC (UK users)",
+     "role": "controller",
+     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
+    }
+   ],
+   "domain": "google_translate",
+   "last_checked": "2026-12-20",
+   "name": "Google Translate text-to-speech",
+   "notes": [
+    "Uses an unofficial, unauthenticated Translate endpoint, so no account is involved; Google's general policy is the closest applicable document.",
+    "Announcements can contain personal content (names, presence, alarms)."
+   ],
+   "policies": [
+    {
+     "title": "Google Privacy Policy (UK)",
+     "url": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+     "version": "Effective 10 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+    "statement": "May be processed on servers outside the user's country."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Depends on data type; some deleted automatically after a set period",
+     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/google_translate/",
+    "statement": "Sent by the integration: the text of each announcement, for speech synthesis."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+    "statement": "Says it complies with certain legal frameworks on data transfer, listed on a separate page."
+   },
+   "vendor": "Google"
+  },
+  "hive": {
+   "categories": [
+    "occupancy",
+    "energy",
+    "images",
+    "audio",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "Centrica Hive Limited",
+     "role": "controller",
+     "source": "https://hivehome.com/privacy"
+    }
+   ],
+   "domain": "hive",
+   "gaps": [
+    "Regions, transfers and retention are not stated on the web page; the linked PDF was not reviewed."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Hive",
+   "policies": [
+    {
+     "title": "Hive Privacy Policy",
+     "url": "https://hivehome.com/privacy",
+     "version": "Not dated on the page; linked PDF is named Dec26 v2.7"
+    }
+   ],
+   "recipients": {
+    "source": "https://hivehome.com/privacy",
+    "statement": "Other Centrica group companies, including for product development and marketing; other companies by category (e.g. installers, debt collection agencies) without saying what data each receives. No vendors are named."
+   },
+   "regions": {
+    "source": "https://hivehome.com/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "All",
+     "period": "Not stated in the policy.",
+     "source": "https://hivehome.com/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://hivehome.com/privacy",
+    "statement": "Room temperatures, settings and heating schedules; lighting use; door/window contact and motion events; water flow; smart-plug energy use; EV charger data; video and audio from monitoring devices; precise location only when the user chooses to share it."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://hivehome.com/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Hive (Centrica)"
+  },
+  "kia_uvo": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Kia Connect GmbH",
+     "role": "controller",
+     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf"
+    },
+    {
+     "country": "KR",
+     "name": "Kia Corporation",
+     "role": "joint controller (cyber security)",
+     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf"
+    },
+    {
+     "country": "DE",
+     "name": "Kia Europe GmbH",
+     "role": "joint controller (OTA updates)",
+     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf"
+    }
+   ],
+   "domain": "kia_uvo",
+   "gaps": [
+    "The end of section 16 (Data Retention) was cut off when read; specific periods may follow."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Kia Connect (custom integration)",
+   "notes": [
+    "Custom integration (Hyundai/Kia Connect); a newer Kia Connect notice (May 2026) exists and should be compared."
+   ],
+   "policies": [
+    {
+     "title": "Kia Connect Privacy Notice (Great Britain)",
+     "url": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
+     "version": "Last updated 15 July 2024"
+    }
+   ],
+   "recipients": {
+    "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
+    "statement": "Named processors include Hyundai AutoEver Europe, Salesforce, AWS EMEA, Hyundai AutoEver Corp. (Seoul), Cerence, TomTom, HERE; Vodafone as independent controller; Google Ireland for Firebase Crashlytics."
+   },
+   "regions": {
+    "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
+    "statement": "Salesforce and AWS servers are in the EU/EEA; no general statement for all data."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "No longer than necessary for the purposes",
+     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf"
+    },
+    {
+     "data": "Firebase crash data",
+     "period": "Deleted within 90 days",
+     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
+    "statement": "GPS location for remote services and Find my Car; charging and state of charge; trip distance, speed and driving time."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
+    "statement": "South Korea (adequacy decision); USA under the EU-US Data Privacy Framework or SCCs; some Cerence sub-processors may be outside the EU/EEA."
+   },
+   "vendor": "Kia"
+  },
+  "met": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NO",
+     "name": "Norwegian Meteorological Institute (MET Norway)",
+     "role": "controller",
+     "source": "https://www.met.no/en/About-us/privacy"
+    }
+   ],
+   "domain": "met",
+   "last_checked": "2026-12-20",
+   "name": "Meteorologisk institutt (Met.no)",
+   "notes": [
+    "MET recommends a proxy because IP addresses plus coordinates are personal data.",
+    "Public-sector service with no account: the only personal data is the request itself."
+   ],
+   "policies": [
+    {
+     "title": "MET Weather API Terms of Service",
+     "url": "https://docs.api.met.no/doc/TermsOfService",
+     "version": "Last revised 5 November 2026"
+    },
+    {
+     "title": "MET Norway privacy policy",
+     "url": "https://www.met.no/en/About-us/privacy",
+     "version": "26 November 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://docs.api.met.no/doc/TermsOfService",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://api.met.no/doc/TermsOfService",
+    "statement": "api.met.no access logs are stored in MET's own data centre in Oslo, Norway."
+   },
+   "retention": [
+    {
+     "data": "Access logs",
+     "period": "Not stated for api.met.no; MET's privacy policy keeps IP addresses up to 90 days for its no-login weather websites",
+     "source": "https://www.met.no/en/About-us/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://docs.api.met.no/doc/TermsOfService",
+    "statement": "Requests carry the home's coordinates; when called directly, the caller's IP address is stored in logs along with coordinates used in requests."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://api.met.no/doc/TermsOfService",
+    "statement": "None stated; logs stay in Oslo."
+   },
+   "vendor": "Norwegian Meteorological Institute"
+  },
+  "myenergi": {
+   "categories": [
+    "energy",
+    "occupancy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "myenergi Ltd",
+     "role": "controller",
+     "source": "https://www.myenergi.com/privacy"
+    }
+   ],
+   "domain": "myenergi",
+   "last_checked": "2026-12-20",
+   "name": "myenergi (custom integration)",
+   "policies": [
+    {
+     "title": "myenergi Privacy Notice",
+     "url": "https://www.myenergi.com/privacy",
+     "version": "Last updated 21 Nov 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.myenergi.com/privacy",
+    "statement": "Named: Axle Energy (Gridpay and demand-side response). Categories include installers, IT and payment providers, energy aggregators and suppliers. Hosting providers are not named."
+   },
+   "regions": {
+    "source": "https://www.myenergi.com/privacy",
+    "statement": "Processes personal data in the UK and the EU; app and myaccount data stored in the UK and EEA."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Only as long as necessary",
+     "source": "https://www.myenergi.com/privacy"
+    },
+    {
+     "data": "Deleted app accounts",
+     "period": "Permanently deleted from servers",
+     "source": "https://www.myenergi.com/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.myenergi.com/privacy",
+    "statement": "Online devices send state, performance, charge events, schedules and energy usage; telemetry may infer behaviour such as charge times; dynamic tariffs need the device address or postcode."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.myenergi.com/privacy",
+    "statement": "Outside UK/EU: 'controls and safeguards' without named countries."
+   },
+   "vendor": "myenergi"
+  },
+  "nest": {
+   "categories": [
+    "occupancy",
+    "images",
+    "audio",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Google LLC (UK users)",
+     "role": "controller",
+     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
+    },
+    {
+     "country": "IE",
+     "name": "Google Ireland Limited (EEA and Swiss users)",
+     "role": "controller",
+     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
+    }
+   ],
+   "domain": "nest",
+   "last_checked": "2026-12-20",
+   "name": "Google Nest",
+   "policies": [
+    {
+     "title": "Google Privacy Policy (UK)",
+     "url": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+     "version": "Effective 10 December 2026"
+    },
+    {
+     "title": "Google Home & Nest Privacy Hub",
+     "url": "https://support.google.com/googlenest/answer/9415830",
+     "version": "Not checked"
+    }
+   ],
+   "recipients": {
+    "source": "https://support.google.com/googlenest/answer/9849262",
+    "statement": "Video, audio and home sensor readings are kept separate from advertising and not used for ad personalisation."
+   },
+   "regions": {
+    "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+    "statement": "May be processed on servers outside the user's country."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Depends on data type and settings; some deleted automatically, some kept until account deletion",
+     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://support.google.com/googlenest/answer/9415830",
+    "statement": "Sensor data (motion, light, temperature, humidity, CO and smoke), heating usage and device state, audio and video from cameras and microphones."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+    "statement": "Says it complies with certain legal frameworks on data transfer, listed on a separate page."
+   },
+   "vendor": "Google"
+  },
+  "netatmo": {
+   "categories": [
+    "occupancy",
+    "images",
+    "audio"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "netatmo",
+   "gaps": [
+    "Netatmo's own privacy policy could not be located; only third-party summaries were found, which do not meet the source rule."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Netatmo",
+   "policies": [
+    {
+     "title": "Netatmo privacy policy",
+     "url": "https://www.netatmo.com/en-gb/company",
+     "version": "Not found"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.netatmo.com/en-gb/company",
+    "statement": "Not read."
+   },
+   "regions": {
+    "source": "https://www.netatmo.com/en-gb/company",
+    "statement": "Not read."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.netatmo.com/en-gb/company",
+    "statement": "Not read."
+   },
+   "status": "incomplete",
+   "transfers": {
+    "source": "https://www.netatmo.com/en-gb/company",
+    "statement": "Not read."
+   },
+   "vendor": "Netatmo (Legrand)"
+  },
+  "octopus_energy": {
+   "categories": [
+    "energy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "Octopus Energy Group Limited and some subsidiaries, including Octopus Energy Limited",
+     "role": "controller",
+     "source": "https://octopus.energy/privacy/"
+    }
+   ],
+   "domain": "octopus_energy",
+   "last_checked": "2026-12-20",
+   "name": "Octopus Energy (custom integration)",
+   "notes": [
+    "Custom integration (BottlecapDave/HomeAssistant-OctopusEnergy); the data flow is to Octopus's own API."
+   ],
+   "policies": [
+    {
+     "title": "Octopus Energy privacy policy",
+     "url": "https://octopus.energy/privacy/",
+     "version": "Version 14, last updated 29 October 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://octopus.energy/privacy/",
+    "statement": "Engineers and subcontractors, payment providers, credit reference and fraud prevention agencies, network operators. Data processors for customer data are not named."
+   },
+   "regions": {
+    "source": "https://octopus.energy/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "As long as necessary for the purposes",
+     "source": "https://octopus.energy/privacy/"
+    },
+    {
+     "data": "Unsuccessful switch applications",
+     "period": "Up to 2 years",
+     "source": "https://octopus.energy/privacy/"
+    },
+    {
+     "data": "Anonymised data",
+     "period": "May be used indefinitely",
+     "source": "https://octopus.energy/privacy/"
+    },
+    {
+     "data": "Smart meter and device data",
+     "period": "Not stated in the policy.",
+     "source": "https://octopus.energy/privacy/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://octopus.energy/privacy/",
+    "statement": "Smart meter consumption, half-hourly data on smart tariffs; for Intelligent Octopus: vehicle location, power consumption and operating preferences; EV make, model and registration on EV tariffs."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://octopus.energy/privacy/",
+    "statement": "May store personal information outside the home country, relying on adequacy decisions or specific contractual protections. No countries named."
+   },
+   "vendor": "Octopus Energy"
+  },
+  "openai_conversation": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "openai_conversation",
+   "gaps": [
+    "Controller entity for UK users not captured."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "OpenAI",
+   "policies": [
+    {
+     "title": "Data controls in the OpenAI platform",
+     "url": "https://developers.openai.com/api/docs/guides/your-data",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://developers.openai.com/api/docs/guides/your-data",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://developers.openai.com/api/docs/guides/your-data",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Abuse monitoring logs",
+     "period": "Up to 30 days by default; zero data retention available with OpenAI's approval",
+     "source": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+     "data": "Responses API application state",
+     "period": "30 days by default, or when store=true",
+     "source": "https://developers.openai.com/api/docs/guides/your-data"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/openai_conversation/",
+    "statement": "Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed to Assist."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://developers.openai.com/api/docs/guides/your-data",
+    "statement": "Data sent to the API has not been used to train models since 1 March 2023 unless the customer opts in."
+   },
+   "transfers": {
+    "source": "https://developers.openai.com/api/docs/guides/your-data",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "OpenAI"
+  },
+  "overkiz": {
+   "categories": [
+    "occupancy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "connection_override": {
+    "cloud_when_entry_data": {
+     "api_type": "cloud"
+    },
+    "note": "The manifest says local_polling, but an entry set up with the cloud API sends commands and states through Somfy's cloud."
+   },
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "The Somfy entity that manages your relationship (shown on invoice/agreement)",
+     "role": "controller",
+     "source": "https://somfy.co.uk/privacy-policy"
+    }
+   ],
+   "domain": "overkiz",
+   "gaps": [
+    "Policy is generic (2022) and does not name the controller for TaHoma users."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Overkiz (Somfy TaHoma)",
+   "policies": [
+    {
+     "title": "The Somfy personal data privacy policy (UK)",
+     "url": "https://somfy.co.uk/privacy-policy",
+     "version": "Latest update 10 June 2022"
+    }
+   ],
+   "recipients": {
+    "source": "https://somfy.co.uk/privacy-policy",
+    "statement": "Somfy employees and possibly other Somfy Group entities; service providers such as software, hosting and legal/tax advisers. Hosts not named."
+   },
+   "regions": {
+    "source": "https://somfy.co.uk/privacy-policy",
+    "statement": "Mainly servers in the EU/EEA or Switzerland."
+   },
+   "retention": [
+    {
+     "data": "Dedicated apps and platforms",
+     "period": "5 years maximum from last connection to the account (excluding connection data and IP addresses)",
+     "source": "https://somfy.co.uk/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://somfy.co.uk/privacy-policy",
+    "statement": "IP address, cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is not named specifically."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://somfy.co.uk/privacy-policy",
+    "statement": "Outside EU/EEA/Switzerland under the European Commission's Standard Contractual Clauses."
+   },
+   "vendor": "Somfy"
+  },
+  "renault": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Not named on the connected-services page (refers to the Group Privacy Policy)",
+     "role": "controller",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    }
+   ],
+   "domain": "renault",
+   "last_checked": "2026-12-20",
+   "name": "Renault (My Renault)",
+   "policies": [
+    {
+     "title": "Renault connected services data (UK)",
+     "url": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
+    "statement": "For connected navigation, partners Google and TomTom receive a technical identifier, not the VIN. Processors are not listed."
+   },
+   "regions": {
+    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Vehicle usage data",
+     "period": "90 days",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "Find my car position",
+     "period": "Until a new position is recorded",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "Find my car usage logs",
+     "period": "6 months",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "VIN-to-account link",
+     "period": "Until the vehicle is removed or paired to another account",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
+    "statement": "VIN, range, battery level, connection status and charging history (time, duration, start/end %, kWh); total mileage and tyre pressure; vehicle geolocation at the end of each trip."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Renault"
+  },
+  "ring": {
+   "categories": [
+    "images",
+    "audio",
+    "occupancy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Ring LLC",
+     "role": "controller for account data; processor for your recordings",
+     "source": "https://ring.com/eu/en/privacy-notice"
+    },
+    {
+     "country": "NL",
+     "name": "Ring of Security B.V.",
+     "role": "EU representative",
+     "source": "https://ring.com/eu/en/privacy-notice"
+    }
+   ],
+   "domain": "ring",
+   "last_checked": "2026-12-20",
+   "name": "Ring",
+   "notes": [
+    "For recordings the user is the controller and Ring acts as processor."
+   ],
+   "policies": [
+    {
+     "title": "Ring Privacy Notice (EU)",
+     "url": "https://ring.com/eu/en/privacy-notice",
+     "version": "Updated 03.04.2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://ring.com/eu/en/privacy-notice",
+    "statement": "Affiliates, service providers, business partners; disclosures required by law or legal process."
+   },
+   "regions": {
+    "source": "https://ring.com/eu/en/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Cloud video recordings",
+     "period": "For the subscription's storage period; deletion may take up to 72 hours",
+     "source": "https://ring.com/eu/en/privacy-notice"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://ring.com/eu/en/privacy-notice",
+    "statement": "Video and audio recordings and live streams, images, motion and other sensor events; device geolocation only with consent."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://ring.com/eu/en/privacy-notice",
+    "statement": "To the US and elsewhere; adequacy decisions, standard contractual clauses and the EU-US, UK Extension and Swiss-US Data Privacy Frameworks."
+   },
+   "vendor": "Ring (Amazon)"
+  },
+  "roborock": {
+   "categories": [
+    "images",
+    "audio",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "roborock",
+   "gaps": [
+    "Controller for EU users not named on this page; the app privacy policy needs reading."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Roborock",
+   "notes": [
+    "Manifest says local_polling, but the integration signs in to a Roborock cloud account."
+   ],
+   "policies": [
+    {
+     "title": "Roborock privacy page",
+     "url": "https://global.roborock.com/pages/privacy-new",
+     "version": "Last updated August 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://global.roborock.com/pages/privacy-new",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://global.roborock.com/pages/privacy-new",
+    "statement": "Stored in data centres based on the registered region (Asia, Europe, North America)."
+   },
+   "retention": [
+    {
+     "data": "Voice audio (online models)",
+     "period": "Deleted immediately after processing",
+     "source": "https://global.roborock.com/pages/privacy-new"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://global.roborock.com/pages/privacy-new",
+    "statement": "Map data; obstacle and pet photos stored encrypted on the robot; video calls not stored; voice on select online models sent to the cloud for intent and deleted after processing."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://global.roborock.com/pages/privacy-new",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Roborock"
+  },
+  "smartthings": {
+   "categories": [
+    "occupancy",
+    "energy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "smartthings",
+   "gaps": [
+    "The UK privacy link redirects to a US-only notice; the UK/EU SmartThings notice still needs locating."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "SmartThings",
+   "policies": [
+    {
+     "title": "SmartThings privacy (UK support article)",
+     "url": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
+     "version": "Article updated 10 November 2020"
+    }
+   ],
+   "recipients": {
+    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
+    "statement": "Not read."
+   },
+   "regions": {
+    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
+    "statement": "Not read."
+   },
+   "retention": [],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
+    "statement": "Not read."
+   },
+   "status": "incomplete",
+   "transfers": {
+    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
+    "statement": "Not read."
+   },
+   "vendor": "Samsung"
+  },
+  "spotify": {
+   "categories": [
+    "media"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SE",
+     "name": "Spotify AB",
+     "role": "controller",
+     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB"
+    }
+   ],
+   "domain": "spotify",
+   "last_checked": "2026-12-20",
+   "name": "Spotify",
+   "policies": [
+    {
+     "title": "Spotify Privacy Policy (UK)",
+     "url": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
+     "version": "Effective 12 June 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
+    "statement": "Categories only: service providers, payment partners, advertising and marketing partners, podcast hosts, academic researchers, group companies."
+   },
+   "regions": {
+    "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Streaming history",
+     "period": "Life of the account",
+     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB"
+    },
+    {
+     "data": "Search query input",
+     "period": "90 days",
+     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
+    "statement": "Actions in the service with date and time, streaming history, device information, and data needed to connect with third-party devices and applications."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
+    "statement": "To adequate countries and others under Standard Contractual Clauses, with encryption and pseudonymisation."
+   },
+   "vendor": "Spotify"
+  },
+  "tado": {
+   "categories": [
+    "occupancy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "tado GmbH",
+     "role": "controller",
+     "source": "https://tado.com/all-en/privacy-policy"
+    }
+   ],
+   "domain": "tado",
+   "last_checked": "2026-12-20",
+   "name": "tado°",
+   "policies": [
+    {
+     "title": "tado° privacy policy",
+     "url": "https://tado.com/all-en/privacy-policy",
+     "version": "No version date shown"
+    }
+   ],
+   "recipients": {
+    "source": "https://tado.com/all-en/privacy-policy",
+    "statement": "Other companies' apps and products, installers, delivery companies, service providers. The security section says tado uses ISO 27001-certified Amazon Web Services data centres."
+   },
+   "regions": {
+    "source": "https://tado.com/all-en/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Account data",
+     "period": "While the account exists, then 'a reasonable period'",
+     "source": "https://tado.com/all-en/privacy-policy"
+    },
+    {
+     "data": "Location data",
+     "period": "Deleted automatically after 2 weeks",
+     "source": "https://tado.com/all-en/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://tado.com/all-en/privacy-policy",
+    "statement": "Room temperatures, settings, heating schedules, boiler bus data; location when the user shares it (for geofencing)."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://tado.com/all-en/privacy-policy",
+    "statement": "May be transferred to and stored in countries outside the EU."
+   },
+   "vendor": "tado"
+  },
+  "tesla_fleet": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [],
+   "domain": "tesla_fleet",
+   "gaps": [
+    "Full notice did not render for automated reading; controller, regions and transfers need manual review.",
+    "DPO contact (Amsterdam) seen only on the Malaysian page: https://www.tesla.com/en_my/legal/privacy"
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Tesla Fleet",
+   "notes": [
+    "Fleet API access is account-linked: data the integration fetches (location, charge state) is tied to your account, unlike the anonymous fleet data described in the notice's default."
+   ],
+   "policies": [
+    {
+     "title": "Tesla Customer Privacy Notice (Ireland)",
+     "url": "https://www.tesla.com/en_ie/legal/privacy",
+     "version": "Not dated in the extract read"
+    },
+    {
+     "title": "Tesla Data Provision Disclosure",
+     "url": "https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Varies by data type and law; schedules reviewed under data minimisation",
+     "source": "https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate driving data with the owner's identity or account. Energy products collect the minimum needed for the in-app experience."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.tesla.com/en_ie/legal/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Tesla"
+  },
+  "tuya": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Tuya GmbH",
+     "role": "controller (EEA/UK, platform policy)",
+     "source": "https://protect.console.tuya.com/auth/policies/privacy"
+    }
+   ],
+   "domain": "tuya",
+   "gaps": [
+    "The platform policy may not govern the Tuya Smart / Smart Life consumer apps directly."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Tuya / Smart Life",
+   "policies": [
+    {
+     "title": "Tuya privacy and data centres",
+     "url": "https://tuya.com/privacy",
+     "version": "Data centres as of June 2025"
+    },
+    {
+     "title": "Tuya platform privacy policy",
+     "url": "https://protect.console.tuya.com/auth/policies/privacy",
+     "version": "Effective 2024-08-29"
+    }
+   ],
+   "recipients": {
+    "source": "https://protect.console.tuya.com/auth/policies/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://tuya.com/privacy",
+    "statement": "Seven data centres, including Central Europe (AWS Frankfurt) and Western Europe (Google Cloud Eemshaven)."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "Minimum period necessary",
+     "source": "https://protect.console.tuya.com/auth/policies/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://protect.console.tuya.com/auth/policies/privacy",
+    "statement": "Device ID, IP address, wireless connection information, smart-device data, usage and log data."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://protect.console.tuya.com/auth/policies/privacy",
+    "statement": "May be processed outside the country of collection; non-adequate countries under Standard Contractual Clauses."
+   },
+   "vendor": "Tuya"
+  },
+  "withings": {
+   "categories": [
+    "health"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "FR",
+     "name": "Withings SAS",
+     "role": "controller",
+     "source": "https://www.withings.com/eu/en/privacy-policy"
+    }
+   ],
+   "domain": "withings",
+   "gaps": [
+    "Hosting and transfer statements come from the November 2025 PDF; confirm against the October 2026 version."
+   ],
+   "last_checked": "2026-12-20",
+   "name": "Withings",
+   "policies": [
+    {
+     "title": "Withings privacy policy (EU)",
+     "url": "https://www.withings.com/eu/en/privacy-policy",
+     "version": "In force since October 2026"
+    },
+    {
+     "title": "Withings privacy policy PDF",
+     "url": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf",
+     "version": "5 November 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.withings.com/eu/en/privacy-policy",
+    "statement": "A limited number of processors, listed in a separate document."
+   },
+   "regions": {
+    "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf",
+    "statement": "Personal data hosted in France; health data on servers in France at a European operator; Withings states ISO 27001 and HDS (health data hosting) certification."
+   },
+   "retention": [
+    {
+     "data": "Most account and health data",
+     "period": "Until the account is deleted",
+     "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf"
+    },
+    {
+     "data": "Inactive accounts",
+     "period": "Deleted after 10 years of inactivity",
+     "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf"
+    },
+    {
+     "data": "Billing data",
+     "period": "10 years",
+     "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.withings.com/eu/en/privacy-policy",
+    "statement": "Health and account data from Withings devices and the app."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf",
+    "statement": "Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only exceptions for ECG services."
+   },
+   "vendor": "Withings"
+  }
+ },
+ "version": 1
+}

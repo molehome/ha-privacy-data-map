@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: roborock
+name: Roborock
+vendor: Roborock
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Roborock privacy page
+  url: https://global.roborock.com/pages/privacy-new
+  version: Last updated August 2026
+controllers: []
+categories:
+- images
+- audio
+- occupancy
+stated_data:
+  statement: Map data; obstacle and pet photos stored encrypted on the robot; video calls not stored; voice on select
+    online models sent to the cloud for intent and deleted after processing.
+  source: https://global.roborock.com/pages/privacy-new
+recipients:
+  statement: Not stated in the policy.
+  source: https://global.roborock.com/pages/privacy-new
+regions:
+  statement: Stored in data centres based on the registered region (Asia, Europe, North America).
+  source: https://global.roborock.com/pages/privacy-new
+transfers:
+  statement: Not stated in the policy.
+  source: https://global.roborock.com/pages/privacy-new
+retention:
+- data: Voice audio (online models)
+  period: Deleted immediately after processing
+  source: https://global.roborock.com/pages/privacy-new
+notes:
+- Manifest says local_polling, but the integration signs in to a Roborock cloud account.
+gaps:
+- Controller for EU users not named on this page; the app privacy policy needs reading.

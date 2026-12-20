@@ -1,0 +1,32 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: smartthings
+name: SmartThings
+vendor: Samsung
+status: incomplete
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SmartThings privacy (UK support article)
+  url: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
+  version: Article updated 10 November 2020
+controllers: []
+categories:
+- occupancy
+- energy
+- location
+stated_data:
+  statement: Not read.
+  source: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
+recipients:
+  statement: Not read.
+  source: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
+regions:
+  statement: Not read.
+  source: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
+transfers:
+  statement: Not read.
+  source: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
+retention: []
+gaps:
+- The UK privacy link redirects to a US-only notice; the UK/EU SmartThings notice still needs locating.

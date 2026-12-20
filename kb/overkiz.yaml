@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: overkiz
+name: Overkiz (Somfy TaHoma)
+vendor: Somfy
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: The Somfy personal data privacy policy (UK)
+  url: https://somfy.co.uk/privacy-policy
+  version: Latest update 10 June 2022
+controllers:
+- name: The Somfy entity that manages your relationship (shown on invoice/agreement)
+  country: Not stated
+  role: controller
+  source: https://somfy.co.uk/privacy-policy
+categories:
+- occupancy
+- location
+stated_data:
+  statement: IP address, cloud ID, log files, device and network information; depending on the services chosen,
+    location or biometric data. TaHoma is not named specifically.
+  source: https://somfy.co.uk/privacy-policy
+recipients:
+  statement: Somfy employees and possibly other Somfy Group entities; service providers such as software, hosting
+    and legal/tax advisers. Hosts not named.
+  source: https://somfy.co.uk/privacy-policy
+regions:
+  statement: Mainly servers in the EU/EEA or Switzerland.
+  source: https://somfy.co.uk/privacy-policy
+transfers:
+  statement: Outside EU/EEA/Switzerland under the European Commission's Standard Contractual Clauses.
+  source: https://somfy.co.uk/privacy-policy
+retention:
+- data: Dedicated apps and platforms
+  period: 5 years maximum from last connection to the account (excluding connection data and IP addresses)
+  source: https://somfy.co.uk/privacy-policy
+connection_override:
+  cloud_when_entry_data:
+    api_type: cloud
+  note: The manifest says local_polling, but an entry set up with the cloud API sends commands and states through
+    Somfy's cloud.
+gaps:
+- Policy is generic (2022) and does not name the controller for TaHoma users.

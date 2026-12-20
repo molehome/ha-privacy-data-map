@@ -23,6 +23,44 @@ function esc(value) {
     .replace(/'/g, "&#39;");
 }
 
+function clip(text, max) {
+  const t = String(text ?? "");
+  return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+}
+
+function kbBadge(kb) {
+  if (kb.status === "reviewed" && kb.reviewed_by) {
+    return kb.overdue ? `<span class="pill kb-warn">Check overdue</span>` : "";
+  }
+  if (kb.status === "incomplete") return `<span class="pill kb-warn">Incomplete</span>`;
+  return `<span class="pill kb-draft">AI draft · not reviewed</span>`;
+}
+
+function kbCell(kb) {
+  const controller = (kb.controllers || [])[0];
+  const where = kb.regions ? clip(kb.regions.statement, 140) : "Region not stated";
+  const link = kb.policy && kb.policy.url
+    ? ` · <a href="${esc(kb.policy.url)}" target="_blank" rel="noopener noreferrer">Policy</a>`
+    : "";
+  return `<div class="name">${esc(kb.vendor)}</div>
+    ${controller ? `<div class="small">${esc(clip(controller.name, 80))}${
+      controller.country && controller.country !== "Not stated" ? ` (${esc(controller.country)})` : ""
+    }</div>` : ""}
+    <div class="small">${esc(where)}</div>
+    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}</div>`;
+}
+
+function kbText(kb) {
+  if (!kb) return "-";
+  const controller = (kb.controllers || [])[0];
+  const parts = [kb.vendor];
+  if (controller) parts.push(controller.name);
+  parts.push(kb.regions ? kb.regions.statement : "Region not stated");
+  if (!(kb.status === "reviewed" && kb.reviewed_by)) parts.push("AI draft, not reviewed");
+  if (kb.policy && kb.policy.url) parts.push(kb.policy.url);
+  return parts.join(" · ").replace(/\|/g, "/");
+}
+
 function fmtDate(iso) {
   if (!iso) return "never";
   try {
@@ -269,14 +307,18 @@ class PrivacyDataMapPanel extends HTMLElement {
             ? i.categories.map((c) => `<span class="tag">${esc(labels[c] || c)}</span>`).join(" ")
             : `<span class="muted">None detected</span>`
         }</td>
-        <td class="muted">${
+        <td class="muted recipient">${
           i.connection === "cloud" && i.leaves_home === false
             ? esc(i.note || "Not sending")
             : i.connection === "cloud"
-            ? `Not in knowledge base yet${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
+            ? `${i.kb ? kbCell(i.kb) : "Not in knowledge base yet"}${
+                i.note ? `<div class="small note">${esc(i.note)}</div>` : ""
+              }`
             : i.connection === "unknown"
             ? "Unknown"
-            : `Stays in your home${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
+            : `Stays in your home${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}${
+                i.kb ? `<div class="small">Vendor: ${esc(i.kb.vendor)}</div>` : ""
+              }`
         }</td>
         <td><span class="pill ev-${esc(i.evidence)}">${esc(
           EVIDENCE_LABELS[i.evidence] || i.evidence
@@ -541,14 +583,17 @@ function buildMarkdown(report) {
     ""
   );
   lines.push("## Record of processing", "");
-  lines.push("| Integration | Connection | Personal data | Evidence |", "| --- | --- | --- | --- |");
+  lines.push(
+    "| Integration | Connection | Personal data | Recipient · region (vendor's own statements) | Evidence |",
+    "| --- | --- | --- | --- | --- |"
+  );
   for (const i of report.integrations) {
     lines.push(
       `| ${i.name} (\`${i.domain}\`${i.custom ? ", custom" : ""}) | ${
         CONNECTION_LABELS[i.connection] || i.connection
       }${i.note ? ` (${i.note})` : ""} | ${i.categories.map((c) => labels[c] || c).join(", ") || "-"} | ${
-        EVIDENCE_LABELS[i.evidence] || i.evidence
-      } |`
+        i.connection === "cloud" && i.leaves_home !== false ? kbText(i.kb) : "-"
+      } | ${EVIDENCE_LABELS[i.evidence] || i.evidence} |`
     );
   }
   lines.push("", "## Exposures", "");
@@ -639,6 +684,11 @@ const STYLES = `
   .pill.cloud { background: rgba(239,108,0,.16); }
   .pill.local, .pill.ev-observed { background: rgba(46,125,50,.16); }
   .pill.unknown, .pill.ev-unknown { background: rgba(183,28,28,.14); }
+  .recipient { min-width: 220px; max-width: 340px; }
+  .recipient .small { margin-top: 2px; }
+  .recipient a { color: var(--primary-color); }
+  .pill.kb-draft { background: rgba(var(--rgb-warning-color, 255, 166, 0), 0.15); color: var(--primary-text-color); font-size: 11px; }
+  .pill.kb-warn { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 12px;
     background: var(--secondary-background-color); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }

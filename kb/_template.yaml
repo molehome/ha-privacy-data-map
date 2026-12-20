@@ -1,18 +1,36 @@
-# Copy to kb/<domain>.yaml. Leave out anything the vendor does not publish.
+# Copy to kb/<domain>.yaml. Every statement needs the URL it came from.
+# Write "Not stated in the policy." when the vendor publishes nothing; never guess.
 domain: example_integration
+name: Example
 vendor: Example Ltd
-controller: "<legal entity named in the privacy policy>"
-privacy_policy: https://example.com/privacy
-last_verified: 2026-12-20
-verified_by: "@github-handle"
-cloud_required: true
-local_alternative: null
-regions: []
-sub_processors: []
-#  - name: "<as published>"
-#    purpose: hosting
-retention: null
-claims: []
-#  - field: regions
-#    source: https://example.com/privacy#transfers
-#    quote: "<short quote, under 25 words>"
+status: draft            # draft | incomplete | reviewed
+last_checked: '2026-12-20'
+checked_by: '@github-handle'
+reviewed_by: null        # a named human; required when status is reviewed
+policies:
+- title: Example privacy policy
+  url: https://example.com/privacy
+  version: Last updated 1 January 2026
+controllers:
+- name: Example Ltd
+  country: GB            # ISO code, or "Not stated"
+  role: controller
+  source: https://example.com/privacy
+categories: [occupancy]  # location, images, audio, media, occupancy, energy, security, health
+stated_data:
+  statement: What the vendor says it collects from this service.
+  source: https://example.com/privacy
+recipients:
+  statement: Who it says it shares with, as published.
+  source: https://example.com/privacy
+regions:
+  statement: Where it says data is stored or processed.
+  source: https://example.com/privacy
+transfers:
+  statement: Transfers out of the UK/EEA and the safeguard named.
+  source: https://example.com/privacy
+retention:
+- data: Account data
+  period: As published
+  source: https://example.com/privacy
+# Optional: training, user_controls, connection_override, notes, gaps

@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: anthropic
+name: Anthropic (Claude)
+vendor: Anthropic
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: How long do you store my organization's data? (commercial products and API)
+  url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+  version: Dated 1 July 2026
+controllers:
+- name: Anthropic (entity not stated in the article)
+  country: Not stated
+  role: processor for API customers
+  source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+categories: []
+stated_data:
+  statement: 'Sent by the integration: prompts and responses; with Assist control on, the names and states of entities
+    exposed to Assist.'
+  source: https://www.home-assistant.io/integrations/anthropic/
+recipients:
+  statement: Not stated in the policy.
+  source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+regions:
+  statement: Not stated in the policy.
+  source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+transfers:
+  statement: Not stated in the policy.
+  source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+retention:
+- data: API inputs and outputs
+  period: Deleted within 30 days, unless longer retention is agreed, needed to enforce the Usage Policy (flagged
+    content up to 2 years), or required by law
+  source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+- data: Feedback submissions
+  period: 5 years
+  source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+training:
+  statement: The 2025 consumer-terms changes (including training on chats) do not apply to services under the Commercial
+    Terms, which include the API.
+  source: https://www.anthropic.com/news/updates-to-our-consumer-terms
+notes:
+- The integration uses your own API key, so commercial (API) terms apply, not consumer Claude terms.

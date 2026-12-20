@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: myenergi
+name: myenergi (custom integration)
+vendor: myenergi
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: myenergi Privacy Notice
+  url: https://www.myenergi.com/privacy
+  version: Last updated 21 Nov 2025
+controllers:
+- name: myenergi Ltd
+  country: GB
+  role: controller
+  source: https://www.myenergi.com/privacy
+categories:
+- energy
+- occupancy
+- location
+stated_data:
+  statement: Online devices send state, performance, charge events, schedules and energy usage; telemetry may infer
+    behaviour such as charge times; dynamic tariffs need the device address or postcode.
+  source: https://www.myenergi.com/privacy
+recipients:
+  statement: 'Named: Axle Energy (Gridpay and demand-side response). Categories include installers, IT and payment
+    providers, energy aggregators and suppliers. Hosting providers are not named.'
+  source: https://www.myenergi.com/privacy
+regions:
+  statement: Processes personal data in the UK and the EU; app and myaccount data stored in the UK and EEA.
+  source: https://www.myenergi.com/privacy
+transfers:
+  statement: 'Outside UK/EU: ''controls and safeguards'' without named countries.'
+  source: https://www.myenergi.com/privacy
+retention:
+- data: General
+  period: Only as long as necessary
+  source: https://www.myenergi.com/privacy
+- data: Deleted app accounts
+  period: Permanently deleted from servers
+  source: https://www.myenergi.com/privacy

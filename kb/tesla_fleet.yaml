@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tesla_fleet
+name: Tesla Fleet
+vendor: Tesla
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tesla Customer Privacy Notice (Ireland)
+  url: https://www.tesla.com/en_ie/legal/privacy
+  version: Not dated in the extract read
+- title: Tesla Data Provision Disclosure
+  url: https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf
+  version: Not dated
+controllers: []
+categories:
+- location
+- energy
+stated_data:
+  statement: Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate
+    driving data with the owner's identity or account. Energy products collect the minimum needed for the in-app
+    experience.
+  source: https://www.tesla.com/en_ie/legal/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.tesla.com/en_ie/legal/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.tesla.com/en_ie/legal/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.tesla.com/en_ie/legal/privacy
+retention:
+- data: General
+  period: Varies by data type and law; schedules reviewed under data minimisation
+  source: https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf
+notes:
+- 'Fleet API access is account-linked: data the integration fetches (location, charge state) is tied to your account,
+  unlike the anonymous fleet data described in the notice''s default.'
+gaps:
+- Full notice did not render for automated reading; controller, regions and transfers need manual review.
+- 'DPO contact (Amsterdam) seen only on the Malaysian page: https://www.tesla.com/en_my/legal/privacy'

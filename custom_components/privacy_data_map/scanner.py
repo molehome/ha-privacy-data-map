@@ -18,7 +18,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.loader import Integration, async_get_integrations
 from homeassistant.util import dt as dt_util
 
-from . import adapters
+from . import adapters, kb as kb_module
 from .categories import (
     CATEGORY_LABELS,
     EntityFacts,
@@ -53,6 +53,7 @@ class IntegrationRecord:
     evidence: str
     leaves_home: bool | None
     note: str | None = None
+    kb: dict[str, Any] | None = None
 
 
 @dataclass(slots=True)
@@ -143,8 +144,11 @@ async def async_scan(hass: HomeAssistant) -> Report:
         entry for entry in hass.config_entries.async_entries() if entry.domain != DOMAIN
     ]
     entries_by_domain: dict[str, int] = defaultdict(int)
+    config_entries_by_domain: dict[str, list] = defaultdict(list)
     for entry in entries:
         entries_by_domain[entry.domain] += 1
+        config_entries_by_domain[entry.domain].append(entry)
+    knowledge = await kb_module.async_get_kb(hass)
 
     entity_reg = er.async_get(hass)
     platform_by_entity: dict[str, str] = {
@@ -194,6 +198,13 @@ async def async_scan(hass: HomeAssistant) -> Report:
             # they check online for firmware, which carries no personal data.
             connection = CONNECTION_LOCAL
             note = HARDWARE_NOTE
+        entry_kb = knowledge.get(domain)
+        if entry_kb and connection != CONNECTION_CLOUD:
+            override = kb_module.connection_override(
+                entry_kb, config_entries_by_domain[domain]
+            )
+            if override:
+                connection, note = CONNECTION_CLOUD, override
         records.append(
             IntegrationRecord(
                 domain=domain,
@@ -215,6 +226,7 @@ async def async_scan(hass: HomeAssistant) -> Report:
                     else connection == CONNECTION_CLOUD
                 ),
                 note=note,
+                kb=kb_module.summarise(entry_kb) if entry_kb else None,
             )
         )
 

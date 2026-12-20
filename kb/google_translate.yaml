@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: google_translate
+name: Google Translate text-to-speech
+vendor: Google
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Google Privacy Policy (UK)
+  url: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  version: Effective 10 December 2026
+controllers:
+- name: Google LLC (UK users)
+  country: US
+  role: controller
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+categories: []
+stated_data:
+  statement: 'Sent by the integration: the text of each announcement, for speech synthesis.'
+  source: https://www.home-assistant.io/integrations/google_translate/
+recipients:
+  statement: Not stated in the policy.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+regions:
+  statement: May be processed on servers outside the user's country.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+transfers:
+  statement: Says it complies with certain legal frameworks on data transfer, listed on a separate page.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+retention:
+- data: General
+  period: Depends on data type; some deleted automatically after a set period
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+notes:
+- Uses an unofficial, unauthenticated Translate endpoint, so no account is involved; Google's general policy is
+  the closest applicable document.
+- Announcements can contain personal content (names, presence, alarms).

@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: hive
+name: Hive
+vendor: Hive (Centrica)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Hive Privacy Policy
+  url: https://hivehome.com/privacy
+  version: Not dated on the page; linked PDF is named Dec26 v2.7
+controllers:
+- name: Centrica Hive Limited
+  country: GB
+  role: controller
+  source: https://hivehome.com/privacy
+categories:
+- occupancy
+- energy
+- images
+- audio
+- location
+stated_data:
+  statement: Room temperatures, settings and heating schedules; lighting use; door/window contact and motion events;
+    water flow; smart-plug energy use; EV charger data; video and audio from monitoring devices; precise location
+    only when the user chooses to share it.
+  source: https://hivehome.com/privacy
+recipients:
+  statement: Other Centrica group companies, including for product development and marketing; other companies by
+    category (e.g. installers, debt collection agencies) without saying what data each receives. No vendors are
+    named.
+  source: https://hivehome.com/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://hivehome.com/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://hivehome.com/privacy
+retention:
+- data: All
+  period: Not stated in the policy.
+  source: https://hivehome.com/privacy
+gaps:
+- Regions, transfers and retention are not stated on the web page; the linked PDF was not reviewed.

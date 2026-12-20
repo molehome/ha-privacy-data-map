@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tuya
+name: Tuya / Smart Life
+vendor: Tuya
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tuya privacy and data centres
+  url: https://tuya.com/privacy
+  version: Data centres as of June 2025
+- title: Tuya platform privacy policy
+  url: https://protect.console.tuya.com/auth/policies/privacy
+  version: Effective 2024-08-29
+controllers:
+- name: Tuya GmbH
+  country: DE
+  role: controller (EEA/UK, platform policy)
+  source: https://protect.console.tuya.com/auth/policies/privacy
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: Device ID, IP address, wireless connection information, smart-device data, usage and log data.
+  source: https://protect.console.tuya.com/auth/policies/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://protect.console.tuya.com/auth/policies/privacy
+regions:
+  statement: Seven data centres, including Central Europe (AWS Frankfurt) and Western Europe (Google Cloud Eemshaven).
+  source: https://tuya.com/privacy
+transfers:
+  statement: May be processed outside the country of collection; non-adequate countries under Standard Contractual
+    Clauses.
+  source: https://protect.console.tuya.com/auth/policies/privacy
+retention:
+- data: General
+  period: Minimum period necessary
+  source: https://protect.console.tuya.com/auth/policies/privacy
+gaps:
+- The platform policy may not govern the Tuya Smart / Smart Life consumer apps directly.

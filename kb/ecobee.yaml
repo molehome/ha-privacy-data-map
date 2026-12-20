@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ecobee
+name: ecobee
+vendor: ecobee (Generac)
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: ecobee Privacy Notice & Legal
+  url: https://www.ecobee.com/legal/
+  version: Privacy Notice effective 27 November 2024
+controllers:
+- name: ecobee Technologies ULC and ecobee Ltd.
+  country: CA
+  role: controller
+  source: https://www.ecobee.com/legal/
+categories:
+- occupancy
+- location
+stated_data:
+  statement: Sensor readings and usage history; location with consent for location-enabled services.
+  source: https://www.ecobee.com/legal/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.ecobee.com/legal/
+regions:
+  statement: Services may be run from the United States, Canada or other jurisdictions.
+  source: https://www.ecobee.com/legal/
+transfers:
+  statement: Safeguards where required by law.
+  source: https://www.ecobee.com/legal/
+retention:
+- data: General
+  period: As long as reasonably necessary
+  source: https://www.ecobee.com/legal/
+gaps:
+- The Privacy Notice's collection, transfer and retention sections were not fully captured.

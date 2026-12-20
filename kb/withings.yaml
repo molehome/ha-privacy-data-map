@@ -1,0 +1,48 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: withings
+name: Withings
+vendor: Withings
+status: draft
+last_checked: '2026-12-20'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Withings privacy policy (EU)
+  url: https://www.withings.com/eu/en/privacy-policy
+  version: In force since October 2026
+- title: Withings privacy policy PDF
+  url: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+  version: 5 November 2025
+controllers:
+- name: Withings SAS
+  country: FR
+  role: controller
+  source: https://www.withings.com/eu/en/privacy-policy
+categories:
+- health
+stated_data:
+  statement: Health and account data from Withings devices and the app.
+  source: https://www.withings.com/eu/en/privacy-policy
+recipients:
+  statement: A limited number of processors, listed in a separate document.
+  source: https://www.withings.com/eu/en/privacy-policy
+regions:
+  statement: Personal data hosted in France; health data on servers in France at a European operator; Withings states
+    ISO 27001 and HDS (health data hosting) certification.
+  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+transfers:
+  statement: Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only
+    exceptions for ECG services.
+  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+retention:
+- data: Most account and health data
+  period: Until the account is deleted
+  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+- data: Inactive accounts
+  period: Deleted after 10 years of inactivity
+  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+- data: Billing data
+  period: 10 years
+  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+gaps:
+- Hosting and transfer statements come from the November 2025 PDF; confirm against the October 2026 version.
