@@ -46,3 +46,14 @@ async def test_declared_connections_say_so(hass: HomeAssistant, home) -> None:
     hive = next(i for i in report.integrations if i.domain == "hive")
     assert hive.evidence == "declared"
     assert all(i.evidence != "observed" for i in report.integrations)
+
+
+async def test_calculated_is_shown_as_internal(hass: HomeAssistant, home) -> None:
+    """Manifest iot_class calculated is presented as internal and counted."""
+    MockConfigEntry(domain="sun").add_to_hass(hass)
+    report = await async_scan(hass)
+    sun = next(i for i in report.integrations if i.domain == "sun")
+    assert sun.iot_class == "calculated"
+    assert sun.connection == "internal"
+    assert sun.leaves_home is False
+    assert report.as_dict()["summary"]["internal"] >= 1

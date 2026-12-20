@@ -26,8 +26,8 @@ from .categories import (
     sort_categories,
 )
 from .const import (
-    CONNECTION_CALCULATED,
     CONNECTION_CLOUD,
+    CONNECTION_INTERNAL,
     CONNECTION_LOCAL,
     CONNECTION_UNKNOWN,
     DOMAIN,
@@ -117,6 +117,9 @@ class Report:
                 1 for i in self.integrations if i.connection == CONNECTION_LOCAL
             ),
             "unknown": len(self.unknown_integrations),
+            "internal": sum(
+                1 for i in self.integrations if i.connection == CONNECTION_INTERNAL
+            ),
             "categories_leaving": self.categories_leaving,
             "exposed_entities": len(self.exposed_entity_ids),
         }
@@ -135,7 +138,7 @@ def connection_for(iot_class: str | None) -> str:
     if iot_class.startswith("local") or iot_class == "assumed_state":
         return CONNECTION_LOCAL
     if iot_class == "calculated":
-        return CONNECTION_CALCULATED
+        return CONNECTION_INTERNAL
     return CONNECTION_UNKNOWN
 
 
@@ -277,7 +280,7 @@ def _record_sort_key(record: IntegrationRecord) -> tuple[int, str]:
         CONNECTION_CLOUD: 0,
         CONNECTION_UNKNOWN: 1,
         CONNECTION_LOCAL: 2,
-        CONNECTION_CALCULATED: 3,
+        CONNECTION_INTERNAL: 3,
     }
     return (order.get(record.connection, 4), record.name.lower())
 

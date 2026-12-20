@@ -66,6 +66,8 @@ Each integration's connection carries one of these labels. Nothing is guessed.
 | Unknown | The integration does not say how it connects |
 | Observed | Reserved for traffic seen in your DNS logs (planned) |
 
+Connections are shown as **Cloud** (talks to a company's servers), **Local** (talks to a device on your network), **Internal** (talks to nothing; it only works things out inside Home Assistant, such as Sun or templates; the manifest calls this `calculated`) or **Unknown**.
+
 What a vendor says happens to the data comes from the bundled knowledge base: each statement is linked to the vendor's own policy and dated, and unreviewed entries are labelled "AI draft". [Contribute an entry](kb/README.md).
 
 ## Design principles

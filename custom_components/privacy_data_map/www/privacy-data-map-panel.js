@@ -5,7 +5,7 @@
 const CONNECTION_LABELS = {
   cloud: "Cloud",
   local: "Local",
-  calculated: "Calculated",
+  internal: "Internal",
   unknown: "Unknown",
 };
 
@@ -261,9 +261,9 @@ class PrivacyDataMapPanel extends HTMLElement {
         <span class="big">${s.integrations}</span>
         <span class="muted small">${s.cloud} sending to a cloud · ${s.local} local${
           s.unknown ? ` · ${s.unknown} unknown` : ""
-        }${
-          s.integrations - s.cloud - s.local - s.unknown > 0
-            ? ` · ${s.integrations - s.cloud - s.local - s.unknown} other`
+        }${s.internal ? ` · ${s.internal} internal` : ""}${
+          s.integrations - s.cloud - s.local - s.unknown - (s.internal || 0) > 0
+            ? ` · ${s.integrations - s.cloud - s.local - s.unknown - (s.internal || 0)} cloud, not sending`
             : ""
         }</span>
         <div class="bar" aria-hidden="true"><span class="local" style="width:${localPct}%"></span><span class="cloud" style="width:${cloudPct}%"></span></div>
@@ -343,8 +343,8 @@ class PrivacyDataMapPanel extends HTMLElement {
       "cloud",
       `Cloud ${count("cloud")}`
     )}${chip("local", `Local ${count("local")}`)}${chip("unknown", `Unknown ${count("unknown")}`)}${chip(
-      "calculated",
-      `Calculated ${count("calculated")}`
+      "internal",
+      `Internal ${count("internal")}`
     )}</div>
       </div>
       <div class="scroll"><table>

@@ -28,7 +28,8 @@ SERVICE_RESCAN: Final = "rescan"
 # Connection labels derived from the manifest iot_class.
 CONNECTION_CLOUD: Final = "cloud"
 CONNECTION_LOCAL: Final = "local"
-CONNECTION_CALCULATED: Final = "calculated"
+# Manifest iot_class "calculated": works only inside Home Assistant.
+CONNECTION_INTERNAL: Final = "internal"
 CONNECTION_UNKNOWN: Final = "unknown"
 
 # How each connection is known.

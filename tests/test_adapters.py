@@ -127,7 +127,7 @@ def test_connection_for() -> None:
     assert connection_for("cloud_push") == "cloud"
     assert connection_for("local_push") == "local"
     assert connection_for("assumed_state") == "local"
-    assert connection_for("calculated") == "calculated"
+    assert connection_for("calculated") == "internal"
     assert connection_for(None) == "unknown"
 
 
