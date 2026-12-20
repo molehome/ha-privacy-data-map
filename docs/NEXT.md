@@ -24,7 +24,7 @@ Last updated: 2026-12-20, end of the first build session (after the security rev
 | Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER` |
 | Database | D1 `privacydatamap-reviews` |
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
-| Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk |
+| Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk. Quota 200 a day (checked 2026-12-20 via `GET /accounts/{id}/email/sending/limits`); it rises automatically with reputation, or on request. Workers Paid includes 3,000 a month, then $0.35 per 1,000. Reputation healthy; suspension risk at 2% complaints, 70% bounces or 40% spam rejections (after 100 sends) sustained for 168 h. If the quota rises, raise `MAX_EMAILS_PER_DAY` to about 75% of it |
 | Email in | `privacy@privacydatamap.org` forwards to the maintainer; everything else is dropped |
 | GitHub | Cloudflare Workers and Pages app has access to this repository (needed for automatic deploys). Labels `kb-review`, `held-reviews` exist |
 | Build command | `pip install --quiet pyyaml==6.0.3 && python3 build.py` (PyYAML pinned; bump it here and in the Cloudflare trigger together) |
