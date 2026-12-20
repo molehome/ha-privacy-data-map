@@ -7,8 +7,19 @@ One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), record
 - **Every statement has a source**: an https link to the vendor's own published policy or documentation. The only exception is a "Sent by the integration" line, which cites the Home Assistant integration docs.
 - **Paraphrase closely, no opinions, no ratings.**
 - **Unknown beats a guess.** If the policy is silent, write `Not stated in the policy.` That is itself useful: it shows the gap.
-- **Status:** `draft` (written, not yet checked by a person), `incomplete` (the policy could not be read in full; see `gaps`), `reviewed` (a named person checked every statement against its source; `reviewed_by` is required).
-- The panel labels every unreviewed entry "Needs review" (its tooltip says it was drafted from the vendor's policy and not yet checked by a person), and any entry checked more than 12 months ago "Check overdue".
+- **Status:** `draft` (written, not yet checked by a person) or `incomplete` (the policy could not be read in full; see `gaps`). `reviewed` with `reviewed_by` still exists in the schema, but trust now comes from review medals (below).
+- Entries checked more than 12 months ago show "Check overdue".
+
+## Reviews and medals
+
+Anyone can review an entry at [privacydatamap.org](https://privacydatamap.org), or by opening a
+[review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) (worth double).
+Medals are earned from reviews of the entry's current wording: Bronze 1 point, Silver 2-4, Gold 5+; Disputed if
+anyone finds a statement the source doesn't support. Editing an entry resets its medal, so fix disputed
+statements promptly.
+
+`kb/medals.json` is a snapshot of the site's medals, refreshed weekly by a workflow and bundled with the entries.
+To refresh it by hand: `python scripts/update_medals.py && python scripts/build_kb.py`.
 
 ## Optional fields
 

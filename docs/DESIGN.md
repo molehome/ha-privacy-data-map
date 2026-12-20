@@ -1,6 +1,6 @@
 # Privacy Data Map — design
 
-Last updated: 2026-12-20 · Status: Phase 1 built
+Last updated: 2026-12-20. Status: Phase 1 built; Phase 2 knowledge base and review site live, not yet released
 
 Privacy Data Map is a local-only Home Assistant integration that shows every household what personal data leaves the house, through which integration, to which company and country. It produces a home-scale record of processing, modelled on GDPR Article 30, plus an Exposures view covering voice assistants, LLMs, remote access and backups.
 
@@ -36,17 +36,17 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 3. **Report**: dated export of the record and exposures.
 4. **Change alerts**: a repair issue and an event when a new integration, exposed entity or LLM agent adds a flow.
 
-Sensors: `sensor.privacy_cloud_integrations`, `sensor.privacy_unknown_integrations`, `sensor.privacy_exposed_entities`.
+Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_integrations_with_unknown_connection`, `sensor.privacy_data_map_entities_exposed_to_assistants`.
 
 ## Evidence model
 
 | Layer | Label shown | Source | Covers |
 | --- | --- | --- | --- |
 | Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
-| Knowledge base | Vendor states | Bundled YAML per domain, each claim linked and dated | Recipient, regions, sub-processors, retention |
+| Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a weekly snapshot | Company responsible, regions, transfers, recipients, retention, AI training |
 | Observation (optional) | Observed | DNS logs (Pi-hole, AdGuard Home, TelltaleDNS) filtered to the HA host | Actual destinations; undeclared flows |
 
-A field with no evidence shows **Unknown**.
+A field with no evidence shows **Unknown**. Connections are shown as Cloud, Local, Internal (manifest `calculated`) or Unknown; built-in hardware integrations count as Local.
 
 ### Data category rules
 
@@ -75,7 +75,16 @@ A field with no evidence shows **Unknown**.
 
 ## Knowledge base
 
-See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every claim sourced and dated. Seeded with the top ~100 cloud integrations by install count; AI-drafted entries need a named reviewer; entries older than 12 months are flagged; bundled with each release.
+See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every statement sourced and dated; 40 entries so far, drafted from vendors' own policies. `scripts/build_kb.py` bundles them, with the medal snapshot `kb/medals.json`, into `kb.json` inside the integration; CI fails if the bundle is stale. Entries older than 12 months are flagged.
+
+### Reviews ([privacydatamap.org](https://privacydatamap.org))
+
+A Cloudflare Worker in `site/` serves pages built from the knowledge base and runs reviews:
+
+- **Email review (1 point):** the reviewer checks every statement, passes Turnstile and clicks a one-time confirmation link. The address is used only to send that email and is never stored; a keyed fingerprint prevents duplicates.
+- **GitHub review (2 points):** an issue from the `kb_review` template. `.github/workflows/kb-review.yml` sends it to the site with a GitHub Actions OIDC token, which the Worker verifies (this repository, `main`, that workflow, `issues` event), so no shared secret exists. Accounts must be 30+ days old.
+- **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+; any unsupported statement makes it Disputed. Bursts from one network are held for a person.
+- **In the panel:** `refresh-medals.yml` copies medals into `kb/medals.json` weekly; the panel shows them with "Review this entry" links. The integration itself never contacts the site.
 
 ## Architecture
 
@@ -101,8 +110,8 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 
 | Phase | Scope | Gate to next |
 | --- | --- | --- |
-| 1 — Inventory | Cloud vs local, core vs custom; data-category rules; full Exposures view; sidebar panel; no knowledge base | Tested on a throwaway HA instance and approved |
-| 2 — Knowledge base | Top ~100 cloud integrations; report export; change alerts and sensors; public Marketplace release | Top 100 entries reviewed and sourced |
+| 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
+| 2 — Knowledge base (in progress) | 40 entries drafted; review site, medals and GitHub reviews live; next: more entries by install count, first tagged release | Entries for the most-installed integrations reviewed |
 | 3 — Observation | DNS log correlation; mismatch flags for custom integrations; contributor tooling; staleness checks in CI | — |
 
 ## Risks
@@ -114,4 +123,5 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | Read as legal advice | Clear disclaimer; no compliance language |
 | HA internal APIs change | Pin minimum HA version, CI against beta, degrade to Unknown |
 | Copycat forks | Signed releases, clear provenance, checkable no-network guarantee |
-| Maintainer workload | Community PRs and AI-drafted entries from day one |
+| Maintainer workload | Anyone can review; medals replace maintainer sign-off; automation flags changes |
+| Gamed reviews | One per person per entry version, bots blocked, disposable emails refused, network bursts held, GitHub accounts 30+ days old, any dispute pauses the medal |

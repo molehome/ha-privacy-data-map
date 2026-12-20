@@ -2,7 +2,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** Phase 1 (early). The inventory, exposures, change alerts and panel work and are tested on Home Assistant 2026.10 and 2026.12. The vendor knowledge base (who receives the data, where, for how long) is Phase 2, so every cloud row currently says "Not in knowledge base yet".
+> **Status:** pre-release, not yet tagged. The inventory, exposures, change alerts and panel work and are tested on Home Assistant 2026.10 and 2026.12. The knowledge base has 40 entries, drafted from vendors' own policies and being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
 ## Install
 
@@ -50,7 +50,7 @@ automation:
 
 | View | What you get |
 | --- | --- |
-| Record of processing | One row per integration: local or cloud, the kinds of personal data involved, the recipient, regions and retention, and how each fact is known |
+| Record of processing | One row per integration: cloud, local or internal, the kinds of personal data involved, the company responsible, where it says data is kept, the entry's review medal, and links to the policy and to review the entry |
 | Exposures | Settings that send data out: entities exposed to voice assistants and LLM agents, remote access, backups, Companion app sensors, recorder retention |
 | Change alerts | A repair issue and an event when something new starts sending data out |
 | Report | A dated, plain-language export you can keep |
@@ -68,11 +68,28 @@ Each integration's connection carries one of these labels. Nothing is guessed.
 
 Connections are shown as **Cloud** (talks to a company's servers), **Local** (talks to a device on your network), **Internal** (talks to nothing; it only works things out inside Home Assistant, such as Sun or templates; the manifest calls this `calculated`) or **Unknown**.
 
-What a vendor says happens to the data comes from the bundled knowledge base: each statement is linked to the vendor's own policy and dated, and entries no person has checked yet are labelled "Needs review". [Contribute an entry](kb/README.md).
+What a vendor says happens to the data comes from the bundled knowledge base: each statement is linked to the vendor's own policy and dated.
+
+## Reviews and medals
+
+Anyone can check an entry against its sources at [privacydatamap.org](https://privacydatamap.org), confirming by email,
+or by opening a [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) on GitHub.
+
+| Medal | Points | Meaning |
+| --- | --- | --- |
+| Needs review | 0 | Drafted from the vendor's policy; no person has checked it |
+| ★ Bronze | 1 | Confirmed once |
+| ★ Silver | 2 to 4 | Confirmed more than once, or by a GitHub reviewer |
+| ★ Gold | 5 or more | Well established |
+| Disputed | – | A reviewer found a statement the source doesn't support |
+
+A confirmed email review is worth 1 point and a GitHub review 2. Medals reset when an entry changes. The panel shows
+medals from a snapshot bundled in each release (refreshed weekly), so the integration never contacts the site.
+[How to contribute an entry](kb/README.md).
 
 ## Design principles
 
-- **No network calls.** No telemetry, no update checks. The knowledge base ships inside each release.
+- **No network calls.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. Links in the panel only open in your browser when you click them.
 - **Read-only.** It never changes your configuration or blocks traffic.
 - **Stores labels and counts, never your data.** No entity states, locations or history are copied.
 - **Facts, not verdicts.** No privacy score.
@@ -86,7 +103,7 @@ Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home 
 
 | Signal | Read from |
 | --- | --- |
-| Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local). Custom integrations that don't declare one show as **Unknown** |
+| Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local, `calculated` = internal). Built-in hardware integrations (Green, Yellow, Connect ZBT) count as local. A knowledge-base entry can correct the manifest from your settings, for example Overkiz on the cloud API. Custom integrations that declare nothing show as **Unknown** |
 | Data categories | Entity domain and device class: location (`person`, `device_tracker`), images (`camera`), audio (`assist_satellite`), occupancy (`climate`, motion/door/window sensors), energy, security (`lock`, alarm), media, health (weight and health-named sensors) |
 | Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud |
 | LLM agents | Config entries that provide `conversation` or `ai_task` entities, and whether they may control the home (the Assist API) |
@@ -99,6 +116,7 @@ Analytics only counts as sending data when sharing is switched on.
 - [Design](docs/DESIGN.md)
 - [Decision log](docs/DECISIONS.md)
 - [Knowledge base and how to contribute](kb/README.md)
+- [privacydatamap.org site and review service](site/README.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)
 

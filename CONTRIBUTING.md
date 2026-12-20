@@ -2,9 +2,19 @@
 
 Thanks for helping. Two kinds of contribution are most useful.
 
+## Reviews
+
+The quickest way to help: pick an entry at [privacydatamap.org](https://privacydatamap.org/kb/) and check it against
+its sources. No account needed. With a GitHub account, open a
+[review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) instead; it counts double.
+
 ## Knowledge-base entries
 
 See [kb/README.md](kb/README.md). Every claim needs a link to the vendor's own published source and a check date.
+
+## The site
+
+`site/` holds privacydatamap.org. See [site/README.md](site/README.md). It deploys from `main` automatically.
 
 ## Code
 
@@ -20,6 +30,9 @@ python3.14 -m venv .venv && . .venv/bin/activate
 pip install -r requirements_test.txt
 ruff check . && ruff format --check .
 pytest -q
+python scripts/build_kb.py --check   # knowledge-base bundle is current
+python site/build.py                 # site builds
+node --test site/test/*.test.mjs     # Worker tests
 ```
 
 The test harness currently pins Home Assistant 2026.10. Changes that touch Home Assistant internals (`adapters.py`) should also be checked on a running instance of the newest release.

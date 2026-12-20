@@ -17,7 +17,7 @@ a Cloudflare Worker serves them and runs the review API.
 cd site
 npm ci
 pip install pyyaml
-printf 'TURNSTILE_SECRET=1x0000000000000000000000000000000AA\nPEPPER=local\nTURNSTILE_HOSTNAME=\nSITE_ORIGIN=http://privacydatamap.org\n' > .dev.vars
+printf 'TURNSTILE_SECRET=1x0000000000000000000000000000000AA\nPEPPER=local\nTURNSTILE_HOSTNAME=\nSITE_ORIGIN=http://privacydatamap.org\n' > .dev.vars   # wrangler dev rewrites Origin to the route host
 npx wrangler d1 execute privacydatamap-reviews --local --file schema.sql
 TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 ```
@@ -39,5 +39,26 @@ npx wrangler d1 execute privacydatamap-reviews --remote --command \
 
 Release one with `UPDATE reviews SET status='confirmed' WHERE id='…'`, or delete it.
 
-GitHub reviews (issue template `kb_review.yml`) are recorded by a maintainer with `source='github'`
-and `reviewer_hash` set to the HMAC of `github:<user id>`; tooling for this is still to do.
+## GitHub reviews
+
+Issues from the `kb_review.yml` template carry the `kb-review` label. `.github/workflows/kb-review.yml` parses the
+issue (in Python, never in a shell) and posts it to `POST /api/github-review` with a GitHub Actions OIDC token
+(audience `https://privacydatamap.org`). The Worker verifies the token's signature against GitHub's published keys
+and requires this repository, `refs/heads/main`, the `issues` event and that exact workflow file. It stores the review
+with `source='github'`, `ref='github:#<issue>'` and `reviewer_hash` = HMAC of `github:<user id>`, then the workflow
+comments the result on the issue. Editing the issue updates the review; closing it as "not planned" withdraws it.
+
+## Medals in the integration
+
+`.github/workflows/refresh-medals.yml` runs weekly (and on demand): it reads `/api/medals`, writes
+`kb/medals.json`, rebuilds the bundle and commits if anything changed.
+
+## Email
+
+- Reviews send from `review@privacydatamap.org` via Cloudflare Email Service (DKIM signed, return path `cf-bounce`).
+- `privacy@privacydatamap.org` forwards to the maintainer (Email Routing); every other address is dropped.
+
+## Tests
+
+`node --test site/test/*.test.mjs` covers the OIDC checks (forged, wrong repo, branch, workflow, event, audience,
+expiry), email normalisation and medal thresholds.

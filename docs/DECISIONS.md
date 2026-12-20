@@ -19,6 +19,13 @@ Newest first.
 | 2026-12-20 | Connection evidence is labelled Declared (manifest), From your setup (config changes the answer) or Unknown; Observed is kept for DNS evidence | "Observed" implied traffic had been watched when it had not |
 | 2026-12-20 | Unreviewed entries show "Needs review" instead of "AI draft · not reviewed"; the tooltip and `checked_by` still say who drafted it | Shorter and points at the action; provenance stays visible |
 | 2026-12-20 | The `iot_class` value `calculated` is shown as "Internal" | Says what it means: talks to nothing outside Home Assistant |
+| 2026-12-20 | Built-in integrations of type `hardware` with no `iot_class` count as Local | Green, Yellow and Connect ZBT describe local hardware; at most they check GitHub for firmware |
+| 2026-12-20 | Anyone can review; medals by points: Bronze 1, Silver 2-4, Gold 5+; Disputed when any statement is unsupported | 1,000+ entries can't depend on one reviewer |
+| 2026-12-20 | Email review 1 point, GitHub review 2; email confirmed by one-time link; address never stored, keyed fingerprint only | Most users have no GitHub account; confirmation proves a real inbox without keeping personal data |
+| 2026-12-20 | Review site at privacydatamap.org (.com redirects), Cloudflare Worker + D1 + Turnstile + Email Service, built from `site/` on every push to `main` | One repository, one branch; the site can't drift from the knowledge base |
+| 2026-12-20 | GitHub reviews authenticated with the workflow's OIDC token, not a shared secret | Nothing to leak or rotate |
+| 2026-12-20 | Medals reach the integration as a bundled weekly snapshot | Keeps the no-network-calls promise |
+| 2026-12-20 | Site serves `no-transform` and a strict CSP | Stops Cloudflare injecting its analytics beacon, which the privacy notice rules out |
 | 2026-12-20 | Schema stores sourced statements (`statement` + `source`), not ratings; "Not stated in the policy" is a valid answer | Silence in a policy is a finding; scores would be opinion |
 | 2026-12-20 | Entries carry `status` (draft, incomplete, reviewed); only a named person can mark one reviewed | AI drafts are useful but must be labelled as such in the panel |
 | 2026-12-20 | YAML is the source; `scripts/build_kb.py` bundles it to `kb.json`, and CI fails if the two differ | No YAML parsing or schema library at runtime; the integration only reads one JSON file |
