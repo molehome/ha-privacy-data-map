@@ -1,10 +1,12 @@
 name: Refresh medals
 
-# Copies the review medals from privacydatamap.org into the integration's bundled
-# knowledge base, so the panel shows them without making any network calls.
+# Every two weeks, copy review medals from privacydatamap.org into the integration's
+# bundled knowledge base, but only when an entry's medal level has changed. More
+# reviews of an entry that keep the same medal don't create an update.
+# The integration itself never contacts the site.
 on:
   schedule:
-    - cron: "41 5 * * 1"
+    - cron: "41 5 * * 1" # Mondays; the job only proceeds in even ISO weeks
   workflow_dispatch:
 
 permissions: {}
@@ -16,16 +18,29 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - name: Every other week
+        id: fortnight
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( 10#$(date -u +%V) % 2 )) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Odd week: skipping"
+          fi
+      - if: steps.fortnight.outputs.run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: steps.fortnight.outputs.run == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - run: pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0
-      - run: python scripts/update_medals.py
-      - run: python scripts/build_kb.py
-      - name: Commit if anything changed
+      - if: steps.fortnight.outputs.run == 'true'
+        id: medals
         run: |
-          if git diff --quiet; then echo "No change"; exit 0; fi
+          pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0
+          python scripts/update_medals.py
+      - name: Rebuild and commit
+        if: steps.medals.outputs.changed == 'true'
+        run: |
+          python scripts/build_kb.py
           git config user.name "privacydatamap-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kb/medals.json custom_components/privacy_data_map/kb.json

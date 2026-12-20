@@ -120,7 +120,7 @@ def test_medals_from_the_bundled_snapshot(tmp_path, monkeypatch) -> None:
         "entries": {"hive": {**_entries()["hive"]}},
         "medals": {
             "as_of": "2026-12-20",
-            "entries": {"hive": {"medal": "silver", "points": 3, "reviewers": 2}},
+            "entries": {"hive": {"medal": "silver"}},
         },
     }
     path = tmp_path / "kb.json"
@@ -128,7 +128,6 @@ def test_medals_from_the_bundled_snapshot(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(kb, "KB_FILE", path)
     summary = kb.summarise(kb._read()["hive"])
     assert summary["medal"] == "silver"
-    assert summary["medal_points"] == 3
     assert summary["medal_as_of"] == "2026-12-20"
     assert summary["review_url"] == "https://privacydatamap.org/review/hive/"
     assert summary["entry_url"] == "https://privacydatamap.org/kb/hive/"

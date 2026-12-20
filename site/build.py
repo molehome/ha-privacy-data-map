@@ -570,7 +570,7 @@ reviews by an entry's own author, are worth nothing.</p>
 It's recorded automatically within a minute or two, and the result is posted on your issue.
 Accounts need to be at least 30 days old. Closing your issue as "not planned" withdraws the review.</p>
 <p>Medals also appear in the Home Assistant panel. The integration never contacts this site; a snapshot of the
-medals is copied into it each week.</p>
+medals is copied into it every two weeks, when a medal has changed.</p>
 """
 
 CREDITS = f"""

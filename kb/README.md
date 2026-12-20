@@ -18,7 +18,7 @@ Medals are earned from reviews of the entry's current wording: Bronze 1 point, S
 anyone finds a statement the source doesn't support. Editing an entry resets its medal, so fix disputed
 statements promptly.
 
-`kb/medals.json` is a snapshot of the site's medals, refreshed weekly by a workflow and bundled with the entries.
+`kb/medals.json` is a snapshot of each entry's medal level, refreshed every two weeks, and only when an entry's medal changes, and bundled with the entries.
 To refresh it by hand: `python scripts/update_medals.py && python scripts/build_kb.py`.
 
 ## Optional fields

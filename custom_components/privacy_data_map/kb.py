@@ -81,7 +81,6 @@ def summarise(entry: dict[str, Any], today: date | None = None) -> dict[str, Any
         "vendor": entry.get("vendor"),
         "status": entry.get("status"),
         "medal": medal.get("medal") if medal.get("medal") in MEDALS else "none",
-        "medal_points": medal.get("points", 0),
         "medal_as_of": medal.get("as_of"),
         "entry_url": f"{SITE}/kb/{domain}/" if domain else None,
         "review_url": f"{SITE}/review/{domain}/" if domain else None,

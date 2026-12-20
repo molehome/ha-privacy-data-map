@@ -1,4 +1,4 @@
-"""Refresh kb/medals.json from privacydatamap.org.
+"""Refresh kb/medals.json from privacydatamap.org when a medal level has changed.
 
 Run from the repository root:  python scripts/update_medals.py
 The integration never fetches this itself; the snapshot ships inside it.
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 import json
+import os
 from pathlib import Path
 import sys
 import urllib.request
@@ -28,13 +29,11 @@ def fetch() -> dict:
 
 def main() -> int:
     data = fetch()["entries"]
+    # Only the medal level is kept: a 20th review of a Gold entry changes nothing here,
+    # so it doesn't cause an update for every Home Assistant that has the integration.
     entries = {
-        domain: {
-            "medal": v["medal"],
-            "points": v["points"],
-            "reviewers": v["reviewers"],
-        }
-        for domain, v in sorted(data.items())
+        d: {"medal": v["medal"]}
+        for d, v in sorted(data.items())
         if v["medal"] != "none"
     }
     current = json.loads(OUT.read_text()) if OUT.exists() else {"entries": None}
@@ -48,6 +47,9 @@ def main() -> int:
     }
     OUT.write_text(json.dumps(snapshot, indent=1, sort_keys=True) + "\n")
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(entries)} entries with a medal")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write("changed=true\n")
     return 0
 
 

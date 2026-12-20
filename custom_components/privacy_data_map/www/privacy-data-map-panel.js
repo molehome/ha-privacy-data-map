@@ -49,7 +49,7 @@ function kbBadge(kb) {
   if (kb.medal && MEDAL_LABELS[kb.medal]) {
     const title = kb.medal === "disputed"
       ? `A reviewer found a statement the source doesn't support.${asOf}`
-      : `Checked by people against the sources (${kb.medal_points} points).${asOf}`;
+      : `Checked by people against the sources.${asOf}`;
     badges.push(`<span class="pill medal-${esc(kb.medal)}" title="${esc(title)}">${esc(MEDAL_LABELS[kb.medal])}</span>`);
   } else {
     badges.push(`<span class="pill kb-draft" title="Drafted from the vendor's own published policy. No person has checked it yet.">Needs review</span>`);

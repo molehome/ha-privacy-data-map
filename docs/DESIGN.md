@@ -43,7 +43,7 @@ Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_
 | Layer | Label shown | Source | Covers |
 | --- | --- | --- | --- |
 | Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
-| Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a weekly snapshot | Company responsible, regions, transfers, recipients, retention, AI training |
+| Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a snapshot refreshed every two weeks | Company responsible, regions, transfers, recipients, retention, AI training |
 | Observation (optional) | Observed | DNS logs (Pi-hole, AdGuard Home, TelltaleDNS) filtered to the HA host | Actual destinations; undeclared flows |
 
 A field with no evidence shows **Unknown**. Connections are shown as Cloud, Local, Internal (manifest `calculated`) or Unknown; built-in hardware integrations count as Local.
@@ -84,7 +84,7 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **Email review (1 point):** the reviewer checks every statement, passes Turnstile and clicks a one-time confirmation link. The address is used only to send that email and is never stored; a keyed fingerprint prevents duplicates.
 - **GitHub review (2 points):** an issue from the `kb_review` template. `.github/workflows/kb-review.yml` sends it to the site with a GitHub Actions OIDC token, which the Worker verifies (this repository, `main`, that workflow, `issues` event), so no shared secret exists. Accounts must be 30+ days old.
 - **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+; any unsupported statement makes it Disputed. Bursts from one network are held for a person.
-- **In the panel:** `refresh-medals.yml` copies medals into `kb/medals.json` weekly; the panel shows them with "Review this entry" links. The integration itself never contacts the site.
+- **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); the panel shows them with "Review this entry" links. The integration itself never contacts the site.
 
 ## Architecture
 

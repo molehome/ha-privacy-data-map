@@ -24,7 +24,7 @@ Newest first.
 | 2026-12-20 | Email review 1 point, GitHub review 2; email confirmed by one-time link; address never stored, keyed fingerprint only | Most users have no GitHub account; confirmation proves a real inbox without keeping personal data |
 | 2026-12-20 | Review site at privacydatamap.org (.com redirects), Cloudflare Worker + D1 + Turnstile + Email Service, built from `site/` on every push to `main` | One repository, one branch; the site can't drift from the knowledge base |
 | 2026-12-20 | GitHub reviews authenticated with the workflow's OIDC token, not a shared secret | Nothing to leak or rotate |
-| 2026-12-20 | Medals reach the integration as a bundled weekly snapshot | Keeps the no-network-calls promise |
+| 2026-12-20 | Medals reach the integration as a bundled snapshot of medal levels only, refreshed every two weeks and only when a level changes | Keeps the no-network-calls promise without an update, and a restart, for every extra review |
 | 2026-12-20 | Site serves `no-transform` and a strict CSP | Stops Cloudflare injecting its analytics beacon, which the privacy notice rules out |
 | 2026-12-20 | Schema stores sourced statements (`statement` + `source`), not ratings; "Not stated in the policy" is a valid answer | Silence in a policy is a finding; scores would be opinion |
 | 2026-12-20 | Entries carry `status` (draft, incomplete, reviewed); only a named person can mark one reviewed | AI drafts are useful but must be labelled as such in the panel |

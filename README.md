@@ -84,7 +84,8 @@ or by opening a [review issue](https://github.com/molehome/ha-privacy-data-map/i
 | Disputed | – | A reviewer found a statement the source doesn't support |
 
 A confirmed email review is worth 1 point and a GitHub review 2. Medals reset when an entry changes. The panel shows
-medals from a snapshot bundled in each release (refreshed weekly), so the integration never contacts the site.
+medals from a snapshot bundled with the integration, refreshed every two weeks, and only when an entry's medal changes, so the integration never contacts the site.
+More reviews that keep an entry at the same medal don't create an update.
 [How to contribute an entry](kb/README.md).
 
 ## Design principles

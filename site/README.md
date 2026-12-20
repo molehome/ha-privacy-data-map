@@ -50,8 +50,9 @@ comments the result on the issue. Editing the issue updates the review; closing 
 
 ## Medals in the integration
 
-`.github/workflows/refresh-medals.yml` runs weekly (and on demand): it reads `/api/medals`, writes
-`kb/medals.json`, rebuilds the bundle and commits if anything changed.
+`.github/workflows/refresh-medals.yml` runs every other Monday (even ISO weeks) and on demand: it reads `/api/medals`
+and, only if an entry's medal level changed, rewrites `kb/medals.json`, rebuilds the bundle and commits. Points and
+reviewer counts are not copied, so a 20th review of a Gold entry creates no update.
 
 ## Email
 
