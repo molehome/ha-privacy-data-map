@@ -276,7 +276,7 @@ class PrivacyDataMapPanel extends HTMLElement {
             ? `Not in knowledge base yet${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
             : i.connection === "unknown"
             ? "Unknown"
-            : "Stays in your home"
+            : `Stays in your home${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
         }</td>
         <td><span class="pill ev-${esc(i.evidence)}">${esc(
           EVIDENCE_LABELS[i.evidence] || i.evidence

@@ -121,6 +121,9 @@ class Report:
         return data
 
 
+HARDWARE_NOTE = "Built-in hardware integration; may check online for firmware updates"
+
+
 def connection_for(iot_class: str | None) -> str:
     """Map a manifest iot_class to a connection label."""
     if not iot_class:
@@ -171,6 +174,7 @@ async def async_scan(hass: HomeAssistant) -> Report:
     records: list[IntegrationRecord] = []
     for domain in sorted(domains):
         integration = integrations.get(domain)
+        note = None
         if isinstance(integration, Integration):
             name = integration.name
             iot_class = integration.iot_class
@@ -179,6 +183,17 @@ async def async_scan(hass: HomeAssistant) -> Report:
             _LOGGER.debug("Integration %s not loaded: %s", domain, integration)
             name, iot_class, custom = domain, None, True
         connection = connection_for(iot_class)
+        if (
+            connection == CONNECTION_UNKNOWN
+            and not custom
+            and isinstance(integration, Integration)
+            and integration.integration_type == "hardware"
+        ):
+            # Built-in board and adapter integrations (Green, Yellow, Connect
+            # ZBT) declare no iot_class. They describe local hardware; at most
+            # they check online for firmware, which carries no personal data.
+            connection = CONNECTION_LOCAL
+            note = HARDWARE_NOTE
         records.append(
             IntegrationRecord(
                 domain=domain,
@@ -199,6 +214,7 @@ async def async_scan(hass: HomeAssistant) -> Report:
                     if connection == CONNECTION_UNKNOWN
                     else connection == CONNECTION_CLOUD
                 ),
+                note=note,
             )
         )
 
