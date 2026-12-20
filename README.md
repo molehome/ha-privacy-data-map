@@ -50,7 +50,7 @@ automation:
 
 | View | What you get |
 | --- | --- |
-| Record of processing | One row per integration: cloud, local or internal, the kinds of personal data involved, the company responsible, where it says data is kept, the entry's review medal, and links to the policy and to review the entry |
+| Record of processing | One row per integration: cloud, local or internal, the kinds of personal data involved, the company responsible, where it says data is kept, the entry's review medal (select it to review the entry on privacydatamap.org), and a link to the policy |
 | Exposures | Settings that send data out: entities exposed to voice assistants and LLM agents, remote access, backups, Companion app sensors, recorder retention |
 | Change alerts | A repair issue and an event when something new starts sending data out |
 | Report | A dated, plain-language export you can keep |

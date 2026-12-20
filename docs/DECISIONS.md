@@ -34,6 +34,7 @@ Newest first.
 
 | 2026-12-20 | Keep a keyed hash of each review's network block (IPv4 /24, IPv6 /48) for 90 days; one counted review per network per entry; Gold needs 3 networks or a GitHub review | Stops one person making Gold with several email addresses, without cookies or browser fingerprinting |
 | 2026-12-20 | Cap unclicked confirmation links at 3 per address per day, and all confirmation email at 150 per day | Stops the form being used to spam a stranger or exhaust the email allowance |
+| 2026-12-20 | In the panel, the medal pill is the link to review the entry; the separate "Review this entry" link is gone; medal pills use the theme's text colour for contrast in dark mode | One less line per row; the medal is where people look |
 
 ## Open
 

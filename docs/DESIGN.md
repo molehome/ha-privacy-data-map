@@ -31,7 +31,7 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 
 ## Outputs
 
-1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, and links to the policy and to review the entry.
+1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, which links to the entry's review page, and a link to the policy.
 2. **Exposures view** (below).
 3. **Report**: dated export of the record and exposures.
 4. **Change alerts**: a repair issue and an event when a new integration, exposed entity or LLM agent adds a flow.
@@ -84,7 +84,7 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **Email review (1 point):** the reviewer checks every statement, passes Turnstile and clicks a one-time confirmation link. The address is used only to send that email and is never stored; a keyed fingerprint prevents duplicates.
 - **GitHub review (2 points):** an issue from the `kb_review` template. `.github/workflows/kb-review.yml` sends it to the site with a GitHub Actions OIDC token, which the Worker verifies (this repository, `main`, that workflow, `issues` event), so no shared secret exists. Accounts must be 30+ days old.
 - **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+ from at least 3 networks (or with a GitHub review); any unsupported statement makes it Disputed. A second review from the same network, bursts, and reviews sent too fast or without opening sources are held for a person.
-- **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); the panel shows them with "Review this entry" links. The integration itself never contacts the site.
+- **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); in the panel the medal pill (or "Needs review") is itself the link to the entry's review page. The integration itself never contacts the site.
 
 ## Architecture
 

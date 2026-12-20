@@ -10,7 +10,7 @@ Last updated: 2026-12-20, end of the first build session (after the security rev
 | Knowledge base (`kb/`) | 40 entries: 38 draft, 2 incomplete (`netatmo`, `smartthings`). Covers all 25 cloud integrations on the maintainer's instance plus 15 more |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. Built from `site/` by Cloudflare Workers Builds on every push to `main` |
 | Reviews | Email (1 point) and GitHub (2 points) both live. One real review so far: `alexa_devices`, Bronze |
-| Medals in the panel | Snapshot `kb/medals.json`, refreshed every other Monday by `refresh-medals.yml`, only when a medal level changes |
+| Medals in the panel | The medal pill (or "Needs review") links to the entry's review page; there is no separate review link. Snapshot `kb/medals.json`, refreshed every other Monday by `refresh-medals.yml`, only when a medal level changes |
 | Review protections | Security review done 2026-12-20; all findings fixed (see below) |
 | CI | `validate.yml` (hassfest, HACS, tests, lint, bundle check, site build, Worker tests), CodeQL, Dependabot (actions, pip, npm in `site/`) |
 
