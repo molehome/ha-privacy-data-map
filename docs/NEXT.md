@@ -61,10 +61,12 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
 4. **Fix the two incomplete entries**: `smartthings` (now live on the maintainer's instance) and `netatmo`.
 5. **Expand the knowledge base, batch 3**: about 50 of the most-installed cloud integrations without an entry,
    using Home Assistant's public install counts. Same process as batches 1 and 2: draft from the vendor's own
-   policy, check every statement against its source a second time, fix, build, deploy.
+   policy, check every statement against its source a second time, fix, build, deploy. Long-term target and
+   tiers: see "Knowledge base: how big it should get" below.
 6. **Test a real GitHub review** end to end (open an issue from the `kb_review` template).
 7. **Merge open Dependabot pull requests.**
-8. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry.
+8. **Decide: opt-in live medal updates** (proposal below). Not built; would amend the "no network calls" decision.
+9. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry.
 
 ## Proposal: showing the panel on the site
 
@@ -94,3 +96,57 @@ actually does.
   (for example 3), using the workflow's own token. The Worker holds no GitHub credentials, and shouldn't.
 - GitHub users can still use the existing `kb_entry` issue template.
 - The privacy notice needs a line for requests.
+
+## Knowledge base: how big it should get
+
+Counted 2026-12-20 from Home Assistant core `main`, the HACS default list, and Home Assistant's public analytics
+(`data.json`, `custom_integrations.json`; opt-in installs only, so treat counts as a ranking, not a total).
+
+| Pool | Count |
+| --- | --- |
+| Core component folders | 1,604 |
+| …plumbing, no data flow of its own (virtual 170, system 98, entity 47, helper 30, hardware 6) | 351 |
+| Core device, service and hub integrations | about 1,250 |
+| …cloud (`cloud_polling`, `cloud_push`) | about 510 |
+| …local (`local_*`, `assumed_state`) | about 720 |
+| HACS / Marketplace default list (integrations) | 6,690 |
+| Custom integrations seen in analytics | 7,909 |
+
+Coverage of cloud-integration installs by number of core cloud entries: 30 → 83%, 50 → 89%, 100 → 95%,
+200 → 99%, 300 → 99.7%. Custom integrations have a long tail: top 100 → 56%, top 300 → 75%; 315 have 1,000+ installs.
+
+Target, about 300 hand-written entries plus about 720 generated:
+
+| Tier | Scope | How |
+| --- | --- | --- |
+| 1 | Top 200 core cloud integrations | Hand-written, "Needs review" until reviewed |
+| 2 | Custom integrations with 2,000+ installs (about 170), cloud ones only (probably 80-100) | Hand-written. Many of the biggest are local and drop out (localtuya, frigate, spook, adaptive_lighting, alarmo) |
+| 3 | About 720 core local integrations | Generated from `manifest.json` as "stays local" stubs, marked auto-classified, not sent for review |
+| 4 | Everything else | Fallback from the manifest's `iot_class`, shown as "Unknown"; users can request an entry |
+
+Biggest gaps on 2026-12-20, by installs: `co2signal`, `google`, `speedtestdotnet`, `home_connect`, `lg_thinq`,
+`telegram_bot`, `openweathermap`, `open_meteo`, `google_assistant`, `ios`, `google_drive`, `caldav`, `onedrive`,
+`miele`, `switchbot_cloud`, `tibber`, `ecovacs`, `alexa`, `blink`, `ezviz`.
+
+Caveat: `iot_class` is the developer's own label. A "local" integration found to call a cloud gets a hand-written entry.
+
+## Proposal: opt-in live medal updates
+
+Asked by the maintainer on 2026-12-20: could users who want faster review updates switch on pulling medals from
+privacydatamap.org, instead of waiting for the bundled snapshot? Yes; `GET /api/medals` already exists and
+`kb/medals.json` already names it as its `source`. Not built.
+
+| Question | Proposal |
+| --- | --- |
+| Default | Off. Opt-in in the options flow, with a plain description of what is sent and to whom |
+| What's fetched | The whole medals file, never a per-integration query (that would tell Cloudflare which integrations someone runs) |
+| What's sent | A bare GET: no identifier, no version, no query string. `If-None-Match` with the ETag, so most polls are a 304 |
+| How often | Daily, at a random minute per install |
+| Integrity | Response signed with Ed25519; public key shipped in the integration; anything unsigned or invalid is ignored |
+| Scope | Medals and review status only. Knowledge-base entries still ship only in releases, so remote data can change a badge but never what the map says about data flows |
+| Failure | Silent fallback to the bundled `medals.json`; use whichever `as_of` is newer |
+| Apply | In memory through the coordinator, no restart (bundled updates still use the restart decision) |
+| Honesty | When on, the integration lists itself as a flow in its own map: Privacy Data Map → Cloudflare (global) → IP address, daily |
+| Site side | Sign the response, add an ETag and `Cache-Control` so the edge serves most requests. Exclude `/api/medals` from Workers Logs or lower `head_sampling_rate` (now 1), so no log of Home Assistant users' IPs builds up |
+| Privacy notice | Add a paragraph on `/api/medals` requests: what is logged and for how long |
+| Size | About an evening, mostly signing and tests |
