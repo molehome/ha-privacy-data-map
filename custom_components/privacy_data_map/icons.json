@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": {
+      "cloud_integrations": { "default": "mdi:cloud-upload-outline" },
+      "unknown_integrations": { "default": "mdi:help-circle-outline" },
+      "exposed_entities": { "default": "mdi:account-voice" }
+    }
+  },
+  "services": {
+    "rescan": { "service": "mdi:refresh" }
+  }
+}

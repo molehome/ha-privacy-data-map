@@ -4,6 +4,12 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-20 | Minimum Home Assistant version 2026.10 | Config flows and websocket schemas moved from voluptuous to probatio; supporting older releases would need two code paths |
+| 2026-12-20 | The first scan is the baseline; only later additions raise an alert | Alerting on everything at install would be noise |
+| 2026-12-20 | Only flow keys (domains, assistant ids, backup agent ids) are stored; the report lives in memory | Keeps the promise of storing no personal data |
+| 2026-12-20 | Analytics counts as sending data only when sharing is on | It is a cloud integration that does nothing until the user opts in |
+| 2026-12-20 | The panel is a plain web component with no external libraries | No network requests beyond Home Assistant's own websocket |
+| 2026-12-20 | Automated tests run on 2026.10 (newest test harness); 2026.12 is checked on a running instance | The test harness does not yet support 2026.12 |
 | 2026-12-20 | Name: **Privacy Data Map**; repo `molehome/ha-privacy-data-map`; integration domain `privacy_data_map` | Plain description of what it does |
 | 2026-12-20 | One repository for everything, including the knowledge base (`kb/`) | Simpler to maintain; the knowledge base is still licensed separately (CC BY 4.0) for reuse |
 | 2026-12-20 | Phased delivery: Phase 1 inventory and exposures (no knowledge base), Phase 2 knowledge base and report, Phase 3 DNS observation | Phase 1 is useful on its own and proves the adapters first |
@@ -11,5 +17,5 @@ Newest first.
 
 ## Open
 
-- Report format: sidebar panel, PDF export, or both
+- Report format: the panel exports Markdown today; decide whether PDF is needed
 - DNS source: read TelltaleDNS, Pi-hole and AdGuard Home directly, or accept a generic log sensor

@@ -1,0 +1,79 @@
+"""Admin-only websocket commands used by the panel."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.components import websocket_api
+from homeassistant.core import HomeAssistant, callback
+import probatio
+
+from .const import DOMAIN
+from .coordinator import PrivacyDataMapCoordinator
+
+_REGISTERED = f"{DOMAIN}_ws_registered"
+
+
+@callback
+def async_register_websocket(hass: HomeAssistant) -> None:
+    """Register commands once per Home Assistant run."""
+    if hass.data.get(_REGISTERED):
+        return
+    websocket_api.async_register_command(hass, ws_report)
+    websocket_api.async_register_command(hass, ws_rescan)
+    websocket_api.async_register_command(hass, ws_acknowledge)
+    hass.data[_REGISTERED] = True
+
+
+def _coordinator(hass: HomeAssistant) -> PrivacyDataMapCoordinator | None:
+    entries = hass.config_entries.async_loaded_entries(DOMAIN)
+    return entries[0].runtime_data if entries else None
+
+
+def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
+    report = coordinator.data
+    return {
+        "report": report.as_dict() if report else None,
+        "baseline": coordinator.baseline_view(),
+    }
+
+
+@websocket_api.websocket_command({probatio.Required("type"): f"{DOMAIN}/report"})
+@websocket_api.require_admin
+@callback
+def ws_report(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Return the latest report."""
+    if (coordinator := _coordinator(hass)) is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
+        return
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command({probatio.Required("type"): f"{DOMAIN}/rescan"})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_rescan(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Scan now and return the new report."""
+    if (coordinator := _coordinator(hass)) is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
+        return
+    await coordinator.async_refresh()
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command({probatio.Required("type"): f"{DOMAIN}/acknowledge"})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_acknowledge(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Mark new data flows as reviewed."""
+    if (coordinator := _coordinator(hass)) is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
+        return
+    await coordinator.async_acknowledge()
+    connection.send_result(msg["id"], _payload(coordinator))

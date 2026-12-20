@@ -1,0 +1,330 @@
+"""Build the privacy report from the running Home Assistant instance.
+
+The report is held in memory and returned to the admin-only panel. Only
+flow keys (integration domains, assistant ids, backup agent ids) are ever
+written to disk, by the coordinator, for change detection.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+import logging
+from typing import Any
+
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
+from homeassistant.loader import Integration, async_get_integrations
+from homeassistant.util import dt as dt_util
+
+from . import adapters
+from .categories import (
+    CATEGORY_LABELS,
+    EntityFacts,
+    categorise,
+    sort_categories,
+)
+from .const import (
+    CONNECTION_CALCULATED,
+    CONNECTION_CLOUD,
+    CONNECTION_LOCAL,
+    CONNECTION_UNKNOWN,
+    DOMAIN,
+    EVIDENCE_OBSERVED,
+    EVIDENCE_UNKNOWN,
+)
+
+_LOGGER = logging.getLogger(__name__)
+
+
+@dataclass(slots=True)
+class IntegrationRecord:
+    """One row of the record of processing."""
+
+    domain: str
+    name: str
+    iot_class: str | None
+    connection: str
+    custom: bool
+    entry_count: int
+    entity_count: int
+    categories: list[str]
+    evidence: str
+    leaves_home: bool | None
+    note: str | None = None
+
+
+@dataclass(slots=True)
+class Report:
+    """A full scan result."""
+
+    scanned_at: datetime
+    ha_version: str
+    integrations: list[IntegrationRecord]
+    assistants: list[adapters.AssistantExposure]
+    manual_assistants: list[str]
+    llm_agents: list[adapters.LlmAgent]
+    voice_pipelines: list[dict[str, Any]]
+    remote_access: dict[str, Any]
+    backups: list[adapters.BackupLocation] | None
+    companion_devices: list[adapters.CompanionDevice]
+    recorder_keep_days: int | None
+    flows: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def cloud_integrations(self) -> list[IntegrationRecord]:
+        """Cloud integrations that are actually sending data."""
+        return [
+            i
+            for i in self.integrations
+            if i.connection == CONNECTION_CLOUD and i.leaves_home is not False
+        ]
+
+    @property
+    def unknown_integrations(self) -> list[IntegrationRecord]:
+        """Integrations that do not declare how they connect."""
+        return [i for i in self.integrations if i.connection == CONNECTION_UNKNOWN]
+
+    @property
+    def exposed_entity_ids(self) -> set[str]:
+        """Entities exposed to at least one enabled assistant."""
+        exposed: set[str] = set()
+        for assistant in self.assistants:
+            if assistant.enabled is not False:
+                exposed.update(assistant.entity_ids)
+        return exposed
+
+    @property
+    def categories_leaving(self) -> list[str]:
+        """Data categories held by at least one cloud integration."""
+        found: set[str] = set()
+        for record in self.cloud_integrations:
+            found.update(record.categories)
+        return sort_categories(found)
+
+    def as_dict(self) -> dict[str, Any]:
+        """Return a JSON-safe representation for the panel."""
+        data = asdict(self)
+        data["scanned_at"] = self.scanned_at.isoformat()
+        data["category_labels"] = CATEGORY_LABELS
+        data["summary"] = {
+            "integrations": len(self.integrations),
+            "cloud": len(self.cloud_integrations),
+            "local": sum(
+                1 for i in self.integrations if i.connection == CONNECTION_LOCAL
+            ),
+            "unknown": len(self.unknown_integrations),
+            "categories_leaving": self.categories_leaving,
+            "exposed_entities": len(self.exposed_entity_ids),
+        }
+        return data
+
+
+def connection_for(iot_class: str | None) -> str:
+    """Map a manifest iot_class to a connection label."""
+    if not iot_class:
+        return CONNECTION_UNKNOWN
+    if iot_class.startswith("cloud"):
+        return CONNECTION_CLOUD
+    if iot_class.startswith("local") or iot_class == "assumed_state":
+        return CONNECTION_LOCAL
+    if iot_class == "calculated":
+        return CONNECTION_CALCULATED
+    return CONNECTION_UNKNOWN
+
+
+async def async_scan(hass: HomeAssistant) -> Report:
+    """Scan the instance and return a report."""
+    entries = [
+        entry for entry in hass.config_entries.async_entries() if entry.domain != DOMAIN
+    ]
+    entries_by_domain: dict[str, int] = defaultdict(int)
+    for entry in entries:
+        entries_by_domain[entry.domain] += 1
+
+    entity_reg = er.async_get(hass)
+    platform_by_entity: dict[str, str] = {
+        entity.entity_id: entity.platform for entity in entity_reg.entities.values()
+    }
+    entities_by_entry: dict[str, list[str]] = defaultdict(list)
+    categories_by_domain: dict[str, set[str]] = defaultdict(set)
+    entity_count_by_domain: dict[str, int] = defaultdict(int)
+    for entity in entity_reg.entities.values():
+        if entity.disabled_by is not None or entity.platform == DOMAIN:
+            continue
+        if entity.config_entry_id:
+            entities_by_entry[entity.config_entry_id].append(entity.entity_id)
+        entity_count_by_domain[entity.platform] += 1
+        category = categorise(
+            EntityFacts(
+                entity_id=entity.entity_id,
+                device_class=entity.device_class or entity.original_device_class,
+            )
+        )
+        if category:
+            categories_by_domain[entity.platform].add(category)
+
+    domains = set(entries_by_domain)
+    integrations = await async_get_integrations(hass, domains)
+
+    records: list[IntegrationRecord] = []
+    for domain in sorted(domains):
+        integration = integrations.get(domain)
+        if isinstance(integration, Integration):
+            name = integration.name
+            iot_class = integration.iot_class
+            custom = not integration.is_built_in
+        else:
+            _LOGGER.debug("Integration %s not loaded: %s", domain, integration)
+            name, iot_class, custom = domain, None, True
+        connection = connection_for(iot_class)
+        records.append(
+            IntegrationRecord(
+                domain=domain,
+                name=name,
+                iot_class=iot_class,
+                connection=connection,
+                custom=custom,
+                entry_count=entries_by_domain[domain],
+                entity_count=entity_count_by_domain.get(domain, 0),
+                categories=sort_categories(categories_by_domain.get(domain, set())),
+                evidence=(
+                    EVIDENCE_UNKNOWN
+                    if connection == CONNECTION_UNKNOWN
+                    else EVIDENCE_OBSERVED
+                ),
+                leaves_home=(
+                    None
+                    if connection == CONNECTION_UNKNOWN
+                    else connection == CONNECTION_CLOUD
+                ),
+            )
+        )
+
+    _apply_opt_ins(hass, records)
+    records.sort(key=_record_sort_key)
+
+    report = Report(
+        scanned_at=dt_util.utcnow(),
+        ha_version=_ha_version(),
+        integrations=records,
+        assistants=adapters.exposed_entities(hass),
+        manual_assistants=adapters.manual_assistants(hass),
+        llm_agents=adapters.llm_agents(hass, entities_by_entry),
+        voice_pipelines=[
+            _describe_pipeline(pipeline, integrations_iot(records), platform_by_entity)
+            for pipeline in adapters.voice_pipelines(hass)
+        ],
+        remote_access=adapters.remote_access(hass),
+        backups=adapters.backup_locations(hass),
+        companion_devices=adapters.companion_devices(hass, entities_by_entry),
+        recorder_keep_days=adapters.recorder_keep_days(hass),
+    )
+    report.flows = flow_keys(report)
+    return report
+
+
+def _apply_opt_ins(hass: HomeAssistant, records: list[IntegrationRecord]) -> None:
+    """Cloud integrations that only send data when the user opts in."""
+    for record in records:
+        if record.domain == "analytics":
+            sharing = adapters.analytics_sharing(hass)
+            if sharing is False:
+                record.leaves_home = False
+                record.note = "Sharing is turned off"
+            elif sharing:
+                record.note = "Sharing is turned on"
+
+
+def _record_sort_key(record: IntegrationRecord) -> tuple[int, str]:
+    order = {
+        CONNECTION_CLOUD: 0,
+        CONNECTION_UNKNOWN: 1,
+        CONNECTION_LOCAL: 2,
+        CONNECTION_CALCULATED: 3,
+    }
+    return (order.get(record.connection, 4), record.name.lower())
+
+
+def integrations_iot(records: list[IntegrationRecord]) -> dict[str, str]:
+    """Map integration domain to connection label."""
+    return {record.domain: record.connection for record in records}
+
+
+def engine_connection(
+    engine: str | None,
+    by_domain: dict[str, str],
+    platform_by_entity: dict[str, str],
+) -> str | None:
+    """Work out whether a speech engine runs locally or in a cloud.
+
+    An engine is either an entity id (stt.example) whose owning integration
+    decides, or a legacy provider name that is itself an integration domain.
+    """
+    if not engine:
+        return None
+    if engine in ("homeassistant", "conversation.home_assistant"):
+        return CONNECTION_LOCAL
+    platform = platform_by_entity.get(engine, engine.split(".", 1)[0])
+    if "." in engine and engine not in platform_by_entity:
+        return None
+    return by_domain.get(platform)
+
+
+def _describe_pipeline(
+    pipeline: adapters.VoicePipeline,
+    by_domain: dict[str, str],
+    platform_by_entity: dict[str, str],
+) -> dict[str, Any]:
+    return {
+        "name": pipeline.name,
+        "stt_engine": pipeline.stt_engine,
+        "stt_connection": engine_connection(
+            pipeline.stt_engine, by_domain, platform_by_entity
+        ),
+        "tts_engine": pipeline.tts_engine,
+        "tts_connection": engine_connection(
+            pipeline.tts_engine, by_domain, platform_by_entity
+        ),
+        "conversation_engine": pipeline.conversation_engine,
+        "conversation_connection": engine_connection(
+            pipeline.conversation_engine, by_domain, platform_by_entity
+        ),
+    }
+
+
+def flow_keys(report: Report) -> dict[str, str]:
+    """Return a key per outbound data flow, with a human label.
+
+    Keys contain no personal data: integration domains, assistant ids,
+    backup agent ids and fixed words only.
+    """
+    flows: dict[str, str] = {}
+    for record in report.cloud_integrations:
+        flows[f"integration:{record.domain}"] = f"{record.name} (cloud integration)"
+    for assistant in report.assistants:
+        if (
+            assistant.enabled
+            and assistant.entity_ids
+            and assistant.assistant != ("conversation")
+        ):
+            flows[f"assistant:{assistant.assistant}"] = (
+                f"Entities exposed to {assistant.label}"
+            )
+    for agent in report.llm_agents:
+        flows[f"llm:{agent.domain}"] = f"{agent.title} (LLM agent)"
+    if report.remote_access.get("nabu_casa_remote_ui"):
+        flows["remote:nabu_casa"] = "Home Assistant Cloud remote access"
+    for backup in report.backups or []:
+        if backup.off_site:
+            flows[f"backup:{backup.agent_id}"] = (
+                f"Off-site backups to {backup.agent_id}"
+            )
+    return flows
+
+
+def _ha_version() -> str:
+    from homeassistant.const import __version__
+
+    return __version__

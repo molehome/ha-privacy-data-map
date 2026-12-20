@@ -1,0 +1,656 @@
+// Privacy Data Map sidebar panel.
+// Plain web component: no external libraries and no network requests other
+// than Home Assistant's own websocket connection.
+
+const CONNECTION_LABELS = {
+  cloud: "Cloud",
+  local: "Local",
+  calculated: "Calculated",
+  unknown: "Unknown",
+};
+
+const EVIDENCE_LABELS = {
+  observed: "Observed",
+  unknown: "Unknown",
+};
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fmtDate(iso) {
+  if (!iso) return "never";
+  try {
+    return new Date(iso).toLocaleString(undefined, {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch (e) {
+    return iso;
+  }
+}
+
+class PrivacyDataMapPanel extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
+    this._data = null;
+    this._error = null;
+    this._busy = false;
+    this._tab = "record";
+    this._filter = "all";
+    this._open = new Set();
+    this._loaded = false;
+  }
+
+  set hass(hass) {
+    const first = !this._hass;
+    this._hass = hass;
+    if (this._menu) {
+      this._menu.hass = hass;
+    }
+    if (first) {
+      this._fetch("report");
+    }
+  }
+
+  get hass() {
+    return this._hass;
+  }
+
+  set narrow(value) {
+    this._narrow = value;
+    if (this._menu) this._menu.narrow = value;
+  }
+
+  connectedCallback() {
+    if (!this._loaded) {
+      this._loaded = true;
+      this._render();
+    }
+  }
+
+  async _fetch(command) {
+    if (!this._hass) return;
+    this._busy = true;
+    this._render();
+    try {
+      this._data = await this._hass.connection.sendMessagePromise({
+        type: `privacy_data_map/${command}`,
+      });
+      this._error = null;
+    } catch (err) {
+      this._error = (err && err.message) || "Could not load the report.";
+    }
+    this._busy = false;
+    this._render();
+  }
+
+  _onClick(ev) {
+    const el = ev.target.closest("[data-action]");
+    if (!el) return;
+    const action = el.dataset.action;
+    if (action === "rescan") this._fetch("rescan");
+    else if (action === "ack") this._fetch("acknowledge");
+    else if (action === "download") this._download();
+    else if (action === "tab") {
+      this._tab = el.dataset.value;
+      this._render();
+    } else if (action === "filter") {
+      this._filter = el.dataset.value;
+      this._render();
+    } else if (action === "toggle") {
+      const key = el.dataset.value;
+      if (this._open.has(key)) this._open.delete(key);
+      else this._open.add(key);
+      this._render();
+    }
+  }
+
+  _download() {
+    const report = this._data && this._data.report;
+    if (!report) return;
+    const blob = new Blob([buildMarkdown(report)], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `privacy-data-map-${report.scanned_at.slice(0, 10)}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  _render() {
+    if (!this.shadowRoot) return;
+    const data = this._data;
+    const report = data && data.report;
+    let body;
+    if (this._error) {
+      body = `<div class="card error">${esc(this._error)}</div>`;
+    } else if (!report) {
+      body = `<div class="card muted">${
+        this._busy
+          ? "Scanning your setup…"
+          : "The first scan runs once Home Assistant has finished starting."
+      }</div>`;
+    } else {
+      body = [
+        this._renderPending(data.baseline),
+        this._renderSummary(report),
+        this._renderTabs(),
+        this._tab === "record"
+          ? this._renderRecord(report)
+          : this._renderExposures(report),
+      ].join("");
+    }
+
+    this.shadowRoot.innerHTML = `
+      <style>${STYLES}</style>
+      <div class="toolbar">
+        <span class="menu"></span>
+        <div class="title">Privacy Data Map</div>
+      </div>
+      <div class="content">
+        <header>
+          <div>
+            <h1>What leaves your house</h1>
+            <p class="muted">Which personal data leaves your home, through which integration.
+              Read-only: nothing here changes your setup.</p>
+          </div>
+          <div class="actions">
+            <span class="muted small">Last scan ${esc(fmtDate(report && report.scanned_at))}</span>
+            <button data-action="rescan" ${this._busy ? "disabled" : ""}>${
+              this._busy ? "Scanning…" : "Rescan"
+            }</button>
+            <button class="primary" data-action="download" ${report ? "" : "disabled"}>Download report</button>
+          </div>
+        </header>
+        ${body}
+        <footer class="muted small">Read-only · makes no network calls · stores labels and counts, never your data · not legal advice</footer>
+      </div>`;
+
+    const menuSlot = this.shadowRoot.querySelector(".menu");
+    if (!this._menu) {
+      this._menu = document.createElement("ha-menu-button");
+    }
+    this._menu.hass = this._hass;
+    this._menu.narrow = this._narrow;
+    menuSlot.appendChild(this._menu);
+  }
+
+  _renderPending(baseline) {
+    const pending = (baseline && baseline.pending) || {};
+    const labels = Object.values(pending);
+    if (!labels.length) return "";
+    return `<div class="card banner">
+      <div class="banner-text">
+        <strong>New data leaving your home (${labels.length})</strong>
+        <ul>${labels.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+      </div>
+      <button data-action="ack">Mark as reviewed</button>
+    </div>`;
+  }
+
+  _renderSummary(report) {
+    const s = report.summary;
+    const labels = report.category_labels || {};
+    const total = Math.max(s.integrations, 1);
+    const cloudPct = Math.round((s.cloud / total) * 100);
+    const localPct = Math.round((s.local / total) * 100);
+    const cats = s.categories_leaving.map((c) => labels[c] || c);
+    const exposures = countExposures(report);
+    return `<div class="tiles">
+      <div class="card tile">
+        <span class="label">Integrations</span>
+        <span class="big">${s.integrations}</span>
+        <span class="muted small">${s.cloud} sending to a cloud · ${s.local} local${
+          s.unknown ? ` · ${s.unknown} unknown` : ""
+        }${
+          s.integrations - s.cloud - s.local - s.unknown > 0
+            ? ` · ${s.integrations - s.cloud - s.local - s.unknown} other`
+            : ""
+        }</span>
+        <div class="bar" aria-hidden="true"><span class="local" style="width:${localPct}%"></span><span class="cloud" style="width:${cloudPct}%"></span></div>
+      </div>
+      <div class="card tile">
+        <span class="label">Data categories leaving</span>
+        <span class="big">${cats.length}</span>
+        <span class="muted small">${esc(cats.join(", ") || "None")}</span>
+      </div>
+      <div class="card tile">
+        <span class="label">Active exposures</span>
+        <span class="big">${exposures}</span>
+        <span class="muted small">Assistants, LLMs, remote access, off-site backups</span>
+      </div>
+      <div class="card tile">
+        <span class="label">Unknown connection</span>
+        <span class="big ${s.unknown ? "warn" : ""}">${s.unknown}</span>
+        <span class="muted small">Integrations that don't say how they connect</span>
+      </div>
+    </div>`;
+  }
+
+  _renderTabs() {
+    const tab = (id, label) =>
+      `<button class="tab ${this._tab === id ? "active" : ""}" data-action="tab" data-value="${id}">${label}</button>`;
+    return `<nav class="tabs">${tab("record", "Record of processing")}${tab(
+      "exposures",
+      "Exposures"
+    )}</nav>`;
+  }
+
+  _renderRecord(report) {
+    const labels = report.category_labels || {};
+    const rows = report.integrations.filter(
+      (i) => this._filter === "all" || i.connection === this._filter
+    );
+    const count = (c) => report.integrations.filter((i) => i.connection === c).length;
+    const chip = (id, label) =>
+      `<button class="chip ${this._filter === id ? "selected" : ""}" data-action="filter" data-value="${id}">${label}</button>`;
+    const body = rows
+      .map(
+        (i) => `<tr>
+        <th scope="row"><div class="name">${esc(i.name)}</div>
+          <div class="muted small">${esc(i.domain)} · ${i.custom ? "custom" : "built-in"}</div></th>
+        <td><span class="pill ${esc(i.connection)}">${esc(
+          CONNECTION_LABELS[i.connection] || i.connection
+        )}</span><div class="muted small">${esc(i.iot_class || "not declared")}</div></td>
+        <td>${
+          i.categories.length
+            ? i.categories.map((c) => `<span class="tag">${esc(labels[c] || c)}</span>`).join(" ")
+            : `<span class="muted">None detected</span>`
+        }</td>
+        <td class="muted">${
+          i.connection === "cloud" && i.leaves_home === false
+            ? esc(i.note || "Not sending")
+            : i.connection === "cloud"
+            ? `Not in knowledge base yet${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
+            : i.connection === "unknown"
+            ? "Unknown"
+            : "Stays in your home"
+        }</td>
+        <td><span class="pill ev-${esc(i.evidence)}">${esc(
+          EVIDENCE_LABELS[i.evidence] || i.evidence
+        )}</span></td>
+        <td class="num">${i.entity_count}</td>
+      </tr>`
+      )
+      .join("");
+    return `<section class="card flush">
+      <div class="section-head">
+        <h2>Record of processing</h2>
+        <div class="chips">${chip("all", `All ${report.integrations.length}`)}${chip(
+      "cloud",
+      `Cloud ${count("cloud")}`
+    )}${chip("local", `Local ${count("local")}`)}${chip("unknown", `Unknown ${count("unknown")}`)}${chip(
+      "calculated",
+      `Calculated ${count("calculated")}`
+    )}</div>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr>
+          <th scope="col">Integration</th><th scope="col">Connection</th>
+          <th scope="col">Personal data it handles</th><th scope="col">Recipient · region</th>
+          <th scope="col">Evidence</th><th scope="col" class="num">Entities</th>
+        </tr></thead>
+        <tbody>${body || `<tr><td colspan="6" class="muted">Nothing in this view.</td></tr>`}</tbody>
+      </table></div>
+    </section>
+    ${this._renderCategories(report)}`;
+  }
+
+  _renderCategories(report) {
+    const labels = report.category_labels || {};
+    const counts = {};
+    for (const key of Object.keys(labels)) counts[key] = { cloud: 0, local: 0 };
+    for (const i of report.integrations) {
+      for (const c of i.categories) {
+        if (!counts[c]) continue;
+        if (i.connection === "cloud" && i.leaves_home !== false) counts[c].cloud += 1;
+        else counts[c].local += 1;
+      }
+    }
+    const max = Math.max(1, ...Object.values(counts).map((v) => v.cloud));
+    const rows = Object.keys(labels)
+      .map((key) => {
+        const v = counts[key];
+        const pct = Math.round((v.cloud / max) * 100);
+        const note = v.cloud
+          ? `<strong>${v.cloud} cloud</strong>`
+          : v.local
+          ? `<strong class="ok">stays local</strong>`
+          : `<span class="muted">none found</span>`;
+        return `<div class="cat">
+          <div class="cat-head"><span>${esc(labels[key])}</span>${note}</div>
+          <div class="track"><span style="width:${pct}%"></span></div>
+        </div>`;
+      })
+      .join("");
+    return `<section class="card">
+      <h2>What leaves, by category</h2>
+      <p class="muted small">Integrations that handle each kind of data and send it through a vendor's cloud.</p>
+      ${rows}
+    </section>`;
+  }
+
+  _renderExposures(report) {
+    const cards = [];
+
+    for (const a of report.assistants) {
+      const key = `assistant:${a.assistant}`;
+      const state =
+        a.enabled === false ? "Off" : a.enabled === null ? "Unknown" : "On";
+      const open = this._open.has(key);
+      cards.push(
+        card(
+          a.label,
+          state,
+          a.enabled === false || a.assistant === "conversation" ? "neutral" : "cloud",
+          `<span class="big">${a.entity_ids.length}</span> <span class="muted">entities exposed</span>`,
+          a.assistant === "conversation"
+            ? "Seen by Assist, and by any LLM agent allowed to control the home."
+            : "Exposed states are sent to the assistant's company.",
+          a.entity_ids.length
+            ? `<button class="link" data-action="toggle" data-value="${esc(key)}">${
+                open ? "Hide" : "Show"
+              } entities</button>${
+                open
+                  ? `<ul class="list">${a.entity_ids
+                      .map((e) => `<li><code>${esc(e)}</code></li>`)
+                      .join("")}</ul>`
+                  : ""
+              }`
+            : ""
+        )
+      );
+    }
+
+    if (report.manual_assistants.length) {
+      cards.push(
+        card(
+          "Assistants set up in YAML",
+          "Check",
+          "cloud",
+          `<span class="muted">${esc(report.manual_assistants.join(", "))}</span>`,
+          "Exposure for these is set in configuration files, which this panel can't read."
+        )
+      );
+    }
+
+    const conversationCount =
+      (report.assistants.find((a) => a.assistant === "conversation") || {})
+        .entity_ids?.length || 0;
+    if (report.llm_agents.length) {
+      for (const agent of report.llm_agents) {
+        cards.push(
+          card(
+            `LLM agent: ${agent.title}`,
+            agent.can_control ? "Can control" : "No control",
+            "cloud",
+            agent.can_control
+              ? `<span class="big">${conversationCount}</span> <span class="muted">entities it can see</span>`
+              : `<span class="muted">Sees only what automations send it</span>`,
+            `${esc(agent.domain)} · ${agent.agent_entities.length} agent ${
+              agent.agent_entities.length === 1 ? "entity" : "entities"
+            }`
+          )
+        );
+      }
+    } else {
+      cards.push(
+        card("LLM agents", "None", "local", `<span class="muted">No LLM agents found</span>`, "")
+      );
+    }
+
+    for (const p of report.voice_pipelines) {
+      const where = (engine, c) =>
+        !engine ? "not set" : c === "cloud" ? "cloud" : c === "local" ? "local" : "unknown";
+      const anyCloud = [p.stt_connection, p.tts_connection, p.conversation_connection].includes(
+        "cloud"
+      );
+      cards.push(
+        card(
+          `Voice pipeline: ${p.name}`,
+          anyCloud ? "Uses cloud" : "Local",
+          anyCloud ? "cloud" : "local",
+          `<div class="small">Speech to text: <strong>${esc(where(p.stt_engine, p.stt_connection))}</strong></div>
+           <div class="small">Text to speech: <strong>${esc(where(p.tts_engine, p.tts_connection))}</strong></div>
+           <div class="small">Conversation: <strong>${esc(where(p.conversation_engine, p.conversation_connection))}</strong></div>`,
+          "Recorded speech leaves the house when speech-to-text runs in a cloud."
+        )
+      );
+    }
+
+    const remote = report.remote_access || {};
+    const nabu = remote.nabu_casa_remote_ui;
+    cards.push(
+      card(
+        "Remote access",
+        nabu ? "On" : nabu === false ? "Off" : "Unknown",
+        nabu ? "cloud" : "local",
+        `<div class="small">Home Assistant Cloud remote UI: <strong>${
+          nabu ? "on" : nabu === false ? "off" : "unknown"
+        }</strong></div>
+         <div class="small">External URL set: <strong>${remote.external_url_set ? "yes" : "no"}</strong></div>`,
+        "A way into your home from the internet."
+      )
+    );
+
+    if (report.backups === null) {
+      cards.push(card("Backups", "Unknown", "neutral", `<span class="muted">Couldn't read backup settings</span>`, ""));
+    } else {
+      const off = report.backups.filter((b) => b.off_site);
+      const allEnc = report.backups.length && report.backups.every((b) => b.encrypted);
+      cards.push(
+        card(
+          "Backups",
+          report.backups.length ? (allEnc ? "Encrypted" : "Check encryption") : "None",
+          off.length ? (allEnc ? "local" : "cloud") : "local",
+          `<span class="big">${report.backups.length}</span> <span class="muted">locations · ${off.length} off-site</span>`,
+          report.backups
+            .map(
+              (b) =>
+                `${esc(b.agent_id)}: ${b.off_site ? "off-site" : "local"}, ${
+                  b.encrypted ? "encrypted" : b.encrypted === false ? "not encrypted" : "unknown"
+                }`
+            )
+            .join("<br>") || "No automatic backups configured."
+        )
+      );
+    }
+
+    const devices = report.companion_devices;
+    cards.push(
+      card(
+        "Companion apps",
+        devices.some((d) => d.sends_location) ? "Location" : "None",
+        "neutral",
+        `<span class="big">${devices.filter((d) => d.sends_location).length}</span> <span class="muted">devices sending location</span>`,
+        devices.length
+          ? devices
+              .map(
+                (d) =>
+                  `${esc(d.title)}: ${d.sensor_count} sensors${
+                    d.via_cloud_relay ? ", via Home Assistant Cloud relay" : ""
+                  }`
+              )
+              .join("<br>")
+          : "No Companion apps registered."
+      )
+    );
+
+    cards.push(
+      card(
+        "Recorder",
+        "Local",
+        "local",
+        `<span class="big">${report.recorder_keep_days ?? "?"}</span> <span class="muted">days of history kept</span>`,
+        "How long history about the people in your home stays on this machine."
+      )
+    );
+
+    return `<section class="card">
+      <h2>Exposures</h2>
+      <p class="muted small">Settings that send data out, even though they aren't integrations.</p>
+      <div class="grid">${cards.join("")}</div>
+    </section>`;
+  }
+}
+
+function card(title, badge, tone, main, note, extra = "") {
+  return `<div class="ex">
+    <div class="ex-head"><strong>${esc(title)}</strong><span class="pill ${tone}">${esc(badge)}</span></div>
+    <div>${main}</div>
+    ${note ? `<div class="muted small">${note}</div>` : ""}
+    ${extra}
+  </div>`;
+}
+
+function countExposures(report) {
+  let n = 0;
+  for (const a of report.assistants) {
+    if (a.enabled && a.entity_ids.length && a.assistant !== "conversation") n += 1;
+  }
+  n += report.llm_agents.length;
+  if (report.remote_access && report.remote_access.nabu_casa_remote_ui) n += 1;
+  n += (report.backups || []).filter((b) => b.off_site).length;
+  return n;
+}
+
+function buildMarkdown(report) {
+  const labels = report.category_labels || {};
+  const lines = [];
+  lines.push("# Privacy Data Map report", "");
+  lines.push(`Scanned: ${report.scanned_at} · Home Assistant ${report.ha_version}`, "");
+  const s = report.summary;
+  lines.push(
+    `- Integrations: ${s.integrations} (${s.local} local, ${s.cloud} cloud, ${s.unknown} unknown)`,
+    `- Data categories leaving the home: ${
+      s.categories_leaving.map((c) => labels[c] || c).join(", ") || "none"
+    }`,
+    `- Entities exposed to assistants: ${s.exposed_entities}`,
+    ""
+  );
+  lines.push("## Record of processing", "");
+  lines.push("| Integration | Connection | Personal data | Evidence |", "| --- | --- | --- | --- |");
+  for (const i of report.integrations) {
+    lines.push(
+      `| ${i.name} (\`${i.domain}\`${i.custom ? ", custom" : ""}) | ${
+        CONNECTION_LABELS[i.connection] || i.connection
+      }${i.note ? ` (${i.note})` : ""} | ${i.categories.map((c) => labels[c] || c).join(", ") || "-"} | ${
+        EVIDENCE_LABELS[i.evidence] || i.evidence
+      } |`
+    );
+  }
+  lines.push("", "## Exposures", "");
+  for (const a of report.assistants) {
+    lines.push(
+      `- ${a.label}: ${a.enabled === false ? "off" : "on"}, ${a.entity_ids.length} entities exposed`
+    );
+  }
+  for (const agent of report.llm_agents) {
+    lines.push(`- LLM agent ${agent.title} (${agent.domain}): ${agent.can_control ? "can control the home" : "no control"}`);
+  }
+  for (const p of report.voice_pipelines) {
+    lines.push(
+      `- Voice pipeline ${p.name}: speech to text ${p.stt_connection || "unknown"}, text to speech ${
+        p.tts_connection || "unknown"
+      }`
+    );
+  }
+  const r = report.remote_access || {};
+  lines.push(`- Home Assistant Cloud remote UI: ${r.nabu_casa_remote_ui ? "on" : "off"}`);
+  if (report.backups) {
+    for (const b of report.backups) {
+      lines.push(`- Backup to ${b.agent_id}: ${b.off_site ? "off-site" : "local"}, ${b.encrypted ? "encrypted" : "not encrypted"}`);
+    }
+  }
+  lines.push(
+    `- Companion apps sending location: ${report.companion_devices.filter((d) => d.sends_location).length}`,
+    `- Recorder keeps: ${report.recorder_keep_days ?? "unknown"} days`,
+    "",
+    "Generated by Privacy Data Map. Not legal advice."
+  );
+  return lines.join("\n") + "\n";
+}
+
+const STYLES = `
+  :host { display: block; background: var(--primary-background-color); color: var(--primary-text-color);
+    min-height: 100vh; font-family: var(--paper-font-body1_-_font-family, Roboto, sans-serif); }
+  .toolbar { display: flex; align-items: center; height: var(--header-height, 56px); padding: 0 12px;
+    background: var(--app-header-background-color, var(--primary-color)); color: var(--app-header-text-color, #fff);
+    font-size: 20px; gap: 4px; box-sizing: border-box; }
+  .toolbar .title { margin-left: 8px; }
+  .content { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  h1 { margin: 0 0 4px; font-size: 24px; font-weight: 500; }
+  h2 { margin: 0 0 8px; font-size: 17px; font-weight: 500; }
+  p { margin: 0; }
+  .muted { color: var(--secondary-text-color); }
+  .small { font-size: 13px; }
+  .ok { color: var(--success-color, #2e7d32); }
+  .warn { color: var(--error-color, #b71c1c); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  button { font: inherit; font-size: 14px; min-height: 40px; padding: 0 16px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--divider-color); background: var(--card-background-color); color: var(--primary-text-color); }
+  button.primary { background: var(--primary-color); color: var(--text-primary-color, #fff); border-color: var(--primary-color); }
+  button:disabled { opacity: .6; cursor: default; }
+  button.link { border: none; background: none; color: var(--primary-color); padding: 0; min-height: 32px; align-self: flex-start; }
+  .card { background: var(--card-background-color); border-radius: var(--ha-card-border-radius, 12px);
+    border: 1px solid var(--divider-color); padding: 16px; box-sizing: border-box; }
+  .card.flush { padding: 0; overflow: hidden; }
+  .card.error { border-color: var(--error-color); }
+  .banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    border-color: var(--warning-color, #ffa000); }
+  .banner ul { margin: 6px 0 0; padding-left: 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .tile { display: flex; flex-direction: column; gap: 4px; }
+  .label { font-size: 13px; color: var(--secondary-text-color); font-weight: 500; }
+  .big { font-size: 28px; font-weight: 600; }
+  .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; background: var(--divider-color); }
+  .bar .local { background: var(--success-color, #2e7d32); }
+  .bar .cloud { background: var(--warning-color, #ef6c00); }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--divider-color); }
+  .tab { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--secondary-text-color); }
+  .tab.active { color: var(--primary-text-color); border-bottom-color: var(--primary-color); font-weight: 500; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 16px 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { min-height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13px; }
+  .chip.selected { background: var(--primary-text-color); color: var(--card-background-color); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--divider-color); }
+  thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--secondary-text-color); font-weight: 600; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  th[scope=row] { font-weight: 400; }
+  .name { font-weight: 500; }
+  .num { text-align: right; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap;
+    background: var(--secondary-background-color); color: var(--primary-text-color); }
+  .pill.cloud { background: rgba(239,108,0,.16); }
+  .pill.local, .pill.ev-observed { background: rgba(46,125,50,.16); }
+  .pill.unknown, .pill.ev-unknown { background: rgba(183,28,28,.14); }
+  .tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 12px;
+    background: var(--secondary-background-color); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .ex { border: 1px solid var(--divider-color); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ex .big { font-size: 22px; }
+  .list { margin: 4px 0 0; padding-left: 18px; max-height: 220px; overflow: auto; font-size: 12px; overflow-wrap: anywhere; }
+  .cat { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; }
+  .cat-head { display: flex; justify-content: space-between; gap: 8px; }
+  .track { height: 8px; border-radius: 4px; background: var(--divider-color); }
+  .track span { display: block; height: 8px; border-radius: 4px; background: var(--primary-color); }
+  footer { text-align: center; padding-top: 8px; }
+`;
+
+customElements.define("privacy-data-map-panel", PrivacyDataMapPanel);

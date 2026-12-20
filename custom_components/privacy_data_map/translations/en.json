@@ -1,0 +1,39 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Privacy Data Map is already set up."
+    },
+    "step": {
+      "user": {
+        "title": "Privacy Data Map",
+        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It makes no network calls and stores only labels and counts. A Privacy panel will appear in the sidebar for administrators."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cloud_integrations": { "name": "Cloud integrations" },
+      "unknown_integrations": { "name": "Integrations with unknown connection" },
+      "exposed_entities": { "name": "Entities exposed to assistants" }
+    }
+  },
+  "issues": {
+    "new_data_flows": {
+      "title": "New data leaving your home ({count})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "New data leaving your home",
+            "description": "Privacy Data Map found {count} new way(s) that data leaves your home since you last reviewed:\n\n{flows}\n\nOpen the Privacy panel for details. Select Submit to mark these as reviewed."
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "rescan": {
+      "name": "Rescan",
+      "description": "Scans your setup again now."
+    }
+  }
+}

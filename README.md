@@ -2,7 +2,49 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** in design. Nothing is released yet. Do not install.
+> **Status:** Phase 1 (early). The inventory, exposures, change alerts and panel work and are tested on Home Assistant 2026.10 and 2026.12. The vendor knowledge base (who receives the data, where, for how long) is Phase 2, so every cloud row currently says "Not in knowledge base yet".
+
+## Install
+
+Requires Home Assistant 2026.10 or later.
+
+**Marketplace (HACS)**
+
+1. In Home Assistant open **Marketplace** (or HACS), then the menu ⋮ → **Custom repositories**.
+2. Add `https://github.com/molehome/ha-privacy-data-map` with type **Integration**.
+3. Find **Privacy Data Map**, select **Download**, then restart Home Assistant.
+4. Go to **Settings → Devices & services → Add integration → Privacy Data Map**.
+
+**Manual**
+
+Copy `custom_components/privacy_data_map` into your Home Assistant `config/custom_components/` folder, restart, then add the integration as in step 4.
+
+A **Privacy** item appears in the sidebar for administrators. The first scan runs once Home Assistant has finished starting; whatever exists then becomes the baseline, so you are only alerted to *new* data flows after that.
+
+## What you get
+
+| Feature | Details |
+| --- | --- |
+| Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown, counts only) |
+| Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` |
+| Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
+| Action | `privacy_data_map.rescan` |
+| Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
+
+Example automation for the change alert:
+
+```yaml
+automation:
+  - alias: Privacy alert
+    triggers:
+      - trigger: event
+        event_type: privacy_data_map_new_flow
+    actions:
+      - action: notify.notify
+        data:
+          title: New data leaving the house
+          message: "{{ trigger.event.data.description }}"
+```
 
 ## What it will show
 
@@ -33,7 +75,19 @@ Every field carries one of three labels. Nothing is guessed.
 
 ## Where data is stored
 
-Privacy Data Map writes one file, in Home Assistant's own `.storage` folder, holding integration names, data-category labels and counts. It sends nothing anywhere.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere.
+
+## How it works
+
+| Signal | Read from |
+| --- | --- |
+| Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local). Custom integrations that don't declare one show as **Unknown** |
+| Data categories | Entity domain and device class: location (`person`, `device_tracker`), images (`camera`), audio (`assist_satellite`), occupancy (`climate`, motion/door/window sensors), energy, security (`lock`, alarm), media, health (weight and health-named sensors) |
+| Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud |
+| LLM agents | Config entries that provide `conversation` or `ai_task` entities, and whether they may control the home (the Assist API) |
+| Remote access, backups, Companion apps, recorder | Home Assistant Cloud preferences, backup settings, `mobile_app` registrations, recorder retention |
+
+Analytics only counts as sending data when sharing is switched on.
 
 ## Documentation
 

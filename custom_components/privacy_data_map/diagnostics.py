@@ -1,0 +1,50 @@
+"""Diagnostics: counts and labels only, never entity ids."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from homeassistant.core import HomeAssistant
+
+from .coordinator import PrivacyConfigEntry
+
+
+async def async_get_config_entry_diagnostics(
+    hass: HomeAssistant, entry: PrivacyConfigEntry
+) -> dict[str, Any]:
+    """Return diagnostics that are safe to paste into a public issue."""
+    coordinator = entry.runtime_data
+    report = coordinator.data
+    if report is None:
+        return {"scanned": False}
+    return {
+        "scanned": True,
+        "ha_version": report.ha_version,
+        "integrations": [
+            {
+                "domain": i.domain,
+                "iot_class": i.iot_class,
+                "custom": i.custom,
+                "categories": i.categories,
+            }
+            for i in report.integrations
+        ],
+        "assistants": {
+            a.assistant: {"enabled": a.enabled, "exposed": len(a.entity_ids)}
+            for a in report.assistants
+        },
+        "llm_agents": [
+            {"domain": a.domain, "can_control": a.can_control}
+            for a in report.llm_agents
+        ],
+        "voice_pipelines": len(report.voice_pipelines),
+        "remote_access": report.remote_access,
+        "backup_locations": None
+        if report.backups is None
+        else [
+            {"off_site": b.off_site, "encrypted": b.encrypted} for b in report.backups
+        ],
+        "companion_devices": len(report.companion_devices),
+        "recorder_keep_days": report.recorder_keep_days,
+        "pending_flows": len(coordinator.baseline["pending"]),
+    }

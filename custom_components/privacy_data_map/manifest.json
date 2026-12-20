@@ -1,0 +1,22 @@
+{
+  "domain": "privacy_data_map",
+  "name": "Privacy Data Map",
+  "after_dependencies": [
+    "assist_pipeline",
+    "backup",
+    "cloud",
+    "conversation",
+    "mobile_app",
+    "recorder"
+  ],
+  "codeowners": ["@molehome"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "repairs", "websocket_api"],
+  "documentation": "https://github.com/molehome/ha-privacy-data-map",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/molehome/ha-privacy-data-map/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

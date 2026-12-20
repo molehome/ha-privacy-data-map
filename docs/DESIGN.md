@@ -1,6 +1,6 @@
 # Privacy Data Map — design
 
-Last updated: 2026-12-20
+Last updated: 2026-12-20 · Status: Phase 1 built
 
 Privacy Data Map is a local-only Home Assistant integration that shows every household what personal data leaves the house, through which integration, to which company and country. It produces a home-scale record of processing, modelled on GDPR Article 30, plus an Exposures view covering voice assistants, LLMs, remote access and backups.
 
