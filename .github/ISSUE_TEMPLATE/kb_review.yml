@@ -1,0 +1,40 @@
+name: Review a knowledge-base entry
+description: Check every statement in an entry against its source. A GitHub review counts double.
+title: "Review: <integration domain>"
+labels: ["kb-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open the entry on https://privacydatamap.org/kb/ and check each statement against the page it links to.
+        A review only counts if you check every statement.
+  - type: input
+    id: domain
+    attributes:
+      label: Integration domain
+      description: As shown on the entry page, for example `hive`
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Every statement matches its source
+        - Some statements don't match, or I couldn't find them
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For any statement that doesn't match, say which one and what the source actually says.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I opened every source link and checked every statement myself.
+          required: true
+        - label: I didn't write this entry.
+          required: true

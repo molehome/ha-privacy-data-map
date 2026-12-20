@@ -1,0 +1,332 @@
+// privacydatamap.org Worker: serves the static site and runs the review API.
+//
+// Privacy design: the reviewer's email address is used to send one confirmation
+// message and is never written anywhere. Only a keyed one-way fingerprint
+// (HMAC-SHA-256) is stored, to stop duplicate reviews.
+
+const CONFIRM_WINDOW_MS = 30 * 60 * 1000;
+const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+const IP_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const MAX_BODY = 32 * 1024;
+const MAX_PER_IP_PER_HOUR = 10;
+const BURST_WINDOW_MS = 10 * 60 * 1000;
+const BURST_LIMIT = 3;
+const POINTS = { email: 1, github: 2 };
+const ANSWERS = new Set(["yes", "no", "missing"]);
+
+const API_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "cache-control": "no-store",
+  "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "cross-origin-resource-policy": "same-origin",
+};
+
+const PAGE_HEADERS = {
+  "content-type": "text/html; charset=utf-8",
+  "cache-control": "no-store",
+  "content-security-policy":
+    "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-robots-tag": "noindex",
+  "x-frame-options": "DENY",
+};
+
+const json = (status, body, extra = {}) =>
+  new Response(JSON.stringify(body), { status, headers: { ...API_HEADERS, ...extra } });
+
+// ---------------------------------------------------------------- helpers
+const enc = new TextEncoder();
+const b64url = (bytes) =>
+  btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+async function sha256(text) {
+  return hex(await crypto.subtle.digest("SHA-256", enc.encode(text)));
+}
+
+async function hmac(secret, text) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", key, enc.encode(text)));
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// ---------------------------------------------------------------- email checks
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+
+export function normaliseEmail(raw) {
+  const email = String(raw).trim().toLowerCase();
+  if (email.length > 254 || !EMAIL_RE.test(email)) return null;
+  let [local, domain] = email.split("@");
+  if (domain === "googlemail.com") domain = "gmail.com";
+  local = local.split("+")[0];
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  if (!local) return null;
+  const [origLocal] = String(raw).trim().split("@");
+  return { address: `${origLocal}@${domain}`, normalised: `${local}@${domain}`, domain };
+}
+
+let disposable = null;
+async function isDisposable(env, origin, domain) {
+  if (!disposable) {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/data/disposable-domains.txt`));
+    disposable = new Set((await res.text()).split("\n").filter(Boolean));
+  }
+  const parts = domain.split(".");
+  for (let i = 0; i < parts.length - 1; i += 1) {
+    if (disposable.has(parts.slice(i).join("."))) return true;
+  }
+  return false;
+}
+
+async function acceptsMail(domain) {
+  try {
+    const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=MX`, {
+      headers: { accept: "application/dns-json" },
+    });
+    if (!res.ok) return true; // don't reject people because DNS lookup failed
+    const data = await res.json();
+    const mx = (data.Answer || []).filter((a) => a.type === 15);
+    if (mx.length) return !mx.every((a) => /\s\.$/.test(a.data) || a.data.trim() === "0 ."); // null MX
+    // No MX: mail falls back to the A/AAAA record.
+    const a = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=A`, {
+      headers: { accept: "application/dns-json" },
+    });
+    const ad = await a.json();
+    return (ad.Answer || []).some((r) => r.type === 1);
+  } catch {
+    return true;
+  }
+}
+
+async function verifyTurnstile(env, token, ip) {
+  const form = new FormData();
+  form.append("secret", env.TURNSTILE_SECRET);
+  form.append("response", token);
+  if (ip) form.append("remoteip", ip);
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+  const data = await res.json();
+  return data.success === true && (!env.TURNSTILE_HOSTNAME || data.hostname === env.TURNSTILE_HOSTNAME);
+}
+
+// ---------------------------------------------------------------- knowledge base
+let kbCache = null;
+async function kb(env, origin) {
+  if (!kbCache) {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/data/kb.json`));
+    kbCache = await res.json();
+  }
+  return kbCache;
+}
+
+// ---------------------------------------------------------------- handlers
+async function submitReview(request, env, ctx) {
+  const url = new URL(env.SITE_ORIGIN);
+  const origin = request.headers.get("origin");
+  if (origin !== url.origin) return json(403, { error: "Reviews can only be sent from privacydatamap.org." });
+  if (!(request.headers.get("content-type") || "").startsWith("application/json"))
+    return json(415, { error: "Send the review as JSON." });
+  const raw = await request.text();
+  if (raw.length > MAX_BODY) return json(413, { error: "That review is too long." });
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json(400, { error: "That review couldn't be read." });
+  }
+
+  const entries = await kb(env, url.origin);
+  const entry = entries[body.domain];
+  if (!entry) return json(404, { error: "That entry doesn't exist." });
+  if (body.hash !== entry.hash)
+    return json(409, { error: "This entry has changed since you opened it. Reload the page and review the new version." });
+
+  const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
+  const keys = Object.keys(answers);
+  if (keys.length !== entry.statements.length || !entry.statements.every((id) => ANSWERS.has(answers[id])))
+    return json(400, { error: "Answer every statement before sending." });
+  const comment = typeof body.comment === "string" ? body.comment.slice(0, 1000) : "";
+
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (!body.turnstile || !(await verifyTurnstile(env, String(body.turnstile), ip)))
+    return json(400, { error: "The bot check didn't pass. Reload the page and try again." });
+
+  const email = normaliseEmail(body.email || "");
+  if (!email) return json(400, { error: "That doesn't look like an email address." });
+  if (await isDisposable(env, url.origin, email.domain))
+    return json(400, { error: "Disposable email addresses can't be used. Use an address you'll keep." });
+  if (!(await acceptsMail(email.domain)))
+    return json(400, { error: `${email.domain} can't receive email. Check the address.` });
+
+  const now = Date.now();
+  const reviewer = await hmac(env.PEPPER, `email:${email.normalised}`);
+  const ipHash = ip ? await hmac(env.PEPPER, `ip:${ip}`) : null;
+
+  if (ipHash) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE ip_hash = ? AND created_at > ?")
+      .bind(ipHash, now - 60 * 60 * 1000).first();
+    if (recent.n >= MAX_PER_IP_PER_HOUR)
+      return json(429, { error: "Too many reviews from your network in the last hour. Try again later." });
+  }
+  const dup = await env.DB.prepare(
+    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
+  ).bind(body.domain, entry.hash, reviewer).first();
+  if (dup) return json(409, { error: "That email address has already reviewed this version of the entry. Thank you." });
+
+  const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
+  const token = b64url(tokenBytes);
+  const id = crypto.randomUUID();
+  await env.DB.prepare(
+    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, ip_hash, status, token_hash, created_at)
+     VALUES (?, ?, ?, 'email', ?, ?, ?, ?, 'pending', ?, ?)`,
+  ).bind(id, body.domain, entry.hash, reviewer, JSON.stringify(answers), comment, ipHash, await sha256(token), now).run();
+
+  const link = `${url.origin}/review/confirm?t=${token}`;
+  try {
+    await env.EMAIL.send({
+      to: email.address,
+      from: { email: env.FROM_ADDRESS, name: "Privacy Data Map" },
+      subject: `Confirm your review of ${entry.name}`,
+      text:
+        `Thanks for reviewing ${entry.name} on Privacy Data Map.\n\n` +
+        `Confirm your review here (the link works once, for 30 minutes):\n${link}\n\n` +
+        `If you didn't send a review, ignore this email and nothing will be counted.\n\n` +
+        `We don't keep your email address. This is the only message you'll get from us.\n` +
+        `${url.origin}/privacy/\n`,
+      html:
+        `<p>Thanks for reviewing <strong>${escapeHtml(entry.name)}</strong> on Privacy Data Map.</p>` +
+        `<p><a href="${link}">Confirm your review</a></p>` +
+        `<p>The link works once, for 30 minutes. If you didn't send a review, ignore this email and nothing will be counted.</p>` +
+        `<p style="color:#5a6780">We don't keep your email address. This is the only message you'll get from us. ` +
+        `<a href="${url.origin}/privacy/">Privacy notice</a></p>`,
+    });
+  } catch (err) {
+    ctx.waitUntil(env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(id).run());
+    console.error("email send failed", err && err.code);
+    return json(502, { error: "We couldn't send the confirmation email. Check the address and try again." });
+  }
+  // email.address goes out of scope here; it is never stored.
+  return json(202, { ok: true });
+}
+
+function confirmPage(token, origin) {
+  const t = escapeHtml(token);
+  return new Response(
+    `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm your review | Privacy Data Map</title><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head>
+<body><main id="main"><article class="wrap prose"><h1>Confirm your review</h1>
+<p class="lede">One click and your review counts.</p>
+<form method="post" action="/api/confirm"><input type="hidden" name="t" value="${t}">
+<button class="btn primary" type="submit">Confirm my review</button></form>
+<p class="fine">This extra step stops email security scanners confirming reviews by following the link.
+<a href="${origin}/privacy/">Privacy notice</a></p></article></main></body></html>`,
+    { status: 200, headers: PAGE_HEADERS },
+  );
+}
+
+async function confirmReview(request, env) {
+  const url = new URL(env.SITE_ORIGIN);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) return Response.redirect(`${url.origin}/review/expired/`, 303);
+  const form = await request.formData().catch(() => null);
+  const token = form ? String(form.get("t") || "") : "";
+  if (!/^[A-Za-z0-9_-]{40,50}$/.test(token)) return Response.redirect(`${url.origin}/review/expired/`, 303);
+  const row = await env.DB.prepare("SELECT * FROM reviews WHERE token_hash = ? AND status = 'pending'")
+    .bind(await sha256(token)).first();
+  const now = Date.now();
+  if (!row || now - row.created_at > CONFIRM_WINDOW_MS) return Response.redirect(`${url.origin}/review/expired/`, 303);
+
+  const dup = await env.DB.prepare(
+    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
+  ).bind(row.domain, row.entry_hash, row.reviewer_hash).first();
+  if (dup) {
+    await env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(row.id).run();
+    return Response.redirect(`${url.origin}/review/confirmed/`, 303);
+  }
+  let status = "confirmed";
+  if (row.ip_hash) {
+    const burst = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM reviews WHERE domain = ? AND ip_hash = ? AND created_at > ? AND id != ?",
+    ).bind(row.domain, row.ip_hash, now - BURST_WINDOW_MS, row.id).first();
+    if (burst.n >= BURST_LIMIT - 1) status = "held";
+  }
+  await env.DB.prepare("UPDATE reviews SET status = ?, confirmed_at = ?, token_hash = NULL WHERE id = ?")
+    .bind(status, now, row.id).run();
+  return Response.redirect(`${url.origin}/review/confirmed/`, 303);
+}
+
+export function medalFor(points, disputed) {
+  if (disputed) return "disputed";
+  if (points >= 5) return "gold";
+  if (points >= 2) return "silver";
+  if (points >= 1) return "bronze";
+  return "none";
+}
+
+async function medals(request, env) {
+  const url = new URL(request.url);
+  const entries = await kb(env, url.origin);
+  const { results } = await env.DB.prepare("SELECT domain, entry_hash, source, answers FROM reviews WHERE status = 'confirmed'").all();
+  const out = {};
+  for (const [domain, entry] of Object.entries(entries)) out[domain] = { points: 0, reviewers: 0, disputed: false };
+  for (const r of results) {
+    const e = entries[r.domain];
+    const o = out[r.domain];
+    if (!e || !o || r.entry_hash !== e.hash) continue;
+    const answers = JSON.parse(r.answers);
+    if (Object.values(answers).some((v) => v !== "yes")) {
+      o.disputed = true;
+      continue;
+    }
+    o.points += POINTS[r.source] || 0;
+    o.reviewers += 1;
+  }
+  for (const o of Object.values(out)) o.medal = medalFor(o.points, o.disputed);
+  return json(200, { generated: new Date().toISOString(), entries: out }, { "cache-control": "public, max-age=60" });
+}
+
+async function cleanup(env) {
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM reviews WHERE status = 'pending' AND created_at < ?").bind(now - PENDING_TTL_MS),
+    env.DB.prepare("UPDATE reviews SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?").bind(now - IP_TTL_MS),
+  ]);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    try {
+      if (url.pathname === "/api/reviews") {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        return await submitReview(request, env, ctx);
+      }
+      if (url.pathname === "/api/confirm") {
+        if (request.method !== "POST") return Response.redirect(`${env.SITE_ORIGIN}/review/expired/`, 303);
+        return await confirmReview(request, env);
+      }
+      if (url.pathname === "/api/medals") {
+        if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
+        return await medals(request, env);
+      }
+      if (url.pathname === "/review/confirm") {
+        return confirmPage(url.searchParams.get("t") || "", env.SITE_ORIGIN);
+      }
+      if (url.pathname.startsWith("/api/")) return json(404, { error: "Not found." });
+    } catch (err) {
+      console.error("request failed", url.pathname, err && err.message);
+      return json(500, { error: "Something went wrong on our side. Try again in a minute." });
+    }
+    return env.ASSETS.fetch(request);
+  },
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(cleanup(env));
+  },
+};

@@ -1,0 +1,541 @@
+"""Build privacydatamap.org from the knowledge base.
+
+Run from the repository root:  python site/build.py
+Writes site/dist/, which the Worker in site/worker/ serves.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+import hashlib
+from html import escape
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+SRC = SITE / "src"
+DIST = SITE / "dist"
+KB = ROOT / "kb"
+REPO = "https://github.com/molehome/ha-privacy-data-map"
+SITE_URL = "https://privacydatamap.org"
+# Public Turnstile site key for privacydatamap.org (not a secret). Override for local testing.
+TURNSTILE_SITEKEY = os.environ.get("TURNSTILE_SITEKEY", "0x4AAAAAAG5cTpVDQUUmz3c9")
+
+FIELD_LABELS = {
+    "stated_data": "What is collected",
+    "recipients": "Who else receives it",
+    "regions": "Where it is kept",
+    "transfers": "Transfers abroad",
+    "training": "Use for AI training",
+}
+CATEGORY_LABELS = {
+    "location": "Location",
+    "images": "Images of people",
+    "audio": "Audio and voice",
+    "media": "Media and listening habits",
+    "occupancy": "Occupancy patterns",
+    "energy": "Energy and utility use",
+    "security": "Home security state",
+    "health": "Health",
+}
+
+
+def e(value: object) -> str:
+    return escape(str(value if value is not None else ""), quote=True)
+
+
+def entry_hash(entry: dict) -> str:
+    """Identity of the entry's content. Reviews count only for the content they checked."""
+    canonical = json.dumps(entry, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
+
+
+def statements(entry: dict) -> list[dict]:
+    """Every checkable statement, with a stable id."""
+    out = []
+    for i, c in enumerate(entry.get("controllers") or []):
+        out.append({
+            "id": f"controllers.{i}",
+            "label": "Company responsible",
+            "text": f"{c['name']} ({c['country']}): {c['role']}",
+            "source": c["source"],
+        })
+    for key, label in FIELD_LABELS.items():
+        item = entry.get(key)
+        if item:
+            out.append({"id": key, "label": label, "text": item["statement"], "source": item["source"]})
+    for i, r in enumerate(entry.get("retention") or []):
+        out.append({
+            "id": f"retention.{i}",
+            "label": "How long it is kept",
+            "text": f"{r['data']}: {r['period']}",
+            "source": r["source"],
+        })
+    for i, u in enumerate(entry.get("user_controls") or []):
+        out.append({"id": f"user_controls.{i}", "label": "Your controls", "text": u["statement"], "source": u["source"]})
+    return out
+
+
+def load() -> list[dict]:
+    entries = []
+    for path in sorted(KB.glob("*.yaml")):
+        if path.name.startswith("_"):
+            continue
+        entry = yaml.safe_load(path.read_text())
+        entry["_hash"] = entry_hash({k: v for k, v in entry.items()})
+        entry["_statements"] = statements(entry)
+        entries.append(entry)
+    entries.sort(key=lambda x: x["name"].lower())
+    return entries
+
+
+def short(text: str, limit: int = 110) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= limit else text[: limit - 1].rstrip(" ,;:") + "…"
+
+
+def host(url: str) -> str:
+    m = re.match(r"https?://([^/]+)", url)
+    return m.group(1).removeprefix("www.") if m else url
+
+
+# --------------------------------------------------------------------------- layout
+NAV = [
+    ("/kb/", "Knowledge base"),
+    ("/reviews/", "How reviews work"),
+    ("/#install", "Install"),
+]
+
+
+def page(title: str, body: str, *, path: str, description: str, scripts: tuple[str, ...] = ()) -> str:
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if path.startswith(href) and href != "/#install" else ""}>{label}</a>'
+        for href, label in NAV
+    )
+    script_tags = "".join(f'<script src="{s}" defer></script>' for s in scripts)
+    full_title = "Privacy Data Map" if title == "Privacy Data Map" else f"{title} | Privacy Data Map"
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{SITE_URL}{e(path)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta name="theme-color" content="#172033">
+<meta property="og:title" content="{e(full_title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE_URL}{e(path)}">
+{script_tags}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="wordmark" href="/" aria-label="Privacy Data Map home">{MARK}<span>Privacy Data Map</span></a>
+    <nav aria-label="Main">{nav}<a href="{REPO}">Source code</a></nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-thanks">
+      <h2>Built on Home Assistant</h2>
+      <p>Privacy Data Map exists because Home Assistant made it possible to run a smart home you can actually see inside.
+      Thank you to the Home Assistant community, the Open Home Foundation that looks after it, and Nabu Casa,
+      whose work keeps it independent and local-first.</p>
+      <p class="fine">Privacy Data Map is an independent community project. It is not affiliated with or endorsed by
+      Home Assistant, the Open Home Foundation or Nabu Casa. Home Assistant is a trademark of the Open Home Foundation.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="/privacy/">Privacy notice</a></li>
+      <li><a href="/.well-known/security.txt">Security contact</a></li>
+      <li><a href="{REPO}">Source code (MIT)</a></li>
+      <li><a href="{REPO}/tree/main/kb">Knowledge base data (CC BY 4.0)</a></li>
+      <li><a href="/credits/">Credits</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+MARK = """<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+<path d="M5 15 16 6l11 9v12H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="16" cy="19" r="2.6" fill="currentColor"/>
+<path d="M18.4 18.2 29 13" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round"/>
+</svg>"""
+
+
+def medal_html(domain: str) -> str:
+    """Placeholder the page script fills from /api/medals; renders 'Needs review' without script."""
+    return (
+        f'<span class="medal medal-none" data-medal="{e(domain)}" '
+        f'title="No person has checked this entry yet.">Needs review</span>'
+    )
+
+
+# --------------------------------------------------------------------------- hero art
+def hero_svg(entries: dict[str, dict]) -> str:
+    """A floor plan with data leaving through the walls, labelled from the knowledge base."""
+
+    def where(domain: str, fallback: str) -> str:
+        entry = entries.get(domain)
+        if not entry:
+            return fallback
+        return entry["vendor"]
+
+    flows = [
+        # (device x, y, exit x, y, label x, y, anchor, title, subtitle)
+        (150, 130, 60, 130, 50, 116, "end", where("withings", "Withings"), "Health, kept in France"),
+        (300, 120, 300, 40, 300, 14, "middle", where("hive", "Hive"), "Heating, region not stated"),
+        (400, 230, 490, 230, 482, 206, "start", where("myenergi", "myenergi"), "EV charging, UK and EU"),
+        (150, 300, 150, 350, 150, 376, "middle", where("met", "MET Norway"), "Your coordinates, logs in Oslo"),
+    ]
+    locals_ = [(110, 250), (250, 200), (400, 130), (280, 300)]
+    paths = []
+    for i, (dx, dy, ex, ey, lx, ly, anchor, title, sub) in enumerate(flows):
+        paths.append(
+            f'<path class="flow d{i}" d="M{dx} {dy} L{ex} {ey}"/>'
+            f'<circle class="dev out" cx="{dx}" cy="{dy}" r="7"/>'
+            f'<text class="lbl" x="{lx}" y="{ly}" text-anchor="{anchor}">{e(title)}</text>'
+            f'<text class="sub" x="{lx}" y="{ly + 19}" text-anchor="{anchor}">{e(sub)}</text>'
+        )
+    stays = "".join(f'<circle class="dev in" cx="{x}" cy="{y}" r="6"/>' for x, y in locals_)
+    return f"""<svg class="plan" viewBox="-130 -15 740 420" role="img" aria-labelledby="plan-t plan-d">
+<title id="plan-t">A home floor plan</title>
+<desc id="plan-d">Devices in green stay inside the walls. Four in amber send data out through the walls to named companies.</desc>
+<g class="walls">
+  <rect x="60" y="80" width="410" height="270" rx="3"/>
+  <path d="M60 200 H200 M200 80 V160 M200 200 V350 M330 80 V190 M330 240 V350 M200 260 H330 M330 190 H470"/>
+</g>
+<g class="doors"><path d="M200 160 a40 40 0 0 1 40 40 M330 190 a50 50 0 0 0 -50 50"/></g>
+{stays}
+{''.join(paths)}
+</svg>"""
+
+
+# --------------------------------------------------------------------------- pages
+def home(entries: list[dict]) -> str:
+    by_domain = {x["domain"]: x for x in entries}
+    total = len(entries)
+    body = f"""
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>See what your smart home tells the outside world.</h1>
+      <p class="lede">Privacy Data Map is a Home Assistant integration that lists every integration sending data out of
+      your house, the kind of personal data involved, and what each company says it does with it.</p>
+      <p class="actions">
+        <a class="btn primary" href="#install">Install the integration</a>
+        <a class="btn" href="/kb/">Browse the knowledge base</a>
+      </p>
+    </div>
+    <figure class="hero-art">{hero_svg(by_domain)}</figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <h2>A record of processing for your home</h2>
+      <p>Businesses keep a record of what personal data they handle and where it goes. Your home deserves the same.
+      Privacy Data Map builds one from your own Home Assistant setup.</p>
+    </div>
+    <dl class="checks">
+      <div><dt>Which integrations reach the internet</dt><dd>Cloud, local or internal, from each integration's own declaration and your settings.</dd></div>
+      <div><dt>What personal data is involved</dt><dd>Location, cameras and voice, occupancy, energy use, health and more, read from your entities.</dd></div>
+      <div><dt>Who receives it, and where</dt><dd>The company responsible, where it says data is kept and for how long, linked to its own policy.</dd></div>
+      <div><dt>What you have exposed</dt><dd>Voice assistants, AI agents, remote access, off-site backups and companion apps.</dd></div>
+      <div><dt>When something new appears</dt><dd>A repair notice and an event the first time a new integration starts sending data out.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap promises">
+  <h2>What it will never do</h2>
+  <ul>
+    <li><strong>Change your setup.</strong> It only reads.</li>
+    <li><strong>Make network calls.</strong> The knowledge base ships inside the integration.</li>
+    <li><strong>Store your data.</strong> It keeps labels and counts, never values, names or locations.</li>
+  </ul>
+</section>
+
+<section class="wrap kb-status">
+  <div class="two-col">
+    <div>
+      <h2>The knowledge base</h2>
+      <p>For each integration, the knowledge base records what the company says happens to the data, with a link to
+      the exact policy each statement comes from. When a policy says nothing, the entry says so.</p>
+      <p>Entries are drafted from published policies and checked by people like you.
+      Each one earns a medal as more people confirm it.</p>
+      <p><a class="btn" href="/reviews/">How reviews work</a></p>
+    </div>
+    <div class="tally" data-tally>
+      <p class="tally-total"><span class="num">{total}</span> integrations covered</p>
+      <ul class="tally-list">
+        <li><span class="medal medal-gold">Gold</span><span class="n" data-count="gold">0</span></li>
+        <li><span class="medal medal-silver">Silver</span><span class="n" data-count="silver">0</span></li>
+        <li><span class="medal medal-bronze">Bronze</span><span class="n" data-count="bronze">0</span></li>
+        <li><span class="medal medal-none">Needs review</span><span class="n" data-count="none">{total}</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <ol class="steps">
+      <li><h3>Add the repository</h3><p>In Home Assistant, open Marketplace, choose Custom repositories, and add
+      <code>{REPO}</code> as an Integration.</p></li>
+      <li><h3>Download and restart</h3><p>Find Privacy Data Map, download it, then restart Home Assistant.</p></li>
+      <li><h3>Add the integration</h3><p>Settings, Devices &amp; services, Add integration, Privacy Data Map.
+      A Privacy page appears in the sidebar for administrators.</p></li>
+    </ol>
+    <p class="fine">Needs Home Assistant 2026.10 or later.</p>
+  </div>
+</section>
+"""
+    return page("Privacy Data Map", body, path="/", description="See which Home Assistant integrations send personal data out of your home, and what each company says it does with it.", scripts=("/app.js",))
+
+
+def kb_index(entries: list[dict]) -> str:
+    rows = []
+    for x in entries:
+        regions = (x.get("regions") or {}).get("statement", "Not stated in the policy.")
+        cats = ", ".join(CATEGORY_LABELS.get(c, c) for c in x.get("categories") or []) or "None detected"
+        rows.append(f"""<tr data-search="{e((x['name'] + ' ' + x['vendor'] + ' ' + x['domain']).lower())}">
+  <th scope="row"><a href="/kb/{e(x['domain'])}/">{e(x['name'])}</a><span class="dom">{e(x['domain'])}</span></th>
+  <td>{e(x['vendor'])}</td>
+  <td>{e(short(regions))}</td>
+  <td>{e(cats)}</td>
+  <td>{medal_html(x['domain'])}</td>
+</tr>""")
+    body = f"""
+<section class="wrap page-head">
+  <h1>Knowledge base</h1>
+  <p class="lede">What {len(entries)} companies say happens to data from their Home Assistant integrations.
+  Every statement links to its source.</p>
+  <label class="search"><span>Find an integration</span>
+    <input type="search" data-filter placeholder="Hive, Ring, Tesla…" autocomplete="off"></label>
+</section>
+<section class="wrap">
+  <div class="table-scroll">
+  <table class="register">
+    <thead><tr><th scope="col">Integration</th><th scope="col">Company</th><th scope="col">Where it says data is kept</th><th scope="col">Personal data</th><th scope="col">Status</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table>
+  </div>
+  <p class="empty" data-empty hidden>No integration matches that. <a href="{REPO}/issues/new?template=kb_entry.yml">Ask for a new entry</a>.</p>
+</section>"""
+    return page("Knowledge base", body, path="/kb/", description="Vendor privacy statements for Home Assistant integrations, each linked to its source.", scripts=("/app.js",))
+
+
+def entry_page(x: dict) -> str:
+    rows = "".join(
+        f"""<div class="stmt"><dt>{e(s['label'])}</dt><dd><p>{e(s['text'])}</p>
+<a class="src" href="{e(s['source'])}" rel="noopener noreferrer">Source: {e(host(s['source']))}</a></dd></div>"""
+        for s in x["_statements"]
+    )
+    policies = "".join(
+        f'<li><a href="{e(p["url"])}" rel="noopener noreferrer">{e(p["title"])}</a><span>{e(p["version"])}</span></li>'
+        for p in x.get("policies") or []
+    )
+    notes = "".join(f"<li>{e(n)}</li>" for n in x.get("notes") or [])
+    gaps = "".join(f"<li>{e(g)}</li>" for g in x.get("gaps") or [])
+    cats = "".join(f"<li>{e(CATEGORY_LABELS.get(c, c))}</li>" for c in x.get("categories") or [])
+    status_note = (
+        "Some of this entry could not be checked against a source. The gaps are listed below."
+        if x.get("status") == "incomplete" else ""
+    )
+    body = f"""
+<article class="wrap entry">
+  <p class="crumbs"><a href="/kb/">Knowledge base</a></p>
+  <header class="entry-head">
+    <div>
+      <h1>{e(x['name'])}</h1>
+      <p class="lede">{e(x['vendor'])}</p>
+      <p class="meta"><code>{e(x['domain'])}</code> Checked {e(x['last_checked'])} by {e(x['checked_by'])}</p>
+    </div>
+    <div class="entry-medal">{medal_html(x['domain'])}
+      <a class="btn primary" href="/review/{e(x['domain'])}/">Review this entry</a></div>
+  </header>
+  {f'<p class="notice">{e(status_note)}</p>' if status_note else ''}
+  <section>
+    <h2>What the company says</h2>
+    <dl class="ledger">{rows or '<p>No statements yet.</p>'}</dl>
+  </section>
+  {f'<section><h2>Personal data involved</h2><ul class="tags">{cats}</ul></section>' if cats else ''}
+  {f'<section><h2>Notes</h2><ul class="notes">{notes}</ul></section>' if notes else ''}
+  {f'<section><h2>What could not be checked</h2><ul class="notes gaps">{gaps}</ul></section>' if gaps else ''}
+  <section><h2>Policies used</h2><ul class="policies">{policies}</ul></section>
+  <p class="fine">Spotted something wrong? <a href="/review/{e(x['domain'])}/">Review this entry</a> and mark the statement,
+  or <a href="{REPO}/blob/main/kb/{e(x['domain'])}.yaml">edit it on GitHub</a>.</p>
+</article>"""
+    return page(x["name"], body, path=f"/kb/{x['domain']}/", description=f"What {x['vendor']} says happens to data from the {x['name']} Home Assistant integration.", scripts=("/app.js",))
+
+
+def review_page(x: dict) -> str:
+    items = []
+    for s in x["_statements"]:
+        sid = e(s["id"])
+        items.append(f"""<fieldset class="check" data-statement="{sid}">
+  <legend><span class="what">{e(s['label'])}</span>{e(s['text'])}</legend>
+  <a class="src" href="{e(s['source'])}" target="_blank" rel="noopener noreferrer">Open the source on {e(host(s['source']))}</a>
+  <div class="opts" role="radiogroup">
+    <label><input type="radio" name="s:{sid}" value="yes" required> The source says this</label>
+    <label><input type="radio" name="s:{sid}" value="no"> The source says something different</label>
+    <label><input type="radio" name="s:{sid}" value="missing"> I can't find it on the page</label>
+  </div>
+</fieldset>""")
+    body = f"""
+<article class="wrap review">
+  <p class="crumbs"><a href="/kb/{e(x['domain'])}/">{e(x['name'])}</a></p>
+  <h1>Review {e(x['name'])}</h1>
+  <p class="lede">Open each source and check that it says what we say it says. It takes about five minutes.
+  You don't need to be a privacy expert.</p>
+  <form class="review-form" data-review data-domain="{e(x['domain'])}" data-hash="{e(x['_hash'])}" novalidate>
+    {''.join(items) if items else '<p>This entry has no statements to check yet.</p>'}
+    <fieldset class="check">
+      <legend><span class="what">Anything else</span>Optional: what's wrong or missing?</legend>
+      <textarea name="comment" rows="3" maxlength="1000" aria-label="Comment"></textarea>
+    </fieldset>
+    <fieldset class="confirm">
+      <legend>Confirm it's you</legend>
+      <p>We'll email you a link. Your review counts once you click it.
+      We use your address to send that one email and then discard it. <a href="/privacy/">How we handle it</a>.</p>
+      <label class="field"><span>Email address</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+      <div class="cf-turnstile" data-sitekey="{e(TURNSTILE_SITEKEY)}" data-theme="light"></div>
+    </fieldset>
+    <p class="form-msg" role="status" aria-live="polite" data-msg></p>
+    <button class="btn primary" type="submit">Send my review</button>
+  </form>
+  <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(x['domain'])}">Review it on GitHub</a>.
+  A review from a GitHub account counts double.</p>
+</article>"""
+    return page(f"Review {x['name']}", body, path=f"/review/{x['domain']}/",
+                description=f"Check the {x['name']} entry against its sources.",
+                scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"))
+
+
+def simple(title: str, inner: str, path: str, description: str) -> str:
+    return page(title, f'<article class="wrap prose">{inner}</article>', path=path, description=description, scripts=("/app.js",))
+
+
+REVIEWS = f"""
+<h1>How reviews work</h1>
+<p class="lede">Anyone can review an entry. Each review checks every statement against the page it came from.</p>
+<h2>What a review is</h2>
+<ol class="steps compact">
+  <li><h3>Pick an entry</h3><p>Ideally one for an integration you use.</p></li>
+  <li><h3>Open each source</h3><p>For every statement, say whether the source says this, says something different, or doesn't mention it.</p></li>
+  <li><h3>Confirm</h3><p>Click the link we email you, or review on GitHub instead.</p></li>
+</ol>
+<h2>Medals</h2>
+<table class="medal-table">
+  <thead><tr><th scope="col">Status</th><th scope="col">Points</th><th scope="col">What it means</th></tr></thead>
+  <tbody>
+    <tr><td><span class="medal medal-none">Needs review</span></td><td>0</td><td>Drafted from the company's own policy. No person has checked it yet.</td></tr>
+    <tr><td><span class="medal medal-bronze">Bronze</span></td><td>1</td><td>One person confirmed every statement.</td></tr>
+    <tr><td><span class="medal medal-silver">Silver</span></td><td>2 to 4</td><td>Confirmed more than once, or by a GitHub reviewer.</td></tr>
+    <tr><td><span class="medal medal-gold">Gold</span></td><td>5 or more</td><td>Well established.</td></tr>
+    <tr><td><span class="medal medal-disputed">Disputed</span></td><td>-</td><td>Someone found a statement the source doesn't support. The medal returns once it is fixed.</td></tr>
+  </tbody>
+</table>
+<p>A review confirmed by email is worth 1 point. A review from a GitHub account is worth 2. Drafts written by AI, and
+reviews by an entry's own author, are worth nothing.</p>
+<h2>Keeping it fair</h2>
+<ul>
+  <li>One review per person per entry.</li>
+  <li>A review only counts if every statement is answered.</li>
+  <li>When an entry changes, for example because the company updated its policy, its medal starts again. Reviews of old wording don't vouch for new wording.</li>
+  <li>Bursts of reviews from one network are held for a person to look at.</li>
+</ul>
+<h2>Review on GitHub</h2>
+<p>If you have a GitHub account, <a href="{REPO}/issues/new?template=kb_review.yml">open a review there</a>. It counts double.</p>
+"""
+
+CREDITS = f"""
+<h1>Credits</h1>
+<ul>
+  <li>Typefaces: <a href="https://github.com/schibsted/schibsted-grotesk">Schibsted Grotesk</a> and
+  <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a> by the Braille Institute,
+  both under the SIL Open Font License, served from this site.</li>
+  <li>Disposable email domain list: <a href="https://github.com/ivolo/disposable-email-domains">ivolo/disposable-email-domains</a> (MIT).</li>
+  <li>Bot protection: Cloudflare Turnstile, on the review form only.</li>
+  <li>Knowledge base: contributors to <a href="{REPO}">ha-privacy-data-map</a>, under CC BY 4.0.</li>
+</ul>
+"""
+
+
+def privacy() -> str:
+    return (SRC / "privacy.html").read_text()
+
+
+SECURITY_TXT = f"""Contact: {REPO}/security/advisories/new
+Expires: {date(date.today().year + 1, 12, 31).isoformat()}T00:00:00.000Z
+Preferred-Languages: en
+Canonical: {SITE_URL}/.well-known/security.txt
+Policy: {REPO}/security/policy
+"""
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#172033"/>
+<path d="M7 16 16 9l9 7v9H7z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="16" cy="19.5" r="2.3" fill="#fff"/><path d="M18 18.8 27 14.5" stroke="#E39A1C" stroke-width="2.2" stroke-linecap="round"/></svg>"""
+
+
+def write(rel: str, content: str) -> None:
+    path = DIST / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content)
+
+
+def main() -> None:
+    entries = load()
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir(parents=True)
+    shutil.copytree(SRC / "fonts", DIST / "fonts")
+    for name in ("styles.css", "app.js", "_headers"):
+        shutil.copy(SRC / name, DIST / name)
+    write("favicon.svg", FAVICON)
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /review/\nSitemap: {SITE_URL}/sitemap.xml\n")
+    write(".well-known/security.txt", SECURITY_TXT)
+    write("index.html", home(entries))
+    write("kb/index.html", kb_index(entries))
+    for x in entries:
+        write(f"kb/{x['domain']}/index.html", entry_page(x))
+        write(f"review/{x['domain']}/index.html", review_page(x))
+    write("reviews/index.html", simple("How reviews work", REVIEWS, "/reviews/", "How anyone can review a knowledge-base entry, and how medals are earned."))
+    write("credits/index.html", simple("Credits", CREDITS, "/credits/", "Typefaces, data and services this site uses."))
+    write("privacy/index.html", simple("Privacy notice", privacy(), "/privacy/", "What this site collects, why, and how long it keeps it."))
+    write("review/sent/index.html", simple("Check your email", "<h1>Check your email</h1><p class=\"lede\">We've sent you a link. Your review counts once you click it. The link works for 30 minutes.</p><p>Nothing arrived? Check spam, or <a href=\"/kb/\">start again</a>.</p>", "/review/sent/", "Confirm your review from your email."))
+    write("review/confirmed/index.html", simple("Review confirmed", "<h1>Thank you. Your review counts.</h1><p class=\"lede\">It now counts towards the entry's medal.</p><p><a class=\"btn\" href=\"/kb/\">Review another entry</a></p>", "/review/confirmed/", "Your review has been confirmed."))
+    write("review/expired/index.html", simple("Link expired", "<h1>That link has expired or was already used.</h1><p class=\"lede\">Links work once, for 30 minutes. Please send the review again.</p><p><a class=\"btn\" href=\"/kb/\">Back to the knowledge base</a></p>", "/review/expired/", "This confirmation link has expired."))
+    write("404.html", simple("Not found", "<h1>That page isn't here.</h1><p class=\"lede\">It may have moved. The <a href=\"/kb/\">knowledge base</a> lists every entry.</p>", "/404", "Page not found."))
+    urls = ["/", "/kb/", "/reviews/", "/privacy/", "/credits/"] + [f"/kb/{x['domain']}/" for x in entries]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+          + "".join(f"<url><loc>{SITE_URL}{u}</loc></url>" for u in urls) + "</urlset>\n")
+    # Data the Worker needs to validate reviews and work out medals.
+    write("data/kb.json", json.dumps({x["domain"]: {"name": x["name"], "hash": x["_hash"],
+          "statements": [s["id"] for s in x["_statements"]]} for x in entries}, separators=(",", ":")))
+    shutil.copy(SITE / "data" / "disposable-domains.txt", DIST / "data" / "disposable-domains.txt")
+    print(f"Built {len(entries)} entries into {DIST.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

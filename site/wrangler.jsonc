@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "privacydatamap",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "privacydatamap.org", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/review/confirm"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "privacydatamap-reviews", "database_id": "16f46853-00b4-47c6-b04b-e64a6eff5779" }
+  ],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["review@privacydatamap.org"] }],
+  "vars": {
+    "FROM_ADDRESS": "review@privacydatamap.org",
+    "SITE_ORIGIN": "https://privacydatamap.org",
+    "TURNSTILE_HOSTNAME": "privacydatamap.org"
+  },
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+  // Secrets (wrangler secret put): TURNSTILE_SECRET, PEPPER
+}
