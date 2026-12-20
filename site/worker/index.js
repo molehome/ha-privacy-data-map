@@ -30,7 +30,9 @@ const PAGE_HEADERS = {
   "content-security-policy":
     "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   "x-content-type-options": "nosniff",
-  "referrer-policy": "no-referrer",
+  // Not no-referrer: under that policy browsers send "Origin: null" with the
+  // confirm form, which the origin check below then rejects.
+  "referrer-policy": "same-origin",
   "strict-transport-security": "max-age=31536000; includeSubDomains",
   "x-robots-tag": "noindex",
   "x-frame-options": "DENY",
@@ -234,14 +236,20 @@ function confirmPage(token, origin) {
 async function confirmReview(request, env) {
   const url = new URL(env.SITE_ORIGIN);
   const origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return Response.redirect(`${url.origin}/review/expired/`, 303);
+  if (origin && origin !== url.origin) {
+    console.warn("confirm rejected: origin", origin);
+    return Response.redirect(`${url.origin}/review/expired/`, 303);
+  }
   const form = await request.formData().catch(() => null);
   const token = form ? String(form.get("t") || "") : "";
   if (!/^[A-Za-z0-9_-]{40,50}$/.test(token)) return Response.redirect(`${url.origin}/review/expired/`, 303);
   const row = await env.DB.prepare("SELECT * FROM reviews WHERE token_hash = ? AND status = 'pending'")
     .bind(await sha256(token)).first();
   const now = Date.now();
-  if (!row || now - row.created_at > CONFIRM_WINDOW_MS) return Response.redirect(`${url.origin}/review/expired/`, 303);
+  if (!row || now - row.created_at > CONFIRM_WINDOW_MS) {
+    console.warn("confirm rejected:", row ? "expired" : "unknown or used token");
+    return Response.redirect(`${url.origin}/review/expired/`, 303);
+  }
 
   const dup = await env.DB.prepare(
     "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
