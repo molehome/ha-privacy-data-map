@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Privacy Data Map knowledge base entry",
+  "type": "object",
+  "required": ["domain", "vendor", "privacy_policy", "last_verified", "verified_by"],
+  "additionalProperties": false,
+  "properties": {
+    "domain": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "vendor": {"type": "string"},
+    "controller": {"type": "string"},
+    "privacy_policy": {"type": "string", "format": "uri"},
+    "last_verified": {"type": "string", "format": "date"},
+    "verified_by": {"type": "string"},
+    "cloud_required": {"type": "boolean"},
+    "local_alternative": {"type": ["string", "null"]},
+    "regions": {"type": "array", "items": {"type": "string"}},
+    "sub_processors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {"name": {"type": "string"}, "purpose": {"type": "string"}}
+      }
+    },
+    "retention": {"type": ["string", "null"]},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["field", "source"],
+        "properties": {
+          "field": {"type": "string"},
+          "source": {"type": "string", "format": "uri"},
+          "quote": {"type": "string", "maxLength": 200}
+        }
+      }
+    }
+  }
+}
