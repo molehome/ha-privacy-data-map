@@ -28,7 +28,8 @@ recipients:
   statement: Not stated in the policy.
   source: https://protect.console.tuya.com/auth/policies/privacy
 regions:
-  statement: Seven data centres, including Central Europe (AWS Frankfurt) and Western Europe (Google Cloud Eemshaven).
+  statement: Seven data centres, including Central Europe (AWS Frankfurt) and Western Europe (Eemshaven, optional;
+    AWS is the default). The page's FAQ names Azure, not Google Cloud, for the Netherlands.
   source: https://tuya.com/privacy
 transfers:
   statement: May be processed outside the country of collection; non-adequate countries under Standard Contractual

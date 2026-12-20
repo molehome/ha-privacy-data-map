@@ -49,6 +49,6 @@ retention:
   period: Deleted within 90 days
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 notes:
-- Custom integration (Hyundai/Kia Connect); a newer Kia Connect notice (May 2026) exists and should be compared.
+- Custom integration (kia_uvo); the data flow is to Kia's own connected-car backend.
 gaps:
 - The end of section 16 (Data Retention) was cut off when read; specific periods may follow.
