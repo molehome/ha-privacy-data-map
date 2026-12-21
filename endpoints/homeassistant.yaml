@@ -29,3 +29,6 @@ libraries:
 time:
   purpose: Setting the clock
   hosts: {time.cloudflare.com: exact, pool.ntp.org: suffix}
+crash_reports:
+  purpose: Crash reports to the Home Assistant team, if you turned on sharing diagnostics
+  hosts: {o427061.ingest.sentry.io: exact}

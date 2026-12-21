@@ -4,6 +4,11 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | A vendor's known host for an integration that isn't set up is named, but still counts as Not identified | It is often a removed or ignored integration, which is useful to know, but it is not proof |
+| 2026-12-21 | "Report it" fills in the registrable domain only, never the full hostname | Hostnames can hold an account or serial number |
+| 2026-12-21 | Hosts in the libraries of libraries count as evidence, up to three levels, unless more than three integrations share them | ZHA's firmware check is in zigpy, which ZHA requires only through another library |
+| 2026-12-21 | Ignored discoveries are left out of the record, and disabled integrations are shown as not sending | Neither runs, so neither sends anything |
+| 2026-12-21 | The site has a guide to writing a privacy policy for an integration | Maintainer's request. Better policies make better entries, and fewer services end up on the "no policy" list |
 | 2026-12-21 | The DNS token lives in the config entry's `data`, not its `options` | 0.2.0b1 kept it in the options, and a connected MCP server returned it to an AI chat |
 | 2026-12-21 | The DNS trial runs in the public repository, as beta versions; normal releases hide the option | Maintainer's choice: simpler than a second repository, and installs through the Marketplace. Anyone who turns on betas can join |
 | 2026-12-21 | The release workflow marks a version like `0.2.0b1` as a pre-release by itself | A beta can't be published as a normal release by mistake |

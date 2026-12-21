@@ -10,6 +10,7 @@ import probatio
 
 from .const import DOMAIN
 from .coordinator import PrivacyDataMapCoordinator
+from .observation import CHOICES
 
 _REGISTERED = f"{DOMAIN}_ws_registered"
 
@@ -22,6 +23,8 @@ def async_register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_report)
     websocket_api.async_register_command(hass, ws_rescan)
     websocket_api.async_register_command(hass, ws_acknowledge)
+    websocket_api.async_register_command(hass, ws_dns_choice)
+    websocket_api.async_register_command(hass, ws_dns_close_summary)
     hass.data[_REGISTERED] = True
 
 
@@ -31,9 +34,11 @@ def _coordinator(hass: HomeAssistant) -> PrivacyDataMapCoordinator | None:
 
 
 def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
-    report = coordinator.data
+    report = coordinator.data.as_dict() if coordinator.data else None
+    if report and coordinator.dns:
+        coordinator.dns.apply_to(report)
     return {
-        "report": report.as_dict() if report else None,
+        "report": report,
         "baseline": coordinator.baseline_view(),
         # None unless the user added a DNS server.
         "dns": coordinator.dns.view() if coordinator.dns else None,
@@ -78,4 +83,44 @@ async def ws_acknowledge(
         connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
         return
     await coordinator.async_acknowledge()
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {
+        probatio.Required("type"): f"{DOMAIN}/dns_choice",
+        probatio.Required("key"): str,
+        probatio.Required("choice"): probatio.In(CHOICES),
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_dns_choice(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Record what the user said about one row of DNS lookups."""
+    coordinator = _coordinator(hass)
+    if coordinator is None or coordinator.dns is None:
+        connection.send_error(msg["id"], "not_loaded", "DNS lookups are off")
+        return
+    if not await coordinator.dns.async_choose([msg["key"]], msg["choice"]):
+        connection.send_error(msg["id"], "not_found", "That lookup is no longer listed")
+        return
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {probatio.Required("type"): f"{DOMAIN}/dns_close_summary"}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_dns_close_summary(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Close the end-of-learning summary."""
+    coordinator = _coordinator(hass)
+    if coordinator is None or coordinator.dns is None:
+        connection.send_error(msg["id"], "not_loaded", "DNS lookups are off")
+        return
+    await coordinator.dns.async_close_summary()
     connection.send_result(msg["id"], _payload(coordinator))

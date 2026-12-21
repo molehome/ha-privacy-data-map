@@ -40,7 +40,7 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Action | `privacy_data_map.rescan` |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
-| Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default) |
+| Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default). Beta versions add [DNS lookups](#dns-lookups-beta-off-by-default) |
 
 Example automation for the change alert:
 
@@ -75,7 +75,7 @@ Each integration's connection carries one of these labels. Nothing is guessed.
 | Declared | The integration's own manifest says how it connects. Nothing has watched your network |
 | From your setup | Your configuration decides it, for example Overkiz set to the cloud API, or analytics sharing turned on |
 | Unknown | The integration does not say how it connects |
-| Observed | Reserved for lookups seen by your DNS server (planned; see [DNS lookups](#dns-lookups-beta-off-by-default)) |
+| Observed | Your DNS server saw Home Assistant look up an address the integration is known to use, with the date it was last seen. Beta versions with [DNS lookups](#dns-lookups-beta-off-by-default) on |
 
 Connections are shown as **Cloud** (talks to a company's servers), **Local** (talks to a device on your network), **Internal** (talks to nothing; it only works things out inside Home Assistant, such as Sun or templates; the manifest calls this `calculated`) or **Unknown**.
 
@@ -138,7 +138,9 @@ internet addresses Home Assistant looks up and work out which integration asked.
 | --- | --- |
 | Where it connects | Only to the server you enter, and only if it is on your local network. Nothing goes to the internet |
 | What it reads | Lookups made by Home Assistant itself, never by your other devices |
-| What it stores | Hostnames, the first and last day seen, and the likely integration, in `.storage/privacy_data_map.dns`. No times or counts |
+| What it stores | Hostnames, the first and last day seen, the likely integration and what you chose about it, in `.storage/privacy_data_map.dns`. No times or counts |
+| What it tells you | It learns quietly for 14 days, then shows a summary. After that, a new address raises a repair card, once, if an integration went somewhere we don't know for it or nothing explains the address. An integration that says it is local but looks up an internet address raises one straight away |
+| What you can do | Mark it **Expected**, **Report it** (opens a public GitHub form with the domain only; nothing is posted until you submit it), or choose **Not now** |
 | What it proves | That Home Assistant asked for an address, not that it connected or what it sent |
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a local connection, and the panel footer says so |
 | Turning it off | Choose **Turn off DNS lookups** in the same place. Everything it learned is deleted, the token included |
@@ -172,12 +174,13 @@ Analytics only counts as sending data when sharing is switched on.
 
 ## Documentation
 
-- [Where things stand and what's next](docs/NEXT.md)
+- [Handover: start here to pick up the work](docs/HANDOVER.md) and [where things stand](docs/NEXT.md)
 - [Design](docs/DESIGN.md) and [DNS lookups design](docs/DNS-INTEGRATION.md)
 - [Decision log](docs/DECISIONS.md)
 - [Knowledge base and how to contribute](kb/README.md)
 - [privacydatamap.org site and review service](site/README.md)
 - [Contributing](CONTRIBUTING.md)
+- [How to write a great privacy policy for an integration](https://privacydatamap.org/policy-guide/)
 - [Security](SECURITY.md)
 
 ## Licence

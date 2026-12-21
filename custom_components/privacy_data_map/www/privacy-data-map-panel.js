@@ -19,7 +19,7 @@ const EVIDENCE_LABELS = {
 const EVIDENCE_HELP = {
   declared: "The integration's own manifest says how it connects. Nothing has watched your network.",
   setup: "Your configuration decides this, for example the cloud API is selected or sharing is turned on.",
-  observed: "Seen in your DNS logs.",
+  observed: "Your DNS server saw Home Assistant look up an address this integration is known to use. It shows the address was asked for, not what was sent.",
   unknown: "The integration does not say how it connects.",
 };
 
@@ -184,13 +184,14 @@ class PrivacyDataMapPanel extends HTMLElement {
     }
   }
 
-  async _fetch(command, quiet = false) {
+  async _fetch(command, quiet = false, extra = {}) {
     if (!this._hass) return;
     this._busy = !quiet;
     if (!quiet) this._render();
     try {
       this._data = await this._hass.connection.sendMessagePromise({
         type: `privacy_data_map/${command}`,
+        ...extra,
       });
       this._error = null;
     } catch (err) {
@@ -214,6 +215,10 @@ class PrivacyDataMapPanel extends HTMLElement {
     } else if (action === "filter") {
       this._filter = el.dataset.value;
       this._render();
+    } else if (action === "choice") {
+      this._fetch("dns_choice", false, { key: el.dataset.value, choice: el.dataset.choice });
+    } else if (action === "close-summary") {
+      this._fetch("dns_close_summary");
     } else if (action === "toggle") {
       const key = el.dataset.value;
       if (this._open.has(key)) this._open.delete(key);
@@ -356,7 +361,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     return `<nav class="tabs">${tab("record", "Record of processing")}${tab(
       "exposures",
       "Exposures"
-    )}${this._data && this._data.dns ? tab("dns", "DNS lookups") : ""}</nav>`;
+    )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}</nav>`;
   }
 
   _renderRecord(report) {
@@ -395,7 +400,13 @@ class PrivacyDataMapPanel extends HTMLElement {
         }</td>
         <td><span class="pill ev-${esc(i.evidence)}" title="${esc(EVIDENCE_HELP[i.evidence] || "")}">${esc(
           EVIDENCE_LABELS[i.evidence] || i.evidence
-        )}</span></td>
+        )}</span>${
+          i.observed_last ? `<div class="muted small">Last seen ${esc(fmtDay(i.observed_last))}</div>` : ""
+        }${
+          i.dns_doubt
+            ? `<div class="small note">Says it's local, but looked up ${esc(listOr(i.dns_doubt, "and"))}. See DNS lookups.</div>`
+            : ""
+        }</td>
         <td class="num">${i.entity_count}</td>
       </tr>`
       )
@@ -458,49 +469,35 @@ class PrivacyDataMapPanel extends HTMLElement {
   }
 
   _renderDns(dns) {
-    const { status, learning, rows } = dns;
+    const { status, learning, rows, summary } = dns;
     const learned = learning.done_on;
     const progress = learned
-      ? `Learning finished on ${esc(fmtDay(learned))}. Anything first seen since then is marked New.`
+      ? `Learning finished on ${esc(fmtDay(learned))}. You are told about anything new since then.`
       : `Learning what is normal: ${learning.days} of ${learning.days_needed} days. Nothing is treated as new yet.`;
     const problems = [];
     if (status.error) problems.push(`Last read failed: ${esc(status.error)}.`);
     if (status.missing_nodes) problems.push("Part of your TelltaleDNS cluster didn't answer, so some lookups may be missing. They will be read again.");
     if (status.truncated) problems.push("There were more lookups than one read takes, so some were skipped.");
-    const count = (c) => rows.filter((r) => r.confidence === c).length;
-    const sorted = [...rows].sort(
-      (a, b) => dnsRank(a) - dnsRank(b) || a.domain.localeCompare(b.domain)
-    );
-    const body = sorted
-      .map((r) => {
-        const key = `dns:${r.domain}:${r.confidence}:${r.owners.join()}`;
-        const open = this._open.has(key);
-        const single = r.hosts.length === 1 && r.hosts[0] === r.domain;
-        return `<tr>
-        <th scope="row"><div class="name host">${esc(r.domain)}</div>${
-          single
-            ? ""
-            : `<button class="link" data-action="toggle" data-value="${esc(key)}">${
-                open ? "Hide" : "Show"
-              } ${r.hosts.length} ${r.hosts.length === 1 ? "address" : "addresses"}</button>${
-                open
-                  ? `<ul class="list">${r.hosts.map((h) => `<li><code>${esc(h)}</code></li>`).join("")}</ul>`
-                  : ""
-              }`
-        }</th>
-        <td>${r.owners.length ? esc(listOr(r.owners)) : `<span class="muted">Unknown</span>`}</td>
-        <td><span class="pill ${DNS_TONES[r.confidence] || "neutral"}">${esc(
-          DNS_LABELS[r.confidence] || r.confidence
-        )}</span>${r.new ? ` <span class="pill kb-warn">New</span>` : ""}${
-          r.says_local ? ` <span class="pill cloud" title="This integration says it only works locally">Says it's local</span>` : ""
-        }${r.blocked ? ` <span class="pill neutral">Blocked</span>` : ""}
-          <div class="small muted">${esc(r.reason)}</div></td>
-        <td class="muted small">${esc(fmtDay(r.first))}</td>
-        <td class="muted small">${esc(fmtDay(r.last))}</td>
-      </tr>`;
-      })
-      .join("");
-    return `<section class="card flush">
+    const by = (a, b) => a.domain.localeCompare(b.domain);
+    const attention = rows.filter((r) => r.alert).sort(by);
+    const rest = rows.filter((r) => !r.alert);
+    const unknown = rest.filter((r) => DNS_UNKNOWN.has(r.confidence)).sort(by);
+    const explained = rest
+      .filter((r) => !DNS_UNKNOWN.has(r.confidence))
+      .sort((a, b) => DNS_ORDER.indexOf(a.confidence) - DNS_ORDER.indexOf(b.confidence) || by(a, b));
+    const showUnknown = this._open.has("dns-unknown");
+    return `${summary ? this._renderDnsSummary(summary, learning) : ""}
+    ${
+      attention.length
+        ? `<section class="card flush attention">
+      <div class="section-head"><h2>Worth a look (${attention.length})</h2></div>
+      <div class="dns-intro small"><p class="muted">These may well be harmless. <strong>Expected</strong> stops telling you about one;
+        <strong>Not now</strong> leaves it in the list below.</p></div>
+      ${this._dnsTable(attention)}
+    </section>`
+        : ""
+    }
+    <section class="card flush">
       <div class="section-head"><h2>DNS lookups</h2>
         <span class="muted small">${
           status.reading ? "Reading now…" : `Last read ${esc(fmtDate(status.last_read))}`
@@ -509,16 +506,106 @@ class PrivacyDataMapPanel extends HTMLElement {
         <p>${progress}</p>
         ${problems.map((p) => `<p class="warn">${p}</p>`).join("")}
         <p class="muted">Internet addresses Home Assistant looked up, and which integration probably asked.
-          A lookup shows that it asked for an address, not that it connected or what it sent.
-          ${rows.length} domains: ${count("matched") + count("home_assistant")} matched, ${count("one_of")} shared,
-          ${count("likely") + count("possibly")} likely or possible, ${count("not_identified")} not identified.</p>
+          A lookup shows that it asked for an address, not that it connected or what it sent.</p>
       </div>
-      <div class="scroll"><table>
+      ${
+        rows.length
+          ? this._dnsTable(explained)
+          : `<div class="dns-intro muted">Nothing read yet. The first read starts about a minute after Home Assistant does.</div>`
+      }
+    </section>
+    ${
+      unknown.length
+        ? `<section class="card flush">
+      <div class="section-head"><h2>Not identified (${unknown.length})</h2>
+        <button data-action="toggle" data-value="dns-unknown" aria-expanded="${showUnknown}">${showUnknown ? "Hide" : "Show"}</button></div>
+      <div class="dns-intro small"><p class="muted">Addresses we couldn't tie to an integration that is set up here. Every home has a few.
+        You don't need to do anything, but a report helps identify them for everyone.</p></div>
+      ${showUnknown ? this._dnsTable(unknown) : ""}
+    </section>`
+        : ""
+    }`;
+  }
+
+  _renderDnsSummary(summary, learning) {
+    const c = summary.counts || {};
+    const known = (c.matched || 0) + (c.home_assistant || 0);
+    const guess = (c.likely || 0) + (c.possibly || 0) + (c.one_of || 0);
+    const none = (c.not_identified || 0) + (c.not_set_up || 0);
+    return `<div class="card banner">
+      <div class="banner-text"><strong>Learning has finished</strong>
+        <p>In ${learning.days_needed} days Home Assistant looked up ${summary.domains} domains: ${known} matched,
+          ${guess} likely, ${none} not identified.${
+            summary.says_local ? ` ${summary.says_local} came from integrations that say they are local.` : ""
+          } This is now the baseline, so check the list below for anything that shouldn't be normal.</p></div>
+      <button data-action="close-summary">Close</button>
+    </div>`;
+  }
+
+  _dnsTable(rows) {
+    const body = rows
+      .map((r) => {
+        const open = this._open.has(`dns:${r.key}`);
+        const single = r.hosts.length === 1 && r.hosts[0] === r.domain;
+        const report = this._open.has(`report:${r.key}`);
+        const act = (choice, label) =>
+          `<button class="small-btn" data-action="choice" data-value="${esc(r.key)}" data-choice="${choice}">${label}</button>`;
+        const unknown = DNS_UNKNOWN.has(r.confidence);
+        const buttons = [];
+        if (r.alert) buttons.push(act("expected", "Expected"), act("later", "Not now"));
+        else if (r.choice) buttons.push(act("clear", "Undo"));
+        if (r.alert || unknown) {
+          buttons.push(
+            `<button class="small-btn" data-action="toggle" data-value="${esc(`report:${r.key}`)}" aria-expanded="${report}">Report it</button>`
+          );
+        }
+        return `<tr>
+        <th scope="row"><div class="name host">${esc(r.domain)}</div>${
+          single
+            ? ""
+            : `<button class="link" data-action="toggle" data-value="${esc(`dns:${r.key}`)}" aria-expanded="${open}">${
+                open ? "Hide" : "Show"
+              } ${r.hosts.length} ${r.hosts.length === 1 ? "address" : "addresses"}</button>${
+                open
+                  ? `<ul class="list">${r.hosts.map((h) => `<li><code>${esc(h)}</code></li>`).join("")}</ul>`
+                  : ""
+              }`
+        }</th>
+        <td>${
+          !r.owners.length
+            ? `<span class="muted">Unknown</span>`
+            : `${esc(listOr(r.owners))}${r.confidence === "not_set_up" ? ` <span class="muted">(not set up here)</span>` : ""}`
+        }</td>
+        <td><span class="pill ${DNS_TONES[r.confidence] || "neutral"}">${esc(
+          DNS_LABELS[r.confidence] || r.confidence
+        )}</span>${r.new && r.choice !== "expected" ? ` <span class="pill kb-warn">New</span>` : ""}${
+          r.says_local && r.choice !== "expected"
+            ? ` <span class="pill cloud" title="This integration says it only works locally">Says it's local</span>`
+            : ""
+        }${r.choice === "expected" ? ` <span class="pill neutral">Expected</span>` : ""}${
+          r.blocked ? ` <span class="pill neutral">Blocked</span>` : ""
+        }
+          <div class="small muted">${esc(r.reason)}</div>${
+            buttons.length ? `<div class="dns-actions">${buttons.join("")}</div>` : ""
+          }${
+            report
+              ? `<div class="small report">This opens a public GitHub form in your browser with the domain (<code>${esc(
+                  r.domain
+                )}</code>), what we suggested and why. Full addresses are left out. Opening it tells GitHub the domain;
+                nothing is posted until you submit it.
+                <a href="${esc(r.report_url)}" target="_blank" rel="noopener noreferrer">Open the form</a></div>`
+              : ""
+          }</td>
+        <td class="muted small">${esc(fmtDay(r.first))}</td>
+        <td class="muted small">${esc(fmtDay(r.last))}</td>
+      </tr>`;
+      })
+      .join("");
+    return `<div class="scroll"><table>
         <thead><tr><th scope="col">Domain</th><th scope="col">Probably</th><th scope="col">How we know</th>
           <th scope="col">First seen</th><th scope="col">Last seen</th></tr></thead>
-        <tbody>${body || `<tr><td colspan="5" class="muted">Nothing read yet. The first read starts about a minute after Home Assistant does.</td></tr>`}</tbody>
-      </table></div>
-    </section>`;
+        <tbody>${body}</tbody>
+      </table></div>`;
   }
 
   _renderExposures(report) {
@@ -691,27 +778,28 @@ const DNS_LABELS = {
   one_of: "One of these",
   likely: "Likely",
   possibly: "Possibly",
+  not_set_up: "Not identified",
   not_identified: "Not identified",
 };
 
 const DNS_TONES = {
   home_assistant: "local",
   matched: "local",
-  not_identified: "unknown",
 };
 
-// What needs a look first.
-function dnsRank(row) {
-  if (row.says_local) return 0;
-  if (row.new) return 1;
-  const order = ["not_identified", "possibly", "likely", "one_of", "matched", "home_assistant"];
-  return 2 + order.indexOf(row.confidence);
+const DNS_ORDER = ["possibly", "likely", "one_of", "matched", "home_assistant"];
+const DNS_UNKNOWN = new Set(["not_identified", "not_set_up"]);
+
+// How many lookups are waiting for the user, for the tab's label.
+function dnsOpen(dns) {
+  const n = dns.rows.filter((r) => r.alert).length;
+  return n ? ` (${n})` : "";
 }
 
-function listOr(names) {
+function listOr(names, word = "or") {
   const shown = names.slice(0, 3);
-  if (names.length > 3) return `${shown.join(", ")} or ${names.length - 3} more`;
-  return names.length > 1 ? `${shown.slice(0, -1).join(", ")} or ${shown[shown.length - 1]}` : shown[0];
+  if (names.length > 3) return `${shown.join(", ")} ${word} ${names.length - 3} more`;
+  return names.length > 1 ? `${shown.slice(0, -1).join(", ")} ${word} ${shown[shown.length - 1]}` : shown[0];
 }
 
 function fmtDay(day) {
@@ -855,7 +943,12 @@ const STYLES = `
   .chip.selected { background: var(--primary-text-color); color: var(--card-background-color); }
   .scroll { overflow-x: auto; }
   .dns-intro { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 6px; }
-  .host { overflow-wrap: anywhere; }
+  .host { overflow-wrap: anywhere; min-width: 150px; }
+  .attention { border-color: var(--warning-color, #ffa000); }
+  .dns-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  button.small-btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
+  .report { margin-top: 8px; max-width: 60ch; }
+  .report a { color: var(--primary-color); }
   table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
   th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--divider-color); }
   thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--secondary-text-color); font-weight: 600; }

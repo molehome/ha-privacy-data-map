@@ -6,15 +6,15 @@ That feature's design is in [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Principles
 
-- **Local only.** Matching will run on the user's own Home Assistant against data bundled with the release. DNS
+- **Local only.** Matching runs on the user's own Home Assistant against data bundled with the release. DNS
   logs never leave the house. Matching itself makes no network call; reading the DNS server is an opt-in call on
   the local network.
 - **Machine data, not claims.** Endpoints come from code, vendor network documentation or observation. They are
   not reviewed for medals; each host carries its provenance instead, and corrections come through GitHub.
 - **Separate from the policy entries.** Endpoint files live apart from `kb/<domain>.yaml`, so adding or
   changing them never alters an entry's review fingerprint or medal.
-- **Never shown raw.** The panel will show matches ("Alexa Devices contacted 6 hosts today"), not the endpoint
-  lists. Why a query matched goes in diagnostics, so a wrong match can be reported.
+- **Never shown raw.** The panel shows the lookups that were seen and why each one matched, not the endpoint
+  lists. A wrong match can be reported from there.
 - **Public, not secret.** The files are in the public repository; everything in them is derived from public code
   and documentation.
 
@@ -60,7 +60,7 @@ hosts:
 ```
 
 - `kind: shared` marks hosts on shared clouds and CDNs (for example `*.amazonaws.com`, `*.cloudfront.net`).
-  They never identify an integration on their own.
+  They never identify an integration on their own. One listed `exact` for an integration makes it Likely.
 - `kind: auth` marks sign-in hosts shared by a vendor's products (for example Amazon or Google sign-in).
 - `kind: web` is the vendor's public website or an app-store link: not something the integration calls.
 - `kind: optional` is a third-party service used only when a feature is on (for example A Better Routeplanner,
@@ -77,9 +77,10 @@ hosts:
 rerun never undoes one. Per integration, a host (or `.domain` for a domain and everything under it) maps to a
 kind or to `drop`. `"*"` as the integration applies everywhere; `"*"` as a host sets the default for that
 integration's unsorted hosts, or for every unlisted host when `_strict: true`. `_note` is copied into the
-curated file. `tests/test_endpoints.py` fails if any host is still waiting for a decision.
+curated file. `_add` lists hosts the scan can't find (host, kind, match and why), such as those built at runtime and
+seen in a real DNS log. `tests/test_endpoints.py` fails if any host is still waiting for a decision.
 
-## Matching rules (for the future feature)
+## Matching rules
 
 How a lookup is tied to an integration, including lookups this data doesn't cover, is in
 [DNS-INTEGRATION.md](DNS-INTEGRATION.md). These rules cover matching against this data only.
@@ -90,7 +91,7 @@ How a lookup is tied to an integration, including lookups this data doesn't cove
    TelltaleDNS's query log does not.
 4. A host claimed by several integrations is attributed only if exactly one of those integrations is set up on
    this Home Assistant; otherwise it is reported as "One of X or Y".
-5. `shared` hosts are never attributed alone.
+5. `shared` hosts never match. One listed `exact` for an integration that is set up is shown as Likely.
 6. A lookup that matches nothing here goes on to the later evidence steps, and is shown as "Not identified" if
    those find nothing either.
 
@@ -114,7 +115,7 @@ noise is dropped; the rest is judged by hand.
 
 ## Reruns
 
-The fortnightly scheduled task will run the scanner for integrations whose stamps changed, plus new
+The fortnightly scheduled task runs the scanner for integrations whose stamps changed, plus new
 knowledge-base entries, and open one issue listing new and removed hosts. Curated hosts stay unless their source
 line disappears.
 

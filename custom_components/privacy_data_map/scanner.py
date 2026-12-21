@@ -13,6 +13,7 @@ from datetime import datetime
 import logging
 from typing import Any
 
+from homeassistant.config_entries import SOURCE_IGNORE, ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.loader import Integration, async_get_integrations
@@ -164,8 +165,11 @@ async def async_scan(
     live_medals is the status of the opt-in medal download, or None when off.
     dns says whether the user added a DNS server to read lookups from.
     """
+    # An ignored discovery isn't set up: Home Assistant only remembers to stay quiet.
     entries = [
-        entry for entry in hass.config_entries.async_entries() if entry.domain != DOMAIN
+        entry
+        for entry in hass.config_entries.async_entries()
+        if entry.domain != DOMAIN and entry.source != SOURCE_IGNORE
     ]
     entries_by_domain: dict[str, int] = defaultdict(int)
     config_entries_by_domain: dict[str, list] = defaultdict(list)
@@ -271,7 +275,7 @@ async def async_scan(
         [_own_record(knowledge.get(DOMAIN), live)] if live_medals is not None else []
     )
 
-    _apply_opt_ins(hass, records, dns)
+    _apply_opt_ins(hass, records, dns, config_entries_by_domain)
     records.sort(key=_record_sort_key)
 
     report = Report(
@@ -316,6 +320,18 @@ def _own_record(
     )
 
 
+def _apply_turned_off(
+    records: list[IntegrationRecord], entries: dict[str, list[ConfigEntry]]
+) -> None:
+    """An integration disabled in Home Assistant doesn't run, so it sends nothing."""
+    for record in records:
+        found = entries.get(record.domain)
+        if found and all(entry.disabled_by is not None for entry in found):
+            record.leaves_home = False
+            record.note = "Turned off in Home Assistant"
+            record.evidence = EVIDENCE_SETUP
+
+
 DNS_NOTE = (
     "You added your DNS server: every 15 minutes, Privacy Data Map reads Home "
     "Assistant's own lookups from it, on your local network. Turn it off in Privacy "
@@ -341,9 +357,13 @@ def _dns_record() -> IntegrationRecord:
 
 
 def _apply_opt_ins(
-    hass: HomeAssistant, records: list[IntegrationRecord], dns: bool
+    hass: HomeAssistant,
+    records: list[IntegrationRecord],
+    dns: bool,
+    entries: dict[str, list[ConfigEntry]],
 ) -> None:
-    """What depends on the user opting in: the DNS source, and analytics sharing."""
+    """What the user turned on or off: DNS lookups, analytics, whole integrations."""
+    _apply_turned_off(records, entries)
     if dns:
         records.append(_dns_record())
     for record in records:

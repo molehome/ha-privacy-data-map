@@ -50,6 +50,8 @@ DNS_STORAGE_KEY: Final = f"{DOMAIN}.dns"
 DNS_READ_INTERVAL: Final = timedelta(minutes=15)
 DNS_LEARNING_DAYS: Final = 14
 ISSUE_DNS_ADDRESS: Final = "dns_address_changed"
+ISSUE_DNS_LOCAL: Final = "dns_says_local"
+ISSUE_DNS_NEW: Final = "dns_new_lookups"
 
 # Connection labels derived from the manifest iot_class.
 CONNECTION_CLOUD: Final = "cloud"
@@ -61,7 +63,8 @@ CONNECTION_UNKNOWN: Final = "unknown"
 # How each connection is known.
 # declared: the integration's own manifest says how it connects.
 # setup: your configuration changes that answer (cloud API chosen, sharing on).
-# observed: reserved for traffic actually seen in DNS logs (Phase 3).
+# observed: Home Assistant looked up a host this cloud integration is known to use
+# (only while DNS lookups are on).
 EVIDENCE_DECLARED: Final = "declared"
 EVIDENCE_SETUP: Final = "setup"
 EVIDENCE_OBSERVED: Final = "observed"

@@ -12,6 +12,14 @@ its sources. No account needed. With a GitHub account, open a
 
 See [kb/README.md](kb/README.md). Every claim needs a link to the vendor's own published source and a check date.
 
+Does your own integration need a privacy policy? [This guide](https://privacydatamap.org/policy-guide/) has a template.
+
+## DNS hosts (beta)
+
+If the DNS lookups tab can't identify an address, or gets it wrong, use **Report it** in the panel or the
+[DNS lookup form](https://github.com/molehome/ha-privacy-data-map/issues/new?template=dns_lookup.yml). Leave out full
+hostnames that contain an account number. Fixes go in `endpoints/decisions.yaml` or `endpoints/homeassistant.yaml`.
+
 ## The site
 
 `site/` holds privacydatamap.org. See [site/README.md](site/README.md). It deploys from `main` automatically.
@@ -31,6 +39,7 @@ pip install -r requirements_test.txt
 ruff check . && ruff format --check .
 pytest -q
 python scripts/build_kb.py --check   # knowledge-base bundle is current
+python scripts/build_endpoints.py --check   # DNS hostname bundle is current
 python site/build.py                 # site builds
 node --test site/test/*.test.mjs     # Worker tests
 ```

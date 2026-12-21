@@ -32,6 +32,10 @@
 "purpose": "Home Assistant's own services, such as version checks, alerts and icons",
 "suffix": true
 },
+"o427061.ingest.sentry.io": {
+"purpose": "Crash reports to the Home Assistant team, if you turned on sharing diagnostics",
+"suffix": false
+},
 "objects.githubusercontent.com": {
 "purpose": "Marketplace, add-on lists and update downloads",
 "suffix": false
@@ -358,12 +362,15 @@
 },
 "cloud": {
 "hosts": {
+"161122e6f55854edd16b585ba68d4972.r2.cloudflarestorage.com": "vendor suffix",
 "account-link.nabucasa.com": "vendor",
 "account.nabucasa.com": "vendor",
 "acme-v02.api.letsencrypt.org": "vendor",
 "amazonaws.com": "shared suffix",
 "api.nabucasa.com": "vendor",
 "cloud.nabucasa.com": "vendor",
+"cognito-idp.us-east-1.amazonaws.com": "shared",
+"nabu.casa": "vendor suffix",
 "remotestate.nabucasa.com": "vendor",
 "support.nabucasa.com": "web"
 },
@@ -1017,6 +1024,7 @@
 "api.prod.bgchprod.info": "vendor",
 "beekeeper-uk.hivehome.com": "vendor",
 "beekeeper.hivehome.com": "vendor",
+"cognito-idp.eu-west-1.amazonaws.com": "shared",
 "sso.hivehome.com": "vendor",
 "weather.prod.bgchprod.info": "vendor"
 },
@@ -5328,6 +5336,7 @@
 "azurewebsites.net",
 "cloudapp.azure.com",
 "cloudapp.net",
+"cloudflarestorage.com",
 "cloudfront.net",
 "cloudfunctions.net",
 "core.windows.net",

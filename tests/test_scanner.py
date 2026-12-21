@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from homeassistant.config_entries import SOURCE_IGNORE, ConfigEntryDisabler
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -57,3 +58,17 @@ async def test_calculated_is_shown_as_internal(hass: HomeAssistant, home) -> Non
     assert sun.connection == "internal"
     assert sun.leaves_home is False
     assert report.as_dict()["summary"]["internal"] >= 1
+
+
+async def test_ignored_and_disabled_integrations(hass: HomeAssistant, home) -> None:
+    """An ignored discovery isn't set up; a disabled integration sends nothing."""
+    MockConfigEntry(domain="smartthings", source=SOURCE_IGNORE).add_to_hass(hass)
+    MockConfigEntry(domain="spotify", disabled_by=ConfigEntryDisabler.USER).add_to_hass(
+        hass
+    )
+    report = await async_scan(hass)
+    records = {i.domain: i for i in report.integrations}
+    assert "smartthings" not in records
+    assert records["spotify"].leaves_home is False
+    assert "integration:spotify" not in report.flows
+    assert "integration:hive" in report.flows

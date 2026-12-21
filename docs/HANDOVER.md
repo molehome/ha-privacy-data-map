@@ -1,0 +1,68 @@
+# Handover: start here
+
+Written 2026-12-21 for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+and queue; this page has what you need first.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Latest release | v0.1.0 |
+| Latest beta | v0.2.0b3: DNS lookups from TelltaleDNS, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
+| Marketplace listing | hacs/default #16920, open. Leave it alone: its one failing check, "No labels defined", is on their side. Betas don't affect it |
+| Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
+
+## What to do next
+
+1. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It had 6 on 21 December, so it
+   should end around 29 December, with a summary in the panel and a notification. The trial ends 30 days after that, with
+   fewer than 5 unidentified domains.
+2. **Turn every unidentified domain into a data fix.** Read the panel's "Not identified" section, find the cause in the
+   integration's code, and add it to `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`. Then run
+   `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and publish a new beta.
+3. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
+4. **Then step 3e**, the normal release: remove the beta check (`async_dns_available`), the word "beta" from the README,
+   SECURITY.md, options text and site, and "the only network call" from `kb/privacy_data_map.yaml` and the site. Changing
+   that entry resets its medal, which is why it has been left until then.
+
+## Known, and expected
+
+- **ZHA may raise "says it's local, but uses the internet".** It is real: zigpy, a library ZHA needs, downloads Zigbee
+  firmware lists. Mark it Expected.
+- **One storage address under `cloudflarestorage.com`** is still unexplained. Shared cloud hosts never raise an alert.
+- **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
+- **Regions of TelltaleDNS missing** ("part of your cluster didn't answer") are read again next time, not lost.
+
+## Rules that are easy to break
+
+- **Every normal release needs a new beta straight after it**, or beta users are offered the normal one and lose DNS
+  lookups. See [Releases](NEXT.md#releases).
+- **Never put the TelltaleDNS token in the config entry's `options`.** Home Assistant hands options to connected tools,
+  including AI assistants. It lives in `data`. Don't print it, and don't ask for it in a chat.
+- **Nothing about the maintainer's home goes in this repository**: no addresses, node names or account-specific hostnames.
+- **Only `live_medals.py` and `dns_source.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
+- **Changing a `kb/<domain>.yaml` entry resets its medal.** Files in `kb/endpoints/` don't.
+- `main` deploys the website by itself. A website change needs no release.
+
+## How to work on it
+
+Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
+`docs/releases/v<version>.md`, push to `main`, wait for the checks, then run Actions → Release. It works out whether the
+version is a beta. Run the tests with a normal version number too, because the DNS option must disappear there.
+
+To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.
+
+To read the live DNS results without exposing anything secret, use the `privacy_data_map/report` websocket command.
+
+## Where things are
+
+| Looking for | File |
+| --- | --- |
+| DNS design, alert rules, evidence steps | [DNS-INTEGRATION.md](DNS-INTEGRATION.md) |
+| Hostname data and how it is made | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md) |
+| Learning, storage, alerts, choices | `custom_components/privacy_data_map/observation.py` |
+| Which integration was it | `endpoints.py`, `code_search.py` |
+| The panel | `www/privacy-data-map-panel.js` |
+| Why something is the way it is | [DECISIONS.md](DECISIONS.md) |
+| The website, including the [privacy policy guide](https://privacydatamap.org/policy-guide/) | [site/README.md](../site/README.md) |

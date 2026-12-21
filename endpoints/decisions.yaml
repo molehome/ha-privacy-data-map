@@ -14,6 +14,9 @@
 #   selectable  depends on what the user picks (a council, a radio station, a feed)
 #   drop        not an endpoint: documentation, examples, standards, test values
 #
+# "_add" lists hosts the code scan can't find: host, kind, match (exact unless given) and why.
+# A "shared" host listed exactly for an integration makes it Likely, never Matched.
+#
 # Decided 21 Dec 2026 from the first deep scan (core 2026.12.3).
 
 "*":
@@ -155,7 +158,22 @@ privacy_data_map: {"*": drop, privacydatamap.org: vendor}
 google_mail: {"*": drop, _strict: true, gmail.googleapis.com: vendor, oauth2.googleapis.com: auth, accounts.google.com: auth, www.googleapis.com: vendor}
 google_tasks: {"*": drop, _strict: true, tasks.googleapis.com: vendor, oauth2.googleapis.com: auth, accounts.google.com: auth, www.googleapis.com: vendor}
 
-cloud: {".openai.com": drop, soniox.com: drop, acme-v02.api.letsencrypt.org: vendor}
+cloud:
+  ".openai.com": drop
+  soniox.com: drop
+  acme-v02.api.letsencrypt.org: vendor
+  _add:
+    - host: nabu.casa
+      match: suffix
+      kind: vendor
+      why: Nabu Casa's own domain, used for remote access; seen in a real DNS log
+    - host: cognito-idp.us-east-1.amazonaws.com
+      kind: shared
+      why: library hass-nabucasa, const.py signs in to a Cognito pool in us-east-1
+    - host: 161122e6f55854edd16b585ba68d4972.r2.cloudflarestorage.com
+      match: suffix
+      kind: vendor
+      why: Nabu Casa's file storage (cloud backups), under the name nc-user-files; seen in a real DNS log
 analytics: {analytics-api.home-assistant.io: telemetry, analytics-api-dev.home-assistant.io: drop}
 ios: {ios-push.home-assistant.io: vendor}
 icloud3: {ios-push.home-assistant.io: optional, .icloud.com: vendor, api.impersonate.pro: drop, attest.android.com: drop, www.waze.com: drop}
@@ -223,7 +241,13 @@ energidataservice: {dataportal-api.nordpoolgroup.com: optional, greenpowerdenmar
 environment_canada: {.weather.gc.ca: vendor, weather.gc.ca: web, maps.geogratis.gc.ca: vendor}
 fordpass: {.autonomic.ai: vendor, login.lincoln.com: auth}
 growatt_server: {ess-server.atesspower.com: vendor, server.smten.com: vendor}
-hive: {.bgchprod.info: vendor, prod.hcam.bgchtest.info: drop}
+hive:
+  .bgchprod.info: vendor
+  prod.hcam.bgchtest.info: drop
+  _add:
+    - host: cognito-idp.eu-west-1.amazonaws.com
+      kind: shared
+      why: library pyhive-integration signs in to Cognito in a region Hive gives at sign-in; seen in a real DNS log
 home_connect: {api.home-connect.cn: vendor}
 home_connect_alt: {api.home-connect.cn: vendor}
 hon: {account2.hon-smarthome.com: auth}

@@ -38,6 +38,28 @@
     "dns_address_changed": {
       "title": "Home Assistant's address has changed",
       "description": "Privacy Data Map reads DNS lookups made by Home Assistant's own address. When you set it up that was {before}; it is now {now}, so new lookups may be missed.\n\nGo to **Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**, check the addresses and save."
+    },
+    "dns_says_local": {
+      "title": "An integration that says it is local looked up its vendor ({count})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "An integration that says it is local looked up its vendor",
+            "description": "These integrations say they only work locally, but Home Assistant looked up an address that seems to belong to them:\n\n{lookups}\n\nThat is often harmless, such as a check for firmware updates. A lookup shows that the address was asked for, not that anything was sent.\n\nOpen **Privacy → DNS lookups** to see why each one is listed. Select Submit to mark them all as expected."
+          }
+        }
+      }
+    },
+    "dns_new_lookups": {
+      "title": "Home Assistant looked up somewhere new ({count})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Home Assistant looked up somewhere new",
+            "description": "Since learning ended, Home Assistant has looked up these for the first time:\n\n{lookups}\n\nA lookup shows that the address was asked for, not that anything was sent.\n\nOpen **Privacy → DNS lookups** to see why each one is listed or to deal with them one by one. Select Submit to mark them all as expected."
+          }
+        }
+      }
     }
   },
   "services": {
@@ -69,7 +91,7 @@
       },
       "dns": {
         "title": "DNS lookups (beta, optional)",
-        "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your TelltaleDNS server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The token:** create one in TelltaleDNS with only the `querylog:read` permission. To be stricter, put Home Assistant in its own TelltaleDNS group and limit the token to that group. The token is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before treating anything as new.",
+        "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your TelltaleDNS server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The token:** create one in TelltaleDNS with only the `querylog:read` permission. To be stricter, put Home Assistant in its own TelltaleDNS group and limit the token to that group. The token is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
         "data": {
           "url": "TelltaleDNS address",
           "token": "Token",

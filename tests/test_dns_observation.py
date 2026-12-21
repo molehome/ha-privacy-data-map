@@ -11,6 +11,7 @@ from unittest.mock import patch
 from aiohttp import web
 from aiohttp.test_utils import TestServer
 from freezegun.api import FrozenDateTimeFactory
+from homeassistant.components import persistent_notification
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -43,6 +44,7 @@ from custom_components.privacy_data_map.dns_source import (
     is_local,
 )
 from custom_components.privacy_data_map.observation import is_beta_version
+from custom_components.privacy_data_map.repairs import async_create_fix_flow
 
 pytestmark = pytest.mark.usefixtures("socket_enabled")
 
@@ -354,7 +356,17 @@ async def test_attributes_and_stores_little(
     assert not any(r["new"] for r in found.values())
 
     stored = hass_storage["privacy_data_map.dns"]["data"]
-    assert set(stored) == {"started", "learning", "learned_on", "read_day", "hosts"}
+    assert set(stored) == {
+        "started",
+        "learning",
+        "learned_on",
+        "read_day",
+        "hosts",
+        "choices",
+        "alerted",
+        "unknown_day",
+        "summary",
+    }
     assert stored["hosts"]["beekeeper.hivehome.com"] == {
         "host": "beekeeper.hivehome.com",
         "first": "2026-12-21",
@@ -586,6 +598,228 @@ async def test_unload_during_a_read(
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
     assert task.done()
+
+
+# What the user is told
+
+
+def issue_text(registry: ir.IssueRegistry, issue: str) -> str | None:
+    found = registry.async_get_issue(DOMAIN, issue)
+    return found.translation_placeholders["lookups"] if found else None
+
+
+@pytest.fixture(name="learned")
+async def learned_fixture(setup_dns, telltale: FakeTelltale, freezer):
+    """Learning has just finished, on one Hive host."""
+    for day in range(1, 15):
+        for hour in (1, 20):
+            when = NOW.replace(hour=hour) - timedelta(days=day)
+            telltale.look_up("beekeeper.hivehome.com", when)
+    entry = await setup_dns(learn_from_history=True)
+    await step(entry, freezer, minutes=1)
+    assert entry.runtime_data.dns.view()["learning"]["done_on"]
+    return entry
+
+
+async def test_summary_when_learning_ends(
+    hass: HomeAssistant, learned, hass_ws_client
+) -> None:
+    """Totals are shown until closed; the notification names no hosts."""
+    view = learned.runtime_data.dns.view()
+    assert view["summary"] == {
+        "domains": 1,
+        "counts": {"matched": 1},
+        "says_local": 0,
+    }
+    notes = persistent_notification._async_get_or_create_notifications(hass)
+    note = notes["privacy_data_map_dns_learned"]
+    assert "1 domains" in note["message"]
+    assert "hivehome" not in str(note)
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": "privacy_data_map/dns_close_summary"})
+    result = (await client.receive_json())["result"]
+    assert result["dns"]["summary"] is None
+
+
+async def test_new_domains_alert_once(
+    hass: HomeAssistant,
+    learned,
+    telltale: FakeTelltale,
+    freezer,
+    issue_registry: ir.IssueRegistry,
+) -> None:
+    """Unidentified ones at most once a day; matched and shared ones never."""
+    assert issue_text(issue_registry, "dns_new_lookups") is None
+    now = dt_util.utcnow()
+    telltale.look_up("first-unknown-example.com", now)
+    telltale.look_up("sso.hivehome.com", now)
+    telltale.look_up("abc.s3.amazonaws.com", now)
+    await step(learned, freezer, minutes=15)
+    assert issue_text(issue_registry, "dns_new_lookups") == (
+        "- Not identified: first-unknown-example.com"
+    )
+    # A second unknown the same day waits until tomorrow...
+    telltale.look_up("second-unknown-example.com", dt_util.utcnow())
+    await step(learned, freezer, minutes=15)
+    assert "second" not in issue_text(issue_registry, "dns_new_lookups")
+    # ...and a restart brings back what is still open, no more.
+    assert await hass.config_entries.async_reload(learned.entry_id)
+    await hass.async_block_till_done()
+    assert "first" in issue_text(issue_registry, "dns_new_lookups")
+    assert "second" not in issue_text(issue_registry, "dns_new_lookups")
+    await step(learned, freezer, days=1)
+    assert "second" in issue_text(issue_registry, "dns_new_lookups")
+
+    # Confirming the repair marks both as expected, for good.
+    flow = await async_create_fix_flow(hass, "dns_new_lookups", None)
+    flow.hass, flow.issue_id, flow.handler = hass, "dns_new_lookups", DOMAIN
+    await flow.async_step_confirm({})
+    assert issue_text(issue_registry, "dns_new_lookups") is None
+    telltale.look_up("first-unknown-example.com", dt_util.utcnow())
+    await step(learned, freezer, days=2)
+    assert issue_text(issue_registry, "dns_new_lookups") is None
+    assert rows(learned)["first-unknown-example.com"]["choice"] == "expected"
+
+
+async def test_somewhere_new_alerts_straight_away(
+    learned, telltale: FakeTelltale, freezer, issue_registry: ir.IssueRegistry
+) -> None:
+    """An integration found using a host we don't know for it."""
+    telltale.look_up("elsewhere-example.com", dt_util.utcnow())
+    with patch(
+        "custom_components.privacy_data_map.observation.search",
+        return_value={"elsewhere-example.com": {"hive"}},
+    ):
+        await step(learned, freezer, minutes=15)
+    assert issue_text(issue_registry, "dns_new_lookups") == (
+        "- Hive: elsewhere-example.com"
+    )
+
+
+async def test_says_local_alerts_while_learning(  # noqa: PLR0917 - fixtures
+    hass: HomeAssistant,
+    setup_dns,
+    telltale: FakeTelltale,
+    freezer,
+    issue_registry: ir.IssueRegistry,
+    hass_ws_client,
+) -> None:
+    """The one alert that doesn't wait, and the three choices about it."""
+    entry = await setup_dns()
+    telltale.look_up("ota.zigbee-vendor.com", NOW + timedelta(minutes=5))
+    with patch(
+        "custom_components.privacy_data_map.observation.search",
+        return_value={"ota.zigbee-vendor.com": {"zha"}},
+    ):
+        await step(entry, freezer, minutes=15)
+    assert "zigbee-vendor.com" in issue_text(issue_registry, "dns_says_local")
+    client = await hass_ws_client(hass)
+
+    async def choose(choice: str, key: str = "zigbee-vendor.com|zha") -> dict:
+        await client.send_json_auto_id(
+            {"type": "privacy_data_map/dns_choice", "key": key, "choice": choice}
+        )
+        return await client.receive_json()
+
+    def zha(result: dict) -> dict:
+        integrations = result["result"]["report"]["integrations"]
+        return next(i for i in integrations if i["domain"] == "zha")
+
+    result = await choose("later")
+    assert issue_text(issue_registry, "dns_says_local") is None
+    assert zha(result)["dns_doubt"] == ["zigbee-vendor.com"]
+    assert zha(result)["evidence"] == "declared"
+    result = await choose("expected")
+    assert "dns_doubt" not in zha(result)
+    result = await choose("clear")
+    assert issue_text(issue_registry, "dns_says_local")
+    assert (await choose("expected", key="nobody|x"))["error"]["code"] == "not_found"
+    assert not (await choose("nonsense"))["success"]
+
+
+async def test_observed_label(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer, hass_ws_client
+) -> None:
+    """A cloud integration is Observed once a host it is known to use is seen."""
+    entry = await setup_dns()
+    client = await hass_ws_client(hass)
+
+    async def hive() -> dict:
+        await client.send_json_auto_id({"type": "privacy_data_map/report"})
+        report = (await client.receive_json())["result"]["report"]
+        return next(i for i in report["integrations"] if i["domain"] == "hive")
+
+    assert (await hive())["evidence"] == "declared"
+    telltale.look_up("beekeeper.hivehome.com", NOW + timedelta(minutes=5))
+    await step(entry, freezer, minutes=15)
+    record = await hive()
+    assert record["evidence"] == "observed"
+    assert record["observed_last"] == "2026-12-21"
+
+
+async def test_own_live_medal_lookups(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """It names itself, and never says it claims to be local."""
+    entry = await setup_dns()
+    telltale.look_up("privacydatamap.org", NOW + timedelta(minutes=5))
+    await step(entry, freezer, minutes=15)
+    row = rows(entry)["privacydatamap.org"]
+    assert row["owners"] == ["Privacy Data Map"]
+    assert row["confidence"] == "matched"
+    assert row["says_local"] is False
+
+
+async def test_old_unknowns_are_looked_at_again(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """A host no longer looked up still benefits from better data."""
+    entry = await setup_dns()
+    telltale.look_up("api.later-known-example.com", NOW + timedelta(minutes=5))
+    await step(entry, freezer, minutes=15)
+    assert rows(entry)["later-known-example.com"]["confidence"] == "not_identified"
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    telltale.rows.clear()
+    with patch(
+        "custom_components.privacy_data_map.observation.search",
+        return_value={"api.later-known-example.com": {"hive"}},
+    ):
+        await step(entry, freezer, minutes=15)
+    assert rows(entry)["later-known-example.com"]["owners"] == ["Hive"]
+
+
+async def test_report_link_leaves_out_hostnames(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Hostnames can hold an account number, so only the domain is filled in."""
+    entry = await setup_dns()
+    telltale.look_up("account-12345.odd-example.com", NOW + timedelta(minutes=5))
+    await step(entry, freezer, minutes=15)
+    url = rows(entry)["odd-example.com"]["report_url"]
+    assert "odd-example.com" in url
+    assert "12345" not in url
+
+
+async def test_upgrade_from_earlier_beta(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer, hass_storage
+) -> None:
+    """0.2.0b2 stored fewer fields."""
+    hass_storage["privacy_data_map.dns"] = {
+        "version": 1,
+        "minor_version": 1,
+        "key": "privacy_data_map.dns",
+        "data": {
+            "started": "2026-12-15",
+            "learning": {"2026-12-20": 1440},
+            "learned_on": None,
+            "read_day": "2026-12-21",
+            "hosts": {},
+        },
+    }
+    entry = await setup_dns()
+    await step(entry, freezer, minutes=15)
+    assert entry.runtime_data.dns.view()["learning"]["days"] == 1
 
 
 # The options screen

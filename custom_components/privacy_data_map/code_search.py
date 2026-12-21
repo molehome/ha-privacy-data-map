@@ -1,7 +1,7 @@
 """Look for a hostname in the code of the integrations installed here.
 
 Runs locally and only reads files: each integration's own folder and the Python
-libraries its manifest names. Comments, docstrings, tests and translations are
+libraries it needs, directly or through another library. Comments, docstrings, tests and translations are
 ignored, because they hold documentation links rather than addresses in use.
 """
 
@@ -28,6 +28,10 @@ _SKIP_FILES = frozenset(
 )
 _MAX_BYTES = 2_000_000
 _NAME_RE = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
+# How far to follow the libraries that libraries need (ZHA needs zha, which
+# needs zigpy), and when one is too widely used to point to anybody.
+_MAX_DEPTH = 3
+_MAX_SHARING = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -38,12 +42,54 @@ class CodeLocation:
     requirements: tuple[str, ...]
 
 
-def _library_files(requirement: str) -> Iterator[Path]:
+def _library(requirement: str) -> str | None:
+    """The normalised library name in a requirement."""
     match = _NAME_RE.match(requirement)
-    if not match:
-        return
+    return re.sub(r"[-_.]+", "-", match.group(1)).lower() if match else None
+
+
+def _needs(library: str) -> set[str]:
+    """Libraries another one always needs (not its optional extras)."""
     try:
-        files = metadata.distribution(match.group(1)).files or []
+        requires = metadata.distribution(library).requires or []
+    except (metadata.PackageNotFoundError, ValueError, OSError):
+        return set()
+    return {name for r in requires if "extra ==" not in r and (name := _library(r))}
+
+
+def _libraries(code: Mapping[str, CodeLocation]) -> dict[str, set[str]]:
+    """Every library worth reading, with the integrations that lead to it."""
+    # Home Assistant's own libraries (aiohttp and so on) are behind everything.
+    common = _needs("homeassistant")
+    direct: dict[str, set[str]] = {}
+    indirect: dict[str, set[str]] = {}
+    needs: dict[str, set[str]] = {}
+    for domain, location in code.items():
+        level = {n for r in location.requirements if (n := _library(r))}
+        for name in level:
+            direct.setdefault(name, set()).add(domain)
+        seen = set(level)
+        for _ in range(_MAX_DEPTH):
+            following: set[str] = set()
+            for name in level:
+                if name not in needs:
+                    needs[name] = _needs(name)
+                following |= needs[name]
+            level = following - seen - common
+            seen |= level
+            for name in level:
+                indirect.setdefault(name, set()).add(domain)
+    for name, domains in indirect.items():
+        if name in direct:
+            direct[name] |= domains
+        elif len(domains) <= _MAX_SHARING:
+            direct[name] = domains
+    return direct
+
+
+def _library_files(library: str) -> Iterator[Path]:
+    try:
+        files = metadata.distribution(library).files or []
     except (metadata.PackageNotFoundError, ValueError, OSError):
         return
     for file in files:
@@ -97,15 +143,12 @@ def search(names: set[str], code: Mapping[str, CodeLocation]) -> dict[str, set[s
         return found
     pattern = _pattern(names)
     quick = re.compile(pattern.pattern.encode(), re.IGNORECASE)
-    # A library shared by several integrations is read once.
-    libraries: dict[str, set[str]] = {}
     for domain, location in code.items():
         for file in sorted(location.path.rglob("*")):
             _search_file(file, {domain}, quick, pattern, found)
-        for requirement in location.requirements:
-            libraries.setdefault(requirement, set()).add(domain)
-    for requirement, domains in libraries.items():
-        for file in _library_files(requirement):
+    # A library shared by several integrations is read once.
+    for library, domains in _libraries(code).items():
+        for file in _library_files(library):
             _search_file(file, domains, quick, pattern, found)
     return found
 

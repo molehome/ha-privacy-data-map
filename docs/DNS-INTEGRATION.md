@@ -1,10 +1,10 @@
 # DNS integration: design (Phase 3)
 
-Status, 2026-12-21: steps 3a and 3b are built, for beta versions only, and tested against a stand-in server, not yet
-against a real TelltaleDNS. Step 3c is next. v0.1.0 contains none of it.
+Status, 2026-12-21: steps 3a to 3c are built, for beta versions only (0.2.0b3). It has been reading the maintainer's
+TelltaleDNS cluster since 0.2.0b1. Step 3d, the trial, has started. Normal releases don't offer it.
 
-Privacy Data Map will read the DNS lookups made by Home Assistant, work out which integration caused each one, and
-raise an alert when something new appears. The hostname data it matches against is described in
+Privacy Data Map reads the DNS lookups made by Home Assistant, works out which integration caused each one, and
+raises an alert when something new appears. The hostname data it matches against is described in
 [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md).
 
 ## Decided
@@ -32,7 +32,7 @@ server blocked still counts as an attempt, and is labelled as blocked.
 - **Home Assistant only.** Every request filters on Home Assistant's own addresses, and any row for another client is
   dropped unread. Those lookups are the household's browsing.
 - **Little is stored.** Per hostname: the name, first and last day seen, the integration, the evidence step, whether it
-  was blocked and whether it is new. Step 3c adds the user's choice. No raw log, counts or times of day; exact times are
+  was blocked, whether it is new and what the user chose. No raw log, counts or times of day; exact times are
   used in memory only, for step 6 below. While learning, it also keeps how many minutes of each day were read.
   At most 25 hostnames are kept per domain and integration, then one `*.domain` line for the rest. Names that aren't
   public, such as `nas.local`, are ignored. Turning the option off deletes everything, the token included.
@@ -46,7 +46,7 @@ footer say so, and `tests/test_privacy_guarantees.py` enforces it.
 
 ## Reading TelltaleDNS
 
-Checked against the TelltaleDNS source on 2026-12-21 (commit `7311705`); not yet tried on a running server.
+Checked against the TelltaleDNS source on 2026-12-21 (commit `7311705`), and in use on a real cluster since then.
 
 | Item | Design |
 | --- | --- |
@@ -66,7 +66,7 @@ test read. If Home Assistant's addresses change, a repair asks the user to confi
 
 ## Which integration was it?
 
-Checked in this order, stopping at the first match. Only integrations set up on this Home Assistant are candidates.
+Checked in this order, stopping at the first match. Only integrations set up on this Home Assistant are candidates in steps 1 to 6; ignored discoveries don't count as set up.
 
 | Step | Evidence | Shown as |
 | --- | --- | --- |
@@ -76,7 +76,8 @@ Checked in this order, stopping at the first match. Only integrations set up on 
 | 4 | The hostname is in an installed integration's settings, else in its code or the code of a library it requires | Likely X |
 | 5 | Same registrable domain as a host already linked to X | Likely X |
 | 6 | First seen within 10 minutes of X being added, updated or reloaded | Possibly X |
-| 7 | None of these | Not identified |
+| 7 | A known host of an integration that isn't set up here, such as one that was removed or ignored | Not identified, naming it |
+| 8 | None of these | Not identified |
 
 - The panel gives the reason in plain words: "Likely Ecovacs: this address appears in its code."
 - **Host kinds.** `vendor`, `auth`, `telemetry` and `optional` hosts count at step 2. `web` hosts count only as
@@ -84,11 +85,15 @@ Checked in this order, stopping at the first match. Only integrations set up on 
   configuration names them.
 - **Step 4** runs locally, once per unknown hostname each time Home Assistant starts or its integrations change, off
   the event loop. It also looks for the domain alone, which finds hostnames built at runtime. It reads the installed custom integrations,
-  the built-in integrations in use and their libraries, and ignores comments and docstrings, as
+  the built-in integrations in use, their libraries and the libraries those need (three levels, leaving out Home
+  Assistant's own and any shared by more than three integrations), and ignores comments and docstrings, as
   `scripts/scan_endpoints.py` does. A library used by several integrations gives "One of X or Y".
 - **Step 6** ignores a full Home Assistant restart, because everything starts at once. It is the weakest evidence.
 - **Shared cloud hosts** (`kind: shared`, such as `amazonaws.com`) never identify an integration on their own. They
-  can still be found at step 4 by their full hostname.
+  can still be found at step 4 by their full hostname, or be Likely when the hostname data lists that exact host for
+  one installed integration.
+- **Better data reaches old rows.** After each start, stored hosts with weak evidence are checked again.
+- **Privacy Data Map itself** is named for live medal downloads, and is never flagged as "says it's local".
 
 ## Learning, then alerting
 
@@ -100,7 +105,7 @@ Checked in this order, stopping at the first match. Only integrations set up on 
   clue (step 6) can't work on those.
 - Attribution runs from the first day; only alerts are held back.
 - **A baseline treats what is already happening as normal**, including anything unwanted. So learning ends with a
-  summary: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
+  summary in the panel, and a notification that gives totals only: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
 - The baseline is kept per registrable domain *and* integration. A known domain that a different integration starts
   using counts as new. Shared cloud hosts are kept by full hostname, so one Amazon address doesn't hide the rest.
 - Adding an integration later does not restart learning.
@@ -117,7 +122,8 @@ A new domain, never a change in volume: DNS caching makes counts unreliable.
 | Not identified | Alert, at most one a day covering all of them |
 | New shared cloud host, nothing else known | Panel only. These names change often, and an alert would tell the user nothing |
 
-Each domain alerts once. A lookup that happens monthly can miss the learning period and alert once; that is accepted.
+Each domain alerts once. There are two repairs, one per kind, each listing its open domains; confirming one marks them
+all as Expected. A lookup that happens monthly can miss the learning period and alert once; that is accepted.
 
 ### What the user can do
 
@@ -126,8 +132,16 @@ Users are not expected to investigate. There are three choices:
 | Choice | Effect |
 | --- | --- |
 | Expected | Adds it to the baseline |
-| Report it | Opens a pre-filled GitHub issue in the browser, showing exactly what it contains (the domain, the suggested integration and the reason). The user decides whether to submit it |
-| Not now | Leaves it in the panel's "Not identified" list |
+| Report it | Opens a pre-filled GitHub issue in the browser, showing exactly what it contains (the domain, the suggested integration and the reason, never the full hostname). The user decides whether to submit it |
+| Not now | Closes the alert and leaves the row in the panel, still marked |
+
+Expected and Not now can be undone in the panel.
+
+### The Observed label
+
+In the record of processing, a cloud integration changes from Declared to Observed when a host it is known to use
+(step 2) is seen, with the date. Weaker evidence doesn't change the label. A local integration that looked up an
+internet address keeps Declared and gets a note, until the user marks it Expected.
 
 ## Code
 
@@ -155,9 +169,9 @@ Users are not expected to investigate. There are three choices:
 | Step | Scope | Done when |
 | --- | --- | --- |
 | 3a (built) | Build `endpoints.json`; write the list of Home Assistant's own traffic; matching steps 1 to 3 and 5 | Tests pass on made-up lookups |
-| 3b (built, in beta) | TelltaleDNS reader, setup screen, baseline, step 4 code search and step 6 timing; a basic "DNS lookups" list in the panel | Reads the maintainer's cluster and finishes learning |
-| 3c | The full panel view: the "Observed" label in the record of processing, the end-of-learning summary and the collapsed "Not identified" section. Alerts, repairs and the three choices | A planted new domain alerts once, and only once |
-| 3d | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
+| 3b (built, 0.2.0b1) | TelltaleDNS reader, setup screen, baseline, step 4 code search and step 6 timing; a basic "DNS lookups" list in the panel | Reads the maintainer's cluster and finishes learning |
+| 3c (built, 0.2.0b3) | The full panel view: the "Observed" label in the record of processing, the end-of-learning summary and the collapsed "Not identified" section. Alerts, repairs and the three choices | A planted new domain alerts once, and only once |
+| 3d (under way) | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
 | 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
 | Later | Pi-hole and AdGuard Home | Separate decision |
 
@@ -167,8 +181,8 @@ normal releases can still be made from `main` meanwhile; see [NEXT.md](NEXT.md#r
 **The trial also measures the evidence.** Record how often steps 4, 5 and 6 are right. If "Possibly X" is mostly wrong,
 drop step 6. Every unidentified domain becomes a fix to the hostname data before other users see it.
 
-Tests to add: only the DNS module and `live_medals.py` may open a connection; public addresses and redirects are
-refused; rows for other clients are never stored; stored data holds no times or counts.
+Tests check that only the DNS module and `live_medals.py` may open a connection, that public addresses and redirects are
+refused, that rows for other clients are never stored, and that stored data holds no times or counts.
 
 ## Still open
 

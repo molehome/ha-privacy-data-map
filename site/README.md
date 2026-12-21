@@ -7,6 +7,7 @@ a Cloudflare Worker serves them and runs the review API.
 | --- | --- |
 | `build.py` | Builds `dist/` from the knowledge base |
 | `src/` | Styles, page script, headers, privacy notice, self-hosted fonts (OFL) |
+| `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Good advice, not legal advice |
 | `worker/index.js` | Review API: submit, confirm, medals; daily clean-up |
 | `schema.sql` | D1 schema (`privacydatamap-reviews`) |
 | `data/disposable-domains.txt` | Disposable email domains (ivolo/disposable-email-domains, MIT) |
@@ -25,7 +26,7 @@ TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 ## Production
 
 - Deployed by Cloudflare Workers Builds from `main` (root `site`, build `pip install --quiet pyyaml==6.0.3 && python3 build.py`, deploy `npx wrangler deploy`).
-- Secrets on the Worker: `TURNSTILE_SECRET`, `PEPPER`. `PEPPER` keys every fingerprint; rotating it resets duplicate detection.
+- Secrets on the Worker: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY`. `PEPPER` keys every fingerprint; rotating it resets duplicate detection.
 - No email address is ever stored. See `src/privacy.html`.
 
 ## Moderation

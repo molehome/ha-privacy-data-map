@@ -8,6 +8,7 @@ import sys
 
 import pytest
 
+from custom_components.privacy_data_map import code_search
 from custom_components.privacy_data_map.code_search import CodeLocation, search
 from custom_components.privacy_data_map.endpoints import (
     Attribution,
@@ -26,7 +27,9 @@ def matcher_fixture() -> Matcher:
 
 
 def known(matcher: Matcher, host: str, installed: set[str], settings=None, own=()):
-    return matcher.known(host, installed, settings or {}, set(own))
+    return matcher.known(
+        host, installed, settings or {}, dict.fromkeys(own, "homeassistant")
+    )
 
 
 def test_bundle_is_current() -> None:
@@ -185,6 +188,58 @@ def test_code_search(tmp_path: Path) -> None:
         "api.vendor-one.com": {"one"},
         "templated.com": {"one"},
     }
+
+
+def test_a_listed_shared_host_is_only_likely(matcher: Matcher) -> None:
+    """Home Assistant Cloud signs in through a Cognito region others use too."""
+    host = "cognito-idp.us-east-1.amazonaws.com"
+    assert known(matcher, host, {"cloud"}) is None
+    assert matcher.listed_shared(host, {"cloud"}) == {"cloud"}
+    assert matcher.listed_shared(host, {"hue"}) == set()
+
+
+def test_nabu_casa(matcher: Matcher) -> None:
+    """Remote access and cloud backups belong to Home Assistant Cloud."""
+    for host in (
+        "eu-4.ui.nabu.casa",
+        "nc-x.161122e6f55854edd16b585ba68d4972.r2.cloudflarestorage.com",
+    ):
+        assert known(matcher, host, {"cloud"}).owners == ("cloud",)
+    assert matcher.is_shared("other.r2.cloudflarestorage.com")
+
+
+def test_known_but_not_set_up(matcher: Matcher) -> None:
+    """A removed integration's vendor is named, but only when it's clear."""
+    result = matcher.not_set_up("api.smartthings.com", {"hue"})
+    assert "smartthings" in result.owners
+    assert confidence(result.step, result.owners) == "not_set_up"
+    assert matcher.not_set_up("api.smartthings.com", set(result.owners)) is None
+    assert matcher.not_set_up("never-heard-of-example.com", set()) is None
+    # Dozens of integrations sign in with Google, so it says nothing.
+    assert matcher.not_set_up("accounts.google.com", set()) is None
+
+
+def test_libraries_of_libraries(monkeypatch) -> None:
+    """ZHA needs zha, which needs zigpy: zigpy's addresses are ZHA's."""
+    needs = {
+        "homeassistant": {"aiohttp"},
+        "zha": {"zigpy", "aiohttp"},
+        "zigpy": {"deep-one"},
+        "deep-one": {"zha"},  # a loop must not hang
+        **{f"lib-{n}": {"everywhere"} for n in range(5)},
+    }
+    monkeypatch.setattr(code_search, "_needs", lambda name: needs.get(name, set()))
+    here = Path(".")
+    code = {
+        "zha": CodeLocation(here, ("zha==2.5.2",)),
+        **{f"i{n}": CodeLocation(here, (f"lib_{n}>=1",)) for n in range(5)},
+    }
+    found = code_search._libraries(code)
+    assert found["zigpy"] == {"zha"}
+    assert found["deep-one"] == {"zha"}
+    assert "aiohttp" not in found
+    # Used by five integrations through others: points to nobody.
+    assert "everywhere" not in found
 
 
 def test_code_search_reads_libraries(tmp_path: Path) -> None:

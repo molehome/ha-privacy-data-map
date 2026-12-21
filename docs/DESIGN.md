@@ -1,6 +1,6 @@
 # Privacy Data Map — design
 
-Last updated: 2026-12-20. Status: Phase 1 built; Phase 2 knowledge base and review site live, not yet released
+Last updated: 2026-12-21. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, on trial in beta versions
 
 Privacy Data Map is a local-only Home Assistant integration that shows every household what personal data leaves the house, through which integration, to which company and country. It produces a home-scale record of processing, modelled on GDPR Article 30, plus an Exposures view covering voice assistants, LLMs, remote access and backups.
 
@@ -59,7 +59,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | `lock`, `alarm_control_panel` | Home security state |
 | Weight, body composition, blood pressure, sleep sensors | Health (special category) |
 
-**Mismatch flag (Phase 3; in beta the panel marks these, alerts are not built yet):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
+**Mismatch flag (Phase 3, beta versions):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Exposures
 
@@ -75,7 +75,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 
 ## Knowledge base
 
-See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every statement sourced and dated; 40 entries so far, drafted from vendors' own policies. `scripts/build_kb.py` bundles them, with the medal snapshot `kb/medals.json`, into `kb.json` inside the integration; CI fails if the bundle is stale. Entries older than 12 months are flagged.
+See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every statement sourced and dated; 202 entries so far, drafted from vendors' own policies. `scripts/build_kb.py` bundles them, with the medal snapshot `kb/medals.json`, into `kb.json` inside the integration; CI fails if the bundle is stale. Entries older than 12 months are flagged.
 
 ### Reviews ([privacydatamap.org](https://privacydatamap.org))
 
@@ -87,6 +87,7 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); in the panel the medal pill (or "Needs review") is itself the link to the entry's review page. By default the integration never contacts the site.
 - **Live medal updates (opt-in, off by default):** the integration's only internet call. `live_medals.py` fetches `GET /api/live-medals` once a day at a random minute: no identifier, version, query string or cookie, fixed `User-Agent: privacy-data-map`, `If-None-Match` so most checks are a 304. The response is `{v, payload, sig}`; the payload (medal levels and `as_of`) is signed with Ed25519 by the Worker (`MEDALS_SIGNING_KEY`, a non-exportable `secret_key` binding) and verified against the public key in `const.py`. Files older than 45 days or not signed by that key are ignored. Live levels are held in memory and win over the bundled snapshot when at least as new; entries themselves only change in releases. While on, the scanner adds Privacy Data Map itself as a cloud flow (with its own knowledge-base entry, `kb/privacy_data_map.yaml`), so turning it on raises the usual new-flow repair. Worker invocation logs are off, so no log of installs' IP addresses builds up.
 - **No privacy policy found:** `/no-policy/` lists integrations in `kb/_no-policy.yaml` (each must have an `incomplete` entry and the URLs we checked). Anyone can send a policy link (`POST /api/policy-submissions`: Turnstile, https only, 5 per network per day). `policy-submissions.yml` reads them hourly through `/api/policy-submissions/pending` with its OIDC token and keeps one `policy-submission` issue per integration. Links are deleted after 90 days.
+- **Privacy policy guide:** `/policy-guide/` explains how to write a privacy policy for an integration, with a template (`site/src/policy-guide.html`). Good advice, not legal advice.
 - **Requests:** `/request/` lets anyone ask for an integration (Turnstile, no email, no free text). Only domains in `site/data/integrations.json` (built-in device and service integrations, plus custom integrations with 25+ analytics installs; `scripts/build_integration_list.py`) are accepted. D1 `requests` keeps a count per domain; `request_log` keeps a keyed network-block fingerprint for 30 days so each network counts once. `kb-requests.yml` (hourly) opens one `kb-request` issue per requested domain, keeps its count current and closes it when the entry is published.
 
 ## Architecture
@@ -96,8 +97,8 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Manifests via `homeassistant.loader.async_get_integration()`: `iot_class`, `integration_type`, custom or core.
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
-- UI: an admin-only sidebar panel. Setup has a single confirmation step; the only option is live medal updates (off by default).
-- Runs at startup and on registry change events; stores categories and counts only.
+- UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups (both off by default).
+- Runs at startup and on registry change events; stores categories and counts only, plus hostnames while DNS lookups are on (beta).
 
 ## Design principles
 
@@ -114,8 +115,8 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | Phase | Scope | Gate to next |
 | --- | --- | --- |
 | 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
-| 2 — Knowledge base (in progress) | 40 entries drafted; review site, medals and GitHub reviews live; next: more entries by install count, first tagged release | Entries for the most-installed integrations reviewed |
-| 3 — Observation (in beta) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS first, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
+| 2 — Knowledge base (released, reviews in progress) | 202 entries drafted; review site, medals and GitHub reviews live; next: regional policies | Entries for the most-installed integrations reviewed |
+| 3 — Observation (built, on trial in beta) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS first, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
 
 ## Risks
 

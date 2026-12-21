@@ -1,15 +1,16 @@
-# Handover: where things stand and what's next
+# Where things stand and what's next
 
-Last updated: 2026-12-21, DNS beta. v0.1.0 is released; 0.2.0b1 is published as a beta; `main` is at 0.2.0b2.
+Last updated: 2026-12-21. v0.1.0 is the latest release; 0.2.0b3 is the latest beta. New here? Read
+[HANDOVER.md](HANDOVER.md) first.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b2: DNS lookups from TelltaleDNS, beta versions only ([design](DNS-INTEGRATION.md)). Next: step 3c, the full panel view and alerts |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b3: DNS lookups from TelltaleDNS with alerts, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
 | Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 45+ entries whose policy covers only some regions |
-| Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
+| Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
 | No privacy policy found | `/no-policy/`: 2 integrations (`forecast_solar`, `radio_browser`). Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
@@ -25,7 +26,7 @@ The maintainer runs Actions → Release → Run workflow. It publishes the versi
 **A normal release while the beta is running** (a knowledge-base update, say):
 
 1. Set the version to `0.1.1`, add its notes, and release. DNS lookups are hidden in it.
-2. Then set the next beta, such as `0.2.0b3`, add its notes, and release that too.
+2. Then set the next beta, such as `0.2.0b4`, add its notes, and release that too.
 
 Don't skip step 2. The Marketplace offers a beta only while it is newer than the latest normal release, so beta users
 would otherwise be offered 0.1.1, which turns DNS lookups off (their settings and what was learned are kept).
@@ -74,38 +75,9 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
    that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
-4. **DNS lookups**: step 3c in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order).
+4. **DNS lookups**: the trial, step 3d in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order), then the normal release (3e).
 5. Later: default Marketplace listing, Home Assistant brands entry,
    Tier 3 generated "stays local" stubs.
-
-## Built 2026-12-21: showing the panel on the site (original proposal)
-
-Requested by the maintainer on 2026-12-20: the website needs an example of the dashboard to show what this
-actually does.
-
-| Question | Proposal |
-| --- | --- |
-| Where | On the home page, straight after the hero: a "See it in Home Assistant" section. The same images can go at the top of the README |
-| What | Screenshots of the panel: the Record of processing table (the main one), plus Exposures and the data-category breakdown. Each with one line saying what it shows |
-| Whose data | The test Home Assistant instance in the workspace, set up with a believable demo home (Alexa, Ring, Nest, Octopus Energy, a BMW, a local Zigbee hub). **Never the maintainer's live instance**: it would show his integrations, devices and counts |
-| How it's made | Captured with Playwright from the test instance, in light and dark themes, at 2x for sharp text; saved as WebP and AVIF in `site/src/img/`, self-hosted (the content security policy allows only the site's own images) |
-| Accessibility | Full alt text describing what each screenshot shows; the light or dark image picked by `prefers-color-scheme` |
-| Keeping it current | A script (`site/scripts/screenshots.mjs`) re-captures them, so they can be refreshed whenever the panel changes, rather than going stale |
-| Not doing | No live or interactive demo: it would need a hosted Home Assistant, and a static image tells the story |
-| Optional | An annotated version of the Record of processing shot, with three numbered callouts: the connection, the company and region, the medal you can select to review the entry |
-
-## Built 2026-12-21: requesting an integration (original proposal; as built: no free-text note, threshold 1)
-
-- A "Request an integration" form on the knowledge-base page and on a page of its own.
-- Fields: integration domain or name (required), optional link to its Home Assistant docs page, optional note.
-  No email and no account: Turnstile only, so no personal data is collected.
-- Requests for the same domain add up, giving a public "Most requested" list that also sets the order of work.
-- Stored in a new D1 table `requests` (domain, count, first and last requested, a network fingerprint per request
-  for rate limiting, cleared after 30 days). Rate limited per network.
-- A scheduled workflow could read the public list and open a GitHub issue once a request passes a threshold
-  (for example 3), using the workflow's own token. The Worker holds no GitHub credentials, and shouldn't.
-- GitHub users can still use the existing `kb_entry` issue template.
-- The privacy notice needs a line for requests.
 
 ## Knowledge base: how big it should get
 
@@ -139,24 +111,3 @@ Biggest gaps on 2026-12-20, by installs: `co2signal`, `google`, `speedtestdotnet
 `miele`, `switchbot_cloud`, `tibber`, `ecovacs`, `alexa`, `blink`, `ezviz`.
 
 Caveat: `iot_class` is the developer's own label. A "local" integration found to call a cloud gets a hand-written entry.
-
-## Built 2026-12-21: opt-in live medal updates (original proposal; as built, see DESIGN.md)
-
-Asked by the maintainer on 2026-12-20: could users who want faster review updates switch on pulling medals from
-privacydatamap.org, instead of waiting for the bundled snapshot? Yes; `GET /api/medals` already exists and
-`kb/medals.json` already names it as its `source`. Not built.
-
-| Question | Proposal |
-| --- | --- |
-| Default | Off. Opt-in in the options flow, with a plain description of what is sent and to whom |
-| What's fetched | The whole medals file, never a per-integration query (that would tell Cloudflare which integrations someone runs) |
-| What's sent | A bare GET: no identifier, no version, no query string. `If-None-Match` with the ETag, so most polls are a 304 |
-| How often | Daily, at a random minute per install |
-| Integrity | Response signed with Ed25519; public key shipped in the integration; anything unsigned or invalid is ignored |
-| Scope | Medals and review status only. Knowledge-base entries still ship only in releases, so remote data can change a badge but never what the map says about data flows |
-| Failure | Silent fallback to the bundled `medals.json`; use whichever `as_of` is newer |
-| Apply | In memory through the coordinator, no restart (bundled updates still use the restart decision) |
-| Honesty | When on, the integration lists itself as a flow in its own map: Privacy Data Map → Cloudflare (global) → IP address, daily |
-| Site side | Sign the response, add an ETag and `Cache-Control` so the edge serves most requests. Exclude `/api/medals` from Workers Logs or lower `head_sampling_rate` (now 1), so no log of Home Assistant users' IPs builds up |
-| Privacy notice | Add a paragraph on `/api/medals` requests: what is logged and for how long |
-| Size | About an evening, mostly signing and tests |

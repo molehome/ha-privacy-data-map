@@ -16,9 +16,9 @@ from datetime import datetime, timedelta
 import logging
 import re
 from typing import Any, TypedDict
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
-from homeassistant.components import network
+from homeassistant.components import network, persistent_notification
 from homeassistant.config_entries import (
     SIGNAL_CONFIG_ENTRY_CHANGED,
     SOURCE_IGNORE,
@@ -46,12 +46,18 @@ from .const import (
     CONF_DNS_TOKEN,
     CONF_DNS_URL,
     CONF_DNS_VERIFY_SSL,
+    CONNECTION_CLOUD,
     CONNECTION_LOCAL,
     DNS_LEARNING_DAYS,
     DNS_READ_INTERVAL,
     DNS_STORAGE_KEY,
     DOMAIN,
+    EVIDENCE_OBSERVED,
     ISSUE_DNS_ADDRESS,
+    ISSUE_DNS_LOCAL,
+    ISSUE_DNS_NEW,
+    LIVE_MEDALS_URL,
+    NAME,
 )
 from .dns_source import DnsSourceError, HostSeen, ReadResult, TelltaleSource
 from .endpoints import (
@@ -61,6 +67,7 @@ from .endpoints import (
     STEP_HOME_ASSISTANT,
     STEP_MATCHED,
     STEP_NONE,
+    STEP_NOT_SET_UP,
     STEP_SETTINGS,
     STEP_TIMING,
     Attribution,
@@ -92,7 +99,21 @@ CONFIDENCE_MATCHED = "matched"
 CONFIDENCE_ONE_OF = "one_of"
 CONFIDENCE_LIKELY = "likely"
 CONFIDENCE_POSSIBLY = "possibly"
+CONFIDENCE_NOT_SET_UP = "not_set_up"
 CONFIDENCE_NONE = "not_identified"
+
+# What the user can say about a row.
+CHOICE_EXPECTED = "expected"
+CHOICE_LATER = "later"
+CHOICE_CLEAR = "clear"
+CHOICES = (CHOICE_EXPECTED, CHOICE_LATER, CHOICE_CLEAR)
+
+ALERT_LOCAL = "says_local"
+ALERT_NEW_PLACE = "new_place"
+ALERT_UNKNOWN = "unknown"
+
+# Opened by the user's browser, never by Home Assistant.
+REPORT_URL = "https://github.com/molehome/ha-privacy-data-map/issues/new"
 
 _REASONS = {
     STEP_MATCHED: "A host it is known to use",
@@ -100,6 +121,7 @@ _REASONS = {
     STEP_CODE: "This address appears in its code",
     STEP_DOMAIN: "Same domain as hosts it is known to use",
     STEP_TIMING: "First seen just after it was added or reloaded",
+    STEP_NOT_SET_UP: "Known to use this address, but not set up here. You may have removed it",
 }
 _OWN_ADDRESS = "Your Home Assistant's own address"
 _SHARED_NOTE = "A shared cloud host: its name can't say who uses it"
@@ -134,6 +156,13 @@ class Stored(TypedDict):
     # restart, so no time of day needs storing.
     read_day: str | None
     hosts: dict[str, HostRecord]
+    # The user's choices, and the rows already alerted, both by row key.
+    choices: dict[str, str]
+    alerted: list[str]
+    # The day unidentified domains last alerted: at most once a day.
+    unknown_day: str | None
+    # Totals when learning ended, until the user closes them.
+    summary: dict[str, Any] | None
 
 
 @dataclass(slots=True)
@@ -144,7 +173,7 @@ class _Installed:
     names: dict[str, str]
     code: dict[str, CodeLocation]
     settings: dict[str, set[str]]
-    own_hosts: set[str]
+    own_hosts: dict[str, str]
 
 
 @dataclass(slots=True)
@@ -160,6 +189,8 @@ def confidence(step: str, owners: list[str] | tuple[str, ...]) -> str:
     """The label a finding is shown with."""
     if step == STEP_NONE or not owners:
         return CONFIDENCE_NONE
+    if step == STEP_NOT_SET_UP:
+        return CONFIDENCE_NOT_SET_UP
     if step == STEP_HOME_ASSISTANT:
         return CONFIDENCE_OWN
     if step == STEP_TIMING:
@@ -202,7 +233,22 @@ def _store(hass: HomeAssistant) -> Store[Stored]:
 async def async_remove_store(hass: HomeAssistant) -> None:
     """Delete everything learned."""
     await _store(hass).async_remove()
-    ir.async_delete_issue(hass, DOMAIN, ISSUE_DNS_ADDRESS)
+    for issue in (ISSUE_DNS_ADDRESS, ISSUE_DNS_LOCAL, ISSUE_DNS_NEW):
+        ir.async_delete_issue(hass, DOMAIN, issue)
+
+
+def _empty(today: str) -> Stored:
+    return {
+        "started": today,
+        "learning": {},
+        "learned_on": None,
+        "read_day": None,
+        "hosts": {},
+        "choices": {},
+        "alerted": [],
+        "unknown_day": None,
+        "summary": None,
+    }
 
 
 def _day(when: datetime) -> str:
@@ -255,7 +301,9 @@ class DnsObserver:
     async def async_load(self) -> None:
         """Load what was learned before, and open the reader."""
         self._matcher = await self.hass.async_add_executor_job(Matcher.load)
-        self._data = await _store(self.hass).async_load()
+        if stored := await _store(self.hass).async_load():
+            # Earlier betas stored fewer fields.
+            self._data = {**_empty(stored["started"]), **stored}  # type: ignore[typeddict-item]
         self._source = TelltaleSource(
             self.config[CONF_DNS_URL],
             self.config[CONF_DNS_TOKEN],
@@ -275,13 +323,7 @@ class DnsObserver:
                 first_day = today - timedelta(days=DNS_LEARNING_DAYS)
                 start = dt_util.as_utc(dt_util.start_of_local_day(first_day))
                 self._history_until = now
-            self._data = {
-                "started": _day(now),
-                "learning": {},
-                "learned_on": None,
-                "read_day": None,
-                "hosts": {},
-            }
+            self._data = _empty(_day(now))
         else:
             read_day = dt_util.parse_date(self._data["read_day"] or "")
             start = (
@@ -293,6 +335,8 @@ class DnsObserver:
             if self.config.get(CONF_DNS_HISTORY) and not self._data["learned_on"]:
                 self._history_until = now
         self._from = max(start, now - MAX_CATCH_UP)
+        # Repairs aren't kept across a restart; put back any still open.
+        self._update_alerts(self._data, raise_new=False)
         self._states = {
             entry.entry_id: entry.state
             for entry in self.hass.config_entries.async_entries()
@@ -386,7 +430,9 @@ class DnsObserver:
             data["read_day"] = _day(end - timedelta(microseconds=1))
             # So a restart during a long first read carries on from this day.
             await _store(self.hass).async_save(data)
+        await self._async_recheck(data)
         self._finish_learning(data, now)
+        self._update_alerts(data)
         _LOGGER.debug("DNS baseline holds %s hosts", len(data["hosts"]))
         await _store(self.hass).async_save(data)
 
@@ -417,6 +463,23 @@ class DnsObserver:
         ):
             data["learned_on"] = _day(now)
             data["learning"] = {}
+            rows = self._rows(data)
+            data["summary"] = {
+                "domains": len(rows),
+                "counts": dict(Counter(r["confidence"] for r in rows)),
+                "says_local": sum(r["says_local"] for r in rows),
+            }
+            unknown = data["summary"]["counts"].get(CONFIDENCE_NONE, 0)
+            # Totals only: a notification is no place for hostnames.
+            persistent_notification.async_create(
+                self.hass,
+                f"In {DNS_LEARNING_DAYS} days Home Assistant looked up {len(rows)} "
+                f"domains, and {unknown} could not be identified. From now on you "
+                "are told about new ones. See the DNS lookups tab in the Privacy "
+                "panel.",
+                title=f"{NAME} has finished learning",
+                notification_id=f"{DOMAIN}_dns_learned",
+            )
             _LOGGER.info("DNS learning finished: %s hosts", len(data["hosts"]))
 
     @staticmethod
@@ -449,7 +512,114 @@ class DnsObserver:
             },
         )
 
+    # Alerts and the user's choices
+
+    def _update_alerts(self, data: Stored, raise_new: bool = True) -> None:
+        """Keep the two repairs in step with what is still open."""
+        rows = [r for r in self._rows(data) if r["alert"]]
+        alerted = set(data["alerted"])
+        if raise_new:
+            today = _day(dt_util.utcnow())
+            alerted |= {r["key"] for r in rows if r["alert"] != ALERT_UNKNOWN}
+            unknown = {r["key"] for r in rows if r["alert"] == ALERT_UNKNOWN}
+            if unknown - alerted and data["unknown_day"] != today:
+                alerted |= unknown
+                data["unknown_day"] = today
+            data["alerted"] = sorted(alerted)
+        shown = [r for r in rows if r["key"] in alerted]
+        self._set_issue(
+            ISSUE_DNS_LOCAL, [r for r in shown if r["alert"] == ALERT_LOCAL]
+        )
+        self._set_issue(ISSUE_DNS_NEW, [r for r in shown if r["alert"] != ALERT_LOCAL])
+
+    def _set_issue(self, issue: str, rows: list[dict[str, Any]]) -> None:
+        if not rows:
+            ir.async_delete_issue(self.hass, DOMAIN, issue)
+            return
+        lines = [
+            f"- {', '.join(row['owners']) or 'Not identified'}: {row['domain']}"
+            for row in rows
+        ]
+        ir.async_create_issue(
+            self.hass,
+            DOMAIN,
+            issue,
+            is_fixable=True,
+            # Not written to disk, so hostnames stay in this integration's file.
+            is_persistent=False,
+            severity=ir.IssueSeverity.WARNING,
+            translation_key=issue,
+            translation_placeholders={
+                "count": str(len(rows)),
+                "lookups": "\n".join(lines),
+            },
+        )
+
+    async def async_choose(self, keys: list[str], choice: str) -> bool:
+        """Record what the user said about rows. False if none exists."""
+        data = self._data
+        if data is None:
+            return False
+        known = {row["key"] for row in self._rows(data)} & set(keys)
+        for key in known:
+            if choice == CHOICE_CLEAR:
+                data["choices"].pop(key, None)
+            else:
+                data["choices"][key] = choice
+        if known:
+            self._update_alerts(data, raise_new=False)
+            await _store(self.hass).async_save(data)
+            self.on_update()
+        return bool(known)
+
+    async def async_accept_issue(self, issue: str) -> None:
+        """The user confirmed a repair: everything it listed is expected."""
+        if self._data is None:
+            return
+        await self.async_choose(
+            [
+                row["key"]
+                for row in self._rows(self._data)
+                if row["alert"]
+                and row["key"] in self._data["alerted"]
+                and (row["alert"] == ALERT_LOCAL) == (issue == ISSUE_DNS_LOCAL)
+            ],
+            CHOICE_EXPECTED,
+        )
+
+    async def async_close_summary(self) -> None:
+        """The user has read the end-of-learning summary."""
+        if self._data is not None:
+            self._data["summary"] = None
+            await _store(self.hass).async_save(self._data)
+
     # Attribution
+
+    async def _async_recheck(self, data: Stored) -> None:
+        """Look again at hosts nothing explained, after a restart or a change.
+
+        A host that isn't looked up any more would otherwise never benefit from
+        better data or a newly added integration.
+        """
+        weak = (STEP_NONE, STEP_NOT_SET_UP, STEP_TIMING)
+        now = dt_util.utcnow()
+        hosts = {
+            key: HostSeen(now, now, record["blocked"])
+            for key, record in data["hosts"].items()
+            if record["step"] in weak and key not in self._fresh and "*" not in key
+        }
+        if not hosts:
+            return
+        installed = await self._async_installed()
+        found = await self._async_attribute(hosts, installed, data)
+        for host, result in found.items():
+            record = data["hosts"][host]
+            self._fresh.add(host)
+            if result.step == STEP_NONE and record["step"] == STEP_TIMING:
+                continue
+            record["step"] = result.step
+            record["owners"] = list(result.owners)
+            record["optional"] = result.optional
 
     async def _async_observe(self, hosts: dict[str, HostSeen], data: Stored) -> None:
         """Fold one read into the baseline."""
@@ -514,7 +684,7 @@ class DnsObserver:
         elif (
             old
             and old["step"] == STEP_TIMING
-            and result.step == STEP_NONE
+            and result.step in (STEP_NONE, STEP_NOT_SET_UP)
             and self._installed is not None
             and set(old["owners"]) <= self._installed.domains
         ):
@@ -581,18 +751,24 @@ class DnsObserver:
         for host, seen in hosts.items():
             if host in found:
                 continue
-            owners = in_code.get(host)
-            if not owners and not matcher.is_shared(host):
-                owners = in_code.get(matcher.group(host) or "")
+            owners = in_code.get(host, set()) | matcher.listed_shared(
+                host, installed.domains
+            )
+            group = None if matcher.is_shared(host) else matcher.group(host)
+            owners = owners or in_code.get(group or "", set())
             if owners:
                 found[host] = Attribution(STEP_CODE, tuple(sorted(owners)))
             elif result := matcher.by_domain(host, installed.domains):
                 found[host] = result
             else:
-                found[host] = self._by_timing(seen, host in data["hosts"])
+                found[host] = (
+                    self._by_timing(seen, host in data["hosts"])
+                    or matcher.not_set_up(host, installed.domains)
+                    or Attribution()
+                )
         return found
 
-    def _by_timing(self, seen: HostSeen, seen_before: bool) -> Attribution:
+    def _by_timing(self, seen: HostSeen, seen_before: bool) -> Attribution | None:
         """The weakest clue: one integration had just been added or reloaded."""
         if not seen_before:
             near = {
@@ -603,7 +779,7 @@ class DnsObserver:
             }
             if len(near) == 1:
                 return Attribution(STEP_TIMING, tuple(near))
-        return Attribution()
+        return None
 
     async def _async_installed(self) -> _Installed:
         """Describe what is set up here. Settings are read only for hostnames."""
@@ -632,7 +808,7 @@ class DnsObserver:
                     integration.file_path, tuple(integration.requirements)
                 )
         own_hosts = {
-            host
+            host: HOME_ASSISTANT
             for url in (
                 self.hass.config.external_url,
                 self.hass.config.internal_url,
@@ -640,6 +816,8 @@ class DnsObserver:
             )
             if url and (host := urlsplit(url).hostname)
         }
+        # Live medal updates: it must not leave its own lookups out.
+        own_hosts[str(urlsplit(LIVE_MEDALS_URL).hostname)] = DOMAIN
         if self._names.keys() != names.keys():
             # The setup changed (or this is the first read): look at hosts afresh.
             self._fresh.clear()
@@ -654,7 +832,10 @@ class DnsObserver:
     def _name(self, owner: str) -> str:
         if owner == HOME_ASSISTANT:
             return "Home Assistant itself"
-        return self._names.get(owner, owner)
+        if owner == DOMAIN:
+            return NAME
+        # An integration that isn't set up has no name here.
+        return self._names.get(owner) or owner.replace("_", " ").title()
 
     def _reason(self, record: HostRecord) -> str:
         assert self._matcher is not None
@@ -665,25 +846,33 @@ class DnsObserver:
             return _SHARED_NOTE if self._matcher.is_shared(host) else _UNKNOWN_NOTE
         return _REASONS[record["step"]]
 
-    def view(self) -> dict[str, Any]:
+    def _rows(self, data: Stored) -> list[dict[str, Any]]:
         """The results, one row per domain and integration."""
-        data = self._data
-        rows: dict[tuple[str, ...], dict[str, Any]] = {}
+        assert self._matcher is not None
+        rows: dict[str, dict[str, Any]] = {}
         connections = self.connections()
-        if data is not None and self._matcher is not None:
-            for record in data["hosts"].values():
-                host = record["host"].removeprefix("*.")
-                group = self._matcher.group(host) or host
-                label = confidence(record["step"], record["owners"])
-                key = (group, label, *record["owners"])
+        for record in data["hosts"].values():
+            host = record["host"].removeprefix("*.")
+            group = self._matcher.group(host) or host
+            label = confidence(record["step"], record["owners"])
+            key = f"{group}|{','.join(record['owners'])}"
+            row = rows.get(key)
+            if row is None or _RANK.index(label) < _RANK.index(row["confidence"]):
+                # Several hosts can point to one owner: show the best evidence.
+                best = {
+                    "confidence": label,
+                    "reason": self._reason(record),
+                    "optional": record["optional"],
+                }
                 row = rows.setdefault(
                     key,
                     {
+                        "key": key,
                         "domain": group,
                         "hosts": [],
-                        "confidence": label,
+                        "owner_ids": record["owners"],
                         "owners": [self._name(o) for o in record["owners"]],
-                        "reason": self._reason(record),
+                        "shared": self._matcher.is_shared(host),
                         "first": record["first"],
                         "last": record["last"],
                         "blocked": True,
@@ -691,16 +880,32 @@ class DnsObserver:
                         "says_local": False,
                     },
                 )
-                row["hosts"].append(record["host"])
-                row["first"] = min(row["first"], record["first"])
-                row["last"] = max(row["last"], record["last"])
-                row["blocked"] = row["blocked"] and record["blocked"]
-                row["new"] = row["new"] or record["new"]
-                row["says_local"] = row["says_local"] or _says_local(
-                    record, connections
-                )
+                row.update(best)
+            row["hosts"].append(record["host"])
+            row["first"] = min(row["first"], record["first"])
+            row["last"] = max(row["last"], record["last"])
+            row["blocked"] = row["blocked"] and record["blocked"]
+            row["new"] = row["new"] or record["new"]
+            row["says_local"] = row["says_local"] or _says_local(record, connections)
         for row in rows.values():
             row["hosts"].sort()
+            # A choice made while a domain was unidentified still stands once we
+            # work out whose it is.
+            unowned = f"{row['domain']}|"
+            row["choice"] = data["choices"].get(row["key"]) or data["choices"].get(
+                unowned
+            )
+            row["alert"] = None if row["choice"] else _alert(row)
+            if row["alert"] == ALERT_NEW_PLACE and unowned in data["alerted"]:
+                row["alert"] = None
+        return sorted(rows.values(), key=lambda r: (r["domain"], r["confidence"]))
+
+    def view(self) -> dict[str, Any]:
+        """Everything the DNS lookups tab shows."""
+        data = self._data
+        rows = self._rows(data) if data and self._matcher else []
+        for row in rows:
+            row["report_url"] = _report_url(row)
         return {
             "status": {
                 "last_read": self.status.last_read,
@@ -714,8 +919,30 @@ class DnsObserver:
                 "days": self._days_learned(data) if data else 0,
                 "days_needed": DNS_LEARNING_DAYS,
             },
-            "rows": sorted(rows.values(), key=lambda r: (r["domain"], r["confidence"])),
+            "summary": data["summary"] if data else None,
+            "rows": rows,
         }
+
+    def apply_to(self, report: dict[str, Any]) -> None:
+        """Add what was observed to the record of processing."""
+        if self._data is None or self._matcher is None:
+            return
+        seen: dict[str, str] = {}
+        doubts: dict[str, list[str]] = {}
+        for row in self._rows(self._data):
+            if row["confidence"] == CONFIDENCE_MATCHED and not row["optional"]:
+                owner = row["owner_ids"][0]
+                seen[owner] = max(row["last"], seen.get(owner, ""))
+            if row["says_local"] and row["choice"] != CHOICE_EXPECTED:
+                doubts.setdefault(row["owner_ids"][0], []).append(row["domain"])
+        for record in report["integrations"]:
+            domain = record["domain"]
+            if record["connection"] == CONNECTION_CLOUD and record["leaves_home"]:
+                if domain in seen:
+                    record["evidence"] = EVIDENCE_OBSERVED
+                    record["observed_last"] = seen[domain]
+            elif domain in doubts and domain != DOMAIN:
+                record["dns_doubt"] = doubts[domain]
 
     def counts(self) -> dict[str, Any]:
         """Totals for diagnostics: no hostnames."""
@@ -732,10 +959,55 @@ class DnsObserver:
         }
 
 
+# Strongest first.
+_RANK = (
+    CONFIDENCE_OWN,
+    CONFIDENCE_MATCHED,
+    CONFIDENCE_LIKELY,
+    CONFIDENCE_POSSIBLY,
+    CONFIDENCE_ONE_OF,
+    CONFIDENCE_NOT_SET_UP,
+    CONFIDENCE_NONE,
+)
+
+
+def _alert(row: dict[str, Any]) -> str | None:
+    """Why a row should be brought to the user's attention, if it should."""
+    if row["says_local"]:
+        return ALERT_LOCAL
+    if not row["new"]:
+        return None
+    if row["confidence"] in (CONFIDENCE_LIKELY, CONFIDENCE_POSSIBLY):
+        return ALERT_NEW_PLACE
+    # Shared cloud names change often, and one says nothing a user can act on.
+    if row["confidence"] in (CONFIDENCE_NONE, CONFIDENCE_NOT_SET_UP) and (
+        not row["shared"]
+    ):
+        return ALERT_UNKNOWN
+    return None
+
+
+def _report_url(row: dict[str, Any]) -> str:
+    """A GitHub form filled in with the domain, for the user to check and send.
+
+    Full hostnames are left out: they can hold an account or device number.
+    """
+    return f"{REPORT_URL}?" + urlencode(
+        {
+            "template": "dns_lookup.yml",
+            "title": f"DNS lookup: {row['domain']}",
+            "domain": row["domain"],
+            "suggested": ", ".join(row["owners"]) or "Not identified",
+            "reason": row["reason"],
+        }
+    )
+
+
 def _says_local(record: HostRecord, connections: dict[str, str]) -> bool:
     """An integration that calls itself local, but uses a vendor's host."""
     return (
         len(record["owners"]) == 1
+        and record["owners"][0] != DOMAIN
         and not record["optional"]
         and record["step"] in (STEP_MATCHED, STEP_CODE, STEP_DOMAIN)
         and connections.get(record["owners"][0]) == CONNECTION_LOCAL

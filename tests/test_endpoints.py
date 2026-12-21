@@ -1,7 +1,6 @@
 """Checks for the DNS endpoint data (kb/endpoints, endpoints/decisions.yaml).
 
-The data isn't shipped yet; these tests keep it tidy so it's ready when a DNS
-integration (TelltaleDNS, AdGuard, Pi-hole) starts to use it.
+scripts/build_endpoints.py bundles this data as endpoints.json for DNS lookups (beta).
 """
 
 from pathlib import Path

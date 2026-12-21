@@ -29,6 +29,8 @@ STEP_SETTINGS = "settings"
 STEP_CODE = "code"
 STEP_DOMAIN = "domain"
 STEP_TIMING = "timing"
+# Known for an integration that isn't set up here.
+STEP_NOT_SET_UP = "not_set_up"
 STEP_NONE = "none"
 
 # Kinds that say an integration is expected to call the host.
@@ -169,14 +171,16 @@ class Matcher:
         host: str,
         installed: set[str],
         settings: Mapping[str, set[str]],
-        own_hosts: set[str],
+        own_hosts: Mapping[str, str],
     ) -> Attribution | None:
         """Home Assistant's own list, the hostname data, then users' settings.
 
-        settings maps an integration to the hostnames in its configuration.
+        settings maps an integration to the hostnames in its configuration, and
+        own_hosts a hostname to whoever is known to use it here.
         """
-        if host in own_hosts:
-            return Attribution(STEP_HOME_ASSISTANT, (HOME_ASSISTANT,))
+        if owner := own_hosts.get(host):
+            own = owner == HOME_ASSISTANT
+            return Attribution(STEP_HOME_ASSISTANT if own else STEP_MATCHED, (owner,))
         # The most specific listing wins: exact, then the longest suffix.
         if found := self._called(host, self._exact, installed, settings, host):
             return found
@@ -218,6 +222,34 @@ class Matcher:
             tuple(sorted(owners)),
             optional=all(kind == "optional" for kind in owners.values()),
         )
+
+    def listed_shared(self, host: str, installed: set[str]) -> set[str]:
+        """Integrations known to use this exact shared cloud host; others may too."""
+        return {
+            domain
+            for domain, kind in self._exact.get(host, ())
+            if kind == "shared" and domain in installed
+        }
+
+    def not_set_up(self, host: str, installed: set[str]) -> Attribution | None:
+        """Integrations known to use a host, though none is set up here."""
+        found: set[str] = set()
+        name = host
+        while name and not found:
+            index = self._exact.get(name, []) if name == host else []
+            found = {
+                domain
+                for domain, kind in index + self._suffix.get(name, [])
+                if kind in ("vendor", "auth") and domain != HOME_ASSISTANT
+            }
+            name = name.partition(".")[2]
+        if not found and not self.is_shared(host):
+            found = set(self._domains.get(self.suffixes.registrable(host) or "", ()))
+        found -= installed
+        # More than a few candidates explains nothing.
+        if not found or len(found) > 3:
+            return None
+        return Attribution(STEP_NOT_SET_UP, tuple(sorted(found)))
 
     def by_domain(self, host: str, installed: set[str]) -> Attribution | None:
         """An installed integration already linked to the same domain."""

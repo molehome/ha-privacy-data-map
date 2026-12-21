@@ -1,0 +1,26 @@
+name: DNS lookup we couldn't identify, or got wrong
+description: Tell us about a domain in the DNS lookups tab, so the hostname data can be improved for everyone
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Check what is filled in below, and leave out anything that could identify you, such as an account or device number in a hostname.
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+    validations:
+      required: true
+  - type: input
+    id: suggested
+    attributes:
+      label: What Privacy Data Map said
+  - type: input
+    id: reason
+    attributes:
+      label: Why it said so
+  - type: textarea
+    id: actual
+    attributes:
+      label: What do you think it is?
+      description: The integration or add-on that uses it, and how you know, if you do.
