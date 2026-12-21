@@ -2,7 +2,7 @@
 <p class="lede">This site lets people review the knowledge base, request new entries, and, if they choose, keep the
 medals in Home Assistant up to date. Here is exactly what it collects, why, and for how long.
 The short version: we use your email address to send one confirmation link, then we discard it. Requests and medal
-downloads collect nothing that identifies you.</p>
+downloads collect nothing that identifies you, and page loads are counted without cookies.</p>
 
 <h2>Who we are</h2>
 <p>privacydatamap.org is run by Oliver Bell, who maintains the open-source
@@ -11,7 +11,14 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
 
 <h2>Browsing the site</h2>
 <ul>
-  <li>No cookies, no analytics, no advertising, and no tracking of any kind.</li>
+  <li>No cookies, no advertising, and no tracking of you across pages or sites.</li>
+  <li>We use <strong>Cloudflare Web Analytics</strong> to count page loads. It sets no cookies, uses no local storage and
+  doesn't fingerprint your browser, so it can't recognise you on a later visit or on another site. When a page loads,
+  a small script from Cloudflare reports the page address, the referring site, your
+  browser and device type, the country worked out from your IP address, and how fast the page loaded. Cloudflare says
+  it doesn't use your IP address to identify or follow you, and we see only totals, never individual visits. If your browser blocks the
+  script, the site works exactly the same. More in
+  <a href="https://www.cloudflare.com/web-analytics/">Cloudflare's description of Web Analytics</a>.</li>
   <li>Fonts are served from this site, so your browser doesn't contact any font service.</li>
   <li>Entry pages show the privacy policy for your region. Your browser guesses the region from its time zone and
   language settings, and if you choose a different one it remembers that choice in its own storage. None of this is
@@ -122,4 +129,4 @@ tell us the entry you reviewed and the address you used. We'll recompute the fin
 also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 21 December 2026.</p>
+<p>We'll update this page if anything changes. Last updated 21 December 2026 (Cloudflare Web Analytics added).</p>

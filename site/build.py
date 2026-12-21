@@ -205,6 +205,13 @@ NAV = [
 ]
 
 
+# Cloudflare Web Analytics: cookieless, aggregate page-load counts only (see the privacy notice).
+CF_BEACON = (
+    '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+    'data-cf-beacon=\'{"token": "a6dbf45ac015495f91179e8026daeef4"}\'></script>'
+)
+
+
 def page(
     title: str, body: str, *, path: str, description: str, scripts: tuple[str, ...] = ()
 ) -> str:
@@ -237,6 +244,7 @@ def page(
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}{e(path)}">
 {script_tags}
+{CF_BEACON}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
