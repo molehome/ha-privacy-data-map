@@ -103,6 +103,10 @@ def test_effective_medal_prefers_newer_live() -> None:
 async def test_options_flow_defaults_off(hass: HomeAssistant, loaded) -> None:
     """The option starts off and can be turned on."""
     result = await hass.config_entries.options.async_init(loaded.entry_id)
+    if result["type"] is FlowResultType.MENU:  # beta versions offer more
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], {"next_step_id": "medals"}
+        )
     assert result["type"] is FlowResultType.FORM
     schema_default = next(
         k.default() for k in result["data_schema"].schema if k == CONF_LIVE_MEDALS
@@ -204,6 +208,10 @@ async def test_turning_off_stops_and_forgets(
     hass.data[DATA_LIVE_MEDALS] = {"as_of": "2026-12-21T00:00:00+00:00", "entries": {}}
 
     result = await hass.config_entries.options.async_init(entry.entry_id)
+    if result["type"] is FlowResultType.MENU:
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"], {"next_step_id": "medals"}
+        )
     await hass.config_entries.options.async_configure(
         result["flow_id"], {CONF_LIVE_MEDALS: False}
     )
@@ -216,16 +224,16 @@ async def test_turning_off_stops_and_forgets(
     assert aioclient_mock.call_count == calls
 
 
-async def test_options_text_says_only_network_call(hass: HomeAssistant) -> None:
-    """The options screen states plainly that this is the only network call."""
+async def test_options_text_says_only_internet_call(hass: HomeAssistant) -> None:
+    """The options screen states plainly that this is the only internet call."""
     strings = json.loads(
         (
             Path(__file__).parents[1]
             / "custom_components/privacy_data_map/translations/en.json"
         ).read_text()
     )
-    text = strings["options"]["step"]["init"]["description"]
-    assert "only network call" in text
+    text = strings["options"]["step"]["medals"]["description"]
+    assert "only internet connection" in text
     assert "http" not in text  # links go in placeholders (hassfest)
     assert "Off by default" in text
     assert "only if you choose it" in text

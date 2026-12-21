@@ -143,6 +143,20 @@ class PrivacyDataMapPanel extends HTMLElement {
     this._loaded = false;
   }
 
+  // While DNS lookups are being read, look again until the read is done.
+  _pollDns() {
+    clearTimeout(this._dnsTimer);
+    const dns = this._data && this._data.dns;
+    if (this.isConnected && dns && (dns.status.reading || !dns.status.last_read)) {
+      this._dnsTimer = setTimeout(() => this._fetch("report", true), 15000);
+    }
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this._dnsTimer);
+    this._loaded = false;
+  }
+
   set hass(hass) {
     const first = !this._hass;
     this._hass = hass;
@@ -170,10 +184,10 @@ class PrivacyDataMapPanel extends HTMLElement {
     }
   }
 
-  async _fetch(command) {
+  async _fetch(command, quiet = false) {
     if (!this._hass) return;
-    this._busy = true;
-    this._render();
+    this._busy = !quiet;
+    if (!quiet) this._render();
     try {
       this._data = await this._hass.connection.sendMessagePromise({
         type: `privacy_data_map/${command}`,
@@ -184,6 +198,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     }
     this._busy = false;
     this._render();
+    this._pollDns();
   }
 
   _onClick(ev) {
@@ -241,6 +256,8 @@ class PrivacyDataMapPanel extends HTMLElement {
         this._renderTabs(),
         this._tab === "record"
           ? this._renderRecord(report)
+          : this._tab === "dns" && data.dns
+          ? this._renderDns(data.dns)
           : this._renderExposures(report),
       ].join("");
     }
@@ -268,9 +285,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         </header>
         ${body}
         <footer class="muted small">${
-          report && report.live_medals
-            ? "Read-only · one network call, which you turned on: daily live medal updates (turn off in the integration's options)"
-            : "Read-only · makes no network calls"
+          networkNote(report)
         } · stores labels and counts, never your data · not legal advice</footer>
       </div>`;
 
@@ -341,7 +356,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     return `<nav class="tabs">${tab("record", "Record of processing")}${tab(
       "exposures",
       "Exposures"
-    )}</nav>`;
+    )}${this._data && this._data.dns ? tab("dns", "DNS lookups") : ""}</nav>`;
   }
 
   _renderRecord(report) {
@@ -439,6 +454,70 @@ class PrivacyDataMapPanel extends HTMLElement {
       <h2>What leaves, by category</h2>
       <p class="muted small">Integrations that handle each kind of data and send it through a vendor's cloud.</p>
       ${rows}
+    </section>`;
+  }
+
+  _renderDns(dns) {
+    const { status, learning, rows } = dns;
+    const learned = learning.done_on;
+    const progress = learned
+      ? `Learning finished on ${esc(fmtDay(learned))}. Anything first seen since then is marked New.`
+      : `Learning what is normal: ${learning.days} of ${learning.days_needed} days. Nothing is treated as new yet.`;
+    const problems = [];
+    if (status.error) problems.push(`Last read failed: ${esc(status.error)}.`);
+    if (status.missing_nodes) problems.push("Part of your TelltaleDNS cluster didn't answer, so some lookups may be missing. They will be read again.");
+    if (status.truncated) problems.push("There were more lookups than one read takes, so some were skipped.");
+    const count = (c) => rows.filter((r) => r.confidence === c).length;
+    const sorted = [...rows].sort(
+      (a, b) => dnsRank(a) - dnsRank(b) || a.domain.localeCompare(b.domain)
+    );
+    const body = sorted
+      .map((r) => {
+        const key = `dns:${r.domain}:${r.confidence}:${r.owners.join()}`;
+        const open = this._open.has(key);
+        const single = r.hosts.length === 1 && r.hosts[0] === r.domain;
+        return `<tr>
+        <th scope="row"><div class="name host">${esc(r.domain)}</div>${
+          single
+            ? ""
+            : `<button class="link" data-action="toggle" data-value="${esc(key)}">${
+                open ? "Hide" : "Show"
+              } ${r.hosts.length} ${r.hosts.length === 1 ? "address" : "addresses"}</button>${
+                open
+                  ? `<ul class="list">${r.hosts.map((h) => `<li><code>${esc(h)}</code></li>`).join("")}</ul>`
+                  : ""
+              }`
+        }</th>
+        <td>${r.owners.length ? esc(listOr(r.owners)) : `<span class="muted">Unknown</span>`}</td>
+        <td><span class="pill ${DNS_TONES[r.confidence] || "neutral"}">${esc(
+          DNS_LABELS[r.confidence] || r.confidence
+        )}</span>${r.new ? ` <span class="pill kb-warn">New</span>` : ""}${
+          r.says_local ? ` <span class="pill cloud" title="This integration says it only works locally">Says it's local</span>` : ""
+        }${r.blocked ? ` <span class="pill neutral">Blocked</span>` : ""}
+          <div class="small muted">${esc(r.reason)}</div></td>
+        <td class="muted small">${esc(fmtDay(r.first))}</td>
+        <td class="muted small">${esc(fmtDay(r.last))}</td>
+      </tr>`;
+      })
+      .join("");
+    return `<section class="card flush">
+      <div class="section-head"><h2>DNS lookups</h2>
+        <span class="muted small">${
+          status.reading ? "Reading now…" : `Last read ${esc(fmtDate(status.last_read))}`
+        }</span></div>
+      <div class="dns-intro small">
+        <p>${progress}</p>
+        ${problems.map((p) => `<p class="warn">${p}</p>`).join("")}
+        <p class="muted">Internet addresses Home Assistant looked up, and which integration probably asked.
+          A lookup shows that it asked for an address, not that it connected or what it sent.
+          ${rows.length} domains: ${count("matched") + count("home_assistant")} matched, ${count("one_of")} shared,
+          ${count("likely") + count("possibly")} likely or possible, ${count("not_identified")} not identified.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Domain</th><th scope="col">Probably</th><th scope="col">How we know</th>
+          <th scope="col">First seen</th><th scope="col">Last seen</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="5" class="muted">Nothing read yet. The first read starts about a minute after Home Assistant does.</td></tr>`}</tbody>
+      </table></div>
     </section>`;
   }
 
@@ -606,6 +685,51 @@ class PrivacyDataMapPanel extends HTMLElement {
   }
 }
 
+const DNS_LABELS = {
+  home_assistant: "Matched",
+  matched: "Matched",
+  one_of: "One of these",
+  likely: "Likely",
+  possibly: "Possibly",
+  not_identified: "Not identified",
+};
+
+const DNS_TONES = {
+  home_assistant: "local",
+  matched: "local",
+  not_identified: "unknown",
+};
+
+// What needs a look first.
+function dnsRank(row) {
+  if (row.says_local) return 0;
+  if (row.new) return 1;
+  const order = ["not_identified", "possibly", "likely", "one_of", "matched", "home_assistant"];
+  return 2 + order.indexOf(row.confidence);
+}
+
+function listOr(names) {
+  const shown = names.slice(0, 3);
+  if (names.length > 3) return `${shown.join(", ")} or ${names.length - 3} more`;
+  return names.length > 1 ? `${shown.slice(0, -1).join(", ")} or ${shown[shown.length - 1]}` : shown[0];
+}
+
+function fmtDay(day) {
+  const d = new Date(`${day}T12:00:00`);
+  return Number.isNaN(d.getTime())
+    ? String(day ?? "")
+    : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+
+function networkNote(report) {
+  const on = [];
+  if (report && report.live_medals) on.push("daily live medal updates from the internet");
+  if (report && report.dns) on.push("reading your DNS server on your local network");
+  return on.length
+    ? `Read-only · network calls you turned on: ${on.join(", and ")} (turn off in the integration's options)`
+    : "Read-only · makes no network calls";
+}
+
 function card(title, badge, tone, main, note, extra = "") {
   return `<div class="ex">
     <div class="ex-head"><strong>${esc(title)}</strong><span class="pill ${tone}">${esc(badge)}</span></div>
@@ -730,6 +854,8 @@ const STYLES = `
   .chip { min-height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13px; }
   .chip.selected { background: var(--primary-text-color); color: var(--card-background-color); }
   .scroll { overflow-x: auto; }
+  .dns-intro { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .host { overflow-wrap: anywhere; }
   table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 14px; }
   th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--divider-color); }
   thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--secondary-text-color); font-weight: 600; }

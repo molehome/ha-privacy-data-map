@@ -1,0 +1,5356 @@
+{
+"homeassistant": {
+"api.github.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"auth.docker.io": {
+"purpose": "Downloads of Home Assistant and add-on updates",
+"suffix": false
+},
+"codeload.github.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"data-v2.hacs.xyz": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"files.pythonhosted.org": {
+"purpose": "Downloads of the Python libraries integrations need",
+"suffix": false
+},
+"ghcr.io": {
+"purpose": "Downloads of Home Assistant and add-on updates",
+"suffix": false
+},
+"github.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"home-assistant.io": {
+"purpose": "Home Assistant's own services, such as version checks, alerts and icons",
+"suffix": true
+},
+"objects.githubusercontent.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"pkg-containers.githubusercontent.com": {
+"purpose": "Downloads of Home Assistant and add-on updates",
+"suffix": false
+},
+"pool.ntp.org": {
+"purpose": "Setting the clock",
+"suffix": true
+},
+"production.cloudflare.docker.com": {
+"purpose": "Downloads of Home Assistant and add-on updates",
+"suffix": false
+},
+"pypi.org": {
+"purpose": "Downloads of the Python libraries integrations need",
+"suffix": false
+},
+"raw.githubusercontent.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"registry-1.docker.io": {
+"purpose": "Downloads of Home Assistant and add-on updates",
+"suffix": false
+},
+"release-assets.githubusercontent.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+},
+"time.cloudflare.com": {
+"purpose": "Setting the clock",
+"suffix": false
+},
+"www.githubstatus.com": {
+"purpose": "Marketplace, add-on lists and update downloads",
+"suffix": false
+}
+},
+"integrations": {
+"aarlo": {
+"hosts": {
+"aarlo-dot-twrecked-tools.nn.r.appspot.com": "shared",
+"imap.gmail.com": "optional",
+"mqtt-cluster.arloxcld.com": "vendor",
+"my.arlo.com": "vendor",
+"myapi.arlo.com": "vendor",
+"ocapi-app.arlo.com": "vendor"
+},
+"vendor_domains": [
+"arlo.com"
+]
+},
+"aemet": {
+"hosts": {
+"opendata.aemet.es": "vendor"
+},
+"vendor_domains": [
+"aemet.es"
+]
+},
+"airthings": {
+"hosts": {
+"accounts-api.airthings.com": "vendor",
+"consumer-api-doc.airthings.com": "vendor",
+"dashboard.airthings.com": "vendor",
+"ext-api.airthings.com": "vendor"
+},
+"vendor_domains": [
+"airthings.com"
+]
+},
+"aladdin_connect": {
+"hosts": {
+"app.aladdinconnect.com": "vendor",
+"twdvzuefzh.execute-api.us-east-2.amazonaws.com": "shared"
+},
+"vendor_domains": [
+"geniecompany.com"
+]
+},
+"alexa_devices": {
+"hosts": {
+"alexa-comms-mobile-service.amazon.com": "vendor",
+"amazon.com": "vendor suffix",
+"api.amazon.com": "auth",
+"api.amazonalexa.com": "vendor",
+"www.amazon.co.jp": "vendor",
+"www.amazon.com": "auth"
+},
+"vendor_domains": [
+"amazon.ca",
+"amazon.co.uk",
+"amazon.com",
+"amazon.com.au",
+"amazon.de"
+]
+},
+"alexa_media": {
+"hosts": {
+"alexa.eu.gateway.devices.a2z.com": "vendor",
+"alexa.fe.gateway.devices.a2z.com": "vendor",
+"alexa.na.gateway.devices.a2z.com": "vendor",
+"amazon.ca": "vendor",
+"amazon.co.jp": "vendor",
+"amazon.co.uk": "vendor",
+"amazon.com": "vendor suffix",
+"amazon.com.au": "vendor",
+"amazon.com.br": "vendor",
+"amazon.com.in": "vendor",
+"amazon.com.mx": "vendor",
+"amazon.de": "vendor",
+"amazon.es": "vendor",
+"amazon.fr": "vendor",
+"amazon.in": "vendor",
+"amazon.it": "vendor",
+"amazon.mx": "vendor",
+"api.amazon.com": "auth",
+"api.amazonalexa.com": "vendor",
+"eu-api-alexa.amazon.com": "vendor",
+"fe-api-alexa.amazon.com": "vendor",
+"na-api-alexa.amazon.com": "vendor",
+"www.amazon.com": "auth"
+},
+"vendor_domains": [
+"amazon.ca",
+"amazon.co.uk",
+"amazon.com",
+"amazon.com.au",
+"amazon.de"
+]
+},
+"ambient_network": {
+"hosts": {
+"lightning.ambientweather.net": "vendor",
+"rt.ambientweather.net": "vendor",
+"rt2.ambientweather.net": "vendor"
+},
+"vendor_domains": [
+"nkhome.com"
+]
+},
+"ambient_station": {
+"hosts": {
+"ambientweather.net": "vendor",
+"lightning.ambientweather.net": "vendor",
+"rt.ambientweather.net": "vendor",
+"rt2.ambientweather.net": "vendor"
+},
+"vendor_domains": [
+"nkhome.com"
+]
+},
+"analytics": {
+"hosts": {
+"analytics-api.home-assistant.io": "telemetry",
+"device-database.eco-dev-aws.openhomefoundation.com": "vendor",
+"www.openhomefoundation.org": "vendor"
+},
+"vendor_domains": []
+},
+"anker_solix": {
+"hosts": {
+"ankerpower-api-eu.anker.com": "vendor",
+"ankerpower-api.anker.com": "vendor"
+},
+"vendor_domains": [
+"eufy.com"
+]
+},
+"anthropic": {
+"hosts": {
+"aiplatform.eu.rep.googleapis.com": "shared",
+"aiplatform.googleapis.com": "shared suffix",
+"aiplatform.us.rep.googleapis.com": "shared",
+"amazonaws.com": "shared suffix",
+"api.anthropic.com": "vendor",
+"claude.googleapis.com": "shared",
+"docs.anthropic.com": "web",
+"platform.claude.com": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"anthropic.com",
+"claude.com"
+]
+},
+"ariston": {
+"hosts": {
+"www.ariston-net.remotethermo.com": "vendor"
+},
+"vendor_domains": [
+"remotethermo.com"
+]
+},
+"audiconnect": {
+"hosts": {
+"api.cariad.com": "vendor",
+"app-api.live-my.audi.com": "vendor",
+"app-api.my.aoa.audi.com": "vendor",
+"bff.cariad.digital": "vendor suffix",
+"content.app.my.audi.com": "vendor",
+"emea.bff.cariad.digital": "vendor",
+"group.identity.vwgroup.io": "auth",
+"identity.vwgroup.io": "auth",
+"mal-1a.prd.ece.vwg-connect.com": "vendor",
+"mal-3a.prd.eu.dp.vwg-connect.com": "vendor",
+"mbboauth-1d.prd.ece.vwg-connect.com": "vendor",
+"msg.volkswagen.de": "vendor"
+},
+"vendor_domains": [
+"audi.co.uk"
+]
+},
+"august": {
+"hosts": {
+"account.aaecosystem.com": "vendor",
+"account.august.com": "vendor",
+"api-production.august.com": "vendor",
+"api.aaecosystem.com": "vendor",
+"auth.august.com": "vendor",
+"websocket.aaecosystem.com": "vendor"
+},
+"vendor_domains": [
+"august.com"
+]
+},
+"aurora": {
+"hosts": {
+"services.swpc.noaa.gov": "vendor"
+},
+"vendor_domains": [
+"weather.gov"
+]
+},
+"bavariandata": {
+"hosts": {
+"api-cardata.bmwgroup.com": "vendor",
+"api.iternio.com": "optional",
+"api.open-meteo.com": "optional",
+"api.spritmonitor.de": "optional",
+"bmw-cardata.bmwgroup.com": "vendor",
+"configure.bmw.de": "web",
+"configure.mini.de": "web",
+"customer.bmwgroup.com": "vendor",
+"customer.streaming-cardata.bmwgroup.com": "vendor",
+"historical-forecast-api.open-meteo.com": "optional",
+"nominatim.openstreetmap.org": "optional",
+"www.bmw.at": "web",
+"www.bmw.co.uk": "vendor",
+"www.bmw.de": "web"
+},
+"vendor_domains": [
+"bmw.co.uk"
+]
+},
+"bhyve": {
+"hosts": {
+"api.orbitbhyve.com": "vendor",
+"techsupport.orbitbhyve.com": "vendor"
+},
+"vendor_domains": [
+"orbitonline.com"
+]
+},
+"blink": {
+"hosts": {
+"api.oauth.blink.com": "vendor",
+"immedia-semi.com": "vendor"
+},
+"vendor_domains": [
+"blinkforhome.com"
+]
+},
+"blitzortung": {
+"hosts": {
+"blitzortung.ha.sed.pl": "vendor",
+"map.blitzortung.org": "vendor"
+},
+"vendor_domains": [
+"blitzortung.org"
+]
+},
+"bring": {
+"hosts": {
+"api.getbring.com": "vendor",
+"itunes.apple.com": "web",
+"play.google.com": "web",
+"web.getbring.com": "vendor"
+},
+"vendor_domains": [
+"getbring.com"
+]
+},
+"buienradar": {
+"hosts": {
+"api.buienradar.nl": "vendor",
+"data.buienradar.nl": "vendor",
+"gps.buienradar.nl": "vendor",
+"xml.buienradar.nl": "vendor"
+},
+"vendor_domains": [
+"dpgmedia.nl"
+]
+},
+"bureau_of_meteorology": {
+"hosts": {
+"api.bom.gov.au": "vendor",
+"www.bom.gov.au": "vendor"
+},
+"vendor_domains": [
+"bom.gov.au"
+]
+},
+"carbon_intensity": {
+"hosts": {
+"api.carbonintensity.org.uk": "vendor"
+},
+"vendor_domains": [
+"neso.energy"
+]
+},
+"cloud": {
+"hosts": {
+"account-link.nabucasa.com": "vendor",
+"account.nabucasa.com": "vendor",
+"acme-v02.api.letsencrypt.org": "vendor",
+"amazonaws.com": "shared suffix",
+"api.nabucasa.com": "vendor",
+"cloud.nabucasa.com": "vendor",
+"remotestate.nabucasa.com": "vendor",
+"support.nabucasa.com": "web"
+},
+"vendor_domains": [
+"nabucasa.com"
+]
+},
+"cloudflare": {
+"hosts": {
+"api.cloudflare.com": "vendor"
+},
+"vendor_domains": [
+"cloudflare.com"
+]
+},
+"co2signal": {
+"hosts": {
+"api.electricitymaps.com": "vendor",
+"app.electricitymaps.com": "vendor",
+"www.electricitymaps.com": "vendor"
+},
+"vendor_domains": [
+"electricitymaps.com"
+]
+},
+"connectlife": {
+"hosts": {
+"accounts.eu1.gigya.com": "auth",
+"api.connectlife.io": "vendor",
+"clife-eu-gateway.hijuconn.com": "vendor",
+"clife-ru2-gateway.hijuconn.com": "vendor",
+"juapi-3rd.hijuconn.com": "vendor",
+"oauth.hijuconn.com": "vendor"
+},
+"vendor_domains": [
+"connectlife.io"
+]
+},
+"daikin_onecta": {
+"hosts": {
+"api.onecta.daikineurope.com": "vendor",
+"idp.onecta.daikineurope.com": "vendor"
+},
+"vendor_domains": [
+"daikin.eu"
+]
+},
+"decora_wifi": {
+"hosts": {
+"my.leviton.com": "vendor"
+},
+"vendor_domains": [
+"leviton.com"
+]
+},
+"discord": {
+"hosts": {
+"cdn.discordapp.com": "vendor",
+"discord.com": "vendor",
+"discord.gg": "vendor",
+"discord.new": "vendor"
+},
+"vendor_domains": [
+"discord.com"
+]
+},
+"dnsip": {
+"hosts": {
+"myip.opendns.com": "vendor"
+},
+"vendor_domains": []
+},
+"dreame_vacuum": {
+"hosts": {
+"account.xiaomi.com": "auth",
+"awsde0.fds.api.xiaomi.com": "vendor",
+"mi.com": "web",
+"sts.api.io.mi.com": "vendor",
+"xiaomi.com": "web"
+},
+"vendor_domains": [
+"dreametech.com"
+]
+},
+"dreo": {
+"hosts": {
+"dreo-tech.com": "vendor suffix",
+"open-api-eu.dreo-tech.com": "vendor",
+"open-api-us.dreo-tech.com": "vendor"
+},
+"vendor_domains": [
+"dreo.com"
+]
+},
+"duckdns": {
+"hosts": {
+"www.duckdns.org": "vendor"
+},
+"vendor_domains": [
+"duckdns.org"
+]
+},
+"dwains_dashboard": {
+"hosts": {
+"dwains-dashboard.dwainscheeren.nl": "vendor"
+},
+"vendor_domains": [
+"github.io"
+]
+},
+"dwd": {
+"hosts": {
+"opendata.dwd.de": "vendor"
+},
+"vendor_domains": [
+"dwd.de"
+]
+},
+"dwd_pollenflug": {
+"hosts": {
+"opendata.dwd.de": "vendor"
+},
+"vendor_domains": [
+"dwd.de"
+]
+},
+"dwd_weather": {
+"hosts": {
+"maps.dwd.de": "vendor",
+"opendata.dwd.de": "vendor",
+"sgx.geodatenzentrum.de": "optional",
+"www.dwd.de": "vendor"
+},
+"vendor_domains": [
+"dwd.de"
+]
+},
+"dwd_weather_warnings": {
+"hosts": {
+"maps.dwd.de": "vendor"
+},
+"vendor_domains": [
+"dwd.de"
+]
+},
+"easee": {
+"hosts": {
+"api.easee.com": "vendor",
+"easee.cloud": "vendor",
+"streams.easee.com": "vendor"
+},
+"vendor_domains": [
+"easee.com"
+]
+},
+"ecobee": {
+"hosts": {
+"api.ecobee.com": "vendor",
+"auth.ecobee.com": "vendor",
+"prod.ecobee.com": "vendor",
+"www.ecobee.com": "vendor"
+},
+"vendor_domains": [
+"ecobee.com"
+]
+},
+"ecoflow_cloud": {
+"hosts": {
+"api-a.ecoflow.com": "vendor",
+"api.ecoflow.com": "vendor"
+},
+"vendor_domains": [
+"ecoflow.com"
+]
+},
+"econet": {
+"hosts": {
+"rheem.rheemconnect.com": "vendor"
+},
+"vendor_domains": [
+"rheem.com"
+]
+},
+"ecovacs": {
+"hosts": {
+"api.ecovacs.com": "vendor suffix",
+"ecouser.net": "vendor suffix",
+"ipinfo.io": "optional"
+},
+"vendor_domains": [
+"ecovacs.com"
+]
+},
+"edge_tts": {
+"hosts": {
+"speech.platform.bing.com": "vendor"
+},
+"vendor_domains": [
+"microsoft.com"
+]
+},
+"electrolux_status": {
+"hosts": {
+"api.ocp.electrolux.one": "vendor",
+"ws.ocp.electrolux.one": "vendor"
+},
+"vendor_domains": [
+"electroluxgroup.com"
+]
+},
+"elevenlabs": {
+"hosts": {
+"api.elevenlabs.io": "vendor",
+"api.eu.residency.elevenlabs.io": "vendor",
+"api.in.residency.elevenlabs.io": "vendor",
+"api.us.elevenlabs.io": "vendor"
+},
+"vendor_domains": [
+"elevenlabs.io"
+]
+},
+"emporia_vue": {
+"hosts": {
+"api.emporiaenergy.com": "vendor",
+"auth.emporiaenergy.com": "vendor",
+"aws.amazon.com": "shared",
+"cognito-idp.us-east-2.amazonaws.com": "shared",
+"s3.amazonaws.com": "shared"
+},
+"vendor_domains": [
+"emporiaenergy.com"
+]
+},
+"energidataservice": {
+"hosts": {
+"api.energidataservice.dk": "vendor",
+"dataportal-api.nordpoolgroup.com": "optional",
+"greenpowerdenmark.dk": "optional",
+"whale-app-dquqw.ondigitalocean.app": "shared",
+"www.carnot.dk": "optional",
+"www.ecb.europa.eu": "optional"
+},
+"vendor_domains": [
+"energinet.dk"
+]
+},
+"energyzero": {
+"hosts": {
+"api.energyzero.nl": "vendor",
+"public.api.energyzero.nl": "vendor"
+},
+"vendor_domains": [
+"energyzero.nl"
+]
+},
+"environment_canada": {
+"hosts": {
+"climate.weather.gc.ca": "vendor",
+"dd.weather.gc.ca": "vendor",
+"geo.weather.gc.ca": "vendor",
+"maps.geogratis.gc.ca": "vendor",
+"weather.gc.ca": "web"
+},
+"vendor_domains": [
+"canada.ca"
+]
+},
+"epic_games_store": {
+"hosts": {
+"graphql.epicgames.com": "vendor",
+"status.epicgames.com": "web",
+"store-content.ak.epicgames.com": "vendor",
+"store-site-backend-static.ak.epicgames.com": "vendor",
+"store.epicgames.com": "web"
+},
+"vendor_domains": [
+"epicgames.com"
+]
+},
+"eufy_security": {
+"hosts": {},
+"vendor_domains": [
+"eufy.com"
+]
+},
+"evohome": {
+"hosts": {
+"status.resideo.com": "web",
+"tccna.resideo.com": "vendor"
+},
+"vendor_domains": [
+"resideo.com"
+]
+},
+"ezviz": {
+"hosts": {
+"api.ezvizlife.com": "vendor",
+"api.ezvizru.com": "vendor",
+"apiieu.ezvizlife.com": "vendor",
+"apirus.ezvizru.com": "vendor",
+"auth.ezvizlife.com": "vendor suffix",
+"dev.ezvizru.com": "vendor",
+"eustatics.ezvizlife.com": "vendor"
+},
+"vendor_domains": [
+"ezviz.com"
+]
+},
+"fastdotcom": {
+"hosts": {
+"api.fast.com": "vendor",
+"fast.com": "vendor",
+"www.fast.com": "vendor"
+},
+"vendor_domains": [
+"netflix.com"
+]
+},
+"feedparser": {
+"hosts": {
+"backend.userland.com": "selectable",
+"blogs.law.harvard.edu": "selectable",
+"cyber.law.harvard.edu": "selectable",
+"freshmeat.net": "selectable",
+"hacks.benhammersley.com": "selectable",
+"madskills.com": "selectable",
+"media.tangent.org": "selectable",
+"my.netscape.com": "selectable",
+"my.theinfo.org": "selectable",
+"podlove.org": "selectable",
+"postneo.com": "selectable",
+"prismstandard.org": "selectable",
+"rssnamespace.org": "selectable",
+"schemas.pocketsoap.com": "selectable",
+"schemas.xmlsoap.org": "selectable",
+"search.yahoo.com": "selectable",
+"web.resource.org": "selectable",
+"webns.net": "selectable",
+"wellformedweb.org": "selectable",
+"www.georss.org": "selectable",
+"www.itunes.com": "selectable",
+"xmlns.com": "selectable"
+},
+"vendor_domains": []
+},
+"flightradar24": {
+"hosts": {
+"api.flightradar24.com": "vendor",
+"cdn.flightradar24.com": "vendor",
+"data-cloud.flightradar24.com": "vendor",
+"data-live.flightradar24.com": "vendor",
+"www.flightradar24.com": "vendor"
+},
+"vendor_domains": [
+"flightradar24.com"
+]
+},
+"fordpass": {
+"hosts": {
+"accounts.autonomic.ai": "vendor",
+"api.autonomic.ai": "vendor",
+"api.foundational.ford.com": "vendor",
+"api.mps.ford.com": "vendor",
+"api.vehicle.ford.com": "vendor",
+"login.ford.co.uk": "vendor",
+"login.ford.com": "vendor",
+"login.ford.com.au": "vendor",
+"login.ford.de": "vendor",
+"login.ford.ie": "vendor",
+"login.ford.nl": "vendor",
+"login.ford.no": "vendor",
+"login.ford.pl": "vendor",
+"login.lincoln.com": "auth",
+"sso.ci.ford.com": "vendor",
+"usapi.cv.ford.com": "vendor"
+},
+"vendor_domains": [
+"ford.com",
+"fordpass.com"
+]
+},
+"forecast_solar": {
+"hosts": {
+"api.forecast.solar": "vendor",
+"forecast.solar": "vendor"
+},
+"vendor_domains": [
+"forecast.solar"
+]
+},
+"fusion_solar": {
+"hosts": {
+"eu5.fusionsolar.huawei.com": "vendor",
+"forum.huawei.com": "web"
+},
+"vendor_domains": [
+"huawei.com"
+]
+},
+"gardena_smart_system": {
+"hosts": {
+"api.authentication.husqvarnagroup.dev": "vendor",
+"api.smart.gardena.dev": "vendor"
+},
+"vendor_domains": [
+"gardena.com"
+]
+},
+"garmin_connect": {
+"hosts": {
+"connect.garmin.com": "vendor",
+"connectapi.garmin.com": "vendor",
+"garmin.cn": "vendor",
+"garmin.com": "vendor",
+"mobile.integration.garmin.com": "vendor"
+},
+"vendor_domains": [
+"garmin.com"
+]
+},
+"ge_home": {
+"hosts": {
+"accounts.brillion.geappliances.com": "vendor",
+"api.brillion.geappliances.com": "vendor",
+"secure.brillion.geappliances.com": "vendor"
+},
+"vendor_domains": [
+"geappliances.com"
+]
+},
+"github": {
+"hosts": {
+"api.github.com": "vendor",
+"github.com": "vendor",
+"raw.githubusercontent.com": "vendor"
+},
+"vendor_domains": []
+},
+"google": {
+"hosts": {
+"accounts.google.com": "auth",
+"console.cloud.google.com": "web",
+"developers.google.com": "web",
+"oauth2.googleapis.com": "auth",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_assistant_sdk": {
+"hosts": {
+"accounts.google.com": "auth",
+"console.cloud.google.com": "web",
+"embeddedassistant.googleapis.com": "vendor",
+"oauth2.googleapis.com": "auth",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_cloud": {
+"hosts": {
+"console.cloud.google.com": "web",
+"googleapis.com": "vendor",
+"mtls.sandbox.googleapis.com": "vendor",
+"sandbox.googleapis.com": "vendor",
+"speech.googleapis.com": "vendor",
+"texttospeech.googleapis.com": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_drive": {
+"hosts": {
+"accounts.google.com": "auth",
+"console.cloud.google.com": "web",
+"drive.google.com": "vendor",
+"oauth2.googleapis.com": "auth",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_generative_ai_conversation": {
+"hosts": {
+"ai.google.dev": "vendor",
+"aiplatform.googleapis.com": "vendor suffix",
+"aistudio.google.com": "vendor",
+"amazon.com": "shared",
+"cloud.google.com": "vendor",
+"console.cloud.google.com": "web",
+"developers.google.com": "web",
+"docs.cloud.google.com": "web",
+"facebook.com": "shared",
+"generativelanguage.googleapis.com": "vendor",
+"google.com": "vendor",
+"googleapis.com": "vendor",
+"mtls.googleapis.com": "vendor",
+"mtls.sandbox.googleapis.com": "vendor",
+"rep.googleapis.com": "vendor suffix",
+"sandbox.googleapis.com": "vendor",
+"storage.googleapis.com": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.dev"
+]
+},
+"google_home": {
+"hosts": {
+"accounts.google.com": "auth",
+"googlemail.com": "vendor",
+"ha-google-home.pages.dev": "shared",
+"openidconnect.googleapis.com": "vendor",
+"www.google.com": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_mail": {
+"hosts": {
+"accounts.google.com": "auth",
+"apps.apple.com": "web",
+"console.cloud.google.com": "web",
+"gmail.googleapis.com": "vendor",
+"oauth2.googleapis.com": "auth",
+"play.google.com": "web",
+"www.googleapis.com": "vendor"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_sheets": {
+"hosts": {
+"accounts.google.com": "auth",
+"console.cloud.google.com": "web",
+"docs.google.com": "web",
+"issuetracker.google.com": "vendor",
+"oauth2.googleapis.com": "auth",
+"sheets.googleapis.com": "vendor",
+"spreadsheets.google.com": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_tasks": {
+"hosts": {
+"accounts.google.com": "auth",
+"apps.apple.com": "web",
+"console.cloud.google.com": "web",
+"oauth2.googleapis.com": "auth",
+"play.google.com": "web",
+"tasks.googleapis.com": "vendor",
+"www.googleapis.com": "vendor"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_translate": {
+"hosts": {
+"translate.google": "vendor",
+"translate.google.com": "vendor"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"google_weather": {
+"hosts": {
+"developers.google.com": "web",
+"weather.googleapis.com": "vendor"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"govee": {
+"hosts": {
+"app2.govee.com": "vendor",
+"aqm3wd1qlc3dy-ats.iot.us-east-1.amazonaws.com": "shared",
+"developer-api.govee.com": "vendor",
+"developer.govee.com": "web",
+"mqtt.openapi.govee.com": "vendor",
+"openapi.api.govee.com": "vendor"
+},
+"vendor_domains": [
+"govee.com"
+]
+},
+"growatt_server": {
+"hosts": {
+"ess-server.atesspower.com": "vendor",
+"openapi-au.growatt.com": "vendor",
+"openapi-cn.growatt.com": "vendor",
+"openapi-us.growatt.com": "vendor",
+"openapi.growatt.com": "vendor",
+"server-api.growatt.com": "vendor",
+"server-us.growatt.com": "vendor",
+"server.growatt.com": "vendor",
+"server.smten.com": "vendor"
+},
+"vendor_domains": [
+"growatt.com"
+]
+},
+"hacs": {
+"hosts": {
+"api.github.com": "vendor",
+"github.com": "vendor",
+"raw.githubusercontent.com": "vendor",
+"www.githubstatus.com": "vendor"
+},
+"vendor_domains": []
+},
+"haier": {
+"hosts": {
+"account-api.haier.net": "vendor",
+"account.haier.com": "vendor",
+"data.haier.net": "vendor",
+"gw.haier.net": "vendor",
+"ha.haier.net": "vendor",
+"uws.haier.net": "vendor",
+"zj.haier.net": "vendor"
+},
+"vendor_domains": [
+"haier.net"
+]
+},
+"helios_forecast": {
+"hosts": {
+"api.open-meteo.com": "optional",
+"helios-ha.org": "vendor"
+},
+"vendor_domains": [
+"open-meteo.com"
+]
+},
+"hive": {
+"hosts": {
+"api.prod.bgchprod.info": "vendor",
+"beekeeper-uk.hivehome.com": "vendor",
+"beekeeper.hivehome.com": "vendor",
+"sso.hivehome.com": "vendor",
+"weather.prod.bgchprod.info": "vendor"
+},
+"vendor_domains": [
+"hivehome.com"
+]
+},
+"home_connect": {
+"hosts": {
+"api.home-connect.cn": "vendor",
+"api.home-connect.com": "vendor",
+"developer.home-connect.com": "web"
+},
+"vendor_domains": [
+"home-connect.com"
+]
+},
+"home_connect_alt": {
+"hosts": {
+"api-docs.home-connect.com": "vendor",
+"api.home-connect.cn": "vendor",
+"api.home-connect.com": "vendor",
+"simulator.home-connect.com": "vendor"
+},
+"vendor_domains": [
+"home-connect.com"
+]
+},
+"homematicip_cloud": {
+"hosts": {
+"lookup.homematic.com": "vendor"
+},
+"vendor_domains": [
+"homematic-ip.com"
+]
+},
+"hon": {
+"hosts": {
+"account2.hon-smarthome.com": "auth",
+"api-iot.he.services": "vendor"
+},
+"vendor_domains": [
+"he.services"
+]
+},
+"honeywell": {
+"hosts": {
+"mytotalconnectcomfort.com": "vendor"
+},
+"vendor_domains": [
+"resideo.com"
+]
+},
+"hubspace": {
+"hosts": {
+"accounts.hubspaceconnect.com": "vendor",
+"api2.afero.net": "vendor",
+"semantics2.afero.net": "vendor"
+},
+"vendor_domains": [
+"homedepot.com"
+]
+},
+"husqvarna_automower": {
+"hosts": {
+"api.amc.husqvarna.dev": "vendor",
+"api.authentication.husqvarnagroup.dev": "vendor",
+"developer.husqvarnagroup.cloud": "web",
+"ws.openapi.husqvarna.dev": "vendor"
+},
+"vendor_domains": [
+"husqvarnagroup.com"
+]
+},
+"hydrawise": {
+"hosts": {
+"api.hydrawise.com": "vendor",
+"app.hydrawise.com": "vendor"
+},
+"vendor_domains": [
+"hunterirrigation.com"
+]
+},
+"icloud": {
+"hosts": {
+"apple.com": "vendor",
+"cvws.icloud-content.com": "vendor",
+"gatewayws.icloud.com": "vendor",
+"go.microsoft.com": "shared",
+"icloud-content.com": "vendor",
+"icloud-content.com.cn": "vendor",
+"icloud.com": "vendor",
+"icloud.com.cn": "vendor",
+"idmsa.apple.com": "vendor",
+"websocket.push.apple.com": "vendor",
+"websocket.sandbox.push.apple.com": "vendor",
+"www.icloud.com": "vendor"
+},
+"vendor_domains": [
+"apple.com"
+]
+},
+"icloud3": {
+"hosts": {
+"apple.com": "vendor",
+"appleid.apple.com": "auth",
+"auth.apple.com": "vendor",
+"icloud.com": "vendor",
+"icloud3-analytics.gcobb321.workers.dev": "shared",
+"idmsa.apple.com": "vendor",
+"iforgot.apple.com": "vendor",
+"ios-push.home-assistant.io": "optional",
+"nominatim.openstreetmap.org": "optional",
+"p123-fmipweb.icloud.com": "vendor",
+"setup.icloud.com": "vendor",
+"www.apple.com": "vendor",
+"www.icloud.com": "vendor"
+},
+"vendor_domains": [
+"apple.com"
+]
+},
+"ifttt": {
+"hosts": {
+"ifttt.com": "vendor",
+"maker.ifttt.com": "vendor"
+},
+"vendor_domains": [
+"ifttt.ai"
+]
+},
+"ios": {
+"hosts": {
+"ios-push.home-assistant.io": "vendor"
+},
+"vendor_domains": []
+},
+"kia_uvo": {
+"hosts": {
+"accounts-eu.genesis.com": "vendor",
+"api.owners.kia.com": "vendor",
+"api.telematics.hyundaiusa.com": "vendor",
+"br-ccapi.hyundai.com.br": "vendor",
+"cci-api-eu.genesis.com": "vendor",
+"cci-api-eu.hyundai.com": "vendor",
+"cci-api-eu.kia.com": "vendor",
+"genesisconnect.ca": "vendor",
+"gspa-ccs-eu.genesis.com": "vendor",
+"gspa-ccs-eu.hyundai.com": "vendor",
+"gspa-ccs-eu.kia.com": "vendor",
+"idpconnect-eu.genesis.com": "vendor",
+"idpconnect-eu.hyundai.com": "vendor",
+"idpconnect-eu.kia.com": "vendor",
+"iv.ccsp.stamp.ca": "vendor",
+"iv.ccsp.stamp.eu": "vendor",
+"iv.ccsp.stamp.jp": "vendor",
+"iv.ccsp.stamp.us": "vendor",
+"kiaconnect.ca": "vendor",
+"mybluelink.ca": "vendor",
+"nominatim.openstreetmap.org": "optional",
+"oneapp.genesis.com": "vendor",
+"oneapp.hyundai.com": "vendor",
+"oneapp.kia.com": "vendor",
+"prd-eu-ccapi.genesis.com": "vendor",
+"prd.cn-ccapi.hyundai.com": "vendor",
+"prd.cn-ccapi.kia.com": "vendor",
+"prd.eu-ccapi.hyundai.com": "vendor",
+"prd.eu-ccapi.kia.com": "vendor",
+"prd.in-ccapi.hyundai.connected-car.io": "vendor",
+"prd.in-ccapi.kia.connected-car.io": "vendor",
+"uars-h.hmgmobility.com.cn": "vendor",
+"uars-k.hmgmobility.com.cn": "vendor"
+},
+"vendor_domains": [
+"kia.com"
+]
+},
+"knmi": {
+"hosts": {
+"weerlive.nl": "vendor"
+},
+"vendor_domains": [
+"knmi.nl"
+]
+},
+"landroid_cloud": {
+"hosts": {
+"api.kress-robotik.com": "vendor",
+"api.landxcape-services.com": "vendor",
+"api.worxlandroid.com": "vendor",
+"id.kress.com": "vendor",
+"id.landxcape-services.com": "vendor",
+"id.worx.com": "vendor"
+},
+"vendor_domains": [
+"worx.com"
+]
+},
+"lg_thinq": {
+"hosts": {
+"connect-pat.lgthinq.com": "vendor"
+},
+"vendor_domains": [
+"lg.com"
+]
+},
+"litterrobot": {
+"hosts": {
+"42nk7qrhdg.execute-api.us-east-1.amazonaws.com": "shared",
+"7mnuil943l.execute-api.us-east-1.amazonaws.com": "shared",
+"8s1fz54a82.execute-api.us-east-1.amazonaws.com": "shared",
+"cognito.hasura.iothings.site": "vendor",
+"lr4.iothings.site": "vendor",
+"pet-profile.iothings.site": "vendor",
+"rrntg65uwf.execute-api.us-east-1.amazonaws.com": "shared",
+"ub.prod.iothings.site": "vendor",
+"v2.api.whisker.iothings.site": "vendor",
+"www.litter-robot.com": "vendor"
+},
+"vendor_domains": [
+"litter-robot.com"
+]
+},
+"marketplace": {
+"hosts": {
+"api.github.com": "vendor",
+"github.com": "vendor",
+"raw.githubusercontent.com": "vendor",
+"www.githubstatus.com": "vendor"
+},
+"vendor_domains": []
+},
+"mbapi2020": {
+"hosts": {
+"bff.amap-prod.mobilesdk.mercedes-benz.com": "vendor",
+"bff.cn-prod.mobilesdk.mercedes-benz.com": "vendor",
+"bff.emea-prod.mobilesdk.mercedes-benz.com": "vendor",
+"ciam-1.mercedes-benz.com.cn": "vendor",
+"id.mercedes-benz.com": "vendor",
+"itunes.apple.com": "web",
+"prod.mobilesdk.mercedes-benz.com": "vendor suffix",
+"psag.query.api.dvb.corpinter.net": "vendor",
+"psag.query.api.dvb.corpinter.net.cn": "vendor",
+"rcp-rs.query.api.dvb.corpinter.net": "vendor",
+"rcp-rs.query.api.dvb.corpinter.net.cn": "vendor",
+"websocket.amap-prod.mobilesdk.mercedes-benz.com": "vendor",
+"websocket.cn-prod.mobilesdk.mercedes-benz.com": "vendor",
+"websocket.emea-prod.mobilesdk.mercedes-benz.com": "vendor",
+"widget.amap-prod.mobilesdk.mercedes-benz.com": "vendor",
+"widget.cn-prod.mobilesdk.mercedes-benz.com": "vendor",
+"widget.emea-prod.mobilesdk.mercedes-benz.com": "vendor"
+},
+"vendor_domains": [
+"mbusa.com",
+"mercedes-benz.co.uk"
+]
+},
+"meater": {
+"hosts": {
+"public-api.cloud.meater.com": "vendor"
+},
+"vendor_domains": [
+"meater.com"
+]
+},
+"melcloud": {
+"hosts": {
+"app.melcloud.com": "vendor"
+},
+"vendor_domains": [
+"mitsubishielectric.com"
+]
+},
+"meross_cloud": {
+"hosts": {
+"iot.meross.com": "vendor",
+"iotx-ap.meross.com": "vendor",
+"iotx-eu.meross.com": "vendor",
+"iotx-us.meross.com": "vendor",
+"mqtt.meross.com": "vendor"
+},
+"vendor_domains": [
+"meross.com"
+]
+},
+"met": {
+"hosts": {
+"aa015h6buqvih86i1.api.met.no": "vendor",
+"api.met.no": "vendor",
+"met.no": "vendor",
+"www.met.no": "vendor"
+},
+"vendor_domains": [
+"met.no"
+]
+},
+"meteo_france": {
+"hosts": {
+"webservice.meteofrance.com": "vendor"
+},
+"vendor_domains": [
+"meteofrance.com"
+]
+},
+"meteoalarm": {
+"hosts": {
+"feeds.meteoalarm.org": "vendor",
+"meteoalarm.org": "vendor"
+},
+"vendor_domains": [
+"eumetnet.eu"
+]
+},
+"metoffice": {
+"hosts": {
+"data.hub.api.metoffice.gov.uk": "vendor"
+},
+"vendor_domains": [
+"metoffice.gov.uk"
+]
+},
+"midea_auto_cloud": {
+"hosts": {
+"mp-prod.appsmb.com": "vendor",
+"mp-prod.smartmidea.net": "vendor"
+},
+"vendor_domains": [
+"aiiciot.com"
+]
+},
+"miele": {
+"hosts": {
+"api.mcs3.miele.com": "vendor",
+"auth.domestic.miele-iot.com": "vendor",
+"www.miele.com": "vendor"
+},
+"vendor_domains": [
+"miele.com"
+]
+},
+"myenergi": {
+"hosts": {
+"director.myenergi.net": "vendor",
+"myaccount.myenergi.com": "vendor"
+},
+"vendor_domains": [
+"myenergi.com"
+]
+},
+"mypyllant": {
+"hosts": {
+"api.vaillant-group.com": "vendor",
+"identity.vaillant-group.com": "vendor",
+"www.eu-data-act.vaillant-group.com": "vendor"
+},
+"vendor_domains": [
+"web.app"
+]
+},
+"myskoda": {
+"hosts": {
+"identity.vwgroup.io": "vendor",
+"mqtt.messagehub.de": "vendor",
+"mysmob.api.connect.skoda-auto.cz": "vendor",
+"prod.emea.mobile.charging.cariad.digital": "vendor",
+"skodaid.vwgroup.io": "vendor"
+},
+"vendor_domains": [
+"vwgroup.io"
+]
+},
+"myuplink": {
+"hosts": {
+"api.myuplink.com": "vendor",
+"dev.myuplink.com": "vendor"
+},
+"vendor_domains": [
+"myuplink.com"
+]
+},
+"national_grid": {
+"hosts": {
+"api.carbonintensity.org.uk": "vendor",
+"api.neso.energy": "vendor",
+"data.elexon.co.uk": "vendor"
+},
+"vendor_domains": []
+},
+"navimow": {
+"hosts": {
+"navimow-fra.ninebot.com": "vendor",
+"navimow-h5-fra.willand.com": "vendor"
+},
+"vendor_domains": [
+"willand.com"
+]
+},
+"nest": {
+"hosts": {
+"console.cloud.google.com": "web",
+"console.nest.google.com": "vendor",
+"developers.google.com": "web",
+"nestservices.google.com": "vendor",
+"preprod-smartdevicemanagement.googleapis.com": "vendor",
+"pubsub.googleapis.com": "vendor",
+"sdmresourcepicker-preprod.sandbox.google.com": "vendor",
+"smartdevicemanagement.googleapis.com": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"nest_protect": {
+"hosts": {
+"384529615266-57v6vaptkmhm64n9hn5dcmkr4at14p8j.apps.googleusercontent.com": "vendor",
+"733249279899-1gpkq9duqmdp55a7e5lft1pr2smumdla.apps.googleusercontent.com": "vendor",
+"accounts.google.com": "auth",
+"android.clients.google.com": "vendor",
+"grpc-web.production.nest.com": "vendor",
+"home.ft.nest.com": "vendor",
+"home.nest.com": "vendor",
+"nestauthproxyservice-pa.googleapis.com": "vendor",
+"oauth2.googleapis.com": "auth",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"netatmo": {
+"hosts": {
+"api.netatmo.com": "vendor",
+"app.netatmo.net": "vendor",
+"home.netatmo.com": "vendor",
+"my.netatmo.com": "vendor",
+"weathermap.netatmo.com": "vendor"
+},
+"vendor_domains": [
+"netatmo.com"
+]
+},
+"nina": {
+"hosts": {
+"warnung.bund.de": "vendor"
+},
+"vendor_domains": [
+"bund.de"
+]
+},
+"nordpool": {
+"hosts": {
+"dataportal-api.nordpoolgroup.com": "vendor"
+},
+"vendor_domains": [
+"nordpoolgroup.com"
+]
+},
+"ntfy": {
+"hosts": {
+"docs.ntfy.sh": "web",
+"ntfy.sh": "vendor"
+},
+"vendor_domains": [
+"ntfy.sh"
+]
+},
+"nws": {
+"hosts": {
+"api.weather.gov": "vendor"
+},
+"vendor_domains": [
+"weather.gov"
+]
+},
+"nws_alerts": {
+"hosts": {
+"api.weather.gov": "vendor"
+},
+"vendor_domains": [
+"weather.gov"
+]
+},
+"octopus_energy": {
+"hosts": {
+"api.backend.octopus.energy": "vendor",
+"api.oegb-kraken.energy": "vendor",
+"octopus.energy": "vendor",
+"oe-api.davidskendall.co.uk": "optional"
+},
+"vendor_domains": [
+"octopus.energy"
+]
+},
+"onedrive": {
+"hosts": {
+"graph.microsoft.com": "vendor",
+"login.microsoftonline.com": "auth",
+"onedrive.live.com": "web"
+},
+"vendor_domains": [
+"microsoft.com"
+]
+},
+"open_meteo": {
+"hosts": {
+"air-quality-api.open-meteo.com": "vendor",
+"api.open-meteo.com": "vendor",
+"archive-api.open-meteo.com": "vendor",
+"climate-api.open-meteo.com": "vendor",
+"ensemble-api.open-meteo.com": "vendor",
+"flood-api.open-meteo.com": "vendor",
+"geocoding-api.open-meteo.com": "vendor",
+"historical-forecast-api.open-meteo.com": "vendor",
+"marine-api.open-meteo.com": "vendor",
+"previous-runs-api.open-meteo.com": "vendor",
+"satellite-api.open-meteo.com": "vendor",
+"seasonal-api.open-meteo.com": "vendor",
+"single-runs-api.open-meteo.com": "vendor"
+},
+"vendor_domains": [
+"open-meteo.com"
+]
+},
+"open_meteo_solar_forecast": {
+"hosts": {
+"api.open-meteo.com": "vendor",
+"open-meteo.com": "web"
+},
+"vendor_domains": [
+"open-meteo.com"
+]
+},
+"open_router": {
+"hosts": {
+"amazonaws.com": "shared",
+"openrouter.ai": "vendor"
+},
+"vendor_domains": [
+"openrouter.ai"
+]
+},
+"openai_conversation": {
+"hosts": {
+"ae.api.openai.com": "vendor",
+"amazonaws.com": "shared",
+"api.openai.com": "vendor",
+"auth.openai.com": "vendor",
+"eu.api.openai.com": "vendor",
+"help.openai.com": "web",
+"mtls-eu.api.openai.com": "vendor",
+"mtls-us.api.openai.com": "vendor",
+"mtls.api.openai.com": "vendor",
+"mtls.auth.openai.com": "vendor",
+"platform.openai.com": "vendor",
+"us.api.openai.com": "vendor"
+},
+"vendor_domains": [
+"openai.com"
+]
+},
+"openplantbook": {
+"hosts": {
+"open.plantbook.io": "vendor"
+},
+"vendor_domains": [
+"plantbook.io"
+]
+},
+"openuv": {
+"hosts": {
+"api.openuv.io": "vendor"
+},
+"vendor_domains": [
+"openuv.io"
+]
+},
+"openweathermap": {
+"hosts": {
+"api.openweathermap.org": "vendor"
+},
+"vendor_domains": [
+"openweather.co.uk"
+]
+},
+"overkiz": {
+"hosts": {
+"accounts.somfy.com": "vendor",
+"adb2cservicesfrenduserprod.onmicrosoft.com": "auth",
+"api.egn.prd.aws-nexity.fr": "vendor",
+"apis.groupe-atlantic.com": "vendor",
+"backoffice-service.ovkube.net": "vendor",
+"consumerlogin.rexelservices.fr": "vendor",
+"econnect-api.rexelservices.fr": "vendor",
+"ginaite-prod.ovkube.net": "vendor",
+"ha101-1.overkiz.com": "vendor",
+"ha106-1.overkiz.com": "vendor",
+"ha108-1.overkiz.com": "vendor",
+"ha110-1.overkiz.com": "vendor",
+"ha117-1.overkiz.com": "vendor",
+"ha129-1.overkiz.com": "vendor",
+"ha201-1.overkiz.com": "vendor",
+"ha203-1.overkiz.com": "vendor",
+"ha3-1.overkiz.com": "vendor",
+"ha401-1.overkiz.com": "vendor",
+"ha5-1.overkiz.com": "vendor",
+"www.smartcontrol-app.com": "web"
+},
+"vendor_domains": [
+"somfy.co.uk"
+]
+},
+"panasonic_cc": {
+"hosts": {
+"accsmart.panasonic.com": "vendor",
+"api.github.com": "optional",
+"aquarea-smart.panasonic.com": "vendor",
+"authglb.digital.panasonic.com": "vendor",
+"digital.panasonic.com": "vendor",
+"play.google.com": "web"
+},
+"vendor_domains": [
+"panasonic.com"
+]
+},
+"petkit": {
+"hosts": {
+"api-ru.petkit.cn": "vendor",
+"api.agora.io": "vendor",
+"api.eu-pet.com": "vendor",
+"api.petkit.cn": "vendor",
+"api.petkt.com": "vendor",
+"api.petktasia.com": "vendor",
+"api.sd-rtn.com": "vendor",
+"edge.agora.io": "vendor suffix",
+"passport.petkt.com": "vendor",
+"webrtc2-ap-web-1.agora.io": "vendor",
+"webrtc2-ap-web-2.agora.io": "vendor",
+"webrtc2-ap-web-3.agora.io": "vendor",
+"webrtc2-ap-web-4.agora.io": "vendor",
+"webrtc2-ap-web-5.agora.io": "vendor",
+"webrtc2-ap-web-6.agora.io": "vendor"
+},
+"vendor_domains": [
+"petkit.com"
+]
+},
+"pirateweather": {
+"hosts": {
+"api.pirateweather.net": "vendor",
+"pirate-weather.apiable.io": "web"
+},
+"vendor_domains": []
+},
+"playstation_network": {
+"hosts": {
+"ca.account.sony.com": "vendor",
+"dms.api.playstation.com": "vendor",
+"m.np.playstation.com": "vendor",
+"playstation.com": "vendor",
+"tmdb.np.dl.playstation.net": "vendor",
+"us-prof.np.community.playstation.net": "vendor"
+},
+"vendor_domains": [
+"playstation.com"
+]
+},
+"pushover": {
+"hosts": {
+"api.pushover.net": "vendor"
+},
+"vendor_domains": [
+"pushover.net"
+]
+},
+"rachio": {
+"hosts": {
+"api.rach.io": "vendor",
+"app.rach.io": "vendor",
+"cloud-rest.rach.io": "vendor"
+},
+"vendor_domains": [
+"rainbird.com"
+]
+},
+"radio_browser": {
+"hosts": {
+"1000hits80s.eu": "selectable",
+"1000hitslove.eu": "selectable",
+"100hitz.com": "selectable",
+"103fm.maariv.co.il": "selectable",
+"1940sradio.com": "selectable",
+"aghaniaghani.com": "selectable",
+"all.api.radio-browser.info": "vendor",
+"alphafm.com.br": "selectable",
+"amazingradio.com": "selectable",
+"antennanetwork.net": "selectable",
+"arazfm.az": "selectable",
+"asanradio.az": "selectable",
+"assets.heart.co.uk": "selectable",
+"assets.laut.fm": "selectable",
+"assets.radioplayer.org": "selectable",
+"atlfmnews.com": "selectable",
+"b19fm.com": "selectable",
+"beatdigital.mx": "selectable",
+"bnrnews.bg": "selectable",
+"boomboxradio.fr": "selectable",
+"burgenland.orf.at": "selectable",
+"bylgjan.visir.is": "selectable",
+"calypso675.com": "selectable",
+"cdn-profiles.tunein.com": "selectable",
+"cdn.cms.mtv.hu": "selectable",
+"cdn.cnnindonesia.com": "selectable",
+"cdn.radioart.com": "selectable",
+"cdn.radyofenomen.com": "selectable",
+"chillradio.rf.gd": "selectable",
+"club74.stream.laut.fm": "selectable",
+"cms.102fm.co.il": "selectable",
+"connectbrazil.com": "selectable",
+"croonerradio-american.ice.infomaniak.ch": "selectable",
+"croonerradio-barbrastreisand.ice.infomaniak.ch": "selectable",
+"croonerradio-celinedion.ice.infomaniak.ch": "selectable",
+"croonerradio-christmas.ice.infomaniak.ch": "selectable",
+"croonerradio-classicgold.ice.infomaniak.ch": "selectable",
+"croonerradio-deanmartin.ice.infomaniak.ch": "selectable",
+"croonerradio-elvispresley.ice.infomaniak.ch": "selectable",
+"croonerradio-franksinatra.ice.infomaniak.ch": "selectable",
+"croonerradio-frenchy.ice.infomaniak.ch": "selectable",
+"croonerradio-gentlemendrivers.ice.infomaniak.ch": "selectable",
+"croonerradio-inprivate.ice.infomaniak.ch": "selectable",
+"croonerradio-italiano.ice.infomaniak.ch": "selectable",
+"croonerradio-julioiglesias.ice.infomaniak.ch": "selectable",
+"croonerradio-legends.ice.infomaniak.ch": "selectable",
+"croonerradio-lounge.ice.infomaniak.ch": "selectable",
+"croonerradio-love.ice.infomaniak.ch": "selectable",
+"croonerradio-michaelbuble.ice.infomaniak.ch": "selectable",
+"croonerradio-movies.ice.infomaniak.ch": "selectable",
+"croonerradio-swing.ice.infomaniak.ch": "selectable",
+"croonerradio-zen.ice.infomaniak.ch": "selectable",
+"diffusion.lafrap.fr": "selectable",
+"eslatinoradio.com": "selectable",
+"espluguesfm.cat": "selectable",
+"factor961.fm": "selectable",
+"femenina.com.sv": "selectable",
+"fiestafmlevante.es": "selectable",
+"flagcdn.com": "selectable",
+"fmtriac.com.ar": "selectable",
+"freefmworld.com": "selectable",
+"genesis981.com.mx": "selectable",
+"glz.co.il": "selectable",
+"gotradio.com": "selectable",
+"gruporadioalegria.mx": "selectable",
+"hosting.radiomedia.fr": "selectable",
+"hottejano.com": "selectable",
+"i.iheart.com": "selectable",
+"icecast.radiofrance.fr": "selectable",
+"icecast5.play.cz": "selectable",
+"imagenes.cadena100.es": "selectable",
+"images.ctfassets.net": "selectable",
+"img.radios.com.br": "selectable",
+"instrumentalhitsradio.com": "selectable",
+"is1-ssl.mzstatic.com": "selectable",
+"jaballebnan.com": "selectable",
+"justhousemusic.co.uk": "selectable",
+"kathy.torontocast.com": "selectable",
+"kisskissnapoli.it": "selectable",
+"la100.cienradios.com": "selectable",
+"laoctava.com": "selectable",
+"lapatrona.fm": "selectable",
+"laut.fm": "selectable",
+"lhttp.qtfm.cn": "selectable",
+"live.radioseabreeze.nl": "selectable",
+"livetaajuus.fi": "selectable",
+"lokermusik.com": "selectable",
+"lounge-radio.com": "selectable",
+"love.radio": "selectable",
+"media-cdn.socastsrm.com": "selectable",
+"media.boomboxradio.fr": "selectable",
+"mediaklikk.hu": "selectable",
+"megafm.com.uy": "selectable",
+"mmradio.net": "selectable",
+"mr-stream.connectmedia.hu": "selectable",
+"music892.gr": "selectable",
+"myonlineradio.hu": "selectable",
+"npr.brightspotcdn.com": "selectable",
+"nr8.newradio.it": "selectable",
+"pbs.twimg.com": "selectable",
+"periszkopradio.hu": "selectable",
+"pgcr.net": "selectable",
+"play-lh.googleusercontent.com": "selectable",
+"player.streamhosting.ch": "selectable",
+"playerservices.streamtheworld.com": "selectable",
+"playertop.los40.do": "selectable",
+"playradio.org": "selectable",
+"poptarisznya.hu": "selectable",
+"pwaimg.listenlive.co": "selectable",
+"quevivamexico.com": "selectable",
+"radio-in-asia.com": "selectable",
+"radio-osttirol.at": "selectable",
+"radio.greenwoodlabs.ca": "selectable",
+"radio1.hu": "selectable",
+"radio1gong.hu": "selectable",
+"radio1szeged.hu": "selectable",
+"radio24.in": "selectable",
+"radioempire.it": "selectable",
+"radiofmitalia.it": "selectable",
+"radiokakanj.co.ba": "selectable",
+"radiomelodia.com.pe": "selectable",
+"radioseabreeze.nl": "selectable",
+"radiostream.omroephw.nl": "selectable",
+"radioudaan.com": "selectable",
+"radiounumanele.ro": "selectable",
+"radyoseymen.com.tr": "selectable",
+"rockradio.hu": "selectable",
+"s.libertaddigital.com": "selectable",
+"s6.citrus3.com": "selectable",
+"s6.imgcdn.dev": "selectable",
+"sammeyersclassiccountry.com": "selectable",
+"slagerfm.hu": "selectable",
+"somafm.com": "selectable",
+"static2.mytuner.mobi": "selectable",
+"storage.energy.ch": "selectable",
+"stream.amazingradio.com": "selectable",
+"stream.animu.moe": "selectable",
+"stream.fro.at": "selectable",
+"stream.player.arrow.nl": "selectable",
+"stream.rcast.net": "selectable",
+"stream1.xdevel.com": "selectable",
+"stream2.nmih.hu": "selectable",
+"streaming.nrjaudio.fm": "selectable",
+"streams.radio.dpgmedia.cloud": "selectable",
+"superclasica.com": "selectable",
+"symphoniya.com": "selectable",
+"thebig80sstation.com": "selectable",
+"tmc.com.br": "selectable",
+"tomorrowland.com": "selectable",
+"tubestatic.orf.at": "selectable",
+"turbo98.com": "selectable",
+"upload.wikimedia.org": "selectable",
+"urk.fm": "selectable",
+"vintageradio.ch": "selectable",
+"wclg.com": "selectable",
+"wdr-1live-live.icecastssl.wdr.de": "selectable",
+"wrpi.org": "selectable",
+"wumb.org": "selectable",
+"www.100p.nl": "selectable",
+"www.105.net": "selectable",
+"www.192radio.nl": "selectable",
+"www.alsumaria.tv": "selectable",
+"www.ankerherz.de": "selectable",
+"www.antenazagreb.hr": "selectable",
+"www.antenne.de": "selectable",
+"www.arrow.nl": "selectable",
+"www.atos.org": "selectable",
+"www.atticaradios.gr": "selectable",
+"www.bccrock.fr": "selectable",
+"www.beachfm.co.jp": "selectable",
+"www.berock-radio.com": "selectable",
+"www.bestfmdebrecen.hu": "selectable",
+"www.chilltrax.com": "selectable",
+"www.cinemix.us": "selectable",
+"www.cnr.cn": "selectable",
+"www.croonerradio.fr": "selectable",
+"www.deejay.it": "selectable",
+"www.dublab.com": "selectable",
+"www.ertecho.gr": "selectable",
+"www.fm80.fr": "selectable",
+"www.fmradiovision.com": "selectable",
+"www.fro.at": "selectable",
+"www.fusionradio.mx": "selectable",
+"www.grabaradioibiza.com": "selectable",
+"www.graffitiradio.fr": "selectable",
+"www.hami.gov.cn": "selectable",
+"www.happy104.gr": "selectable",
+"www.jammfm.nl": "selectable",
+"www.joe.be": "selectable",
+"www.jpkhabar.com": "selectable",
+"www.kebuena.com.mx": "selectable",
+"www.lafiera.mx": "selectable",
+"www.los40.do": "selectable",
+"www.m2o.it": "selectable",
+"www.marginal.fm": "selectable",
+"www.ncmc.nbtv.cn": "selectable",
+"www.nporadio2.nl": "selectable",
+"www.qtv.com.cn": "selectable",
+"www.r101.it": "selectable",
+"www.radiocoolfm.com": "selectable",
+"www.radiodancefloor.it": "selectable",
+"www.radioemme2.it": "selectable",
+"www.radiofrance.fr": "selectable",
+"www.radiogong.com": "selectable",
+"www.radiogorenc.si": "selectable",
+"www.radiolanube.com": "selectable",
+"www.radiomarte.it": "selectable",
+"www.radiomelody.sk": "selectable",
+"www.radiomontecarlo.net": "selectable",
+"www.radiopanamericana.com": "selectable",
+"www.radiosolola.com.gt": "selectable",
+"www.radioswissjazz.ch": "selectable",
+"www.radiox.co.uk": "selectable",
+"www.raiplaysound.it": "selectable",
+"www.river949.com.au": "selectable",
+"www.sharda.ac.in": "selectable",
+"www.smoothradio.com": "selectable",
+"www.sociedadenewsfm.com.br": "selectable",
+"www.solopianoradio.com": "selectable",
+"www.starfm.de": "selectable",
+"www.stereorey.com": "selectable",
+"www.tomorrowland.com": "selectable",
+"www.topradio.be": "selectable",
+"www.urkfm.nl": "selectable",
+"www.wcny.org": "selectable",
+"www.xeudeportes.mx": "selectable",
+"www.yachtrockmiami.com": "selectable",
+"www.yourclassical.org": "selectable",
+"yt3.googleusercontent.com": "selectable",
+"zigistar.com": "selectable",
+"zonefm.stream.laut.fm": "selectable",
+"zonehouse.stream.laut.fm": "selectable",
+"zwei.stream.laut.fm": "selectable",
+"zwo.stream.laut.fm": "selectable"
+},
+"vendor_domains": []
+},
+"renault": {
+"hosts": {
+"accounts.eu1.gigya.com": "auth",
+"accounts.us1.gigya.com": "auth",
+"api-wired-prod-1-apn1.wrd-aws.com": "vendor",
+"api-wired-prod-1-euw1.wrd-aws.com": "vendor",
+"api-wired-prod-1-usw2.wrd-aws.com": "vendor",
+"gigya-prod-au1.renaultgroup.com": "vendor",
+"renault-wrd-prod-1-euw1-myrapp-one.s3-eu-west-1.amazonaws.com": "shared"
+},
+"vendor_domains": [
+"renault.co.uk"
+]
+},
+"ring": {
+"hosts": {
+"api.prod.signalling.ring.devices.a2z.com": "vendor",
+"api.ring.com": "vendor",
+"app-snaps.ring.com": "vendor",
+"app.ring.com": "vendor",
+"oauth.ring.com": "vendor",
+"prd-api-us.prd.rings.solutions": "vendor"
+},
+"vendor_domains": [
+"ring.com"
+]
+},
+"roborock": {
+"hosts": {
+"api-us.roborock.com": "vendor",
+"awsusor0.fds.api.xiaomi.com": "vendor",
+"cniot.roborock.com": "vendor",
+"euiot.roborock.com": "vendor",
+"iot.roborock.com": "vendor suffix",
+"ruiot.roborock.com": "vendor",
+"usiot.roborock.com": "vendor",
+"wood-us.roborock.com": "vendor"
+},
+"vendor_domains": [
+"roborock.com"
+]
+},
+"robovac_mqtt": {
+"hosts": {
+"a1.tuyaeu.com": "vendor",
+"a1.tuyaus.com": "vendor",
+"aiot-clean-api-pr.eufylife.com": "vendor",
+"api.eufylife.com": "vendor",
+"home-api.eufylife.com": "vendor",
+"iot.tuya.com": "vendor",
+"openapi-sg.iotbing.com": "vendor",
+"openapi-ueaz.tuyaus.com": "vendor",
+"openapi-weaz.tuyaeu.com": "vendor",
+"openapi.tuyacn.com": "vendor",
+"openapi.tuyaeu.com": "vendor",
+"openapi.tuyain.com": "vendor",
+"openapi.tuyaus.com": "vendor"
+},
+"vendor_domains": [
+"eufy.com"
+]
+},
+"rtetempo": {
+"hosts": {
+"data.rte-france.com": "vendor",
+"digital.iservices.rte-france.com": "vendor"
+},
+"vendor_domains": [
+"rte-france.com"
+]
+},
+"samsungtv_smart": {
+"hosts": {
+"api.smartthings.com": "vendor"
+},
+"vendor_domains": [
+"samsung.com",
+"smartthings.com"
+]
+},
+"schlage": {
+"hosts": {
+"api.allegion.yonomi.cloud": "vendor"
+},
+"vendor_domains": [
+"schlage.com"
+]
+},
+"sense": {
+"hosts": {
+"api.sense.com": "vendor",
+"clientrt.sense.com": "vendor",
+"home.sense.com": "vendor"
+},
+"vendor_domains": [
+"sense.com"
+]
+},
+"sensibo": {
+"hosts": {
+"home.sensibo.com": "vendor"
+},
+"vendor_domains": [
+"sensibo.com"
+]
+},
+"sleepiq": {
+"hosts": {
+"ecim.sleepnumber.com": "vendor",
+"prod-api.sleepiq.sleepnumber.com": "vendor"
+},
+"vendor_domains": [
+"sleepnumber.com"
+]
+},
+"smartthings": {
+"hosts": {
+"account.smartthings.com": "vendor",
+"api.smartthings.com": "vendor",
+"auth-global.api.smartthings.com": "vendor",
+"developer.smartthings.com": "web"
+},
+"vendor_domains": [
+"samsung.com",
+"smartthings.com"
+]
+},
+"smartthinq_sensors": {
+"hosts": {
+"emp-oauth.lgecloud.com": "vendor",
+"kic.lgthinq.com": "vendor",
+"kr.m.lgaccount.com": "vendor",
+"route.lgthinq.com": "vendor",
+"us.m.lgaccount.com": "vendor"
+},
+"vendor_domains": [
+"lg.com"
+]
+},
+"smhi": {
+"hosts": {
+"opendata-download-metfcst.smhi.se": "vendor",
+"opendata-download-metobs.smhi.se": "vendor",
+"opendata-download-radar.smhi.se": "vendor",
+"opendata-download-satellite.smhi.se": "vendor",
+"opendata-download-warnings.smhi.se": "vendor",
+"opendata.smhi.se": "vendor"
+},
+"vendor_domains": [
+"smhi.se"
+]
+},
+"smtp": {
+"hosts": {},
+"vendor_domains": []
+},
+"solaredge": {
+"hosts": {
+"login.solaredge.com": "vendor",
+"monitoring.solaredge.com": "vendor",
+"monitoringapi.solaredge.com": "vendor",
+"solaredge.com": "vendor"
+},
+"vendor_domains": [
+"solaredge.com"
+]
+},
+"solcast_solar": {
+"hosts": {
+"api.solcast.com.au": "vendor",
+"toolkit.solcast.com.au": "vendor"
+},
+"vendor_domains": [
+"solcast.com"
+]
+},
+"solis": {
+"hosts": {
+"v3.soliscloud.com": "vendor",
+"www.soliscloud.com": "vendor"
+},
+"vendor_domains": [
+"soliscloud.com"
+]
+},
+"speedtestdotnet": {
+"hosts": {
+"speedtest.net": "vendor",
+"www.speedtest.net": "vendor"
+},
+"vendor_domains": [
+"speedtest.net"
+]
+},
+"spotcast": {
+"hosts": {
+"accounts.spotify.com": "vendor",
+"api.spotify.com": "vendor",
+"developer.spotify.com": "web",
+"open.spotify.com": "vendor",
+"spclient.wg.spotify.com": "vendor"
+},
+"vendor_domains": [
+"spotify.com"
+]
+},
+"spotify": {
+"hosts": {
+"accounts.spotify.com": "vendor",
+"api.spotify.com": "vendor",
+"developer.spotify.com": "web",
+"open.spotify.com": "vendor"
+},
+"vendor_domains": [
+"spotify.com"
+]
+},
+"steam_online": {
+"hosts": {
+"api.steampowered.com": "vendor",
+"cdn.steamcommunity.com": "vendor",
+"shared.fastly.steamstatic.com": "vendor",
+"steamcdn-a.akamaihd.net": "shared",
+"steamcommunity.com": "vendor",
+"store.steampowered.com": "web"
+},
+"vendor_domains": [
+"steampowered.com"
+]
+},
+"stellantis_vehicles": {
+"hosts": {
+"accounts.au1.gigya.com": "auth",
+"accounts.us1.gigya.com": "auth",
+"amazonaws.com": "shared suffix",
+"api.groupe-psa.com": "vendor",
+"api.iternio.com": "optional",
+"apic-token-eu.ssdp.stellantis.com": "vendor",
+"appgateway.leapmotor-international.de": "vendor",
+"authz.sdpr-01.fcagcv.com": "vendor",
+"authz.sdpr-02.fcagcv.com": "vendor",
+"channels.sdpr-01.fcagcv.com": "vendor",
+"channels.sdpr-02.fcagcv.com": "vendor",
+"cognito-identity.amazonaws.com": "shared",
+"homeassistant-stellantis-vehicles-worker.onrender.com": "vendor",
+"identity.stellantis.com": "vendor suffix",
+"idpcvs.citroen.com": "vendor",
+"idpcvs.driveds.com": "vendor",
+"idpcvs.opel.com": "vendor",
+"idpcvs.peugeot.com": "vendor",
+"idpcvs.stellantis.com": "vendor",
+"idpcvs.vauxhall.co.uk": "vendor",
+"jeep.identity.stellantis.com": "vendor",
+"login-iap.alfaromeo.com": "vendor",
+"login-iap.fiat.com": "vendor",
+"login-iap.jeep.com": "vendor",
+"login-stage-us.fiat.com": "vendor",
+"login-us.alfaromeo.com": "vendor",
+"login-us.chrysler.com": "vendor",
+"login-us.dodge.com": "vendor",
+"login-us.fiat.com": "vendor",
+"login-us.jeep.com": "vendor",
+"login-us.maserati.com": "vendor",
+"login-us.ramtrucks.com": "vendor",
+"login.alfaromeo.com": "vendor",
+"login.jeep.com": "vendor",
+"login.maserati.com": "vendor",
+"loginglobal.stellantis.com": "vendor",
+"loginmyuconnect.fiat.com": "vendor",
+"m.inwebo.com": "auth",
+"mfa.fcl-01.fcagcv.com": "vendor",
+"mfa.fcl-02.fcagcv.com": "vendor",
+"mwa.mpsa.com": "vendor",
+"otp.mpsa.com": "vendor"
+},
+"vendor_domains": [
+"mpsa.com"
+]
+},
+"surepetcare": {
+"hosts": {
+"app.api.surehub.io": "vendor",
+"surehub.io": "vendor",
+"surepetcare.io": "vendor"
+},
+"vendor_domains": [
+"surepetcare.com"
+]
+},
+"switchbot_cloud": {
+"hosts": {
+"api.switch-bot.com": "vendor"
+},
+"vendor_domains": [
+"switch-bot.com"
+]
+},
+"tado": {
+"hosts": {
+"app.tado.com": "vendor",
+"energy-insights.tado.com": "vendor",
+"genie.tado.com": "vendor",
+"hops.tado.com": "vendor",
+"login.tado.com": "vendor",
+"minder.tado.com": "vendor",
+"my.tado.com": "vendor",
+"tariff-experience.tado.com": "vendor"
+},
+"vendor_domains": [
+"tado.com"
+]
+},
+"tailscale": {
+"hosts": {
+"api.tailscale.com": "vendor",
+"login.tailscale.com": "vendor"
+},
+"vendor_domains": [
+"tailscale.com"
+]
+},
+"tankerkoenig": {
+"hosts": {
+"creativecommons.tankerkoenig.de": "vendor",
+"www.tankerkoenig.de": "vendor"
+},
+"vendor_domains": [
+"tankerkoenig.de"
+]
+},
+"teamtracker": {
+"hosts": {
+"1000logos.net": "selectable",
+"bchl.ca": "selectable",
+"cdn.chl.ca": "selectable",
+"cdn0.iconfinder.com": "selectable",
+"cflscoreboard.cfl.ca": "selectable",
+"chl.ca": "selectable",
+"dbukjj6eu5tsf.cloudfront.net": "selectable",
+"gsm-widgets.betstream.betgenius.com": "selectable",
+"lscluster.hockeytech.com": "selectable",
+"media.chl.ca": "selectable",
+"site.api.espn.com": "vendor",
+"sports.core.api.espn.com": "selectable",
+"statsapi.mlb.com": "selectable",
+"theahl.com": "selectable",
+"ticats.ca": "selectable",
+"upload.wikimedia.org": "selectable",
+"ushl.com": "selectable",
+"www.ajhl.ca": "selectable",
+"www.argonauts.ca": "selectable",
+"www.bclions.com": "selectable",
+"www.bluebombers.com": "selectable",
+"www.cfl.ca": "selectable",
+"www.goelks.com": "selectable",
+"www.milb.com": "selectable",
+"www.mjhlhockey.ca": "selectable",
+"www.mlb.com": "selectable",
+"www.mlbstatic.com": "selectable",
+"www.montrealalouettes.com": "selectable",
+"www.ojhl.ca": "selectable",
+"www.ottawaredblacks.com": "selectable",
+"www.riderville.com": "selectable",
+"www.sjhl.ca": "selectable",
+"www.stampeders.com": "selectable",
+"www.themhl.ca": "selectable",
+"www.thepwhl.com": "selectable"
+},
+"vendor_domains": [
+"thewaltdisneycompany.com"
+]
+},
+"telegram_bot": {
+"hosts": {
+"api.telegram.org": "vendor",
+"core.telegram.org": "vendor",
+"python-telegram-bot.org": "vendor",
+"t.me": "web"
+},
+"vendor_domains": [
+"telegram.org"
+]
+},
+"tesla_custom": {
+"hosts": {
+"auth.tesla.com": "vendor",
+"owner-api.teslamotors.com": "vendor",
+"owner-api.vn.cloud.tesla.cn": "vendor",
+"streaming.vn.teslamotors.com": "vendor",
+"teslascope.com": "vendor",
+"www.notateslaapp.com": "vendor"
+},
+"vendor_domains": [
+"tesla.com"
+]
+},
+"tesla_fleet": {
+"hosts": {
+"api.teslemetry.com": "optional",
+"api.teslemetry.pro": "optional",
+"api.tessie.com": "optional",
+"auth.tesla.cn": "vendor",
+"auth.tesla.com": "vendor",
+"developer.tesla.com": "web",
+"fleet-api.prd.cn.vn.cloud.tesla.cn": "vendor",
+"fleet-api.prd.eu.vn.cloud.tesla.com": "vendor",
+"fleet-api.prd.na.vn.cloud.tesla.com": "vendor",
+"fleet-auth.prd.vn.cloud.tesla.com": "vendor",
+"teslemetry.com": "optional suffix",
+"www.tesla.com": "web"
+},
+"vendor_domains": [
+"tesla.com"
+]
+},
+"tessie": {
+"hosts": {
+"api.teslemetry.com": "optional",
+"api.teslemetry.pro": "optional",
+"api.tessie.com": "vendor",
+"auth.tesla.cn": "auth",
+"auth.tesla.com": "auth",
+"developer.tesla.com": "vendor",
+"fleet-api.prd.cn.vn.cloud.tesla.cn": "vendor",
+"fleet-api.prd.eu.vn.cloud.tesla.com": "vendor",
+"fleet-api.prd.na.vn.cloud.tesla.com": "vendor",
+"fleet-auth.prd.vn.cloud.tesla.com": "vendor",
+"my.tessie.com": "vendor",
+"stats.tessie.com": "vendor",
+"teslemetry.com": "optional suffix"
+},
+"vendor_domains": [
+"tessie.com"
+]
+},
+"tibber": {
+"hosts": {
+"api.tibber.com": "vendor",
+"data-api.tibber.com": "vendor",
+"thewall.tibber.com": "vendor"
+},
+"vendor_domains": [
+"tibber.com"
+]
+},
+"tile": {
+"hosts": {
+"production.tile-api.com": "vendor"
+},
+"vendor_domains": [
+"life360.com"
+]
+},
+"todoist": {
+"hosts": {
+"api.todoist.com": "vendor",
+"app.todoist.com": "vendor",
+"todoist.com": "vendor"
+},
+"vendor_domains": [
+"todoist.com"
+]
+},
+"tomorrowio": {
+"hosts": {
+"api.tomorrow.io": "vendor",
+"app.tomorrow.io": "vendor",
+"tomorrow.io": "vendor"
+},
+"vendor_domains": [
+"tomorrow.io"
+]
+},
+"tractive": {
+"hosts": {
+"aps-api.tractive.com": "vendor",
+"channel.tractive.com": "vendor",
+"graph.tractive.com": "vendor",
+"my.tractive.com": "vendor"
+},
+"vendor_domains": [
+"tractive.com"
+]
+},
+"tuya": {
+"hosts": {
+"apigw.iotbing.com": "vendor"
+},
+"vendor_domains": [
+"tuya.com"
+]
+},
+"vag_connect": {
+"hosts": {
+"android.clients.google.com": "shared",
+"api.cariad.com": "vendor",
+"api.iternio.com": "optional",
+"api.porsche.com": "vendor",
+"api.ppa.porsche.com": "vendor",
+"api.spritmonitor.de": "optional",
+"app-api.live-my.audi.com": "vendor",
+"app-api.my.aoa.audi.com": "vendor",
+"audi-id.vwgroup.io": "vendor",
+"b-h-s.spr.ca00.p.con-veh.net": "vendor",
+"b-h-s.spr.us00.p.con-veh.net": "vendor",
+"consent.vwgroup.io": "vendor",
+"content.app.my.audi.com": "vendor",
+"cupraid.vwgroup.io": "vendor",
+"data-api.tibber.com": "optional",
+"emea.bff.cariad.digital": "vendor",
+"eu-data-act.drivesomethinggreater.com": "vendor",
+"eu-data-act.vwgroup-datahub.com": "vendor",
+"fcm.googleapis.com": "shared",
+"fcmregistrations.googleapis.com": "shared",
+"firebaseinstallations.googleapis.com": "shared",
+"group.identity.vwgroup.io": "vendor",
+"identity.na.vwgroup.io": "vendor",
+"identity.porsche.com": "auth",
+"identity.vwgroup.io": "vendor",
+"mal-1a.prd.ece.vwg-connect.com": "vendor",
+"mal-3a.prd.eu.dp.vwg-connect.com": "vendor",
+"mbboauth-1d.prd.ece.vwg-connect.com": "vendor",
+"mqtt.messagehub.de": "vendor",
+"msg.volkswagen.de": "vendor",
+"mtalk.google.com": "shared",
+"my.audi.com": "web",
+"my.porsche.com": "web",
+"mysmob.api.connect.skoda-auto.cz": "vendor",
+"myvw.volkswagen.de": "vendor",
+"na.bff.cariad.digital": "vendor",
+"nominatim.openstreetmap.org": "optional",
+"ola.prod.code.seat.cloud.vwgroup.com": "vendor",
+"placeholder-cupra-api.vwgroup.io": "vendor",
+"porsche.com": "web",
+"prod.acpp.cariad.digital": "vendor",
+"prod.emea.mobile.charging.cariad.digital": "vendor",
+"prod.wcg.cariad.digital": "vendor",
+"public.api.connect.skoda-auto.cz": "vendor",
+"seat-cupra.cloud.vwgroup.com": "vendor",
+"security.porsche.com": "vendor",
+"skoda-id.vwgroup.io": "vendor",
+"skodaid.vwgroup.io": "vendor",
+"thewall.tibber.com": "optional",
+"volkswagen.de": "vendor",
+"vwgroup.io": "vendor",
+"vwid.vwgroup.io": "vendor",
+"www.audi.de": "vendor",
+"www.cupraofficial.com": "web",
+"www.seat.com": "web",
+"www.skoda-auto.com": "web",
+"www.volkswagen-nutzfahrzeuge.de": "vendor",
+"www.volkswagen.de": "vendor",
+"www.vw.com": "web"
+},
+"vendor_domains": [
+"vwgroup.io"
+]
+},
+"verisure": {
+"hosts": {
+"automation01.verisure.com": "vendor",
+"automation02.verisure.com": "vendor",
+"mypages.verisure.com": "vendor"
+},
+"vendor_domains": [
+"verisure.co.uk"
+]
+},
+"vesync": {
+"hosts": {
+"smartapi.vesync.com": "vendor",
+"smartapi.vesync.eu": "vendor"
+},
+"vendor_domains": [
+"levoit.com"
+]
+},
+"vicare": {
+"hosts": {
+"api.viessmann-climatesolutions.com": "vendor",
+"app.developer.viessmann-climatesolutions.com": "vendor",
+"iam.viessmann-climatesolutions.com": "vendor"
+},
+"vendor_domains": [
+"climate-solutions.com"
+]
+},
+"volvo": {
+"hosts": {
+"api.volvocars.com": "vendor",
+"auth.volvocars.com": "vendor",
+"developer.volvocars.com": "web",
+"public-developer-portal-bff.weu-prod.ecpaz.volvocars.biz": "vendor",
+"volvoid.eu.volvocars.com": "vendor"
+},
+"vendor_domains": [
+"volvocars.com"
+]
+},
+"wallbox": {
+"hosts": {
+"api.wall-box.com": "vendor",
+"user-api.wall-box.com": "vendor"
+},
+"vendor_domains": [
+"wallbox.com"
+]
+},
+"waqi": {
+"hosts": {
+"api.waqi.info": "vendor"
+},
+"vendor_domains": [
+"aqicn.org"
+]
+},
+"waste_collection_schedule": {
+"hosts": {
+"1coast.com.au": "selectable",
+"21burgerportaal.mendixcloud.com": "selectable",
+"aach.muellmann-app.de": "selectable",
+"ab-peine.de": "selectable",
+"abc-wrp.whitespacews.com": "selectable",
+"aberdeenshire.gov.uk": "selectable",
+"abfall-app.net": "selectable suffix",
+"abfall-havelland.de": "selectable",
+"abfall-kyffhaeuser.de": "selectable",
+"abfall-lippe.de": "selectable",
+"abfall-mkk.de": "selectable",
+"abfall-nr.de": "selectable",
+"abfall.frankenberg.de": "selectable",
+"abfall.landkreis-stade.de": "selectable",
+"abfall.nerdbridge.de": "selectable",
+"abfall.wiener-neustadt.at": "selectable",
+"abfallapp.regioit.de": "selectable",
+"abfallapp.softwareentwicklung-roth.de": "selectable",
+"abfallh.ucom.de": "selectable",
+"abfallkalender-erftstadt.de": "selectable",
+"abfallkalender.citkomm.de": "selectable",
+"abfallkalender.durth-roos.de": "selectable",
+"abfallkalender.enni.de": "selectable",
+"abfallkalender.gigu.de": "selectable",
+"abfallkalender.heinz-entsorgung.de": "selectable",
+"abfallkalender.prezero.network": "selectable",
+"abfallkalender.regioit.de": "selectable",
+"abfallma.ucom.de": "selectable",
+"abfallportal-nordhausen.de": "selectable",
+"abfallservice.kreis-hoexter.de": "selectable",
+"abfallv.zerowaste.io": "selectable",
+"abfallwirtschaft.fuerth.eu": "selectable",
+"abfallwirtschaft.landkreis-kusel.de": "selectable",
+"abfuhrkalender.ceb-coburg.de": "selectable",
+"abfuhrkalender.detmold.de": "selectable",
+"abfuhrkalender.nuernberger-land.de": "selectable",
+"abfuhrtermine.info": "selectable",
+"abfuhrtermine.waswob.de": "selectable",
+"abilenetx.gov": "selectable",
+"abki.de": "selectable",
+"administration.esch.lu": "selectable",
+"adur-worthing.gov.uk": "selectable",
+"aen.minasidor.info": "selectable",
+"affaldgenbrug-fredericia.dk": "selectable",
+"affaldonline.dk": "selectable",
+"afvalkalender.alphenaandenrijn.nl": "selectable",
+"afvalkalender.borsele.nl": "selectable",
+"afvalkalender.cranendonck.nl": "selectable",
+"afvalkalender.dar.nl": "selectable",
+"afvalkalender.gemeenteberkelland.nl": "selectable",
+"afvalkalender.goes.nl": "selectable",
+"afvalkalender.peelenmaas.nl": "selectable",
+"afvalkalender.purmerend.nl": "selectable",
+"afvalkalender.schouwen-duiveland.nl": "selectable",
+"afvalkalender.sliedrecht.nl": "selectable",
+"afvalkalender.sudwestfryslan.nl": "selectable",
+"afvalkalender.venray.nl": "selectable",
+"afvalkalender.voorschoten.nl": "selectable",
+"afvalkalender.waalre.nl": "selectable",
+"afvalstoffendienst.nl": "selectable",
+"afvalwijzer.lingewaard.nl": "selectable",
+"afvalwijzer.middelburgvlissingen.nl": "selectable",
+"afvalwijzer.spaarnelanden.nl": "selectable",
+"ahe.de": "selectable",
+"ahkweb.heidekreis.de": "selectable",
+"ahkwebapi.heidekreis.de": "selectable",
+"aht1gh-api.sqronline.de": "selectable",
+"aik.ilm-kreis.de": "selectable",
+"alba-bs.de": "selectable",
+"allensbach.muellmann-app.de": "selectable",
+"alp-lup.de": "selectable",
+"altmarkkreis-salzwedel.abfall-app.net": "selectable",
+"amberg.de": "selectable",
+"ambervalley.gov.uk": "selectable",
+"antrimandnewtownabbey.gov.uk": "selectable",
+"anwendungen.bielefeld.de": "selectable",
+"api-2.tewkesbury.gov.uk": "selectable",
+"api-adresse.data.gouv.fr": "selectable",
+"api-city.recyclecoach.com": "selectable",
+"api-enttermine.heinz-entsorgung.net": "selectable",
+"api-prd.havering.gov.uk": "selectable",
+"api-universal.appbolaget.se": "selectable",
+"api.abfall.io": "selectable",
+"api.asm.easyeco.prod.emberware.it": "selectable",
+"api.bathnes.gov.uk": "selectable",
+"api.blackpool.gov.uk": "selectable",
+"api.cardiff.gov.uk": "selectable",
+"api.citiesapps.com": "selectable",
+"api.ecoszczecin.pl": "selectable",
+"api.eu.recollect.net": "selectable",
+"api.fostplus.be": "selectable",
+"api.geocode.earth": "selectable",
+"api.golemio.cz": "selectable",
+"api.heilbronn.de": "selectable",
+"api.impersonate.pro": "selectable",
+"api.kiedyodpady.pl": "selectable",
+"api.lacity.org": "selectable",
+"api.medway.gov.uk": "selectable",
+"api.my.armadale.wa.gov.au": "selectable",
+"api.northnorthants.gov.uk": "selectable",
+"api.omrinafvalapp.nl": "selectable",
+"api.phila.gov": "selectable",
+"api.publidata.ca": "selectable",
+"api.publidata.io": "selectable",
+"api.reading.gov.uk": "selectable",
+"api.sherbrooke.ca": "selectable",
+"api.sivom.com": "selectable",
+"api.skycms.com.pl": "selectable",
+"api.southglos.gov.uk": "selectable",
+"api.sundsvall.se": "selectable",
+"api.v2.citiesapps.com": "selectable",
+"api.westnorthants.digital": "selectable",
+"api.whatbinday.com": "selectable",
+"api.ww-api.com": "selectable",
+"api2.hcc.govt.nz": "selectable",
+"app.abfallplus.de": "selectable",
+"app.greyhound.ie": "selectable",
+"app.ipswich.gov.uk": "selectable",
+"app.jolioo.com": "selectable",
+"app.muellapp.com": "selectable",
+"app.my-waste.mobi": "selectable",
+"app.newark-sherwooddc.gov.uk": "selectable",
+"app.sesaeste.it": "selectable",
+"app.uddevallaenergi.se": "selectable",
+"apps.castlepoint.gov.uk": "selectable",
+"apps.ci.minneapolis.mn.us": "selectable",
+"apps.cloud9apps.com": "selectable",
+"apps.cloud9technologies.com": "selectable",
+"apps.mosman.nsw.gov.au": "selectable",
+"apps.thehills.nsw.gov.au": "selectable",
+"apps.wigan.gov.uk": "selectable",
+"araccolta.it": "selectable",
+"arcgis.fredrikstad.kommune.no": "selectable",
+"ardsandnorthdown.gov.uk": "selectable",
+"ardsandnorthdownbincalendar.azurewebsites.net": "selectable",
+"area.southnorfolkandbroadland.gov.uk": "selectable",
+"arhiv.snaga-mb.si": "selectable",
+"asc.hausmuell.info": "selectable",
+"ashfield.waste-info.com.au": "selectable",
+"ashford.gov.uk": "selectable",
+"asiakasnetti.kiertokapula.fi": "selectable",
+"athos-onlinedienste.rv.de": "selectable",
+"athos.awn-online.de": "selectable",
+"athosweb.team-orange.info": "selectable",
+"attendorn.abfuhrtermine.info": "selectable",
+"authwebservice.cardiff.gov.uk": "selectable",
+"avfallskaraborg.se": "selectable",
+"avfallsor.no": "selectable",
+"awa.abfuhrtermine.at": "selectable",
+"awb.grafschaft-bentheim.de": "selectable",
+"awb.kreis-bad-duerkheim.de": "selectable",
+"awg-wuppertal.de": "selectable",
+"awido.cubefour.de": "selectable",
+"aws-shg.de": "selectable",
+"awv-ot.de": "selectable",
+"babergh.gov.uk": "selectable",
+"backend.stadtreinigung.hamburg": "selectable",
+"bad-blumau-gemeinde.at": "selectable",
+"baden.umweltverbaende.at": "selectable",
+"baernbach.gv.at": "selectable",
+"ballarat.waste-info.com.au": "selectable",
+"barnsley.gov.uk": "selectable",
+"basildon.gov.uk": "selectable",
+"basildonportal.azurewebsites.net": "selectable",
+"basingstoke.gov.uk": "selectable",
+"bathnes.gov.uk": "selectable",
+"baumgartenberg.at": "selectable",
+"baw-baw.waste-info.com.au": "selectable",
+"bayside.vic.gov.au": "selectable",
+"bayswater.spatial.t1cloud.com": "selectable",
+"bbaz-as-prod-bartecapi.azurewebsites.net": "selectable",
+"bcpportal.bcpcouncil.gov.uk": "selectable",
+"bcprdapidyna002.azure-api.net": "selectable",
+"bedford.gov.uk": "selectable",
+"beg-bhv.de": "selectable",
+"bega.waste-info.com.au": "selectable",
+"benalla.waste-info.com.au": "selectable",
+"berlin-recycling.de": "selectable",
+"berlin.alba.info": "selectable",
+"bernentsorgung.glue.ch": "selectable",
+"beta.smetar.si": "selectable",
+"bexley.gov.uk": "selectable",
+"biedenkopfmzv.buergerportal.digital": "selectable",
+"bielefeld.de": "selectable",
+"biffaleicester.co.uk": "selectable",
+"bincollection.newham.gov.uk": "selectable",
+"bincollection.northumberland.gov.uk": "selectable",
+"bincollections.bromsgrove.gov.uk": "selectable",
+"bincollections.redditchbc.gov.uk": "selectable",
+"bindayfinder.azurewebsites.net": "selectable",
+"bindayfinder.moray.gov.uk": "selectable",
+"bins.azurewebsites.net": "selectable",
+"bins.highpeak.gov.uk": "selectable",
+"bins.shropshire.gov.uk": "selectable",
+"bins.staffsmoorlands.gov.uk": "selectable",
+"bins.uttlesford.gov.uk": "selectable",
+"bip.gminazgierz.pl": "selectable",
+"bir.no": "selectable",
+"birmingham.gov.uk": "selectable",
+"blackburn.gov.uk": "selectable",
+"blackpool.gov.uk": "selectable",
+"blauetonne.stkn.org": "selectable",
+"blupassionsystem.de": "selectable",
+"bmcc.waste-info.com.au": "selectable",
+"bnr-wrp.whitespacews.com": "selectable",
+"bochnia-gmina.pl": "selectable",
+"boden.se": "selectable",
+"bodman.muellmann-app.de": "selectable",
+"boeblingen.abfall-app.net": "selectable",
+"boerde.hausmuell.info": "selectable",
+"bogenschuetz-entsorgung.de": "selectable",
+"bok.koma.pl": "selectable",
+"bolton.form.uk.empro.verintcloudservices.com": "selectable",
+"bradford.gov.uk": "selectable",
+"bridgendportal.azurewebsites.net": "selectable",
+"brisbane.waste-info.com.au": "selectable",
+"bristol.gov.uk": "selectable",
+"bristolcouncil.powerappsportals.com": "selectable",
+"bromley.gov.uk": "selectable",
+"bromsgrove.gov.uk": "selectable",
+"brossard.ca": "selectable",
+"bsr.de": "selectable",
+"buerger-app-klevestadt.azurewebsites.net": "selectable",
+"buerger-portal-albdonaukreisabfallwirtschaft.azurewebsites.net": "selectable",
+"buerger-portal-bedburg.azurewebsites.net": "selectable",
+"buerger-portal-cochemzell.azurewebsites.net": "selectable",
+"buerger-portal-klevestadt.azurewebsites.net": "selectable",
+"buerger-portal-voelklingen.azurewebsites.net": "selectable",
+"buergerportal.awl-neuss.de": "selectable",
+"burgschleinitz-kuehnring.at": "selectable",
+"burnley.gov.uk": "selectable",
+"burwood-waste.waste-info.com.au": "selectable",
+"bury.gov.uk": "selectable",
+"c-trace.de": "selectable suffix",
+"ca-web.apigw.recyclecoach.com": "selectable",
+"cag.walsall.gov.uk": "selectable",
+"cal.vmab.se": "selectable",
+"calendar.google.com": "selectable",
+"calendar.recyclecoach.com": "selectable",
+"calendrier.rmrlac.qc.ca": "selectable",
+"cambridge.gov.uk": "selectable",
+"campbelltown.waste-info.com.au": "selectable",
+"canada-bay.waste-info.com.au": "selectable",
+"canterbury.gov.uk": "selectable",
+"cardiff.gov.uk": "selectable",
+"carletonplace.ca": "selectable",
+"ccc-data-citizen-api-v1-prod.au-s1.cloudhub.io": "selectable",
+"ccc.govt.nz": "selectable",
+"ccdc.opendata.onl": "selectable",
+"cdn.boroondara.vic.gov.au": "selectable",
+"cemfacile.cemambiente.it": "selectable",
+"challenges.cloudflare.com": "selectable",
+"cheltenham-host01.oncreate.app": "selectable",
+"cheshireeast.gov.uk": "selectable",
+"chichester.gov.uk": "selectable",
+"chiemgau-recycling.de": "selectable",
+"chiltern.gov.uk": "selectable",
+"cidiu.it": "selectable",
+"citiesapps.com": "selectable",
+"cityofjacksonville.custhelp.com": "selectable",
+"clarence.waste-info.com.au": "selectable",
+"cloud.municipiumapp.it": "selectable",
+"cmcitymedia.de": "selectable",
+"cms.northnorthants.gov.uk": "selectable",
+"codespeak.net": "selectable",
+"coffs-coast.waste-info.com.au": "selectable",
+"colchester.gov.uk": "selectable",
+"collectes-repentigny.coudmain.ca": "selectable",
+"collections-midandeastantrim.azurewebsites.net": "selectable",
+"collections-midulster.azurewebsites.net": "selectable",
+"collections-southnorfolk.azurewebsites.net": "selectable",
+"collections.dover.gov.uk": "selectable",
+"community.cotswold.gov.uk": "selectable",
+"community.fdean.gov.uk": "selectable",
+"community.newcastle.gov.uk": "selectable",
+"community.westoxon.gov.uk": "selectable",
+"comune.digital": "selectable suffix",
+"connect.pozi.com": "selectable",
+"contact.lincoln.gov.uk": "selectable",
+"contarina.it": "selectable",
+"copp.spatial.t1cloud.com": "selectable",
+"cornwall.gov.uk": "selectable",
+"corp-geo.mapshare.vic.gov.au": "selectable",
+"corrdevstorage.blob.core.windows.net": "selectable",
+"cos-bin-collection-widget.netlify.app": "selectable",
+"cosp.spatial.t1cloud.com": "selectable",
+"council.lithgow.com": "selectable",
+"cowra.waste-info.com.au": "selectable",
+"crawley.gov.uk": "selectable",
+"croydon.gov.uk": "selectable",
+"cumberland.gov.uk": "selectable",
+"cumberland.waste-info.com.au": "selectable",
+"cyclusnv.nl": "selectable",
+"dac.telford.gov.uk": "selectable",
+"darlington.gov.uk": "selectable",
+"darmstadt.de": "selectable",
+"dartford.gov.uk": "selectable",
+"dashboard.sicaapp.lu": "selectable",
+"data.angers.fr": "selectable",
+"data.ballarat.vic.gov.au": "selectable",
+"data.brisbane.qld.gov.au": "selectable",
+"data.bs.ch": "selectable",
+"data.calgary.ca": "selectable",
+"data.grandbesancon.fr": "selectable",
+"data.grandlyon.com": "selectable",
+"data.hawkesbury.nsw.gov.au": "selectable",
+"data.liverpool.nsw.gov.au": "selectable",
+"data.melbourne.vic.gov.au": "selectable",
+"data.montpellier3m.fr": "selectable",
+"data.mulhouse-alsace.fr": "selectable",
+"data.nantesmetropole.fr": "selectable",
+"data.napier.govt.nz": "selectable",
+"data.okc.gov": "selectable",
+"data.public.lu": "selectable",
+"data.rd4.nl": "selectable",
+"data.toulouse-metropole.fr": "selectable",
+"data.umweltprofis.at": "selectable",
+"datasets.grandbesancon.fr": "selectable",
+"daten.zkri.ch": "selectable",
+"de.albagroup.app": "selectable",
+"dechantskirchen.gv.at": "selectable",
+"dechets.lecotentin.fr": "selectable",
+"dechets.valcobreizh.fr": "selectable",
+"deponia.hu": "selectable",
+"derby.gov.uk": "selectable",
+"differenziata.junker.app": "selectable",
+"differenziata.junkerapp.it": "selectable",
+"differenziati.siunet.it": "selectable",
+"digital.flintshire.gov.uk": "selectable",
+"digital.solihull.gov.uk": "selectable",
+"diogel.gwynedd.llyw.cymru": "selectable",
+"domesticmobileserviceapi.azurewebsites.net": "selectable",
+"doncaster-wasterecycling.oncreate.app": "selectable",
+"doncaster.gov.uk": "selectable",
+"donnees.montreal.ca": "selectable",
+"download.data.grandlyon.com": "selectable",
+"drolshagen.abfuhrtermine.info": "selectable",
+"dsnypublic.nyc.gov": "selectable",
+"dudley.gov.uk": "selectable",
+"durham.gov.uk": "selectable",
+"e.prodnik.si": "selectable",
+"ead.darmstadt.de": "selectable",
+"east-northamptonshire.gov.uk": "selectable",
+"eastcambs-self.achieveservice.com": "selectable",
+"eastdevon.gov.uk": "selectable",
+"eastdunbarton.gov.uk": "selectable",
+"eastherts-self.achieveservice.com": "selectable",
+"eastleigh.gov.uk": "selectable",
+"eastrenfrewshire.gov.uk": "selectable",
+"eastriding.gov.uk": "selectable",
+"eaw.wastebox.gemos-management.de": "selectable",
+"eb-mainz.de": "selectable",
+"ebbweb.stadt.bamberg.de": "selectable",
+"eberau.riskommunal.net": "selectable",
+"ecoapp.ecoservice.lt": "selectable",
+"ecoharmonogram.pl": "selectable",
+"ecoservice.lt": "selectable",
+"ecoszczecin.pl": "selectable",
+"ecouncil.portenf.sa.gov.au": "selectable",
+"edlitz.at": "selectable",
+"edpfuture.gotland.se": "selectable",
+"edpfuture.remondis.se": "selectable",
+"edpfuture.ssam.se": "selectable",
+"edpmobile.boden.se": "selectable",
+"edpmypage.roslagsvatten.se": "selectable",
+"edpwebb.ljungby.se": "selectable",
+"ekosystem.wroc.pl": "selectable",
+"el2.hastings.gov.uk": "selectable",
+"eldri.kopavogur.is": "selectable",
+"elmbridge-self.achieveservice.com": "selectable",
+"en.powys.gov.uk": "selectable",
+"entsorgung-sad.de": "selectable",
+"entsorgungstermine.jena.de": "selectable",
+"environmentfirst.co.uk": "selectable",
+"environnement.clissonsevremaine.fr": "selectable",
+"environz-api.azurewebsites.net": "selectable",
+"eppingforestdc-self.achieveservice.com": "selectable",
+"esch.lu": "selectable",
+"eservice431601.lund.se": "selectable",
+"espace.pointe-claire.ca": "selectable",
+"estates7.warwickdc.gov.uk": "selectable",
+"europe-west3-burgerportaal-production.cloudfunctions.net": "selectable",
+"exeter.gov.uk": "selectable",
+"extdienste01.koblenz.de": "selectable",
+"fanoe.dk": "selectable",
+"fccenvironment.co.uk": "selectable",
+"fcrc.spatial.t1cloud.com": "selectable",
+"feistritz-bleiburg.gv.at": "selectable",
+"fermanaghomagh.isl-fusion.com": "selectable",
+"fev.se": "selectable",
+"fife.form.uk.empro.verintcloudservices.com": "selectable",
+"finnentrop.abfuhrtermine.info": "selectable",
+"firebasestorage.googleapis.com": "selectable",
+"fixmystreet.merton.gov.uk": "selectable",
+"fleurieuregionalwasteauthority.com.au": "selectable",
+"flintshire.gov.uk": "selectable",
+"forbes.waste-info.com.au": "selectable",
+"forms.cherwell.gov.uk": "selectable",
+"forms.chorleysouthribble.gov.uk": "selectable",
+"forms.n-somerset.gov.uk": "selectable",
+"forms.newforest.gov.uk": "selectable",
+"forms.north-norfolk.gov.uk": "selectable",
+"forms.rbwm.gov.uk": "selectable",
+"forms.southandvale.gov.uk": "selectable",
+"forms.wyreforestdc.gov.uk": "selectable",
+"fosen.renovasjonsportal.no": "selectable",
+"fosenrenovasjon.no": "selectable",
+"fpservice.bmsystem.se": "selectable",
+"frankfurtplus.de": "selectable",
+"frankston.gov.au": "selectable",
+"frantschach.gv.at": "selectable",
+"frastanz.at": "selectable",
+"fresach.gv.at": "selectable",
+"friesach.gv.at": "selectable",
+"fritekstsok.api.norkart.no": "selectable",
+"frontend.montri.fr": "selectable",
+"future.danderyd.se": "selectable",
+"future.lycksele.se": "selectable",
+"future.molndal.se": "selectable",
+"futureweb.lidkoping.se": "selectable",
+"futureweb.nvoa.se": "selectable",
+"futureweb.orebro.se": "selectable",
+"futureweb.stenungsund.se": "selectable",
+"futureweb.uppsalavatten.se": "selectable",
+"gablitz.at": "selectable",
+"gaenserndorf.umweltverbaende.at": "selectable",
+"gailingen.muellmann-app.de": "selectable",
+"garbage.datenplattform.heidelberg.de": "selectable",
+"gardenbags.co.nz": "selectable",
+"gastrikeatervinnare.se": "selectable",
+"gateshead.gov.uk": "selectable",
+"gateway.sisms.pl": "selectable",
+"gda.gv.at": "selectable",
+"geistthal-soedingberg.at": "selectable",
+"gemeente.groningen.nl": "selectable",
+"gemeinde-apetlon.at": "selectable",
+"gemeinde-greinbach.at": "selectable",
+"gemeinde-poggersdorf.at": "selectable",
+"gemeinde.loipersdorf.at": "selectable",
+"gemeinde.ober-grafendorf.gv.at": "selectable",
+"gemeinde.stegersbach.at": "selectable",
+"geminfo.app": "selectable",
+"geo.gpsea.fr": "selectable",
+"geoapi.dorsetcouncil.gov.uk": "selectable",
+"geocode.arcgis.com": "selectable",
+"geohub-mundaring.hub.arcgis.com": "selectable",
+"geojson.io": "selectable",
+"geoserver.nottinghamcity.gov.uk": "selectable",
+"geoserver.ssc.nsw.gov.au": "selectable",
+"geovest.bluemilk.dev": "selectable",
+"geoweb.shawinigan.ca": "selectable",
+"getitdone.sandiego.gov": "selectable",
+"gis.bayside.vic.gov.au": "selectable",
+"gis.charleston-sc.gov": "selectable",
+"gis.cityofchesapeake.net": "selectable",
+"gis.hudiksvall.se": "selectable",
+"gis.komunala-kranj.si": "selectable",
+"gis.rdc.govt.nz": "selectable",
+"gis.sanantonio.gov": "selectable",
+"gis.selwyn.govt.nz": "selectable",
+"gis.stalbans.gov.uk": "selectable",
+"gis1.cockburn.wa.gov.au": "selectable",
+"gis1.fuquay-varina.org": "selectable",
+"gisent.princegeorgescountymd.gov": "selectable",
+"gissearchwebapiproxy.npdcapps.co.nz": "selectable",
+"gleisdorf.at": "selectable",
+"glor.no": "selectable",
+"gloucester-self.achieveservice.com": "selectable",
+"gminazgierz.pl": "selectable",
+"gmrmatawinie.org": "selectable",
+"gmuend.umweltverbaende.at": "selectable",
+"gotland.se": "selectable",
+"grafendorf.at": "selectable",
+"grafenstein.gv.at": "selectable",
+"grafikai.svara.lt": "selectable",
+"gratwein-strassengel.gv.at": "selectable",
+"greatercambridgewaste.org": "selectable",
+"greatershepparton.com.au": "selectable",
+"greyhound.ie": "selectable",
+"guelph.ca": "selectable",
+"guildford.gov.uk": "selectable",
+"gullspang.avfallsapp.se": "selectable",
+"gwydir.waste-info.com.au": "selectable",
+"gyhg.bluespot.hu": "selectable",
+"gympie.waste-info.com.au": "selectable",
+"hackney-waste-pages.azurewebsites.net": "selectable",
+"handlersp.talgov.com": "selectable",
+"harborough.fccenvironment.co.uk": "selectable",
+"harborough.gov.uk": "selectable",
+"harmonogram.ichisystem.eu": "selectable",
+"harmonogram.mpo.krakow.pl": "selectable",
+"hassleholmmiljo.se": "selectable",
+"hausmannstaetten.gv.at": "selectable",
+"hausmuell.info": "selectable suffix",
+"heilbronn.de": "selectable",
+"heimatinfo-api-platform.azurewebsites.net": "selectable",
+"herefordshire.gov.uk": "selectable",
+"highland-self.achieveservice.com": "selectable",
+"hilchenbach.de": "selectable",
+"him.as": "selectable",
+"hochfelden.ch": "selectable",
+"hohenfels.muellmann-app.de": "selectable",
+"hollabrunn.umweltverbaende.at": "selectable",
+"hooveralabama.gov": "selectable",
+"horn.gv.at": "selectable",
+"horn.umweltverbaende.at": "selectable",
+"hornsby.nsw.gov.au": "selectable",
+"hounslow.gov.uk": "selectable",
+"hrcc.waste-info.com.au": "selectable",
+"hrr.com.au": "selectable",
+"huettenberg.at": "selectable",
+"huisvuilkalender.denhaag.nl": "selectable",
+"hull.gov.uk": "selectable",
+"hume.vic.gov.au": "selectable",
+"hws-halle.de": "selectable",
+"identitytoolkit.googleapis.com": "selectable",
+"ikb.at": "selectable",
+"ilforms.wiltshire.gov.uk": "selectable",
+"ilrifiutologo.it": "selectable",
+"imactivate.com": "selectable",
+"impactapps.com.au": "selectable",
+"info-collectes.ca": "selectable",
+"info.ambervalley.gov.uk": "selectable",
+"info.sammelkalender.ch": "selectable",
+"info.zke-sb.de": "selectable",
+"informacoeseservicos.lisboa.pt": "selectable",
+"infos-dechets.gpseo.fr": "selectable",
+"innherredrenovasjon.no": "selectable",
+"insert-infotech.de": "selectable",
+"insert-it.de": "selectable",
+"integration.aberdeencity.gov.uk": "selectable",
+"integration.maitland.nsw.gov.au": "selectable",
+"inzamelkalender.gad.nl": "selectable",
+"inzamelkalender.hvcgroep.nl": "selectable",
+"inzamelwijzer.prezero.nl": "selectable",
+"iris-salten.no": "selectable",
+"ismaning.de": "selectable",
+"isontinambiente.it": "selectable",
+"itouchvision.app": "selectable",
+"iweb.itouchvision.com": "selectable",
+"jumomind.com": "selectable suffix",
+"junker.app": "selectable",
+"kalamunda.spatial.t1cloud.com": "selectable",
+"kalender.beg-logistics.de": "selectable",
+"kalender.fyrfackronneby.se": "selectable",
+"kalender.kwu-entsorgung.de": "selectable",
+"kalender.renovasjonsportal.no": "selectable",
+"kalundborg.dk": "selectable",
+"kalundborg.infovision.dk": "selectable",
+"kalundborgivapi.infovision.dk": "selectable",
+"karlsruhe.de": "selectable suffix",
+"karlsruhe.muellmann-app.de": "selectable",
+"kartalodzianina.pl": "selectable",
+"kartor.timra.se": "selectable",
+"kaw-mainz-bingen.de": "selectable",
+"kaw.hameln-pyrmont.de": "selectable",
+"kaw.landkreis-guenzburg.de": "selectable",
+"kell-gmbh.de": "selectable",
+"kerbside.fairfieldcity.nsw.gov.au": "selectable",
+"kerbsidecollective.co.nz": "selectable",
+"kiama.nsw.gov.au": "selectable",
+"kiedyodpady.pl": "selectable suffix",
+"kiedysmieci.info": "selectable",
+"kiedywywoz.pl": "selectable",
+"klingenbach.at": "selectable",
+"knowsleytransaction.mendixcloud.com": "selectable",
+"koeniz.citymobile.ch": "selectable",
+"koetschach-mauthen.gv.at": "selectable",
+"kolding.dk": "selectable",
+"kolding.infovision.dk": "selectable",
+"koldingivapi.infovision.dk": "selectable",
+"kom-lub.com.pl": "selectable",
+"koma.pl": "selectable",
+"komteksky.norkart.no": "selectable",
+"konstanz.muellmann-app.de": "selectable",
+"korneuburg.umweltverbaende.at": "selectable",
+"kornik.kiedyodpady.pl": "selectable",
+"kositeast.sk": "selectable",
+"kositwest.sk": "selectable",
+"krems.umweltverbaende.at": "selectable",
+"kretsloppsydost.se": "selectable",
+"kreuztal.abfuhrtermine.info": "selectable",
+"krwaf-abfallapp.regioit.de": "selectable",
+"ks-boerde.de": "selectable",
+"ku-ring-gai.waste-info.com.au": "selectable",
+"kund.tekniskaverkenikiruna.se": "selectable",
+"kundapi.affarsverken.se": "selectable",
+"kundenportal.berlin-recycling.de": "selectable",
+"kundportal.borasem.se": "selectable",
+"kundportal.kretsloppsydost.se": "selectable",
+"kwinana.spatial.t1cloud.com": "selectable",
+"laa.umweltverbaende.at": "selectable",
+"lancaster.gov.uk": "selectable",
+"landkreis-as.de": "selectable",
+"landkreis-helmstedt.de": "selectable",
+"landkreis-holzminden.abfall-app.net": "selectable",
+"landkreis-rottweil.de": "selectable",
+"landkreis-stendal.abfall-app.net": "selectable",
+"lazne.bohdanec.cz": "selectable",
+"lcc-wrp.whitespacews.com": "selectable",
+"leerungen.ubzzw.com": "selectable",
+"leichhardt.waste-info.com.au": "selectable",
+"lennestadt.abfuhrtermine.info": "selectable",
+"lewes-eastbourne.gov.uk": "selectable",
+"lewisham.gov.uk": "selectable",
+"lichfielddc.gov.uk": "selectable",
+"lidkoping.se": "selectable",
+"lilienfeld.umweltverbaende.at": "selectable",
+"limburg.net": "selectable",
+"lisburn.isl-fusion.com": "selectable",
+"lisburncastlereagh.gov.uk": "selectable",
+"lithgow.waste-info.com.au": "selectable",
+"liverpool.gov.uk": "selectable",
+"livingstone.waste-info.com.au": "selectable",
+"ljungby.se": "selectable",
+"lk-awr.de": "selectable",
+"lkv.landkreis-verden.de": "selectable",
+"lobbe.app": "selectable",
+"localcities.ch": "selectable",
+"london.ca": "selectable",
+"longueuil.quebec": "selectable",
+"lra-aic-fdb.de": "selectable",
+"luechow-dannenberg.abfall-app.net": "selectable",
+"lumire.se": "selectable",
+"lurnfeld.gv.at": "selectable",
+"lws-c16afd.webflow.io": "selectable",
+"m.abfuhrtermine.at": "selectable",
+"m.northlincs.gov.uk": "selectable",
+"m.winterthur.ch": "selectable",
+"mags.de": "selectable",
+"maidstone.gov.uk": "selectable",
+"maldon.suez.co.uk": "selectable",
+"mamirolle.info": "selectable",
+"manchester.form.uk.empro.verintcloudservices.com": "selectable",
+"manchester.portal.uk.empro.verintcloudservices.com": "selectable",
+"mansfield.gov.uk": "selectable",
+"map.geo.bs.ch": "selectable",
+"map.toronto.ca": "selectable",
+"map.whitehorse.vic.gov.au": "selectable",
+"mapd.kcmo.org": "selectable",
+"mapping.manningham.vic.gov.au": "selectable",
+"maps.alexandriava.gov": "selectable",
+"maps.bathurst.nsw.gov.au": "selectable",
+"maps.cityofrochester.gov": "selectable",
+"maps.easthants.gov.uk": "selectable",
+"maps.greaterdandenong.com": "selectable",
+"maps.inverclyde.gov.uk": "selectable",
+"maps.mandurah.wa.gov.au": "selectable",
+"maps.monmouthshire.gov.uk": "selectable",
+"maps.planogis.org": "selectable",
+"maps.poriruacity.govt.nz": "selectable",
+"maps.rockingham.wa.gov.au": "selectable",
+"maps.southderbyshire.gov.uk": "selectable",
+"maps.taupodc.govt.nz": "selectable",
+"maps.westsuffolk.gov.uk": "selectable",
+"margueritedyouville.ca": "selectable",
+"maribyrnong.waste-info.com.au": "selectable",
+"marrickville.waste-info.com.au": "selectable",
+"marysvillewa.gov": "selectable",
+"mdt-proxy.movar.no": "selectable",
+"meerlanden.nl": "selectable",
+"melk.umweltverbaende.at": "selectable",
+"melville.spatial.t1cloud.com": "selectable",
+"memotri.agglo-pau.fr": "selectable",
+"mesto-rudna.cz": "selectable",
+"mhdd.grandnancy.eu": "selectable",
+"microapps.bundaberg.qld.gov.au": "selectable",
+"middelfart.dk": "selectable",
+"mijn.circulus.nl": "selectable",
+"mijnblink.nl": "selectable",
+"mils-tirol.at": "selectable",
+"milton-keynes.gov.uk": "selectable",
+"minasidor-va-avfall.kungalv.se": "selectable",
+"minasidor.gastrikeatervinnare.se": "selectable",
+"minasidor.juneavfall.se": "selectable",
+"minasidor.lsr.nu": "selectable",
+"minasidor.okrab.se": "selectable",
+"minasidor.vivab.info": "selectable",
+"minside.renodjurs.dk": "selectable",
+"mirabel.ca": "selectable",
+"mistelbach.umweltverbaende.at": "selectable",
+"mit.odenserenovation.dk": "selectable",
+"mitownsville.service-now.com": "selectable",
+"mkw-grossefehn.de": "selectable",
+"mobil.abfallwirtschaft-heidenheim.de": "selectable",
+"moedling.umweltverbaende.at": "selectable",
+"moerbisch.gv.at": "selectable",
+"mohubudapest.hu": "selectable",
+"moira.waste-info.com.au": "selectable",
+"moje-odpady.pl": "selectable",
+"molndal.se": "selectable",
+"montecospa.it": "selectable",
+"montreal.ca": "selectable",
+"montri.fr": "selectable",
+"moos.muellmann-app.de": "selectable",
+"mopage.ch": "selectable",
+"moray.gov.uk": "selectable",
+"moree.waste-info.com.au": "selectable",
+"mosman.nsw.gov.au": "selectable",
+"motala.avfallsapp.se": "selectable",
+"movar.no": "selectable",
+"mrcjoliette.qc.ca": "selectable",
+"muehlhausen.muellmann-app.de": "selectable",
+"muehlingen.muellmann-app.de": "selectable",
+"muellapp.com": "selectable",
+"muellkalender.sector27.de": "selectable",
+"muellmann-app.de": "selectable",
+"muellmann.gering.dev": "selectable",
+"municipal-live.whitespacews.com": "selectable suffix",
+"murrindindi.waste-info.com.au": "selectable",
+"mviv2.mirabel.ca": "selectable",
+"my.armadale.wa.gov.au": "selectable",
+"my.blaby.gov.uk": "selectable",
+"my.charnwood.gov.uk": "selectable",
+"my.cheshirewestandchester.gov.uk": "selectable",
+"my.crawley.gov.uk": "selectable",
+"my.dudley.gov.uk": "selectable",
+"my.eastsuffolk.gov.uk": "selectable",
+"my.guildford.gov.uk": "selectable",
+"my.hounslow.gov.uk": "selectable",
+"my.kirklees.gov.uk": "selectable",
+"my.maidstone.gov.uk": "selectable",
+"my.melton.gov.uk": "selectable",
+"my.middevon.gov.uk": "selectable",
+"my.midlothian.gov.uk": "selectable",
+"my.mundaring.wa.gov.au": "selectable",
+"my.nwleics.gov.uk": "selectable",
+"my.oadby-wigston.gov.uk": "selectable",
+"my.pkc.gov.uk": "selectable",
+"my.portsmouth.gov.uk": "selectable",
+"my.rbwm.gov.uk": "selectable",
+"my.redbridge.gov.uk": "selectable",
+"my.reigate-banstead.gov.uk": "selectable",
+"my.sandwell.gov.uk": "selectable",
+"myaccount.chesterfield.gov.uk": "selectable",
+"myaccount.coventry.gov.uk": "selectable",
+"myaccount.great-yarmouth.gov.uk": "selectable",
+"myaccount.stockport.gov.uk": "selectable",
+"myaccount.wrexham.gov.uk": "selectable",
+"myangus.angus.gov.uk": "selectable",
+"mybasildon.powerappsportals.com": "selectable",
+"mycouncil.milton-keynes.gov.uk": "selectable",
+"myforms.barnet.gov.uk": "selectable",
+"myjax.custhelp.com": "selectable",
+"myneighbourhood.merton.gov.uk": "selectable",
+"myproperty.molevalley.gov.uk": "selectable",
+"mytwbc.tunbridgewells.gov.uk": "selectable",
+"myutilities.seattle.gov": "selectable",
+"myutility.winnipeg.ca": "selectable",
+"myvale.valeofglamorgan.gov.uk": "selectable",
+"mzv-biedenkopf.de": "selectable",
+"n-kesteven.org.uk": "selectable",
+"n-somerset.gov.uk": "selectable",
+"n6ljrw455m.execute-api.eu-west-2.amazonaws.com": "selectable",
+"nachhaltig.osnabrueck.de": "selectable",
+"narab.se": "selectable",
+"nemaffaldsservice.kk.dk": "selectable",
+"net.irenambiente.it": "selectable",
+"neuberg.eu": "selectable",
+"new-llpg-app.azurewebsites.net": "selectable",
+"new-sictomlons.letri.com": "selectable",
+"new.newcastle.gov.uk": "selectable",
+"nodra.avfallsapp.se": "selectable",
+"nodra.se": "selectable",
+"nominatim.openstreetmap.org": "optional",
+"norkartrenovasjon.azurewebsites.net": "selectable",
+"northlanarkshire.gov.uk": "selectable",
+"northyorks.gov.uk": "selectable",
+"nottinghamcity.gov.uk": "selectable",
+"nsr.se": "selectable",
+"nu.neu-ulm.de": "selectable",
+"nuernberger-land.de": "selectable",
+"nwleics.gov.uk": "selectable",
+"nwrrr.eskspatial.com.au": "selectable",
+"ocarcims.ocfl.net": "selectable",
+"odenserenovation.dk": "selectable",
+"odvoz-odpadu.eu": "selectable",
+"offalkalinder.nl": "selectable",
+"okc.schizo.dev": "selectable",
+"okrab.se": "selectable",
+"oldham.gov.uk": "selectable",
+"olo-strapi-meilisearch.bratislava.sk": "selectable",
+"olo-strapi.bratislava.sk": "selectable",
+"olpe.abfuhrtermine.info": "selectable",
+"oma.mustankorkea.fi": "selectable",
+"oma.rosknroll.fi": "selectable",
+"online.aberdeenshire.gov.uk": "selectable",
+"online.belfastcity.gov.uk": "selectable",
+"online.cheshireeast.gov.uk": "selectable",
+"online.hartlepool.gov.uk": "selectable",
+"onlineforms.bradford.gov.uk": "selectable",
+"onlineservices.abfallwirtschaft-pforzheim.de": "selectable",
+"onlineservices.glasgow.gov.uk": "selectable",
+"open-okc.hub.arcgis.com": "selectable",
+"opendata.bordeaux-metropole.fr": "selectable",
+"opendata.ccc.govt.nz": "selectable",
+"opendata.citywindsor.ca": "selectable",
+"opendata.hauts-de-seine.fr": "selectable",
+"opus4.co.uk": "selectable",
+"orsingen.muellmann-app.de": "selectable",
+"orust.se": "selectable",
+"oxford.gov.uk": "selectable",
+"ozoostrava.cz": "selectable",
+"pabianice.kiedyodpady.pl": "selectable",
+"peggau.at": "selectable",
+"penrith.waste-info.com.au": "selectable",
+"pernegg.at": "selectable",
+"peterborough.gov.uk": "selectable",
+"pgh.st": "selectable",
+"play.google.com": "web",
+"plymouth-self.achieveservice.com": "selectable",
+"pmhc.waste-info.com.au": "selectable",
+"poriruacity.govt.nz": "selectable",
+"port-stephens.waste-info.com.au": "selectable",
+"portail.coteau-du-lac.com": "selectable",
+"portal.awb-emsland.de": "selectable",
+"portal.gfa-lueneburg.de": "selectable",
+"portal.mansfield.gov.uk": "selectable",
+"portal.muellabfuhr-deutschland.de": "selectable",
+"portal.oldham.gov.uk": "selectable",
+"portal.staedteservice.de": "selectable",
+"portal.walthamforest.gov.uk": "selectable",
+"portal.wokingham.gov.uk": "selectable",
+"preston.gov.uk": "selectable",
+"prezero-bielsko.pl": "selectable",
+"prigglitz.at": "selectable",
+"proaktiv.glor.offcenit.no": "selectable",
+"prod.api.awv-ot.de": "selectable",
+"prodnik.si": "selectable",
+"pubapp.northernbeaches.nsw.gov.au": "selectable",
+"public.tameside.gov.uk": "selectable",
+"purl.oclc.org": "selectable",
+"pwa.entsorgung-cham.de": "selectable",
+"qprc.waste-info.com.au": "selectable",
+"radolfzell.muellmann-app.de": "selectable",
+"rambo.se": "selectable",
+"rctcbc.gov.uk": "selectable",
+"rd4.nl": "selectable",
+"reading.gov.uk": "selectable",
+"rebild.dk": "selectable",
+"recollect.a.ssl.fastly.net": "selectable",
+"recycleapp.be": "selectable",
+"recyclecoach.com": "selectable",
+"recyclingandrubbishcollections.camden.gov.uk": "selectable",
+"recyclingservices.brent.gov.uk": "selectable",
+"recyclingservices.bromley.gov.uk": "selectable",
+"redbridge.gov.uk": "selectable",
+"redland.waste-info.com.au": "selectable",
+"refusecalendarapi.denbighshire.gov.uk": "selectable",
+"refusewebservice.westernbaygovt.nz": "selectable",
+"regioentsorgung.de": "selectable",
+"reichenau.gv.at": "selectable",
+"reichenau.muellmann-app.de": "selectable",
+"reigate-banstead.gov.uk": "selectable",
+"reinis.nl": "selectable",
+"relaxng.org": "selectable",
+"renfrewshire.gov.uk": "selectable",
+"renhallningen-kristianstad.se": "selectable",
+"renodjurs.dk": "selectable",
+"renosyd.dk": "selectable",
+"renoweb.dk": "selectable suffix",
+"repentigny.ca": "selectable",
+"report.peterborough.gov.uk": "selectable",
+"reso-gmbh.abfallkalender.services": "selectable",
+"reso-gmbh.de": "selectable",
+"ressourceindsamling.dk": "selectable",
+"rest-api.wm.com": "selectable",
+"rhein-pfalz-kreis.abfall-app.net": "selectable",
+"ritl.ca": "selectable",
+"riviere-beaudette.com": "selectable",
+"rochdale-self.achieveservice.com": "selectable",
+"rockdale.waste-info.com.au": "selectable",
+"rockingham.wa.gov.au": "selectable",
+"roslagsvatten.se": "selectable",
+"rushmoor.gov.uk": "selectable",
+"rwm.nl": "selectable",
+"sab.ssl.metageneric.de": "selectable",
+"samiljo.se": "selectable",
+"sammelkalender.ch": "selectable",
+"santostefanodicamastra.comune.digital": "selectable",
+"satellite.horsham.gov.uk": "selectable",
+"saver.nl": "selectable",
+"scambs.gov.uk": "selectable",
+"scenicrim.qld.gov.au": "selectable",
+"scheibbs.umweltverbaende.at": "selectable",
+"schemas.openxmlformats.org": "selectable",
+"schemas.xmlsoap.org": "selectable",
+"schwechat.umweltverbaende.at": "selectable",
+"scotborders-live-portal.bartecmunicipal.com": "selectable",
+"secure.ashford.gov.uk": "selectable",
+"secure.derby.gov.uk": "selectable",
+"securetoken.googleapis.com": "selectable",
+"selfserve.derbyshiredales.gov.uk": "selectable",
+"selfserve.harlow.gov.uk": "selectable",
+"selfserve.worcester.gov.uk": "selectable",
+"selfservice-torbay.servicebuilder.co.uk": "selectable",
+"selfservice.broxtowe.gov.uk": "selectable",
+"selfservice.mybfc.bracknell-forest.gov.uk": "selectable",
+"selfservice.preston.gov.uk": "selectable",
+"selfservice.rushcliffe.gov.uk": "selectable",
+"selfservice.southkesteven.gov.uk": "selectable",
+"selfservice.wychavon.gov.uk": "selectable",
+"selfserviceapi.waste2x.dk": "selectable",
+"selvbetjening.vestfor.dk": "selectable",
+"sepan-wroclaw.alba.com.pl": "selectable",
+"sepan.remondis.pl": "selectable",
+"ser.spatial.t1cloud.com": "selectable",
+"service-dillingen-saar.fbo.de": "selectable",
+"service.croydon.gov.uk": "selectable",
+"service.folkestone-hythe.gov.uk": "selectable",
+"service.stuttgart.de": "selectable",
+"serviceapi.brimbank.vic.gov.au": "selectable",
+"servicebetrieb.koblenz.de": "selectable",
+"servicelayer3c.azure-api.net": "selectable",
+"services-ap1.arcgis.com": "selectable",
+"services.arcgis.com": "selectable",
+"services.infeo.at": "selectable",
+"services.southwark.gov.uk": "selectable",
+"services.stadtservice-bruehl.de": "selectable",
+"services.vafabmiljo.se": "selectable",
+"services1.arcgis.com": "selectable",
+"services2.arcgis.com": "selectable",
+"services3.arcgis.com": "selectable",
+"services6.arcgis.com": "selectable",
+"services7.arcgis.com": "selectable",
+"services8.arcgis.com": "selectable",
+"services9.arcgis.com": "selectable",
+"servizi.irenambiente.it": "selectable",
+"sesaeste.it": "selectable",
+"sevenoaks-dc-host01.oncreate.app": "selectable",
+"sheffield.gov.uk": "selectable",
+"shellharbourwaste.com.au": "selectable",
+"shropshire.gov.uk": "selectable",
+"sica.lu": "selectable",
+"sictom-lons-le-saunier.fr": "selectable",
+"sidec.lu": "selectable",
+"sigtuna.avfallsapp.se": "selectable",
+"singenah.muellmann-app.de": "selectable",
+"sisms.pl": "selectable",
+"sites.barrie.ca": "selectable",
+"sjalvservice.kungsbacka.se": "selectable",
+"sjalvservice.nvaa.se": "selectable",
+"skelleftea.se": "selectable",
+"skoda-selvbetjeningsapi.renosyd.dk": "selectable",
+"slim.cmcitymedia.de": "selectable",
+"smiecioplan.pl": "selectable",
+"snaga-mb.si": "selectable",
+"snowy-valleys.waste-info.com.au": "selectable",
+"soderkoping.avfallsapp.se": "selectable",
+"soderkoping.se": "selectable",
+"soest.abfall-app.net": "selectable",
+"soroe.dk": "selectable",
+"south-burnett.waste-info.com.au": "selectable",
+"southampton.gov.uk": "selectable",
+"southglos.gov.uk": "selectable",
+"southhams.gov.uk": "selectable",
+"southkesteven.gov.uk": "selectable",
+"southnorfolkandbroadland.gov.uk": "selectable",
+"southperth.wa.gov.au": "selectable",
+"southtyneside.gov.uk": "selectable",
+"spelthorne-self.achieveservice.com": "selectable",
+"sperrgut.landkreis-miltenberg.de": "selectable",
+"sperrmuell.erlensee.de": "selectable",
+"srodowisko.srodaslaska.pl": "selectable",
+"srrcwastebinserviceday.blob.core.windows.net": "selectable",
+"ssam.se": "selectable",
+"sstaffs.gov.uk": "selectable",
+"st-magdeburg.server.smart-village.app": "selectable",
+"st-martin-woellmissberg.gv.at": "selectable",
+"stadt-salzburg.at": "selectable",
+"stadtplan.dresden.de": "selectable",
+"stadtreinigung-leipzig.de": "selectable",
+"stadtreinigung.giessen.de": "selectable",
+"stadtservice-bruehl.de": "selectable",
+"stalbans.gov.uk": "selectable",
+"stamfordapps.org": "selectable",
+"statzendorf.at": "selectable",
+"stevenage-self.achieveservice.com": "selectable",
+"sthelens.gov.uk": "selectable",
+"stkh.hu": "selectable",
+"stockach.muellmann-app.de": "selectable",
+"stockport.gov.uk": "selectable",
+"storage.googleapis.com": "selectable",
+"stpoeltenland.umweltverbaende.at": "selectable",
+"stratford.gov.uk": "selectable",
+"straubing.zaw-sr.de": "selectable",
+"stroud.gov.uk": "selectable",
+"sturban.at": "selectable",
+"sudestavenir.fr": "selectable",
+"support.newedgeservices.com": "selectable",
+"survey123.arcgis.com": "selectable",
+"sutton.gov.uk": "selectable",
+"svoz.litovle.cz": "selectable",
+"swale.gov.uk": "selectable",
+"swan.spatial.t1cloud.com": "selectable",
+"swansea.gov.uk": "selectable",
+"swbm.de": "selectable",
+"swict.malvernhills.gov.uk": "selectable",
+"swk.herford.de": "selectable",
+"tdcws01.tandridge.gov.uk": "selectable",
+"teknikivast.avfallsapp.se": "selectable",
+"teknikivast.se": "selectable",
+"tempuri.org": "selectable",
+"tendring-self.achieveservice.com": "selectable",
+"thal.gv.at": "selectable",
+"thanet.gov.uk": "selectable",
+"threer1.delight-system.com": "selectable",
+"tkeliai.lt": "selectable",
+"tonnen.regioentsorgung.de": "selectable",
+"tonnenleerung.de": "selectable",
+"torridge.gov.uk": "selectable",
+"torridgedc-self.achieveservice.com": "selectable",
+"towerhamlets-self.achieveservice.com": "selectable",
+"townsville.qld.gov.au": "selectable",
+"traiskirchen.gv.at": "selectable",
+"transact.westminster.gov.uk": "selectable",
+"triermondechet.orleans-metropole.fr": "selectable",
+"tripratik.lehavreseinemetropole.fr": "selectable",
+"trsewmllv7.execute-api.eu-west-2.amazonaws.com": "selectable",
+"trv.no": "selectable",
+"trzebnica.pl": "selectable",
+"tunbridgewells.gov.uk": "selectable",
+"umnewforms.bsr.de": "selectable",
+"umwelt.memmingen.de": "selectable",
+"unpkg.com": "selectable",
+"upplands-bro.avfallsapp.se": "selectable",
+"uppsalavatten.se": "selectable",
+"uprn.uk": "selectable",
+"us-web.apigw.recyclecoach.com": "selectable",
+"utility.arcgis.com": "selectable",
+"uwpio.gem2go.dev": "selectable",
+"va-renhallning-minasidor.orust.se": "selectable",
+"va-renhallning.mark.se": "selectable",
+"vafabmiljo.se": "selectable",
+"valeofglamorgan.gov.uk": "selectable",
+"vanersborg.avfallsapp.se": "selectable",
+"vatjanst.lerum.se": "selectable",
+"vatjanst.partille.se": "selectable",
+"vevg-karlsburg.de": "selectable",
+"villagebonconseil.ca": "selectable",
+"ville.saguenay.ca": "selectable",
+"vincent.pozi.com": "selectable",
+"vmab.se": "selectable",
+"voelkermarkt.gv.at": "selectable",
+"vogtlandkreis.de": "selectable",
+"voitsberg.gv.at": "selectable",
+"vylozsmeti.kabernet.sk": "selectable",
+"wab.rlp.de": "selectable",
+"wabi-west-europe-d-primary-api.analysis.windows.net": "selectable",
+"waidhofen.umweltverbaende.at": "selectable",
+"waipadc.spatial.t1cloud.com": "selectable",
+"wakefield.gov.uk": "selectable",
+"walthamforest.gov.uk": "selectable",
+"warszawa19115.pl": "selectable",
+"was-wolfsburg.de": "selectable",
+"waste-api-hackney-live.ieg4.net": "selectable",
+"waste-api.york.gov.uk": "selectable",
+"waste-info.com.au": "selectable suffix",
+"waste-services.kingston.gov.uk": "selectable",
+"waste-services.sutton.gov.uk": "selectable",
+"waste.barnsley.gov.uk": "selectable",
+"waste.bexley.gov.uk": "selectable",
+"waste.fylde.gov.uk": "selectable",
+"waste.havant.gov.uk": "selectable",
+"waste.services.midsussex.gov.uk": "selectable",
+"waste.southhams.gov.uk": "selectable",
+"waste24.net": "selectable",
+"wasteapi.ximmio.com": "selectable",
+"wastecollections.haringey.gov.uk": "selectable",
+"wastemanagement.awg.de": "selectable",
+"wasteprod2api.ximmio.com": "selectable",
+"wasterecyclingapi.eastriding.gov.uk": "selectable",
+"wasteservice.lambeth.gov.uk": "selectable",
+"wasteservices.sheffield.gov.uk": "selectable",
+"wasteservices.southlanarkshire.gov.uk": "selectable",
+"watfordbc-self.achieveservice.com": "selectable",
+"wav-wrp.whitespacews.com": "selectable",
+"waverley.gov.uk": "selectable",
+"wbc-coesfeld.de": "selectable",
+"wbl.de": "selectable",
+"wcdm-public.warrnambool.vic.gov.au": "selectable",
+"wealden.gov.uk": "selectable",
+"web.c-trace.de": "selectable",
+"webapp-ambiente.gruppohera.it": "selectable",
+"webapps.dacorum.gov.uk": "selectable",
+"webaspx-collections.azurewebsites.net": "selectable",
+"webbservice.indecta.se": "selectable",
+"webservices.whitespacews.com": "selectable",
+"webudb.udb.at": "selectable",
+"wellington.govt.nz": "selectable",
+"wellington.waste-info.com.au": "selectable",
+"wenden.abfuhrtermine.info": "selectable",
+"werndorf.gv.at": "selectable",
+"westberks.gov.uk": "selectable",
+"westdevon.fccenvironment.co.uk": "selectable",
+"westlancs.gov.uk": "selectable",
+"westlothian.gov.uk": "selectable",
+"westoxon.gov.uk": "selectable",
+"westsuffolk.gov.uk": "selectable",
+"wetzlar.de": "selectable",
+"wgv-quarzbichl.de": "selectable",
+"whatweekisit.org": "selectable",
+"widgets.abfall.io": "selectable",
+"wieliczka.kiedyodpady.pl": "selectable",
+"wigan.gov.uk": "selectable",
+"wiltshire.gov.uk": "selectable",
+"windmz.dartford.gov.uk": "selectable",
+"winterthur.ch": "selectable",
+"wirral.gov.uk": "selectable",
+"wlnk.statmap.co.uk": "selectable",
+"wokingham.gov.uk": "selectable",
+"wollongong.waste-info.com.au": "selectable",
+"wollongongwaste.com": "selectable",
+"wscweb.maps.arcgis.com": "selectable",
+"wsz-moosburg.at": "selectable",
+"www.123abfallkalender.de": "selectable",
+"www.a-region.ch": "selectable",
+"www.aachen.de": "selectable",
+"www.aarberg.ch": "selectable",
+"www.ab-peine.de": "selectable",
+"www.aberdeencity.gov.uk": "selectable",
+"www.abfall-havelland.de": "selectable",
+"www.abfall-hdh.de": "selectable",
+"www.abfall-kreis-kassel.de": "selectable",
+"www.abfall-kreis-tuebingen.de": "selectable",
+"www.abfall-lippe.de": "selectable",
+"www.abfall-lro.de": "selectable",
+"www.abfall.landkreis-rosenheim.de": "selectable",
+"www.abfallberatung-landsberg.de": "selectable",
+"www.abfallinfo-rhoen-grabfeld.de": "selectable",
+"www.abfallkalender-erkelenz.de": "selectable",
+"www.abfallkalender-zak.de": "selectable",
+"www.abfallplus.de": "selectable",
+"www.abfalltermine-bamberg.de": "selectable",
+"www.abfalltermine-forchheim.de": "selectable",
+"www.abfallwelt.de": "selectable",
+"www.abfallwirtschaft-enzkreis.de": "selectable",
+"www.abfallwirtschaft-freiburg.de": "selectable",
+"www.abfallwirtschaft-germersheim.de": "selectable",
+"www.abfallwirtschaft-pforzheim.de": "selectable",
+"www.abfallwirtschaft-rems-murr.de": "selectable",
+"www.abfallwirtschaft-sonneberg.de": "selectable",
+"www.abfallwirtschaft-uhk.de": "selectable",
+"www.abfallwirtschaft-vechta.de": "selectable",
+"www.abfuhrplan-landkreis-neumarkt.de": "selectable",
+"www.abfuhrplan-schwabach.de": "selectable",
+"www.abikw.de": "selectable",
+"www.absdorf.gv.at": "selectable",
+"www.acv-afvalkalender.nl": "selectable",
+"www.adelaidecitycouncil.com": "selectable",
+"www.adur-worthing.gov.uk": "selectable",
+"www.aeroekommune.dk": "selectable",
+"www.affaldonline.dk": "selectable",
+"www.affarsverken.se": "selectable",
+"www.afvalstoffendienst.nl": "selectable",
+"www.agglo-sudsaintebaume.fr": "selectable",
+"www.aha-region.de": "selectable",
+"www.ahc.sa.gov.au": "selectable",
+"www.ahk-heidekreis.de": "selectable",
+"www.aiim.org": "selectable",
+"www.airdrie.ca": "selectable",
+"www.ajl-mbh.de": "selectable",
+"www.alba.com.pl": "selectable",
+"www.albany.wa.gov.au": "selectable",
+"www.alchenstorf.ch": "selectable",
+"www.alexandriava.gov": "selectable",
+"www.alexandrina.sa.gov.au": "selectable",
+"www.aliaserviziambientali.it": "selectable",
+"www.allerdale.gov.uk": "selectable",
+"www.almere.nl": "selectable",
+"www.altenmarkt-triesting.gv.at": "selectable",
+"www.alvsbynsenergi.se": "selectable",
+"www.alw-wf.de": "selectable",
+"www.amberg.de": "selectable",
+"www.ambnet.biz": "selectable",
+"www.amsa.it": "selectable",
+"www.andau-gemeinde.at": "selectable",
+"www.andrichsfurt.at": "selectable",
+"www.angern.at": "selectable",
+"www.anglesey.gov.wales": "selectable",
+"www.angus.gov.uk": "selectable",
+"www.apc.sa.gov.au": "selectable",
+"www.apm-niemegk.de": "selectable",
+"www.app.recyclesmart.com": "selectable",
+"www.apricaspa.it": "selectable",
+"www.ardenne-metropole.fr": "selectable",
+"www.area-afval.nl": "selectable",
+"www.armaghbanbridgecraigavon.gov.uk": "selectable",
+"www.arnfels.gv.at": "selectable",
+"www.arnsberg.de": "selectable",
+"www.art-trier.de": "selectable",
+"www.arun.gov.uk": "selectable",
+"www.asf-online.de": "selectable",
+"www.asg-nordsachsen.de": "selectable",
+"www.asg-wesel.de": "selectable",
+"www.ashfield.gov.uk": "selectable",
+"www.asm.pv.it": "selectable",
+"www.aso-ohz.de": "selectable",
+"www.aspangmarkt.at": "selectable",
+"www.asr-chemnitz.de": "selectable",
+"www.assen.nl": "selectable",
+"www.assensforsyning.dk": "selectable",
+"www.asto.de": "selectable",
+"www.aucklandcouncil.govt.nz": "selectable",
+"www.aurora.ca": "selectable",
+"www.avalex.nl": "selectable",
+"www.avfallsapp.se": "selectable",
+"www.avl-ludwigsburg.de": "selectable",
+"www.avr-kommunal.de": "selectable",
+"www.avri.nl": "selectable",
+"www.aw-adk.de": "selectable",
+"www.awa-gmbh.de": "selectable",
+"www.awb-ak.de": "selectable",
+"www.awb-altenburg.de": "selectable",
+"www.awb-ammerland.de": "selectable",
+"www.awb-bb.de": "selectable",
+"www.awb-bir.de": "selectable",
+"www.awb-emsland.de": "selectable",
+"www.awb-es.de": "selectable",
+"www.awb-fds.de": "selectable",
+"www.awb-ffb.de": "selectable",
+"www.awb-landkreis-augsburg.de": "selectable",
+"www.awb-landkreis-karlsruhe.de": "selectable",
+"www.awb-lm.de": "selectable",
+"www.awbkoeln.de": "selectable",
+"www.awd-online.de": "selectable",
+"www.awg-bassum.de": "selectable",
+"www.awg-info.de": "selectable",
+"www.awg-waf.de": "selectable",
+"www.awg.de": "selectable",
+"www.awido-online.de": "selectable",
+"www.awigo.de": "selectable",
+"www.awista-kommunal.de": "selectable",
+"www.awista-starnberg.de": "selectable",
+"www.awld.de": "selectable",
+"www.awm-muenchen.de": "selectable",
+"www.awn-online.de": "selectable",
+"www.awp-paf.de": "selectable",
+"www.awr.de": "selectable",
+"www.awsh.de": "selectable",
+"www.awu-oberhavel.de": "selectable",
+"www.awv-gg.de": "selectable",
+"www.awv-isar-inn.de": "selectable",
+"www.awv-nordschwaben.de": "selectable",
+"www.aylesburyvaledc.gov.uk": "selectable",
+"www.azv-hef-rof.de": "selectable",
+"www.azv-hof.de": "selectable",
+"www.azv-rme.de": "selectable",
+"www.azv-wak-ea.de": "selectable",
+"www.bad-eisenkappel.info": "selectable",
+"www.bad-fischau-brunn.at": "selectable",
+"www.bad-gleichenberg.gv.at": "selectable",
+"www.bad-homburg.de": "selectable",
+"www.bad-radkersburg.gv.at": "selectable",
+"www.bad-schallerbach.at": "selectable",
+"www.bad-tatzmannsdorf.at": "selectable",
+"www.badaussee.at": "selectable",
+"www.baden-baden.de": "selectable",
+"www.ballarat.vic.gov.au": "selectable",
+"www.ballina.nsw.gov.au": "selectable",
+"www.baltimorecountymd.gov": "selectable",
+"www.banyule.vic.gov.au": "selectable",
+"www.bar-afvalbeheer.nl": "selectable",
+"www.barnet.gov.uk": "selectable",
+"www.barrie.ca": "selectable",
+"www.barungawest.sa.gov.au": "selectable",
+"www.basingstoke.gov.uk": "selectable",
+"www.bassendean.wa.gov.au": "selectable",
+"www.batafvalbeheer.nl": "selectable",
+"www.bathurst.nsw.gov.au": "selectable",
+"www.baumkirchen.gv.at": "selectable",
+"www.bavweb.de": "selectable",
+"www.bawbawshire.vic.gov.au": "selectable",
+"www.bayreuth.de": "selectable",
+"www.bayside.nsw.gov.au": "selectable",
+"www.bayswater.wa.gov.au": "selectable",
+"www.bedburg.de": "selectable",
+"www.bedford.gov.uk": "selectable",
+"www.bee-emden.de": "selectable",
+"www.begavalley.nsw.gov.au": "selectable",
+"www.beinwil-am-see.ch": "selectable",
+"www.belmont.wa.gov.au": "selectable",
+"www.benalla.vic.gov.au": "selectable",
+"www.bendigo.vic.gov.au": "selectable",
+"www.bep-environnement.be": "selectable",
+"www.berdorf.lu": "selectable",
+"www.bergischgladbach.de": "selectable",
+"www.bern.ch": "selectable",
+"www.berndorf.gv.at": "selectable",
+"www.bernstein.gv.at": "selectable",
+"www.berribarmera.sa.gov.au": "selectable",
+"www.best-bottrop.de": "selectable",
+"www.betriebsamt-norderstedt.de": "selectable",
+"www.betzdorf.lu": "selectable",
+"www.bildein.at": "selectable",
+"www.birkfeld.at": "selectable",
+"www.birmingham.gov.uk": "selectable",
+"www.bischofshofen.at": "selectable",
+"www.blacktown.nsw.gov.au": "selectable",
+"www.blaenau-gwent.gov.uk": "selectable",
+"www.blauetonne-schlauetonne.de": "selectable",
+"www.bloomingtonil.gov": "selectable",
+"www.bmcc.nsw.gov.au": "selectable",
+"www.bmv.at": "selectable",
+"www.bodenseekreis.de": "selectable",
+"www.bolsover.gov.uk": "selectable",
+"www.bolton.gov.uk": "selectable",
+"www.borasem.se": "selectable",
+"www.borlange-energi.se": "selectable",
+"www.boroondara.vic.gov.au": "selectable",
+"www.boston.gov.uk": "selectable",
+"www.braintree.gov.uk": "selectable",
+"www.brampton.ca": "selectable",
+"www.brantford.ca": "selectable",
+"www.breckland.gov.uk": "selectable",
+"www.breda.nl": "selectable",
+"www.breitenau.gv.at": "selectable",
+"www.breitenbrunn.at": "selectable",
+"www.breitenstein.at": "selectable",
+"www.bridgend.gov.uk": "selectable",
+"www.brimbank.vic.gov.au": "selectable",
+"www.brisbane.qld.gov.au": "selectable",
+"www.brla.gov": "selectable",
+"www.bromberg.at": "selectable",
+"www.broxbourne.gov.uk": "selectable",
+"www.broxtowe.gov.uk": "selectable",
+"www.bruckmur.at": "selectable",
+"www.bruckneudorf.eu": "selectable",
+"www.brysonrecycling.org": "selectable",
+"www.bso-oberursel.de": "selectable",
+"www.buch-stmagdalena.at": "selectable",
+"www.buchegg-so.ch": "selectable",
+"www.buckinghamshire.gov.uk": "selectable",
+"www.buelach.ch": "selectable",
+"www.buende.de": "selectable",
+"www.bueren.ch": "selectable",
+"www.buerg-voestenhof.at": "selectable",
+"www.buerger-ostallgaeu.de": "selectable",
+"www.buermoos.at": "selectable",
+"www.buettendorf.info": "selectable",
+"www.bundaberg.qld.gov.au": "selectable",
+"www.burgau.info": "selectable",
+"www.burgauberg-neudauberg.at": "selectable",
+"www.burlington.ca": "selectable",
+"www.burnaby.ca": "selectable",
+"www.burnside.sa.gov.au": "selectable",
+"www.burwood.nsw.gov.au": "selectable",
+"www.bury.gov.uk": "selectable",
+"www.byron.nsw.gov.au": "selectable",
+"www.c-trace.de": "selectable",
+"www.cairns.qld.gov.au": "selectable",
+"www.calderdale.gov.uk": "selectable",
+"www.caledon.ca": "selectable",
+"www.calgary.ca": "selectable",
+"www.cambridge.wa.gov.au": "selectable",
+"www.camden.gov.uk": "selectable",
+"www.campbelltown.nsw.gov.au": "selectable",
+"www.campbelltown.sa.gov.au": "selectable",
+"www.canadabay.nsw.gov.au": "selectable",
+"www.canning.wa.gov.au": "selectable",
+"www.cannockchasedc.gov.uk": "selectable",
+"www.canterbury.gov.uk": "selectable",
+"www.cardiff.gov.uk": "selectable",
+"www.cardinia.vic.gov.au": "selectable",
+"www.carmarthenshire.gov.wales": "selectable",
+"www.casey.vic.gov.au": "selectable",
+"www.cassowarycoast.qld.gov.au": "selectable",
+"www.castlepoint.gov.uk": "selectable",
+"www.cc-montesquieu.fr": "selectable",
+"www.ccc.tas.gov.au": "selectable",
+"www.ceb-coburg.de": "selectable",
+"www.cederbaum.de": "selectable",
+"www.ceduna.sa.gov.au": "selectable",
+"www.cemambiente.it": "selectable",
+"www.centralbedfordshire.gov.uk": "selectable",
+"www.charlessturt.sa.gov.au": "selectable",
+"www.charleston-sc.gov": "selectable",
+"www.charlestoncounty.org": "selectable",
+"www.charnwood.gov.uk": "selectable",
+"www.chateauroux-metropole.fr": "selectable",
+"www.chatham-kent.ca": "selectable",
+"www.chelmsford.gov.uk": "selectable",
+"www.cheltenham.gov.uk": "selectable",
+"www.cherwell.gov.uk": "selectable",
+"www.cheshirewestandchester.gov.uk": "selectable",
+"www.chesterfield.gov.uk": "selectable",
+"www.chichester.gov.uk": "selectable",
+"www.chorley.gov.uk": "selectable",
+"www.cityofchesapeake.net": "selectable",
+"www.cityofpae.sa.gov.au": "selectable",
+"www.cityofparramatta.nsw.gov.au": "selectable",
+"www.cityofrochester.gov": "selectable",
+"www.cityofsydney.nsw.gov.au": "selectable",
+"www.cityservices.act.gov.au": "selectable",
+"www.clacks.gov.uk": "selectable",
+"www.claregilbertvalleys.sa.gov.au": "selectable",
+"www.clarence.nsw.gov.au": "selectable",
+"www.cleve.sa.gov.au": "selectable",
+"www.cochem-zell-online.de": "selectable",
+"www.cockburn.wa.gov.au": "selectable",
+"www.codc.govt.nz": "selectable",
+"www.coeur-yvelines.fr": "selectable",
+"www.coffsharbour.nsw.gov.au": "selectable",
+"www.colchester.gov.uk": "selectable",
+"www.com-d.pl": "selectable",
+"www.communitywastedisposal.com": "selectable",
+"www.conwy.gov.uk": "selectable",
+"www.coorong.sa.gov.au": "selectable",
+"www.coppercoast.sa.gov.au": "selectable",
+"www.cornwall.gov.uk": "selectable",
+"www.cotswold.gov.uk": "selectable",
+"www.cottbus.de": "selectable",
+"www.coventry.gov.uk": "selectable",
+"www.cowracouncil.com.au": "selectable",
+"www.cumberland.gov.uk": "selectable",
+"www.cumberland.nsw.gov.au": "selectable",
+"www.cuxhaven.de": "selectable",
+"www.czystyregion.pl": "selectable",
+"www.dacorum.gov.uk": "selectable",
+"www.danderyd.se": "selectable",
+"www.dardanup.wa.gov.au": "selectable",
+"www.darebin.vic.gov.au": "selectable",
+"www.darlington.gov.uk": "selectable",
+"www.data.act.gov.au": "selectable",
+"www.deafvalapp.nl": "selectable",
+"www.dechets.seineouest.fr": "selectable",
+"www.delmenhorst.de": "selectable",
+"www.delta.ca": "selectable",
+"www.denbighshire.gov.uk": "selectable",
+"www.derbyshiredales.gov.uk": "selectable",
+"www.deutsch-goritz.at": "selectable",
+"www.deutsch-jahrndorf.at": "selectable",
+"www.deutschkaltenbrunn.eu": "selectable",
+"www.deutschkreutz.at": "selectable",
+"www.die-bremer-stadtreinigung.de": "selectable",
+"www.dienten.gv.at": "selectable",
+"www.dietzenbach.de": "selectable",
+"www.dillingen-saar.de": "selectable",
+"www.dinslaken.de": "selectable",
+"www.dobl-zwaring.gv.at": "selectable",
+"www.dorsetcouncil.gov.uk": "selectable",
+"www.dover.gov.uk": "selectable",
+"www.drasenhofen.at": "selectable",
+"www.drassmarkt.at": "selectable",
+"www.dresden.de": "selectable",
+"www.dreux-agglomeration.fr": "selectable",
+"www.dundee-mybins.co.uk": "selectable",
+"www.dundeecity.gov.uk": "selectable",
+"www.dunedin.govt.nz": "selectable",
+"www.durban.gov.za": "selectable",
+"www.durham.gov.uk": "selectable",
+"www.e-lindsey.gov.uk": "selectable",
+"www.ealing.gov.uk": "selectable",
+"www.east-ayrshire.gov.uk": "selectable",
+"www.eastcambs.gov.uk": "selectable",
+"www.eastdunbarton.gov.uk": "selectable",
+"www.eastgwillimbury.ca": "selectable",
+"www.easthants.gov.uk": "selectable",
+"www.eastherts.gov.uk": "selectable",
+"www.eastlothian.gov.uk": "selectable",
+"www.eastriding.gov.uk": "selectable",
+"www.eaststaffsbc.gov.uk": "selectable",
+"www.eastsuffolk.gov.uk": "selectable",
+"www.eaw-rheingau-taunus.de": "selectable",
+"www.ebd-dorsten.de": "selectable",
+"www.ebe-essen.de": "selectable",
+"www.eberndorf.at": "selectable",
+"www.ebersdorf.eu": "selectable",
+"www.eberstein.at": "selectable",
+"www.ebkds.de": "selectable",
+"www.ebu-ulm.de": "selectable",
+"www.edam-volendam.nl": "selectable",
+"www.edelsbach.at": "selectable",
+"www.edelschrott.gv.at": "selectable",
+"www.edg.de": "selectable",
+"www.edlitz.at": "selectable",
+"www.edpevent.se": "selectable",
+"www.eggelsberg.at": "selectable",
+"www.eggersdorf-graz.gv.at": "selectable",
+"www.eglz-abfall.de": "selectable",
+"www.egn-abfallkalender.de": "selectable",
+"www.egst.de": "selectable",
+"www.egw.de": "selectable",
+"www.eichsfeldwerke.de": "selectable",
+"www.eigenbetrieb-abfallwirtschaft.de": "selectable",
+"www.eilenburg.de": "selectable",
+"www.eisenstadt.gv.at": "selectable",
+"www.ekm-mittelsachsen.de": "selectable",
+"www.eko-tom.pl": "selectable",
+"www.ekonovus.lt": "selectable",
+"www.elliston.sa.gov.au": "selectable",
+"www.elmbridge.gov.uk": "selectable",
+"www.elw.de": "selectable",
+"www.enfield.gov.uk": "selectable",
+"www.enger.de": "selectable",
+"www.enns.at": "selectable",
+"www.entsorgungsbetrieb-mol.de": "selectable",
+"www.enwi-hz.de": "selectable",
+"www.eppingforestdc.gov.uk": "selectable",
+"www.epsom-ewell.gov.uk": "selectable",
+"www.erewash.gov.uk": "selectable",
+"www.erlangen-hoechstadt.de": "selectable",
+"www.esg-soest.de": "selectable",
+"www.eth-erd.hu": "selectable",
+"www.eupen.be": "selectable",
+"www.euv-stadtbetrieb.de": "selectable",
+"www.eva-abfallentsorgung.de": "selectable",
+"www.evs.de": "selectable",
+"www.evv-voelklingen.de": "selectable",
+"www.ew-landau.de": "selectable",
+"www.ezv.li": "selectable",
+"www.falkirk.gov.uk": "selectable",
+"www.fareham.gov.uk": "selectable",
+"www.favrskovforsyning.dk": "selectable",
+"www.fcc-group.eu": "selectable",
+"www.fdean.gov.uk": "selectable",
+"www.fehring.at": "selectable",
+"www.feistritztal.at": "selectable",
+"www.feldbach.gv.at": "selectable",
+"www.feldkirchen.at": "selectable",
+"www.felixdorf.gv.at": "selectable",
+"www.fenland.gov.uk": "selectable",
+"www.fermanaghomagh.com": "selectable",
+"www.ferndorf.gv.at": "selectable",
+"www.feuerthalen.ch": "selectable",
+"www.ffv.dk": "selectable",
+"www.fife.gov.uk": "selectable",
+"www.fightthelandfill.co.nz": "selectable",
+"www.findmyaddress.co.uk": "selectable",
+"www.fkf.hu": "selectable",
+"www.floersheim-umweltkalender.de": "selectable",
+"www.folkestone-hythe.gov.uk": "selectable",
+"www.forbes.nsw.gov.au": "selectable",
+"www.frankenau-unterpullendorf.gv.at": "selectable",
+"www.frankenberg.de": "selectable",
+"www.frankenthal.de": "selectable",
+"www.frankston.vic.gov.au": "selectable",
+"www.frasercoast.qld.gov.au": "selectable",
+"www.frauenkirchen.at": "selectable",
+"www.fraxern.at": "selectable",
+"www.frc.sa.gov.au": "selectable",
+"www.fredrikstad.kommune.no": "selectable",
+"www.freistadt-rust.at": "selectable",
+"www.freistadt.at": "selectable",
+"www.friedberg-hessen.de": "selectable",
+"www.friedberg.gv.at": "selectable",
+"www.fritzens.gv.at": "selectable",
+"www.frohnleiten.com": "selectable",
+"www.fuerstenfeld.gv.at": "selectable",
+"www.fulda.de": "selectable",
+"www.fyrfackronneby.se": "selectable",
+"www.gabersdorf.gv.at": "selectable",
+"www.gaenserndorf.at": "selectable",
+"www.gargzdusvara.eu": "selectable",
+"www.gateshead.gov.uk": "selectable",
+"www.gattendorf.at": "selectable",
+"www.gbcbincalendars.co.uk": "selectable",
+"www.gcc.tas.gov.au": "selectable",
+"www.gde-elsbethen.at": "selectable",
+"www.geb-goettingen.de": "selectable",
+"www.geben-und-nehmen-markt.de": "selectable",
+"www.geelongaustralia.com.au": "selectable",
+"www.geelongcity.vic.gov.au": "selectable",
+"www.geg-gt.de": "selectable",
+"www.geilenkirchen.de": "selectable",
+"www.gelbersack-stuttgart.de": "selectable",
+"www.gelsendienste.de": "selectable",
+"www.gemeentewestland.nl": "selectable",
+"www.gemeinde-allensbach.de": "selectable",
+"www.gemeinde-enzenreith.at": "selectable",
+"www.gemeinde-jabing.at": "selectable",
+"www.gemeinde-lackenbach.at": "selectable",
+"www.gemeinde-pama.at": "selectable",
+"www.gemeinde-pamhagen.at": "selectable",
+"www.gemeinde-parndorf.at": "selectable",
+"www.gemeinde-standrae.at": "selectable",
+"www.gemeinde-sulz.at": "selectable",
+"www.gemeinde-werfenweng.at": "selectable",
+"www.gemeinde-wiesfleck.at": "selectable",
+"www.gemeinde-wolfau.at": "selectable",
+"www.gemeinde.pfarrwerfen.at": "selectable",
+"www.gemeinde24.at": "selectable",
+"www.gemeindekurier.at": "selectable",
+"www.gemeindepodersdorfamsee.at": "selectable",
+"www.gemgilgen.at": "selectable",
+"www.gemuenden-wohra.de": "selectable",
+"www.geoport-nwm.de": "selectable",
+"www.georgina.ca": "selectable",
+"www.gersdorf.gv.at": "selectable",
+"www.gfa-lueneburg.de": "selectable",
+"www.gifhorn.de": "selectable",
+"www.gigu.de": "selectable",
+"www.glasgow.gov.uk": "selectable",
+"www.gleneira.vic.gov.au": "selectable",
+"www.gloucester.gov.uk": "selectable",
+"www.goa-online.de": "selectable",
+"www.goap.poznan.pl": "selectable",
+"www.goessendorf.com": "selectable",
+"www.gojer.at": "selectable",
+"www.goldcoast.qld.gov.au": "selectable",
+"www.goldenplains.vic.gov.au": "selectable",
+"www.gols.at": "selectable",
+"www.google.com": "selectable",
+"www.googleapis.com": "selectable",
+"www.gosnells.wa.gov.au": "selectable",
+"www.gosport.gov.uk": "selectable",
+"www.goyder.sa.gov.au": "selectable",
+"www.grafenschachen.at": "selectable",
+"www.grafenwoerth.at": "selectable",
+"www.grandbesancon.fr": "selectable",
+"www.grandcalais.fr": "selectable",
+"www.gratkorn.gv.at": "selectable",
+"www.greatercambridgewaste.org": "selectable",
+"www.greaterdandenong.vic.gov.au": "selectable",
+"www.grenchen.ch": "selectable",
+"www.gross-gerau.de": "selectable",
+"www.grosswangen.ch": "selectable",
+"www.grosswarasdorf.at": "selectable",
+"www.grosswilfersdorf.steiermark.at": "selectable",
+"www.gruppoveritas.it": "selectable",
+"www.guessing.co.at": "selectable",
+"www.guettenbach.at": "selectable",
+"www.gutenberg-stenzengreith.gv.at": "selectable",
+"www.gwa-online.de": "selectable",
+"www.gwydir.nsw.gov.au": "selectable",
+"www.gwynedd.gov.uk": "selectable",
+"www.gyhg.hu": "selectable",
+"www.gympie.qld.gov.au": "selectable",
+"www.hackney.gov.uk": "selectable",
+"www.hagenberg.at": "selectable",
+"www.hallein.gv.at": "selectable",
+"www.haltern-am-see.de": "selectable",
+"www.haltonhills.ca": "selectable",
+"www.halver.de": "selectable",
+"www.hamilton.ca": "selectable",
+"www.hamm.de": "selectable",
+"www.hanau.de": "selectable",
+"www.hannersdorf.at": "selectable",
+"www.haringey.gov.uk": "selectable",
+"www.harlow.gov.uk": "selectable",
+"www.harrow.gov.uk": "selectable",
+"www.hart.gov.uk": "selectable",
+"www.hartbeigraz.at": "selectable",
+"www.hartberg.at": "selectable",
+"www.hartlepool.gov.uk": "selectable",
+"www.harvey.wa.gov.au": "selectable",
+"www.hasselroth.de": "selectable",
+"www.hastings.gov.uk": "selectable",
+"www.hastingsdc.govt.nz": "selectable",
+"www.hattersheim.de": "selectable",
+"www.hausmannstaetten.gv.at": "selectable",
+"www.havering.gov.uk": "selectable",
+"www.hawkesbury.nsw.gov.au": "selectable",
+"www.hedemoraenergi.se": "selectable",
+"www.heidelberg.de": "selectable",
+"www.heiligenkreuz-waasen.gv.at": "selectable",
+"www.heiligenkreuz.at": "selectable",
+"www.heimat-info.de": "selectable",
+"www.heimschuh.at": "selectable",
+"www.heldenberg.gv.at": "selectable",
+"www.hellendoorn.nl": "selectable",
+"www.hentavfall.no": "selectable",
+"www.herefordshire.gov.uk": "selectable",
+"www.herzogsdorf.ooe.gv.at": "selectable",
+"www.highland.gov.uk": "selectable",
+"www.highpeak.gov.uk": "selectable",
+"www.hilchenbach.de": "selectable",
+"www.hille.de": "selectable",
+"www.hillingdon.gov.uk": "selectable",
+"www.hinckley-bosworth.gov.uk": "selectable",
+"www.hirschegg-pack.gv.at": "selectable",
+"www.hobartcity.com.au": "selectable",
+"www.hobsonsbay.vic.gov.au": "selectable",
+"www.hochwolkersdorf.at": "selectable",
+"www.hofstaetten.at": "selectable",
+"www.holding-graz.at": "selectable",
+"www.horitschon.at": "selectable",
+"www.hornsby.nsw.gov.au": "selectable",
+"www.hornstein.at": "selectable",
+"www.horowhenua.govt.nz": "selectable",
+"www.horsham.gov.uk": "selectable",
+"www.hrcc.vic.gov.au": "selectable",
+"www.hschmid24.de": "selectable",
+"www.hudiksvall.se": "selectable",
+"www.hull.gov.uk": "selectable",
+"www.hume.vic.gov.au": "selectable",
+"www.huntingdonshire.gov.uk": "selectable",
+"www.hvcgroep.nl": "selectable",
+"www.hygea.be": "selectable",
+"www.hyndburnbc.gov.uk": "selectable",
+"www.ilm-kreis.de": "selectable",
+"www.ilrifiutologo.it": "selectable",
+"www.ilz.at": "selectable",
+"www.ilztal.at": "selectable",
+"www.imcanelones.gub.uy": "selectable",
+"www.imst.gv.at": "selectable",
+"www.in-kb.de": "selectable",
+"www.infeo.at": "selectable",
+"www.innerwest.nsw.gov.au": "selectable",
+"www.insee.fr": "selectable",
+"www.insert-it.de": "selectable",
+"www.inverclyde.gov.uk": "selectable",
+"www.inzenhof.at": "selectable",
+"www.ipswich.gov.uk": "selectable",
+"www.ipswich.qld.gov.au": "selectable",
+"www.irado.nl": "selectable",
+"www.iris-salten.no": "selectable",
+"www.islington.gov.uk": "selectable",
+"www.itouchvision.com": "selectable",
+"www.ittre.be": "selectable",
+"www.jagerberg.info": "selectable",
+"www.jochberg.gv.at": "selectable",
+"www.jointwastesolutions.org": "selectable",
+"www.joondalup.wa.gov.au": "selectable",
+"www.jumomind.de": "selectable",
+"www.juneavfall.se": "selectable",
+"www.kaev.de": "selectable",
+"www.kainach.at": "selectable",
+"www.kaindorf.at": "selectable",
+"www.kaisersdorf.com": "selectable",
+"www.kalamunda.wa.gov.au": "selectable",
+"www.kalsdorf-graz.gv.at": "selectable",
+"www.kaltenleutgeben.gv.at": "selectable",
+"www.kangarooisland.sa.gov.au": "selectable",
+"www.kanzian.at": "selectable",
+"www.kapfenstein.at": "selectable",
+"www.karlsruhe.de": "selectable",
+"www.kaufbeuren.de": "selectable",
+"www.kawarthalakes.ca": "selectable",
+"www.kbl-langen.de": "selectable",
+"www.kcmo.gov": "selectable",
+"www.kecl.de": "selectable",
+"www.kelkheim.de": "selectable",
+"www.kemeten.gv.at": "selectable",
+"www.kempsey.nsw.gov.au": "selectable",
+"www.kiama.nsw.gov.au": "selectable",
+"www.kiertokapula.fi": "selectable",
+"www.kingston.vic.gov.au": "selectable",
+"www.kirchberg-am-wechsel.at": "selectable",
+"www.kirchberg-raab.gv.at": "selectable",
+"www.kirchberg-wagram.at": "selectable",
+"www.kirchlengern.de": "selectable",
+"www.kirklees.gov.uk": "selectable",
+"www.kittsee.at": "selectable",
+"www.klaus.at": "selectable",
+"www.kloech.com": "selectable",
+"www.klosterneuburg.at": "selectable",
+"www.knittel-entsorgung.com": "selectable",
+"www.knowsley.gov.uk": "selectable",
+"www.knox.vic.gov.au": "selectable",
+"www.koeflach.at": "selectable",
+"www.koenigstein.de": "selectable",
+"www.kohfidisch.at": "selectable",
+"www.komunala-kranj.si": "selectable",
+"www.kopavogur.is": "selectable",
+"www.koppl.at": "selectable",
+"www.korneuburg.gv.at": "selectable",
+"www.kranenburg.de": "selectable",
+"www.kredslob.dk": "selectable",
+"www.kreis-alzey-worms.de": "selectable",
+"www.kreis-calw.de": "selectable",
+"www.kreis-heinsberg.de": "selectable",
+"www.kreis-pinneberg.de": "selectable",
+"www.kreis-ploen.de": "selectable",
+"www.kreis-reutlingen.de": "selectable",
+"www.kreis-tir.de": "selectable",
+"www.kreis-viersen.de": "selectable",
+"www.kreiswerke-barnim.de": "selectable",
+"www.krensdorf.at": "selectable",
+"www.kreuzlingen.ch": "selectable",
+"www.krg.nsw.gov.au": "selectable",
+"www.krieglach.at": "selectable",
+"www.kriftel.de": "selectable",
+"www.kronberg.de": "selectable",
+"www.kronstorf.at": "selectable",
+"www.krottendorf-gaisfeld.gv.at": "selectable",
+"www.ks-boerde.de": "selectable",
+"www.kumberg.gv.at": "selectable",
+"www.kungalv.se": "selectable",
+"www.kvatg.ch": "selectable",
+"www.kvvnw.sammelkalender.ch": "selectable",
+"www.kwb-goslar.de": "selectable",
+"www.kwinana.wa.gov.au": "selectable",
+"www.kwsm.de": "selectable",
+"www.kwu-entsorgung.de": "selectable",
+"www.laa.at": "selectable",
+"www.lacitysan.org": "selectable",
+"www.lackendorf.at": "selectable",
+"www.lakemac.com.au": "selectable",
+"www.lakeshore.ca": "selectable",
+"www.lambeth.gov.uk": "selectable",
+"www.landkreis-ansbach.de": "selectable",
+"www.landkreis-aschaffenburg.de": "selectable",
+"www.landkreis-bayreuth.de": "selectable",
+"www.landkreis-coburg.de": "selectable",
+"www.landkreis-cuxhaven.de": "selectable",
+"www.landkreis-erding.de": "selectable",
+"www.landkreis-fulda.de": "selectable",
+"www.landkreis-gotha.de": "selectable",
+"www.landkreis-harburg.de": "selectable",
+"www.landkreis-heilbronn.de": "selectable",
+"www.landkreis-helmstedt.de": "selectable",
+"www.landkreis-kelheim.de": "selectable",
+"www.landkreis-kronach.de": "selectable",
+"www.landkreis-kulmbach.de": "selectable",
+"www.landkreis-kusel.de": "selectable",
+"www.landkreis-landshut.de": "selectable",
+"www.landkreis-prignitz.de": "selectable",
+"www.landkreis-regensburg.de": "selectable",
+"www.landkreis-schweinfurt.de": "selectable",
+"www.landkreis-sigmaringen.de": "selectable",
+"www.landkreis-verden.de": "selectable",
+"www.landkreis-wittmund.de": "selectable",
+"www.landkreis-wug.de": "selectable",
+"www.landkreisbetriebe.de": "selectable",
+"www.landkreisgoettingen.de": "selectable",
+"www.landratsamt-dachau.de": "selectable",
+"www.landratsamt-roth.de": "selectable",
+"www.landratsamt-unterallgaeu.de": "selectable",
+"www.landshut.de": "selectable",
+"www.lanecove.nsw.gov.au": "selectable",
+"www.langau.at": "selectable",
+"www.langeland-forsyning.dk": "selectable",
+"www.langenrohr.gv.at": "selectable",
+"www.lasalle.ca": "selectable",
+"www.launceston.tas.gov.au": "selectable",
+"www.laval.ca": "selectable",
+"www.lbbd.gov.uk": "selectable",
+"www.lebach.de": "selectable",
+"www.leeds.gov.uk": "selectable",
+"www.leibnitz.at": "selectable",
+"www.leicester.gov.uk": "selectable",
+"www.leithaprodersdorf.at": "selectable",
+"www.leutschach-weinstrasse.gv.at": "selectable",
+"www.lichfielddc.gov.uk": "selectable",
+"www.lieboch.gv.at": "selectable",
+"www.liestal.ch": "selectable",
+"www.light.sa.gov.au": "selectable",
+"www.ligist.gv.at": "selectable",
+"www.lillemetropole.fr": "selectable",
+"www.limburg.net": "selectable",
+"www.lincoln.gov.uk": "selectable",
+"www.lindau.ch": "selectable",
+"www.linzag.at": "selectable",
+"www.lipizzanerheimat.at": "selectable",
+"www.lismore.nsw.gov.au": "selectable",
+"www.litzelsdorf.at": "selectable",
+"www.liverpool.gov.uk": "selectable",
+"www.liverpool.nsw.gov.au": "selectable",
+"www.livingstone.qld.gov.au": "selectable",
+"www.lk-mecklenburgische-seenplatte.de": "selectable",
+"www.lkgi.de": "selectable",
+"www.lkr-lif.de": "selectable",
+"www.localcities.ch": "selectable",
+"www.localcouncils.sa.gov.au": "selectable",
+"www.loehne.de": "selectable",
+"www.logan.qld.gov.au": "selectable",
+"www.loipersbach.info": "selectable",
+"www.loxtonwaikerie.sa.gov.au": "selectable",
+"www.lra-aoe.de": "selectable",
+"www.lra-bgl.de": "selectable",
+"www.lra-ebe.de": "selectable",
+"www.lra-mue.de": "selectable",
+"www.lrasbk.de": "selectable",
+"www.lrasha.de": "selectable",
+"www.lsr.nu": "selectable",
+"www.lu-wi.at": "selectable",
+"www.ludwigshafen.de": "selectable",
+"www.luebbecke.de": "selectable",
+"www.lumire.se": "selectable",
+"www.luton.gov.uk": "selectable",
+"www.lycksele.se": "selectable",
+"www.mackay.qld.gov.au": "selectable",
+"www.maerkisch-oderland.de": "selectable",
+"www.magdeburg.de": "selectable",
+"www.main-tauber-kreis.de": "selectable",
+"www.mainhausen.de": "selectable",
+"www.maintal.de": "selectable",
+"www.maitland.nsw.gov.au": "selectable",
+"www.maldon.gov.uk": "selectable",
+"www.malvernhills.gov.uk": "selectable",
+"www.manchester.gov.uk": "selectable",
+"www.mandurah.wa.gov.au": "selectable",
+"www.manningham.vic.gov.au": "selectable",
+"www.mansfield.gov.uk": "selectable",
+"www.mansfield.vic.gov.au": "selectable",
+"www.maps.north-ayrshire.gov.uk": "selectable",
+"www.maria-lankowitz.at": "selectable",
+"www.mariasdorf.at": "selectable",
+"www.maribyrnong.vic.gov.au": "selectable",
+"www.mark.se": "selectable",
+"www.markt-neuhodis.at": "selectable",
+"www.marktallhau.gv.at": "selectable",
+"www.markthartmannsdorf.at": "selectable",
+"www.maroondah.vic.gov.au": "selectable",
+"www.marz.gv.at": "selectable",
+"www.mattersburg.gv.at": "selectable",
+"www.maur.ch": "selectable",
+"www.mayer-recycling.at": "selectable",
+"www.medicinehat.ca": "selectable",
+"www.medway.gov.uk": "selectable",
+"www.mein-abfallkalender.de": "selectable",
+"www.meinawb.de": "selectable",
+"www.meiningen.at": "selectable",
+"www.meiseldorf.gv.at": "selectable",
+"www.melbourne.vic.gov.au": "selectable",
+"www.melton.gov.uk": "selectable",
+"www.melton.vic.gov.au": "selectable",
+"www.melvillecity.com.au": "selectable",
+"www.mendip.gov.uk": "selectable",
+"www.meppel.nl": "selectable",
+"www.merri-bek.vic.gov.au": "selectable",
+"www.merton.gov.uk": "selectable",
+"www.mesinfosdechets.cud.fr": "selectable",
+"www.mettersdorf.com": "selectable",
+"www.mheg.de": "selectable",
+"www.micheldorf.at": "selectable",
+"www.mid-murray.sa.gov.au": "selectable",
+"www.midandeastantrim.gov.uk": "selectable",
+"www.midcoast.nsw.gov.au": "selectable",
+"www.middevon.gov.uk": "selectable",
+"www.midsuffolk.gov.uk": "selectable",
+"www.midsussex.gov.uk": "selectable",
+"www.midulstercouncil.org": "selectable",
+"www.midwestern.nsw.gov.au": "selectable",
+"www.miesenbach.at": "selectable",
+"www.mijnafvalwijzer.nl": "selectable",
+"www.mijnafvalzaken.nl": "selectable",
+"www.mildura.vic.gov.au": "selectable",
+"www.millvalleyrefuse.com": "selectable",
+"www.milton.ca": "selectable",
+"www.minden.de": "selectable",
+"www.minneapolismn.gov": "selectable",
+"www.mischendorf.at": "selectable",
+"www.mississauga.ca": "selectable",
+"www.mistelbach.at": "selectable",
+"www.mitchamcouncil.sa.gov.au": "selectable",
+"www.mitchellshire.vic.gov.au": "selectable",
+"www.mitterdorf-raab.at": "selectable",
+"www.moenchhof.at": "selectable",
+"www.mohubudapest.hu": "selectable",
+"www.moira.vic.gov.au": "selectable",
+"www.mojiodpadki.si": "selectable",
+"www.molevalley.gov.uk": "selectable",
+"www.monaloga.de": "selectable",
+"www.monash.vic.gov.au": "selectable",
+"www.monheim.de": "selectable",
+"www.monmouthshire.gov.uk": "selectable",
+"www.montecospa.it": "selectable",
+"www.monthey.ch": "selectable",
+"www.moorabool.vic.gov.au": "selectable",
+"www.moosburg.gv.at": "selectable",
+"www.mooskirchen.at": "selectable",
+"www.moretonbay.qld.gov.au": "selectable",
+"www.mornpen.vic.gov.au": "selectable",
+"www.motala.se": "selectable",
+"www.mountalexander.vic.gov.au": "selectable",
+"www.mountbarker.sa.gov.au": "selectable",
+"www.mountgambier.sa.gov.au": "selectable",
+"www.moyne.vic.gov.au": "selectable",
+"www.mpgk.com.pl": "selectable",
+"www.mpsc.nsw.gov.au": "selectable",
+"www.mrsc.vic.gov.au": "selectable",
+"www.msva.se": "selectable",
+"www.mtr.sa.gov.au": "selectable",
+"www.muehlenkreis.de": "selectable",
+"www.muellmax.de": "selectable",
+"www.muenchenstein.ch": "selectable",
+"www.muensingen.ch": "selectable",
+"www.mundaring.wa.gov.au": "selectable",
+"www.municipiumapp.it": "selectable",
+"www.mureck.gv.at": "selectable",
+"www.murray.wa.gov.au": "selectable",
+"www.murraybridge.sa.gov.au": "selectable",
+"www.murrindindi.vic.gov.au": "selectable",
+"www.mustankorkea.fi": "selectable",
+"www.muswellbrook.nsw.gov.au": "selectable",
+"www.muttenz.ch": "selectable",
+"www.mvcc.vic.gov.au": "selectable",
+"www.mymuell.de": "selectable",
+"www.mywastewatcher.de": "selectable",
+"www.mzv-rotenburg-bebra.de": "selectable",
+"www.mzvhegau.de": "selectable",
+"www.n-kesteven.org.uk": "selectable",
+"www.nacka.se": "selectable",
+"www.nacouncil.sa.gov.au": "selectable",
+"www.napier.govt.nz": "selectable",
+"www.narabtomningskalender.se": "selectable",
+"www.naracoortelucindale.sa.gov.au": "selectable",
+"www.nawma.sa.gov.au": "selectable",
+"www.nelincs.gov.uk": "selectable",
+"www.neudau.gv.at": "selectable",
+"www.neudoerfl.gv.at": "selectable",
+"www.neudorfbeiparndorf.at": "selectable",
+"www.neuenrade.de": "selectable",
+"www.neufeld-leitha.at": "selectable",
+"www.neunkirchen-siegerland.de": "selectable",
+"www.neusiedlamsee.at": "selectable",
+"www.neustadt.de": "selectable",
+"www.neustadt.eu": "selectable",
+"www.newark-sherwooddc.gov.uk": "selectable",
+"www.newcastle-staffs.gov.uk": "selectable",
+"www.newcastle.nsw.gov.au": "selectable",
+"www.newforest.gov.uk": "selectable",
+"www.newham.gov.uk": "selectable",
+"www.newmarket.ca": "selectable",
+"www.newport.gov.uk": "selectable",
+"www.newrochelleny.gov": "selectable",
+"www.nfs.as": "selectable",
+"www.nickelsdorf.gv.at": "selectable",
+"www.niederneukirchen.ooe.gv.at": "selectable",
+"www.nillumbik.vic.gov.au": "selectable",
+"www.norfolkcounty.ca": "selectable",
+"www.norkart.no": "selectable",
+"www.north-ayrshire.gov.uk": "selectable",
+"www.north-herts.gov.uk": "selectable",
+"www.north-norfolk.gov.uk": "selectable",
+"www.northernbeaches.nsw.gov.au": "selectable",
+"www.northlanarkshire.gov.uk": "selectable",
+"www.northlincs.gov.uk": "selectable",
+"www.northnorthants.gov.uk": "selectable",
+"www.northtyneside.gov.uk": "selectable",
+"www.northumberland.gov.uk": "selectable",
+"www.northyorks.gov.uk": "selectable",
+"www.norwich.gov.uk": "selectable",
+"www.npdc.govt.nz": "selectable",
+"www.npsp.sa.gov.au": "selectable",
+"www.npt.gov.uk": "selectable",
+"www.nuernberg.de": "selectable",
+"www.nwrrr.com.au": "selectable",
+"www.nyc.gov": "selectable",
+"www.oadby-wigston.gov.uk": "selectable",
+"www.oakbay.ca": "selectable",
+"www.oakville.ca": "selectable",
+"www.obdach.gv.at": "selectable",
+"www.oberndorf.ooe.gv.at": "selectable",
+"www.oberpullendorf.gv.at": "selectable",
+"www.oberschuetzen.at": "selectable",
+"www.oberwart.gv.at": "selectable",
+"www.ocpafl.org": "selectable",
+"www.offenbach.de": "selectable",
+"www.okc.gov": "selectable",
+"www.oldenburg-kreis.de": "selectable",
+"www.oldenburg.de": "selectable",
+"www.olo.sk": "selectable",
+"www.omrin.nl": "selectable",
+"www.onkaparingacity.com": "selectable",
+"www.orange.nsw.gov.au": "selectable",
+"www.orebro.se": "selectable",
+"www.orillia.ca": "selectable",
+"www.ort-im-innkreis.at": "selectable",
+"www.oslip.at": "selectable",
+"www.oslo.kommune.no": "selectable",
+"www.ostersund.se": "selectable",
+"www.ostprignitz-ruppin.de": "selectable",
+"www.ottendorf-rittschein.steiermark.at": "selectable",
+"www.oxford.gov.uk": "selectable",
+"www.paldau.gv.at": "selectable",
+"www.palmcoast.gov": "selectable",
+"www.panda.ie": "selectable",
+"www.passail.at": "selectable",
+"www.payerbach.at": "selectable",
+"www.pembrokeshire.gov.uk": "selectable",
+"www.pendle.gov.uk": "selectable",
+"www.penrithcity.nsw.gov.au": "selectable",
+"www.peoriagov.org": "selectable",
+"www.pernegg.info": "selectable",
+"www.pernitz.gv.at": "selectable",
+"www.pevelecarembault.fr": "selectable",
+"www.pgh.st": "selectable",
+"www.phila.gov": "selectable",
+"www.piberbach.ooe.gv.at": "selectable",
+"www.piesting.at": "selectable",
+"www.pilgersdorf.at": "selectable",
+"www.pinggau.gv.at": "selectable",
+"www.pinkafeld.gv.at": "selectable",
+"www.pireva.se": "selectable",
+"www.pirie.sa.gov.au": "selectable",
+"www.pischelsdorf.com": "selectable",
+"www.pkc.gov.uk": "selectable",
+"www.plainvillect.com": "selectable",
+"www.plano.gov": "selectable",
+"www.plymouth.gov.uk": "selectable",
+"www.pmhc.nsw.gov.au": "selectable",
+"www.poechlarn.at": "selectable",
+"www.pointe-claire.ca": "selectable",
+"www.popuvky.cz": "selectable",
+"www.portaugusta.sa.gov.au": "selectable",
+"www.portawestfalica.de": "selectable",
+"www.portphillip.vic.gov.au": "selectable",
+"www.portsmouth.gov.uk": "selectable",
+"www.portstephens.nsw.gov.au": "selectable",
+"www.potsdam.de": "selectable",
+"www.potzneusiedl.at": "selectable",
+"www.poysdorf.at": "selectable",
+"www.poznan.pl": "selectable",
+"www.predmericenl.cz": "selectable",
+"www.princegeorge.ca": "selectable",
+"www.princegeorgescountymd.gov": "selectable",
+"www.pronatura.bydgoszcz.pl": "selectable",
+"www.prospect.sa.gov.au": "selectable",
+"www.publidata.ca": "selectable",
+"www.publidata.io": "selectable",
+"www.puchbeihallein.gv.at": "selectable",
+"www.puk-zys.pl": "selectable",
+"www.pullach.de": "selectable",
+"www.pup-saubermacher.si": "selectable",
+"www.qprc.nsw.gov.au": "selectable",
+"www.raach.at": "selectable",
+"www.radbv.nl": "selectable",
+"www.radegund.info": "selectable",
+"www.radmer.at": "selectable",
+"www.ragnitz.gv.at": "selectable",
+"www.raiding-online.at": "selectable",
+"www.rambo.se": "selectable",
+"www.rapperswil-be.ch": "selectable",
+"www.rctcbc.gov.uk": "selectable",
+"www.rdco.com": "selectable",
+"www.real-luzern.ch": "selectable",
+"www.real.sammelkalender.ch": "selectable",
+"www.realluzern.ch": "selectable",
+"www.recycleapp.be": "selectable",
+"www.recyclebycity.com": "selectable",
+"www.recyclesmart.com": "selectable",
+"www.redbanktn.gov": "selectable",
+"www.redditchbc.gov.uk": "selectable",
+"www.redland.qld.gov.au": "selectable",
+"www.regensburg.de": "selectable",
+"www.regioit.de": "selectable",
+"www.reichenau.at": "selectable",
+"www.reinach-bl.ch": "selectable",
+"www.remidt.no": "selectable",
+"www.remondisrecycling.se": "selectable",
+"www.renfrewshire.gov.uk": "selectable",
+"www.renmarkparinga.sa.gov.au": "selectable",
+"www.republicservices.com": "selectable",
+"www.ressourceindsamling.dk": "selectable",
+"www.rettenegg.at": "selectable",
+"www.revas.dk": "selectable",
+"www.rfd.no": "selectable",
+"www.rh-entsorgung.de": "selectable",
+"www.rhein-lahn-kreis-abfallwirtschaft.de": "selectable",
+"www.richmond.gov.uk": "selectable",
+"www.richmondhill.ca": "selectable",
+"www.rir.no": "selectable",
+"www.rmn.nl": "selectable",
+"www.roaf.no": "selectable",
+"www.robe.sa.gov.au": "selectable",
+"www.rochdale.gov.uk": "selectable",
+"www.rochford.gov.uk": "selectable",
+"www.roetgen.de": "selectable",
+"www.roethis.at": "selectable",
+"www.rohr-bei-hartberg.at": "selectable",
+"www.rohrbach-lafnitz.at": "selectable",
+"www.rosbach-hessen.de": "selectable",
+"www.rosental-kainach.at": "selectable",
+"www.rosknroll.fi": "selectable",
+"www.rother.gov.uk": "selectable",
+"www.rotherham.gov.uk": "selectable",
+"www.rotorualakescouncil.nz": "selectable",
+"www.rottenbach.gv.at": "selectable",
+"www.roundrocktexas.gov": "selectable",
+"www.rova.nl": "selectable",
+"www.royalgreenwich.gov.uk": "selectable",
+"www.rsag.de": "selectable",
+"www.rudersdorf.at": "selectable",
+"www.rudnamesto.cz": "selectable",
+"www.rueil-malmaison.fr": "selectable",
+"www.rugby.gov.uk": "selectable",
+"www.runnymede.gov.uk": "selectable",
+"www.rushcliffe.gov.uk": "selectable",
+"www.rushmoor.gov.uk": "selectable",
+"www.rv.de": "selectable",
+"www.rybnik.eu": "selectable",
+"www.ryde.nsw.gov.au": "selectable",
+"www.sa.gov": "selectable",
+"www.saalfelden.at": "selectable",
+"www.saint-quentin-en-yvelines.fr": "selectable",
+"www.saintgermainbouclesdeseine.fr": "selectable",
+"www.salford.gov.uk": "selectable",
+"www.salisbury.sa.gov.au": "selectable",
+"www.samiljo.se": "selectable",
+"www.sandiego.gov": "selectable",
+"www.sandnes.kommune.no": "selectable",
+"www.sankt-wendel.de": "selectable",
+"www.sanktoswald.net": "selectable",
+"www.saumurvaldeloire.fr": "selectable",
+"www.sbazv.de": "selectable",
+"www.schaeffern.gv.at": "selectable",
+"www.schaerding.ooe.gv.at": "selectable",
+"www.schlierbach.at": "selectable",
+"www.schlins.at": "selectable",
+"www.schoenmackers.de": "selectable",
+"www.schrattenberg.gv.at": "selectable",
+"www.schuetzen-am-gebirge.at": "selectable",
+"www.schwadorf.gv.at": "selectable",
+"www.schwalbach.de": "selectable",
+"www.schwarzenbach-pielach.at": "selectable",
+"www.schweinfurt.de": "selectable",
+"www.sds-schwerin.de": "selectable",
+"www.seab.biella.it": "selectable",
+"www.sedgemoor.gov.uk": "selectable",
+"www.sefton.gov.uk": "selectable",
+"www.selwyn.govt.nz": "selectable",
+"www.seon.ch": "selectable",
+"www.seuzach.ch": "selectable",
+"www.sevenoaks.gov.uk": "selectable",
+"www.shellharbourwaste.com.au": "selectable",
+"www.sherbrooke.ca": "selectable",
+"www.shoalhaven.nsw.gov.au": "selectable",
+"www.sholland.gov.uk": "selectable",
+"www.siaved.fr": "selectable",
+"www.sictomvds.com": "selectable",
+"www.sidec.lu": "selectable",
+"www.siegen-stadt.de": "selectable",
+"www.siegendorf.gv.at": "selectable",
+"www.sieggraben.at": "selectable",
+"www.sigless.at": "selectable",
+"www.sigmundsherberg.gv.at": "selectable",
+"www.silbertal.eu": "selectable",
+"www.sileaspa.it": "selectable",
+"www.silkeborgforsyning.dk": "selectable",
+"www.simbio.si": "selectable",
+"www.sinabelkirchen.eu": "selectable",
+"www.siokom.hu": "selectable",
+"www.siunet.it": "selectable",
+"www.sivab.se": "selectable",
+"www.sivom-rivedroite.fr": "selectable",
+"www.sivom.com": "selectable",
+"www.sjobo.se": "selectable",
+"www.sjshire.wa.gov.au": "selectable",
+"www.slough.gov.uk": "selectable",
+"www.smolo.cz": "selectable",
+"www.snowyvalleys.nsw.gov.au": "selectable",
+"www.soechau.steiermark.at": "selectable",
+"www.soeding-st-johann.gv.at": "selectable",
+"www.solihull.gov.uk": "selectable",
+"www.solingen.de": "selectable",
+"www.somerset.gov.uk": "selectable",
+"www.somersetwestandtaunton.gov.uk": "selectable",
+"www.south-ayrshire.gov.uk": "selectable",
+"www.southampton.gov.uk": "selectable",
+"www.southburnett.qld.gov.au": "selectable",
+"www.southderbyshire.gov.uk": "selectable",
+"www.southend.gov.uk": "selectable",
+"www.southernmallee.sa.gov.au": "selectable",
+"www.southoxon.gov.uk": "selectable",
+"www.southribble.gov.uk": "selectable",
+"www.southsomerset.gov.uk": "selectable",
+"www.southtyneside.gov.uk": "selectable",
+"www.southwark.gov.uk": "selectable",
+"www.spelthorne.gov.uk": "selectable",
+"www.spenge.de": "selectable",
+"www.srvatervinning.se": "selectable",
+"www.sstaffs.gov.uk": "selectable",
+"www.st-andrae.gv.at": "selectable",
+"www.st-anna-aigen.gv.at": "selectable",
+"www.st-egyden.at": "selectable",
+"www.st-georgen-stiefing.gv.at": "selectable",
+"www.st-johann-haide.gv.at": "selectable",
+"www.st-lorenzen-wechsel.at": "selectable",
+"www.st-margarethen-raab.at": "selectable",
+"www.st-margarethen.at": "selectable",
+"www.st-martin-innkreis.ooe.gv.at": "selectable",
+"www.st-peter-freienstein.gv.at": "selectable",
+"www.st-peter-ottersbach.gv.at": "selectable",
+"www.st-poelten.at": "selectable",
+"www.st-veit-suedsteiermark.gv.at": "selectable",
+"www.st.margarethen.salzburg.at": "selectable",
+"www.st.ruprecht.at": "selectable",
+"www.stadt-brandenburg.de": "selectable",
+"www.stadt-kerpen.de": "selectable",
+"www.stadt-melk.at": "selectable",
+"www.stadt-muenster.de": "selectable",
+"www.stadt.bamberg.de": "selectable",
+"www.stadtbetrieb-frechen.de": "selectable",
+"www.stadtbildpflege-kl.de": "selectable",
+"www.stadtentsorgung-rostock.de": "selectable",
+"www.stadtreinigung.hamburg": "selectable",
+"www.stadtwerke-erfurt.de": "selectable",
+"www.stadtwerke-huerth.de": "selectable",
+"www.stadtwerke-roesrath.de": "selectable",
+"www.stadtwerke-singen.de": "selectable",
+"www.stadtwerke-speyer.de": "selectable",
+"www.staedteservice.de": "selectable",
+"www.staffordbc.gov.uk": "selectable",
+"www.staffsmoorlands.gov.uk": "selectable",
+"www.stallhofen.gv.at": "selectable",
+"www.stamfordct.gov": "selectable",
+"www.stavanger.kommune.no": "selectable",
+"www.steinbrunn.at": "selectable",
+"www.steinburg.de": "selectable",
+"www.stenungsund.se": "selectable",
+"www.steuerberg.at": "selectable",
+"www.stevenage.gov.uk": "selectable",
+"www.steyr.at": "selectable",
+"www.sthelens.gov.uk": "selectable",
+"www.stinatz.gv.at": "selectable",
+"www.stirling.gov.uk": "selectable",
+"www.stirling.wa.gov.au": "selectable",
+"www.stiwoll.at": "selectable",
+"www.stl-luedenscheid.de": "selectable",
+"www.stockerau.at": "selectable",
+"www.stockton.gov.uk": "selectable",
+"www.stoessing.gv.at": "selectable",
+"www.stoke.gov.uk": "selectable",
+"www.stonnington.vic.gov.au": "selectable",
+"www.straden.gv.at": "selectable",
+"www.strass-steiermark.gv.at": "selectable",
+"www.stratford.gov.uk": "selectable",
+"www.strathfield.nsw.gov.au": "selectable",
+"www.streakybay.sa.gov.au": "selectable",
+"www.stroud.gov.uk": "selectable",
+"www.stubenberg.gv.at": "selectable",
+"www.subiaco.wa.gov.au": "selectable",
+"www.suedliche-weinstrasse.de": "selectable",
+"www.suibr.ch": "selectable",
+"www.sumavfall.no": "selectable",
+"www.sunburyohio.org": "selectable",
+"www.sunderland.gov.uk": "selectable",
+"www.sunshinecoast.qld.gov.au": "selectable",
+"www.surfcoast.vic.gov.au": "selectable",
+"www.surreyheath.gov.uk": "selectable",
+"www.sutherlandshire.nsw.gov.au": "selectable",
+"www.swan.wa.gov.au": "selectable",
+"www.swansea.gov.uk": "selectable",
+"www.swindon.gov.uk": "selectable",
+"www.sysav.se": "selectable",
+"www.tadten.at": "selectable",
+"www.talgov.com": "selectable",
+"www.tameside.gov.uk": "selectable",
+"www.tandridge.gov.uk": "selectable",
+"www.tattendorf.at": "selectable",
+"www.taupodc.govt.nz": "selectable",
+"www.tauranga.govt.nz": "selectable",
+"www.tbr-info.de": "selectable",
+"www.tbr-reutlingen.de": "selectable",
+"www.tbv-velbert.de": "selectable",
+"www.team-orange.info": "selectable",
+"www.teatreegully.sa.gov.au": "selectable",
+"www.teignbridge.gov.uk": "selectable",
+"www.tekniskaverkenikiruna.se": "selectable",
+"www.telford.gov.uk": "selectable",
+"www.telge.se": "selectable",
+"www.tendringdc.gov.uk": "selectable",
+"www.tengen.de": "selectable",
+"www.terrestouloises.com": "selectable",
+"www.testvalley.gov.uk": "selectable",
+"www.tewkesbury.gov.uk": "selectable",
+"www.thanet.gov.uk": "selectable",
+"www.thehills.nsw.gov.au": "selectable",
+"www.therwil.ch": "selectable",
+"www.thurrock.gov.uk": "selectable",
+"www.tieschen.gv.at": "selectable",
+"www.timra.se": "selectable",
+"www.tmbc.gov.uk": "selectable",
+"www.tobaj.gv.at": "selectable",
+"www.tol.ca": "selectable",
+"www.toogoodtowaste.co.nz": "selectable",
+"www.torbay.gov.uk": "selectable",
+"www.toronto.ca": "selectable",
+"www.tours-metropole.fr": "selectable",
+"www.towerhamlets.gov.uk": "selectable",
+"www.tragoess-st-katharein.gv.at": "selectable",
+"www.traunstein.com": "selectable",
+"www.trofaiach.gv.at": "selectable",
+"www.tsceskybrod.cz": "selectable",
+"www.tulln.at": "selectable",
+"www.twentemilieu.nl": "selectable",
+"www.twp.northville.mi.us": "selectable",
+"www.ubzzw.com": "selectable",
+"www.uddevallaenergi.se": "selectable",
+"www.udg-uckermark.de": "selectable",
+"www.uebelbach.gv.at": "selectable",
+"www.umweltprofis.at": "selectable",
+"www.umweltverbaende.at": "selectable",
+"www.unley.sa.gov.au": "selectable",
+"www.unterfrauenhaid.at": "selectable",
+"www.unterhaching.de": "selectable",
+"www.unterkohlstaetten.at": "selectable",
+"www.unterlamm.gv.at": "selectable",
+"www.unterschleissheim.de": "selectable",
+"www.unterwart.at": "selectable",
+"www.upplands-bro.se": "selectable",
+"www.uppsalavatten.se": "selectable",
+"www.usb-bochum.de": "selectable",
+"www.utrecht.nl": "selectable",
+"www.uttlesford.gov.uk": "selectable",
+"www.valdem.fr": "selectable",
+"www.valeco41.fr": "selectable",
+"www.valorlux.lu": "selectable",
+"www.vanersborg.se": "selectable",
+"www.varmdo.se": "selectable",
+"www.vasoldsberg.gv.at": "selectable",
+"www.vasyd.se": "selectable",
+"www.vattenmiljoresurs.se": "selectable",
+"www.vaughan.ca": "selectable",
+"www.vejle.dk": "selectable",
+"www.venlo.nl": "selectable",
+"www.verl.de": "selectable",
+"www.versaillesgrandparc.fr": "selectable",
+"www.vevg-karlsburg.de": "selectable",
+"www.victor.sa.gov.au": "selectable",
+"www.victoriapark.wa.gov.au": "selectable",
+"www.viktorsberg.at": "selectable",
+"www.ville.levis.qc.ca": "selectable",
+"www.ville.quebec.qc.ca": "selectable",
+"www.ville.valleyfield.qc.ca": "selectable",
+"www.villesblg.ca": "selectable",
+"www.vincent.wa.gov.au": "selectable",
+"www.vivab.se": "selectable",
+"www.vivowarngau.de": "selectable",
+"www.vlotho.de": "selectable",
+"www.vmeab.se": "selectable",
+"www.vogeldisposal.com": "selectable",
+"www.volketswil.ch": "selectable",
+"www.vordernberg.steiermark.at": "selectable",
+"www.vsj.ca": "selectable",
+"www.vue-waltrop.de": "selectable",
+"www.waardlanden.nl": "selectable",
+"www.waidhofen-thaya.at": "selectable",
+"www.waikatodistrict.govt.nz": "selectable",
+"www.waipadc.govt.nz": "selectable",
+"www.wakefield.gov.uk": "selectable",
+"www.wakefieldrc.sa.gov.au": "selectable",
+"www.walkerville.sa.gov.au": "selectable",
+"www.walpersbach.gv.at": "selectable",
+"www.walsall.gov.uk": "selectable",
+"www.wandsworth.gov.uk": "selectable",
+"www.wangaratta.vic.gov.au": "selectable",
+"www.wangen-bei-olten.ch": "selectable",
+"www.wanneroo.wa.gov.au": "selectable",
+"www.warrington.gov.uk": "selectable",
+"www.warrnambool.vic.gov.au": "selectable",
+"www.warwickdc.gov.uk": "selectable",
+"www.wastecollection.mt": "selectable",
+"www.wastenet.org.nz": "selectable",
+"www.watford.gov.uk": "selectable",
+"www.wb-duisburg.de": "selectable",
+"www.wbo-online.de": "selectable",
+"www.wealden.gov.uk": "selectable",
+"www.weiden-see.at": "selectable",
+"www.weinitzen.gv.at": "selectable",
+"www.weissenkirchen-wachau.at": "selectable",
+"www.weitersfeld.gv.at": "selectable",
+"www.weiz.at": "selectable",
+"www.welhat.gov.uk": "selectable",
+"www.wellington.vic.gov.au": "selectable",
+"www.weppersdorf.at": "selectable",
+"www.west-dunbarton.gov.uk": "selectable",
+"www.west-lindsey.gov.uk": "selectable",
+"www.west-norfolk.gov.uk": "selectable",
+"www.westberks.gov.uk": "selectable",
+"www.westdevon.gov.uk": "selectable",
+"www.westlothian.gov.uk": "selectable",
+"www.westminster.gov.uk": "selectable",
+"www.westmorlandandfurness.gov.uk": "selectable",
+"www.westnorthants.gov.uk": "selectable",
+"www.westtorrens.sa.gov.au": "selectable",
+"www.whitehorse.vic.gov.au": "selectable",
+"www.whitehorsedc.gov.uk": "selectable",
+"www.whittlesea.vic.gov.au": "selectable",
+"www.whyalla.sa.gov.au": "selectable",
+"www.wies.at": "selectable",
+"www.wiesen.eu": "selectable",
+"www.wiesmath.at": "selectable",
+"www.willoughby.nsw.gov.au": "selectable",
+"www.wilnsdorf.de": "selectable",
+"www.wimpassing-leitha.at": "selectable",
+"www.winchester.gov.uk": "selectable",
+"www.winden.at": "selectable",
+"www.wirral.gov.uk": "selectable",
+"www.wm.com": "selectable",
+"www.woellersdorf-steinabrueckl.gv.at": "selectable",
+"www.woerden.nl": "selectable",
+"www.woerterberg.at": "selectable",
+"www.woking.gov.uk": "selectable",
+"www.wokingham.gov.uk": "selectable",
+"www.wolfsberg.at": "selectable",
+"www.wolkersdorf.at": "selectable",
+"www.wollondilly.nsw.gov.au": "selectable",
+"www.wollongong.nsw.gov.au": "selectable",
+"www.wolverhampton.gov.uk": "selectable",
+"www.woollahra.nsw.gov.au": "selectable",
+"www.worcester.gov.uk": "selectable",
+"www.worms.de": "selectable",
+"www.wrexham.gov.uk": "selectable",
+"www.wsc.nsw.gov.au": "selectable",
+"www.wuerenlos.ch": "selectable",
+"www.wuerzburg.de": "selectable",
+"www.wulkaprodersdorf.at": "selectable",
+"www.wychavon.gov.uk": "selectable",
+"www.wyre.gov.uk": "selectable",
+"www.wyreforestdc.gov.uk": "selectable",
+"www.wzv.de": "selectable",
+"www.ximmio.nl": "selectable",
+"www.xn--neustift-bei-gssing-jbc.at": "selectable",
+"www.yankalilla.sa.gov.au": "selectable",
+"www.yarracity.vic.gov.au": "selectable",
+"www.yarraranges.vic.gov.au": "selectable",
+"www.za-sws.de": "selectable",
+"www.zacelle.de": "selectable",
+"www.zagersdorf.at": "selectable",
+"www.zah-hildesheim.de": "selectable",
+"www.zakb.de": "selectable",
+"www.zaku.ch": "selectable",
+"www.zaku.sammelkalender.ch": "selectable",
+"www.zaoe.de": "selectable",
+"www.zaso-online.de": "selectable",
+"www.zaw-online.de": "selectable",
+"www.zaw-sr.de": "selectable",
+"www.zb-gladbeck.de": "selectable",
+"www.zbh-ksr.de": "selectable",
+"www.zeba.sammelkalender.ch": "selectable",
+"www.zebazug.ch": "selectable",
+"www.zelking-matzleinsdorf.gv.at": "selectable",
+"www.zfa-iserlohn.de": "selectable",
+"www.zhleatherworks.cz": "selectable",
+"www.zillingtal.eu": "selectable",
+"www.zke-sb.de": "selectable",
+"www.zofingen.ch": "selectable",
+"www.zrd.nl": "selectable",
+"www.zva-sek.de": "selectable",
+"www.zva-wmk.de": "selectable",
+"www.zvmso.de": "selectable",
+"www.zvo.com": "selectable",
+"www.zwischenwasser.at": "selectable",
+"www5.wastedge.com": "selectable",
+"wwwtk2.skelleftea.se": "selectable",
+"wychavon.gov.uk": "selectable",
+"wyndham.vic.gov.au": "selectable",
+"yccgis-prd.esriaustraliaonline.com.au": "selectable",
+"yokqi4ofx1.execute-api.ap-southeast-2.amazonaws.com": "selectable",
+"york.gov.uk": "selectable",
+"yorke.sa.gov.au": "selectable",
+"your.burnley.gov.uk": "selectable",
+"your.westlancs.gov.uk": "selectable",
+"zab.citymobile.ch": "selectable",
+"zew-entsorgung.de": "selectable",
+"zkri.ch": "selectable",
+"zs5cv4ng75.execute-api.eu-central-1.amazonaws.com": "selectable",
+"zurndorf.at": "selectable",
+"zwettl.umweltverbaende.at": "selectable",
+"zys-harmonogram.smok.net.pl": "selectable"
+},
+"vendor_domains": []
+},
+"waze_travel_time": {
+"hosts": {
+"gapi.waze.com": "vendor",
+"routing-livemap-am.waze.com": "vendor",
+"routing-livemap-il.waze.com": "vendor",
+"routing-livemap-row.waze.com": "vendor",
+"www.waze.com": "vendor"
+},
+"vendor_domains": [
+"google.com"
+]
+},
+"withings": {
+"hosts": {
+"account.withings.com": "vendor",
+"developer.withings.com": "web",
+"wbsapi.withings.net": "vendor"
+},
+"vendor_domains": [
+"withings.com"
+]
+},
+"wundergroundpws": {
+"hosts": {
+"api.weather.com": "vendor",
+"www.wunderground.com": "vendor"
+},
+"vendor_domains": [
+"weather.com"
+]
+},
+"wyzeapi": {
+"hosts": {
+"ai-subscription-service-beta.wyzecam.com": "vendor",
+"app.wyzecam.com": "vendor",
+"auth-prod.api.wyze.com": "vendor",
+"devicemgmt-service-beta.wyze.com": "vendor",
+"hms.api.wyze.com": "vendor",
+"wyze-earth-service.wyzecam.com": "vendor",
+"wyze-lockwood-service.wyzecam.com": "vendor",
+"wyze-membership-service.wyzecam.com": "vendor",
+"wyze-platform-service.wyzecam.com": "vendor",
+"wyze-sirius-service.wyzecam.com": "vendor",
+"yd-saas-toc.wyzecam.com": "vendor"
+},
+"vendor_domains": [
+"wyze.com"
+]
+},
+"xbox": {
+"hosts": {
+"accounts.xboxlive.com": "vendor",
+"achievements.xboxlive.com": "vendor",
+"auth.xboxlive.com": "vendor",
+"avatar-ssl.xboxlive.com": "vendor",
+"cqs.xboxlive.com": "vendor",
+"device.auth.xboxlive.com": "vendor",
+"displaycatalog.mp.microsoft.com": "vendor",
+"eplists.xboxlive.com": "vendor",
+"gameclipsmetadata.xboxlive.com": "vendor",
+"images-eds-ssl.xboxlive.com": "vendor",
+"images-eds.xboxlive.com": "vendor",
+"login.live.com": "auth",
+"mediahub.xboxlive.com": "vendor",
+"peoplehub.xboxlive.com": "vendor",
+"profile.xboxlive.com": "vendor",
+"screenshotsmetadata.xboxlive.com": "vendor",
+"sisu.xboxlive.com": "vendor",
+"social.xboxlive.com": "vendor",
+"title.mgt.xboxlive.com": "vendor",
+"titlehub.xboxlive.com": "vendor",
+"user.auth.xboxlive.com": "vendor",
+"user.mgt.xboxlive.com": "vendor",
+"userpresence.xboxlive.com": "vendor",
+"usersearch.xboxlive.com": "vendor",
+"userstats.xboxlive.com": "vendor",
+"xblmessaging.xboxlive.com": "vendor",
+"xboxlive.com": "vendor",
+"xccs.xboxlive.com": "vendor",
+"xsts.auth.xboxlive.com": "vendor"
+},
+"vendor_domains": [
+"microsoft.com"
+]
+},
+"xiaomi_cloud_map_extractor": {
+"hosts": {
+"account.xiaomi.com": "vendor",
+"mi.com": "vendor",
+"sts.api.io.mi.com": "vendor",
+"xiaomi.com": "vendor"
+},
+"vendor_domains": [
+"mi.com"
+]
+},
+"xiaomi_home": {
+"hosts": {
+"account.xiaomi.com": "vendor",
+"cdn.cnbj1.fds.api.mi-img.com": "vendor",
+"ha.api.io.mi.com": "vendor",
+"ha.mqtt.io.mi.com": "vendor",
+"home.mi.com": "vendor",
+"open.account.xiaomi.com": "vendor",
+"www.google.com": "shared"
+},
+"vendor_domains": [
+"mi.com"
+]
+},
+"xiaomi_miot": {
+"hosts": {
+"account.xiaomi.com": "vendor",
+"api.io.mi.com": "vendor",
+"api2.mina.mi.com": "vendor",
+"business.smartcamera.api.io.mi.com": "vendor",
+"hacc.miot-spec.com": "vendor",
+"home.miot-spec.com": "vendor",
+"i.mi.com": "vendor",
+"processor.smartcamera.api.io.mi.com": "vendor",
+"spec.miot-spec.com": "vendor",
+"sts.api.io.mi.com": "vendor",
+"userprofile.mina.mi.com": "vendor"
+},
+"vendor_domains": [
+"mi.com"
+]
+},
+"xtend_tuya": {
+"hosts": {
+"apigw-sg.iotbing.com": "vendor",
+"apigw.iotbing.com": "vendor",
+"apigw.tuyaeu.com": "vendor",
+"apigw.tuyaus.com": "vendor",
+"m1-sg.iotbing.com": "vendor",
+"m1.tuyacn.com": "vendor",
+"m1.tuyaeu.com": "vendor",
+"m1.tuyaus.com": "vendor",
+"openapi-sg.iotbing.com": "vendor",
+"openapi-ueaz.tuyaus.com": "vendor",
+"openapi-weaz.tuyaeu.com": "vendor",
+"openapi.tuyacn.com": "vendor",
+"openapi.tuyaeu.com": "vendor",
+"openapi.tuyain.com": "vendor",
+"openapi.tuyaus.com": "vendor"
+},
+"vendor_domains": [
+"tuya.com"
+]
+},
+"yale": {
+"hosts": {
+"account.aaecosystem.com": "vendor",
+"account.august.com": "vendor",
+"api-production.august.com": "vendor",
+"api.aaecosystem.com": "vendor",
+"oauth.aaecosystem.com": "vendor",
+"websocket.aaecosystem.com": "vendor"
+},
+"vendor_domains": [
+"yalehome.com"
+]
+},
+"yandex_smart_home": {
+"hosts": {
+"dialogs.yandex.net": "vendor",
+"dialogs.yandex.ru": "vendor",
+"oauth.yandex.ru": "vendor",
+"social.yandex.net": "vendor",
+"stream.yaha-cloud.ru": "optional",
+"yaha-cloud.ru": "optional",
+"yandex.ru": "vendor"
+},
+"vendor_domains": [
+"yandex.com"
+]
+},
+"yolink": {
+"hosts": {
+"api-eu.yosmart.com": "vendor",
+"api.yosmart.com": "vendor",
+"mqtt.api.yosmart.com": "vendor"
+},
+"vendor_domains": [
+"yosmart.com"
+]
+},
+"zaptec": {
+"hosts": {
+"api.zaptec.com": "vendor",
+"servicebus.azure.net": "shared",
+"servicebusname.servicebus.windows.net": "shared"
+},
+"vendor_domains": [
+"zaptec.com"
+]
+},
+"zonneplan_one": {
+"hosts": {
+"app-api.zonneplan.nl": "vendor"
+},
+"vendor_domains": [
+"zonneplan.nl"
+]
+}
+},
+"shared": [
+"akamai.net",
+"akamaihd.net",
+"akamaized.net",
+"aliyuncs.com",
+"amazonaws.com",
+"amazoncognito.com",
+"appspot.com",
+"awsapps.com",
+"azure-api.net",
+"azure-devices.net",
+"azureedge.net",
+"azurefd.net",
+"azurewebsites.net",
+"cloudapp.azure.com",
+"cloudapp.net",
+"cloudfront.net",
+"cloudfunctions.net",
+"core.windows.net",
+"digitaloceanspaces.com",
+"edgekey.net",
+"edgesuite.net",
+"elasticbeanstalk.com",
+"fastly.net",
+"fastlylb.net",
+"firebaseapp.com",
+"firebaseio.com",
+"herokuapp.com",
+"myqcloud.com",
+"netlify.app",
+"ondigitalocean.app",
+"pages.dev",
+"run.app",
+"servicebus.windows.net",
+"trafficmanager.net",
+"vercel.app",
+"volces.com",
+"web.app",
+"workers.dev"
+],
+"version": 1
+}

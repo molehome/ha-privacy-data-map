@@ -23,6 +23,7 @@ from .const import (
     STORAGE_VERSION,
 )
 from .live_medals import LiveMedals
+from .observation import DnsObserver
 from .scanner import Report, async_scan
 
 _LOGGER = logging.getLogger(__name__)
@@ -74,6 +75,8 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         self._unsubs: list[CALLBACK_TYPE] = []
         # Set only when the user turned on live medal updates.
         self.live_medals: LiveMedals | None = None
+        # Set only when the user added a DNS server.
+        self.dns: DnsObserver | None = None
 
     async def async_load_baseline(self) -> None:
         """Load the stored baseline."""
@@ -123,6 +126,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         report = await async_scan(
             self.hass,
             live_medals=self.live_medals.status if self.live_medals else None,
+            dns=self.dns is not None,
         )
         await self._async_compare(report.flows)
         return report
@@ -186,6 +190,12 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         await self._store.async_save(self.baseline)
         self._async_update_issue()
         self.async_update_listeners()
+
+    def connections(self) -> dict[str, str]:
+        """Each integration's connection label, from the latest scan."""
+        if self.data is None:
+            return {}
+        return {i.domain: i.connection for i in self.data.integrations}
 
     def baseline_view(self) -> dict[str, Any]:
         """Return the baseline for the panel."""

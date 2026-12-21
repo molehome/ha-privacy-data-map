@@ -869,7 +869,7 @@ an entry's medal has changed. They appear after you update Privacy Data Map in M
 box, the integration never contacts this site.</p>
 <h2 id="live-medals">Live medal updates (optional, off by default)</h2>
 <p>If you want medals sooner, you can turn on <strong>live medal updates</strong> in Privacy Data Map's options in
-Home Assistant. <strong>It is the only network call the integration can ever make, and only if you choose it.</strong></p>
+Home Assistant. <strong>It is the only internet connection the integration can ever make, and only if you choose it.</strong></p>
 <ul>
   <li><strong>What it does:</strong> once a day, at a random minute, it downloads one file of medal levels from this site.</li>
   <li><strong>What it sends:</strong> a plain request for that file. No identifier, no version, and nothing about your

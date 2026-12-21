@@ -6,7 +6,7 @@
     "step": {
       "user": {
         "title": "Privacy Data Map",
-        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It stores only labels and counts, and it makes no network calls. The one exception is optional: live medal updates, which stay off unless you turn them on in the integration's options. A Privacy panel will appear in the sidebar for administrators."
+        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It stores only labels and counts, and it makes no network calls. The one exception is optional: live medal updates, which stay off unless you turn them on in the integration's options. Beta versions can also read Home Assistant's lookups from your own DNS server, if you add it. A Privacy panel will appear in the sidebar for administrators."
       }
     }
   },
@@ -34,6 +34,10 @@
           }
         }
       }
+    },
+    "dns_address_changed": {
+      "title": "Home Assistant's address has changed",
+      "description": "Privacy Data Map reads DNS lookups made by Home Assistant's own address. When you set it up that was {before}; it is now {now}, so new lookups may be missed.\n\nGo to **Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**, check the addresses and save."
     }
   },
   "services": {
@@ -45,15 +49,57 @@
   "options": {
     "step": {
       "init": {
+        "title": "Privacy Data Map options",
+        "description": "Both are optional and off by default.",
+        "menu_options": {
+          "medals": "Live medal updates",
+          "dns": "DNS lookups from TelltaleDNS (beta)",
+          "dns_off": "Turn off DNS lookups and delete what was learned"
+        }
+      },
+      "medals": {
         "title": "Live medal updates (optional)",
-        "description": "Off by default. Leave this off and Privacy Data Map never connects to the internet: medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from {site}. **This is the only network call Privacy Data Map can ever make, and it happens only if you choose it.**\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
+        "description": "Off by default. Leave this off and Privacy Data Map never connects to the internet: medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from {site}. **This is the only internet connection Privacy Data Map can ever make, and it happens only if you choose it.**\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
         "data": {
           "live_medals": "Download review medals once a day"
         },
         "data_description": {
-          "live_medals": "Off unless you turn it on. The only network call Privacy Data Map can make."
+          "live_medals": "Off unless you turn it on. The only internet connection Privacy Data Map can make."
         }
+      },
+      "dns": {
+        "title": "DNS lookups (beta, optional)",
+        "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your TelltaleDNS server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The token:** create one in TelltaleDNS with only the `querylog:read` permission. To be stricter, put Home Assistant in its own TelltaleDNS group and limit the token to that group. The token is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before treating anything as new.",
+        "data": {
+          "url": "TelltaleDNS address",
+          "token": "Token",
+          "addresses": "Home Assistant's own IP addresses",
+          "verify_ssl": "Check the security certificate",
+          "learn_from_history": "Learn from past lookups"
+        },
+        "data_description": {
+          "url": "For example {example}. Use https if your server offers it: over http the token crosses your network unencrypted.",
+          "token": "Leave blank to keep the one already saved.",
+          "addresses": "Separate several with commas. Only lookups from these addresses are read.",
+          "verify_ssl": "Turn off only if your server uses a self-signed certificate.",
+          "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
+        }
+      },
+      "dns_off": {
+        "title": "Turn off DNS lookups",
+        "description": "Privacy Data Map will stop reading your DNS server and delete everything it learned from it, including the saved token."
       }
+    },
+    "error": {
+      "invalid_url": "Enter just the server's address and port, starting with http or https and with nothing after the port.",
+      "not_local": "That address is not on your local network, so Privacy Data Map will not connect to it.",
+      "cannot_connect": "Could not read lookups from that address. Check that it is right and that TelltaleDNS is running.",
+      "invalid_auth": "TelltaleDNS refused the token.",
+      "missing_permission": "The token works but cannot read the query log. It needs the querylog:read permission.",
+      "names_hidden": "TelltaleDNS is hiding the names of Home Assistant's lookups. Set the privacy level to 0 for its group.",
+      "no_lookups": "Connected, but found no lookups from these addresses in the last day. Check the addresses, and that Home Assistant uses this DNS server.",
+      "invalid_addresses": "Enter Home Assistant's IP addresses, separated by commas.",
+      "token_needed": "Enter a token."
     }
   }
 }

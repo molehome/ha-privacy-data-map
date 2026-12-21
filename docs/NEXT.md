@@ -1,12 +1,12 @@
 # Handover: where things stand and what's next
 
-Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagged yet.
+Last updated: 2026-12-21, DNS beta. v0.1.0 is released; `main` is at 0.2.0b1, not yet published.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | Pre-release, not tagged. Phase 1 plus opt-in live medal updates (off by default). v0.1.0 ready (2026-12-21): brand icon added, HACS check passes all 10 checks with nothing ignored, release notes current. Maintainer runs Actions → Release → Run workflow, then submits to hacs/default |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b1: DNS lookups from TelltaleDNS, beta versions only ([design](DNS-INTEGRATION.md)). Next: step 3c, the full panel view and alerts |
 | Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 45+ entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
@@ -14,8 +14,21 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
-| DNS endpoints (data only) | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: 881 vendor and sign-in hosts for 196 of 202 integrations, every host decided (`endpoints/decisions.yaml`). Not shipped, not on the site. The fortnightly Saturday task rescans changed integrations and decides new hosts |
+| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: 881 vendor and sign-in hosts for 196 of 202 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for the DNS beta; not on the site. The fortnightly Saturday task rescans changed integrations and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them) |
+
+## Releases
+
+The maintainer runs Actions → Release → Run workflow. It publishes the version in `manifest.json`, with notes from
+`docs/releases/v<version>.md`. A version like `0.2.0b1` goes out as a pre-release; `0.1.1` as a normal release.
+
+**A normal release while the beta is running** (a knowledge-base update, say):
+
+1. Set the version to `0.1.1`, add its notes, and release. DNS lookups are hidden in it.
+2. Then set the next beta, such as `0.2.0b2`, add its notes, and release that too.
+
+Don't skip step 2. The Marketplace offers a beta only while it is newer than the latest normal release, so beta users
+would otherwise be offered 0.1.1, which turns DNS lookups off (their settings and what was learned are kept).
 
 ## Infrastructure
 
@@ -35,7 +48,7 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 ## Decided, so don't reopen
 
 - One branch: `main`.
-- The integration makes no network calls unless the user turns on live medal updates (off by default, the only one); bundled medals ship as a snapshot.
+- The integration makes no network calls unless the user turns on live medal updates (off by default, the only internet call) or, in betas, adds their own DNS server; bundled medals ship as a snapshot.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
 - Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.
@@ -61,7 +74,8 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
    that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
-4. Later: Phase 3 (DNS observation via TelltaleDNS, using `kb/endpoints/`), default Marketplace listing, Home Assistant brands entry,
+4. **DNS lookups**: step 3c in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order).
+5. Later: default Marketplace listing, Home Assistant brands entry,
    Tier 3 generated "stays local" stubs.
 
 ## Built 2026-12-21: showing the panel on the site (original proposal)

@@ -2,9 +2,9 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** first release, v0.1.0. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** first release, v0.1.0; DNS lookups are on trial in beta versions. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
-> **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on.
+> **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on. Beta versions can also read your own DNS server on your local network, if you add it: [DNS lookups](#dns-lookups-beta-off-by-default).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-record-dark.webp">
@@ -75,7 +75,7 @@ Each integration's connection carries one of these labels. Nothing is guessed.
 | Declared | The integration's own manifest says how it connects. Nothing has watched your network |
 | From your setup | Your configuration decides it, for example Overkiz set to the cloud API, or analytics sharing turned on |
 | Unknown | The integration does not say how it connects |
-| Observed | Reserved for traffic seen in your DNS logs (planned) |
+| Observed | Reserved for lookups seen by your DNS server (planned; see [DNS lookups](#dns-lookups-beta-off-by-default)) |
 
 Connections are shown as **Cloud** (talks to a company's servers), **Local** (talks to a device on your network), **Internal** (talks to nothing; it only works things out inside Home Assistant, such as Sun or templates; the manifest calls this `calculated`) or **Unknown**.
 
@@ -115,7 +115,7 @@ More reviews that keep an entry at the same medal don't create an update.
 
 ### Live medal updates (optional, off by default)
 
-**This is the only network call Privacy Data Map can make, and it happens only if you turn it on.** It is off when you
+**This is the only internet connection Privacy Data Map can make, and it happens only if you turn it on.** It is off when you
 install, and it stays off unless you open **Settings → Devices & services → Privacy Data Map → Configure** and switch it on.
 
 | | |
@@ -126,19 +126,37 @@ install, and it stays off unless you open **Settings → Devices & services → 
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a cloud connection, Home Assistant shows the usual "New data leaving your home" repair when you turn it on, and the panel footer says the call is on |
 | Turning it off | Switch it off in the same place. Downloads stop immediately and the bundled medals apply again |
 
-The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py); a test checks that no other module opens a connection.
+The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py); a test checks that no other module opens a connection, apart from the DNS reader below.
+
+### DNS lookups (beta, off by default)
+
+Only in beta versions. If you run [TelltaleDNS](https://github.com/paimonsoror/telltaledns), Privacy Data Map can read which
+internet addresses Home Assistant looks up and work out which integration asked. Turn it on in
+**Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**.
+
+| | |
+| --- | --- |
+| Where it connects | Only to the server you enter, and only if it is on your local network. Nothing goes to the internet |
+| What it reads | Lookups made by Home Assistant itself, never by your other devices |
+| What it stores | Hostnames, the first and last day seen, and the likely integration, in `.storage/privacy_data_map.dns`. No times or counts |
+| What it proves | That Home Assistant asked for an address, not that it connected or what it sent |
+| How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a local connection, and the panel footer says so |
+| Turning it off | Choose **Turn off DNS lookups** in the same place. Everything it learned is deleted, the token included |
+
+The code is in [`dns_source.py`](custom_components/privacy_data_map/dns_source.py) (the connection) and
+[`observation.py`](custom_components/privacy_data_map/observation.py); the design is in [docs/DNS-INTEGRATION.md](docs/DNS-INTEGRATION.md).
 
 ## Design principles
 
-- **No network calls unless you ask.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. The single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Links in the panel only open in your browser when you click them.
+- **No network calls unless you ask.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. The single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Beta versions add one more on the same terms, to your own DNS server on your local network. Links in the panel only open in your browser when you click them.
 - **Read-only.** It never changes your configuration or blocks traffic.
-- **Stores labels and counts, never your data.** No entity states, locations or history are copied.
+- **Stores labels and counts, never your data.** No entity states, locations or history are copied. With DNS lookups on (beta), it also stores the hostnames Home Assistant looked up.
 - **Facts, not verdicts.** No privacy score.
 - **Not legal advice.**
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline` (and `.storage/privacy_data_map.dns` while [DNS lookups](#dns-lookups-beta-off-by-default) are on), in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes both. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
 
 ## How it works
 
@@ -155,7 +173,7 @@ Analytics only counts as sending data when sharing is switched on.
 ## Documentation
 
 - [Where things stand and what's next](docs/NEXT.md)
-- [Design](docs/DESIGN.md)
+- [Design](docs/DESIGN.md) and [DNS lookups design](docs/DNS-INTEGRATION.md)
 - [Decision log](docs/DECISIONS.md)
 - [Knowledge base and how to contribute](kb/README.md)
 - [privacydatamap.org site and review service](site/README.md)

@@ -1,4 +1,4 @@
-"""Opt-in live medal updates: the integration's only network call.
+"""Opt-in live medal updates: the integration's only internet call.
 
 Off by default. It runs only if you turn on "Live medal updates" in the
 integration's options. When on, once a day at a random minute, it downloads one
@@ -15,7 +15,8 @@ file of review medal levels from privacydatamap.org:
 Nothing is sent but the request itself, which, like any web request, carries
 your IP address to the site's host, Cloudflare. If a download fails, the
 medals bundled with the release are used. Turning the option off stops it.
-No other module in this integration opens a network connection; a test checks.
+The only other module that opens a connection is dns_source.py, which reads a DNS
+server on the local network if the user adds one; a test checks.
 """
 
 from __future__ import annotations

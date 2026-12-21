@@ -35,6 +35,8 @@ def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
     return {
         "report": report.as_dict() if report else None,
         "baseline": coordinator.baseline_view(),
+        # None unless the user added a DNS server.
+        "dns": coordinator.dns.view() if coordinator.dns else None,
     }
 
 

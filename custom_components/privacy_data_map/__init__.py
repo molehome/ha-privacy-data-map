@@ -7,9 +7,16 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.start import async_at_started
 
-from .const import CONF_LIVE_MEDALS, DOMAIN, ISSUE_NEW_FLOWS, SERVICE_RESCAN
+from .const import (
+    CONF_DNS,
+    CONF_LIVE_MEDALS,
+    DOMAIN,
+    ISSUE_NEW_FLOWS,
+    SERVICE_RESCAN,
+)
 from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
 from .live_medals import LiveMedals
+from .observation import DnsObserver, async_dns_available, async_remove_store
 from .panel import async_register_panel, async_unregister_panel
 from .websocket import async_register_websocket
 
@@ -32,11 +39,25 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
 
     if entry.options.get(CONF_LIVE_MEDALS, False):
         # Off by default. Only when the user has turned it on: a daily signed
-        # download of medal levels, the integration's one network call.
+        # download of medal levels, the integration's one internet call.
         coordinator.live_medals = LiveMedals(
             hass, lambda: hass.async_create_task(coordinator.async_request_refresh())
         )
         entry.async_on_unload(coordinator.live_medals.async_stop)
+
+    dns = entry.options.get(CONF_DNS)
+    if dns and await async_dns_available(hass):
+        # Off by default, and only offered in beta versions. Only when the user has
+        # added their own DNS server: reads Home Assistant's lookups from it, on
+        # the local network.
+        coordinator.dns = DnsObserver(
+            hass, dict(dns), coordinator.async_update_listeners, coordinator.connections
+        )
+        await coordinator.dns.async_load()
+        entry.async_on_unload(coordinator.dns.async_stop)
+    elif not dns:
+        # Turned off, or never on: keep nothing that was learned.
+        await async_remove_store(hass)
 
     async def _first_scan(_hass: HomeAssistant) -> None:
         # Runs once Home Assistant has started, so the first scan (the
@@ -45,6 +66,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
         coordinator.async_start_listeners()
         if coordinator.live_medals is not None:
             coordinator.live_medals.async_start()
+        if coordinator.dns is not None:
+            coordinator.dns.async_start()
 
     entry.async_on_unload(async_at_started(hass, _first_scan))
 
@@ -66,4 +89,5 @@ async def async_remove_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> 
     """Remove stored data when the integration is deleted."""
     coordinator = PrivacyDataMapCoordinator(hass, entry)
     await coordinator.async_remove_store()
+    await async_remove_store(hass)
     ir.async_delete_issue(hass, DOMAIN, ISSUE_NEW_FLOWS)

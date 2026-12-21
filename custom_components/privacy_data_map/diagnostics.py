@@ -48,4 +48,6 @@ async def async_get_config_entry_diagnostics(
         "recorder_keep_days": report.recorder_keep_days,
         "pending_flows": len(coordinator.baseline["pending"]),
         "live_medals": report.live_medals,
+        # Counts only: hostnames can say a lot about a home.
+        "dns": coordinator.dns.counts() if coordinator.dns else None,
     }

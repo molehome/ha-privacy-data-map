@@ -76,6 +76,8 @@ class Report:
     flows: dict[str, str] = field(default_factory=dict)
     # None unless the user turned on live medal updates.
     live_medals: dict[str, Any] | None = None
+    # Whether lookups are read from the user's DNS server.
+    dns: bool = False
 
     @property
     def cloud_integrations(self) -> list[IntegrationRecord]:
@@ -153,11 +155,14 @@ LIVE_MEDALS_NOTE = (
 
 
 async def async_scan(
-    hass: HomeAssistant, live_medals: dict[str, Any] | None = None
+    hass: HomeAssistant,
+    live_medals: dict[str, Any] | None = None,
+    dns: bool = False,
 ) -> Report:
     """Scan the instance and return a report.
 
     live_medals is the status of the opt-in medal download, or None when off.
+    dns says whether the user added a DNS server to read lookups from.
     """
     entries = [
         entry for entry in hass.config_entries.async_entries() if entry.domain != DOMAIN
@@ -261,12 +266,12 @@ async def async_scan(
             )
         )
 
-    # The integration's own network call, listed like any other flow while on.
+    # The integration's own internet call, listed like any other flow while on.
     records.extend(
         [_own_record(knowledge.get(DOMAIN), live)] if live_medals is not None else []
     )
 
-    _apply_opt_ins(hass, records)
+    _apply_opt_ins(hass, records, dns)
     records.sort(key=_record_sort_key)
 
     report = Report(
@@ -285,6 +290,7 @@ async def async_scan(
         companion_devices=adapters.companion_devices(hass, entities_by_entry),
         recorder_keep_days=adapters.recorder_keep_days(hass),
         live_medals=dict(live_medals) if live_medals is not None else None,
+        dns=dns,
     )
     report.flows = flow_keys(report)
     return report
@@ -310,8 +316,36 @@ def _own_record(
     )
 
 
-def _apply_opt_ins(hass: HomeAssistant, records: list[IntegrationRecord]) -> None:
-    """Cloud integrations that only send data when the user opts in."""
+DNS_NOTE = (
+    "You added your DNS server: every 15 minutes, Privacy Data Map reads Home "
+    "Assistant's own lookups from it, on your local network. Turn it off in Privacy "
+    "Data Map's options."
+)
+
+
+def _dns_record() -> IntegrationRecord:
+    """Privacy Data Map itself, while it reads the user's DNS server."""
+    return IntegrationRecord(
+        domain=DOMAIN,
+        name="Privacy Data Map (DNS lookups)",
+        iot_class="local_polling",
+        connection=CONNECTION_LOCAL,
+        custom=True,
+        entry_count=1,
+        entity_count=0,
+        categories=[],
+        evidence=EVIDENCE_SETUP,
+        leaves_home=False,
+        note=DNS_NOTE,
+    )
+
+
+def _apply_opt_ins(
+    hass: HomeAssistant, records: list[IntegrationRecord], dns: bool
+) -> None:
+    """What depends on the user opting in: the DNS source, and analytics sharing."""
+    if dns:
+        records.append(_dns_record())
     for record in records:
         if record.domain == "analytics":
             sharing = adapters.analytics_sharing(hass)

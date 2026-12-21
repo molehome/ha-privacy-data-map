@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | The DNS trial runs in the public repository, as beta versions; normal releases hide the option | Maintainer's choice: simpler than a second repository, and installs through the Marketplace. Anyone who turns on betas can join |
+| 2026-12-21 | The release workflow marks a version like `0.2.0b1` as a pre-release by itself | A beta can't be published as a normal release by mistake |
 | 2026-12-21 | DNS integration covers Home Assistant's own lookups only | Maintainer's choice. Other devices' lookups are the household's browsing |
 | 2026-12-21 | Read DNS servers directly, TelltaleDNS only at first; no generic log sensor. The maintainer runs it before release | Maintainer wants to run it himself for a while. A sensor would copy lookups into the recorder |
 | 2026-12-21 | DNS alerts: quiet learning, then alert on new domains. An integration that says it is local but looks up its vendor's cloud is flagged even while learning | Maintainer's choice of learn-then-alert. The exception and an end-of-learning summary stop a baseline hiding what was already happening |
@@ -60,4 +62,3 @@ Newest first.
 ## Open
 
 - Report format: the panel exports Markdown today; decide whether PDF is needed
-- DNS integration: whether to fill the baseline from TelltaleDNS's history instead of waiting 14 days

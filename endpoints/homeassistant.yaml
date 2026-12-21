@@ -1,0 +1,31 @@
+# Home Assistant's own traffic: hosts it contacts whatever integrations are set up.
+# Hand-written from the Home Assistant Core, Supervisor and operating system source, 2026-12-21.
+# Built into endpoints.json by scripts/build_endpoints.py. "suffix" also covers every subdomain.
+updates_and_services:
+  purpose: Home Assistant's own services, such as version checks, alerts and icons
+  hosts: {home-assistant.io: suffix}
+images:
+  purpose: Downloads of Home Assistant and add-on updates
+  hosts:
+    ghcr.io: exact
+    pkg-containers.githubusercontent.com: exact
+    registry-1.docker.io: exact
+    auth.docker.io: exact
+    production.cloudflare.docker.com: exact
+github:
+  purpose: Marketplace, add-on lists and update downloads
+  hosts:
+    github.com: exact
+    api.github.com: exact
+    codeload.github.com: exact
+    raw.githubusercontent.com: exact
+    objects.githubusercontent.com: exact
+    release-assets.githubusercontent.com: exact
+    www.githubstatus.com: exact
+    data-v2.hacs.xyz: exact
+libraries:
+  purpose: Downloads of the Python libraries integrations need
+  hosts: {pypi.org: exact, files.pythonhosted.org: exact}
+time:
+  purpose: Setting the clock
+  hosts: {time.cloudflare.com: exact, pool.ntp.org: suffix}

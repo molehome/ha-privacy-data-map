@@ -25,13 +25,28 @@ ISSUE_NEW_FLOWS: Final = "new_data_flows"
 
 SERVICE_RESCAN: Final = "rescan"
 
-# Opt-in live medal updates (off by default): the integration's only network
+# Opt-in live medal updates (off by default): the integration's only internet
 # call. See live_medals.py.
 CONF_LIVE_MEDALS: Final = "live_medals"
 DATA_LIVE_MEDALS: Final = f"{DOMAIN}_live_medals"
 LIVE_MEDALS_URL: Final = "https://privacydatamap.org/api/live-medals"
 # Ed25519 public key; the private key exists only as a Cloudflare Worker secret.
 LIVE_MEDALS_PUBLIC_KEY: Final = "57iHZvtHtqegjDeus5F2DBFa5bQOE2tlg+yUwmshmuM="
+
+# Opt-in DNS observation (off by default): reads Home Assistant's own lookups from
+# the user's DNS server on the local network. See dns_source.py and observation.py.
+CONF_DNS: Final = "dns"
+CONF_DNS_URL: Final = "url"
+CONF_DNS_TOKEN: Final = "token"
+CONF_DNS_ADDRESSES: Final = "addresses"
+CONF_DNS_VERIFY_SSL: Final = "verify_ssl"
+CONF_DNS_HISTORY: Final = "learn_from_history"
+# Home Assistant's addresses when the user set this up, to notice a change.
+CONF_DNS_DETECTED: Final = "detected"
+DNS_STORAGE_KEY: Final = f"{DOMAIN}.dns"
+DNS_READ_INTERVAL: Final = timedelta(minutes=15)
+DNS_LEARNING_DAYS: Final = 14
+ISSUE_DNS_ADDRESS: Final = "dns_address_changed"
 
 # Connection labels derived from the manifest iot_class.
 CONNECTION_CLOUD: Final = "cloud"

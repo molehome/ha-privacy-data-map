@@ -21,14 +21,16 @@ FORBIDDEN_JS = re.compile(
 )
 
 
-# The one exception: opt-in live medal updates, off unless the user turns them on.
+# The two exceptions, both off unless the user turns them on: live medal updates
+# from the internet, and the user's own DNS server on the local network.
 NETWORK_MODULE = "live_medals.py"
+LOCAL_NETWORK_MODULE = "dns_source.py"
 
 
 def test_python_makes_no_network_calls() -> None:
-    """No module but the opt-in live medal module opens a network connection."""
+    """No module but the two opt-in ones opens a network connection."""
     for path in COMPONENT.rglob("*.py"):
-        if path.name == NETWORK_MODULE:
+        if path.name in (NETWORK_MODULE, LOCAL_NETWORK_MODULE):
             continue
         assert not FORBIDDEN_PYTHON.search(path.read_text()), path.name
 
@@ -42,6 +44,18 @@ def test_live_medal_module_calls_one_fixed_address() -> None:
     const = (COMPONENT / "const.py").read_text()
     urls = re.findall(r"https?://[^\s\"']+", const)
     assert urls == ["https://privacydatamap.org/api/live-medals"]
+
+
+def test_dns_module_stays_on_the_local_network() -> None:
+    """One connection, through the local-only resolver, never redirected."""
+    source = (COMPONENT / LOCAL_NETWORK_MODULE).read_text()
+    assert source.count("ClientSession(") == 1
+    assert source.count("self._session.get(") == 1
+    assert "resolver=LocalResolver()" in source
+    assert "allow_redirects=False" in source
+    assert "trust_env=False" in source
+    assert not re.search(r"\.(post|put|patch|delete)\(", source)
+    assert not re.search(r"https?://", source)
 
 
 def test_panel_makes_no_network_calls() -> None:

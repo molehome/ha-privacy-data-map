@@ -4,6 +4,10 @@ name: Release
 # docs/releases/<tag>.md. The tag must match the version in manifest.json.
 # Or run it from the Actions tab ("Run workflow"): it tags the head of main with the
 # manifest version, then creates the release.
+#
+# A version such as 0.2.0b1 (a, b, rc or dev) is published as a pre-release: only people
+# who turned on beta versions are offered it. Worked out from the version, so a beta can't
+# go out as a normal release by mistake.
 on:
   push:
     tags: ["v*.*.*"]
@@ -34,8 +38,16 @@ jobs:
           fi
           test -f "docs/releases/${tag}.md"
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if printf '%s' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "flags=--latest" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(a|b|rc|\.dev)[0-9]+$'; then
+            echo "flags=--prerelease" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version ${version} is neither 1.2.3 nor 1.2.3b1"; exit 1
+          fi
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
-        run: gh release create "${TAG}" --repo "${GITHUB_REPOSITORY}" --title "${TAG}" --notes-file "docs/releases/${TAG}.md" --target "${GITHUB_SHA}"
+          FLAGS: ${{ steps.tag.outputs.flags }}
+        run: gh release create "${TAG}" --repo "${GITHUB_REPOSITORY}" --title "${TAG}" --notes-file "docs/releases/${TAG}.md" --target "${GITHUB_SHA}" "${FLAGS}"

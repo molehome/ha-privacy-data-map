@@ -44,7 +44,7 @@ Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_
 | --- | --- | --- | --- |
 | Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
 | Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a snapshot refreshed every two weeks | Company responsible, regions, transfers, recipients, retention, AI training |
-| Observation (optional) | Observed | Planned: DNS lookups by the HA host only, read from TelltaleDNS first ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
+| Observation (optional) | Observed | In beta: DNS lookups by the HA host only, read from TelltaleDNS first ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
 
 A field with no evidence shows **Unknown**. Connections are shown as Cloud, Local, Internal (manifest `calculated`) or Unknown; built-in hardware integrations count as Local.
 
@@ -59,7 +59,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | `lock`, `alarm_control_panel` | Home security state |
 | Weight, body composition, blood pressure, sleep sensors | Health (special category) |
 
-**Mismatch flag (Phase 3, not built):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
+**Mismatch flag (Phase 3; in beta the panel marks these, alerts are not built yet):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Exposures
 
@@ -85,7 +85,7 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **GitHub review (2 points):** an issue from the `kb_review` template. `.github/workflows/kb-review.yml` sends it to the site with a GitHub Actions OIDC token, which the Worker verifies (this repository, `main`, that workflow, `issues` event), so no shared secret exists. Accounts must be 30+ days old.
 - **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+ from at least 3 networks (or with a GitHub review); any unsupported statement makes it Disputed. A second review from the same network, bursts, and reviews sent too fast or without opening sources are held for a person.
 - **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); in the panel the medal pill (or "Needs review") is itself the link to the entry's review page. By default the integration never contacts the site.
-- **Live medal updates (opt-in, off by default):** the integration's only network call. `live_medals.py` fetches `GET /api/live-medals` once a day at a random minute: no identifier, version, query string or cookie, fixed `User-Agent: privacy-data-map`, `If-None-Match` so most checks are a 304. The response is `{v, payload, sig}`; the payload (medal levels and `as_of`) is signed with Ed25519 by the Worker (`MEDALS_SIGNING_KEY`, a non-exportable `secret_key` binding) and verified against the public key in `const.py`. Files older than 45 days or not signed by that key are ignored. Live levels are held in memory and win over the bundled snapshot when at least as new; entries themselves only change in releases. While on, the scanner adds Privacy Data Map itself as a cloud flow (with its own knowledge-base entry, `kb/privacy_data_map.yaml`), so turning it on raises the usual new-flow repair. Worker invocation logs are off, so no log of installs' IP addresses builds up.
+- **Live medal updates (opt-in, off by default):** the integration's only internet call. `live_medals.py` fetches `GET /api/live-medals` once a day at a random minute: no identifier, version, query string or cookie, fixed `User-Agent: privacy-data-map`, `If-None-Match` so most checks are a 304. The response is `{v, payload, sig}`; the payload (medal levels and `as_of`) is signed with Ed25519 by the Worker (`MEDALS_SIGNING_KEY`, a non-exportable `secret_key` binding) and verified against the public key in `const.py`. Files older than 45 days or not signed by that key are ignored. Live levels are held in memory and win over the bundled snapshot when at least as new; entries themselves only change in releases. While on, the scanner adds Privacy Data Map itself as a cloud flow (with its own knowledge-base entry, `kb/privacy_data_map.yaml`), so turning it on raises the usual new-flow repair. Worker invocation logs are off, so no log of installs' IP addresses builds up.
 - **No privacy policy found:** `/no-policy/` lists integrations in `kb/_no-policy.yaml` (each must have an `incomplete` entry and the URLs we checked). Anyone can send a policy link (`POST /api/policy-submissions`: Turnstile, https only, 5 per network per day). `policy-submissions.yml` reads them hourly through `/api/policy-submissions/pending` with its OIDC token and keeps one `policy-submission` issue per integration. Links are deleted after 90 days.
 - **Requests:** `/request/` lets anyone ask for an integration (Turnstile, no email, no free text). Only domains in `site/data/integrations.json` (built-in device and service integrations, plus custom integrations with 25+ analytics installs; `scripts/build_integration_list.py`) are accepted. D1 `requests` keeps a count per domain; `request_log` keeps a keyed network-block fingerprint for 30 days so each network counts once. `kb-requests.yml` (hourly) opens one `kb-request` issue per requested domain, keeps its count current and closes it when the entry is published.
 
@@ -101,7 +101,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 
 ## Design principles
 
-- No network calls unless the user turns on live medal updates (off by default; the only one); `iot_class: calculated`, which describes the default. Phase 3 would add one more opt-in call, to the user's own DNS server on the local network.
+- No network calls unless the user turns on live medal updates (off by default; the only one); `iot_class: calculated`, which describes the default. Beta versions add one more opt-in call, to the user's own DNS server on the local network.
 - Read-only.
 - No new copies of personal data.
 - Facts, not verdicts; no score.
@@ -115,7 +115,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | --- | --- | --- |
 | 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
 | 2 — Knowledge base (in progress) | 40 entries drafted; review site, medals and GitHub reviews live; next: more entries by install count, first tagged release | Entries for the most-installed integrations reviewed |
-| 3 — Observation (designed, not built) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS first, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
+| 3 — Observation (in beta) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS first, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
 
 ## Risks
 

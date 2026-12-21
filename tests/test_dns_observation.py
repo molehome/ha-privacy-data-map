@@ -1,0 +1,725 @@
+"""Reading TelltaleDNS, learning a baseline, and the promises made about it."""
+
+from __future__ import annotations
+
+from collections.abc import AsyncIterator, Callable
+from datetime import UTC, datetime, timedelta
+import json
+from typing import Any
+from unittest.mock import patch
+
+from aiohttp import web
+from aiohttp.test_utils import TestServer
+from freezegun.api import FrozenDateTimeFactory
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import issue_registry as ir
+from homeassistant.setup import async_setup_component
+from homeassistant.util import dt as dt_util
+import pytest
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.privacy_data_map.const import CONF_DNS, DOMAIN
+from custom_components.privacy_data_map.diagnostics import (
+    async_get_config_entry_diagnostics,
+)
+from custom_components.privacy_data_map.dns_source import (
+    AuthError,
+    DnsSourceError,
+    HiddenNamesError,
+    InvalidUrlError,
+    LocalResolver,
+    NoLookupsError,
+    NotLocalError,
+    PermissionMissingError,
+    TelltaleSource,
+    async_check,
+    clean_url,
+    is_local,
+)
+from custom_components.privacy_data_map.observation import is_beta_version
+
+pytestmark = pytest.mark.usefixtures("socket_enabled")
+
+HA = "192.168.1.5"
+TV = "192.168.1.77"
+TOKEN = "tt_id_secret"
+NOW = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
+
+
+class FakeTelltale:
+    """Answers GET /api/v1/queries the way TelltaleDNS does, newest first."""
+
+    def __init__(self) -> None:
+        """Start empty."""
+        self.rows: list[dict[str, Any]] = []
+        self.calls: list[dict[str, str]] = []
+        self.status = 200
+        self.headers: dict[str, str] = {}
+        self.missing: list[str] = []
+        self.page = 1000
+        self.ignore_client = False
+        self.url = ""
+
+    def look_up(
+        self, name: str, when: datetime, client: str = HA, status: str = "cached"
+    ) -> None:
+        """Log one lookup."""
+        self.rows.append(
+            {
+                "name": name,
+                "client": client,
+                "status": status,
+                "tsUnixMicros": int(when.timestamp() * 1_000_000),
+            }
+        )
+
+    async def handle(self, request: web.Request) -> web.Response:
+        """Filter and page like the real endpoint."""
+        assert request.headers["Authorization"] == f"Bearer {TOKEN}"
+        query = dict(request.query)
+        self.calls.append(query)
+        if self.status != 200:
+            return web.json_response({}, status=self.status, headers=self.headers)
+        start, end = (
+            datetime.fromisoformat(query[key]).timestamp() * 1_000_000
+            for key in ("from", "to")
+        )
+        rows = [
+            r
+            for r in sorted(self.rows, key=lambda r: -r["tsUnixMicros"])
+            if start <= r["tsUnixMicros"] < end
+            and (self.ignore_client or r["client"] == query["client"])
+        ]
+        offset = int(query.get("cursor", 0))
+        more = offset + self.page < len(rows)
+        return web.json_response(
+            {
+                "items": rows[offset : offset + self.page],
+                "nextCursor": str(offset + self.page) if more else None,
+                "missingNodes": self.missing,
+                "scanned": {},
+            }
+        )
+
+
+@pytest.fixture(name="telltale")
+async def telltale_fixture() -> AsyncIterator[FakeTelltale]:
+    """A TelltaleDNS stand-in on this machine."""
+    fake = FakeTelltale()
+    app = web.Application()
+    app.router.add_get("/api/v1/queries", fake.handle)
+    server = TestServer(app, host="127.0.0.1")
+    await server.start_server()
+    fake.url = str(server.make_url("")).rstrip("/")
+    yield fake
+    await server.close()
+
+
+@pytest.fixture(autouse=True)
+def beta_fixture():
+    """These tests run as a beta version, whatever the manifest says."""
+    base = "custom_components.privacy_data_map"
+
+    async def _yes(_hass: HomeAssistant) -> bool:
+        return True
+
+    with (
+        patch(f"{base}.async_dns_available", _yes),
+        patch(f"{base}.config_flow.async_dns_available", _yes),
+    ):
+        yield
+
+
+@pytest.fixture(name="detected", autouse=True)
+def detected_fixture():
+    """Home Assistant's address on the network."""
+    found = [HA]
+
+    async def _detect(_hass: HomeAssistant) -> list[str]:
+        return list(found)
+
+    base = "custom_components.privacy_data_map"
+    with (
+        patch(f"{base}.observation.async_detect_addresses", _detect),
+        patch(f"{base}.config_flow.async_detect_addresses", _detect),
+    ):
+        yield found
+
+
+# The reader
+
+
+@pytest.mark.parametrize(
+    ("address", "local"),
+    [
+        ("10.1.2.3", True),
+        ("192.168.1.1", True),
+        ("172.31.0.1", True),
+        ("fd00::1", True),
+        ("::ffff:10.0.0.1", True),
+        ("::ffff:8.8.8.8", False),
+        ("8.8.8.8", False),
+        ("172.32.0.1", False),
+        ("100.64.0.1", False),
+        ("0.0.0.0", False),
+        ("2606:4700::1111", False),
+        ("nonsense", False),
+    ],
+)
+def test_is_local(address: str, local: bool) -> None:
+    """Only home network ranges count as local."""
+    assert is_local(address) is local
+
+
+def test_clean_url() -> None:
+    """Scheme, host and port; nothing hidden in the rest."""
+    assert clean_url(" http://10.1.2.3:8053/ ") == "http://10.1.2.3:8053"
+    for bad in (
+        "10.0.0.1:8053",
+        "ftp://10.0.0.1",
+        "http://user:pw@10.0.0.1",
+        "http://10.0.0.1/api",
+        "http://10.0.0.1/?x=1",
+        "http://10.0.0.1:99999",
+        "",
+    ):
+        with pytest.raises(InvalidUrlError):
+            clean_url(bad)
+    with pytest.raises(NotLocalError):
+        clean_url("http://1.1.1.1")
+
+
+async def read(fake: FakeTelltale, **kwargs):
+    async with TelltaleSource(fake.url, TOKEN, [HA]) as source:
+        return await source.async_read(NOW - timedelta(hours=1), NOW, **kwargs)
+
+
+async def test_read_pages_and_drops_other_devices(telltale: FakeTelltale) -> None:
+    """Every page is read, and another device's row is dropped even if sent."""
+    telltale.page = 2
+    telltale.ignore_client = True
+    for minute in range(5):
+        telltale.look_up("API.Hive.example.", NOW - timedelta(minutes=minute + 1))
+    telltale.look_up("private.tv.example", NOW - timedelta(minutes=3), client=TV)
+    result = await read(telltale)
+    assert list(result.hosts) == ["api.hive.example"]
+    seen = result.hosts["api.hive.example"]
+    assert seen.first == NOW - timedelta(minutes=5)
+    assert seen.last == NOW - timedelta(minutes=1)
+    assert len(telltale.calls) == 3
+    assert all(call["client"] == HA for call in telltale.calls)
+    assert not result.truncated
+    assert (await read(telltale, max_pages=1)).truncated
+
+
+@pytest.mark.parametrize(
+    ("status", "error"),
+    [(401, AuthError), (403, PermissionMissingError), (500, DnsSourceError)],
+)
+async def test_read_errors(telltale: FakeTelltale, status: int, error: type) -> None:
+    """Each refusal has its own message."""
+    telltale.status = status
+    with pytest.raises(error):
+        await read(telltale)
+
+
+async def test_redirect_is_refused(telltale: FakeTelltale) -> None:
+    """The token never follows a redirect."""
+    telltale.status, telltale.headers = 302, {"Location": "http://127.0.0.1:1/"}
+    with pytest.raises(DnsSourceError):
+        await read(telltale)
+    assert len(telltale.calls) == 1
+
+
+async def test_name_that_leaves_the_network_is_refused() -> None:
+    """A name is checked after it resolves, on every connection."""
+
+    async def _public(_self, host: str, port: int = 0, family: int = 0):
+        return [
+            {
+                "hostname": host,
+                "host": "93.184.216.34",
+                "port": port,
+                "family": 2,
+                "proto": 0,
+                "flags": 0,
+            }
+        ]
+
+    with patch(
+        "custom_components.privacy_data_map.dns_source.ThreadedResolver.resolve",
+        _public,
+    ):
+        with pytest.raises(NotLocalError):
+            await LocalResolver().resolve("dns.example.com", 80)
+        async with TelltaleSource("http://dns.example.com", TOKEN, [HA]) as source:
+            with pytest.raises(NotLocalError):
+                await source.async_read(NOW - timedelta(hours=1), NOW)
+
+
+async def test_check(telltale: FakeTelltale) -> None:
+    """The test read explains hidden names and wrong addresses."""
+    with pytest.raises(NoLookupsError):
+        await async_check(telltale.url, TOKEN, [HA], True, NOW)
+    telltale.look_up("h0123456789abcdef", NOW - timedelta(minutes=5))
+    with pytest.raises(HiddenNamesError):
+        await async_check(telltale.url, TOKEN, [HA], True, NOW)
+
+
+# Learning
+
+
+@pytest.fixture(name="setup_dns")
+async def setup_dns_fixture(
+    hass: HomeAssistant,
+    home,
+    telltale: FakeTelltale,
+    freezer: FrozenDateTimeFactory,
+) -> Callable:
+    """Set up Privacy Data Map with a DNS server."""
+    freezer.move_to(NOW)
+    await hass.config.async_set_time_zone("UTC")
+    assert await async_setup_component(hass, "http", {})
+
+    async def _setup(**options: Any) -> MockConfigEntry:
+        entry = MockConfigEntry(
+            domain=DOMAIN,
+            title="Privacy Data Map",
+            options={
+                CONF_DNS: {
+                    "url": telltale.url,
+                    "token": TOKEN,
+                    "addresses": [HA],
+                    "detected": [HA],
+                    "verify_ssl": True,
+                    "learn_from_history": False,
+                    **options,
+                }
+            },
+        )
+        entry.add_to_hass(hass)
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        return entry
+
+    return _setup
+
+
+def rows(entry: MockConfigEntry) -> dict[str, dict[str, Any]]:
+    return {r["domain"]: r for r in entry.runtime_data.dns.view()["rows"]}
+
+
+async def step(
+    entry: MockConfigEntry, freezer: FrozenDateTimeFactory, **delta: int
+) -> None:
+    """Let time pass, then read."""
+    freezer.tick(timedelta(**delta))
+    await entry.runtime_data.dns.async_read()
+    assert entry.runtime_data.dns.status.error is None
+
+
+async def test_attributes_and_stores_little(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer, hass_storage
+) -> None:
+    """Rows get an owner and a reason; the file holds days, not times."""
+    entry = await setup_dns()
+    soon = NOW + timedelta(minutes=2)
+    telltale.look_up("beekeeper.hivehome.com", soon)
+    telltale.look_up("beekeeper.hivehome.com", soon + timedelta(minutes=1))
+    telltale.look_up("version.home-assistant.io", soon)
+    telltale.look_up("odd.unexplained-example.com", soon, status="blocked_list")
+    telltale.look_up("nas.lan", soon)
+    telltale.look_up("bank.example.com", soon, client=TV)
+    await step(entry, freezer, minutes=15)
+
+    found = rows(entry)
+    assert set(found) == {
+        "hivehome.com",
+        "home-assistant.io",
+        "unexplained-example.com",
+    }
+    assert found["hivehome.com"]["confidence"] == "matched"
+    assert found["hivehome.com"]["reason"]
+    assert found["home-assistant.io"]["owners"] == ["Home Assistant itself"]
+    odd = found["unexplained-example.com"]
+    assert odd["confidence"] == "not_identified"
+    assert odd["blocked"] is True
+    assert not any(r["new"] for r in found.values())
+
+    stored = hass_storage["privacy_data_map.dns"]["data"]
+    assert set(stored) == {"started", "learning", "learned_on", "read_day", "hosts"}
+    assert stored["hosts"]["beekeeper.hivehome.com"] == {
+        "host": "beekeeper.hivehome.com",
+        "first": "2026-12-21",
+        "last": "2026-12-21",
+        "step": "matched",
+        "owners": ["hive"],
+        "optional": False,
+        "blocked": False,
+        "new": False,
+    }
+    text = json.dumps(stored)
+    assert "T12" not in text  # no times of day
+    assert TV not in text
+    assert "bank.example.com" not in text
+    assert TOKEN not in text
+
+
+async def test_learns_then_marks_new(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Fourteen watched days, then only a new domain or owner is new."""
+    entry = await setup_dns()
+    observer = entry.runtime_data.dns
+    # Noon to midnight counts as half a day, so it just qualifies.
+    for day in range(14):
+        assert observer.view()["learning"]["done_on"] is None, day
+        telltale.look_up("beekeeper.hivehome.com", dt_util.utcnow())
+        await step(entry, freezer, days=1)
+    assert observer.view()["learning"]["done_on"] is not None
+
+    now = dt_util.utcnow()
+    telltale.look_up("sso.hivehome.com", now)
+    telltale.look_up("brand-new-example.com", now)
+    await step(entry, freezer, minutes=15)
+    found = rows(entry)
+    assert found["brand-new-example.com"]["new"] is True
+    assert found["hivehome.com"]["new"] is False
+    # Still marked after later reads.
+    telltale.look_up("brand-new-example.com", dt_util.utcnow())
+    await step(entry, freezer, minutes=15)
+    assert rows(entry)["brand-new-example.com"]["new"] is True
+
+
+async def test_time_without_the_server_does_not_count(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Failed reads are caught up later; time before a restart isn't."""
+    entry = await setup_dns()
+    observer = entry.runtime_data.dns
+    telltale.status = 500
+    freezer.tick(timedelta(hours=3))
+    await observer.async_read()
+    assert observer.view()["status"]["error"]
+    telltale.status = 200
+    telltale.look_up("beekeeper.hivehome.com", NOW + timedelta(hours=1))
+    await step(entry, freezer, hours=1)
+    assert "hivehome.com" in rows(entry)
+    assert observer._data["learning"] == {"2026-12-21": 240}
+
+
+async def test_missing_node_is_read_again(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """A cluster node that was away isn't treated as quiet."""
+    entry = await setup_dns()
+    telltale.missing = ["node-2"]
+    await step(entry, freezer, minutes=30)
+    assert entry.runtime_data.dns.view()["status"]["missing_nodes"] is True
+    telltale.missing = []
+    telltale.look_up("beekeeper.hivehome.com", NOW + timedelta(minutes=10))
+    await step(entry, freezer, minutes=30)
+    assert "hivehome.com" in rows(entry)
+    # Don't wait for ever.
+    telltale.missing = ["node-2"]
+    await step(entry, freezer, days=3)
+    assert entry.runtime_data.dns._from > NOW + timedelta(days=1)
+
+
+async def test_learns_from_history(setup_dns, telltale: FakeTelltale, freezer) -> None:
+    """Past lookups finish learning at once, if the user chose that."""
+    for day in range(1, 15):
+        for hour in (1, 20):
+            when = NOW.replace(hour=hour) - timedelta(days=day)
+            telltale.look_up("beekeeper.hivehome.com", when)
+    entry = await setup_dns(learn_from_history=True)
+    await step(entry, freezer, minutes=1)
+    view = entry.runtime_data.dns.view()
+    assert view["learning"]["done_on"] is not None
+    assert view["rows"][0]["first"] == "2026-12-07"
+    assert view["rows"][0]["new"] is False
+
+
+async def test_restart_keeps_what_was_learned(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """A reload carries on from the same day without counting time twice."""
+    entry = await setup_dns()
+    telltale.look_up("beekeeper.hivehome.com", NOW + timedelta(minutes=5))
+    await step(entry, freezer, hours=2)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    await step(entry, freezer, hours=1)
+    assert "hivehome.com" in rows(entry)
+    assert entry.runtime_data.dns._data["learning"] == {"2026-12-21": 180}
+
+
+async def test_integration_that_says_it_is_local(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """zha is local; a lookup of a host in its code is flagged."""
+    entry = await setup_dns()
+    telltale.look_up("cloud.zigbee-vendor.com", NOW + timedelta(minutes=5))
+    with patch(
+        "custom_components.privacy_data_map.observation.search",
+        return_value={"cloud.zigbee-vendor.com": {"zha"}},
+    ):
+        await step(entry, freezer, minutes=15)
+    row = rows(entry)["zigbee-vendor.com"]
+    assert row["confidence"] == "likely"
+    assert row["says_local"] is True
+    assert "its code" in row["reason"]
+
+
+async def test_timing_clue(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """First seen just after one integration loaded: possibly that one."""
+    entry = await setup_dns()
+    freezer.tick(timedelta(minutes=5))
+    added = MockConfigEntry(domain="hue", title="Hue")
+    added.add_to_hass(hass)
+    added.mock_state(hass, ConfigEntryState.LOADED)
+    from homeassistant.config_entries import (
+        SIGNAL_CONFIG_ENTRY_CHANGED,
+        ConfigEntryChange,
+    )
+    from homeassistant.helpers.dispatcher import async_dispatcher_send
+
+    async_dispatcher_send(
+        hass, SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntryChange.UPDATED, added
+    )
+    telltale.look_up("just-after-example.com", dt_util.utcnow())
+    telltale.look_up("much-later-example.com", dt_util.utcnow() + timedelta(minutes=30))
+    # A renewed sign-in also reports an update; it must not count.
+    freezer.tick(timedelta(minutes=29))
+    async_dispatcher_send(
+        hass, SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntryChange.UPDATED, added
+    )
+    await step(entry, freezer, minutes=15)
+    found = rows(entry)
+    assert found["just-after-example.com"]["confidence"] == "possibly"
+    assert found["much-later-example.com"]["confidence"] == "not_identified"
+    added.mock_state(hass, ConfigEntryState.NOT_LOADED)
+
+
+async def test_many_names_under_one_domain_are_folded(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Endless generated names become one line, and are searched for once."""
+    entry = await setup_dns()
+    for n in range(60):
+        telltale.look_up(f"n{n}.generated-example.com", NOW + timedelta(minutes=1))
+    await step(entry, freezer, minutes=15)
+    hosts = rows(entry)["generated-example.com"]["hosts"]
+    assert len(hosts) == 26
+    assert "*.generated-example.com" in hosts
+    with patch(
+        "custom_components.privacy_data_map.observation.search", return_value={}
+    ) as search:
+        telltale.look_up("n99.generated-example.com", dt_util.utcnow())
+        await step(entry, freezer, minutes=15)
+    search.assert_not_called()
+
+
+async def test_hidden_names_stop_the_read(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """A privacy level set later is reported, not stored as nonsense."""
+    entry = await setup_dns()
+    telltale.look_up("h0123456789abcdef", NOW + timedelta(minutes=1))
+    freezer.tick(timedelta(minutes=15))
+    await entry.runtime_data.dns.async_read()
+    assert "privacy level" in entry.runtime_data.dns.status.error
+    assert rows(entry) == {}
+
+
+async def test_address_change_raises_a_repair(
+    hass: HomeAssistant, setup_dns, detected, freezer, issue_registry: ir.IssueRegistry
+) -> None:
+    """The user is asked to confirm a new address, and it clears itself."""
+    entry = await setup_dns()
+    detected[:] = ["192.168.1.9"]
+    await step(entry, freezer, minutes=15)
+    issue = issue_registry.async_get_issue(DOMAIN, "dns_address_changed")
+    assert issue.translation_placeholders == {"before": HA, "now": "192.168.1.9"}
+    detected[:] = [HA]
+    await step(entry, freezer, minutes=15)
+    assert issue_registry.async_get_issue(DOMAIN, "dns_address_changed") is None
+
+
+async def test_listed_in_its_own_map_and_diagnostics(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """The DNS source shows as a local connection; diagnostics hold no names."""
+    entry = await setup_dns()
+    telltale.look_up("odd.unexplained-example.com", NOW + timedelta(minutes=1))
+    await step(entry, freezer, minutes=15)
+    report = entry.runtime_data.data
+    own = [i for i in report.integrations if i.domain == DOMAIN]
+    assert [(i.connection, i.leaves_home) for i in own] == [("local", False)]
+    assert report.dns is True
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    assert diagnostics["dns"]["confidence"] == {"not_identified": 1}
+    text = json.dumps(diagnostics)
+    assert "unexplained" not in text
+    assert TOKEN not in text
+    # No entity carries a hostname either.
+    states = json.dumps([s.as_dict() for s in hass.states.async_all()], default=str)
+    assert "unexplained" not in states
+
+
+async def test_unload_during_a_read(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Unloading doesn't wait for a long read."""
+    entry = await setup_dns()
+    freezer.tick(timedelta(minutes=15))
+    task = hass.async_create_task(entry.runtime_data.dns.async_read())
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert task.done()
+
+
+# The options screen
+
+
+async def open_dns(hass: HomeAssistant, entry: MockConfigEntry, step_id: str = "dns"):
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    assert result["type"] is FlowResultType.MENU
+    return await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": step_id}
+    )
+
+
+async def test_off_by_default(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
+    """Nothing is read, shown or stored unless a server is added."""
+    assert loaded.runtime_data.dns is None
+    assert loaded.runtime_data.data.dns is False
+    result = await hass.config_entries.options.async_init(loaded.entry_id)
+    assert result["menu_options"] == ["medals", "dns"]
+
+
+async def test_options_add_change_and_turn_off(
+    hass: HomeAssistant,
+    loaded: MockConfigEntry,
+    telltale: FakeTelltale,
+    hass_storage,
+) -> None:
+    """Add a server, keep the token on a change, then delete everything."""
+    configure = hass.config_entries.options.async_configure
+    result = await open_dns(hass, loaded)
+    form = {"url": telltale.url, "token": TOKEN, "addresses": HA}
+
+    for change, error in (
+        ({"url": "http://8.8.8.8"}, "not_local"),
+        ({"url": "nonsense"}, "invalid_url"),
+        ({"addresses": "192.168.1.5, x"}, "invalid_addresses"),
+        ({"token": ""}, "token_needed"),
+        ({}, "no_lookups"),
+    ):
+        result = await configure(result["flow_id"], {**form, **change})
+        assert result["errors"] == {"base": error}
+
+    telltale.look_up("beekeeper.hivehome.com", dt_util.utcnow() - timedelta(minutes=5))
+    result = await configure(result["flow_id"], form)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+    saved = loaded.options[CONF_DNS]
+    assert saved["token"] == TOKEN
+    assert saved["detected"] == [HA]
+    assert loaded.runtime_data.dns is not None
+
+    # The saved token is kept for the same server, but never shown again...
+    result = await open_dns(hass, loaded)
+    assert TOKEN not in str(result["data_schema"].schema)
+    result = await configure(
+        result["flow_id"], {"url": telltale.url, "addresses": f"{HA}, fd00::5"}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+    assert loaded.options[CONF_DNS]["token"] == TOKEN
+    assert loaded.options[CONF_DNS]["addresses"] == [HA, "fd00::5"]
+    # ...and never sent to a different one.
+    result = await open_dns(hass, loaded)
+    calls = len(telltale.calls)
+    result = await configure(
+        result["flow_id"], {"url": "http://127.0.0.1:1", "addresses": HA}
+    )
+    assert result["errors"] == {"base": "token_needed"}
+    assert len(telltale.calls) == calls
+
+    await loaded.runtime_data.dns.async_read()
+    assert "privacy_data_map.dns" in hass_storage
+    result = await open_dns(hass, loaded, "dns_off")
+    await configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+    assert CONF_DNS not in loaded.options
+    assert loaded.runtime_data.dns is None
+    assert "privacy_data_map.dns" not in hass_storage
+
+
+@pytest.mark.parametrize(
+    ("version", "beta"),
+    [
+        ("0.1.0", False),
+        ("0.2.0", False),
+        ("1.10.2", False),
+        ("", False),
+        ("0.2.0b1", True),
+        ("0.2.0b12", True),
+        ("0.2.0rc1", True),
+        ("0.2.0.dev1", True),
+    ],
+)
+def test_beta_versions(version: str, beta: bool) -> None:
+    """Only versions marked as betas offer DNS lookups."""
+    assert is_beta_version(version) is beta
+
+
+async def test_normal_release_hides_dns(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, hass_storage, freezer
+) -> None:
+    """A normal release never reads, keeps settings, and still lets you delete them."""
+    entry = await setup_dns()
+    await step(entry, freezer, minutes=15)
+    calls = len(telltale.calls)
+
+    async def _no(_hass: HomeAssistant) -> bool:
+        return False
+
+    base = "custom_components.privacy_data_map"
+    with (
+        patch(f"{base}.async_dns_available", _no),
+        patch(f"{base}.config_flow.async_dns_available", _no),
+    ):
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        await hass.async_block_till_done()
+        assert entry.runtime_data.dns is None
+        assert len(telltale.calls) == calls
+        assert "privacy_data_map.dns" in hass_storage
+        result = await hass.config_entries.options.async_init(entry.entry_id)
+        assert result["menu_options"] == ["medals", "dns_off"]
+        result = await open_dns(hass, entry, "dns_off")
+        await hass.config_entries.options.async_configure(result["flow_id"], {})
+        await hass.async_block_till_done()
+        assert "privacy_data_map.dns" not in hass_storage
+        # With nothing else to offer, Configure goes straight to live medals.
+        result = await hass.config_entries.options.async_init(entry.entry_id)
+        assert result["step_id"] == "medals"
+
+
+async def test_options_do_not_overwrite_each_other(
+    hass: HomeAssistant, setup_dns
+) -> None:
+    """Changing live medals keeps the DNS server."""
+    entry = await setup_dns()
+    result = await open_dns(hass, entry, "medals")
+    await hass.config_entries.options.async_configure(
+        result["flow_id"], {"live_medals": False}
+    )
+    await hass.async_block_till_done()
+    assert entry.options[CONF_DNS]["token"] == TOKEN
+    assert entry.options["live_medals"] is False
