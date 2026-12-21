@@ -10,6 +10,8 @@ policies:
 - title: Forecast.Solar privacy page
   url: https://forecast.solar/privacy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Knut Kohl . Consulting (named as publisher)
   country: Not stated

@@ -10,6 +10,8 @@ policies:
 - title: OpenWeather privacy policy
   url: https://openweather.co.uk/privacy-policy
   version: Last updated 18 July 2022
+scope:
+- global
 controllers:
 - name: OpenWeather Ltd (London)
   country: GB

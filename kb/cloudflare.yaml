@@ -10,6 +10,8 @@ policies:
 - title: Cloudflare Privacy Policy
   url: https://www.cloudflare.com/privacypolicy/
   version: Not dated
+scope:
+- global
 controllers:
 - name: Cloudflare, Inc.
   country: US

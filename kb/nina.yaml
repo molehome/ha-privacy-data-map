@@ -10,6 +10,8 @@ policies:
 - title: BBK Datenschutzerklärung (German)
   url: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
   version: Not dated
+scope:
+- global
 controllers:
 - name: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)
   country: DE

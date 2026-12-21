@@ -250,7 +250,13 @@ async def async_scan(
                     else connection == CONNECTION_CLOUD
                 ),
                 note=note,
-                kb=kb_module.summarise(entry_kb, live=live) if entry_kb else None,
+                kb=kb_module.summarise(
+                    entry_kb,
+                    live=live,
+                    region=kb_module.region_for_country(hass.config.country),
+                )
+                if entry_kb
+                else None,
             )
         )
 

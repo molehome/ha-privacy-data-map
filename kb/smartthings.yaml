@@ -13,6 +13,8 @@ policies:
 - title: SmartThings privacy (UK support article)
   url: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
   version: Article updated 10 November 2020
+scope:
+- GB
 controllers:
 - name: Samsung Electronics Co., Ltd. (Suwon, South Korea)
   country: KR

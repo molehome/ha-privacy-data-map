@@ -10,6 +10,8 @@ policies:
 - title: Rain Bird Privacy Notice (covers Rachio, Inc.)
   url: https://www.rainbird.com/privacy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Rain Bird Corporation and affiliates, including Rachio, Inc.
   country: US

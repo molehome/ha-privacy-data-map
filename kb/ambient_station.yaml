@@ -10,6 +10,8 @@ policies:
 - title: Nielsen-Kellerman (Ambient Weather) Privacy Policy
   url: https://privacy.nkhome.com/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Nielsen-Kellerman Co. and affiliates
   country: US

@@ -10,6 +10,8 @@ policies:
 - title: SolarEdge Privacy Statement
   url: https://www.solaredge.com/en/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: SolarEdge Technologies Inc. and affiliates
   country: US/IL

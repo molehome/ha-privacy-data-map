@@ -1,0 +1,47 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: stellantis_vehicles
+name: Stellantis Vehicles
+vendor: Stellantis (Peugeot, Citroën, DS, Opel, Fiat, Jeep and others)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Stellantis Europe General Privacy Policy (MyPeugeot app)
+  url: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  version: In effect since 30 June 2023
+scope:
+- EU
+- GB
+controllers:
+- name: Stellantis Europe S.p.A., Turin
+  country: IT
+  role: controller
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+categories:
+- location
+stated_data:
+  statement: Vehicle data, data inferred from your activities, location information if you share it, and data from
+    your browser, device and the app.
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+recipients:
+  statement: Stellantis says it shares data inferred from your activity, vehicle data or aggregated information
+    with selected partners for their own profiling purposes.
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+regions:
+  statement: Not stated in the policy.
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+transfers:
+  statement: Transfers outside the EU use adequate safeguards such as EU standard contractual clauses, where EU
+    law requires.
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+training:
+  statement: Not stated in the policy.
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+retention:
+- data: Personal data
+  period: Only as long as strictly necessary for each purpose
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+notes:
+- This is the policy linked from the MyPeugeot app; other Stellantis brand apps link Stellantis policies for their
+  own markets.

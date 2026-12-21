@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: fordpass
+name: FordPass
+vendor: Ford
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: FordPass Privacy and Cookie Policy (UK)
+  url: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  version: Not dated
+scope:
+- GB
+controllers:
+- name: The Ford Motor Company affiliate for the country where you downloaded FordPass
+  country: GB
+  role: controller
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+categories:
+- location
+stated_data:
+  statement: Vehicle location (including travel direction, speed and charging locations), driving data such as speed,
+    accelerator, brake and seat-belt use, and vehicle status and diagnostics such as odometer, tyre pressure, fuel
+    and battery levels and door locks.
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+transfers:
+  statement: Data may be transferred within the EEA and to countries outside it, including the UK, USA, India and
+    Ford Motor Company Group affiliates.
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+retention:
+- data: Personal information
+  period: Only as long as necessary for the policy's purposes
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html

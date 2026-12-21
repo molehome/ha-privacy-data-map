@@ -10,6 +10,8 @@ policies:
 - title: tado° privacy policy
   url: https://tado.com/all-en/privacy-policy
   version: No version date shown
+scope:
+- global
 controllers:
 - name: tado GmbH
   country: DE

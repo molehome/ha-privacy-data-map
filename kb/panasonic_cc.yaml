@@ -10,6 +10,8 @@ policies:
 - title: Panasonic Privacy Notice (Comfort Cloud)
   url: https://accsmart.panasonic.com/Privacy/privacy.html
   version: Last updated 19 October 2026
+scope:
+- global
 controllers:
 - name: Panasonic HVAC & CC Co., Ltd.
   country: JP

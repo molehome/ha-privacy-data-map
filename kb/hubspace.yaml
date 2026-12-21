@@ -10,6 +10,8 @@ policies:
 - title: The Home Depot Privacy and Security Statement (linked from the Hubspace app)
   url: https://www.homedepot.com/privacy/privacy-and-security-statement
   version: Not dated
+scope:
+- US
 controllers:
 - name: The Home Depot, Inc. and its subsidiaries
   country: US

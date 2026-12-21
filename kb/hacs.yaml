@@ -10,6 +10,8 @@ policies:
 - title: GitHub General Privacy Statement
   url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
   version: Not dated
+scope:
+- global
 controllers:
 - name: GitHub, Inc. or GitHub B.V.
   country: US/NL

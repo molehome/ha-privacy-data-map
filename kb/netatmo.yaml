@@ -10,6 +10,8 @@ policies:
 - title: Netatmo Privacy Policy (legals.netatmo.com, "Privacy Policy" section)
   url: https://legals.netatmo.com/
   version: Amended 2 May 2018; updated 4 March 2021 and 6 May 2025
+scope:
+- global
 controllers:
 - name: NETATMO SAS (Boulogne-Billancourt)
   country: FR

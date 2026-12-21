@@ -10,6 +10,8 @@ policies:
 - title: Météo-France politique de confidentialité (French)
   url: https://meteofrance.com/politique-de-confidentialite
   version: Not dated
+scope:
+- global
 controllers:
 - name: Météo-France
   country: FR

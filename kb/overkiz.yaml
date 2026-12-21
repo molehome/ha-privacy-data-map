@@ -10,6 +10,8 @@ policies:
 - title: The Somfy personal data privacy policy (UK)
   url: https://somfy.co.uk/privacy-policy
   version: Latest update 10 June 2022
+scope:
+- GB
 controllers:
 - name: The Somfy entity that manages your relationship (shown on invoice/agreement)
   country: Not stated

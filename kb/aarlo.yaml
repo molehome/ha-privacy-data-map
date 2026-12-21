@@ -10,6 +10,8 @@ policies:
 - title: Arlo Privacy Notice
   url: https://us.arlo.com/pages/privacy-notice
   version: Last updated 2 September 2024
+scope:
+- US
 controllers:
 - name: Arlo
   country: Not stated

@@ -13,6 +13,8 @@ policies:
 - title: MET Norway privacy policy
   url: https://www.met.no/en/About-us/privacy
   version: 26 November 2025
+scope:
+- global
 controllers:
 - name: Norwegian Meteorological Institute (MET Norway)
   country: 'NO'

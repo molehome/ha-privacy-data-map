@@ -10,6 +10,8 @@ policies:
 - title: Discord Privacy Policy
   url: https://discord.com/privacy
   version: Last updated 23 November 2026
+scope:
+- global
 controllers:
 - name: Discord Netherlands BV (EEA); Discord Inc. elsewhere
   country: NL/US

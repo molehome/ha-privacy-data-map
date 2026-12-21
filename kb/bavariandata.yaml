@@ -13,6 +13,8 @@ policies:
 - title: BMW CarData data protection information
   url: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
   version: August 2021
+scope:
+- GB
 controllers:
 - name: BMW (UK) Limited
   country: GB

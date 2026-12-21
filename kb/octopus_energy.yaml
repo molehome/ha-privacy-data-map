@@ -10,6 +10,8 @@ policies:
 - title: Octopus Energy privacy policy
   url: https://octopus.energy/privacy/
   version: Version 14, last updated 29 October 2026
+scope:
+- GB
 controllers:
 - name: Octopus Energy Group Limited and some subsidiaries, including Octopus Energy Limited
   country: GB

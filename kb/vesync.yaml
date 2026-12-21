@@ -10,6 +10,8 @@ policies:
 - title: VeSync Privacy Policy
   url: https://levoit.com/policies/privacy-policy
   version: Last modified and effective 31 August 2026
+scope:
+- global
 controllers:
 - name: Vesync (US) Corporation, Vesync Technology Corporation and Arovast Corporation
   country: US

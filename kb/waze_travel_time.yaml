@@ -10,6 +10,8 @@ policies:
 - title: Waze Privacy Policy
   url: https://support.google.com/waze/answer/12075406
   version: Not dated
+scope:
+- global
 controllers:
 - name: Waze Mobile Ltd. (Tel Aviv)
   country: IL

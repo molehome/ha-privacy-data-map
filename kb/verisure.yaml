@@ -10,6 +10,8 @@ policies:
 - title: Verisure UK privacy notice
   url: https://www.verisure.co.uk/privacy-notice
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Verisure Services (UK) Ltd
   country: GB

@@ -41,6 +41,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
    "stated_data": {
     "source": "https://us.arlo.com/pages/privacy-notice",
     "statement": "Information from Arlo's website, apps, devices and services, depending on how you use them and what is offered in your region; used to set up devices and provide services, including emergency response."
@@ -93,6 +96,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.airthings.com/legal/privacy-notice",
     "statement": "Sensor data from the device to measure and analyse air quality, and data about the device; used to improve the service and for other services such as the Radon Map."
@@ -159,6 +165,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
     "statement": "Alexa voice recordings and transcripts, device and service interactions."
@@ -226,6 +235,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V",
     "statement": "Alexa voice recordings and transcripts, device and service interactions."
@@ -285,6 +297,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacy.nkhome.com/privacy-policy",
     "statement": "Personal information you provide when you buy products or visit the website, as listed in the policy."
@@ -348,6 +363,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacy.nkhome.com/privacy-policy",
     "statement": "Personal information you provide when you buy products or visit the website, as listed in the policy."
@@ -402,6 +420,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/analytics/",
     "statement": "Basic: unique installation ID, version, installation type, country. Usage: integration names and custom integration versions. Statistics: counts only. Diagnostics: crash reports."
@@ -444,6 +465,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.eufy.com/policies/privacy-policy",
     "statement": "Device data for cloud features, for example event recordings and images for cloud backup and thumbnails briefly stored for push notifications; retention per feature is set out in the notice's Annex 1."
@@ -510,6 +534,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/anthropic/",
     "statement": "Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed to Assist."
@@ -565,6 +592,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://august.com/pages/privacy-policy",
     "statement": "Information from website visitors and users of August products and services."
@@ -622,6 +652,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.weather.gov/privacy",
     "statement": "Automatically collected technical information such as the type of browser and operating system; information you send by email is used only to respond."
@@ -692,6 +725,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
     "statement": "Telematics data from ConnectedDrive (examples given: mileage, check-control messages; full list in the My BMW telematics catalogue)."
@@ -735,6 +771,9 @@
     "statement": "Orbit is headquartered in the US, and the personal information it collects is retained and stored in Canada and the United States."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.orbitonline.com/policies/privacy-policy",
     "statement": "Information collected through Orbit's website, apps and products."
@@ -791,6 +830,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://blinkforhome.com/privacy-policy",
     "statement": "Information you give Blink and information received automatically when you use Blink services, such as your interactions with content and services."
@@ -860,6 +902,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP",
     "statement": "Telematics data from ConnectedDrive (examples given: mileage, check-control messages; full list in the My BMW telematics catalogue)."
@@ -911,6 +956,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.getbring.com/en/privacy-policy",
     "statement": "Personal data collected when you use the Bring! mobile or web app; location data only if you separately agree, for location-specific offers."
@@ -962,6 +1010,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
    "stated_data": {
     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
     "statement": "Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your location from your IP address."
@@ -1016,6 +1067,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.bom.gov.au/privacy",
     "statement": "Information the bureau may collect when you use its website, handled under the Privacy Act 1988 (Commonwealth)."
@@ -1069,6 +1123,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://github.com/BottlecapDave/HomeAssistant-CarbonIntensity/blob/develop/custom_components/carbon_intensity/api_client/__init__.py",
     "statement": "Sent by the integration: requests for your GB region's forecast by region number, not your postcode."
@@ -1126,6 +1183,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.nabucasa.com/privacy_policy",
     "statement": "The policy covers account, transaction and website data only; it does not address remote access traffic, backups, voice or Alexa/Google."
@@ -1177,6 +1237,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.cloudflare.com/privacypolicy/",
     "statement": "Personal information of Cloudflare's customers, administrators and end users, plus network data Cloudflare derives from traffic and servers."
@@ -1234,6 +1297,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
     "statement": "Data collected when browsing the website and to create and manage user accounts, including connection logs."
@@ -1291,6 +1357,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
     "statement": "Data from the ConnectLife app, platform and connected appliances, including appliance data such as brand, model and serial number."
@@ -1339,6 +1408,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://discord.com/privacy",
     "statement": "Content you add to the services, such as messages and voice messages, and information collected automatically."
@@ -1380,6 +1452,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/dnsip/",
     "statement": "Sent by the integration: by default a lookup of myip.opendns.com to OpenDNS nameservers, which reveals your public IP address, every two minutes."
@@ -1427,6 +1502,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.dreametech.com/pages/privacy-policy",
     "statement": "Personal data collected through Dreame's products, apps and services, as described in the policy."
@@ -1472,6 +1550,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.dreo.com/pages/privacy-policy",
     "statement": "Usage data from devices you register online, used for statistics, diagnostics and device performance; it may be uploaded to Dreo's or a service provider's servers."
@@ -1529,6 +1610,9 @@
     "statement": "The service is hosted on AWS."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.duckdns.org/faqs.jsp",
     "statement": "Besides service logs, Duck DNS stores your email address, IP address, token, domains and the IP addresses your domains point to."
@@ -1592,6 +1676,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
     "statement": "When you use DWD's web services, the IP address of your device is processed, then anonymised and stored in log files."
@@ -1647,6 +1734,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
     "statement": "When you use DWD's web services, the IP address of your device is processed, then anonymised and stored in log files."
@@ -1704,6 +1794,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
     "statement": "When you use DWD's web services, the IP address of your device is processed, then anonymised and stored in log files."
@@ -1759,6 +1852,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
     "statement": "When you use DWD's web services, the IP address of your device is processed, then anonymised and stored in log files."
@@ -1807,6 +1903,9 @@
     "statement": "Cloud hosting on AWS Europe (Ireland)."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://easee.com/en/privacy/",
     "statement": "Personal data Easee collects as controller when you use its chargers, apps and services."
@@ -1865,6 +1964,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.ecobee.com/legal/",
     "statement": "Sensor readings and usage history; location with consent for location-enabled services."
@@ -1908,6 +2010,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
     "statement": "Device operating-environment and usage data from EcoFlow's apps and devices; photos stay on the device unless you separately consent."
@@ -1965,6 +2070,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
     "statement": "Data you provide and data from your use of Microsoft products, including content and Microsoft account data such as device and usage data."
@@ -1979,6 +2087,63 @@
     "statement": "Microsoft transfers personal data to countries that may not offer the same protection, and complies with the EU-US Data Privacy Framework, its UK extension and the Swiss-US framework."
    },
    "vendor": "Microsoft"
+  },
+  "electrolux_status": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SE",
+     "name": "AB Electrolux (publ) and/or the local Electrolux entity",
+     "role": "controller",
+     "source": "https://www.electroluxgroup.com/privacy/en/"
+    }
+   ],
+   "domain": "electrolux_status",
+   "last_checked": "2026-12-21",
+   "name": "Electrolux Status",
+   "policies": [
+    {
+     "title": "Electrolux Group: Protection of your personal data and privacy",
+     "url": "https://www.electroluxgroup.com/privacy/en/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.electroluxgroup.com/privacy/en/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.electroluxgroup.com/privacy/en/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as necessary for its purposes, unless law requires longer",
+     "source": "https://www.electroluxgroup.com/privacy/en/"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.electroluxgroup.com/privacy/en/",
+    "statement": "Appliance identifiers (such as PNC and serial number), appliance usage data such as how and when it is used and which cycles, and app data such as login details and information about your phone."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.electroluxgroup.com/privacy/en/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.electroluxgroup.com/privacy/en/",
+    "statement": "With your consent, data may go to a country outside the EU/EEA with lower data protection, where state authorities may be able to access it."
+   },
+   "vendor": "Electrolux (incl. AEG, Frigidaire)"
   },
   "elevenlabs": {
    "categories": [
@@ -2012,6 +2177,9 @@
     "statement": "Affiliates, partners and service providers work in many countries, so data may leave the area where you live."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://elevenlabs.io/privacy-policy",
     "statement": "Information about how you use the services, including what you view and how and when you use them."
@@ -2069,6 +2237,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://emporiaenergy.com/privacy-policy/",
     "statement": "Identity data, device data and power data (electricity storage, generation, use, metering and consumption) from the products you install."
@@ -2118,6 +2289,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.eufy.com/policies/privacy-policy",
     "statement": "Device data for cloud features, for example event recordings and images for cloud backup and thumbnails briefly stored for push notifications; retention per feature is set out in the notice's Annex 1."
@@ -2182,6 +2356,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
    "stated_data": {
     "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
     "statement": "Personal information Resideo collects through its sites, products and services."
@@ -2241,6 +2418,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.ezviz.com/uk/legal/privacy-policy",
     "statement": "Information you provide and information collected automatically from your device, including marketplace activity."
@@ -2289,6 +2469,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://help.netflix.com/legal/privacy",
     "statement": "Personal information Netflix collects when you interact with its services, as set out in the statement."
@@ -2327,6 +2510,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://github.com/custom-components/feedparser",
     "statement": "Sent by the integration: an ordinary download of each feed URL you configure."
@@ -2376,6 +2562,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.flightradar24.com/privacy-policy",
     "statement": "Data from users of Flightradar24's website and apps."
@@ -2390,6 +2579,63 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Flightradar24"
+  },
+  "fordpass": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "The Ford Motor Company affiliate for the country where you downloaded FordPass",
+     "role": "controller",
+     "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html"
+    }
+   ],
+   "domain": "fordpass",
+   "last_checked": "2026-12-21",
+   "name": "FordPass",
+   "policies": [
+    {
+     "title": "FordPass Privacy and Cookie Policy (UK)",
+     "url": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "Only as long as necessary for the policy's purposes",
+     "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
+    "statement": "Vehicle location (including travel direction, speed and charging locations), driving data such as speed, accelerator, brake and seat-belt use, and vehicle status and diagnostics such as odometer, tyre pressure, fuel and battery levels and door locks."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
+    "statement": "Data may be transferred within the EEA and to countries outside it, including the UK, USA, India and Ford Motor Company Group affiliates."
+   },
+   "vendor": "Ford"
   },
   "forecast_solar": {
    "categories": [
@@ -2424,6 +2670,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/forecast_solar/",
     "statement": "Sent by the integration: latitude and longitude, panel tilt and direction, and total peak power."
@@ -2479,6 +2728,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
     "statement": "Data in connection with the GARDENA smart system; some services need your location, for example to show local weather."
@@ -2537,6 +2789,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
     "statement": "Activities and health data you upload, such as steps, distance, pace, calories, heart rate, sleep, location, menstrual cycle information and hydration."
@@ -2594,6 +2849,10 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "US",
+    "CA"
+   ],
    "stated_data": {
     "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
     "statement": "Real-time appliance usage, such as how often an appliance is turned on or off, the cycles and modes used, and its installation date, plus location and communication information."
@@ -2652,6 +2911,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "statement": "Account data and content you provide, such as code, text, documents and images; the integration reads repository activity with your access token."
@@ -2712,6 +2974,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -2777,6 +3042,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Voice and audio, and the commands you send to Google Assistant; Google records audio after it detects an activation command."
@@ -2840,6 +3108,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://cloud.google.com/terms/cloud-privacy-notice",
     "statement": "Service Data: account and usage information Google collects when you use Google Cloud, such as configurations and billing."
@@ -2907,6 +3178,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -2966,6 +3240,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/google_generative_ai_conversation/",
     "statement": "Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed to Assist."
@@ -3026,6 +3303,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -3092,6 +3372,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -3158,6 +3441,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -3224,6 +3510,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -3286,6 +3575,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/google_translate/",
     "statement": "Sent by the integration: the text of each announcement, for speech synthesis."
@@ -3344,6 +3636,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-GB",
     "statement": "Content you create, upload or receive in Google services."
@@ -3398,6 +3693,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
    "stated_data": {
     "source": "https://us.govee.com/pages/privacy-policy",
     "statement": "Information collected through Govee's website, products and services."
@@ -3461,6 +3759,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://en.growatt.com/privacy-policy",
     "statement": "To provide its online services, Growatt collects customer data, administrator data (given at registration) and other supporting data."
@@ -3516,6 +3817,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "statement": "Account data and content you provide, such as code, text, documents and images; the integration reads repository activity with your access token."
@@ -3577,6 +3881,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://hivehome.com/privacy",
     "statement": "Room temperatures, settings and heating schedules; lighting use; door/window contact and motion events; water flow; smart-plug energy use; EV charger data; video and audio from monitoring devices; precise location only when the user chooses to share it."
@@ -3628,6 +3935,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
     "statement": "Account data and appliance usage data, including programme selection and progress, used for statistics such as energy consumption; usage by other people you let use your appliances is stored too."
@@ -3686,6 +3996,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
     "statement": "Account data and appliance usage data, including programme selection and progress, used for statistics such as energy consumption; usage by other people you let use your appliances is stored too."
@@ -3744,6 +4057,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://homematic-ip.com/en/data-protection-app",
     "statement": "An anonymous usage account with an automatically assigned ID, the access point's SGTIN (type code and serial number) and the PIN you choose; this is stored in the Homematic IP Cloud."
@@ -3799,6 +4115,10 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
    "stated_data": {
     "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
     "statement": "Data on the operation and status of connected appliances (for example on/off and errors), sent to Haier Europe's server periodically."
@@ -3854,6 +4174,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
    "stated_data": {
     "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
     "statement": "Personal information Resideo collects through its sites, products and services."
@@ -3911,6 +4234,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
    "stated_data": {
     "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
     "statement": "Information about the devices you use for its digital services, including applications for connected devices."
@@ -3965,6 +4291,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
     "statement": "Personal data from using Husqvarna's apps, including with an Automower robotic mower, and device information such as model, operating system and app version."
@@ -4022,6 +4351,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.hunterirrigation.com/privacy-policy",
     "statement": "Information collected when you use Hunter's websites and other online products and services, which include Hydrawise."
@@ -4072,6 +4404,9 @@
     "statement": "Personal data collected worldwide is generally stored by Apple Inc. in the United States."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.apple.com/legal/privacy/en-ww/",
     "statement": "Apple's privacy policy covers how Apple collects, uses and shares personal data."
@@ -4122,6 +4457,9 @@
     "statement": "Personal data collected worldwide is generally stored by Apple Inc. in the United States."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.apple.com/legal/privacy/en-ww/",
     "statement": "Apple's privacy policy covers how Apple collects, uses and shares personal data."
@@ -4174,6 +4512,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://ifttt.ai/terms#privacy-policy",
     "statement": "Registration information including email address and password, and information third-party services send IFTTT when you sign in with them or share through them."
@@ -4244,6 +4585,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
     "statement": "Notifications are delivered through Google's Firebase Cloud Messaging; only the push registration data and a simple counter are kept, and no notification content is stored on remote servers."
@@ -4328,6 +4672,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
     "statement": "GPS location for remote services and Find my Car; charging and state of charge; trip distance, speed and driving time."
@@ -4384,6 +4731,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.knmi.nl/privacy",
     "statement": "KNMI uses personal data only for the purpose you gave it for, such as a contact form."
@@ -4447,6 +4797,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://id.worx.com/documents/en/privacy-notice",
     "statement": "Information gathered by the Landroid mower, including GPS data and, on models that capture them, images of your garden and surroundings."
@@ -4495,6 +4848,9 @@
     "statement": "Processed within and outside your country of residence."
    },
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.lg.com/uk/privacy/",
     "statement": "Data from LG Group services including SmartHome services in the ThinQ app; some LG products and features may collect biometric information such as voiceprints."
@@ -4550,6 +4906,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.litter-robot.com/legal.html",
     "statement": "Account and device data; with a camera feature enabled, video and audio recordings, and biometric information where features need it."
@@ -4597,6 +4956,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/marketplace/",
     "statement": "Sent by the integration: requests for the catalog and downloads, which come from GitHub by default. A connected GitHub account gives Home Assistant a token with read-only access to public information."
@@ -4641,6 +5003,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://meater.com/privacy-policy",
     "statement": "Information you give when you create or log in to your account, and data collected automatically from how you use the websites and apps."
@@ -4705,6 +5070,10 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
    "stated_data": {
     "source": "https://europe.mitsubishielectric.com/en/privacy/",
     "statement": "Personal data you give Mitsubishi Electric and data from your use of its websites and services, including IP address and browser details."
@@ -4760,6 +5129,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.meross.com/en-gc/privacy-policy",
     "statement": "Connected devices automatically report information to Meross's servers, including set-up details, and Meross collects data from your apps and devices."
@@ -4823,6 +5195,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://docs.api.met.no/doc/TermsOfService",
     "statement": "Requests carry the home's coordinates; when called directly, the caller's IP address is stored in logs along with coordinates used in requests."
@@ -4870,6 +5245,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://meteofrance.com/politique-de-confidentialite",
     "statement": "Your IP address when you use Météo-France's forecast websites and apps, among other data described in the policy."
@@ -4927,6 +5305,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.metoffice.gov.uk/policies/privacy",
     "statement": "Personal information the Met Office collects through its services, as described in its privacy policy."
@@ -4985,6 +5366,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
     "statement": "Mobile device information, network activity, and appliance use read through the app: device model, operating status and frequency of use."
@@ -5054,6 +5438,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://developer.miele.com/data-protection",
     "statement": "Registration data for your Miele app account and the third-party API, Miele customer number, appliance machine numbers and features, and log data: IP address, time of use, client ID, user agent and endpoints called."
@@ -5115,6 +5502,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.myenergi.com/privacy",
     "statement": "Online devices send state, performance, charge events, schedules and energy usage; telemetry may infer behaviour such as charge times; dynamic tariffs need the device address or postcode."
@@ -5169,6 +5559,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://my-vaillant.web.app/vaillant-pp.html",
     "statement": "Appliance and home conditions such as current temperatures and event settings, and energy consumption and savings."
@@ -5183,6 +5576,68 @@
     "statement": "Transfers outside the UK to a country without a UK adequacy decision use agreed safeguards."
    },
    "vendor": "Vaillant"
+  },
+  "myskoda": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CZ",
+     "name": "Škoda Auto a.s., Mladá Boleslav",
+     "role": "controller",
+     "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html"
+    }
+   ],
+   "domain": "myskoda",
+   "last_checked": "2026-12-21",
+   "name": "MySkoda",
+   "policies": [
+    {
+     "title": "Škoda digital products privacy text (Škoda ID, MySkoda)",
+     "url": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
+     "version": "Latest version"
+    }
+   ],
+   "recipients": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Until the digital products agreement ends, then a 5-year archiving period",
+     "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html"
+    },
+    {
+     "data": "Data kept for legal obligations",
+     "period": "Up to 10 years",
+     "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
+    "statement": "Your Škoda ID account and data for its mobile apps and services, including product information such as VIN and licence plate, and location data from GPS and other technologies."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
+    "statement": "Third-party services may move data to countries outside the EU and EEA; US companies certified under the EU-US Data Privacy Framework are treated as adequately protected."
+   },
+   "vendor": "Škoda"
   },
   "national_grid": {
    "categories": [],
@@ -5207,6 +5662,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://github.com/JRascagneres/HA-NationalGrid",
     "statement": "Sent by the integration: requests to Elexon's BMRS API, NESO's data portal and the Carbon Intensity API for grid-wide figures; an optional region for regional carbon intensity."
@@ -5253,6 +5711,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
     "statement": "The mower's operational and technical status, and location data (such as GNSS, IP address and country code) from your phone if you enable it; the robots use location for anti-theft, virtual boundaries and navigation."
@@ -5321,6 +5782,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://support.google.com/googlenest/answer/9415830",
     "statement": "Sensor data (motion, light, temperature, humidity, CO and smoke), heating usage and device state, audio and video from cameras and microphones."
@@ -5388,6 +5852,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://support.google.com/googlenest/answer/9415830",
     "statement": "Sensor data (motion, light, temperature, humidity, CO and smoke), heating usage and device state, audio and video from cameras and microphones."
@@ -5459,6 +5926,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://legals.netatmo.com/",
     "statement": "Account data and the measurements collected by Netatmo's connected products (the policy's \"Measurements\"); camera events Netatmo hosts until you delete them or the period you set; weather station location if you agree to appear on the WeatherMap."
@@ -5514,6 +5984,9 @@
     "statement": "Hosted by the federal IT service centre ITZBund."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html",
     "statement": "BBK stores data on access to its online services to protect its IT systems, as provided for by the BSI Act."
@@ -5569,6 +6042,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
     "statement": "Visit information is kept only for the duration of your visit and typically doesn't identify you, except what you send through the contact form."
@@ -5624,6 +6100,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://docs.ntfy.sh/privacy/",
     "statement": "Topic names you publish or subscribe to, the messages themselves, optional account details, and server logs with your IP address, time and requested URL."
@@ -5681,6 +6160,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.weather.gov/privacy",
     "statement": "Automatically collected technical information such as the type of browser and operating system; information you send by email is used only to respond."
@@ -5738,6 +6220,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.weather.gov/privacy",
     "statement": "Automatically collected technical information such as the type of browser and operating system; information you send by email is used only to respond."
@@ -5811,6 +6296,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://octopus.energy/privacy/",
     "statement": "Smart meter consumption, half-hourly data on smart tariffs; for Intelligent Octopus: vehicle location, power consumption and operating preferences; EV make, model and registration on EV tariffs."
@@ -5862,6 +6350,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
     "statement": "Data you provide and data from your use of Microsoft products, including content and Microsoft account data such as device and usage data."
@@ -5920,6 +6411,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://open-meteo.com/en/terms",
     "statement": "Web server logs kept for troubleshooting may contain sensitive information such as geographical coordinates; rate limits are applied by IP address."
@@ -5978,6 +6472,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://open-meteo.com/en/terms",
     "statement": "Web server logs kept for troubleshooting may contain sensitive information such as geographical coordinates; rate limits are applied by IP address."
@@ -6033,6 +6530,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://openrouter.ai/privacy",
     "statement": "Account and usage data; your inputs (prompts) are sent to the model provider you select to generate outputs."
@@ -6086,6 +6586,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/openai_conversation/",
     "statement": "Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed to Assist."
@@ -6148,6 +6651,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://openweather.co.uk/privacy-policy",
     "statement": "Identity, contact, financial, transaction and technical data about customers."
@@ -6212,6 +6718,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://somfy.co.uk/privacy-policy",
     "statement": "IP address, cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is not named specifically."
@@ -6263,6 +6772,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
     "statement": "Profile and usage data such as when and for how long you use the app or services, and login data."
@@ -6316,6 +6828,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.petkit.com/pages/privacy-policy",
     "statement": "Personal data collected when you use PETKIT's platform services and devices, fill in forms or contact PETKIT."
@@ -6376,6 +6891,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.playstation.com/en-gb/legal/privacy-policy/",
     "statement": "Data collected automatically each time you use a PlayStation console or the services, about your device and the services you use; you can choose limited or full device data collection."
@@ -6444,6 +6962,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacydatamap.org/privacy/#live-medals",
     "statement": "Only if you turn on live medal updates, Home Assistant asks privacydatamap.org for one file of medal levels once a day. The request carries no identifier, no version and nothing about your home or integrations."
@@ -6509,6 +7030,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://pushover.net/privacy",
     "statement": "Notifications you send through the API to your devices, your registration information, and device details such as manufacturer and model."
@@ -6566,6 +7090,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.rainbird.com/privacy",
     "statement": "Personal data Rain Bird processes in providing its services, including that of Rain Bird customers."
@@ -6606,6 +7133,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/radio_browser/",
     "statement": "Sent by the integration: the station directory is fetched live each time you browse it."
@@ -6668,6 +7198,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
     "statement": "VIN, range, battery level, connection status and charging history (time, duration, start/end %, kWh); total mileage and tyre pressure; vehicle geolocation at the end of each trip."
@@ -6730,6 +7263,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
    "stated_data": {
     "source": "https://ring.com/eu/en/privacy-notice",
     "statement": "Video and audio recordings and live streams, images, motion and other sensor events; device geolocation only with consent."
@@ -6781,6 +7317,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://global.roborock.com/pages/privacy-new",
     "statement": "Map data; obstacle and pet photos stored encrypted on the robot; video calls not stored; voice on select online models sent to the cloud for intent and deleted after processing."
@@ -6827,6 +7366,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.eufy.com/policies/privacy-policy",
     "statement": "Device data for cloud features, for example event recordings and images for cloud backup and thumbnails briefly stored for push notifications; retention per feature is set out in the notice's Annex 1."
@@ -6902,6 +7444,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.samsung.com/uk/info/privacy/",
     "statement": "Device information including connected devices (model, manufacturer, software), unique identifiers such as IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices and services."
@@ -6963,6 +7508,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.schlage.com/en/home/privacy-policy.html",
     "statement": "Personal information from Allegion's websites and from its software applications on computers, mobile devices and connected devices, unless a separate statement covers them."
@@ -7017,6 +7565,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://sense.com/privacy/",
     "statement": "The Sense monitor analyses your home's electricity use to work out which devices are in use; a subset of this data is sent to and stored on Sense's servers. The app also collects account and location data."
@@ -7072,6 +7623,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://sensibo.com/pages/privacy-policy",
     "statement": "Account and device data; with the Indoor Climate Assistant or other AI features, text prompts, voice recordings, transcripts, instructions and device context."
@@ -7086,6 +7640,66 @@
     "statement": "Transfers rely on an adequacy decision or other lawful transfer mechanisms."
    },
    "vendor": "Sensibo"
+  },
+  "sleepiq": {
+   "categories": [
+    "health",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Sleep Number Corporation",
+     "role": "controller",
+     "source": "https://www.sleepnumber.com/pages/legal-privacy-policy"
+    }
+   ],
+   "domain": "sleepiq",
+   "gaps": [
+    "The published page doesn't state where data is stored, transfers, or how long Sleep Health Data is kept."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "SleepIQ",
+   "policies": [
+    {
+     "title": "Sleep Number Privacy Policy",
+     "url": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+    "statement": "Sleep Health Data collected through the SleepIQ technology platform, used to provide your SleepIQ score and insights about your sleep and biosignals."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
+     "statement": "Sleep Number says it does not sell Sleep Health Data or use it for targeted advertising."
+    }
+   ],
+   "vendor": "Sleep Number"
   },
   "smartthings": {
    "categories": [
@@ -7142,6 +7756,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.samsung.com/uk/info/privacy/",
     "statement": "Device information including connected devices (model, manufacturer, software), unique identifiers such as IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices and services."
@@ -7199,6 +7816,9 @@
     "statement": "Processed within and outside your country of residence."
    },
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.lg.com/uk/privacy/",
     "statement": "Data from LG Group services including SmartHome services in the ThinQ app; some LG products and features may collect biometric information such as voiceprints."
@@ -7238,6 +7858,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/smtp/",
     "statement": "Sent by the integration: the notifications you send, including any HTML, images or attachments, to the SMTP server you configure."
@@ -7284,6 +7907,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.solaredge.com/en/privacy-policy",
     "statement": "Data about customers registered on SolarEdge's monitoring platform, as installer or system owner, and users of its websites and apps."
@@ -7335,6 +7961,9 @@
     "statement": "Solcast's servers are in Australia; data from users elsewhere is transferred there."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://solcast.com/privacy-policy",
     "statement": "Account information and information collected when you use Solcast's services, including the API."
@@ -7395,6 +8024,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.speedtest.net/about/privacy",
     "statement": "Ookla collects precise location data to complete a speed test, plus IP address and network information."
@@ -7457,6 +8089,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
     "statement": "Actions in the service with date and time, streaming history, device information, and data needed to connect with third-party devices and applications."
@@ -7512,6 +8147,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
     "statement": "Actions in the service with date and time, streaming history, device information, and data needed to connect with third-party devices and applications."
@@ -7558,6 +8196,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://store.steampowered.com/privacy_agreement/",
     "statement": "Personal data that identifies you or can be connected to you, including data needed to detect and prevent fraud and cheating."
@@ -7572,6 +8213,67 @@
     "statement": "As a US company with a worldwide service, Valve may transfer data outside the EEA, UK or Switzerland, with additional safeguards."
    },
    "vendor": "Valve"
+  },
+  "stellantis_vehicles": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "IT",
+     "name": "Stellantis Europe S.p.A., Turin",
+     "role": "controller",
+     "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB"
+    }
+   ],
+   "domain": "stellantis_vehicles",
+   "last_checked": "2026-12-21",
+   "name": "Stellantis Vehicles",
+   "notes": [
+    "This is the policy linked from the MyPeugeot app; other Stellantis brand apps link Stellantis policies for their own markets."
+   ],
+   "policies": [
+    {
+     "title": "Stellantis Europe General Privacy Policy (MyPeugeot app)",
+     "url": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
+     "version": "In effect since 30 June 2023"
+    }
+   ],
+   "recipients": {
+    "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
+    "statement": "Stellantis says it shares data inferred from your activity, vehicle data or aggregated information with selected partners for their own profiling purposes."
+   },
+   "regions": {
+    "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as strictly necessary for each purpose",
+     "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
+    "statement": "Vehicle data, data inferred from your activities, location information if you share it, and data from your browser, device and the app."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
+    "statement": "Transfers outside the EU use adequate safeguards such as EU standard contractual clauses, where EU law requires."
+   },
+   "vendor": "Stellantis (Peugeot, Citroën, DS, Opel, Fiat, Jeep and others)"
   },
   "surepetcare": {
    "categories": [
@@ -7608,6 +8310,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.surepetcare.com/en-gb/privacy",
     "statement": "Personal data from visiting the website, buying products and using Sure Petcare's services, including technical data such as IP address and login information."
@@ -7663,6 +8368,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
     "statement": "To enable product features, data such as device name, hardware model, firmware version, unique device identifiers and IP address may be sent to SwitchBot; camera footage is stored if you activate cloud storage."
@@ -7723,6 +8431,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://tado.com/all-en/privacy-policy",
     "statement": "Room temperatures, settings, heating schedules, boiler bus data; location when the user shares it (for geofencing)."
@@ -7771,6 +8482,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://tailscale.com/privacy-policy",
     "statement": "Information from and about visitors to Tailscale's websites and users of its services, where Tailscale acts as data controller."
@@ -7829,6 +8543,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.tankerkoenig.de/datenschutz",
     "statement": "When you access the service, the IP address, date and time of access and the requested resource are logged by the hosting provider."
@@ -7877,6 +8594,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/",
     "statement": "Information provided or collected on Disney's sites and applications where this policy is posted."
@@ -7929,6 +8649,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://telegram.org/privacy",
     "statement": "Messages and files your bot sends or receives are cloud chat data stored on Telegram's servers; bots also get the public account data (name, username, profile picture) of people who use them."
@@ -7996,6 +8719,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
    "stated_data": {
     "source": "https://www.tesla.com/en_ie/legal/privacy",
     "statement": "Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate driving data with the owner's identity or account. Energy products collect the minimum needed for the in-app experience."
@@ -8052,6 +8778,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
    "stated_data": {
     "source": "https://www.tesla.com/en_ie/legal/privacy",
     "statement": "Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate driving data with the owner's identity or account. Energy products collect the minimum needed for the in-app experience."
@@ -8107,6 +8836,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.tessie.com/privacy",
     "statement": "Data collected through Tessie's apps and services, including your location with your consent."
@@ -8164,6 +8896,9 @@
     "statement": "Tibber aims to process data in the EU/EEA; its central IT system uses only cloud services in the EU/EEA, though some suppliers may process data outside it."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.tibber.com/en/terms/privacy-policy",
     "statement": "Data from Tibber devices installed in your home for detailed analysis and steering, and data you give when installing them; the API lets you or a third party you choose read your account data."
@@ -8214,6 +8949,9 @@
     "statement": "Information may be transferred, processed and stored anywhere in the world, including the United States, the United Kingdom and the European Union."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
     "statement": "Account and preference information for Life360, Tile and Jiobit accounts, and location and movement information from apps and devices, including Tile trackers."
@@ -8259,6 +8997,9 @@
     "statement": "Processed by staff and service providers in the US; storage providers are based in the US."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.todoist.com/privacy",
     "statement": "Your tasks and other information you put into the services; with AI features, the text, voice-to-text and documents you submit."
@@ -8312,6 +9053,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
     "statement": "Device information that may include geolocation, IP address and unique identifiers."
@@ -8381,6 +9125,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://protect.console.tuya.com/auth/policies/privacy",
     "statement": "Device ID, IP address, wireless connection information, smart-device data, usage and log data."
@@ -8440,6 +9187,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
     "statement": "Your Volkswagen ID account and data for your vehicle's functions; device position is used only for location features such as finding your vehicle, if you allow it."
@@ -8489,6 +9239,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.verisure.co.uk/privacy-notice",
     "statement": "Personal data from using Verisure's website, app and products, including identity information and system access data."
@@ -8553,6 +9306,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://levoit.com/policies/privacy-policy",
     "statement": "Device model, device ID, MAC and IP address, Wi-Fi name; history of device operation; precise location; wellness data from compatible devices."
@@ -8609,6 +9365,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
     "statement": "Heating data: configuration and operating data, the fault log and temperature profiles your heating system sends through its communication module."
@@ -8668,6 +9427,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
     "statement": "Vehicle identifiers (VIN, registration, battery ID) and vehicle information, fault codes and diagnostics, charging data, the status of onboard systems, alarms, warnings and security logs."
@@ -8716,6 +9478,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
    "stated_data": {
     "source": "https://wallbox.com/en_uk/privacy-policy",
     "statement": "Personal information Wallbox collects, stores, uses and shares, as described in the policy."
@@ -8767,6 +9532,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://aqicn.org/privacy/",
     "statement": "WAQI's servers receive technical data such as your IP address and browser type; approximate location is derived from your IP address on WAQI's own servers."
@@ -8807,6 +9575,9 @@
    },
    "retention": [],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py",
     "statement": "Sent by the integration: each source queries the council's own site. Example: the Elmbridge source sends your property's UPRN to elmbridge-self.achieveservice.com."
@@ -8856,6 +9627,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://support.google.com/waze/answer/12075406",
     "statement": "Personal information you provide, and how often and how long you use the services, your device type and unique identifiers."
@@ -8934,6 +9708,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
    "stated_data": {
     "source": "https://www.withings.com/eu/en/privacy-policy",
     "statement": "Health and account data from Withings devices and the app."
@@ -8979,6 +9756,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.wyze.com/policies/privacy-policy",
     "statement": "Information from your use of Wyze products and services, including device and network data; video according to your storage settings."
@@ -9055,6 +9835,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://www.microsoft.com/en-gb/privacy/data-collection-xbox",
     "statement": "Name, age, gamertag and country; device settings and network configuration; actions in Xbox apps such as content viewed, purchases and wish lists."
@@ -9102,6 +9885,9 @@
     "statement": "Stored on secure servers in controlled facilities; the policy points to each product's privacy notice for locations."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacy.mi.com/all/en_GB/",
     "statement": "Personal information described in the policy and in each product's own privacy notice; data may be used for analysis, research and statistics to improve products."
@@ -9153,6 +9939,9 @@
     "statement": "Stored on secure servers in controlled facilities; the policy points to each product's privacy notice for locations."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacy.mi.com/all/en_GB/",
     "statement": "Personal information described in the policy and in each product's own privacy notice; data may be used for analysis, research and statistics to improve products."
@@ -9205,6 +9994,9 @@
     "statement": "Stored on secure servers in controlled facilities; the policy points to each product's privacy notice for locations."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://privacy.mi.com/all/en_GB/",
     "statement": "Personal information described in the policy and in each product's own privacy notice; data may be used for analysis, research and statistics to improve products."
@@ -9271,6 +10063,9 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://protect.console.tuya.com/auth/policies/privacy",
     "statement": "Device ID, IP address, wireless connection information, smart-device data, usage and log data."
@@ -9330,6 +10125,10 @@
     }
    ],
    "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
    "stated_data": {
     "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
     "statement": "Device ID, IP address and activity logging for the smart products and app."
@@ -9381,6 +10180,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://yandex.com/legal/confidential/en/",
     "statement": "Information about users of Yandex products and services, including activity while using them."
@@ -9432,6 +10234,9 @@
     "statement": "Not stated in the policy."
    },
    "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
    "stated_data": {
     "source": "https://doc.yosmart.com/blog/privacy/privacy/",
     "statement": "Information collected automatically when you interact with YoSmart, such as usage and device information, and data from third-party services you integrate."

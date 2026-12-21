@@ -10,6 +10,8 @@ policies:
 - title: Allegion Privacy Statement (Schlage)
   url: https://www.schlage.com/en/home/privacy-policy.html
   version: Last updated 24 November 2025
+scope:
+- global
 controllers:
 - name: Allegion plc, subsidiaries and affiliates (the responsible entity depends on your location and the service)
   country: IE

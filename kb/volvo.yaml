@@ -10,6 +10,8 @@ policies:
 - title: Volvo Cars General Privacy Notice (UK)
   url: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Volvo Car Corporation (Gothenburg)
   country: SE

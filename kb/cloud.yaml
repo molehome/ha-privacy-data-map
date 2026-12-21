@@ -13,6 +13,8 @@ policies:
 - title: Nabu Casa privacy page
   url: https://nabucasa.com/privacy/
   version: Not dated
+scope:
+- global
 controllers:
 - name: Nabu Casa, Inc.
   country: US

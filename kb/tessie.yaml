@@ -10,6 +10,8 @@ policies:
 - title: Tessie privacy policy
   url: https://www.tessie.com/privacy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Tessie
   country: Not stated

@@ -13,6 +13,8 @@ policies:
 - title: Data collection summary for Xbox
   url: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
   version: October 2026
+scope:
+- global
 controllers:
 - name: Microsoft Corporation
   country: US

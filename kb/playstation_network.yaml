@@ -10,6 +10,8 @@ policies:
 - title: PlayStation Privacy Policy (UK)
   url: https://www.playstation.com/en-gb/legal/privacy-policy/
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Sony Interactive Entertainment Europe Limited / Sony Interactive Entertainment Network Europe Limited
   country: GB

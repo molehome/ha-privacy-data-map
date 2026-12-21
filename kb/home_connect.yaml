@@ -10,6 +10,8 @@ policies:
 - title: Home Connect app data protection information (GB)
   url: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Home Connect GmbH (Munich)
   country: DE

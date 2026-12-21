@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: myskoda
+name: MySkoda
+vendor: Škoda
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Škoda digital products privacy text (Škoda ID, MySkoda)
+  url: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+  version: Latest version
+scope:
+- GB
+controllers:
+- name: Škoda Auto a.s., Mladá Boleslav
+  country: CZ
+  role: controller
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+categories:
+- location
+stated_data:
+  statement: Your Škoda ID account and data for its mobile apps and services, including product information such
+    as VIN and licence plate, and location data from GPS and other technologies.
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+recipients:
+  statement: Not stated in the policy.
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+regions:
+  statement: Not stated in the policy.
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+transfers:
+  statement: Third-party services may move data to countries outside the EU and EEA; US companies certified under
+    the EU-US Data Privacy Framework are treated as adequately protected.
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+training:
+  statement: Not stated in the policy.
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+retention:
+- data: Personal data
+  period: Until the digital products agreement ends, then a 5-year archiving period
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
+- data: Data kept for legal obligations
+  period: Up to 10 years
+  source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html

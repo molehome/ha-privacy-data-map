@@ -100,14 +100,80 @@ def statements(entry: dict) -> list[dict]:
     return out
 
 
+REGION_NAMES = {
+    "global": "Worldwide",
+    "EU": "EU/EEA",
+    "GB": "UK",
+    "US": "US",
+    "CA": "Canada",
+    "AU": "Australia",
+}
+REGIONAL_FIELDS = (
+    "policies",
+    "controllers",
+    "stated_data",
+    "recipients",
+    "regions",
+    "transfers",
+    "training",
+    "retention",
+    "user_controls",
+    "notes",
+    "gaps",
+)
+
+
+def views(entry: dict) -> list[dict]:
+    """The entry as it applies in each region it covers.
+
+    The main block covers ``scope``; each ``by_region`` block is merged over it.
+    Each view is reviewed and earns a medal on its own: its key is the domain for
+    the main block and ``domain@<region>`` (lower case) for a regional block.
+    """
+    domain = entry["domain"]
+    scope = entry.get("scope") or ["global"]
+    out = [{"key": domain, "regions": scope, "data": entry}]
+    for region, block in (entry.get("by_region") or {}).items():
+        merged = {**entry, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
+        out.append(
+            {"key": f"{domain}@{region.lower()}", "regions": [region], "data": merged}
+        )
+    for i, v in enumerate(out):
+        v["label"] = ", ".join(REGION_NAMES.get(r, r) for r in v["regions"])
+        if i == 0:
+            # The main block keeps the hash it had before regions existed, so reviews already
+            # given still count. Any change to its own content still changes it.
+            v["hash"] = entry_hash(
+                {
+                    k: val
+                    for k, val in entry.items()
+                    if k not in ("scope", "by_region") and not k.startswith("_")
+                }
+            )
+        else:
+            content = {
+                k: v["data"].get(k)
+                for k in ("policies", *REGIONAL_FIELDS, "categories")
+            }
+            v["hash"] = entry_hash(
+                {"domain": domain, "regions": v["regions"], **content}
+            )
+        v["statements"] = statements(v["data"])
+        v["review_path"] = f"/review/{domain}/" + (
+            "" if v["key"] == domain else f"{v['regions'][0].lower()}/"
+        )
+    return out
+
+
 def load() -> list[dict]:
     entries = []
     for path in sorted(KB.glob("*.yaml")):
         if path.name.startswith("_"):
             continue
         entry = yaml.safe_load(path.read_text())
-        entry["_hash"] = entry_hash({k: v for k, v in entry.items()})
-        entry["_statements"] = statements(entry)
+        entry["_views"] = views(entry)
+        entry["_hash"] = entry["_views"][0]["hash"]
+        entry["_statements"] = entry["_views"][0]["statements"]
         entries.append(entry)
     entries.sort(key=lambda x: x["name"].lower())
     return entries
@@ -483,18 +549,37 @@ def kb_index(entries: list[dict], no_policy: dict[str, dict] | None = None) -> s
     )
 
 
-def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
+def view_panel(x: dict, v: dict) -> str:
+    """One region's statements, policies, medal and review button."""
+    d = v["data"]
     rows = "".join(
-        f"""<div class="stmt"><dt>{e(s["label"])}</dt><dd><p>{e(s["text"])}</p>
-<a class="src" href="{e(s["source"])}" rel="noopener noreferrer">Source: {e(host(s["source"]))}</a></dd></div>"""
-        for s in x["_statements"]
+        f"""<div class="stmt"><dt>{e(st["label"])}</dt><dd><p>{e(st["text"])}</p>
+<a class="src" href="{e(st["source"])}" rel="noopener noreferrer">Source: {e(host(st["source"]))}</a></dd></div>"""
+        for st in v["statements"]
     )
     policies = "".join(
         f'<li><a href="{e(p["url"])}" rel="noopener noreferrer">{e(p["title"])}</a><span>{e(p["version"])}</span></li>'
-        for p in x.get("policies") or []
+        for p in d.get("policies") or []
     )
-    notes = "".join(f"<li>{e(n)}</li>" for n in x.get("notes") or [])
-    gaps = "".join(f"<li>{e(g)}</li>" for g in x.get("gaps") or [])
+    notes = "".join(f"<li>{e(n)}</li>" for n in d.get("notes") or [])
+    gaps = "".join(f"<li>{e(g)}</li>" for g in d.get("gaps") or [])
+    return f"""
+  <section class="view" data-view="{e(v["key"])}" data-regions="{e(" ".join(v["regions"]))}"
+    aria-label="Policy for {e(v["label"])}">
+    <div class="view-head">
+      <h2>Policy for {e(v["label"])}</h2>
+      <div class="entry-medal">{medal_html(v["key"])}
+        <a class="btn primary" href="{e(v["review_path"])}">Review this policy</a></div>
+    </div>
+    <dl class="ledger">{rows or "<p>No statements yet.</p>"}</dl>
+    {f'<h3>Notes</h3><ul class="notes">{notes}</ul>' if notes else ""}
+    {f'<h3>What could not be checked</h3><ul class="notes gaps">{gaps}</ul>' if gaps else ""}
+    <h3>Policies used</h3><ul class="policies">{policies}</ul>
+  </section>"""
+
+
+def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
+    vs = x["_views"]
     cats = "".join(
         f"<li>{e(CATEGORY_LABELS.get(c, c))}</li>" for c in x.get("categories") or []
     )
@@ -503,30 +588,41 @@ def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
         if x.get("status") == "incomplete"
         else ""
     )
+    regions = sorted({r for v in vs for r in v["regions"]})
+    tabs = "".join(
+        f'<button type="button" role="tab" data-tab="{e(v["key"])}">{e(v["label"])}</button>'
+        for v in vs
+    )
+    picker = f"""
+  <div class="region-bar" data-region-bar hidden>
+    <label>Your region <select data-region-pick>
+      <option value="EU">EU/EEA</option><option value="GB">UK</option><option value="US">US</option>
+      <option value="CA">Canada</option><option value="AU">Australia</option><option value="other">Elsewhere</option>
+    </select></label>
+    {f'<div class="tabs" role="tablist" aria-label="Policies by region">{tabs}</div>' if len(vs) > 1 else ""}
+    <p class="notice" data-region-missing hidden>We don't have {e(x["vendor"])}'s policy for your region yet,
+    so this shows the policy for <span data-region-shown></span>. It may not apply to you.
+    Know where it is? <a href="{REPO}/issues/new?title=Regional+policy:+{e(x["domain"])}">Tell us on GitHub</a>.</p>
+  </div>"""
     body = f"""
-<article class="wrap entry">
+<article class="wrap entry" data-entry data-covers="{e(" ".join(regions))}">
   <p class="crumbs"><a href="/kb/">Knowledge base</a></p>
   <header class="entry-head">
     <div>
       <h1>{e(x["name"])}</h1>
       <p class="lede">{e(x["vendor"])}</p>
       <p class="meta"><code>{e(x["domain"])}</code> Checked {e(x["last_checked"])} by {e(x["checked_by"])}</p>
+      <p class="meta">Policies in this entry: {e(", ".join(v["label"] for v in vs))}.
+      Medals are earned separately for each region's policy. Home Assistant shows the one for the country set in
+      its general settings.</p>
     </div>
-    <div class="entry-medal">{medal_html(x["domain"])}
-      <p class="medal-note">Live on this site. Home Assistant shows medals as of its last update.</p>
-      <a class="btn primary" href="/review/{e(x["domain"])}/">Review this entry</a></div>
   </header>
+  {picker}
   {f'<p class="notice">{e(status_note)}</p>' if status_note else ""}
   {no_policy_notice(x["domain"]) if x["domain"] in (no_policy or {}) else ""}
-  <section>
-    <h2>What the company says</h2>
-    <dl class="ledger">{rows or "<p>No statements yet.</p>"}</dl>
-  </section>
+  {"".join(view_panel(x, v) for v in vs)}
   {f'<section><h2>Personal data involved</h2><ul class="tags">{cats}</ul></section>' if cats else ""}
-  {f'<section><h2>Notes</h2><ul class="notes">{notes}</ul></section>' if notes else ""}
-  {f'<section><h2>What could not be checked</h2><ul class="notes gaps">{gaps}</ul></section>' if gaps else ""}
-  <section><h2>Policies used</h2><ul class="policies">{policies}</ul></section>
-  <p class="fine">Spotted something wrong? <a href="/review/{e(x["domain"])}/">Review this entry</a> and mark the statement,
+  <p class="fine">Spotted something wrong? Review the policy for your region and mark the statement,
   or <a href="{REPO}/blob/main/kb/{e(x["domain"])}.yaml">edit it on GitHub</a>.</p>
 </article>"""
     return page(
@@ -538,9 +634,20 @@ def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
     )
 
 
-def review_page(x: dict) -> str:
+def review_page(x: dict, v: dict | None = None) -> str:
+    v = v or x["_views"][0]
+    others = [o for o in x["_views"] if o is not v]
+    other_regions = (
+        '<p class="fine">Other regions: '
+        + ", ".join(
+            f'<a href="{e(o["review_path"])}">{e(o["label"])}</a>' for o in others
+        )
+        + "</p>"
+        if others
+        else ""
+    )
     items = []
-    for s in x["_statements"]:
+    for s in v["statements"]:
         sid = e(s["id"])
         items.append(f"""<fieldset class="check" data-statement="{sid}">
   <legend><span class="what">{e(s["label"])}</span>{e(s["text"])}</legend>
@@ -555,9 +662,12 @@ def review_page(x: dict) -> str:
 <article class="wrap review">
   <p class="crumbs"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a></p>
   <h1>Review {e(x["name"])}</h1>
+  <p class="region-tag">Policy for {e(v["label"])}</p>
   <p class="lede">Open each source and check that it says what we say it says. It takes about five minutes.
-  You don't need to be a privacy expert.</p>
-  <form class="review-form" data-review data-domain="{e(x["domain"])}" data-hash="{e(x["_hash"])}" novalidate>
+  You don't need to be a privacy expert. Review the policy for the region you live in: it's the one you can best
+  judge, and each region's policy earns its own medal.</p>
+  {other_regions}
+  <form class="review-form" data-review data-domain="{e(v["key"])}" data-hash="{e(v["hash"])}" novalidate>
     {"".join(items) if items else "<p>This entry has no statements to check yet.</p>"}
     <fieldset class="check">
       <legend><span class="what">Anything else</span>Optional: what's wrong or missing?</legend>
@@ -573,13 +683,14 @@ def review_page(x: dict) -> str:
     <p class="form-msg" role="status" aria-live="polite" data-msg></p>
     <button class="btn primary" type="submit">Send my review</button>
   </form>
-  <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(x["domain"])}">Review it on GitHub</a>.
+  <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(v["key"])}">Review it on GitHub</a>
+  (integration domain: <code>{e(v["key"])}</code>).
   A review from a GitHub account counts double.</p>
 </article>"""
     return page(
         f"Review {x['name']}",
         body,
-        path=f"/review/{x['domain']}/",
+        path=v["review_path"],
         description=f"Check the {x['name']} entry against its sources.",
         scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"),
     )
@@ -826,7 +937,8 @@ def main() -> None:
     write("kb/index.html", kb_index(entries, no_policy))
     for x in entries:
         write(f"kb/{x['domain']}/index.html", entry_page(x, no_policy))
-        write(f"review/{x['domain']}/index.html", review_page(x))
+        for v in x["_views"]:
+            write(v["review_path"].lstrip("/") + "index.html", review_page(x, v))
     write("request/index.html", request_page())
     write("no-policy/index.html", no_policy_page(no_policy))
     write(
@@ -912,13 +1024,15 @@ def main() -> None:
         "data/kb.json",
         json.dumps(
             {
-                x["domain"]: {
-                    "name": x["name"],
-                    "hash": x["_hash"],
-                    "statements": [s["id"] for s in x["_statements"]],
+                v["key"]: {
+                    "name": x["name"]
+                    + ("" if v["key"] == x["domain"] else f" ({v['label']})"),
+                    "hash": v["hash"],
+                    "statements": [st["id"] for st in v["statements"]],
                     "author": x.get("checked_by", ""),
                 }
                 for x in entries
+                for v in x["_views"]
             },
             separators=(",", ":"),
         ),

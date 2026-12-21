@@ -10,6 +10,8 @@ policies:
 - title: Duck DNS FAQs (data questions)
   url: https://www.duckdns.org/faqs.jsp
   version: Not dated
+scope:
+- global
 controllers:
 - name: Duck DNS
   country: US

@@ -10,6 +10,8 @@ policies:
 - title: Anker Privacy Notice (all Anker brands, including eufy and Anker SOLIX)
   url: https://www.eufy.com/policies/privacy-policy
   version: Last updated 15 November 2026
+scope:
+- global
 controllers:
 - name: Anker Innovations (controller depends on your region)
   country: Not stated

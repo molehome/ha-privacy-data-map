@@ -10,6 +10,9 @@ policies:
 - title: Mitsubishi Electric Europe Customer Privacy Policy (linked from MELCloud)
   url: https://europe.mitsubishielectric.com/en/privacy/
   version: Not dated
+scope:
+- EU
+- GB
 controllers:
 - name: Mitsubishi Electric Europe B.V. and group members
   country: NL

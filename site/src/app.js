@@ -289,7 +289,59 @@
     });
   }
 
+  // Which region's policy to show. Guessed in the browser from the time zone (nothing is
+  // sent anywhere); the visitor can change it, and the choice is remembered on this device.
+  const EEA = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO".split(" "));
+  const NAMES = { EU: "the EU/EEA", GB: "the UK", US: "the US", CA: "Canada", AU: "Australia", global: "worldwide" };
+  function guessRegion() {
+    try {
+      const saved = localStorage.getItem("pdm-region");
+      if (saved) return saved;
+    } catch { /* storage unavailable */ }
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+    if (tz === "Europe/London" || tz === "Europe/Belfast") return "GB";
+    if (/^Australia\//.test(tz)) return "AU";
+    if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal)/.test(tz)) return "CA";
+    if (/^(America|US|Pacific\/Honolulu)/.test(tz)) return "US";
+    const lang = (navigator.language || "").split("-")[1];
+    if (lang && EEA.has(lang.toUpperCase())) return "EU";
+    if (/^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores))/.test(tz)) return "EU";
+    return "other";
+  }
+  function regions() {
+    const entry = document.querySelector("[data-entry]");
+    if (!entry) return;
+    const views = [...entry.querySelectorAll("[data-view]")];
+    const bar = entry.querySelector("[data-region-bar]");
+    const pick = entry.querySelector("[data-region-pick]");
+    const missing = entry.querySelector("[data-region-missing]");
+    const shownLabel = entry.querySelector("[data-region-shown]");
+    const tabs = [...entry.querySelectorAll("[data-tab]")];
+    const show = (key) => {
+      views.forEach((v) => { v.hidden = v.dataset.view !== key; });
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === key)));
+    };
+    const apply = (region) => {
+      const match = views.find((v) => v.dataset.regions.split(" ").includes(region))
+        || views.find((v) => v.dataset.regions.split(" ").includes("global"));
+      const chosen = match || views[0];
+      show(chosen.dataset.view);
+      missing.hidden = Boolean(match);
+      if (!match) shownLabel.textContent = chosen.dataset.regions.split(" ").map((r) => NAMES[r] || r).join(", ");
+    };
+    bar.hidden = false;
+    const start = guessRegion();
+    pick.value = start;
+    apply(start);
+    pick.addEventListener("change", () => {
+      try { localStorage.setItem("pdm-region", pick.value); } catch { /* storage unavailable */ }
+      apply(pick.value);
+    });
+    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tab)));
+  }
+
   medals();
+  regions();
   search();
   reviewForm();
   requestForm();

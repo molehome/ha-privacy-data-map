@@ -10,6 +10,8 @@ policies:
 - title: Airthings privacy notice
   url: https://www.airthings.com/legal/privacy-notice
   version: Not dated
+scope:
+- global
 controllers:
 - name: Airthings ASA (Oslo)
   country: 'NO'

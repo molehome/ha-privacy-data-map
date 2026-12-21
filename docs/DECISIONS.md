@@ -49,6 +49,8 @@ Newest first.
 | 2026-12-20 | Keep a keyed hash of each review's network block (IPv4 /24, IPv6 /48) for 90 days; one counted review per network per entry; Gold needs 3 networks or a GitHub review | Stops one person making Gold with several email addresses, without cookies or browser fingerprinting |
 | 2026-12-20 | Cap unclicked confirmation links at 3 per address per day, and all confirmation email at 150 per day | Stops the form being used to spam a stranger or exhaust the email allowance |
 | 2026-12-20 | In the panel, the medal pill is the link to review the entry; the separate "Review this entry" link is gone; medal pills use the theme's text colour for contrast in dark mode | One less line per row; the medal is where people look |
+| 2026-12-21 | Regional policies: each entry has a main block with a `scope` and optional `by_region` blocks (EU/EEA, UK, US, Canada, Australia). The integration picks the block from Home Assistant's configured country, locally; the site guesses the visitor's region in the browser (time zone, language) and remembers a manual choice in browser storage only | Users anywhere need the policy that applies to them, not the one the maintainer happened to read. No network call or server-side geolocation is added |
+| 2026-12-21 | Each region's policy is reviewed and earns its own medal (`domain@us`); the main block keeps its existing review hash so medals already earned still count | A review means "checked against the policy that applies where I live" |
 
 ## Open
 

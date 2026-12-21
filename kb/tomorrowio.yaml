@@ -10,6 +10,8 @@ policies:
 - title: Weather by Tomorrow Consumer Mobile App Privacy Policy
   url: https://www.tomorrow.io/legal/app-privacy-policy/
   version: Last updated 30 March 2021
+scope:
+- global
 controllers:
 - name: The Tomorrow Companies Inc.
   country: US

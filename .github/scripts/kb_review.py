@@ -79,7 +79,7 @@ MEDALS = {
 }
 
 
-SAFE_DOMAIN = re.compile(r"^[a-z0-9_]{1,64}$")
+SAFE_DOMAIN = re.compile(r"^[a-z0-9_]{1,64}(@(eu|gb|us|ca|au))?$")
 
 
 def message(login: str, domain: str, result: dict) -> str:

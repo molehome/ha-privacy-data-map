@@ -10,6 +10,8 @@ policies:
 - title: EZVIZ privacy policy (UK site)
   url: https://www.ezviz.com/uk/legal/privacy-policy
   version: Last updated 19 November 2026
+scope:
+- GB
 controllers:
 - name: EZVIZ
   country: Not stated

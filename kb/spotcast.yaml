@@ -10,6 +10,8 @@ policies:
 - title: Spotify Privacy Policy (UK)
   url: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   version: Effective 12 June 2026
+scope:
+- GB
 controllers:
 - name: Spotify AB
   country: SE

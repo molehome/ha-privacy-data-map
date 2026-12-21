@@ -10,6 +10,8 @@ policies:
 - title: Solcast privacy notice
   url: https://solcast.com/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Solar and Storage Modelling Pty Ltd (Solcast)
   country: AU

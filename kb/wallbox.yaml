@@ -10,6 +10,8 @@ policies:
 - title: Wallbox UK privacy policy
   url: https://wallbox.com/en_uk/privacy-policy
   version: Not dated
+scope:
+- GB
 controllers:
 - name: WALLBOX UK Ltd
   country: GB

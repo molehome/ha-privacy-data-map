@@ -10,6 +10,9 @@ policies:
 - title: SmartHQ Privacy Statement (GE Appliances, outside the EU)
   url: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   version: Effective April 2026
+scope:
+- US
+- CA
 controllers:
 - name: GE Appliances, a Haier company (Louisville, Kentucky)
   country: US

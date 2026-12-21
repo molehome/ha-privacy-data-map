@@ -151,3 +151,80 @@ def test_no_policy_list_matches_incomplete_entries() -> None:
         assert info["looked_at"] and all(
             u.startswith("https://") for u in info["looked_at"]
         ), domain
+
+
+def test_region_for_country() -> None:
+    assert kb.region_for_country("DE") == "EU"
+    assert kb.region_for_country("no") == "EU"  # EEA, any case
+    assert kb.region_for_country("GB") == "GB"
+    assert kb.region_for_country("US") == "US"
+    assert kb.region_for_country("JP") is None
+    assert kb.region_for_country(None) is None
+
+
+def _regional_entry() -> dict:
+    return {
+        "domain": "x",
+        "vendor": "X",
+        "last_checked": "2026-12-21",
+        "scope": ["GB"],
+        "policies": [{"title": "UK", "url": "https://x.example/uk", "version": "1"}],
+        "controllers": [{"name": "X UK Ltd", "country": "GB", "role": "controller"}],
+        "transfers": {"statement": "UK transfers", "source": "https://x.example/uk"},
+        "by_region": {
+            "US": {
+                "policies": [
+                    {"title": "US", "url": "https://x.example/us", "version": "2"}
+                ],
+                "controllers": [
+                    {"name": "X Inc", "country": "US", "role": "controller"}
+                ],
+            }
+        },
+    }
+
+
+def test_summary_uses_the_users_region_block() -> None:
+    us = kb.summarise(_regional_entry(), region="US")
+    assert us["policy"]["url"] == "https://x.example/us"
+    assert us["controllers"][0]["name"] == "X Inc"
+    # Fields the regional block leaves out come from the main block.
+    assert us["transfers"]["statement"] == "UK transfers"
+    assert us["region"]["covered"] and us["region"]["shown"] == ["US"]
+
+
+def test_summary_flags_a_region_the_entry_does_not_cover() -> None:
+    eu = kb.summarise(_regional_entry(), region="EU")
+    assert eu["policy"]["url"] == "https://x.example/uk"
+    assert not eu["region"]["covered"]
+    assert eu["region"]["shown"] == ["GB"]
+    assert eu["region"]["available"] == ["GB", "US"]
+    gb = kb.summarise(_regional_entry(), region="GB")
+    assert gb["region"]["covered"]
+
+
+def test_global_scope_covers_everyone() -> None:
+    entry = {**_regional_entry(), "scope": ["global"], "by_region": {}}
+    assert kb.summarise(entry, region=None)["region"]["covered"]
+    assert kb.summarise(entry, region="AU")["region"]["covered"]
+
+
+def test_every_entry_declares_its_scope() -> None:
+    for domain, entry in kb._read().items():
+        assert entry.get("scope"), domain
+
+
+def test_regional_block_has_its_own_medal_and_review_page() -> None:
+    entry = {
+        **_regional_entry(),
+        "_medal": {"medal": "gold", "as_of": "2026-12-01"},
+        "_medal_regions": {"US": {"medal": "bronze", "as_of": "2026-12-01"}},
+    }
+    us = kb.summarise(entry, region="US")
+    assert us["medal"] == "bronze"
+    assert us["review_url"].endswith("/review/x/us/")
+    gb = kb.summarise(entry, region="GB")
+    assert gb["medal"] == "gold"
+    assert gb["review_url"].endswith("/review/x/")
+    live = {"as_of": "2026-12-20T00:00:00Z", "entries": {"x@us": {"medal": "silver"}}}
+    assert kb.summarise(entry, region="US", live=live)["medal"] == "silver"

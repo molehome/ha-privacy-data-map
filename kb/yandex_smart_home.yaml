@@ -10,6 +10,8 @@ policies:
 - title: Yandex Privacy Policy
   url: https://yandex.com/legal/confidential/en/
   version: Not dated
+scope:
+- global
 controllers:
 - name: YANDEX LLC and affiliated entities
   country: RU

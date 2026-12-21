@@ -10,6 +10,8 @@ policies:
 - title: IFTTT Privacy Policy (in IFTTT's terms)
   url: https://ifttt.ai/terms#privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: IFTTT, Inc.
   country: US

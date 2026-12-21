@@ -13,6 +13,8 @@ policies:
 - title: Tesla Data Provision Disclosure
   url: https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf
   version: Not dated
+scope:
+- EU
 controllers: []
 categories:
 - location

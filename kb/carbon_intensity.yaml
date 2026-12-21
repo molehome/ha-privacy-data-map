@@ -13,6 +13,8 @@ policies:
 - title: NESO privacy notice
   url: https://www.neso.energy/privacy-notice
   version: Not dated
+scope:
+- global
 controllers:
 - name: National Energy System Operator Limited
   country: GB

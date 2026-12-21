@@ -10,6 +10,8 @@ policies:
 - title: SmartHome (MSmartHome) app Privacy Policy, linked from the App Store
   url: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   version: Not dated
+scope:
+- global
 controllers:
 - name: Shenzhen Shuzhi Scene Positioning Technology Co., Ltd. and affiliates
   country: CN

@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: sleepiq
+name: SleepIQ
+vendor: Sleep Number
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Sleep Number Privacy Policy
+  url: https://www.sleepnumber.com/pages/legal-privacy-policy
+  version: Not dated
+scope:
+- US
+controllers:
+- name: Sleep Number Corporation
+  country: US
+  role: controller
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+categories:
+- health
+- occupancy
+stated_data:
+  statement: Sleep Health Data collected through the SleepIQ technology platform, used to provide your SleepIQ score
+    and insights about your sleep and biosignals.
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+user_controls:
+- statement: Sleep Number says it does not sell Sleep Health Data or use it for targeted advertising.
+  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+gaps:
+- The published page doesn't state where data is stored, transfers, or how long Sleep Health Data is kept.

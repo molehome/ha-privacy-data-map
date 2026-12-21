@@ -10,6 +10,8 @@ policies:
 - title: Electricity Maps Privacy Policy
   url: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
   version: Last updated 2 February 2026
+scope:
+- global
 controllers:
 - name: Electricity Maps ApS (Copenhagen)
   country: DK

@@ -10,6 +10,8 @@ policies:
 - title: My Vaillant app privacy notice (UK)
   url: https://my-vaillant.web.app/vaillant-pp.html
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Vaillant Group UK Limited
   country: GB

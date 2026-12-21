@@ -10,6 +10,9 @@ policies:
 - title: hOn User Privacy Policy (Haier Europe)
   url: https://go.he.services/privacy/V3/en_GB/privacy.html
   version: Not dated
+scope:
+- EU
+- GB
 controllers:
 - name: Candy Hoover Group S.r.l. (Haier Europe)
   country: IT

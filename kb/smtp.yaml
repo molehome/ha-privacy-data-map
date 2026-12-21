@@ -10,6 +10,8 @@ policies:
 - title: SMTP integration documentation
   url: https://www.home-assistant.io/integrations/smtp/
   version: Not dated
+scope:
+- global
 controllers: []
 categories: []
 stated_data:

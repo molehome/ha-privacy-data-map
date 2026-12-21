@@ -10,6 +10,8 @@ policies:
 - title: Volkswagen app privacy policy (Volkswagen ID)
   url: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
   version: Latest version
+scope:
+- GB
 controllers:
 - name: Volkswagen AG
   country: DE

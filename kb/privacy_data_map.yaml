@@ -12,6 +12,8 @@ policies:
 - title: privacydatamap.org Privacy notice
   url: https://privacydatamap.org/privacy/
   version: Last updated 21 December 2026
+scope:
+- global
 controllers:
 - name: Oliver Bell (maintainer of Privacy Data Map)
   country: GB

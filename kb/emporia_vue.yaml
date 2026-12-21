@@ -10,6 +10,8 @@ policies:
 - title: Emporia Privacy Policy
   url: https://emporiaenergy.com/privacy-policy/
   version: Last updated and effective 2 December 2026
+scope:
+- global
 controllers:
 - name: Emporia Corp
   country: US

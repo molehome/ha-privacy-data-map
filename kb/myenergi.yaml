@@ -10,6 +10,8 @@ policies:
 - title: myenergi Privacy Notice
   url: https://www.myenergi.com/privacy
   version: Last updated 21 Nov 2025
+scope:
+- global
 controllers:
 - name: myenergi Ltd
   country: GB

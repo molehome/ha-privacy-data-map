@@ -13,6 +13,8 @@ policies:
 - title: Withings privacy policy PDF
   url: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
   version: 5 November 2025
+scope:
+- EU
 controllers:
 - name: Withings SAS
   country: FR

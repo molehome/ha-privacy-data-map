@@ -10,6 +10,8 @@ policies:
 - title: ecobee Privacy Notice & Legal
   url: https://www.ecobee.com/legal/
   version: Privacy Notice effective 27 November 2024
+scope:
+- global
 controllers:
 - name: ecobee Technologies ULC and ecobee Ltd.
   country: CA

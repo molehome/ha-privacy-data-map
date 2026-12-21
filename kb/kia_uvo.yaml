@@ -10,6 +10,8 @@ policies:
 - title: Kia Connect Privacy Notice (Great Britain)
   url: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
   version: Last updated 15 July 2024
+scope:
+- GB
 controllers:
 - name: Kia Connect GmbH
   country: DE

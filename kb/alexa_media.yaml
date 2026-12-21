@@ -13,6 +13,8 @@ policies:
 - title: Alexa, Echo Devices and Your Privacy
   url: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital UK Limited
   country: LU/GB

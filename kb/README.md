@@ -10,6 +10,23 @@ One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), record
 - **Status:** `draft` (written, not yet checked by a person) or `incomplete` (the policy could not be read in full; see `gaps`). `reviewed` with `reviewed_by` still exists in the schema, but trust now comes from review medals (below).
 - Entries checked more than 12 months ago show "Check overdue".
 
+## Regions
+
+Many vendors publish a different policy, with a different company responsible, for each part of the world.
+Each entry covers what users in each region actually agree to:
+
+- `scope` (required) says where the main block's policies apply: `global` for one worldwide policy, otherwise
+  any of `EU` (EU and EEA), `GB`, `US`, `CA`, `AU`.
+- `by_region` holds a block for each other region whose vendor publishes its own policy. A block sets
+  `policies` plus whatever its policy says differently (controllers, transfers, retention and so on); fields it
+  leaves out come from the main block, so only repeat what really is the same.
+- Cover EU/EEA, UK, US, Canada and Australia wherever the vendor publishes separate policies.
+- Home Assistant picks the block for the country set in **Settings → System → General**, locally, with no
+  network call. If there's no block for that region and the main block isn't `global`, it says so.
+- The website shows every region and guesses the visitor's from their browser. Each region's policy is reviewed
+  and earns its medal separately: in reviews and `kb/medals.json` the main block is `domain` and a regional block
+  is `domain@us` (lower case).
+
 ## Reviews and medals
 
 Anyone can review an entry at [privacydatamap.org](https://privacydatamap.org), or by opening a

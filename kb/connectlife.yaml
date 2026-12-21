@@ -10,6 +10,8 @@ policies:
 - title: ConnectLife Privacy Policy (v10.0)
   url: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   version: Version 10.0
+scope:
+- global
 controllers:
 - name: ConnectLife, data technologies, LLC, Velenje
   country: SI

@@ -2,75 +2,859 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Privacy Data Map knowledge base entry",
   "type": "object",
-  "required": ["domain", "name", "vendor", "status", "last_checked", "checked_by", "policies", "stated_data"],
+  "required": [
+    "domain",
+    "name",
+    "vendor",
+    "status",
+    "last_checked",
+    "checked_by",
+    "policies",
+    "stated_data",
+    "scope"
+  ],
   "additionalProperties": false,
   "$defs": {
-    "url": {"type": "string", "pattern": "^https://"},
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
     "sourced": {
       "type": "object",
-      "required": ["statement", "source"],
+      "required": [
+        "statement",
+        "source"
+      ],
       "additionalProperties": false,
       "properties": {
-        "statement": {"type": "string", "minLength": 1, "maxLength": 400},
-        "source": {"$ref": "#/$defs/url"}
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        }
       }
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "EU",
+        "GB",
+        "US",
+        "CA",
+        "AU"
+      ],
+      "description": "EU = EU/EEA countries; GB = United Kingdom; US; CA; AU."
     }
   },
   "properties": {
-    "domain": {"type": "string", "pattern": "^[a-z0-9_]+$"},
-    "name": {"type": "string"},
-    "vendor": {"type": "string"},
-    "status": {"enum": ["draft", "incomplete", "reviewed"]},
-    "last_checked": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "checked_by": {"type": "string"},
-    "reviewed_by": {"type": ["string", "null"]},
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "incomplete",
+        "reviewed"
+      ]
+    },
+    "last_checked": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "checked_by": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "policies": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
-        "type": "object", "required": ["title", "url", "version"], "additionalProperties": false,
-        "properties": {"title": {"type": "string"}, "url": {"$ref": "#/$defs/url"}, "version": {"type": "string"}}
+        "type": "object",
+        "required": [
+          "title",
+          "url",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
       }
     },
     "controllers": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["name", "country", "role", "source"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "country",
+          "role",
+          "source"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "name": {"type": "string"},
-          "country": {"type": "string", "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"},
-          "role": {"type": "string"},
-          "source": {"$ref": "#/$defs/url"}
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"
+          },
+          "role": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/url"
+          }
         }
       }
     },
     "categories": {
       "type": "array",
-      "items": {"enum": ["location", "images", "audio", "media", "occupancy", "energy", "security", "health"]}
+      "items": {
+        "enum": [
+          "location",
+          "images",
+          "audio",
+          "media",
+          "occupancy",
+          "energy",
+          "security",
+          "health"
+        ]
+      }
     },
-    "stated_data": {"$ref": "#/$defs/sourced"},
-    "recipients": {"$ref": "#/$defs/sourced"},
-    "regions": {"$ref": "#/$defs/sourced"},
-    "transfers": {"$ref": "#/$defs/sourced"},
-    "training": {"$ref": "#/$defs/sourced"},
+    "stated_data": {
+      "$ref": "#/$defs/sourced"
+    },
+    "recipients": {
+      "$ref": "#/$defs/sourced"
+    },
+    "regions": {
+      "$ref": "#/$defs/sourced"
+    },
+    "transfers": {
+      "$ref": "#/$defs/sourced"
+    },
+    "training": {
+      "$ref": "#/$defs/sourced"
+    },
     "retention": {
       "type": "array",
       "items": {
-        "type": "object", "required": ["data", "period", "source"], "additionalProperties": false,
-        "properties": {"data": {"type": "string"}, "period": {"type": "string"}, "source": {"$ref": "#/$defs/url"}}
+        "type": "object",
+        "required": [
+          "data",
+          "period",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/url"
+          }
+        }
       }
     },
-    "user_controls": {"type": "array", "items": {"$ref": "#/$defs/sourced"}},
+    "user_controls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourced"
+      }
+    },
     "connection_override": {
-      "type": "object", "required": ["cloud_when_entry_data", "note"], "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "cloud_when_entry_data",
+        "note"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "cloud_when_entry_data": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "boolean"]}},
-        "note": {"type": "string"}
+        "cloud_when_entry_data": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": [
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
-    "notes": {"type": "array", "items": {"type": "string"}},
-    "gaps": {"type": "array", "items": {"type": "string"}}
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "global",
+          "EU",
+          "GB",
+          "US",
+          "CA",
+          "AU"
+        ]
+      },
+      "description": "Where the policies in the main block apply: 'global' for one worldwide policy, otherwise the regions it covers. Users in other regions see a note that their region's policy isn't in the entry yet."
+    },
+    "by_region": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Overrides for regions whose vendor publishes a different policy. Each block replaces the main block's fields it sets; fields it leaves out come from the main block.",
+      "properties": {
+        "EU": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policies"
+          ],
+          "properties": {
+            "policies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url",
+                  "version"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/url"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "controllers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "role",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "stated_data": {
+              "$ref": "#/$defs/sourced"
+            },
+            "recipients": {
+              "$ref": "#/$defs/sourced"
+            },
+            "regions": {
+              "$ref": "#/$defs/sourced"
+            },
+            "transfers": {
+              "$ref": "#/$defs/sourced"
+            },
+            "training": {
+              "$ref": "#/$defs/sourced"
+            },
+            "retention": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "data",
+                  "period",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "user_controls": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sourced"
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "GB": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policies"
+          ],
+          "properties": {
+            "policies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url",
+                  "version"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/url"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "controllers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "role",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "stated_data": {
+              "$ref": "#/$defs/sourced"
+            },
+            "recipients": {
+              "$ref": "#/$defs/sourced"
+            },
+            "regions": {
+              "$ref": "#/$defs/sourced"
+            },
+            "transfers": {
+              "$ref": "#/$defs/sourced"
+            },
+            "training": {
+              "$ref": "#/$defs/sourced"
+            },
+            "retention": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "data",
+                  "period",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "user_controls": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sourced"
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "US": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policies"
+          ],
+          "properties": {
+            "policies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url",
+                  "version"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/url"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "controllers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "role",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "stated_data": {
+              "$ref": "#/$defs/sourced"
+            },
+            "recipients": {
+              "$ref": "#/$defs/sourced"
+            },
+            "regions": {
+              "$ref": "#/$defs/sourced"
+            },
+            "transfers": {
+              "$ref": "#/$defs/sourced"
+            },
+            "training": {
+              "$ref": "#/$defs/sourced"
+            },
+            "retention": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "data",
+                  "period",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "user_controls": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sourced"
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "CA": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policies"
+          ],
+          "properties": {
+            "policies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url",
+                  "version"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/url"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "controllers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "role",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "stated_data": {
+              "$ref": "#/$defs/sourced"
+            },
+            "recipients": {
+              "$ref": "#/$defs/sourced"
+            },
+            "regions": {
+              "$ref": "#/$defs/sourced"
+            },
+            "transfers": {
+              "$ref": "#/$defs/sourced"
+            },
+            "training": {
+              "$ref": "#/$defs/sourced"
+            },
+            "retention": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "data",
+                  "period",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "user_controls": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sourced"
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "AU": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policies"
+          ],
+          "properties": {
+            "policies": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "url",
+                  "version"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "$ref": "#/$defs/url"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "controllers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "role",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string",
+                    "description": "ISO 3166-1 alpha-2 code(s) separated by '/', or 'Not stated'"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "stated_data": {
+              "$ref": "#/$defs/sourced"
+            },
+            "recipients": {
+              "$ref": "#/$defs/sourced"
+            },
+            "regions": {
+              "$ref": "#/$defs/sourced"
+            },
+            "transfers": {
+              "$ref": "#/$defs/sourced"
+            },
+            "training": {
+              "$ref": "#/$defs/sourced"
+            },
+            "retention": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "data",
+                  "period",
+                  "source"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/url"
+                  }
+                }
+              }
+            },
+            "user_controls": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/sourced"
+              }
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "allOf": [
-    {"if": {"properties": {"status": {"const": "reviewed"}}}, "then": {"required": ["reviewed_by"], "properties": {"reviewed_by": {"type": "string"}}}}
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "reviewed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviewed_by"
+        ],
+        "properties": {
+          "reviewed_by": {
+            "type": "string"
+          }
+        }
+      }
+    }
   ]
 }

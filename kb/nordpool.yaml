@@ -10,6 +10,8 @@ policies:
 - title: Nord Pool Privacy Policy
   url: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
   version: Not dated
+scope:
+- global
 controllers:
 - name: Nord Pool Group (Nord Pool Holding AS, Nord Pool AS and others)
   country: 'NO'

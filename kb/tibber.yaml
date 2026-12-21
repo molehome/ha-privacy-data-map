@@ -10,6 +10,8 @@ policies:
 - title: Tibber AS privacy notice (group)
   url: https://www.tibber.com/en/terms/privacy-policy
   version: Updated March 2026
+scope:
+- global
 controllers:
 - name: Tibber AS (parent company); each local Tibber company for its own customers
   country: 'NO'

@@ -10,6 +10,8 @@ policies:
 - title: Ring Privacy Notice (EU)
   url: https://ring.com/eu/en/privacy-notice
   version: Updated 03.04.2026
+scope:
+- EU
 controllers:
 - name: Ring LLC
   country: US

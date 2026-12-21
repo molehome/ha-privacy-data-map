@@ -10,6 +10,8 @@ policies:
 - title: National Weather Service privacy policy
   url: https://www.weather.gov/privacy
   version: Not dated
+scope:
+- global
 controllers:
 - name: National Weather Service, NOAA
   country: US

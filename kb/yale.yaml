@@ -10,6 +10,9 @@ policies:
 - title: Yale Smart Products Privacy Notice (Europe, English)
   url: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
   version: Notice version 6.0, February 2025
+scope:
+- EU
+- GB
 controllers:
 - name: Security & Risk Communications Limited (trading as Yale), Dublin
   country: IE

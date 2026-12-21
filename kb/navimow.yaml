@@ -10,6 +10,8 @@ policies:
 - title: Navimow Privacy Notice
   url: https://navimow-h5-fra.willand.com/old/#/privacy_policy
   version: Last updated 8 May 2025
+scope:
+- global
 controllers:
 - name: Navimow B.V., Navimow Inc. and affiliated companies
   country: NL

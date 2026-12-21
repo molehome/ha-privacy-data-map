@@ -10,6 +10,8 @@ policies:
 - title: Todoist Privacy Policy
   url: https://www.todoist.com/privacy
   version: Effective 27 August 2026
+scope:
+- global
 controllers:
 - name: Todoist Inc. (Delaware)
   country: US

@@ -26,6 +26,101 @@ OVERDUE_DAYS = 365
 # turns on live medal updates (off by default; see live_medals.py).
 SITE = "https://privacydatamap.org"
 MEDALS = ("gold", "silver", "bronze", "disputed")
+# Regions an entry can carry its own policy for. EU covers the EU and EEA.
+REGIONS = ("EU", "GB", "US", "CA", "AU")
+EEA = frozenset(
+    [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "IS",
+        "LI",
+        "NO",
+    ]
+)
+REGION_NAMES = {
+    "EU": "the EU/EEA",
+    "GB": "the UK",
+    "US": "the US",
+    "CA": "Canada",
+    "AU": "Australia",
+    "global": "worldwide",
+}
+REGIONAL_FIELDS = (
+    "policies",
+    "controllers",
+    "stated_data",
+    "recipients",
+    "regions",
+    "transfers",
+    "training",
+    "retention",
+    "user_controls",
+    "notes",
+    "gaps",
+)
+
+
+def region_for_country(country: str | None) -> str | None:
+    """Map Home Assistant's configured country (ISO 3166 alpha-2) to a KB region.
+
+    Read from the local configuration only; nothing is looked up online.
+    """
+    code = (country or "").upper()
+    if code in EEA:
+        return "EU"
+    if code in ("GB", "US", "CA", "AU"):
+        return code
+    return None
+
+
+def resolve(
+    entry: dict[str, Any], region: str | None
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The entry as it applies in ``region``, and what was shown and why."""
+    scope = [s for s in entry.get("scope") or ["global"] if isinstance(s, str)]
+    blocks = entry.get("by_region") if isinstance(entry.get("by_region"), dict) else {}
+    available = sorted(set(scope) | set(blocks))
+    if region and isinstance(blocks.get(region), dict):
+        block = blocks[region]
+        merged = {**entry, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
+        return merged, {
+            "user_region": region,
+            "shown": [region],
+            "covered": True,
+            "available": available,
+        }
+    covered = "global" in scope or (region is not None and region in scope)
+    return entry, {
+        "user_region": region,
+        "shown": scope,
+        "covered": covered,
+        "available": available,
+    }
 
 
 def _read() -> dict[str, dict[str, Any]]:
@@ -39,10 +134,27 @@ def _read() -> dict[str, dict[str, Any]]:
         return {}
     medals = raw.get("medals") if isinstance(raw.get("medals"), dict) else {}
     as_of = medals.get("as_of")
-    for domain, medal in (medals.get("entries") or {}).items():
-        if domain in entries and isinstance(medal, dict):
+    for key, medal in (medals.get("entries") or {}).items():
+        if not isinstance(medal, dict):
+            continue
+        # "domain" is the main block's medal; "domain@us" is the US block's own medal.
+        domain, _, region = str(key).partition("@")
+        if domain not in entries:
+            continue
+        if region:
+            regional = dict(entries[domain].get("_medal_regions") or {})
+            regional[region.upper()] = {**medal, "as_of": as_of}
+            entries[domain] = {**entries[domain], "_medal_regions": regional}
+        else:
             entries[domain] = {**entries[domain], "_medal": {**medal, "as_of": as_of}}
     return entries
+
+
+def medal_key(entry: dict[str, Any], region: str | None) -> str:
+    """Key of the medal that applies: the region's own block if it has one."""
+    domain = str(entry.get("domain") or "")
+    blocks = entry.get("by_region") if isinstance(entry.get("by_region"), dict) else {}
+    return f"{domain}@{region.lower()}" if region and region in blocks else domain
 
 
 async def async_get_kb(hass: HomeAssistant) -> dict[str, dict[str, Any]]:
@@ -69,17 +181,23 @@ def _statement(entry: dict[str, Any], key: str) -> dict[str, Any] | None:
 
 
 def effective_medal(
-    entry: dict[str, Any], live: dict[str, Any] | None = None
+    entry: dict[str, Any],
+    live: dict[str, Any] | None = None,
+    region: str | None = None,
 ) -> tuple[str, str | None, str]:
     """Medal level, its date and where it came from (release or live).
 
     Live medals (only when the user turned them on) win when they are at least
     as new as the snapshot bundled with the release.
     """
-    bundled = entry.get("_medal") or {}
+    key = medal_key(entry, region)
+    if "@" in key:
+        bundled = (entry.get("_medal_regions") or {}).get(str(region)) or {}
+    else:
+        bundled = entry.get("_medal") or {}
     medal, as_of, source = bundled.get("medal"), bundled.get("as_of"), "release"
     if live and str(live.get("as_of") or "")[:10] >= str(as_of or ""):
-        medal = (live.get("entries", {}).get(entry.get("domain")) or {}).get("medal")
+        medal = (live.get("entries", {}).get(key) or {}).get("medal")
         as_of, source = str(live["as_of"])[:10], "live"
     return (medal if medal in MEDALS else "none"), as_of, source
 
@@ -88,14 +206,16 @@ def summarise(
     entry: dict[str, Any],
     today: date | None = None,
     live: dict[str, Any] | None = None,
+    region: str | None = None,
 ) -> dict[str, Any]:
-    """The subset of an entry the panel shows."""
+    """The subset of an entry the panel shows, for the user's region."""
     today = today or date.today()
+    entry, region_info = resolve(entry, region)
     checked = entry.get("last_checked")
     overdue = True
     with contextlib.suppress(TypeError, ValueError):
         overdue = (today - date.fromisoformat(checked)).days > OVERDUE_DAYS
-    medal, medal_as_of, medal_source = effective_medal(entry, live)
+    medal, medal_as_of, medal_source = effective_medal(entry, live, region)
     domain = entry.get("domain")
     policies = entry.get("policies") or []
     first_policy = policies[0] if policies else {}
@@ -106,7 +226,16 @@ def summarise(
         "medal_as_of": medal_as_of,
         "medal_source": medal_source,
         "entry_url": f"{SITE}/kb/{domain}/" if domain else None,
-        "review_url": f"{SITE}/review/{domain}/" if domain else None,
+        "review_url": (
+            f"{SITE}/review/{domain}/"
+            + (
+                f"{region.lower()}/"
+                if "@" in medal_key(entry, region) and region
+                else ""
+            )
+            if domain
+            else None
+        ),
         "reviewed_by": entry.get("reviewed_by"),
         "last_checked": checked,
         "overdue": overdue,
@@ -128,6 +257,12 @@ def summarise(
             for r in entry.get("retention") or []
         ],
         "gaps": list(entry.get("gaps") or []),
+        "region": {
+            **region_info,
+            "shown_label": ", ".join(
+                REGION_NAMES.get(r, r) for r in region_info["shown"]
+            ),
+        },
     }
 
 

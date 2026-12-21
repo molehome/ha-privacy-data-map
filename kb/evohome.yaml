@@ -10,6 +10,8 @@ policies:
 - title: Resideo Privacy Statement
   url: https://www.resideo.com/us/en/corporate/legal/privacy/en/
   version: Not dated
+scope:
+- US
 controllers:
 - name: Resideo Technologies, Inc.
   country: US

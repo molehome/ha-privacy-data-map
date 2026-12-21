@@ -10,6 +10,8 @@ policies:
 - title: Orbit privacy policy (covers B-hyve)
   url: https://www.orbitonline.com/policies/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Orbit Irrigation Products (the Company)
   country: US

@@ -10,6 +10,8 @@ policies:
 - title: Roborock privacy page
   url: https://global.roborock.com/pages/privacy-new
   version: Last updated August 2026
+scope:
+- global
 controllers: []
 categories:
 - images

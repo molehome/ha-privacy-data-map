@@ -68,7 +68,22 @@ function kbBadge(kb) {
   }
   if (kb.status === "incomplete") badges.push(`<span class="pill kb-warn">Incomplete</span>`);
   if (kb.overdue) badges.push(`<span class="pill kb-warn">Check overdue</span>`);
+  if (kb.region && !kb.region.covered) {
+    badges.push(`<span class="pill kb-warn" title="${esc(regionNote(kb))}">Not your region</span>`);
+  }
   return badges.join(" ");
+}
+
+// Which region's policy is shown, from the country set in Home Assistant's
+// general settings (worked out locally; nothing is looked up online).
+function regionNote(kb) {
+  const r = kb.region;
+  if (!r) return "";
+  if (r.covered) return `Policy for ${r.shown_label}`;
+  const why = r.user_region
+    ? "The knowledge base doesn't have this vendor's policy for your region yet"
+    : "Set your country in Settings → System → General to see your region's policy";
+  return `${why}. Showing the policy for ${r.shown_label}.`;
 }
 
 function kbCell(kb) {
@@ -82,6 +97,7 @@ function kbCell(kb) {
       controller.country && controller.country !== "Not stated" ? ` (${esc(controller.country)})` : ""
     }</div>` : ""}
     <div class="small">${esc(where)}</div>
+    ${kb.region ? `<div class="small muted">${esc(regionNote(kb))}</div>` : ""}
     <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}</div>`;
 }
 
@@ -92,6 +108,7 @@ function kbText(kb) {
   if (controller) parts.push(controller.name);
   parts.push(kb.regions ? kb.regions.statement : "Region not stated");
   parts.push(medalLabel(kb).replace("★ ", ""));
+  if (kb.region) parts.push(regionNote(kb));
   if (kb.policy && kb.policy.url) parts.push(kb.policy.url);
   return parts.join(" · ").replace(/\|/g, "/");
 }

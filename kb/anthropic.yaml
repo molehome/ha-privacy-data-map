@@ -10,6 +10,8 @@ policies:
 - title: How long do you store my organization's data? (commercial products and API)
   url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   version: Dated 1 July 2026
+scope:
+- global
 controllers:
 - name: Anthropic (entity not stated in the article)
   country: Not stated

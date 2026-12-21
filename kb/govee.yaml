@@ -10,6 +10,8 @@ policies:
 - title: Govee privacy policy (US)
   url: https://us.govee.com/pages/privacy-policy
   version: Not dated
+scope:
+- US
 controllers:
 - name: Govee
   country: Not stated

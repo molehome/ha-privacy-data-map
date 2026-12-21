@@ -10,6 +10,8 @@ policies:
 - title: Google Cloud Privacy Notice
   url: https://cloud.google.com/terms/cloud-privacy-notice
   version: Effective 15 October 2026
+scope:
+- global
 controllers:
 - name: Google (the responsible entity varies by service and region)
   country: Not stated

@@ -10,6 +10,8 @@ policies:
 - title: August Privacy Policies
   url: https://august.com/pages/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Master Lock Company LLC (operates August)
   country: US

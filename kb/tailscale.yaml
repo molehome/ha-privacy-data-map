@@ -10,6 +10,8 @@ policies:
 - title: Tailscale Privacy Policy
   url: https://tailscale.com/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Tailscale
   country: Not stated

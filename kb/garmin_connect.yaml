@@ -10,6 +10,8 @@ policies:
 - title: Garmin Connect Privacy Policy
   url: https://www.garmin.com/en-GB/privacy/connect/policy/
   version: Last updated 9 January 2026
+scope:
+- global
 controllers:
 - name: Garmin Würzburg GmbH (EEA, UK and Switzerland)
   country: DE

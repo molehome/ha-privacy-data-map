@@ -10,6 +10,8 @@ policies:
 - title: Open-Meteo terms of use and privacy
   url: https://open-meteo.com/en/terms
   version: Not dated
+scope:
+- global
 controllers:
 - name: OpenMeteo GmbH
   country: Not stated

@@ -10,6 +10,8 @@ policies:
 - title: Apple Privacy Policy
   url: https://www.apple.com/legal/privacy/en-ww/
   version: Updated 30 July 2025
+scope:
+- global
 controllers:
 - name: Apple Distribution International Limited (Ireland), for the EEA, UK and Switzerland
   country: IE

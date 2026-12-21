@@ -10,6 +10,8 @@ policies:
 - title: Bureau of Meteorology privacy notice and policy
   url: https://www.bom.gov.au/privacy
   version: Collection notice updated 19 October 2020
+scope:
+- global
 controllers:
 - name: Bureau of Meteorology
   country: AU

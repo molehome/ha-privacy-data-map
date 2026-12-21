@@ -10,6 +10,8 @@ policies:
 - title: Whisker / Litter-Robot legal page (privacy section)
   url: https://www.litter-robot.com/legal.html
   version: Not dated
+scope:
+- global
 controllers:
 - name: Automated Pet Care Products, LLC (Whisker)
   country: US

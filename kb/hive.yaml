@@ -10,6 +10,8 @@ policies:
 - title: Hive Privacy Policy
   url: https://hivehome.com/privacy
   version: Not dated on the page; linked PDF is named Dec26 v2.7
+scope:
+- GB
 controllers:
 - name: Centrica Hive Limited
   country: GB

@@ -13,6 +13,8 @@ policies:
 - title: Tuya platform privacy policy
   url: https://protect.console.tuya.com/auth/policies/privacy
   version: Effective 2024-08-29
+scope:
+- global
 controllers:
 - name: Tuya GmbH
   country: DE

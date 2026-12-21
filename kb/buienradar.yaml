@@ -10,6 +10,8 @@ policies:
 - title: DPG Media privacy policy (Dutch; Buienradar links here)
   url: https://privacy.dpgmedia.nl/nl/document/privacy-policy
   version: Published 2 December 2026
+scope:
+- EU
 controllers:
 - name: DPG Media B.V. (Amsterdam-Duivendrecht)
   country: NL

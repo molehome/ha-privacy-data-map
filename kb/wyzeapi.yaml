@@ -10,6 +10,8 @@ policies:
 - title: Wyze Privacy Statement
   url: https://www.wyze.com/policies/privacy-policy
   version: Effective 19 May 2026
+scope:
+- global
 controllers:
 - name: Wyze Labs, Inc.
   country: US

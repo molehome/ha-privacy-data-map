@@ -10,6 +10,8 @@ policies:
 - title: Renault connected services data (UK)
   url: https://www.renault.co.uk/renault-connect/connected-services-data.html
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Not named on the connected-services page (refers to the Group Privacy Policy)
   country: Not stated

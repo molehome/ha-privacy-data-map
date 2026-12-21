@@ -10,6 +10,8 @@ policies:
 - title: Meross Privacy Policy
   url: https://www.meross.com/en-gc/privacy-policy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Chengdu Meross Technology Co., Ltd. and affiliates
   country: CN

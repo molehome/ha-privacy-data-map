@@ -10,6 +10,8 @@ policies:
 - title: Google Privacy Policy
   url: https://policies.google.com/privacy?hl=en-GB
   version: Effective 10 December 2026
+scope:
+- global
 controllers:
 - name: Google LLC and affiliates (Google Ireland Limited provides consumer services in the EU)
   country: US/IE

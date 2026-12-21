@@ -10,6 +10,8 @@ policies:
 - title: Privacy Policy for the ViCare and Vitotrol apps (GB, PDF)
   url: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   version: Not dated
+scope:
+- GB
 controllers:
 - name: Viessmann Holding International GmbH
   country: DE

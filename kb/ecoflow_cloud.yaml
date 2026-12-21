@@ -10,6 +10,8 @@ policies:
 - title: EcoFlow Privacy Policy
   url: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   version: 16 October 2025
+scope:
+- global
 controllers:
 - name: EcoFlow Inc. and affiliated companies
   country: Not stated

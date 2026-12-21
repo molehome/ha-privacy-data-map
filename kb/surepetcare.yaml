@@ -10,6 +10,8 @@ policies:
 - title: Sure Petcare privacy policy (UK)
   url: https://www.surepetcare.com/en-gb/privacy
   version: Not dated
+scope:
+- GB
 controllers:
 - name: SureFlap Limited (Sure Petcare)
   country: GB

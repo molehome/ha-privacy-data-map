@@ -10,6 +10,8 @@ policies:
 - title: Ookla Privacy Policy
   url: https://www.speedtest.net/about/privacy
   version: Effective 27 October 2026
+scope:
+- global
 controllers:
 - name: Ookla, LLC and affiliates
   country: US

@@ -10,6 +10,8 @@ policies:
 - title: Feedparser project
   url: https://github.com/custom-components/feedparser
   version: Not dated
+scope:
+- global
 controllers: []
 categories: []
 stated_data:

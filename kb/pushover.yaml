@@ -10,6 +10,8 @@ policies:
 - title: Pushover Privacy Policy
   url: https://pushover.net/privacy
   version: Not dated
+scope:
+- global
 controllers:
 - name: Pushover, LLC
   country: US

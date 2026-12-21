@@ -13,6 +13,8 @@ policies:
 - title: Google Home & Nest Privacy Hub
   url: https://support.google.com/googlenest/answer/9415830
   version: Not checked
+scope:
+- global
 controllers:
 - name: Google LLC (UK users)
   country: US

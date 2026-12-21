@@ -10,6 +10,8 @@ policies:
 - title: Google Privacy Policy (UK)
   url: https://policies.google.com/privacy?hl=en-gb&gl=uk
   version: Effective 10 December 2026
+scope:
+- global
 controllers:
 - name: Google LLC (UK users)
   country: US

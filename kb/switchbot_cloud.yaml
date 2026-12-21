@@ -10,6 +10,8 @@ policies:
 - title: SwitchBot Privacy Policy
   url: https://www.switch-bot.com/pages/switchbot-privacy-policy
   version: Last updated 20 December 2026
+scope:
+- global
 controllers:
 - name: SWITCHBOT INC / WONDERLABS, INC. and affiliates
   country: Not stated

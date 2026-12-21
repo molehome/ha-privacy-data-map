@@ -10,6 +10,8 @@ policies:
 - title: PETKIT Privacy Policy
   url: https://www.petkit.com/pages/privacy-policy
   version: Last updated 3 September 2025
+scope:
+- global
 controllers:
 - name: PETKIT Smart Technology LTD
   country: Not stated
