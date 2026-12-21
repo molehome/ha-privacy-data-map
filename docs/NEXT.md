@@ -1,13 +1,13 @@
 # Handover: where things stand and what's next
 
-Last updated: 2026-12-21, end of the second build session (v0.1.0 release).
+Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagged yet.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21. Phase 1 plus opt-in live medal updates (off by default) |
-| Knowledge base (`kb/`) | 89 entries, all drafts ("Needs review"); 3 incomplete (`radio_browser`, `forecast_solar`: no policy exists; `growatt_server`/`yolink`/`ezviz`/`tibber` carry gaps) |
+| Integration (`custom_components/privacy_data_map`) | Pre-release, not tagged. Phase 1 plus opt-in live medal updates (off by default). v0.1.0 waits for a bigger knowledge base (maintainer's call, 2026-12-21); when ready, run Actions → Release → Run workflow on `main` |
+| Knowledge base (`kb/`) | 142 entries, all drafts ("Needs review"); 3 incomplete (`radio_browser`, `forecast_solar`: no policy exists; `growatt_server`/`yolink`/`ezviz`/`tibber` carry gaps) |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. 117 cloud entries still to write, 9 that need the maintainer ([kb-needs-you.yaml](kb-needs-you.yaml)), 17 with unclear connection type |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
 | No privacy policy found | `/no-policy/`: 2 integrations (`forecast_solar`, `radio_browser`). Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |

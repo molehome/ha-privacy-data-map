@@ -17,7 +17,7 @@ Newest first.
 | 2026-12-21 | Requests: Turnstile only, no email, no account, **no free text**; only domains from Home Assistant's own lists (`site/data/integrations.json`) | Nothing personal is collected, and nothing arbitrary can reach the public list or a GitHub issue |
 | 2026-12-21 | Request threshold 1: every requested integration gets one `kb-request` issue, updated with its count and closed when the entry is published; at most 15 new issues per hourly run | Maintainer's choice; the domain allow-list and per-network counting stop it being used to spam issues |
 | 2026-12-21 | One counted request per network block per integration, fingerprint kept 30 days; max 10 requests per network per hour | Same approach as reviews: no cookies or browser fingerprinting |
-| 2026-12-21 | First release is v0.1.0 and includes everything built on 21 December (live medals, requests, panel screenshots, knowledge-base batch 3) | Maintainer's choice: one release with everything |
+| 2026-12-21 | No release yet: v0.1.0 (with everything built on 21 December) waits until the knowledge base is bigger | Maintainer's call; the release workflow is ready (Actions → Release → Run workflow) |
 | 2026-12-20 | Minimum Home Assistant version 2026.10 | Config flows and websocket schemas moved from voluptuous to probatio; supporting older releases would need two code paths |
 | 2026-12-20 | The first scan is the baseline; only later additions raise an alert | Alerting on everything at install would be noise |
 | 2026-12-20 | Only flow keys (domains, assistant ids, backup agent ids) are stored; the report lives in memory | Keeps the promise of storing no personal data |
