@@ -5,12 +5,12 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 182 |
-| **Needs you** (approval, sign-in, or no findable policy) | 1 |
-| Cloud, still to write | 12 |
+| Already in the knowledge base | 189 |
+| **Needs you** (approval, sign-in, or no findable policy) | 5 |
+| Cloud, still to write | 0 |
 | Custom, connection type not declared or not found | 0 |
 | Local or internal: no entry needed (shown from the manifest) | 288 |
-| No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 17 |
+| No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 18 |
 
 ## Needs you
 
@@ -20,23 +20,15 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | Rank | Integration | Domain | Type | Installs | Why |
 | --- | --- | --- | --- | --- | --- |
 | 165 | Ecovacs | `ecovacs` | built-in | 11,499 | Ecovacs Europe's site policy defers to a separate ECOVACS HOME app policy that is only shown inside the app — open the app (Settings > Privacy Policy) and send the link or text. |
+| 343 | Environment Canada | `environment_canada` | built-in | 3,579 | Canada.ca privacy notice is blocked from the workspace, and Chrome asks you to approve access to www.canada.ca. |
+| 379 | AEMET OpenData | `aemet` | built-in | 3,101 | AEMET (Spanish state agency) surely has a data-protection notice, but it is not linked from aemet.es, its e-office or OpenData in a way we could find; needs a Spanish-language look. |
+| 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 | The Weather Company privacy policy (trust.weather.com) is script-rendered and Chrome asks you to approve each action on that site. |
+| 405 | Ariston | `ariston` | custom | 2,871 | Ariston NET links no privacy policy from its login site or App Store listing; it is probably only shown in the app. |
 
 ## Cloud, still to write
 
 | Rank | Integration | Domain | Type | Installs |
 | --- | --- | --- | --- | --- |
-| 293 | EPEX Spot | `epex_spot` | custom | 4,311 |
-| 343 | Environment Canada | `environment_canada` | built-in | 3,579 |
-| 373 | SMHI | `smhi` | built-in | 3,183 |
-| 379 | AEMET OpenData | `aemet` | built-in | 3,101 |
-| 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 |
-| 397 | OpenUV | `openuv` | built-in | 2,959 |
-| 402 | Energi Data Service | `energidataservice` | custom | 2,900 |
-| 405 | Ariston | `ariston` | custom | 2,871 |
-| 406 | EnergyZero | `energyzero` | built-in | 2,864 |
-| 451 | rtetempo | `rtetempo` | custom | 2,279 |
-| 474 | haier | `haier` | custom | 2,104 |
-| 493 | MeteoAlarm | `meteoalarm` | built-in | 1,918 |
 
 ## Connection type unclear
 

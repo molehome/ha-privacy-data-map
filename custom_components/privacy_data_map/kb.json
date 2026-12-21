@@ -2654,6 +2654,117 @@
    },
    "vendor": "Emporia"
   },
+  "energidataservice": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DK",
+     "name": "Energinet (Danish public enterprise)",
+     "role": "controller",
+     "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/"
+    }
+   ],
+   "domain": "energidataservice",
+   "last_checked": "2026-12-21",
+   "name": "Energi Data Service",
+   "notes": [
+    "The integration fetches public Nordic electricity spot prices for your chosen price area."
+   ],
+   "policies": [
+    {
+     "title": "Energinet privacy policy (section on Energi Data Service)",
+     "url": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Technical information, including log data",
+     "period": "6 to 13 months, then deleted",
+     "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
+    "statement": "When you use Energi Data Service, Energinet processes data for statistical analysis of the website's use and for newsletters you subscribe to; using its API counts as consent to that processing."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
+    "statement": "In individual cases data may go to partners in third countries, on the basis of European Commission adequacy decisions or standard contractual clauses."
+   },
+   "vendor": "Energinet"
+  },
+  "energyzero": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "EnergyZero",
+     "role": "not stated",
+     "source": "https://www.energyzero.nl/privacybeleid"
+    }
+   ],
+   "domain": "energyzero",
+   "gaps": [
+    "EnergyZero's 'privacy statement' link leads back to a disclaimer page; we found no published privacy statement."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "EnergyZero",
+   "policies": [
+    {
+     "title": "EnergyZero privacybeleid page (disclaimer; no privacy statement found)",
+     "url": "https://www.energyzero.nl/privacybeleid",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.energyzero.nl/privacybeleid",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.energyzero.nl/privacybeleid",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/energyzero/",
+    "statement": "Sent by the integration: requests for public Dutch dynamic energy prices; no account is used, but EnergyZero's API sees your IP address."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://www.energyzero.nl/privacybeleid",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.energyzero.nl/privacybeleid",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "EnergyZero (The Sharing Group)"
+  },
   "epic_games_store": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -4389,6 +4500,60 @@
    },
    "vendor": "GitHub (Microsoft)"
   },
+  "haier": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CN",
+     "name": "Haier Smart Home ecosystem platform (海尔智家生态平台)",
+     "role": "controller",
+     "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html"
+    }
+   ],
+   "domain": "haier",
+   "last_checked": "2026-12-21",
+   "name": "Haier (海尔智家)",
+   "notes": [
+    "This custom integration uses Haier's Chinese smart-home cloud (海尔智家 app), which is offered in China; the policy is in Chinese.",
+    "Haier's European appliances use the separate hOn service, which has its own entry."
+   ],
+   "policies": [
+    {
+     "title": "海尔智家生态平台个人信息保护政策 (Haier Smart Home platform privacy policy, Chinese)",
+     "url": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
+     "version": "Updated 2 December 2026, effective 3 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
+    "statement": "Personal information collected and generated in the People's Republic of China is stored in China and not transferred abroad."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
+    "statement": "Account information and smart appliance information when you activate or control Haier devices, such as device MAC address, device ID, signal strength (RSSI) and Wi-Fi details."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Haier Smart Home (China)"
+  },
   "helios_forecast": {
    "categories": [
     "location",
@@ -5969,6 +6134,68 @@
    },
    "vendor": "Météo-France"
   },
+  "meteoalarm": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "BE",
+     "name": "SNC EUMETNET, Brussels",
+     "role": "controller",
+     "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf"
+    }
+   ],
+   "domain": "meteoalarm",
+   "gaps": [
+    "The notice doesn't mention MeteoAlarm or its warning feeds specifically."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "MeteoAlarm",
+   "notes": [
+    "MeteoAlarm was developed for EUMETNET; the integration fetches public weather warnings for your chosen country and region."
+   ],
+   "policies": [
+    {
+     "title": "EUMETNET General Privacy Notice (PDF)",
+     "url": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
+     "version": "Published September 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as necessary, under EUMETNET's retention procedures",
+     "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
+    "statement": "Personal data from EUMETNET's website, contact form and direct email."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
+    "statement": "Some EUMETNET members are outside the EEA, so personal data may be shared with their authorised representatives where necessary and proportionate."
+   },
+   "vendor": "MeteoAlarm (EUMETNET)"
+  },
   "metoffice": {
    "categories": [
     "location"
@@ -7415,6 +7642,69 @@
    },
    "vendor": "Open Plantbook"
   },
+  "openuv": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "OpenUV.io",
+     "role": "controller",
+     "source": "https://www.openuv.io/kb/privacy"
+    }
+   ],
+   "domain": "openuv",
+   "gaps": [
+    "The short policy doesn't say where data is stored or describe API request logs."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "OpenUV",
+   "notes": [
+    "The integration sends your configured location and API key to OpenUV's API."
+   ],
+   "policies": [
+    {
+     "title": "OpenUV.io Privacy Policy",
+     "url": "https://www.openuv.io/kb/privacy",
+     "version": "Effective 16 July 2021"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.openuv.io/kb/privacy",
+    "statement": "OpenUV says it doesn't share personally identifying information publicly or with third parties, except when required by law."
+   },
+   "regions": {
+    "source": "https://www.openuv.io/kb/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Collected information",
+     "period": "Only as long as necessary to provide the requested service",
+     "source": "https://www.openuv.io/kb/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.openuv.io/kb/privacy",
+    "statement": "Personal information OpenUV asks for only when needed to provide a service, collected with your knowledge and consent."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.openuv.io/kb/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.openuv.io/kb/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "OpenUV.io"
+  },
   "openweathermap": {
    "categories": [
     "location"
@@ -8254,6 +8544,64 @@
    ],
    "vendor": "Anker (eufy)"
   },
+  "rtetempo": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "FR",
+     "name": "RTE Réseau de Transport d'Électricité",
+     "role": "controller",
+     "source": "https://data.rte-france.com/dcp"
+    }
+   ],
+   "domain": "rtetempo",
+   "last_checked": "2026-12-21",
+   "name": "RTE Tempo",
+   "notes": [
+    "The integration fetches Tempo electricity-tariff colours from RTE's API using your API credentials."
+   ],
+   "policies": [
+    {
+     "title": "API Data RTE: Protection of personal data",
+     "url": "https://data.rte-france.com/dcp",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://data.rte-france.com/dcp",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://data.rte-france.com/dcp",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Account data",
+     "period": "As long as you keep using the portals",
+     "source": "https://data.rte-france.com/dcp"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://data.rte-france.com/dcp",
+    "statement": "Personal data for your account on RTE's data portals, used for account creation, providing services and information about them."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://data.rte-france.com/dcp",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://data.rte-france.com/dcp",
+    "statement": "RTE says the collected data is not designed to be shared outside the European Union."
+   },
+   "vendor": "RTE (Réseau de Transport d'Électricité)"
+  },
   "samsungtv_smart": {
    "categories": [
     "media"
@@ -8697,6 +9045,60 @@
     "statement": "Your personal information will be transferred to the Republic of Korea and the United States, among others."
    },
    "vendor": "LG Electronics"
+  },
+  "smhi": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SE",
+     "name": "SMHI",
+     "role": "controller",
+     "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter"
+    }
+   ],
+   "domain": "smhi",
+   "gaps": [
+    "The statement doesn't describe the open-data API's request logs."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "SMHI",
+   "notes": [
+    "The integration fetches public forecasts for your configured location from SMHI's open-data API; the statement is published in Swedish."
+   ],
+   "policies": [
+    {
+     "title": "SMHI: Så behandlar vi dina personuppgifter (Swedish)",
+     "url": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
+    "statement": "SMHI is responsible for personal data processed on its website and elsewhere in its work; its SMHI Väder app may ask for your location to update the forecast."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "SMHI (Swedish Meteorological and Hydrological Institute)"
   },
   "smtp": {
    "categories": [],

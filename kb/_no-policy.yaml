@@ -38,3 +38,11 @@ dwains_dashboard:
   looked_at:
   - https://dwainscheeren.github.io/dwains-lovelace-dashboard/
   - https://dwains-dashboard.dwainscheeren.nl/
+energyzero:
+  name: EnergyZero
+  vendor: EnergyZero (The Sharing Group)
+  checked: '2026-12-21'
+  looked_at:
+  - https://www.energyzero.nl/privacybeleid
+  - https://www.energyzero.nl/privacy-statement
+  - https://www.energyzero.nl/privacyverklaring

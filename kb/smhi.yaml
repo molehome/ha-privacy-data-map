@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: smhi
+name: SMHI
+vendor: SMHI (Swedish Meteorological and Hydrological Institute)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: 'SMHI: Så behandlar vi dina personuppgifter (Swedish)'
+  url: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+  version: Not dated
+scope:
+- global
+controllers:
+- name: SMHI
+  country: SE
+  role: controller
+  source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+categories: []
+stated_data:
+  statement: SMHI is responsible for personal data processed on its website and elsewhere in its work; its SMHI
+    Väder app may ask for your location to update the forecast.
+  source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+regions:
+  statement: Not stated in the policy.
+  source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+training:
+  statement: Not stated in the policy.
+  source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
+notes:
+- The integration fetches public forecasts for your configured location from SMHI's open-data API; the statement
+  is published in Swedish.
+gaps:
+- The statement doesn't describe the open-data API's request logs.

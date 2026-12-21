@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: meteoalarm
+name: MeteoAlarm
+vendor: MeteoAlarm (EUMETNET)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: EUMETNET General Privacy Notice (PDF)
+  url: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  version: Published September 2026
+scope:
+- EU
+- GB
+controllers:
+- name: SNC EUMETNET, Brussels
+  country: BE
+  role: controller
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+categories: []
+stated_data:
+  statement: Personal data from EUMETNET's website, contact form and direct email.
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+regions:
+  statement: Not stated in the policy.
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+transfers:
+  statement: Some EUMETNET members are outside the EEA, so personal data may be shared with their authorised representatives
+    where necessary and proportionate.
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+training:
+  statement: Not stated in the policy.
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+retention:
+- data: Personal data
+  period: Only as long as necessary, under EUMETNET's retention procedures
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+notes:
+- MeteoAlarm was developed for EUMETNET; the integration fetches public weather warnings for your chosen country
+  and region.
+gaps:
+- The notice doesn't mention MeteoAlarm or its warning feeds specifically.

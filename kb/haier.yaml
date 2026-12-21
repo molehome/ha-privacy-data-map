@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: haier
+name: Haier (海尔智家)
+vendor: Haier Smart Home (China)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: 海尔智家生态平台个人信息保护政策 (Haier Smart Home platform privacy policy, Chinese)
+  url: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  version: Updated 2 December 2026, effective 3 December 2026
+scope:
+- global
+controllers:
+- name: Haier Smart Home ecosystem platform (海尔智家生态平台)
+  country: CN
+  role: controller
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+categories:
+- occupancy
+stated_data:
+  statement: Account information and smart appliance information when you activate or control Haier devices, such
+    as device MAC address, device ID, signal strength (RSSI) and Wi-Fi details.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+regions:
+  statement: Personal information collected and generated in the People's Republic of China is stored in China and
+    not transferred abroad.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+training:
+  statement: Not stated in the policy.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+notes:
+- This custom integration uses Haier's Chinese smart-home cloud (海尔智家 app), which is offered in China; the policy
+  is in Chinese.
+- Haier's European appliances use the separate hOn service, which has its own entry.

@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: energidataservice
+name: Energi Data Service
+vendor: Energinet
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Energinet privacy policy (section on Energi Data Service)
+  url: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Energinet (Danish public enterprise)
+  country: DK
+  role: controller
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+categories: []
+stated_data:
+  statement: When you use Energi Data Service, Energinet processes data for statistical analysis of the website's
+    use and for newsletters you subscribe to; using its API counts as consent to that processing.
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+regions:
+  statement: Not stated in the policy.
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+transfers:
+  statement: In individual cases data may go to partners in third countries, on the basis of European Commission
+    adequacy decisions or standard contractual clauses.
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+training:
+  statement: Not stated in the policy.
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+retention:
+- data: Technical information, including log data
+  period: 6 to 13 months, then deleted
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+notes:
+- The integration fetches public Nordic electricity spot prices for your chosen price area.

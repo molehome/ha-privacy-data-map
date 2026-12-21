@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: energyzero
+name: EnergyZero
+vendor: EnergyZero (The Sharing Group)
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: EnergyZero privacybeleid page (disclaimer; no privacy statement found)
+  url: https://www.energyzero.nl/privacybeleid
+  version: Not dated
+scope:
+- EU
+controllers:
+- name: EnergyZero
+  country: NL
+  role: not stated
+  source: https://www.energyzero.nl/privacybeleid
+categories:
+- energy
+stated_data:
+  statement: 'Sent by the integration: requests for public Dutch dynamic energy prices; no account is used, but
+    EnergyZero''s API sees your IP address.'
+  source: https://www.home-assistant.io/integrations/energyzero/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.energyzero.nl/privacybeleid
+regions:
+  statement: Not stated in the policy.
+  source: https://www.energyzero.nl/privacybeleid
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.energyzero.nl/privacybeleid
+training:
+  statement: Not stated in the policy.
+  source: https://www.energyzero.nl/privacybeleid
+gaps:
+- EnergyZero's 'privacy statement' link leads back to a disclaimer page; we found no published privacy statement.
