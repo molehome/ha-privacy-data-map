@@ -14,7 +14,7 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
-| DNS endpoints (data only) | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: 881 vendor and sign-in hosts for 196 of 202 integrations, every host decided (`endpoints/decisions.yaml`). Not shipped, not on the site. Rescans in the fortnightly task wait for the maintainer to see the first results |
+| DNS endpoints (data only) | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: 881 vendor and sign-in hosts for 196 of 202 integrations, every host decided (`endpoints/decisions.yaml`). Not shipped, not on the site. The fortnightly Saturday task rescans changed integrations and decides new hosts |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them) |
 
 ## Infrastructure
@@ -60,8 +60,7 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
    policy (fetched to text; Chrome for script-rendered pages), every statement linked to its source, a second check
    that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
-3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts); then add
-   `scan_endpoints.py --changed-only` plus curation to the fortnightly task.
+3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
 4. Later: Phase 3 (DNS observation via TelltaleDNS, using `kb/endpoints/`), default Marketplace listing, Home Assistant brands entry,
    Tier 3 generated "stays local" stubs.
 
