@@ -1,0 +1,4 @@
+# Entries that were retired: send old links to where the information now lives.
+# bmw_connected_drive: removed from Home Assistant in 2026.10; BavarianData replaced it.
+/kb/bmw_connected_drive/ /kb/bavariandata/ 301
+/review/bmw_connected_drive/ /review/bavariandata/ 301

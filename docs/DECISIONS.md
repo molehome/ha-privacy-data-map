@@ -51,6 +51,7 @@ Newest first.
 | 2026-12-20 | In the panel, the medal pill is the link to review the entry; the separate "Review this entry" link is gone; medal pills use the theme's text colour for contrast in dark mode | One less line per row; the medal is where people look |
 | 2026-12-21 | Regional policies: each entry has a main block with a `scope` and optional `by_region` blocks (EU/EEA, UK, US, Canada, Australia). The integration picks the block from Home Assistant's configured country, locally; the site guesses the visitor's region in the browser (time zone, language) and remembers a manual choice in browser storage only | Users anywhere need the policy that applies to them, not the one the maintainer happened to read. No network call or server-side geolocation is added |
 | 2026-12-21 | Each region's policy is reviewed and earns its own medal (`domain@us`); the main block keeps its existing review hash so medals already earned still count | A review means "checked against the policy that applies where I live" |
+| 2026-12-21 | Retired the `bmw_connected_drive` entry; its site pages redirect to `bavariandata` | Home Assistant removed that integration in 2026.10, and this integration needs 2026.10 or later, so no user can have it |
 
 ## Open
 
