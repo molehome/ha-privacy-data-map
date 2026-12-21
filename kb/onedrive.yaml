@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: onedrive
+name: OneDrive (backups)
+vendor: Microsoft
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Microsoft Privacy Statement
+  url: https://www.microsoft.com/en-gb/privacy/privacystatement
+  version: Not dated
+controllers:
+- name: Microsoft Ireland Operations Limited (EEA, UK, Switzerland); Microsoft Corporation elsewhere
+  country: IE/US
+  role: controller
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+categories: []
+stated_data:
+  statement: Data you provide and data from your use of Microsoft products, including content and Microsoft account
+    data such as device and usage data.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+regions:
+  statement: Not stated in the policy.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+transfers:
+  statement: Microsoft transfers personal data to countries that may not offer the same protection, and complies
+    with the EU-US Data Privacy Framework, its UK extension and the Swiss-US framework.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+training:
+  statement: Microsoft may use your data to develop and train its AI models, as part of improving and developing
+    its products.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+retention:
+- data: Personal data
+  period: As long as necessary to provide the products and services, and for other legitimate purposes
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+notes:
+- This integration uploads Home Assistant backups to your OneDrive; encrypt them in Home Assistant's backup settings.

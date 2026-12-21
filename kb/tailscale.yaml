@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tailscale
+name: Tailscale
+vendor: Tailscale
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tailscale Privacy Policy
+  url: https://tailscale.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Tailscale
+  country: Not stated
+  role: controller for website and service information
+  source: https://tailscale.com/privacy-policy
+categories: []
+stated_data:
+  statement: Information from and about visitors to Tailscale's websites and users of its services, where Tailscale
+    acts as data controller.
+  source: https://tailscale.com/privacy-policy
+recipients:
+  statement: Third-party service providers; aggregate or de-identified information may be used more widely.
+  source: https://tailscale.com/privacy-policy
+regions:
+  statement: Maintained and processed by Tailscale and its service providers in Canada, Germany, the United States
+    and the United Kingdom, and possibly other jurisdictions.
+  source: https://tailscale.com/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://tailscale.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://tailscale.com/privacy-policy
+retention:
+- data: Personal information
+  period: No longer than necessary for the purposes for which it is processed
+  source: https://tailscale.com/privacy-policy

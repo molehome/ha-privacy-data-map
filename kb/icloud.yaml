@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: icloud
+name: Apple iCloud
+vendor: Apple
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Apple Privacy Policy
+  url: https://www.apple.com/legal/privacy/en-ww/
+  version: Updated 30 July 2025
+controllers:
+- name: Apple Distribution International Limited (Ireland), for the EEA, UK and Switzerland
+  country: IE
+  role: controller
+  source: https://www.apple.com/legal/privacy/en-ww/
+categories:
+- location
+stated_data:
+  statement: Apple's privacy policy covers how Apple collects, uses and shares personal data.
+  source: https://www.apple.com/legal/privacy/en-ww/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.apple.com/legal/privacy/en-ww/
+regions:
+  statement: Personal data collected worldwide is generally stored by Apple Inc. in the United States.
+  source: https://www.apple.com/legal/privacy/en-ww/
+transfers:
+  statement: Apple's international transfers rely on Standard Contractual Clauses, which you can request a copy
+    of.
+  source: https://www.apple.com/legal/privacy/en-ww/
+training:
+  statement: Apple uses Applebot to crawl publicly available web information for search and its foundational AI
+    models; use of iCloud account data for training is not stated.
+  source: https://www.apple.com/legal/privacy/en-ww/
+notes:
+- The integration reads device location, battery and lost-mode status from Find My.

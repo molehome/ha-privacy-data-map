@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: telegram_bot
+name: Telegram bot
+vendor: Telegram
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Telegram Privacy Policy
+  url: https://telegram.org/privacy
+  version: Not dated
+controllers:
+- name: Telegram Messenger Inc.
+  country: Not stated
+  role: controller (Telegram is outside the EEA and has an EEA representative)
+  source: https://telegram.org/privacy
+categories: []
+stated_data:
+  statement: Messages and files your bot sends or receives are cloud chat data stored on Telegram's servers; bots
+    also get the public account data (name, username, profile picture) of people who use them.
+  source: https://telegram.org/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://telegram.org/privacy
+regions:
+  statement: For accounts created in the UK or EEA, data is stored in rented data-centre space in the Netherlands.
+  source: https://telegram.org/privacy
+transfers:
+  statement: Encryption keys are stored in other data centres in different jurisdictions; the people you message
+    may be outside the EEA.
+  source: https://telegram.org/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://telegram.org/privacy
+retention:
+- data: Metadata collected to fight spam and abuse (IP address, devices, username history)
+  period: Up to 12 months
+  source: https://telegram.org/privacy
+user_controls:
+- statement: You can delete synced contacts from Telegram's servers in Settings > Privacy & Security > Data Settings.
+  source: https://telegram.org/privacy

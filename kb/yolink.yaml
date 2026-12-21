@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: yolink
+name: YoLink
+vendor: YoSmart
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: YoSmart Privacy Policy
+  url: https://doc.yosmart.com/blog/privacy/privacy/
+  version: Not dated
+controllers:
+- name: YoSmart
+  country: Not stated
+  role: controller
+  source: https://doc.yosmart.com/blog/privacy/privacy/
+categories:
+- occupancy
+- security
+stated_data:
+  statement: Information collected automatically when you interact with YoSmart, such as usage and device information,
+    and data from third-party services you integrate.
+  source: https://doc.yosmart.com/blog/privacy/privacy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://doc.yosmart.com/blog/privacy/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://doc.yosmart.com/blog/privacy/privacy/
+transfers:
+  statement: Not stated in the policy.
+  source: https://doc.yosmart.com/blog/privacy/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://doc.yosmart.com/blog/privacy/privacy/
+gaps:
+- The published policy is short and says nothing about where device data is stored, transfers or retention.

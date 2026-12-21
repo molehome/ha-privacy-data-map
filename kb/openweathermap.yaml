@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: openweathermap
+name: OpenWeatherMap
+vendor: OpenWeather
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: OpenWeather privacy policy
+  url: https://openweather.co.uk/privacy-policy
+  version: Last updated 18 July 2022
+controllers:
+- name: OpenWeather Ltd (London)
+  country: GB
+  role: controller
+  source: https://openweather.co.uk/privacy-policy
+categories:
+- location
+stated_data:
+  statement: Identity, contact, financial, transaction and technical data about customers.
+  source: https://openweather.co.uk/privacy-policy
+recipients:
+  statement: Shared within the OpenWeather Ltd group.
+  source: https://openweather.co.uk/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://openweather.co.uk/privacy-policy
+transfers:
+  statement: Group sharing involves transfers outside the EEA, only to countries the European Commission has found
+    adequate.
+  source: https://openweather.co.uk/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://openweather.co.uk/privacy-policy
+retention:
+- data: Basic customer data (contact, identity, financial, transaction)
+  period: Six years after you stop being a customer
+  source: https://openweather.co.uk/privacy-policy
+- data: Anonymised data
+  period: Indefinitely, for research or statistics
+  source: https://openweather.co.uk/privacy-policy
+notes:
+- The integration sends your home's coordinates with your API key.

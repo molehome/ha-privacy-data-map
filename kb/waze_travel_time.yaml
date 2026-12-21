@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: waze_travel_time
+name: Waze Travel Time
+vendor: Waze (Google)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Waze Privacy Policy
+  url: https://support.google.com/waze/answer/12075406
+  version: Not dated
+controllers:
+- name: Waze Mobile Ltd. (Tel Aviv)
+  country: IL
+  role: controller
+  source: https://support.google.com/waze/answer/12075406
+categories:
+- location
+stated_data:
+  statement: Personal information you provide, and how often and how long you use the services, your device type
+    and unique identifiers.
+  source: https://support.google.com/waze/answer/12075406
+recipients:
+  statement: Not stated in the policy.
+  source: https://support.google.com/waze/answer/12075406
+regions:
+  statement: Not stated in the policy.
+  source: https://support.google.com/waze/answer/12075406
+transfers:
+  statement: Not stated in the policy.
+  source: https://support.google.com/waze/answer/12075406
+training:
+  statement: Not stated in the policy.
+  source: https://support.google.com/waze/answer/12075406
+retention:
+- data: Account and usage data
+  period: Some you can delete whenever you like, some is deleted automatically, some is kept longer when necessary
+  source: https://support.google.com/waze/answer/12075406
+user_controls:
+- statement: Waze says it does not sell, rent or lease your personal information to third parties.
+  source: https://support.google.com/waze/answer/12075406
+notes:
+- The integration sends the origin and destination you configure, often your home's coordinates.

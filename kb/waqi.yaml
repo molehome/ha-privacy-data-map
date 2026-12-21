@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: waqi
+name: World Air Quality Index (WAQI)
+vendor: World Air Quality Index project
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: WAQI privacy policy
+  url: https://aqicn.org/privacy/
+  version: Not dated
+controllers:
+- name: World Air Quality Index project (WAQI)
+  country: Not stated
+  role: controller
+  source: https://aqicn.org/privacy/
+categories:
+- location
+stated_data:
+  statement: WAQI's servers receive technical data such as your IP address and browser type; approximate location
+    is derived from your IP address on WAQI's own servers.
+  source: https://aqicn.org/privacy/
+recipients:
+  statement: Error reports go to WAQI's own event server and to Bugsnag; WAQI says it does not use Google Analytics.
+  source: https://aqicn.org/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://aqicn.org/privacy/
+transfers:
+  statement: Not stated in the policy.
+  source: https://aqicn.org/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://aqicn.org/privacy/
+notes:
+- The policy is written for WAQI's websites; API use is not covered separately.
+- The integration sends the coordinates or station you configure, with your API token.

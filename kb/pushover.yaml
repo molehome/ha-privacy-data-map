@@ -1,0 +1,48 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: pushover
+name: Pushover
+vendor: Pushover
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Pushover Privacy Policy
+  url: https://pushover.net/privacy
+  version: Not dated
+controllers:
+- name: Pushover, LLC
+  country: US
+  role: controller
+  source: https://pushover.net/privacy
+categories: []
+stated_data:
+  statement: Notifications you send through the API to your devices, your registration information, and device details
+    such as manufacturer and model.
+  source: https://pushover.net/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://pushover.net/privacy
+regions:
+  statement: Pushover is based in the United States and processes data on servers in the United States.
+  source: https://pushover.net/privacy
+transfers:
+  statement: Data from outside the US is transferred to the US; Pushover relies on safeguards such as Standard Contractual
+    Clauses.
+  source: https://pushover.net/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://pushover.net/privacy
+retention:
+- data: Delivered messages
+  period: Deleted from Pushover's servers once delivery is verified
+  source: https://pushover.net/privacy
+- data: Undelivered messages
+  period: Deleted after 21 days
+  source: https://pushover.net/privacy
+- data: Web and API server logs with IP addresses
+  period: No longer than 21 days
+  source: https://pushover.net/privacy
+- data: Registration information
+  period: For the life of your account
+  source: https://pushover.net/privacy

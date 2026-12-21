@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: playstation_network
+name: PlayStation Network
+vendor: Sony Interactive Entertainment
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: PlayStation Privacy Policy (UK)
+  url: https://www.playstation.com/en-gb/legal/privacy-policy/
+  version: Not dated
+controllers:
+- name: Sony Interactive Entertainment Europe Limited / Sony Interactive Entertainment Network Europe Limited
+  country: GB
+  role: controller
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+categories:
+- media
+stated_data:
+  statement: Data collected automatically each time you use a PlayStation console or the services, about your device
+    and the services you use; you can choose limited or full device data collection.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+recipients:
+  statement: Service providers (for example anti-fraud) and other third parties described in the policy.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+regions:
+  statement: Services operate in many countries including the US, UK and Japan; personal information is collected,
+    processed and stored globally.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+transfers:
+  statement: Stored globally; authorities in those countries may in some circumstances access it.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+training:
+  statement: Personal information may be used to develop technologies, including developing and training artificial
+    intelligence.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+retention:
+- data: Personal information
+  period: As long as necessary for the purposes, or as required or permitted by law
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+user_controls:
+- statement: You can choose between limited and full device data collection in your console's settings.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/

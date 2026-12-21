@@ -1,0 +1,48 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: google
+name: Google Calendar
+vendor: Google
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Google Privacy Policy
+  url: https://policies.google.com/privacy?hl=en-GB
+  version: Effective 10 December 2026
+controllers:
+- name: Google LLC and affiliates (Google Ireland Limited provides consumer services in the EU)
+  country: US/IE
+  role: controller
+  source: https://policies.google.com/privacy?hl=en-GB
+categories: []
+stated_data:
+  statement: Content you create, upload or receive in Google services.
+  source: https://policies.google.com/privacy?hl=en-GB
+recipients:
+  statement: Not stated in the policy.
+  source: https://policies.google.com/privacy?hl=en-GB
+regions:
+  statement: Google maintains servers around the world; your information may be processed outside the country where
+    you live.
+  source: https://policies.google.com/privacy?hl=en-GB
+transfers:
+  statement: Google says it applies the same protections wherever data is processed and complies with legal frameworks
+    on data transfers; no specific mechanism is named in the main policy.
+  source: https://policies.google.com/privacy?hl=en-GB
+training:
+  statement: Google uses information to improve services and develop new technologies, and uses publicly available
+    information to help train its AI models. Use of your own account content for training is not stated here.
+  source: https://policies.google.com/privacy?hl=en-GB
+retention:
+- data: Content you save in your account
+  period: Until you remove it or choose to have it removed
+  source: https://policies.google.com/privacy?hl=en-GB
+- data: Some usage information
+  period: Until you delete your Google Account
+  source: https://policies.google.com/privacy?hl=en-GB
+user_controls:
+- statement: Google says it does not sell your personal information.
+  source: https://policies.google.com/privacy?hl=en-GB
+notes:
+- This integration reads and creates events in your Google Calendar.

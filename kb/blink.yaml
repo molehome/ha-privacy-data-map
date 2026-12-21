@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: blink
+name: Blink
+vendor: Blink (Amazon)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Blink Privacy Notice
+  url: https://blinkforhome.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Immedia Semiconductor, LLC and affiliates (Blink, an Amazon company)
+  country: US
+  role: controller
+  source: https://blinkforhome.com/privacy-policy
+categories:
+- images
+- occupancy
+- audio
+stated_data:
+  statement: Information you give Blink and information received automatically when you use Blink services, such
+    as your interactions with content and services.
+  source: https://blinkforhome.com/privacy-policy
+recipients:
+  statement: Blink shares personal information only as described in the notice and with affiliates that follow equally
+    protective practices; it says it is not in the business of selling personal information.
+  source: https://blinkforhome.com/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://blinkforhome.com/privacy-policy
+transfers:
+  statement: Transfers outside the EEA follow the notice and applicable data protection law; no mechanism is named.
+  source: https://blinkforhome.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://blinkforhome.com/privacy-policy
+retention:
+- data: Previous versions of information you update
+  period: Blink usually keeps a copy for its records
+  source: https://blinkforhome.com/privacy-policy

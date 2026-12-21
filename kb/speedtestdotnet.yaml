@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: speedtestdotnet
+name: Speedtest.net
+vendor: Ookla
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Ookla Privacy Policy
+  url: https://www.speedtest.net/about/privacy
+  version: Effective 27 October 2026
+controllers:
+- name: Ookla, LLC and affiliates
+  country: US
+  role: controller
+  source: https://www.speedtest.net/about/privacy
+categories:
+- location
+stated_data:
+  statement: Ookla collects precise location data to complete a speed test, plus IP address and network information.
+  source: https://www.speedtest.net/about/privacy
+recipients:
+  statement: Third-party processors anywhere in the world; for some ISPs and mobile carriers, Ookla provides full
+    IP addresses and device identifiers of their customers on request.
+  source: https://www.speedtest.net/about/privacy
+regions:
+  statement: Not stated; processors may be located anywhere in the world.
+  source: https://www.speedtest.net/about/privacy
+transfers:
+  statement: Ookla participates in the EU-US Data Privacy Framework, its UK extension and the Swiss-US framework.
+  source: https://www.speedtest.net/about/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.speedtest.net/about/privacy
+retention:
+- data: Personal information
+  period: As long as necessary for the purposes, per a retention table in the policy
+  source: https://www.speedtest.net/about/privacy

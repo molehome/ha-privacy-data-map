@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: litterrobot
+name: Whisker (Litter-Robot)
+vendor: Whisker (Automated Pet Care Products, LLC)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Whisker / Litter-Robot legal page (privacy section)
+  url: https://www.litter-robot.com/legal.html
+  version: Not dated
+controllers:
+- name: Automated Pet Care Products, LLC (Whisker)
+  country: US
+  role: controller
+  source: https://www.litter-robot.com/legal.html
+categories:
+- images
+- audio
+stated_data:
+  statement: Account and device data; with a camera feature enabled, video and audio recordings, and biometric information
+    where features need it.
+  source: https://www.litter-robot.com/legal.html
+recipients:
+  statement: Vendors and service providers such as operational support, payment, shipping and fraud prevention;
+    recordings may go to trusted AI service providers.
+  source: https://www.litter-robot.com/legal.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.litter-robot.com/legal.html
+transfers:
+  statement: For the EEA, UK and similar regions, Whisker uses Standard Contractual Clauses or equivalent measures.
+  source: https://www.litter-robot.com/legal.html
+training:
+  statement: By enabling the camera feature you agree that some video and audio recordings may be used and shared
+    to develop and train machine learning and AI models.
+  source: https://www.litter-robot.com/legal.html
+retention:
+- data: Biometric information
+  period: Only as long as needed for the features you enable
+  source: https://www.litter-robot.com/legal.html
+user_controls:
+- statement: Whisker says it does not sell biometric or other sensitive information or use it for advertising or
+    profiling.
+  source: https://www.litter-robot.com/legal.html

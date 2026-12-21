@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: august
+name: August
+vendor: August (Master Lock)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: August Privacy Policies
+  url: https://august.com/pages/privacy-policy
+  version: Not dated
+controllers:
+- name: Master Lock Company LLC (operates August)
+  country: US
+  role: controller
+  source: https://august.com/pages/privacy-policy
+categories:
+- security
+- occupancy
+stated_data:
+  statement: Information from website visitors and users of August products and services.
+  source: https://august.com/pages/privacy-policy
+recipients:
+  statement: Service providers for hosting, development, maintenance, billing, app functionality, messaging and
+    customer support.
+  source: https://august.com/pages/privacy-policy
+regions:
+  statement: August and its service providers store most collected information in the United States.
+  source: https://august.com/pages/privacy-policy
+transfers:
+  statement: For UK and EU users, August says it uses a variety of legal mechanisms; none is named.
+  source: https://august.com/pages/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://august.com/pages/privacy-policy
+retention:
+- data: Collected information
+  period: As long as necessary for its purpose, under an internal retention schedule
+  source: https://august.com/pages/privacy-policy

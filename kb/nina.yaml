@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: nina
+name: NINA
+vendor: Federal Office of Civil Protection and Disaster Assistance (BBK)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: BBK Datenschutzerklärung (German)
+  url: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  version: Not dated
+controllers:
+- name: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)
+  country: DE
+  role: controller (German federal agency)
+  source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+categories: []
+stated_data:
+  statement: BBK stores data on access to its online services to protect its IT systems, as provided for by the
+    BSI Act.
+  source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+recipients:
+  statement: Hosting by the federal IT service centre ITZBund.
+  source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+regions:
+  statement: Hosted by the federal IT service centre ITZBund.
+  source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+notes:
+- The policy is in German and covers BBK's online services generally; it has no section specific to the warning
+  API.
+- The integration requests warnings for the regions you choose; it sends no coordinates.

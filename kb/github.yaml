@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: github
+name: GitHub
+vendor: GitHub (Microsoft)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: GitHub General Privacy Statement
+  url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  version: Not dated
+controllers:
+- name: GitHub, Inc. or GitHub B.V.
+  country: US/NL
+  role: controller
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+categories: []
+stated_data:
+  statement: Account data and content you provide, such as code, text, documents and images; the integration reads
+    repository activity with your access token.
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+recipients:
+  statement: Not stated in the policy.
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+regions:
+  statement: Stored and processed in your local region, the United States, and other countries where GitHub, its
+    affiliates or subprocessors operate.
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+transfers:
+  statement: Data from the EU, UK and Switzerland goes to countries without an adequacy decision; GitHub generally
+    relies on the European Commission's standard contractual clauses.
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+training:
+  statement: Not stated in the policy.
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+retention:
+- data: Personal data
+  period: As long as your account is active and as needed for contractual and legal obligations
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement

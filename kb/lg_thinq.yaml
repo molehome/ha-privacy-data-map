@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: lg_thinq
+name: LG ThinQ
+vendor: LG Electronics
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: LG Electronics UK Privacy Policy (covers the ThinQ app)
+  url: https://www.lg.com/uk/privacy/
+  version: Not dated
+controllers:
+- name: LG Electronics Inc.
+  country: KR
+  role: controller
+  source: https://www.lg.com/uk/privacy/
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: Data from LG Group services including SmartHome services in the ThinQ app; some LG products and features
+    may collect biometric information such as voiceprints.
+  source: https://www.lg.com/uk/privacy/
+recipients:
+  statement: Carefully selected service providers, for example IT, security and hosting providers, and LG Group
+    companies.
+  source: https://www.lg.com/uk/privacy/
+regions:
+  statement: Processed within and outside your country of residence.
+  source: https://www.lg.com/uk/privacy/
+transfers:
+  statement: Your personal information will be transferred to the Republic of Korea and the United States, among
+    others.
+  source: https://www.lg.com/uk/privacy/
+training:
+  statement: Not stated, beyond a separate notice for AI-powered cooking features.
+  source: https://www.lg.com/uk/privacy/

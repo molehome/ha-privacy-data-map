@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: growatt_server
+name: Growatt
+vendor: Growatt
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Growatt privacy policy
+  url: https://en.growatt.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Growatt New Energy
+  country: Not stated
+  role: controller
+  source: https://en.growatt.com/privacy-policy
+categories:
+- energy
+stated_data:
+  statement: To provide its online services, Growatt collects customer data, administrator data (given at registration)
+    and other supporting data.
+  source: https://en.growatt.com/privacy-policy
+recipients:
+  statement: Third parties such as distributors and installers who provide services like power station operations,
+    when needed.
+  source: https://en.growatt.com/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://en.growatt.com/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://en.growatt.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://en.growatt.com/privacy-policy
+retention:
+- data: Corporate information
+  period: Deleted or anonymised when no longer needed for legal or industry purposes
+  source: https://en.growatt.com/privacy-policy
+gaps:
+- The policy describes Growatt's enterprise online services and says little about consumer inverter data, where
+  it is stored, or transfers.

@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: meater
+name: Meater
+vendor: Apption Labs
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: MEATER Privacy Policy
+  url: https://meater.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Apption Labs Limited
+  country: GB
+  role: controller
+  source: https://meater.com/privacy-policy
+categories: []
+stated_data:
+  statement: Information you give when you create or log in to your account, and data collected automatically from
+    how you use the websites and apps.
+  source: https://meater.com/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://meater.com/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://meater.com/privacy-policy
+transfers:
+  statement: Apption Labs is headquartered in the UK; data may be transferred to the UK or to affiliates, partners
+    and service providers elsewhere.
+  source: https://meater.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://meater.com/privacy-policy
+retention:
+- data: Personal information
+  period: As long as necessary for the purposes in the policy, unless contract or law requires otherwise
+  source: https://meater.com/privacy-policy
+user_controls:
+- statement: Apption Labs says it does not provide personal information to other companies in exchange for money.
+  source: https://meater.com/privacy-policy

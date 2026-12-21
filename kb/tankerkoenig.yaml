@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tankerkoenig
+name: Tankerkönig
+vendor: Tankerkönig
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tankerkönig Datenschutzerklärung (German)
+  url: https://www.tankerkoenig.de/datenschutz
+  version: Not dated
+controllers:
+- name: Tankerkönig UG (haftungsbeschränkt), Nesselwang
+  country: DE
+  role: controller
+  source: https://www.tankerkoenig.de/datenschutz
+categories:
+- location
+stated_data:
+  statement: When you access the service, the IP address, date and time of access and the requested resource are
+    logged by the hosting provider.
+  source: https://www.tankerkoenig.de/datenschutz
+recipients:
+  statement: Hosting by Hetzner Online GmbH as processor.
+  source: https://www.tankerkoenig.de/datenschutz
+regions:
+  statement: Hosted by Hetzner Online GmbH in Germany.
+  source: https://www.tankerkoenig.de/datenschutz
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.tankerkoenig.de/datenschutz
+training:
+  statement: Not stated in the policy.
+  source: https://www.tankerkoenig.de/datenschutz
+retention:
+- data: Log data
+  period: Deleted after 14 days
+  source: https://www.tankerkoenig.de/datenschutz
+notes:
+- The policy is in German.
+- The integration sends the coordinates and radius you set to find fuel stations.

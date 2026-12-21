@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: honeywell
+name: Honeywell Total Connect Comfort (US)
+vendor: Resideo
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Resideo Privacy Statement
+  url: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  version: Not dated
+controllers:
+- name: Resideo Technologies, Inc.
+  country: US
+  role: controller
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: Personal information Resideo collects through its sites, products and services.
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+recipients:
+  statement: Web analytics providers including Google Analytics, Adobe Analytics, Facebook Pixels, Sitecore Analytics
+    and Coveo, plus group companies, suppliers, distributors and partners.
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+transfers:
+  statement: Personal information may be collected in, transferred to and accessed by Resideo's group companies,
+    suppliers, distributors and partners outside your country.
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+training:
+  statement: Not stated in the policy.
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+retention:
+- data: Personal information
+  period: Varies by purpose
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
