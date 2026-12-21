@@ -1,0 +1,19 @@
+# Connection type for integrations whose manifest doesn't declare one (or couldn't be read),
+# decided by reading their code or description. domain: {iot_class, reason}. Read by scripts/kb_queue.py.
+python_script: {iot_class: local, reason: "Built-in; runs Python scripts you write, inside Home Assistant."}
+intent_script: {iot_class: local, reason: "Built-in; runs scripts in response to voice intents."}
+profiler: {iot_class: local, reason: "Built-in; profiles Home Assistant's own performance."}
+downloader: {iot_class: local, reason: "Built-in; downloads only the URLs you give it, to your own disk."}
+plant: {iot_class: local, reason: "Built-in; combines your own sensors into a plant status."}
+tuya_local: {iot_class: local_push, reason: "Manifest declares local_push (tinytuya on the LAN)."}
+switch_manager: {iot_class: local_push, reason: "Manifest declares local_push."}
+hoymiles_wifi: {iot_class: local_polling, reason: "Manifest declares local_polling (DTU on the LAN)."}
+fontawesome: {iot_class: local_polling, reason: "Manifest declares local_polling; serves bundled icons."}
+huawei_solar: {iot_class: local_polling, reason: "Reads Huawei inverters over Modbus on the LAN (repo description)."}
+tapo_control: {iot_class: local_polling, reason: "pytapo talks to the camera directly on the LAN."}
+emporia_vue: {iot_class: cloud_polling, reason: "Manifest declares cloud_polling (Emporia's cloud API)."}
+ge_home: {iot_class: cloud_push, reason: "Manifest declares cloud_push (GE Appliances SmartHQ)."}
+hubspace: {iot_class: cloud_polling, reason: "Manifest declares cloud_polling (Afero cloud for HubSpace)."}
+rtetempo: {iot_class: cloud_polling, reason: "Manifest declares cloud_polling (RTE's public API, OAuth)."}
+haier: {iot_class: cloud_polling, reason: "Both 'haier' custom integrations declare cloud_polling (Haier smart-home cloud)."}
+wundergroundpws: {iot_class: cloud_polling, reason: "Fetches personal weather station data from the Weather Underground (weather.com) API."}

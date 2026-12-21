@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "KB-QUEUE.md"
 NEEDS_YOU = ROOT / "docs" / "kb-needs-you.yaml"
 NO_VENDOR = ROOT / "docs" / "kb-no-vendor.yaml"
+OVERRIDES = ROOT / "docs" / "kb-iot-overrides.yaml"
 ANALYTICS = "https://analytics.home-assistant.io/data.json"
 CUSTOM = "https://analytics.home-assistant.io/custom_integrations.json"
 HACS = "https://data-v2.hacs.xyz/integration/data.json"
@@ -48,6 +49,13 @@ def custom_iot(domain: str, repo: str | None) -> str | None:
         return None
 
 
+def resolved_iot(iot: str | None, override: dict | None) -> str | None:
+    """Use the hand-checked connection type when the manifest declares none."""
+    if iot and iot != "not declared":
+        return iot
+    return (override or {}).get("iot_class", iot)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--top", type=int, default=500)
@@ -58,6 +66,7 @@ def main() -> int:
     kb = {p.stem for p in (ROOT / "kb").glob("*.yaml") if not p.name.startswith("_")}
     needs_you = yaml.safe_load(NEEDS_YOU.read_text()) if NEEDS_YOU.exists() else {}
     no_vendor = yaml.safe_load(NO_VENDOR.read_text()) if NO_VENDOR.exists() else {}
+    overrides = yaml.safe_load(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
 
     rows: dict[str, dict] = {}
     for path in Path(components.__file__).parent.glob("*/manifest.json"):
@@ -89,6 +98,7 @@ def main() -> int:
             strict=True,
         ):
             r["iot"] = iot
+    _ = [r.update(iot=resolved_iot(r["iot"], overrides.get(d))) for d, r in top]
 
     groups: dict[str, list] = {
         "done": [],

@@ -7,9 +7,9 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 | --- | --- |
 | Already in the knowledge base | 142 |
 | **Needs you** (approval, sign-in, or no findable policy) | 1 |
-| Cloud, still to write | 48 |
-| Custom, connection type not declared or not found | 17 |
-| Local or internal: no entry needed (shown from the manifest) | 277 |
+| Cloud, still to write | 54 |
+| Custom, connection type not declared or not found | 0 |
+| Local or internal: no entry needed (shown from the manifest) | 288 |
 | No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 15 |
 
 ## Needs you
@@ -30,6 +30,7 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 236 | Blitzortung | `blitzortung` | custom | 6,545 |
 | 242 | Garmin Connect | `garmin_connect` | custom | 6,199 |
 | 258 | OpenPlantbook | `openplantbook` | custom | 5,413 |
+| 268 | emporia_vue | `emporia_vue` | custom | 5,087 |
 | 275 | Landroid Cloud | `landroid_cloud` | custom | 4,829 |
 | 286 | myVAILLANT | `mypyllant` | custom | 4,578 |
 | 293 | EPEX Spot | `epex_spot` | custom | 4,311 |
@@ -37,6 +38,7 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 302 | ConnectLife | `connectlife` | custom | 4,199 |
 | 310 | Bureau of Meteorology | `bureau_of_meteorology` | custom | 4,098 |
 | 314 | Panasonic Comfort Cloud | `panasonic_cc` | custom | 4,047 |
+| 322 | ge_home | `ge_home` | custom | 3,927 |
 | 343 | Environment Canada | `environment_canada` | built-in | 3,579 |
 | 344 | Gardena Smart System integration | `gardena_smart_system` | custom | 3,571 |
 | 350 | Duck DNS | `duckdns` | built-in | 3,516 |
@@ -46,6 +48,7 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 373 | SMHI | `smhi` | built-in | 3,183 |
 | 377 | Tomorrow.io | `tomorrowio` | built-in | 3,137 |
 | 379 | AEMET OpenData | `aemet` | built-in | 3,101 |
+| 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 |
 | 386 | FusionSolar | `fusion_solar` | custom | 3,033 |
 | 389 | Tractive | `tractive` | built-in | 3,025 |
 | 390 | MySkoda | `myskoda` | custom | 3,023 |
@@ -55,6 +58,7 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 405 | Ariston | `ariston` | custom | 2,871 |
 | 406 | EnergyZero | `energyzero` | built-in | 2,864 |
 | 409 | VW Group Connect | `vag_connect` | custom | 2,823 |
+| 415 | hubspace | `hubspace` | custom | 2,732 |
 | 422 | zaptec | `zaptec` | custom | 2,630 |
 | 426 | Husqvarna Automower | `husqvarna_automower` | built-in | 2,576 |
 | 427 | FordPass | `fordpass` | custom | 2,551 |
@@ -62,9 +66,11 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 438 | Afvalwijzer | `afvalwijzer` | custom | 2,453 |
 | 444 | Zonneplan ONE | `zonneplan_one` | custom | 2,403 |
 | 446 | Stellantis Vehicles | `stellantis_vehicles` | custom | 2,395 |
+| 451 | rtetempo | `rtetempo` | custom | 2,279 |
 | 455 | SleepIQ | `sleepiq` | built-in | 2,229 |
 | 458 | KNMI | `knmi` | custom | 2,191 |
 | 467 | Rheem EcoNet Products | `econet` | built-in | 2,145 |
+| 474 | haier | `haier` | custom | 2,104 |
 | 475 | Electrolux Status | `electrolux_status` | custom | 2,094 |
 | 481 | Epic Games Store | `epic_games_store` | built-in | 2,035 |
 | 492 | Aladdin Connect | `aladdin_connect` | built-in | 1,933 |
@@ -80,20 +86,3 @@ Custom integrations whose manifest declares no `iot_class`, or couldn't be read.
 
 | Rank | Integration | Domain | Type | Installs |
 | --- | --- | --- | --- | --- |
-| 90 | tuya_local | `tuya_local` | custom | 27,836 |
-| 120 | Tapo: Cameras Control | `tapo_control` | custom | 18,865 |
-| 155 | Python Scripts | `python_script` | built-in | 11,910 |
-| 217 | Huawei Solar | `huawei_solar` | custom | 7,237 |
-| 252 | switch_manager | `switch_manager` | custom | 5,764 |
-| 268 | emporia_vue | `emporia_vue` | custom | 5,087 |
-| 271 | Intent Script | `intent_script` | built-in | 4,944 |
-| 289 | Profiler | `profiler` | built-in | 4,376 |
-| 297 | Downloader | `downloader` | built-in | 4,266 |
-| 322 | ge_home | `ge_home` | custom | 3,927 |
-| 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 |
-| 410 | hoymiles_wifi | `hoymiles_wifi` | custom | 2,817 |
-| 415 | hubspace | `hubspace` | custom | 2,732 |
-| 451 | rtetempo | `rtetempo` | custom | 2,279 |
-| 474 | haier | `haier` | custom | 2,104 |
-| 478 | fontawesome | `fontawesome` | custom | 2,065 |
-| 489 | Plant Monitor | `plant` | built-in | 1,945 |
