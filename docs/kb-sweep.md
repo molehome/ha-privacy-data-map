@@ -4,4 +4,4 @@ Read by the fortnightly scheduled sweep (requests, policy links, release notes).
 
 last sweep: 2026-12-21
 
-- 2026-12-21: done by hand in chat (needs-you list, top-500 queue); scheduled sweeps start 2027-01-04.
+- 2026-12-21: done by hand in chat (needs-you list, top-500 queue); scheduled sweeps run every other Saturday from 2027-01-09.
