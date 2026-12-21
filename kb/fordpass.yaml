@@ -41,3 +41,28 @@ retention:
 - data: Personal information
   period: Only as long as necessary for the policy's purposes
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+by_region:
+  US:
+    policies:
+    - title: Ford Connected Vehicle Privacy Notice (US)
+      url: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      version: Effective 1 July 2026
+    controllers:
+    - name: Ford Motor Company, Dearborn, Michigan
+      country: US
+      role: controller
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    stated_data:
+      statement: Vehicle data such as fuel and fluid levels, tire pressure, engine temperature and odometer, driving
+        characteristics and behavior, and vehicle location; in limited situations Ford may collect vehicle location
+        regardless of location settings. Some model year 2020 and later vehicles send vehicle analytics and diagnostics
+        to Ford automatically from delivery.
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    recipients:
+      statement: When you share vehicle data with third-party apps or services, their own terms and privacy notices
+        apply to it.
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    retention:
+    - data: Personal information
+      period: In identifiable form only as long as necessary for the notice's purposes
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/

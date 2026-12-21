@@ -188,8 +188,6 @@ def test_summary_uses_the_users_region_block() -> None:
     us = kb.summarise(_regional_entry(), region="US")
     assert us["policy"]["url"] == "https://x.example/us"
     assert us["controllers"][0]["name"] == "X Inc"
-    # Fields the regional block leaves out come from the main block.
-    assert us["transfers"]["statement"] == "UK transfers"
     assert us["region"]["covered"] and us["region"]["shown"] == ["US"]
 
 
@@ -228,3 +226,16 @@ def test_regional_block_has_its_own_medal_and_review_page() -> None:
     assert gb["review_url"].endswith("/review/x/")
     live = {"as_of": "2026-12-20T00:00:00Z", "entries": {"x@us": {"medal": "silver"}}}
     assert kb.summarise(entry, region="US", live=live)["medal"] == "silver"
+
+
+def test_regional_block_never_inherits_another_regions_statements() -> None:
+    # Main block is the UK policy: its transfers statement must not appear for US users.
+    us = kb.summarise(_regional_entry(), region="US")
+    assert us["transfers"] is None
+
+
+def test_regional_block_inherits_from_a_worldwide_main_block() -> None:
+    entry = {**_regional_entry(), "scope": ["global"]}
+    us = kb.summarise(entry, region="US")
+    assert us["transfers"]["statement"] == "UK transfers"
+    assert us["controllers"][0]["name"] == "X Inc"

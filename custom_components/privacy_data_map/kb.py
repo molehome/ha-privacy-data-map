@@ -98,6 +98,19 @@ def region_for_country(country: str | None) -> str | None:
     return None
 
 
+def merge_region(entry: dict[str, Any], block: dict[str, Any]) -> dict[str, Any]:
+    """A regional block over the main block.
+
+    It inherits fields it doesn't set only when the main block is a worldwide
+    policy; otherwise another region's statements would be shown as this one's.
+    """
+    base = dict(entry)
+    if "global" not in (entry.get("scope") or []):
+        for key in REGIONAL_FIELDS:
+            base.pop(key, None)
+    return {**base, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
+
+
 def resolve(
     entry: dict[str, Any], region: str | None
 ) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -106,8 +119,7 @@ def resolve(
     blocks = entry.get("by_region") if isinstance(entry.get("by_region"), dict) else {}
     available = sorted(set(scope) | set(blocks))
     if region and isinstance(blocks.get(region), dict):
-        block = blocks[region]
-        merged = {**entry, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
+        merged = merge_region(entry, blocks[region])
         return merged, {
             "user_region": region,
             "shown": [region],

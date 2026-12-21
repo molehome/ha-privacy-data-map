@@ -2581,6 +2581,40 @@
    "vendor": "Flightradar24"
   },
   "fordpass": {
+   "by_region": {
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Ford Motor Company, Dearborn, Michigan",
+       "role": "controller",
+       "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Ford Connected Vehicle Privacy Notice (US)",
+       "url": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
+       "version": "Effective 1 July 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
+      "statement": "When you share vehicle data with third-party apps or services, their own terms and privacy notices apply to it."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "In identifiable form only as long as necessary for the notice's purposes",
+       "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
+      "statement": "Vehicle data such as fuel and fluid levels, tire pressure, engine temperature and odometer, driving characteristics and behavior, and vehicle location; in limited situations Ford may collect vehicle location regardless of location settings. Some model year 2020 and later vehicles send vehicle analytics and diagnostics to Ford automatically from delivery."
+     }
+    }
+   },
    "categories": [
     "location"
    ],

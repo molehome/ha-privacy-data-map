@@ -134,7 +134,14 @@ def views(entry: dict) -> list[dict]:
     scope = entry.get("scope") or ["global"]
     out = [{"key": domain, "regions": scope, "data": entry}]
     for region, block in (entry.get("by_region") or {}).items():
-        merged = {**entry, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
+        # Inherit from the main block only when it is a worldwide policy: never show one
+        # region's statements as another's.
+        base = (
+            dict(entry)
+            if "global" in scope
+            else {k: v for k, v in entry.items() if k not in REGIONAL_FIELDS}
+        )
+        merged = {**base, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
         out.append(
             {"key": f"{domain}@{region.lower()}", "regions": [region], "data": merged}
         )

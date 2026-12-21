@@ -18,8 +18,10 @@ Each entry covers what users in each region actually agree to:
 - `scope` (required) says where the main block's policies apply: `global` for one worldwide policy, otherwise
   any of `EU` (EU and EEA), `GB`, `US`, `CA`, `AU`.
 - `by_region` holds a block for each other region whose vendor publishes its own policy. A block sets
-  `policies` plus whatever its policy says differently (controllers, transfers, retention and so on); fields it
-  leaves out come from the main block, so only repeat what really is the same.
+  `policies` plus what its policy says (controllers, transfers, retention and so on). If the main block is `global`,
+  fields a regional block leaves out come from it, so only repeat what differs. If the main block is itself
+  regional, nothing is inherited: write the regional block in full, because one region's statements must never
+  be shown as another's.
 - Cover EU/EEA, UK, US, Canada and Australia wherever the vendor publishes separate policies.
 - Home Assistant picks the block for the country set in **Settings → System → General**, locally, with no
   network call. If there's no block for that region and the main block isn't `global`, it says so.
