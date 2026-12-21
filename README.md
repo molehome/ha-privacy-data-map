@@ -2,7 +2,9 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** pre-release, not yet tagged. The inventory, exposures, change alerts and panel work and are tested on Home Assistant 2026.10 and 2026.12. The knowledge base has 40 entries, drafted from vendors' own policies and being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** first release, v0.1.0. The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+
+> **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on.
 
 ## Install
 
@@ -30,6 +32,7 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
 | Action | `privacy_data_map.rescan` |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
+| Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default) |
 
 Example automation for the change alert:
 
@@ -83,14 +86,29 @@ or by opening a [review issue](https://github.com/molehome/ha-privacy-data-map/i
 | ★ Gold | 5 or more | Well established |
 | Disputed | – | A reviewer found a statement the source doesn't support |
 
-A confirmed email review is worth 1 point and a GitHub review 2. Medals reset when an entry changes. The panel shows
+A confirmed email review is worth 1 point and a GitHub review 2. Medals reset when an entry changes. By default the panel shows
 medals from a snapshot bundled with the integration, refreshed every two weeks, and only when an entry's medal changes, so the integration never contacts the site.
 More reviews that keep an entry at the same medal don't create an update.
-[How to contribute an entry](kb/README.md).
+[How to contribute an entry](kb/README.md). Missing an integration? [Request it](https://privacydatamap.org/request/).
+
+### Live medal updates (optional, off by default)
+
+**This is the only network call Privacy Data Map can make, and it happens only if you turn it on.** It is off when you
+install, and it stays off unless you open **Settings → Devices & services → Privacy Data Map → Configure** and switch it on.
+
+| | |
+| --- | --- |
+| What it does | Once a day, at a random minute, downloads one file of review medal levels from `https://privacydatamap.org/api/live-medals` |
+| What it sends | A plain request for that file: no identifier, no version, no query string, nothing about your home or which integrations you use. Everyone downloads the same file. Like any web request it reaches Cloudflare (the site's host) from your IP address; the site doesn't log these requests |
+| What it can change | Medal levels only. The file is signed (Ed25519) and checked against a public key shipped in the integration; anything else is ignored. What the map says about data flows still changes only with releases |
+| How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a cloud connection, Home Assistant shows the usual "New data leaving your home" repair when you turn it on, and the panel footer says the call is on |
+| Turning it off | Switch it off in the same place. Downloads stop immediately and the bundled medals apply again |
+
+The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py); a test checks that no other module opens a connection.
 
 ## Design principles
 
-- **No network calls.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. Links in the panel only open in your browser when you click them.
+- **No network calls unless you ask.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. The single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Links in the panel only open in your browser when you click them.
 - **Read-only.** It never changes your configuration or blocks traffic.
 - **Stores labels and counts, never your data.** No entity states, locations or history are copied.
 - **Facts, not verdicts.** No privacy score.
@@ -98,7 +116,7 @@ More reviews that keep an entry at the same medal don't create an update.
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
 
 ## How it works
 

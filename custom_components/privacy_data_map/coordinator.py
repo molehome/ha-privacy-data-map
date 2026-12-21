@@ -22,6 +22,7 @@ from .const import (
     STORAGE_KEY,
     STORAGE_VERSION,
 )
+from .live_medals import LiveMedals
 from .scanner import Report, async_scan
 
 _LOGGER = logging.getLogger(__name__)
@@ -71,6 +72,8 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             "first_scan": None,
         }
         self._unsubs: list[CALLBACK_TYPE] = []
+        # Set only when the user turned on live medal updates.
+        self.live_medals: LiveMedals | None = None
 
     async def async_load_baseline(self) -> None:
         """Load the stored baseline."""
@@ -117,7 +120,10 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
 
     async def _async_update_data(self) -> Report:
         """Run a scan and compare it with the baseline."""
-        report = await async_scan(self.hass)
+        report = await async_scan(
+            self.hass,
+            live_medals=self.live_medals.status if self.live_medals else None,
+        )
         await self._async_compare(report.flows)
         return report
 

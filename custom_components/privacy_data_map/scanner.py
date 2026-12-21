@@ -30,6 +30,7 @@ from .const import (
     CONNECTION_INTERNAL,
     CONNECTION_LOCAL,
     CONNECTION_UNKNOWN,
+    DATA_LIVE_MEDALS,
     DOMAIN,
     EVIDENCE_DECLARED,
     EVIDENCE_SETUP,
@@ -73,6 +74,8 @@ class Report:
     companion_devices: list[adapters.CompanionDevice]
     recorder_keep_days: int | None
     flows: dict[str, str] = field(default_factory=dict)
+    # None unless the user turned on live medal updates.
+    live_medals: dict[str, Any] | None = None
 
     @property
     def cloud_integrations(self) -> list[IntegrationRecord]:
@@ -142,8 +145,20 @@ def connection_for(iot_class: str | None) -> str:
     return CONNECTION_UNKNOWN
 
 
-async def async_scan(hass: HomeAssistant) -> Report:
-    """Scan the instance and return a report."""
+LIVE_MEDALS_NOTE = (
+    "You turned on live medal updates: once a day, a request to privacydatamap.org "
+    "(hosted by Cloudflare) for review medals. It sends your IP address and nothing "
+    "else. Turn it off in Privacy Data Map's options."
+)
+
+
+async def async_scan(
+    hass: HomeAssistant, live_medals: dict[str, Any] | None = None
+) -> Report:
+    """Scan the instance and return a report.
+
+    live_medals is the status of the opt-in medal download, or None when off.
+    """
     entries = [
         entry for entry in hass.config_entries.async_entries() if entry.domain != DOMAIN
     ]
@@ -153,6 +168,7 @@ async def async_scan(hass: HomeAssistant) -> Report:
         entries_by_domain[entry.domain] += 1
         config_entries_by_domain[entry.domain].append(entry)
     knowledge = await kb_module.async_get_kb(hass)
+    live = hass.data.get(DATA_LIVE_MEDALS) if live_medals is not None else None
 
     entity_reg = er.async_get(hass)
     platform_by_entity: dict[str, str] = {
@@ -234,9 +250,14 @@ async def async_scan(hass: HomeAssistant) -> Report:
                     else connection == CONNECTION_CLOUD
                 ),
                 note=note,
-                kb=kb_module.summarise(entry_kb) if entry_kb else None,
+                kb=kb_module.summarise(entry_kb, live=live) if entry_kb else None,
             )
         )
+
+    # The integration's own network call, listed like any other flow while on.
+    records.extend(
+        [_own_record(knowledge.get(DOMAIN), live)] if live_medals is not None else []
+    )
 
     _apply_opt_ins(hass, records)
     records.sort(key=_record_sort_key)
@@ -256,9 +277,30 @@ async def async_scan(hass: HomeAssistant) -> Report:
         backups=adapters.backup_locations(hass),
         companion_devices=adapters.companion_devices(hass, entities_by_entry),
         recorder_keep_days=adapters.recorder_keep_days(hass),
+        live_medals=dict(live_medals) if live_medals is not None else None,
     )
     report.flows = flow_keys(report)
     return report
+
+
+def _own_record(
+    own_kb: dict[str, Any] | None, live: dict[str, Any] | None
+) -> IntegrationRecord:
+    """Privacy Data Map itself, while live medal updates are on."""
+    return IntegrationRecord(
+        domain=DOMAIN,
+        name="Privacy Data Map (live medal updates)",
+        iot_class="cloud_polling",
+        connection=CONNECTION_CLOUD,
+        custom=True,
+        entry_count=1,
+        entity_count=0,
+        categories=[],
+        evidence=EVIDENCE_SETUP,
+        leaves_home=True,
+        note=LIVE_MEDALS_NOTE,
+        kb=kb_module.summarise(own_kb, live=live) if own_kb else None,
+    )
 
 
 def _apply_opt_ins(hass: HomeAssistant, records: list[IntegrationRecord]) -> None:

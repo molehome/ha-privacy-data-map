@@ -126,7 +126,130 @@
     });
   }
 
+  // Request an integration: suggestions from Home Assistant's own lists, then one POST.
+  async function requestForm() {
+    const form = document.querySelector("[data-request]");
+    const listEl = document.querySelector("[data-requests]");
+    if (!form && !listEl) return;
+    let known = {};
+    try {
+      known = await (await fetch("/data/integrations.json")).json();
+    } catch {
+      known = {};
+    }
+    const byName = new Map();
+    Object.entries(known).forEach(([domain, [name]]) => {
+      byName.set(name.toLowerCase(), domain);
+      byName.set(domain, domain);
+    });
+
+    async function showList() {
+      if (!listEl) return;
+      let data;
+      try {
+        const res = await fetch("/api/requests", { headers: { accept: "application/json" } });
+        if (!res.ok) throw new Error(String(res.status));
+        data = await res.json();
+      } catch {
+        listEl.replaceChildren(Object.assign(document.createElement("p"), { className: "fine", textContent: "The list couldn't be loaded. Try again later." }));
+        return;
+      }
+      if (!data.requests.length) {
+        listEl.replaceChildren(Object.assign(document.createElement("p"), { className: "fine", textContent: "No requests yet. Be the first." }));
+        return;
+      }
+      const table = document.createElement("table");
+      table.className = "register requests";
+      table.innerHTML = '<thead><tr><th scope="col">Integration</th><th scope="col">Type</th><th scope="col">Requests</th><th scope="col">Last asked</th></tr></thead>';
+      const tbody = document.createElement("tbody");
+      data.requests.forEach((r) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = r.name;
+        const dom = document.createElement("span");
+        dom.className = "dom";
+        dom.textContent = r.domain;
+        th.append(dom);
+        const cells = [r.kind === "core" ? "Built-in" : "Custom", String(r.count), r.last].map((t) => {
+          const td = document.createElement("td");
+          td.textContent = t;
+          return td;
+        });
+        tr.append(th, ...cells);
+        tbody.append(tr);
+      });
+      table.append(tbody);
+      listEl.replaceChildren(table);
+    }
+
+    if (form) {
+      const input = form.integration;
+      const datalist = document.getElementById("integration-list");
+      const frag = document.createDocumentFragment();
+      Object.entries(known).forEach(([domain, [name]]) => {
+        const opt = document.createElement("option");
+        opt.value = name === domain ? domain : `${name} (${domain})`;
+        frag.append(opt);
+      });
+      datalist.append(frag);
+      const msg = form.querySelector("[data-msg]");
+      const button = form.querySelector("button[type=submit]");
+      const say = (text, error = false) => { msg.textContent = text; msg.classList.toggle("error", error); };
+      const resolve = (value) => {
+        const v = value.trim();
+        const m = v.match(/\(([a-z0-9_]{1,64})\)$/);
+        if (m && known[m[1]]) return m[1];
+        return byName.get(v.toLowerCase()) || null;
+      };
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const domain = resolve(input.value);
+        if (!domain) {
+          say("Pick the integration from the list as you type.", true);
+          input.focus();
+          return;
+        }
+        const token = form.querySelector("[name='cf-turnstile-response']");
+        if (!token || !token.value) {
+          say("Wait for the bot check to finish, then send again.", true);
+          return;
+        }
+        button.disabled = true;
+        say("Sending…");
+        try {
+          const res = await fetch("/api/requests", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ domain, turnstile: token.value }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const times = body.count === 1 ? "once" : `${body.count} times`;
+            say(body.status === "already"
+              ? `Your network already asked for ${body.name}. It has been requested ${times}.`
+              : `Thanks. ${body.name} has now been requested ${times}.`);
+            input.value = "";
+            showList();
+          } else if (res.status === 409 && body.url) {
+            say(body.error, true);
+            const a = Object.assign(document.createElement("a"), { href: body.url, textContent: " See its entry." });
+            msg.append(a);
+          } else {
+            say(body.error || "The request couldn't be sent. Try again in a minute.", true);
+          }
+        } catch {
+          say("The request couldn't be sent. Check your connection and try again.", true);
+        }
+        button.disabled = false;
+        if (window.turnstile) window.turnstile.reset();
+      });
+    }
+    showList();
+  }
+
   medals();
   search();
   reviewForm();
+  requestForm();
 })();

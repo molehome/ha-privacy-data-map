@@ -53,7 +53,9 @@ function medalPill(cls, label, title, url) {
 }
 
 function kbBadge(kb) {
-  const asOf = kb.medal_as_of ? ` Medals as of ${kb.medal_as_of}.` : "";
+  const asOf = kb.medal_as_of
+    ? ` Medals as of ${kb.medal_as_of}${kb.medal_source === "live" ? " (live update)" : " (from this release)"}.`
+    : "";
   const badges = [];
   if (kb.medal && MEDAL_LABELS[kb.medal]) {
     const title = kb.medal === "disputed"
@@ -246,7 +248,11 @@ class PrivacyDataMapPanel extends HTMLElement {
           </div>
         </header>
         ${body}
-        <footer class="muted small">Read-only · makes no network calls · stores labels and counts, never your data · not legal advice</footer>
+        <footer class="muted small">${
+          report && report.live_medals
+            ? "Read-only · one network call, which you turned on: daily live medal updates (turn off in the integration's options)"
+            : "Read-only · makes no network calls"
+        } · stores labels and counts, never your data · not legal advice</footer>
       </div>`;
 
     const menuSlot = this.shadowRoot.querySelector(".menu");

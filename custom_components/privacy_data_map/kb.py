@@ -1,7 +1,8 @@
 """Bundled knowledge base: what each vendor says happens to the data.
 
 The file is built from kb/*.yaml by scripts/build_kb.py and shipped with the
-integration. It is read from disk once; nothing is fetched.
+integration. It is read from disk once. Medal levels can be overlaid by the
+opt-in live medal updates (live_medals.py); entries themselves never are.
 """
 
 from __future__ import annotations
@@ -21,7 +22,8 @@ _LOGGER = logging.getLogger(__name__)
 KB_FILE = Path(__file__).parent / "kb.json"
 DATA_KB = "privacy_data_map_kb"
 OVERDUE_DAYS = 365
-# Links the panel shows; the integration itself never contacts this site.
+# Links the panel shows. The integration contacts this site only if the user
+# turns on live medal updates (off by default; see live_medals.py).
 SITE = "https://privacydatamap.org"
 MEDALS = ("gold", "silver", "bronze", "disputed")
 
@@ -66,22 +68,43 @@ def _statement(entry: dict[str, Any], key: str) -> dict[str, Any] | None:
     }
 
 
-def summarise(entry: dict[str, Any], today: date | None = None) -> dict[str, Any]:
+def effective_medal(
+    entry: dict[str, Any], live: dict[str, Any] | None = None
+) -> tuple[str, str | None, str]:
+    """Medal level, its date and where it came from (release or live).
+
+    Live medals (only when the user turned them on) win when they are at least
+    as new as the snapshot bundled with the release.
+    """
+    bundled = entry.get("_medal") or {}
+    medal, as_of, source = bundled.get("medal"), bundled.get("as_of"), "release"
+    if live and str(live.get("as_of") or "")[:10] >= str(as_of or ""):
+        medal = (live.get("entries", {}).get(entry.get("domain")) or {}).get("medal")
+        as_of, source = str(live["as_of"])[:10], "live"
+    return (medal if medal in MEDALS else "none"), as_of, source
+
+
+def summarise(
+    entry: dict[str, Any],
+    today: date | None = None,
+    live: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """The subset of an entry the panel shows."""
     today = today or date.today()
     checked = entry.get("last_checked")
     overdue = True
     with contextlib.suppress(TypeError, ValueError):
         overdue = (today - date.fromisoformat(checked)).days > OVERDUE_DAYS
-    medal = entry.get("_medal") or {}
+    medal, medal_as_of, medal_source = effective_medal(entry, live)
     domain = entry.get("domain")
     policies = entry.get("policies") or []
     first_policy = policies[0] if policies else {}
     return {
         "vendor": entry.get("vendor"),
         "status": entry.get("status"),
-        "medal": medal.get("medal") if medal.get("medal") in MEDALS else "none",
-        "medal_as_of": medal.get("as_of"),
+        "medal": medal,
+        "medal_as_of": medal_as_of,
+        "medal_source": medal_source,
         "entry_url": f"{SITE}/kb/{domain}/" if domain else None,
         "review_url": f"{SITE}/review/{domain}/" if domain else None,
         "reviewed_by": entry.get("reviewed_by"),

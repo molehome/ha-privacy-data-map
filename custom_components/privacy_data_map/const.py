@@ -25,6 +25,14 @@ ISSUE_NEW_FLOWS: Final = "new_data_flows"
 
 SERVICE_RESCAN: Final = "rescan"
 
+# Opt-in live medal updates (off by default): the integration's only network
+# call. See live_medals.py.
+CONF_LIVE_MEDALS: Final = "live_medals"
+DATA_LIVE_MEDALS: Final = f"{DOMAIN}_live_medals"
+LIVE_MEDALS_URL: Final = "https://privacydatamap.org/api/live-medals"
+# Ed25519 public key; the private key exists only as a Cloudflare Worker secret.
+LIVE_MEDALS_PUBLIC_KEY: Final = "57iHZvtHtqegjDeus5F2DBFa5bQOE2tlg+yUwmshmuM="
+
 # Connection labels derived from the manifest iot_class.
 CONNECTION_CLOUD: Final = "cloud"
 CONNECTION_LOCAL: Final = "local"

@@ -23,6 +23,10 @@
     "TURNSTILE_HOSTNAME": "privacydatamap.org"
   },
   "triggers": { "crons": ["17 3 * * *"] },
-  "observability": { "enabled": true, "head_sampling_rate": 1 }
-  // Secrets (wrangler secret put): TURNSTILE_SECRET, PEPPER
+  // Automatic per-request logs are off: no log of visitors' or Home Assistant
+  // installs' IP addresses builds up. Only the Worker's own warnings and errors,
+  // which never include addresses, are kept.
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false } }
+  // Secrets: TURNSTILE_SECRET, PEPPER (wrangler secret put) and MEDALS_SIGNING_KEY
+  // (an Ed25519 secret_key binding, sign only, not exportable).
 }

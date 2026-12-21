@@ -126,6 +126,7 @@ def host(url: str) -> str:
 # --------------------------------------------------------------------------- layout
 NAV = [
     ("/kb/", "Knowledge base"),
+    ("/request/", "Request an integration"),
     ("/reviews/", "How reviews work"),
     ("/#install", "Install"),
 ]
@@ -335,7 +336,8 @@ def home(entries: list[dict]) -> str:
   <h2>What it will never do</h2>
   <ul>
     <li><strong>Change your setup.</strong> It only reads.</li>
-    <li><strong>Make network calls.</strong> The knowledge base ships inside the integration.</li>
+    <li><strong>Make network calls you didn't ask for.</strong> The knowledge base ships inside the integration.
+    The only exception is optional and off by default: <a href="/reviews/#live-medals">live medal updates</a>.</li>
     <li><strong>Store your data.</strong> It keeps labels and counts, never values, names or locations.</li>
   </ul>
 </section>
@@ -415,7 +417,8 @@ def kb_index(entries: list[dict]) -> str:
     <tbody>{"".join(rows)}</tbody>
   </table>
   </div>
-  <p class="empty" data-empty hidden>No integration matches that. <a href="{REPO}/issues/new?template=kb_entry.yml">Ask for a new entry</a>.</p>
+  <p class="empty" data-empty hidden>No integration matches that. <a href="/request/">Ask for it to be added</a>.</p>
+  <p class="fine">Missing an integration you use? <a href="/request/">Request it</a>. The most requested are written first.</p>
 </section>"""
     return page(
         "Knowledge base",
@@ -527,6 +530,44 @@ def review_page(x: dict) -> str:
     )
 
 
+def request_page() -> str:
+    body = f"""
+<article class="wrap prose request">
+  <h1>Request an integration</h1>
+  <p class="lede">Missing an integration you use? Ask for it. Requests add up, and the most requested are written first.</p>
+  <form class="request-form" data-request novalidate>
+    <label class="field"><span>Integration</span>
+      <input type="text" name="integration" list="integration-list" required autocomplete="off" maxlength="80"
+        placeholder="Start typing: LG ThinQ, Tibber, Miele…" aria-describedby="request-help">
+      <datalist id="integration-list"></datalist>
+    </label>
+    <p class="fine" id="request-help">Pick it from the list. It includes Home Assistant's built-in integrations and
+    custom integrations with at least a few dozen installs.</p>
+    <div class="cf-turnstile" data-sitekey="{e(TURNSTILE_SITEKEY)}" data-theme="light"></div>
+    <p class="form-msg" role="status" aria-live="polite" data-msg></p>
+    <button class="btn primary" type="submit">Request it</button>
+  </form>
+  <p class="fine">No email, no account. We keep the integration's name and a count, and a one-way fingerprint of your
+  network for 30 days so each household counts once. <a href="/privacy/#requests">Privacy notice</a>.
+  Each requested integration gets a public issue on <a href="{REPO}/issues?q=label%3Akb-request">GitHub</a>, updated
+  with its count.</p>
+
+  <h2 id="most-requested">Most requested</h2>
+  <div data-requests>
+    <p class="fine">Loading the list…</p>
+  </div>
+  <p class="fine">Already on GitHub? You can also <a href="{REPO}/issues/new?template=kb_entry.yml">propose an entry</a>
+  with the policy links filled in.</p>
+</article>"""
+    return page(
+        "Request an integration",
+        body,
+        path="/request/",
+        description="Ask for a Home Assistant integration to be added to the Privacy Data Map knowledge base.",
+        scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"),
+    )
+
+
 def simple(title: str, inner: str, path: str, description: str) -> str:
     return page(
         title,
@@ -562,8 +603,23 @@ reviews by an entry's own author, are worth nothing.</p>
 <h2 id="when-medals-change">When medals change</h2>
 <p><strong>On this site</strong>, within about a minute of a review counting.</p>
 <p><strong>In Home Assistant</strong>, the panel's medals are copied into the integration every two weeks, and only when
-an entry's medal has changed. They appear after you update Privacy Data Map in Marketplace and restart. The
-integration never contacts this site.</p>
+an entry's medal has changed. They appear after you update Privacy Data Map in Marketplace and restart. Out of the
+box, the integration never contacts this site.</p>
+<h2 id="live-medals">Live medal updates (optional, off by default)</h2>
+<p>If you want medals sooner, you can turn on <strong>live medal updates</strong> in Privacy Data Map's options in
+Home Assistant. <strong>It is the only network call the integration can ever make, and only if you choose it.</strong></p>
+<ul>
+  <li><strong>What it does:</strong> once a day, at a random minute, it downloads one file of medal levels from this site.</li>
+  <li><strong>What it sends:</strong> a plain request for that file. No identifier, no version, and nothing about your
+  home or which integrations you use: everyone downloads the same file. Like any web request, it reaches our host,
+  Cloudflare, from your IP address. We don't log these requests. See the <a href="/privacy/#live-medals">privacy notice</a>.</li>
+  <li><strong>What it can change:</strong> medal levels only. The file is signed, and the integration ignores anything
+  not signed by this project. What the map says about data flows still changes only with releases.</li>
+  <li><strong>Where you'll see it:</strong> while it's on, Privacy Data Map lists itself in your record of processing as a
+  cloud connection, and Home Assistant shows the usual "new data leaving your home" notice when you turn it on.</li>
+  <li><strong>Turning it off:</strong> switch it off in the options. Downloads stop at once and the medals bundled with
+  your release apply again.</li>
+</ul>
 <h2>Keeping it fair</h2>
 <ul>
   <li>One review per person per entry.</li>
@@ -587,7 +643,9 @@ CREDITS = f"""
   <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a> by the Braille Institute,
   both under the SIL Open Font License, served from this site.</li>
   <li>Disposable email domain list: <a href="https://github.com/ivolo/disposable-email-domains">ivolo/disposable-email-domains</a> (MIT).</li>
-  <li>Bot protection: Cloudflare Turnstile, on the review form only.</li>
+  <li>Bot protection: Cloudflare Turnstile, on the review and request forms only.</li>
+  <li>Integration list and install counts: <a href="https://analytics.home-assistant.io/">Home Assistant analytics</a>
+  (opt-in installs) and Home Assistant's own integration manifests.</li>
   <li>Knowledge base: contributors to <a href="{REPO}">ha-privacy-data-map</a>, under CC BY 4.0.</li>
 </ul>
 """
@@ -634,6 +692,7 @@ def main() -> None:
     for x in entries:
         write(f"kb/{x['domain']}/index.html", entry_page(x))
         write(f"review/{x['domain']}/index.html", review_page(x))
+    write("request/index.html", request_page())
     write(
         "reviews/index.html",
         simple(
@@ -674,7 +733,7 @@ def main() -> None:
         "review/confirmed/index.html",
         simple(
             "Review confirmed",
-            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p>The medal on this site updates within a minute. Home Assistant picks up medal changes every two weeks. <a href="/reviews/#when-medals-change">How updates work</a>.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
+            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p>The medal on this site updates within a minute. Home Assistant picks up medal changes every two weeks, or within a day if you turned on live medal updates. <a href="/reviews/#when-medals-change">How updates work</a>.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
             "/review/confirmed/",
             "Your review has been confirmed.",
         ),
@@ -697,7 +756,7 @@ def main() -> None:
             "Page not found.",
         ),
     )
-    urls = ["/", "/kb/", "/reviews/", "/privacy/", "/credits/"] + [
+    urls = ["/", "/kb/", "/request/", "/reviews/", "/privacy/", "/credits/"] + [
         f"/kb/{x['domain']}/" for x in entries
     ]
     write(
@@ -722,10 +781,8 @@ def main() -> None:
             separators=(",", ":"),
         ),
     )
-    shutil.copy(
-        SITE / "data" / "disposable-domains.txt",
-        DIST / "data" / "disposable-domains.txt",
-    )
+    for name in ("disposable-domains.txt", "integrations.json"):
+        shutil.copy(SITE / "data" / name, DIST / "data" / name)
     print(f"Built {len(entries)} entries into {DIST.relative_to(ROOT)}")
 
 

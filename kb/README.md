@@ -1,6 +1,6 @@
 # Knowledge base
 
-One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), recording what the vendor itself says happens to data sent to its service. It is bundled into each release as `custom_components/privacy_data_map/kb.json`; the integration never fetches anything.
+One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), recording what the vendor itself says happens to data sent to its service. It is bundled into each release as `custom_components/privacy_data_map/kb.json`; the integration never fetches entries. (The only download it can make is opt-in live medal updates, off by default, which change medal levels and nothing else.)
 
 ## Rules
 

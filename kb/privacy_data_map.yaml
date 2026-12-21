@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+# Applies only while "Live medal updates" is turned on in Privacy Data Map's options
+# (off by default). With it off, Privacy Data Map sends nothing anywhere.
+domain: privacy_data_map
+name: Privacy Data Map (live medal updates)
+vendor: Privacy Data Map project (privacydatamap.org)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: privacydatamap.org Privacy notice
+  url: https://privacydatamap.org/privacy/
+  version: Last updated 21 December 2026
+controllers:
+- name: Oliver Bell (maintainer of Privacy Data Map)
+  country: GB
+  role: controller
+  source: https://privacydatamap.org/privacy/
+- name: Cloudflare
+  country: US
+  role: processor (hosting)
+  source: https://privacydatamap.org/privacy/
+categories: []
+stated_data:
+  statement: Only if you turn on live medal updates, Home Assistant asks privacydatamap.org for one file of medal
+    levels once a day. The request carries no identifier, no version and nothing about your home or integrations.
+  source: https://privacydatamap.org/privacy/#live-medals
+recipients:
+  statement: Cloudflare hosts the site as processor. Nobody else receives it.
+  source: https://privacydatamap.org/privacy/
+regions:
+  statement: Cloudflare's network; processing may be in the UK, the EU or the US under Cloudflare's data processing
+    terms.
+  source: https://privacydatamap.org/privacy/
+retention:
+- data: Live medal download requests
+  period: Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file.
+  source: https://privacydatamap.org/privacy/#live-medals
+user_controls:
+- statement: Off by default; turn live medal updates off in the integration's options and the requests stop.
+  source: https://privacydatamap.org/privacy/#live-medals
+notes:
+- This is the only network call Privacy Data Map can make, and only when you turn it on.
+- The downloaded file is signed; the integration ignores anything not signed by the project and can only change
+  medal levels.

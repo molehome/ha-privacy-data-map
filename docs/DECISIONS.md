@@ -4,6 +4,16 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | **Opt-in live medal updates**, amending "no network calls": off by default; when on, one daily `GET /api/live-medals` at a random minute, no identifier, version, query string or cookie, fixed User-Agent | Maintainer agreed, on condition that every doc and the options screen say plainly it is the only network call and only if you want it |
+| 2026-12-21 | Live medals are signed with Ed25519; the private key was generated inside Cloudflare and exists only as a non-exportable Worker `secret_key`; the public key ships in `const.py` | A compromised or spoofed site can't change what installs show, and the key never passed through anyone's machine |
+| 2026-12-21 | Live medals can change medal levels only, in memory; entries still change only in releases; a file older than 45 days is ignored | Remote data can change a badge, never what the map says about data flows |
+| 2026-12-21 | While live medals are on, Privacy Data Map lists itself as a cloud flow, with its own knowledge-base entry (`privacy_data_map`) | It must not hide from its own map; turning it on raises the usual new-flow repair |
+| 2026-12-21 | `iot_class` stays `calculated` | It describes the default behaviour; the opt-in call is documented and shown in the panel instead |
+| 2026-12-21 | Worker invocation (per-request) logs switched off; only the Worker's own warnings, which never contain addresses, are kept | No log of visitors' or installs' IP addresses builds up anywhere we control |
+| 2026-12-21 | Requests: Turnstile only, no email, no account, **no free text**; only domains from Home Assistant's own lists (`site/data/integrations.json`) | Nothing personal is collected, and nothing arbitrary can reach the public list or a GitHub issue |
+| 2026-12-21 | Request threshold 1: every requested integration gets one `kb-request` issue, updated with its count and closed when the entry is published; at most 15 new issues per hourly run | Maintainer's choice; the domain allow-list and per-network counting stop it being used to spam issues |
+| 2026-12-21 | One counted request per network block per integration, fingerprint kept 30 days; max 10 requests per network per hour | Same approach as reviews: no cookies or browser fingerprinting |
+| 2026-12-21 | First release is v0.1.0 and includes everything built on 21 December (live medals, requests, panel screenshots, knowledge-base batch 3) | Maintainer's choice: one release with everything |
 | 2026-12-20 | Minimum Home Assistant version 2026.10 | Config flows and websocket schemas moved from voluptuous to probatio; supporting older releases would need two code paths |
 | 2026-12-20 | The first scan is the baseline; only later additions raise an alert | Alerting on everything at install would be noise |
 | 2026-12-20 | Only flow keys (domains, assistant ids, backup agent ids) are stored; the report lives in memory | Keeps the promise of storing no personal data |

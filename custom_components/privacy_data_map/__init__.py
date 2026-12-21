@@ -7,8 +7,9 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.start import async_at_started
 
-from .const import DOMAIN, ISSUE_NEW_FLOWS, SERVICE_RESCAN
+from .const import CONF_LIVE_MEDALS, DOMAIN, ISSUE_NEW_FLOWS, SERVICE_RESCAN
 from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
+from .live_medals import LiveMedals
 from .panel import async_register_panel, async_unregister_panel
 from .websocket import async_register_websocket
 
@@ -29,11 +30,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
 
     hass.services.async_register(DOMAIN, SERVICE_RESCAN, _rescan)
 
+    if entry.options.get(CONF_LIVE_MEDALS, False):
+        # Off by default. Only when the user has turned it on: a daily signed
+        # download of medal levels, the integration's one network call.
+        coordinator.live_medals = LiveMedals(
+            hass, lambda: hass.async_create_task(coordinator.async_request_refresh())
+        )
+        entry.async_on_unload(coordinator.live_medals.async_stop)
+
     async def _first_scan(_hass: HomeAssistant) -> None:
         # Runs once Home Assistant has started, so the first scan (the
         # baseline) sees every integration, not just those loaded so far.
         await coordinator.async_refresh()
         coordinator.async_start_listeners()
+        if coordinator.live_medals is not None:
+            coordinator.live_medals.async_start()
 
     entry.async_on_unload(async_at_started(hass, _first_scan))
 

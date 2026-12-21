@@ -3,7 +3,8 @@ name: Refresh medals
 # Every two weeks, copy review medals from privacydatamap.org into the integration's
 # bundled knowledge base, but only when an entry's medal level has changed. More
 # reviews of an entry that keep the same medal don't create an update.
-# The integration itself never contacts the site.
+# Out of the box the integration never contacts the site; users who turn on
+# live medal updates (off by default) also get changes within a day.
 on:
   schedule:
     - cron: "41 5 * * 1" # Mondays; the job only proceeds in even ISO weeks

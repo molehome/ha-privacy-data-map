@@ -47,4 +47,5 @@ async def async_get_config_entry_diagnostics(
         "companion_devices": len(report.companion_devices),
         "recorder_keep_days": report.recorder_keep_days,
         "pending_flows": len(coordinator.baseline["pending"]),
+        "live_medals": report.live_medals,
     }

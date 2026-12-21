@@ -1,6 +1,8 @@
 <h1>Privacy notice</h1>
-<p class="lede">This site lets people review the knowledge base. Here is exactly what it collects, why, and for how long.
-The short version: we use your email address to send one confirmation link, then we discard it.</p>
+<p class="lede">This site lets people review the knowledge base, request new entries, and, if they choose, keep the
+medals in Home Assistant up to date. Here is exactly what it collects, why, and for how long.
+The short version: we use your email address to send one confirmation link, then we discard it. Requests and medal
+downloads collect nothing that identifies you.</p>
 
 <h2>Who we are</h2>
 <p>privacydatamap.org is run by Oliver Bell, who maintains the open-source
@@ -12,7 +14,7 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
   <li>No cookies, no analytics, no advertising, and no tracking of any kind.</li>
   <li>Fonts are served from this site, so your browser doesn't contact any font service.</li>
   <li>Our hosting provider, Cloudflare, processes your IP address to deliver pages and protect the site from attacks.
-  We don't receive or keep a log of it for browsing.</li>
+  We don't receive or keep a log of it: automatic request logging is switched off for this site.</li>
 </ul>
 
 <h2>Reviewing an entry</h2>
@@ -64,12 +66,44 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
 send you anything except the one confirmation email you asked for.</p>
 <p>If you review on GitHub instead, your GitHub username is shown on the review, as it is for anything you post there.</p>
 
+<h2 id="requests">Requesting an integration</h2>
+<table class="data-table">
+  <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>The integration you asked for, and how many have asked</td>
+      <td>To decide what to add next. Published on the request page and in a public GitHub issue per integration.</td>
+      <td>Until the integration is added, then the count is no longer shown.</td>
+    </tr>
+    <tr>
+      <td>A fingerprint of your network block (as above)</td>
+      <td>So each household or office counts once per integration, and to slow down floods of requests. Only the
+      one-way, keyed fingerprint is kept, never the address.</td>
+      <td>30 days, then deleted.</td>
+    </tr>
+    <tr>
+      <td>Bot check (Cloudflare Turnstile)</td>
+      <td>As for reviews.</td>
+      <td>As for reviews.</td>
+    </tr>
+  </tbody>
+</table>
+<p>No email address, no account and no free text. You can only pick an integration from Home Assistant's own lists.</p>
+
+<h2 id="live-medals">Live medal updates from Home Assistant</h2>
+<p>Privacy Data Map makes no network calls unless you turn on <strong>live medal updates</strong> in its options.
+That setting is off by default, and it is the only network call the integration can make.</p>
+<p>If you turn it on, your Home Assistant asks this site for one file of medal levels once a day. The request carries
+no identifier, no version and nothing about your home or the integrations you use; everyone downloads the same file.
+As with any web request, Cloudflare processes your IP address to deliver it. <strong>We don't log these requests</strong>
+and we keep nothing about them. Turn the setting off and the requests stop.</p>
+
 <h2>Legal basis</h2>
 <p>Under UK and EU data protection law, we rely on legitimate interests: keeping a public, accurate knowledge base and
 protecting it from abuse. The data involved is minimal and you choose to send it.</p>
 
 <h2>Who processes it</h2>
-<p>Cloudflare hosts the site, stores reviews and sends the confirmation email, acting as our processor. Data may be
+<p>Cloudflare hosts the site, stores reviews and requests, and sends the confirmation email, acting as our processor. Data may be
 processed in the UK, the EU or the US under Cloudflare's data processing terms. Nobody else receives it.</p>
 
 <h2>Your rights</h2>
@@ -79,4 +113,4 @@ tell us the entry you reviewed and the address you used. We'll recompute the fin
 also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 20 December 2026.</p>
+<p>We'll update this page if anything changes. Last updated 21 December 2026.</p>

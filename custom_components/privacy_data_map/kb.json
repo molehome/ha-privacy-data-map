@@ -1336,6 +1336,66 @@
    },
    "vendor": "Somfy"
   },
+  "privacy_data_map": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "Oliver Bell (maintainer of Privacy Data Map)",
+     "role": "controller",
+     "source": "https://privacydatamap.org/privacy/"
+    },
+    {
+     "country": "US",
+     "name": "Cloudflare",
+     "role": "processor (hosting)",
+     "source": "https://privacydatamap.org/privacy/"
+    }
+   ],
+   "domain": "privacy_data_map",
+   "last_checked": "2026-12-21",
+   "name": "Privacy Data Map (live medal updates)",
+   "notes": [
+    "This is the only network call Privacy Data Map can make, and only when you turn it on.",
+    "The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels."
+   ],
+   "policies": [
+    {
+     "title": "privacydatamap.org Privacy notice",
+     "url": "https://privacydatamap.org/privacy/",
+     "version": "Last updated 21 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://privacydatamap.org/privacy/",
+    "statement": "Cloudflare hosts the site as processor. Nobody else receives it."
+   },
+   "regions": {
+    "source": "https://privacydatamap.org/privacy/",
+    "statement": "Cloudflare's network; processing may be in the UK, the EU or the US under Cloudflare's data processing terms."
+   },
+   "retention": [
+    {
+     "data": "Live medal download requests",
+     "period": "Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file.",
+     "source": "https://privacydatamap.org/privacy/#live-medals"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://privacydatamap.org/privacy/#live-medals",
+    "statement": "Only if you turn on live medal updates, Home Assistant asks privacydatamap.org for one file of medal levels once a day. The request carries no identifier, no version and nothing about your home or integrations."
+   },
+   "status": "draft",
+   "user_controls": [
+    {
+     "source": "https://privacydatamap.org/privacy/#live-medals",
+     "statement": "Off by default; turn live medal updates off in the integration's options and the requests stop."
+    }
+   ],
+   "vendor": "Privacy Data Map project (privacydatamap.org)"
+  },
   "radio_browser": {
    "categories": [
     "media"

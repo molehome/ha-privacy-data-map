@@ -23,3 +23,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS reviews_ref ON reviews (ref) WHERE ref IS NOT 
 CREATE INDEX IF NOT EXISTS reviews_net ON reviews (domain, entry_hash, net_hash);
 CREATE INDEX IF NOT EXISTS reviews_reviewer_time ON reviews (reviewer_hash, created_at);
 CREATE INDEX IF NOT EXISTS reviews_time ON reviews (created_at);
+
+-- Requests to add an integration. No personal data: a domain and counts.
+CREATE TABLE IF NOT EXISTS requests (
+  domain    TEXT PRIMARY KEY,               -- integration domain, from site/data/integrations.json
+  count     INTEGER NOT NULL DEFAULT 0,     -- networks that asked
+  first_at  INTEGER NOT NULL,
+  last_at   INTEGER NOT NULL
+);
+-- One counted request per network per domain; rows deleted after 30 days.
+CREATE TABLE IF NOT EXISTS request_log (
+  domain     TEXT NOT NULL,
+  net_hash   TEXT,                          -- HMAC of the network block (IPv4 /24, IPv6 /48)
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS request_log_net ON request_log (net_hash, created_at);
+CREATE INDEX IF NOT EXISTS request_log_domain ON request_log (domain, net_hash);
+CREATE INDEX IF NOT EXISTS request_log_time ON request_log (created_at);

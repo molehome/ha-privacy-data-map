@@ -17,6 +17,10 @@ const MAX_PER_IP_PER_HOUR = 10;
 const BURST_WINDOW_MS = 10 * 60 * 1000;
 const BURST_LIMIT = 3;
 const POINTS = { email: 1, github: 2 };
+const REQUESTS_PER_NET_PER_HOUR = 10;
+const REQUEST_LOG_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const LIVE_MEDALS_TTL_S = 3600;
+export const DOMAIN_RE = /^[a-z0-9_]{1,64}$/;
 const ANSWERS = new Set(["yes", "no", "missing"]);
 
 const API_HEADERS = {
@@ -149,6 +153,16 @@ async function kb(env, origin) {
     kbCache = await res.json();
   }
   return kbCache;
+}
+
+// Integrations people can ask for (built by scripts/build_integration_list.py).
+let integrationsCache = null;
+async function integrations(env, origin) {
+  if (!integrationsCache) {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/data/integrations.json`));
+    integrationsCache = await res.json();
+  }
+  return integrationsCache;
 }
 
 // ---------------------------------------------------------------- handlers
@@ -484,12 +498,130 @@ async function heldReviews(request, env) {
   return json(200, { held: results });
 }
 
+
+// ---------------------------------------------------------------- integration requests
+// Anyone can ask for an integration to be added. No email, no account, no free text:
+// only a domain from Home Assistant's own lists, so nothing personal is collected and
+// nothing arbitrary reaches the public list or GitHub.
+export function requestDomain(raw) {
+  const domain = String(raw || "").trim().toLowerCase();
+  return DOMAIN_RE.test(domain) ? domain : null;
+}
+
+async function submitRequest(request, env) {
+  const url = new URL(env.SITE_ORIGIN);
+  if (request.headers.get("origin") !== url.origin) return json(403, { error: "Requests can only be sent from privacydatamap.org." });
+  if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send the request as JSON." });
+  const raw = await request.text();
+  if (raw.length > 4096) return json(413, { error: "That request is too long." });
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json(400, { error: "That request couldn't be read." });
+  }
+  const domain = requestDomain(body.domain);
+  const known = domain ? (await integrations(env, url.origin))[domain] : null;
+  if (!known)
+    return json(404, { error: "We don't recognise that integration. Pick it from the list, or ask on GitHub if it's very new." });
+  if ((await kb(env, url.origin))[domain])
+    return json(409, { error: `${known[0]} is already in the knowledge base.`, url: `/kb/${domain}/` });
+
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (!body.turnstile || !(await verifyTurnstile(env, String(body.turnstile), ip)))
+    return json(400, { error: "The bot check didn't pass. Reload the page and try again." });
+
+  const now = Date.now();
+  const prefix = networkPrefix(ip);
+  const netHash = prefix ? await hmac(env.PEPPER, `req:${prefix}`) : null;
+  if (netHash) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM request_log WHERE net_hash = ? AND created_at > ?")
+      .bind(netHash, now - 60 * 60 * 1000).first();
+    if (recent.n >= REQUESTS_PER_NET_PER_HOUR)
+      return json(429, { error: "Too many requests from your network in the last hour. Try again later." });
+    const again = await env.DB.prepare("SELECT 1 FROM request_log WHERE domain = ? AND net_hash = ? AND created_at > ?")
+      .bind(domain, netHash, now - REQUEST_LOG_TTL_MS).first();
+    if (again) {
+      const row = await env.DB.prepare("SELECT count FROM requests WHERE domain = ?").bind(domain).first();
+      return json(200, { status: "already", name: known[0], count: row ? row.count : 1 });
+    }
+  }
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO request_log (domain, net_hash, created_at) VALUES (?, ?, ?)").bind(domain, netHash, now),
+    env.DB.prepare(
+      `INSERT INTO requests (domain, count, first_at, last_at) VALUES (?, 1, ?, ?)
+       ON CONFLICT(domain) DO UPDATE SET count = count + 1, last_at = excluded.last_at`,
+    ).bind(domain, now, now),
+  ]);
+  const row = await env.DB.prepare("SELECT count FROM requests WHERE domain = ?").bind(domain).first();
+  return json(200, { status: "counted", name: known[0], count: row.count });
+}
+
+// Public "Most requested" list. Entries that are now in the knowledge base drop off.
+async function listRequests(env) {
+  const origin = env.SITE_ORIGIN;
+  const [known, entries] = [await integrations(env, origin), await kb(env, origin)];
+  const { results } = await env.DB.prepare(
+    "SELECT domain, count, first_at, last_at FROM requests ORDER BY count DESC, last_at DESC LIMIT 200",
+  ).all();
+  const list = results
+    .filter((r) => !entries[r.domain] && known[r.domain])
+    .map((r) => ({
+      domain: r.domain,
+      name: known[r.domain][0],
+      kind: known[r.domain][2],
+      count: r.count,
+      first: new Date(r.first_at).toISOString().slice(0, 10),
+      last: new Date(r.last_at).toISOString().slice(0, 10),
+    }));
+  return json(200, { generated: new Date().toISOString(), requests: list }, { "cache-control": "public, max-age=60" });
+}
+
+// ---------------------------------------------------------------- live medals
+// For Home Assistant installs that turned on live medal updates (off by default).
+// One file for everyone, signed with Ed25519 (MEDALS_SIGNING_KEY, a non-exportable
+// Worker secret); the integration ships the public key. Served from the edge cache
+// with an ETag so most daily checks are a 304. Nothing about the request is logged.
+const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+export async function signedMedals(levels, key, now = new Date()) {
+  const entries = {};
+  for (const domain of Object.keys(levels).sort()) {
+    if (levels[domain] !== "none") entries[domain] = { medal: levels[domain] };
+  }
+  const etag = `"${(await sha256(JSON.stringify(entries))).slice(0, 32)}"`;
+  const payload = enc.encode(JSON.stringify({ as_of: now.toISOString(), entries }));
+  const sig = await crypto.subtle.sign("Ed25519", key, payload);
+  return { etag, body: JSON.stringify({ v: 1, payload: b64(payload), sig: b64(sig) }) };
+}
+
+async function liveMedals(request, env, ctx) {
+  const cacheKey = new Request(`${env.SITE_ORIGIN}/api/live-medals`);
+  const cache = caches.default;
+  let res = await cache.match(cacheKey);
+  if (!res) {
+    const levels = Object.fromEntries(Object.entries(await medalsData(env)).map(([d, o]) => [d, o.medal]));
+    const { etag, body } = await signedMedals(levels, env.MEDALS_SIGNING_KEY);
+    res = new Response(body, {
+      status: 200,
+      headers: { ...API_HEADERS, "cache-control": `public, max-age=${LIVE_MEDALS_TTL_S}`, etag },
+    });
+    ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  }
+  const etag = res.headers.get("etag");
+  if (etag && request.headers.get("if-none-match") === etag) {
+    return new Response(null, { status: 304, headers: { etag, "cache-control": `public, max-age=${LIVE_MEDALS_TTL_S}` } });
+  }
+  return request.method === "HEAD" ? new Response(null, { status: 200, headers: res.headers }) : res;
+}
+
 async function cleanup(env) {
   const now = Date.now();
   await env.DB.batch([
     env.DB.prepare("DELETE FROM reviews WHERE status = 'pending' AND created_at < ?").bind(now - PENDING_TTL_MS),
     env.DB.prepare("UPDATE reviews SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?").bind(now - IP_TTL_MS),
     env.DB.prepare("UPDATE reviews SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - NET_TTL_MS),
+    env.DB.prepare("DELETE FROM request_log WHERE created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
   ]);
 }
 
@@ -516,6 +648,15 @@ export default {
       if (url.pathname === "/api/medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
         return await medals(request, env);
+      }
+      if (url.pathname === "/api/requests") {
+        if (request.method === "POST") return await submitRequest(request, env);
+        if (request.method === "GET" || request.method === "HEAD") return await listRequests(env);
+        return json(405, { error: "Use GET or POST." }, { allow: "GET, POST" });
+      }
+      if (url.pathname === "/api/live-medals") {
+        if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
+        return await liveMedals(request, env, ctx);
       }
       if (url.pathname === "/review/confirm") {
         return confirmPage(url.searchParams.get("t") || "", env.SITE_ORIGIN);

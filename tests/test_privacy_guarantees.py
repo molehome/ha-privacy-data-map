@@ -21,10 +21,27 @@ FORBIDDEN_JS = re.compile(
 )
 
 
+# The one exception: opt-in live medal updates, off unless the user turns them on.
+NETWORK_MODULE = "live_medals.py"
+
+
 def test_python_makes_no_network_calls() -> None:
-    """No module opens a network connection."""
+    """No module but the opt-in live medal module opens a network connection."""
     for path in COMPONENT.rglob("*.py"):
+        if path.name == NETWORK_MODULE:
+            continue
         assert not FORBIDDEN_PYTHON.search(path.read_text()), path.name
+
+
+def test_live_medal_module_calls_one_fixed_address() -> None:
+    """The opt-in module fetches one constant URL and builds no other."""
+    source = (COMPONENT / NETWORK_MODULE).read_text()
+    assert "session.get(\n                LIVE_MEDALS_URL," in source
+    assert source.count("session.") == 1
+    assert not re.search(r"https?://", source)
+    const = (COMPONENT / "const.py").read_text()
+    urls = re.findall(r"https?://[^\s\"']+", const)
+    assert urls == ["https://privacydatamap.org/api/live-medals"]
 
 
 def test_panel_makes_no_network_calls() -> None:

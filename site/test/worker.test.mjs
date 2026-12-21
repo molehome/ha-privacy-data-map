@@ -1,7 +1,7 @@
 // node --test site/test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyGithubToken, normaliseEmail, medalFor, networkPrefix, HELD_TOKEN } from "../worker/index.js";
+import { verifyGithubToken, normaliseEmail, medalFor, networkPrefix, HELD_TOKEN, requestDomain, signedMedals } from "../worker/index.js";
 
 const enc = new TextEncoder();
 const b64url = (buf) => Buffer.from(buf).toString("base64url");
@@ -92,4 +92,31 @@ test("network prefixes keep only the block, never the address", () => {
   assert.equal(networkPrefix("::1"), "0:0:0::/48");
   assert.equal(networkPrefix(""), null);
   assert.equal(networkPrefix("not.an.ip.x"), null);
+});
+
+test("requests accept only plain integration domains", () => {
+  assert.equal(requestDomain(" LG_ThinQ "), "lg_thinq");
+  assert.equal(requestDomain("tibber"), "tibber");
+  for (const bad of ["", "a b", "<script>", "x".repeat(65), "ring.com", "../etc", null, 42]) {
+    assert.equal(requestDomain(bad), bad === 42 ? "42" : null, String(bad));
+  }
+});
+
+test("live medals are signed, stable and carry medal levels only", async () => {
+  const { privateKey, publicKey } = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+  const levels = { hive: "gold", ring: "none", nest: "disputed" };
+  const a = await signedMedals(levels, privateKey, new Date("2026-12-21T03:00:00Z"));
+  const b = await signedMedals(levels, privateKey, new Date("2026-12-22T03:00:00Z"));
+  assert.equal(a.etag, b.etag, "ETag depends on medals, not the time");
+  const env = JSON.parse(a.body);
+  assert.deepEqual(Object.keys(env).sort(), ["payload", "sig", "v"]);
+  const payload = Buffer.from(env.payload, "base64");
+  assert.ok(await crypto.subtle.verify("Ed25519", publicKey, Buffer.from(env.sig, "base64"), payload));
+  const data = JSON.parse(payload.toString());
+  assert.deepEqual(data.entries, { hive: { medal: "gold" }, nest: { medal: "disputed" } });
+  assert.equal(data.as_of, "2026-12-21T03:00:00.000Z");
+  const tampered = Buffer.from(JSON.stringify({ ...data, entries: { hive: { medal: "bronze" } } }));
+  assert.equal(await crypto.subtle.verify("Ed25519", publicKey, Buffer.from(env.sig, "base64"), tampered), false);
+  const c = await signedMedals({ ...levels, ring: "bronze" }, privateKey);
+  assert.notEqual(a.etag, c.etag);
 });

@@ -84,7 +84,9 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **Email review (1 point):** the reviewer checks every statement, passes Turnstile and clicks a one-time confirmation link. The address is used only to send that email and is never stored; a keyed fingerprint prevents duplicates.
 - **GitHub review (2 points):** an issue from the `kb_review` template. `.github/workflows/kb-review.yml` sends it to the site with a GitHub Actions OIDC token, which the Worker verifies (this repository, `main`, that workflow, `issues` event), so no shared secret exists. Accounts must be 30+ days old.
 - **Medals:** points from reviews of the entry's current version (a content hash): Bronze 1, Silver 2-4, Gold 5+ from at least 3 networks (or with a GitHub review); any unsupported statement makes it Disputed. A second review from the same network, bursts, and reviews sent too fast or without opening sources are held for a person.
-- **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); in the panel the medal pill (or "Needs review") is itself the link to the entry's review page. The integration itself never contacts the site.
+- **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); in the panel the medal pill (or "Needs review") is itself the link to the entry's review page. By default the integration never contacts the site.
+- **Live medal updates (opt-in, off by default):** the integration's only network call. `live_medals.py` fetches `GET /api/live-medals` once a day at a random minute: no identifier, version, query string or cookie, fixed `User-Agent: privacy-data-map`, `If-None-Match` so most checks are a 304. The response is `{v, payload, sig}`; the payload (medal levels and `as_of`) is signed with Ed25519 by the Worker (`MEDALS_SIGNING_KEY`, a non-exportable `secret_key` binding) and verified against the public key in `const.py`. Files older than 45 days or not signed by that key are ignored. Live levels are held in memory and win over the bundled snapshot when at least as new; entries themselves only change in releases. While on, the scanner adds Privacy Data Map itself as a cloud flow (with its own knowledge-base entry, `kb/privacy_data_map.yaml`), so turning it on raises the usual new-flow repair. Worker invocation logs are off, so no log of installs' IP addresses builds up.
+- **Requests:** `/request/` lets anyone ask for an integration (Turnstile, no email, no free text). Only domains in `site/data/integrations.json` (built-in device and service integrations, plus custom integrations with 25+ analytics installs; `scripts/build_integration_list.py`) are accepted. D1 `requests` keeps a count per domain; `request_log` keeps a keyed network-block fingerprint for 30 days so each network counts once. `kb-requests.yml` (hourly) opens one `kb-request` issue per requested domain, keeps its count current and closes it when the entry is published.
 
 ## Architecture
 
@@ -93,12 +95,12 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Manifests via `homeassistant.loader.async_get_integration()`: `iot_class`, `integration_type`, custom or core.
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
-- UI: an admin-only sidebar panel. Setup has a single confirmation step and no options.
+- UI: an admin-only sidebar panel. Setup has a single confirmation step; the only option is live medal updates (off by default).
 - Runs at startup and on registry change events; stores categories and counts only.
 
 ## Design principles
 
-- No network calls; `iot_class: calculated`.
+- No network calls unless the user turns on live medal updates (off by default; the only one); `iot_class: calculated`, which describes the default.
 - Read-only.
 - No new copies of personal data.
 - Facts, not verdicts; no score.

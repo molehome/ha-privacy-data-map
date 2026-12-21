@@ -6,15 +6,21 @@
     "step": {
       "user": {
         "title": "Privacy Data Map",
-        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It makes no network calls and stores only labels and counts. A Privacy panel will appear in the sidebar for administrators."
+        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It stores only labels and counts, and it makes no network calls. The one exception is optional: live medal updates, which stay off unless you turn them on in the integration's options. A Privacy panel will appear in the sidebar for administrators."
       }
     }
   },
   "entity": {
     "sensor": {
-      "cloud_integrations": { "name": "Cloud integrations" },
-      "unknown_integrations": { "name": "Integrations with unknown connection" },
-      "exposed_entities": { "name": "Entities exposed to assistants" }
+      "cloud_integrations": {
+        "name": "Cloud integrations"
+      },
+      "unknown_integrations": {
+        "name": "Integrations with unknown connection"
+      },
+      "exposed_entities": {
+        "name": "Entities exposed to assistants"
+      }
     }
   },
   "issues": {
@@ -34,6 +40,20 @@
     "rescan": {
       "name": "Rescan",
       "description": "Scans your setup again now."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Live medal updates (optional)",
+        "description": "Off by default. Leave this off and Privacy Data Map never connects to the internet: medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from privacydatamap.org. **This is the only network call Privacy Data Map can ever make, and it happens only if you choose it.**\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for privacydatamap.org](https://privacydatamap.org/privacy/)",
+        "data": {
+          "live_medals": "Download review medals daily from privacydatamap.org"
+        },
+        "data_description": {
+          "live_medals": "Off unless you turn it on. The only network call Privacy Data Map can make."
+        }
+      }
     }
   }
 }

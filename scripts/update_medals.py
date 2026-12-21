@@ -1,7 +1,8 @@
 """Refresh kb/medals.json from privacydatamap.org when a medal level has changed.
 
 Run from the repository root:  python scripts/update_medals.py
-The integration never fetches this itself; the snapshot ships inside it.
+The snapshot ships inside the integration. Users who turn on live medal updates
+(off by default) also get medal levels from /api/live-medals within a day.
 """
 
 from __future__ import annotations
