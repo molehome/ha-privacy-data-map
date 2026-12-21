@@ -84,3 +84,31 @@ reviewer counts are not copied, so a 20th review of a Gold entry creates no upda
 
 `node --test site/test/*.test.mjs` covers the OIDC checks (forged, wrong repo, branch, workflow, event, audience,
 expiry), email normalisation and medal thresholds.
+
+## Integration requests
+
+`/request/` lets anyone ask for an integration to be added: Turnstile only, no email, no account, no free text.
+`POST /api/requests` accepts only domains in `data/integrations.json` (built by `scripts/build_integration_list.py`
+from Home Assistant's manifests and public analytics), refuses domains already in the knowledge base, and counts one
+request per network block per domain (D1 `requests` and `request_log`; the fingerprint is deleted after 30 days).
+`GET /api/requests` is the public "Most requested" list. `.github/workflows/kb-requests.yml` runs hourly and keeps
+one `kb-request` issue per requested domain.
+
+## Live medals
+
+`GET /api/live-medals` serves the medal levels for Home Assistant installs that turned on live medal updates (off by
+default). The body is `{"v":1,"payload":<base64 JSON>,"sig":<base64 Ed25519 signature>}`, signed with
+`MEDALS_SIGNING_KEY`, a `secret_key` binding (Ed25519, sign only, not exportable) generated inside Cloudflare. The
+public key is `LIVE_MEDALS_PUBLIC_KEY` in the integration's `const.py`. Responses are cached at the edge for an hour
+with an ETag, so most daily checks are a 304. Rotating the key means a new secret and a release with the new public
+key; installs on the old release fall back to their bundled medals.
+
+## Logs
+
+Worker invocation logs are off (`observability.logs.invocation_logs: false`), so no per-request log, and no log of IP
+addresses, is kept. The Worker's own warnings and errors still are; they never include addresses.
+
+## Screenshots
+
+`src/img/panel-*.webp` are captured by `scripts/screenshots.py` from a throwaway Home Assistant with a demo home, never
+a real one. Re-run it whenever the panel changes.

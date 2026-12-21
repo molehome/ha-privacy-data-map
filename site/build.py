@@ -295,6 +295,56 @@ def hero_svg(entries: dict[str, dict]) -> str:
 </svg>"""
 
 
+# --------------------------------------------------------------------------- screenshots
+SHOTS = {
+    "record": (
+        "The Record of processing in the Privacy panel of a demo home. Summary tiles: 15 integrations, "
+        "9 sending data to a cloud, 6 categories of personal data leaving, 1 active exposure. Below, one row "
+        "per integration, such as Ring: cloud, images of people and occupancy patterns, Ring LLC in the US, "
+        "Needs review, with a link to its policy. Local integrations such as Zigbee say Stays in your home."
+    ),
+    "exposures": (
+        "The Exposures tab: Alexa and Google Assistant through Home Assistant Cloud are off, 8 entities are "
+        "exposed to Assist, a Google Gemini agent can control the home, remote access is off, no off-site "
+        "backups, one phone sending location, and 10 days of history kept locally."
+    ),
+    "categories": (
+        "What leaves, by category: location, images of people, occupancy, energy, home security and media "
+        "each leave through one or two cloud integrations; audio has none, and health data stays local."
+    ),
+}
+
+
+def shot(name: str, width: int, height: int, *, eager: bool = False) -> str:
+    loading = "eager" if eager else "lazy"
+    return (
+        f'<picture><source srcset="/img/panel-{name}-dark.webp" media="(prefers-color-scheme: dark)">'
+        f'<img src="/img/panel-{name}-light.webp" width="{width}" height="{height}" alt="{e(SHOTS[name])}" '
+        f'loading="{loading}" decoding="async"></picture>'
+    )
+
+
+def screenshots_section() -> str:
+    return f"""
+<section class="wrap shots" aria-labelledby="shots-h">
+  <h2 id="shots-h">See it in Home Assistant</h2>
+  <p class="lede">A Privacy page in the sidebar, for administrators. These are from a demo home, not a real one.</p>
+  <figure class="shot shot-main">{shot("record", 1240, 1010)}
+    <figcaption><strong>Record of processing.</strong> Every integration, whether it reaches a cloud, the personal
+    data it handles, and who receives it, with the medal that shows whether people have checked the entry.</figcaption>
+  </figure>
+  <div class="shot-pair">
+    <figure class="shot">{shot("exposures", 1208, 516)}
+      <figcaption><strong>Exposures.</strong> Voice assistants, AI agents, remote access, backups and phones.</figcaption>
+    </figure>
+    <figure class="shot">{shot("categories", 1208, 413)}
+      <figcaption><strong>By category.</strong> Which kinds of personal data leave, and through how many clouds.</figcaption>
+    </figure>
+  </div>
+</section>
+"""
+
+
 # --------------------------------------------------------------------------- pages
 def home(entries: list[dict]) -> str:
     by_domain = {x["domain"]: x for x in entries}
@@ -314,7 +364,7 @@ def home(entries: list[dict]) -> str:
     <figure class="hero-art">{hero_svg(by_domain)}</figure>
   </div>
 </section>
-
+{screenshots_section()}
 <section class="band">
   <div class="wrap two-col">
     <div>
@@ -679,6 +729,7 @@ def main() -> None:
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copytree(SRC / "fonts", DIST / "fonts")
+    shutil.copytree(SRC / "img", DIST / "img")
     for name in ("styles.css", "app.js", "_headers"):
         shutil.copy(SRC / name, DIST / name)
     write("favicon.svg", FAVICON)

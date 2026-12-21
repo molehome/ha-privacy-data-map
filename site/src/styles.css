@@ -206,3 +206,11 @@ p, li, dd { max-width: var(--measure); }
   html { scroll-behavior: auto; }
   .plan .flow { animation: none; }
 }
+
+/* Panel screenshots */
+.shots { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 30px rgba(23, 32, 51, 0.12); background: var(--surface); }
+.shot figcaption { margin-top: 0.75rem; max-width: 46rem; color: var(--ink-2); }
+.shot-main { margin-top: 1.5rem; }
+.shot-pair { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }

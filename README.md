@@ -6,6 +6,13 @@
 
 > **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-record-dark.webp">
+  <img alt="The Privacy panel's Record of processing for a demo home: 15 integrations, 9 sending data to a cloud, one row per integration with the personal data it handles, the company that receives it and a review medal." src="site/src/img/panel-record-light.webp">
+</picture>
+
+_The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._
+
 ## Install
 
 Requires Home Assistant 2026.10 or later.
