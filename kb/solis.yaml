@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: solis
+name: Solis (SolisCloud)
+vendor: Solis (Ginlong)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SolisCloud Privacy Policy (EU and UK users)
+  url: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  version: Updated and effective 29 September 2025
+scope:
+- EU
+- GB
+controllers:
+- name: Ginlong Technologies Co., Ltd., Ningbo
+  country: CN
+  role: controller
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+categories:
+- energy
+stated_data:
+  statement: Account and app data for SolisCloud, plus log data such as device and system version, Android ID, account
+    information, access times and IP address.
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+regions:
+  statement: Not stated in the policy.
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+transfers:
+  statement: Data processed outside the EU/EEA is covered by the policy's section on third-country transfers.
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+training:
+  statement: Not stated in the policy.
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+retention:
+- data: Log files
+  period: Up to 30 days, then deleted or anonymised
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+notes:
+- The policy says it applies to all users in the EU and the United Kingdom, and names representatives there.
+gaps:
+- Which countries hold SolisCloud data and the transfer safeguard used are not set out in the parts we could read.

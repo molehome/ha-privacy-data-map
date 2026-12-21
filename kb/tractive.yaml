@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tractive
+name: Tractive
+vendor: Tractive
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tractive Privacy Policy (PDF)
+  url: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Tractive GmbH
+  country: AT
+  role: controller
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+categories:
+- location
+stated_data:
+  statement: Account and pet details (such as photos and a pet chip ID), the GPS location of your phone, and data
+    from the GPS and activity tracking of your pet under a Tractive subscription.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+recipients:
+  statement: Not stated in the policy.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+regions:
+  statement: Not stated in the policy.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+transfers:
+  statement: Personal data may go to countries outside the EEA under a data processing contract with the EU standard
+    contractual clauses.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+training:
+  statement: Not stated in the policy.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+retention:
+- data: Account data
+  period: As long as needed to provide the Tractive services, or as law requires
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf

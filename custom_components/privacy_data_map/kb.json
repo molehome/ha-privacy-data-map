@@ -552,6 +552,60 @@
    },
    "vendor": "Anthropic"
   },
+  "audiconnect": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "AUDI AG, Ingolstadt",
+     "role": "controller",
+     "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/"
+    }
+   ],
+   "domain": "audiconnect",
+   "last_checked": "2026-12-21",
+   "name": "Audi Connect",
+   "notes": [
+    "The notice sets different retention periods for different myAudi functions."
+   ],
+   "policies": [
+    {
+     "title": "myAudi Privacy Notice (AUDI AG)",
+     "url": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
+    "statement": "Your myAudi account and, once you link your vehicle to it, vehicle data such as vehicle usage, equipment and location data."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
+    "statement": "Data may be shared with processors in third countries, under the conditions the notice describes."
+   },
+   "vendor": "Audi"
+  },
   "august": {
    "categories": [
     "security",
@@ -1374,6 +1428,127 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "ConnectLife (Hisense Group)"
+  },
+  "daikin_onecta": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "BE",
+     "name": "Daikin Europe N.V. and its European subsidiaries",
+     "role": "controller",
+     "source": "https://www.daikin.eu/en_us/data-protection-policy.html"
+    }
+   ],
+   "domain": "daikin_onecta",
+   "last_checked": "2026-12-21",
+   "name": "Daikin Onecta",
+   "notes": [
+    "Onecta is Daikin Europe's app; Daikin's North American apps are run by other Daikin companies under their own policies."
+   ],
+   "policies": [
+    {
+     "title": "Daikin Europe Data Protection Policy",
+     "url": "https://www.daikin.eu/en_us/data-protection-policy.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.daikin.eu/en_us/data-protection-policy.html",
+    "statement": "Data is shared with Daikin Industries Ltd. (DIL) and other Daikin Group companies and business partners outside the EU; AI providers act as processors and may not use your data to train their own models."
+   },
+   "regions": {
+    "source": "https://www.daikin.eu/en_us/data-protection-policy.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as necessary for its purposes, including legal, tax, reporting and dispute needs",
+     "source": "https://www.daikin.eu/en_us/data-protection-policy.html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://www.daikin.eu/en_us/data-protection-policy.html",
+    "statement": "Personal data collected through Daikin Europe's website, forms, and its applications, software and digital tools."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.daikin.eu/en_us/data-protection-policy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.daikin.eu/en_us/data-protection-policy.html",
+    "statement": "Transfers to DIL in Japan rely on the European Commission's adequacy decision; other transfers outside the EEA use the safeguards in the policy."
+   },
+   "vendor": "Daikin Europe"
+  },
+  "decora_wifi": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Leviton Manufacturing Co., Inc., Melville, New York",
+     "role": "controller",
+     "source": "https://leviton.com/company/footer/privacy-policy"
+    }
+   ],
+   "domain": "decora_wifi",
+   "gaps": [
+    "The policy doesn't describe data from its connected devices or the My Leviton app separately."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Leviton Decora Wi-Fi",
+   "policies": [
+    {
+     "title": "Leviton Privacy Policy",
+     "url": "https://leviton.com/company/footer/privacy-policy",
+     "version": "Updated January 2022"
+    }
+   ],
+   "recipients": {
+    "source": "https://leviton.com/company/footer/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://leviton.com/company/footer/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://leviton.com/company/footer/privacy-policy",
+    "statement": "Information you provide, such as name, address, email, phone number and location."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://leviton.com/company/footer/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://leviton.com/company/footer/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://leviton.com/company/footer/privacy-policy",
+     "statement": "Leviton says it will not resell or share this information with outside entities unless law or a court order requires it."
+    }
+   ],
+   "vendor": "Leviton"
   },
   "discord": {
    "categories": [],
@@ -5000,6 +5175,93 @@
    "status": "draft",
    "vendor": "GitHub / Open Home Foundation"
   },
+  "mbapi2020": {
+   "by_region": {
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Mercedes-Benz USA, LLC (MBUSA)",
+       "role": "controller",
+       "source": "https://www.mbusa.com/en/legal-notices/privacy-statement"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Mercedes-Benz USA Privacy Statement",
+       "url": "https://www.mbusa.com/en/legal-notices/privacy-statement",
+       "version": "Last updated 22 May 2025"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "As long as reasonably necessary for the purposes disclosed when it was collected",
+       "source": "https://www.mbusa.com/en/legal-notices/privacy-statement"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.mbusa.com/en/legal-notices/privacy-statement",
+      "statement": "Information you give when using MBUSA's apps and services, including your vehicle identification number for some features, and device permissions such as location and camera access for functions you turn on."
+     }
+    }
+   },
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Mercedes-Benz AG, Stuttgart (provider of Mercedes me connect services)",
+     "role": "controller",
+     "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html"
+    }
+   ],
+   "domain": "mbapi2020",
+   "last_checked": "2026-12-21",
+   "name": "Mercedes-Benz (mbapi2020)",
+   "policies": [
+    {
+     "title": "Mercedes-Benz UK Privacy Policy",
+     "url": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
+     "version": "Last updated 8 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "IP address and internet provider name stored for security",
+     "period": "Deleted after seven days",
+     "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
+    "statement": "Data for vehicle-related Mercedes me connect and Mercedes me assist services, such as log-in, profile, inbox, settings and connected vehicles."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
+    "statement": "Information may be transferred outside the European Economic Area, in particular to the USA and India."
+   },
+   "vendor": "Mercedes-Benz"
+  },
   "meater": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -5672,6 +5934,57 @@
     "statement": "Third-party services may move data to countries outside the EU and EEA; US companies certified under the EU-US Data Privacy Framework are treated as adequately protected."
    },
    "vendor": "Škoda"
+  },
+  "myuplink": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SE",
+     "name": "myUpTech AB (NIBE Group)",
+     "role": "controller",
+     "source": "https://myuplink.com/legal/privacy-policy"
+    }
+   ],
+   "domain": "myuplink",
+   "last_checked": "2026-12-21",
+   "name": "myUplink",
+   "policies": [
+    {
+     "title": "myUplink Privacy Policy",
+     "url": "https://myuplink.com/legal/privacy-policy",
+     "version": "Effective and last updated 25 February 2021"
+    }
+   ],
+   "recipients": {
+    "source": "https://myuplink.com/legal/privacy-policy",
+    "statement": "Data stored in myUplink may be shared with other application suppliers you choose, such as smart home solutions, and with NIBE Group companies."
+   },
+   "regions": {
+    "source": "https://myuplink.com/legal/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://myuplink.com/legal/privacy-policy",
+    "statement": "Personal data processed when you use and access myUplink, for delivering the service, marketing, troubleshooting, optimisation and shopping."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://myuplink.com/legal/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://myuplink.com/legal/privacy-policy",
+    "statement": "Data may be transferred outside the EU or EEA or your country of residence, under standard contractual clauses with the NIBE company concerned."
+   },
+   "vendor": "myUpTech (NIBE Group)"
   },
   "national_grid": {
    "categories": [],
@@ -8019,6 +8332,70 @@
    ],
    "vendor": "Solcast"
   },
+  "solis": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CN",
+     "name": "Ginlong Technologies Co., Ltd., Ningbo",
+     "role": "controller",
+     "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html"
+    }
+   ],
+   "domain": "solis",
+   "gaps": [
+    "Which countries hold SolisCloud data and the transfer safeguard used are not set out in the parts we could read."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Solis (SolisCloud)",
+   "notes": [
+    "The policy says it applies to all users in the EU and the United Kingdom, and names representatives there."
+   ],
+   "policies": [
+    {
+     "title": "SolisCloud Privacy Policy (EU and UK users)",
+     "url": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
+     "version": "Updated and effective 29 September 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Log files",
+     "period": "Up to 30 days, then deleted or anonymised",
+     "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "EU",
+    "GB"
+   ],
+   "stated_data": {
+    "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
+    "statement": "Account and app data for SolisCloud, plus log data such as device and system version, Android ID, account information, access times and IP address."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
+    "statement": "Data processed outside the EU/EEA is covered by the policy's section on third-country transfers."
+   },
+   "vendor": "Solis (Ginlong)"
+  },
   "speedtestdotnet": {
    "categories": [
     "location"
@@ -9110,6 +9487,63 @@
     }
    ],
    "vendor": "Tomorrow.io"
+  },
+  "tractive": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "AT",
+     "name": "Tractive GmbH",
+     "role": "controller",
+     "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf"
+    }
+   ],
+   "domain": "tractive",
+   "last_checked": "2026-12-21",
+   "name": "Tractive",
+   "policies": [
+    {
+     "title": "Tractive Privacy Policy (PDF)",
+     "url": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Account data",
+     "period": "As long as needed to provide the Tractive services, or as law requires",
+     "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
+    "statement": "Account and pet details (such as photos and a pet chip ID), the GPS location of your phone, and data from the GPS and activity tracking of your pet under a Tractive subscription."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
+    "statement": "Personal data may go to countries outside the EEA under a data processing contract with the EU standard contractual clauses."
+   },
+   "vendor": "Tractive"
   },
   "tuya": {
    "categories": [
@@ -10285,6 +10719,122 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "YoSmart"
+  },
+  "zaptec": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NO",
+     "name": "Zaptec Charger AS",
+     "role": "controller",
+     "source": "https://www.zaptec.com/policies/privacy-policy"
+    }
+   ],
+   "domain": "zaptec",
+   "last_checked": "2026-12-21",
+   "name": "Zaptec",
+   "policies": [
+    {
+     "title": "Zaptec Privacy Policy",
+     "url": "https://www.zaptec.com/policies/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.zaptec.com/policies/privacy-policy",
+    "statement": "Zaptec group companies, for services, administration, support, hosting and security, under intra-group arrangements with appropriate safeguards."
+   },
+   "regions": {
+    "source": "https://www.zaptec.com/policies/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.zaptec.com/policies/privacy-policy",
+    "statement": "Charging session data (start and stop times, energy delivered, power levels), charger status and fault codes, firmware information and device identifiers; with Zaptec Sense, also energy-meter readings and installation energy use."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.zaptec.com/policies/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.zaptec.com/policies/privacy-policy",
+    "statement": "Some service providers and partners are outside the EEA, UK or Switzerland, or process data from there."
+   },
+   "vendor": "Zaptec"
+  },
+  "zonneplan_one": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "Zonneplan B.V., Zonneplan Energie Services B.V. and Installatieplan B.V.",
+     "role": "controller",
+     "source": "https://www.zonneplan.nl/privacy"
+    }
+   ],
+   "domain": "zonneplan_one",
+   "last_checked": "2026-12-21",
+   "name": "Zonneplan ONE",
+   "notes": [
+    "Zonneplan serves customers in the Netherlands; its statement is published in Dutch."
+   ],
+   "policies": [
+    {
+     "title": "Zonneplan privacyverklaring (Dutch)",
+     "url": "https://www.zonneplan.nl/privacy",
+     "version": "Last changed 11 October 2022"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.zonneplan.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.zonneplan.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data for a personalised quote",
+     "period": "Up to 5 years",
+     "source": "https://www.zonneplan.nl/privacy"
+    },
+    {
+     "data": "Customer data",
+     "period": "As needed for the contract and as law requires",
+     "source": "https://www.zonneplan.nl/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
+   "stated_data": {
+    "source": "https://www.zonneplan.nl/privacy",
+    "statement": "Energy use and generation, including gas and electricity use read through the smart meter's P4 port and solar output shown in the Zonneplan app."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.zonneplan.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.zonneplan.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Zonneplan"
   }
  },
  "medals": {

@@ -5,9 +5,9 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 159 |
+| Already in the knowledge base | 173 |
 | **Needs you** (approval, sign-in, or no findable policy) | 1 |
-| Cloud, still to write | 37 |
+| Cloud, still to write | 23 |
 | Custom, connection type not declared or not found | 0 |
 | Local or internal: no entry needed (shown from the manifest) | 288 |
 | No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 15 |
@@ -26,42 +26,28 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | Rank | Integration | Domain | Type | Installs |
 | --- | --- | --- | --- | --- |
 | 191 | Pirate Weather | `pirateweather` | custom | 8,691 |
-| 193 | Daikin Onecta | `daikin_onecta` | custom | 8,576 |
 | 236 | Blitzortung | `blitzortung` | custom | 6,545 |
 | 258 | OpenPlantbook | `openplantbook` | custom | 5,413 |
 | 293 | EPEX Spot | `epex_spot` | custom | 4,311 |
 | 343 | Environment Canada | `environment_canada` | built-in | 3,579 |
-| 360 | MercedesME 2020 | `mbapi2020` | custom | 3,316 |
 | 368 | Dwains Dashboard | `dwains_dashboard` | custom | 3,234 |
 | 373 | SMHI | `smhi` | built-in | 3,183 |
 | 379 | AEMET OpenData | `aemet` | built-in | 3,101 |
 | 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 |
 | 386 | FusionSolar | `fusion_solar` | custom | 3,033 |
-| 389 | Tractive | `tractive` | built-in | 3,025 |
-| 390 | MySkoda | `myskoda` | custom | 3,023 |
 | 395 | F1 Sensor | `f1_sensor` | custom | 2,984 |
 | 397 | OpenUV | `openuv` | built-in | 2,959 |
 | 402 | Energi Data Service | `energidataservice` | custom | 2,900 |
 | 405 | Ariston | `ariston` | custom | 2,871 |
 | 406 | EnergyZero | `energyzero` | built-in | 2,864 |
-| 422 | zaptec | `zaptec` | custom | 2,630 |
-| 427 | FordPass | `fordpass` | custom | 2,551 |
 | 434 | Helios Forecast | `helios_forecast` | custom | 2,484 |
 | 438 | Afvalwijzer | `afvalwijzer` | custom | 2,453 |
-| 444 | Zonneplan ONE | `zonneplan_one` | custom | 2,403 |
-| 446 | Stellantis Vehicles | `stellantis_vehicles` | custom | 2,395 |
 | 451 | rtetempo | `rtetempo` | custom | 2,279 |
-| 455 | SleepIQ | `sleepiq` | built-in | 2,229 |
 | 467 | Rheem EcoNet Products | `econet` | built-in | 2,145 |
 | 474 | haier | `haier` | custom | 2,104 |
-| 475 | Electrolux Status | `electrolux_status` | custom | 2,094 |
 | 481 | Epic Games Store | `epic_games_store` | built-in | 2,035 |
 | 492 | Aladdin Connect | `aladdin_connect` | built-in | 1,933 |
 | 493 | MeteoAlarm | `meteoalarm` | built-in | 1,918 |
-| 495 | Solis Inverter | `solis` | custom | 1,908 |
-| 496 | myUplink | `myuplink` | built-in | 1,902 |
-| 497 | Audi Connect | `audiconnect` | custom | 1,901 |
-| 498 | Leviton Decora Wi-Fi | `decora_wifi` | built-in | 1,893 |
 
 ## Connection type unclear
 

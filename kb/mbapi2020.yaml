@@ -1,0 +1,61 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: mbapi2020
+name: Mercedes-Benz (mbapi2020)
+vendor: Mercedes-Benz
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Mercedes-Benz UK Privacy Policy
+  url: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  version: Last updated 8 December 2026
+scope:
+- GB
+controllers:
+- name: Mercedes-Benz AG, Stuttgart (provider of Mercedes me connect services)
+  country: DE
+  role: controller
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+categories:
+- location
+stated_data:
+  statement: Data for vehicle-related Mercedes me connect and Mercedes me assist services, such as log-in, profile,
+    inbox, settings and connected vehicles.
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+transfers:
+  statement: Information may be transferred outside the European Economic Area, in particular to the USA and India.
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+retention:
+- data: IP address and internet provider name stored for security
+  period: Deleted after seven days
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+by_region:
+  US:
+    policies:
+    - title: Mercedes-Benz USA Privacy Statement
+      url: https://www.mbusa.com/en/legal-notices/privacy-statement
+      version: Last updated 22 May 2025
+    controllers:
+    - name: Mercedes-Benz USA, LLC (MBUSA)
+      country: US
+      role: controller
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    stated_data:
+      statement: Information you give when using MBUSA's apps and services, including your vehicle identification
+        number for some features, and device permissions such as location and camera access for functions you turn
+        on.
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    retention:
+    - data: Personal information
+      period: As long as reasonably necessary for the purposes disclosed when it was collected
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement

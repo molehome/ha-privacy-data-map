@@ -1,0 +1,48 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: daikin_onecta
+name: Daikin Onecta
+vendor: Daikin Europe
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Daikin Europe Data Protection Policy
+  url: https://www.daikin.eu/en_us/data-protection-policy.html
+  version: Not dated
+scope:
+- EU
+- GB
+controllers:
+- name: Daikin Europe N.V. and its European subsidiaries
+  country: BE
+  role: controller
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: Personal data collected through Daikin Europe's website, forms, and its applications, software and
+    digital tools.
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+recipients:
+  statement: Data is shared with Daikin Industries Ltd. (DIL) and other Daikin Group companies and business partners
+    outside the EU; AI providers act as processors and may not use your data to train their own models.
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+transfers:
+  statement: Transfers to DIL in Japan rely on the European Commission's adequacy decision; other transfers outside
+    the EEA use the safeguards in the policy.
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+retention:
+- data: Personal data
+  period: Only as long as necessary for its purposes, including legal, tax, reporting and dispute needs
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
+notes:
+- Onecta is Daikin Europe's app; Daikin's North American apps are run by other Daikin companies under their own
+  policies.

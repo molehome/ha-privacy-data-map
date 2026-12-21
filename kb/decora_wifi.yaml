@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: decora_wifi
+name: Leviton Decora Wi-Fi
+vendor: Leviton
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Leviton Privacy Policy
+  url: https://leviton.com/company/footer/privacy-policy
+  version: Updated January 2022
+scope:
+- US
+controllers:
+- name: Leviton Manufacturing Co., Inc., Melville, New York
+  country: US
+  role: controller
+  source: https://leviton.com/company/footer/privacy-policy
+categories:
+- occupancy
+stated_data:
+  statement: Information you provide, such as name, address, email, phone number and location.
+  source: https://leviton.com/company/footer/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://leviton.com/company/footer/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://leviton.com/company/footer/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://leviton.com/company/footer/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://leviton.com/company/footer/privacy-policy
+user_controls:
+- statement: Leviton says it will not resell or share this information with outside entities unless law or a court
+    order requires it.
+  source: https://leviton.com/company/footer/privacy-policy
+gaps:
+- The policy doesn't describe data from its connected devices or the My Leviton app separately.

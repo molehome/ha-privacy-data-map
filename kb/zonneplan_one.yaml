@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: zonneplan_one
+name: Zonneplan ONE
+vendor: Zonneplan
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Zonneplan privacyverklaring (Dutch)
+  url: https://www.zonneplan.nl/privacy
+  version: Last changed 11 October 2022
+scope:
+- EU
+controllers:
+- name: Zonneplan B.V., Zonneplan Energie Services B.V. and Installatieplan B.V.
+  country: NL
+  role: controller
+  source: https://www.zonneplan.nl/privacy
+categories:
+- energy
+stated_data:
+  statement: Energy use and generation, including gas and electricity use read through the smart meter's P4 port
+    and solar output shown in the Zonneplan app.
+  source: https://www.zonneplan.nl/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.zonneplan.nl/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.zonneplan.nl/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.zonneplan.nl/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.zonneplan.nl/privacy
+retention:
+- data: Personal data for a personalised quote
+  period: Up to 5 years
+  source: https://www.zonneplan.nl/privacy
+- data: Customer data
+  period: As needed for the contract and as law requires
+  source: https://www.zonneplan.nl/privacy
+notes:
+- Zonneplan serves customers in the Netherlands; its statement is published in Dutch.

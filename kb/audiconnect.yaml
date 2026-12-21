@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: audiconnect
+name: Audi Connect
+vendor: Audi
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: myAudi Privacy Notice (AUDI AG)
+  url: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  version: Not dated
+scope:
+- EU
+- GB
+controllers:
+- name: AUDI AG, Ingolstadt
+  country: DE
+  role: controller
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+categories:
+- location
+stated_data:
+  statement: Your myAudi account and, once you link your vehicle to it, vehicle data such as vehicle usage, equipment
+    and location data.
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+transfers:
+  statement: Data may be shared with processors in third countries, under the conditions the notice describes.
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+notes:
+- The notice sets different retention periods for different myAudi functions.
