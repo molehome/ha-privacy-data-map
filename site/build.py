@@ -934,7 +934,14 @@ def main() -> None:
     DIST.mkdir(parents=True)
     shutil.copytree(SRC / "fonts", DIST / "fonts")
     shutil.copytree(SRC / "img", DIST / "img")
-    for name in ("styles.css", "app.js", "_headers", "_redirects", "favicon.ico", "apple-touch-icon.png"):
+    for name in (
+        "styles.css",
+        "app.js",
+        "_headers",
+        "_redirects",
+        "favicon.ico",
+        "apple-touch-icon.png",
+    ):
         shutil.copy(SRC / name, DIST / name)
     write("favicon.svg", FAVICON)
     write(
