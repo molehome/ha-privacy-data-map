@@ -1,0 +1,36 @@
+{
+ "domain": "cloudflare",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pycfdns": "3.0.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.cloudflare.com",
+   "template": false,
+   "url": "https://api.cloudflare.com/client/v4{endpoint}",
+   "source": "library",
+   "package": "pycfdns",
+   "version": "3.0.0",
+   "file": "pycfdns/client.py",
+   "line": 87,
+   "comment": false
+  },
+  {
+   "host": "developers.cloudflare.com",
+   "template": false,
+   "url": "https://developers.cloudflare.com/api/operations/zones-get",
+   "source": "library",
+   "package": "pycfdns",
+   "version": "3.0.0",
+   "file": "pycfdns/client.py",
+   "line": 96,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

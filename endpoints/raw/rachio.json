@@ -1,0 +1,157 @@
+{
+ "domain": "rachio",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "RachioPy": "1.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.rach.io",
+   "template": false,
+   "url": "https://api.rach.io/1/public",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/rachioobject.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "app.rach.io",
+   "template": false,
+   "url": "https://app.rach.io/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "rachio/config_flow.py",
+   "line": 98,
+   "comment": false
+  },
+  {
+   "host": "app.rach.io",
+   "template": false,
+   "url": "https://app.rach.io",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "rachio/entity.py",
+   "line": 55,
+   "comment": false
+  },
+  {
+   "host": "cloud-rest.rach.io",
+   "template": false,
+   "url": "https://cloud-rest.rach.io",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/rachioobject.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/publicdeviceid",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/device.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/publicflexscheduleruleid",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/flexschedulerule.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/publicnotificationwebhook_event_type",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/notification.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/publicpersoninfo",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/person.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/programservice_listprograms",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/program.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/scheduleruleskip",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/schedulerule.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/summaryservice_getvalvedayviews",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/summary.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/valveservice_getbasestation",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/valve.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "rachio.readme.io",
+   "template": false,
+   "url": "https://rachio.readme.io/docs/zonestart",
+   "source": "library",
+   "package": "RachioPy",
+   "version": "1.1.0",
+   "file": "rachiopy/zone.py",
+   "line": 15,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,25 @@
+{
+ "domain": "decora_wifi",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "decora-wifi": "1.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "my.leviton.com",
+   "template": false,
+   "url": "https://my.leviton.com/api",
+   "source": "library",
+   "package": "decora-wifi",
+   "version": "1.4",
+   "file": "decora_wifi/__init__.py",
+   "line": 19,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

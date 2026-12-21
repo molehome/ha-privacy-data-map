@@ -1,0 +1,82 @@
+{
+ "domain": "easee",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "nordicopen/easee_hass": "293856d6b92bdf58a1af3e554d8e1c15bb389348"
+  },
+  "libraries": {
+   "pyeasee": "0.8.23"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.easee.com",
+   "template": false,
+   "url": "https://api.easee.com",
+   "source": "library",
+   "package": "pyeasee",
+   "version": "0.8.23",
+   "file": "pyeasee/easee.py",
+   "line": 114,
+   "comment": false
+  },
+  {
+   "host": "easee.cloud",
+   "template": false,
+   "url": "https://easee.cloud/mypage/products/{self.data.product.id}",
+   "source": "custom",
+   "package": "nordicopen/easee_hass",
+   "version": "293856d6b92b",
+   "file": "custom_components/easee/binary_sensor.py",
+   "line": 55,
+   "comment": false
+  },
+  {
+   "host": "easee.cloud",
+   "template": false,
+   "url": "https://easee.cloud/sites/{self.data.site.id}",
+   "source": "custom",
+   "package": "nordicopen/easee_hass",
+   "version": "293856d6b92b",
+   "file": "custom_components/easee/entity.py",
+   "line": 145,
+   "comment": false
+  },
+  {
+   "host": "easee.cloud",
+   "template": false,
+   "url": "https://easee.cloud/mypage/products/{self.data.product.id}",
+   "source": "custom",
+   "package": "nordicopen/easee_hass",
+   "version": "293856d6b92b",
+   "file": "custom_components/easee/sensor.py",
+   "line": 80,
+   "comment": false
+  },
+  {
+   "host": "easee.cloud",
+   "template": false,
+   "url": "https://easee.cloud/mypage/products/{self.data.product.id}",
+   "source": "custom",
+   "package": "nordicopen/easee_hass",
+   "version": "293856d6b92b",
+   "file": "custom_components/easee/switch.py",
+   "line": 83,
+   "comment": false
+  },
+  {
+   "host": "streams.easee.com",
+   "template": false,
+   "url": "https://streams.easee.com/hubs/chargers",
+   "source": "library",
+   "package": "pyeasee",
+   "version": "0.8.23",
+   "file": "pyeasee/easee.py",
+   "line": 115,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

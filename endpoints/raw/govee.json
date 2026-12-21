@@ -1,0 +1,142 @@
+{
+ "domain": "govee",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "lasswellt/govee-homeassistant": "1bc6e2faf31da8b8fc8edb40083ee9e881a82919",
+   "LaggAt/hacs-govee": "db78568b14bf6d2eeeb8aa9df5cab56fc9c4c1a7"
+  },
+  "libraries": {
+   "aiohttp-retry": "2.9.1",
+   "aiomqtt": "2.5.1",
+   "bleak-retry-connector": "4.7.1",
+   "govee-api-laggat": "0.2.2",
+   "dacite": "1.8.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "app2.govee.com",
+   "template": false,
+   "url": "https://app2.govee.com/account/rest/account/v2/login",
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/api/auth.py",
+   "line": 213,
+   "comment": false
+  },
+  {
+   "host": "aqm3wd1qlc3dy-ats.iot.us-east-1.amazonaws.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/api/auth.py",
+   "line": 1840,
+   "comment": false
+  },
+  {
+   "host": "developer-api.govee.com",
+   "template": false,
+   "url": "https://developer-api.govee.com",
+   "source": "library",
+   "package": "govee-api-laggat",
+   "version": "0.2.2",
+   "file": "govee_api_laggat/api.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "developer.govee.com",
+   "template": false,
+   "url": "https://developer.govee.com/reference/subscribe-device-event",
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/api/openapi_events.py",
+   "line": 4,
+   "comment": true
+  },
+  {
+   "host": "developer.govee.com",
+   "template": false,
+   "url": "https://developer.govee.com/",
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/config_flow.py",
+   "line": 249,
+   "comment": false
+  },
+  {
+   "host": "devices.capabilities.online",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/models/state.py",
+   "line": 440,
+   "comment": false
+  },
+  {
+   "host": "esphome.io",
+   "template": false,
+   "url": "https://esphome.io/projects/?type=bluetooth",
+   "source": "library",
+   "package": "bleak-retry-connector",
+   "version": "4.7.1",
+   "file": "bleak_retry_connector/__init__.py",
+   "line": 183,
+   "comment": false
+  },
+  {
+   "host": "git.io",
+   "template": false,
+   "url": "https://git.io/Jt5Yc",
+   "source": "library",
+   "package": "aiomqtt",
+   "version": "2.5.1",
+   "file": "aiomqtt/client.py",
+   "line": 778,
+   "comment": true
+  },
+  {
+   "host": "mqtt.openapi.govee.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/api/openapi_events.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "openapi.api.govee.com",
+   "template": false,
+   "url": "https://openapi.api.govee.com/router/api/v1",
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/api/client.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "www.amazontrust.com",
+   "template": false,
+   "url": "https://www.amazontrust.com/repository/AmazonRootCA1.pem",
+   "source": "custom",
+   "package": "lasswellt/govee-homeassistant",
+   "version": "1bc6e2faf31d",
+   "file": "custom_components/govee/api/mqtt.py",
+   "line": 120,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

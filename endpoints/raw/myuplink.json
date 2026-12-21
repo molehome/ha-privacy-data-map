@@ -1,0 +1,36 @@
+{
+ "domain": "myuplink",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "myuplink": "0.8.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.myuplink.com",
+   "template": false,
+   "url": "https://api.myuplink.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "myuplink/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "dev.myuplink.com",
+   "template": false,
+   "url": "https://dev.myuplink.com/apps",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "myuplink/application_credentials.py",
+   "line": 21,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

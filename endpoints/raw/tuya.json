@@ -1,0 +1,257 @@
+{
+ "domain": "tuya",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "tuya-device-handlers": "2026.12.2",
+   "tuya-device-sharing-sdk": "0.2.15"
+  }
+ },
+ "hits": [
+  {
+   "host": "apigw.iotbing.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tuya-device-sharing-sdk",
+   "version": "0.2.15",
+   "file": "tuya_sharing/user.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/standarddescription?id=K9i5ql6waswzq",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tuya/const.py",
+   "line": 83,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/standarddescription?id=K9i5ql6waswzq",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tuya/switch.py",
+   "line": 68,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorycl?id=Kaiuz1hnpo7df",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/cl/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/category-clkg?id=Kaiuz0gitil39",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/clkg/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorycs?id=Kaiuz1vcz4dha",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/cs/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorycwwsq?id=Kaiuz2b6vydld",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/cwwsq/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorykgczpc?id=Kaiuz08zj1l4y",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/cz/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorydj?id=Kaiuyz7c30r7r",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/dj/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorycz?id=Kaiuz1hnpo7df",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/fs/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categoryhwsb?id=Kaiuz08zj1l4y",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/hwsb/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categoryjsq?id=Kaiuz1smr440b",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/jsq/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorykt?id=Kaiuz0z71ov2n",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/kt/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/s?id=K9gf48hm02l8m",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/mcs/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorykgczpc?id=Kaiuz08zj1l4y",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/pc/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/hot-water-heater?id=Kabt8rmu7sg90",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/rs/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/fsd?id=K9gf487ck1tlo",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/sd/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorysp?id=Kaiuz35leyo12",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/sp/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/f?id=K9gf45ld5l0t9",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/wk/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/categorywsdcg?id=Kaiuz3hinij34",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/wsdcg/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/smart-meter?id=Kaiuz4gv6ack7",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/zndb/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "www.absina.com",
+   "template": false,
+   "url": "https://www.absina.com/products/mobile-wallbox-cee-11kw",
+   "source": "library",
+   "package": "tuya-device-handlers",
+   "version": "2026.12.2",
+   "file": "tuya_device_handlers/devices/qccdz/qccdz_tj9l3ghsjnbdjom6.py",
+   "line": 4,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

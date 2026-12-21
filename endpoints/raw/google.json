@@ -1,0 +1,335 @@
+{
+ "domain": "google",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "gcal-sync": "9.2.2",
+   "oauth2client": "4.1.3",
+   "ical": "14.3.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.google.com",
+   "template": false,
+   "url": "https://accounts.google.com/o/oauth2/v2/auth",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/__init__.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "cloud.google.com",
+   "template": false,
+   "url": "https://cloud.google.com/compute/docs/metadata",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/_metadata.py",
+   "line": 17,
+   "comment": true
+  },
+  {
+   "host": "cloud.google.com",
+   "template": false,
+   "url": "https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#createdefaultserviceaccount",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/gce.py",
+   "line": 63,
+   "comment": true
+  },
+  {
+   "host": "code.google.com",
+   "template": false,
+   "url": "https://code.google.com/apis/console",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/tools.py",
+   "line": 46,
+   "comment": true
+  },
+  {
+   "host": "console.cloud.google.com",
+   "template": false,
+   "url": "https://console.cloud.google.com/apis/credentials/consent",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google/application_credentials.py",
+   "line": 30,
+   "comment": false
+  },
+  {
+   "host": "console.cloud.google.com",
+   "template": false,
+   "url": "https://console.cloud.google.com/apis/library/calendar-json.googleapis.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google/config_flow.py",
+   "line": 217,
+   "comment": false
+  },
+  {
+   "host": "console.developers.google.com",
+   "template": false,
+   "url": "https://console.developers.google.com/project/_/apiui/credential",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/django_util/__init__.py",
+   "line": 39,
+   "comment": true
+  },
+  {
+   "host": "console.developers.google.com",
+   "template": false,
+   "url": "https://console.developers.google.com/project/_/\\",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/flask_util.py",
+   "line": 27,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/calendar/api/v3/reference",
+   "source": "library",
+   "package": "gcal-sync",
+   "version": "9.2.2",
+   "file": "gcal_sync/api.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/workspace/guides/auth-overview",
+   "source": "library",
+   "package": "gcal-sync",
+   "version": "9.2.2",
+   "file": "gcal_sync/auth.py",
+   "line": 25,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/calendar/api/guides/sync",
+   "source": "library",
+   "package": "gcal-sync",
+   "version": "9.2.2",
+   "file": "gcal_sync/sync.py",
+   "line": 4,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/identity/protocols/oauth2/limited-input-device",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google/config_flow.py",
+   "line": 53,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/accounts/docs/",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/client.py",
+   "line": 89,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/api-client-library/",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/clientsecrets.py",
+   "line": 80,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/identity/sign-in/web/incremental-auth",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/django_util/__init__.py",
+   "line": 152,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/identity/protocols/OpenIDConnect?hl=en",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/flask_util.py",
+   "line": 83,
+   "comment": true
+  },
+  {
+   "host": "developers.googleblog.com",
+   "template": false,
+   "url": "https://developers.googleblog.com/2022/02/making-oauth-flows-safer.html",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google/config_flow.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "docs.djangoproject.com",
+   "template": false,
+   "url": "https://docs.djangoproject.com/en/1.8/ref/applications/",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/django_util/apps.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "oauth.net",
+   "template": false,
+   "url": "http://oauth.net/grant_type/device/1.0",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/client.py",
+   "line": 2037,
+   "comment": false
+  },
+  {
+   "host": "oauth2.googleapis.com",
+   "template": false,
+   "url": "https://oauth2.googleapis.com/device/code",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/__init__.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "pydantic-docs.helpmanual.io",
+   "template": false,
+   "url": "https://pydantic-docs.helpmanual.io/",
+   "source": "library",
+   "package": "gcal-sync",
+   "version": "9.2.2",
+   "file": "gcal_sync/api.py",
+   "line": 12,
+   "comment": true
+  },
+  {
+   "host": "pydantic-docs.helpmanual.io",
+   "template": false,
+   "url": "https://pydantic-docs.helpmanual.io/",
+   "source": "library",
+   "package": "gcal-sync",
+   "version": "9.2.2",
+   "file": "gcal_sync/model.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "self-issued.info",
+   "template": false,
+   "url": "http://self-issued.info/docs/draft-jones-json-web-token.html.",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/crypt.py",
+   "line": 77,
+   "comment": true
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/calendar/v3",
+   "source": "library",
+   "package": "gcal-sync",
+   "version": "9.2.2",
+   "file": "gcal_sync/auth.py",
+   "line": 53,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/calendar.readonly",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google/const.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/oauth2/v1/certs",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/client.py",
+   "line": 58,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/plus",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/appengine.py",
+   "line": 481,
+   "comment": true
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/calendar",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/django_util/__init__.py",
+   "line": 85,
+   "comment": true
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/drive",
+   "source": "library",
+   "package": "oauth2client",
+   "version": "4.1.3",
+   "file": "oauth2client/contrib/flask_util.py",
+   "line": 137,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

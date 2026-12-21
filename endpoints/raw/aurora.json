@@ -1,0 +1,25 @@
+{
+ "domain": "aurora",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "auroranoaa": "0.0.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "services.swpc.noaa.gov",
+   "template": false,
+   "url": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
+   "source": "library",
+   "package": "auroranoaa",
+   "version": "0.0.5",
+   "file": "auroranoaa-0.0.5/auroranoaa/__init__.py",
+   "line": 11,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

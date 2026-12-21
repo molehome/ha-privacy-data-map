@@ -1,0 +1,58 @@
+{
+ "domain": "tibber",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyTibber": "0.39.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.tibber.com",
+   "template": false,
+   "url": "https://api.tibber.com/v1-beta/gql",
+   "source": "library",
+   "package": "pyTibber",
+   "version": "0.39.1",
+   "file": "tibber/const.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "data-api.tibber.com",
+   "template": false,
+   "url": "https://data-api.tibber.com",
+   "source": "library",
+   "package": "pyTibber",
+   "version": "0.39.1",
+   "file": "tibber/const.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "thewall.tibber.com",
+   "template": false,
+   "url": "https://thewall.tibber.com/connect/authorize",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tibber/application_credentials.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "thewall.tibber.com",
+   "template": false,
+   "url": "https://thewall.tibber.com/connect/userinfo",
+   "source": "library",
+   "package": "pyTibber",
+   "version": "0.39.1",
+   "file": "tibber/const.py",
+   "line": 10,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,115 @@
+{
+ "domain": "panasonic_cc",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "sockless-coding/panasonic_cc": "7604c1304da481a69b701263bb294c0c5f1c6ba3"
+  },
+  "libraries": {
+   "aio-panasonic-comfort-cloud": "2026.11.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "accsmart.panasonic.com",
+   "template": false,
+   "url": "https://accsmart.panasonic.com",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/constants.py",
+   "line": 336,
+   "comment": false
+  },
+  {
+   "host": "api.github.com",
+   "template": false,
+   "url": "https://api.github.com/gists/e886d56531dbcde08aa11c096ab0a219",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/ccappversion.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "aquarea-smart.panasonic.com",
+   "template": false,
+   "url": "https://aquarea-smart.panasonic.com/",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/panasonicrequestheader.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "auth0.com",
+   "template": false,
+   "url": "http://auth0.com/oauth/grant-type/mfa-otp",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/panasonicauthentication.py",
+   "line": 200,
+   "comment": false
+  },
+  {
+   "host": "authglb.digital.panasonic.com",
+   "template": false,
+   "url": "https://authglb.digital.panasonic.com",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/constants.py",
+   "line": 335,
+   "comment": false
+  },
+  {
+   "host": "authglb.digital.panasonic.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/panasonicauthentication.py",
+   "line": 86,
+   "comment": false
+  },
+  {
+   "host": "digital.panasonic.com",
+   "template": false,
+   "url": "https://digital.panasonic.com/{APP_CLIENT_ID}/api/v1/",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/panasonicauthentication.py",
+   "line": 361,
+   "comment": false
+  },
+  {
+   "host": "play.google.com",
+   "template": false,
+   "url": "https://play.google.com/store/apps/details?id=com.panasonic.ACCsmart",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/ccappversion.py",
+   "line": 67,
+   "comment": false
+  },
+  {
+   "host": "www.appbrain.com",
+   "template": false,
+   "url": "https://www.appbrain.com/app/panasonic-comfort-cloud/com.panasonic.ACCsmart",
+   "source": "library",
+   "package": "aio-panasonic-comfort-cloud",
+   "version": "2026.11.0",
+   "file": "aio_panasonic_comfort_cloud/ccappversion.py",
+   "line": 50,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

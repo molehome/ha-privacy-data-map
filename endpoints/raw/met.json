@@ -1,0 +1,58 @@
+{
+ "domain": "met",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "PyMetno": "0.14.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "aa015h6buqvih86i1.api.met.no",
+   "template": false,
+   "url": "https://aa015h6buqvih86i1.api.met.no/weatherapi/locationforecast/2.0/complete",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "met/coordinator.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "api.met.no",
+   "template": false,
+   "url": "https://api.met.no/weatherapi/locationforecast/2.0/complete",
+   "source": "library",
+   "package": "PyMetno",
+   "version": "0.14.0",
+   "file": "metno/__init__.py",
+   "line": 90,
+   "comment": false
+  },
+  {
+   "host": "met.no",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "met/const.py",
+   "line": 41,
+   "comment": false
+  },
+  {
+   "host": "www.met.no",
+   "template": false,
+   "url": "https://www.met.no/en",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "met/weather.py",
+   "line": 135,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

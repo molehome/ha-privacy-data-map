@@ -1,0 +1,36 @@
+{
+ "domain": "sleepiq",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "asyncsleepiq": "1.8.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "ecim.sleepnumber.com",
+   "template": false,
+   "url": "https://ecim.sleepnumber.com/v1/token",
+   "source": "library",
+   "package": "asyncsleepiq",
+   "version": "1.8.0",
+   "file": "asyncsleepiq/api.py",
+   "line": 150,
+   "comment": false
+  },
+  {
+   "host": "prod-api.sleepiq.sleepnumber.com",
+   "template": false,
+   "url": "https://prod-api.sleepiq.sleepnumber.com/rest",
+   "source": "library",
+   "package": "asyncsleepiq",
+   "version": "1.8.0",
+   "file": "asyncsleepiq/consts.py",
+   "line": 4,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

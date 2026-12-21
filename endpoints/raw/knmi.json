@@ -1,0 +1,49 @@
+{
+ "domain": "knmi",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "golles/ha-knmi": "00e9e00daa44c6ecd8a904d0db94d8725748c957"
+  },
+  "libraries": {
+   "weerlive-api": "0.2.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "weerlive.nl",
+   "template": false,
+   "url": "https://weerlive.nl/delen.php",
+   "source": "custom",
+   "package": "golles/ha-knmi",
+   "version": "00e9e00daa44",
+   "file": "custom_components/knmi/config_flow.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "weerlive.nl",
+   "template": false,
+   "url": "https://weerlive.nl/api/toegang/account.php",
+   "source": "custom",
+   "package": "golles/ha-knmi",
+   "version": "00e9e00daa44",
+   "file": "custom_components/knmi/entity.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "weerlive.nl",
+   "template": false,
+   "url": "https://weerlive.nl/api/weerlive_api_v2.php?key={}&locatie={}",
+   "source": "library",
+   "package": "weerlive-api",
+   "version": "0.2.5",
+   "file": "weerlive/const.py",
+   "line": 5,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

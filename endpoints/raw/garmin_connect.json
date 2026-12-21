@@ -1,0 +1,93 @@
+{
+ "domain": "garmin_connect",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "cyberjunky/home-assistant-garmin_connect": "e08d912f6adcfe1ece51f0d6de1258e21a35d021"
+  },
+  "libraries": {
+   "ha-garmin": "0.2.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "connect.garmin.com",
+   "template": false,
+   "url": "https://connect.garmin.com",
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/const.py",
+   "line": 4,
+   "comment": false
+  },
+  {
+   "host": "connectapi.garmin.com",
+   "template": false,
+   "url": "https://connectapi.garmin.com/di-oauth2-service/oauth/grant/service_ticket",
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/auth.py",
+   "line": 130,
+   "comment": false
+  },
+  {
+   "host": "garmin.cn",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/auth.py",
+   "line": 219,
+   "comment": false
+  },
+  {
+   "host": "garmin.cn",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/client.py",
+   "line": 1308,
+   "comment": false
+  },
+  {
+   "host": "garmin.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/auth.py",
+   "line": 219,
+   "comment": false
+  },
+  {
+   "host": "garmin.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/client.py",
+   "line": 1308,
+   "comment": false
+  },
+  {
+   "host": "mobile.integration.garmin.com",
+   "template": false,
+   "url": "https://mobile.integration.garmin.com/gcm/ios",
+   "source": "library",
+   "package": "ha-garmin",
+   "version": "0.2.2",
+   "file": "ha_garmin/auth.py",
+   "line": 115,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

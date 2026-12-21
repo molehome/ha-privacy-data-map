@@ -1,0 +1,83 @@
+{
+ "domain": "ge_home",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "simbaja/ha_gehome": "dbad1ea3b835402ffbb7eaa1abbe27a10624c845"
+  },
+  "libraries": {
+   "gehomesdk": "2026.12.0",
+   "magicattr": "0.1.6"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.brillion.geappliances.com",
+   "template": false,
+   "url": "https://accounts.brillion.geappliances.com",
+   "source": "library",
+   "package": "gehomesdk",
+   "version": "2026.12.0",
+   "file": "gehomesdk/clients/async_login_flows.py",
+   "line": 263,
+   "comment": false
+  },
+  {
+   "host": "accounts.brillion.geappliances.com",
+   "template": false,
+   "url": "https://accounts.brillion.geappliances.com",
+   "source": "library",
+   "package": "gehomesdk",
+   "version": "2026.12.0",
+   "file": "gehomesdk/clients/const.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "accounts.brillion.geappliances.com",
+   "template": false,
+   "url": "https://accounts.brillion.geappliances.com.",
+   "source": "library",
+   "package": "gehomesdk",
+   "version": "2026.12.0",
+   "file": "gehomesdk/exception/ge_auth_mfa_required_error.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "accounts.brillion.geappliances.com",
+   "template": false,
+   "url": "https://accounts.brillion.geappliances.com.",
+   "source": "library",
+   "package": "gehomesdk",
+   "version": "2026.12.0",
+   "file": "gehomesdk/exception/ge_auth_terms_required_error.py",
+   "line": 6,
+   "comment": true
+  },
+  {
+   "host": "api.brillion.geappliances.com",
+   "template": false,
+   "url": "https://api.brillion.geappliances.com",
+   "source": "library",
+   "package": "gehomesdk",
+   "version": "2026.12.0",
+   "file": "gehomesdk/clients/const.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "secure.brillion.geappliances.com",
+   "template": false,
+   "url": "https://secure.brillion.geappliances.com",
+   "source": "library",
+   "package": "gehomesdk",
+   "version": "2026.12.0",
+   "file": "gehomesdk/clients/const.py",
+   "line": 11,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

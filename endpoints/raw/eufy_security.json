@@ -1,0 +1,50 @@
+{
+ "domain": "eufy_security",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "fuatakgun/eufy_security": "ce4b4158155948bd79882fc4866a7ca1a2bf2985"
+  },
+  "libraries": {
+   "websocket-client": "1.8.0",
+   "aiortsp": "1.4.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "bjoern.hoehrmann.de",
+   "template": false,
+   "url": "http://bjoern.hoehrmann.de/utf-8/decoder/dfa/",
+   "source": "library",
+   "package": "websocket-client",
+   "version": "1.8.0",
+   "file": "websocket/_utils.py",
+   "line": 43,
+   "comment": true
+  },
+  {
+   "host": "echo.websocket.events",
+   "template": false,
+   "url": "ws://echo.websocket.events",
+   "source": "library",
+   "package": "websocket-client",
+   "version": "1.8.0",
+   "file": "websocket/_core.py",
+   "line": 50,
+   "comment": true
+  },
+  {
+   "host": "echo.websocket.events",
+   "template": false,
+   "url": "ws://echo.websocket.events/",
+   "source": "library",
+   "package": "websocket-client",
+   "version": "1.8.0",
+   "file": "websocket/_wsdump.py",
+   "line": 72,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,58 @@
+{
+ "domain": "meteoalarm",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "meteoalarmapi": "0.11.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "feeds.meteoalarm.org",
+   "template": false,
+   "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "meteoalarm/const.py",
+   "line": 17,
+   "comment": true
+  },
+  {
+   "host": "feeds.meteoalarm.org",
+   "template": false,
+   "url": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-{0}",
+   "source": "library",
+   "package": "meteoalarmapi",
+   "version": "0.11.0",
+   "file": "meteoalarmapi/meteoalert.py",
+   "line": 388,
+   "comment": false
+  },
+  {
+   "host": "meteoalarm.org",
+   "template": false,
+   "url": "https://meteoalarm.org",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "meteoalarm/binary_sensor.py",
+   "line": 129,
+   "comment": false
+  },
+  {
+   "host": "meteoalarm.org",
+   "template": false,
+   "url": "https://meteoalarm.org?geocode=EMMA_ID:FR035",
+   "source": "library",
+   "package": "meteoalarmapi",
+   "version": "0.11.0",
+   "file": "meteoalarmapi/meteoalert.py",
+   "line": 43,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

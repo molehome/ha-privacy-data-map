@@ -1,0 +1,148 @@
+{
+ "domain": "tesla_custom",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "alandtse/tesla": "a547f8fc8119033e45eaf5db7e331faec473fbef"
+  },
+  "libraries": {
+   "teslajsonpy": "3.15.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "auth.tesla.com",
+   "template": false,
+   "url": "https://auth.tesla.com/void/callback",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/connection.py",
+   "line": 529,
+   "comment": false
+  },
+  {
+   "host": "auth.tesla.com",
+   "template": false,
+   "url": "https://auth.tesla.com",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/const.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "auth.tesla.com",
+   "template": false,
+   "url": "https://auth.tesla.com/oauth2/v3/authorize",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/teslaproxy.py",
+   "line": 36,
+   "comment": true
+  },
+  {
+   "host": "owner-api.teslamotors.com",
+   "template": false,
+   "url": "https://owner-api.teslamotors.com",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/const.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "owner-api.vn.cloud.tesla.cn",
+   "template": false,
+   "url": "https://owner-api.vn.cloud.tesla.cn",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/const.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "streaming.vn.teslamotors.com",
+   "template": false,
+   "url": "wss://streaming.vn.teslamotors.com/streaming",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/const.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "tesla-api.timdorr.com",
+   "template": false,
+   "url": "https://tesla-api.timdorr.com/vehicle/commands.",
+   "source": "custom",
+   "package": "alandtse/tesla",
+   "version": "a547f8fc8119",
+   "file": "custom_components/tesla_custom/services.yaml",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "tesla-api.timdorr.com",
+   "template": false,
+   "url": "https://tesla-api.timdorr.com/api-basics/authentication#step-2-obtain-an-authorization-code",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/connection.py",
+   "line": 413,
+   "comment": true
+  },
+  {
+   "host": "tesla-api.timdorr.com",
+   "template": false,
+   "url": "https://tesla-api.timdorr.com/api-basics/vehicles#vehicle_id-vs-id",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/controller.py",
+   "line": 884,
+   "comment": true
+  },
+  {
+   "host": "tesla-api.timdorr.com",
+   "template": false,
+   "url": "https://tesla-api.timdorr.com/api-basics/authentication#step-2-obtain-an-authorization-code",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/teslaproxy.py",
+   "line": 73,
+   "comment": true
+  },
+  {
+   "host": "teslascope.com",
+   "template": false,
+   "url": "https://teslascope.com/teslapedia/software/",
+   "source": "library",
+   "package": "teslajsonpy",
+   "version": "3.15.0",
+   "file": "teslajsonpy/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "www.notateslaapp.com",
+   "template": false,
+   "url": "https://www.notateslaapp.com/software-updates/version/{version_str}/release-notes",
+   "source": "custom",
+   "package": "alandtse/tesla",
+   "version": "a547f8fc8119",
+   "file": "custom_components/tesla_custom/update.py",
+   "line": 66,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

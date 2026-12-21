@@ -1,0 +1,124 @@
+{
+ "domain": "alexa_devices",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aioamazondevices": "18.2.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "alexa-comms-mobile-service.amazon.com",
+   "template": false,
+   "url": "https://alexa-comms-mobile-service.amazon.com",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/const/http.py",
+   "line": 69,
+   "comment": false
+  },
+  {
+   "host": "api.amazon.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/http_wrapper.py",
+   "line": 92,
+   "comment": false
+  },
+  {
+   "host": "api.amazonalexa.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/http_wrapper.py",
+   "line": 97,
+   "comment": false
+  },
+  {
+   "host": "bob-dispatch-prod-*.amazon.com",
+   "template": true,
+   "url": "https://bob-dispatch-prod-{region}.amazon.com",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/const/http.py",
+   "line": 65,
+   "comment": false
+  },
+  {
+   "host": "com.be",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "alexa_devices/const.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "specs.openid.net",
+   "template": false,
+   "url": "http://specs.openid.net/auth/2.0/identifier_select",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/login.py",
+   "line": 100,
+   "comment": false
+  },
+  {
+   "host": "www.amazon",
+   "template": false,
+   "url": "https://www.amazon.",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/http_wrapper.py",
+   "line": 137,
+   "comment": false
+  },
+  {
+   "host": "www.amazon.co.jp",
+   "template": false,
+   "url": "https://www.amazon.co.jp",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/const/http.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "www.amazon.com",
+   "template": false,
+   "url": "https://www.amazon.com",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/const/http.py",
+   "line": 24,
+   "comment": false
+  },
+  {
+   "host": "www.amazon.com",
+   "template": false,
+   "url": "https://www.amazon.com/ap/maplanding",
+   "source": "library",
+   "package": "aioamazondevices",
+   "version": "18.2.1",
+   "file": "aioamazondevices/login.py",
+   "line": 97,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

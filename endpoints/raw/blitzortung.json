@@ -1,0 +1,126 @@
+{
+ "domain": "blitzortung",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "mrk-its/homeassistant-blitzortung": "87083d00478d59e0afbb461b69983640bff671d3"
+  },
+  "libraries": {
+   "paho-mqtt": "2.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "blitzortung.ha.sed.pl",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "mrk-its/homeassistant-blitzortung",
+   "version": "87083d00478d",
+   "file": "custom_components/blitzortung/__init__.py",
+   "line": 423,
+   "comment": false
+  },
+  {
+   "host": "map.blitzortung.org",
+   "template": false,
+   "url": "https://map.blitzortung.org/#10/{lat}/{lon}",
+   "source": "custom",
+   "package": "mrk-its/homeassistant-blitzortung",
+   "version": "87083d00478d",
+   "file": "custom_components/blitzortung/const.py",
+   "line": 86,
+   "comment": false
+  },
+  {
+   "host": "publib.boulder.ibm.com",
+   "template": false,
+   "url": "http://publib.boulder.ibm.com/infocenter/wmbhelp/v6r0m0/topic/com.ibm.etools.mft.doc/ac10870_.htm",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 3093,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/packettypes.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/properties.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/publish.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/reasoncodes.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribe.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribeoptions.py",
+   "line": 10,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

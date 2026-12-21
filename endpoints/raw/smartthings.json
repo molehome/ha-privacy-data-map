@@ -1,0 +1,91 @@
+{
+ "domain": "smartthings",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pysmartthings": "4.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "account.smartthings.com",
+   "template": false,
+   "url": "https://account.smartthings.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "smartthings/const.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "api.smartthings.com",
+   "template": false,
+   "url": "https://api.smartthings.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "smartthings/const.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "api.smartthings.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pysmartthings",
+   "version": "4.1.0",
+   "file": "pysmartthings/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "auth-global.api.smartthings.com",
+   "template": false,
+   "url": "https://auth-global.api.smartthings.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "smartthings/const.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "d.in",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "smartthings/media_player.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "developer.smartthings.com",
+   "template": false,
+   "url": "https://developer.smartthings.com/console",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "smartthings/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "valleyboard16460.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pysmartthings",
+   "version": "4.1.0",
+   "file": "pysmartthings/capability.py",
+   "line": 1030,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

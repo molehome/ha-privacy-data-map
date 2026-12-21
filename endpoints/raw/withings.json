@@ -1,0 +1,69 @@
+{
+ "domain": "withings",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aiowithings": "4.0.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "account.withings.com",
+   "template": false,
+   "url": "https://account.withings.com/oauth2_user/authorize2",
+   "source": "library",
+   "package": "aiowithings",
+   "version": "4.0.1",
+   "file": "aiowithings/const.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "developer.withings.com",
+   "template": false,
+   "url": "https://developer.withings.com/dashboard/welcome",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "withings/application_credentials.py",
+   "line": 86,
+   "comment": false
+  },
+  {
+   "host": "user.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aiowithings",
+   "version": "4.0.1",
+   "file": "aiowithings/models.py",
+   "line": 50,
+   "comment": false
+  },
+  {
+   "host": "wbsapi.withings.net",
+   "template": false,
+   "url": "https://wbsapi.withings.net/v2/oauth2",
+   "source": "library",
+   "package": "aiowithings",
+   "version": "4.0.1",
+   "file": "aiowithings/const.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "wbsapi.withings.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aiowithings",
+   "version": "4.0.1",
+   "file": "aiowithings/withings.py",
+   "line": 67,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

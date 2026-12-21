@@ -1,0 +1,95 @@
+{
+ "domain": "openplantbook",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "Olen/home-assistant-openplantbook": "286e1e8e562014900692db94904fefa87474c20e",
+   "slaxor505/home-assistant-openplantbook": "486075da223c2524e27686dfba9914131eebbbb5"
+  },
+  "libraries": {
+   "json-timeseries": "0.1.7",
+   "openplantbook-sdk": "0.6.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "open.plantbook.io",
+   "template": false,
+   "url": "https://open.plantbook.io/apikey/show/",
+   "source": "custom",
+   "package": "Olen/home-assistant-openplantbook",
+   "version": "286e1e8e5620",
+   "file": "custom_components/openplantbook/config_flow.py",
+   "line": 128,
+   "comment": false
+  },
+  {
+   "host": "open.plantbook.io",
+   "template": false,
+   "url": "https://open.plantbook.io/api/v1",
+   "source": "custom",
+   "package": "Olen/home-assistant-openplantbook",
+   "version": "286e1e8e5620",
+   "file": "custom_components/openplantbook/const.py",
+   "line": 4,
+   "comment": false
+  },
+  {
+   "host": "open.plantbook.io",
+   "template": false,
+   "url": "https://open.plantbook.io",
+   "source": "custom",
+   "package": "Olen/home-assistant-openplantbook",
+   "version": "286e1e8e5620",
+   "file": "custom_components/openplantbook/upload_entity.py",
+   "line": 45,
+   "comment": false
+  },
+  {
+   "host": "open.plantbook.io",
+   "template": false,
+   "url": "https://open.plantbook.io/api/v1",
+   "source": "library",
+   "package": "openplantbook-sdk",
+   "version": "0.6.1",
+   "file": "openplantbook_sdk/sdk.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "open.plantbook.io",
+   "template": false,
+   "url": "https://open.plantbook.io/apikey/show/",
+   "source": "custom",
+   "package": "slaxor505/home-assistant-openplantbook",
+   "version": "486075da223c",
+   "file": "custom_components/openplantbook/config_flow.py",
+   "line": 127,
+   "comment": false
+  },
+  {
+   "host": "open.plantbook.io",
+   "template": false,
+   "url": "https://open.plantbook.io/api/v1",
+   "source": "custom",
+   "package": "slaxor505/home-assistant-openplantbook",
+   "version": "486075da223c",
+   "file": "custom_components/openplantbook/const.py",
+   "line": 4,
+   "comment": false
+  },
+  {
+   "host": "www.twilio.com",
+   "template": false,
+   "url": "https://www.twilio.com/blog/asynchronous-http-requests-in-python-with-aiohttp",
+   "source": "library",
+   "package": "openplantbook-sdk",
+   "version": "0.6.1",
+   "file": "openplantbook_sdk/sdk.py",
+   "line": 279,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

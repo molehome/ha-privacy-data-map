@@ -1,0 +1,353 @@
+{
+ "domain": "petkit",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "RobertD502/home-assistant-petkit": "43b0bb6e46ee5471bc20f562bee863d92bb1b978",
+   "Jezza34000/homeassistant_petkit": "8561b11dd82f0d1633475e2d26dfe74a188ec5ad"
+  },
+  "libraries": {
+   "petkitaio": "0.1.12",
+   "tzlocal": "5.1",
+   "pypetkitapi": "1.31.2",
+   "aiofiles": "25.1.0",
+   "paho-mqtt": "2.2.0",
+   "websockets": "17.4",
+   "sdp-transform": "1.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "*.edge.agora.io",
+   "template": true,
+   "url": "wss://{edge_ip_dashed}.edge.agora.io:{gateway.port}",
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_websocket.py",
+   "line": 160,
+   "comment": false
+  },
+  {
+   "host": "api-ru.petkit.cn",
+   "template": false,
+   "url": "https://api-ru.petkit.cn/latest/",
+   "source": "library",
+   "package": "pypetkitapi",
+   "version": "1.31.2",
+   "file": "pypetkitapi/const.py",
+   "line": 95,
+   "comment": false
+  },
+  {
+   "host": "api.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_rtm.py",
+   "line": 22,
+   "comment": false
+  },
+  {
+   "host": "api.eu-pet.com",
+   "template": false,
+   "url": "https://api.eu-pet.com/latest/",
+   "source": "library",
+   "package": "pypetkitapi",
+   "version": "1.31.2",
+   "file": "pypetkitapi/const.py",
+   "line": 92,
+   "comment": false
+  },
+  {
+   "host": "api.petkit.cn",
+   "template": false,
+   "url": "http://api.petkit.cn/6/",
+   "source": "library",
+   "package": "petkitaio",
+   "version": "0.1.12",
+   "file": "petkitaio-0.1.12/petkitaio/constants.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "api.petkit.cn",
+   "template": false,
+   "url": "https://api.petkit.cn/6/",
+   "source": "library",
+   "package": "pypetkitapi",
+   "version": "1.31.2",
+   "file": "pypetkitapi/const.py",
+   "line": 84,
+   "comment": false
+  },
+  {
+   "host": "api.petkt.com",
+   "template": false,
+   "url": "http://api.petkt.com/latest/",
+   "source": "library",
+   "package": "petkitaio",
+   "version": "0.1.12",
+   "file": "petkitaio-0.1.12/petkitaio/constants.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "api.petkt.com",
+   "template": false,
+   "url": "https://api.petkt.com/latest/",
+   "source": "library",
+   "package": "pypetkitapi",
+   "version": "1.31.2",
+   "file": "pypetkitapi/const.py",
+   "line": 93,
+   "comment": false
+  },
+  {
+   "host": "api.petktasia.com",
+   "template": false,
+   "url": "http://api.petktasia.com/latest/",
+   "source": "library",
+   "package": "petkitaio",
+   "version": "0.1.12",
+   "file": "petkitaio-0.1.12/petkitaio/constants.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "api.petktasia.com",
+   "template": false,
+   "url": "https://api.petktasia.com/latest/",
+   "source": "library",
+   "package": "pypetkitapi",
+   "version": "1.31.2",
+   "file": "pypetkitapi/const.py",
+   "line": 94,
+   "comment": false
+  },
+  {
+   "host": "api.sd-rtn.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_rtm.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "passport.petkt.com",
+   "template": false,
+   "url": "https://passport.petkt.com/6/account/regionservers",
+   "source": "library",
+   "package": "petkitaio",
+   "version": "0.1.12",
+   "file": "petkitaio-0.1.12/petkitaio/petkit_client.py",
+   "line": 105,
+   "comment": false
+  },
+  {
+   "host": "passport.petkt.com",
+   "template": false,
+   "url": "https://passport.petkt.com/",
+   "source": "library",
+   "package": "pypetkitapi",
+   "version": "1.31.2",
+   "file": "pypetkitapi/const.py",
+   "line": 83,
+   "comment": false
+  },
+  {
+   "host": "publib.boulder.ibm.com",
+   "template": false,
+   "url": "http://publib.boulder.ibm.com/infocenter/wmbhelp/v6r0m0/topic/com.ibm.etools.mft.doc/ac10870_.htm",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 3093,
+   "comment": true
+  },
+  {
+   "host": "webrtc2-ap-web-1.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_api.py",
+   "line": 282,
+   "comment": false
+  },
+  {
+   "host": "webrtc2-ap-web-2.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_api.py",
+   "line": 283,
+   "comment": false
+  },
+  {
+   "host": "webrtc2-ap-web-3.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_api.py",
+   "line": 284,
+   "comment": false
+  },
+  {
+   "host": "webrtc2-ap-web-4.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_api.py",
+   "line": 285,
+   "comment": false
+  },
+  {
+   "host": "webrtc2-ap-web-5.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_api.py",
+   "line": 288,
+   "comment": false
+  },
+  {
+   "host": "webrtc2-ap-web-6.agora.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Jezza34000/homeassistant_petkit",
+   "version": "8561b11dd82f",
+   "file": "custom_components/petkit/agora_api.py",
+   "line": 289,
+   "comment": false
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/asyncio/router.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/sync/router.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/trio/router.py",
+   "line": 54,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/packettypes.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/properties.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/publish.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/reasoncodes.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribe.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribeoptions.py",
+   "line": 10,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

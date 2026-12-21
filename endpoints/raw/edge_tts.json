@@ -1,0 +1,49 @@
+{
+ "domain": "edge_tts",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "hasscc/hass-edge-tts": "9e1a6bc333b9b3d990134b2b238f74c948009ef0"
+  },
+  "libraries": {
+   "edge-tts": "7.4.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "nvlpubs.nist.gov",
+   "template": false,
+   "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+   "source": "library",
+   "package": "edge-tts",
+   "version": "7.4.2",
+   "file": "edge_tts/drm.py",
+   "line": 22,
+   "comment": true
+  },
+  {
+   "host": "speech.platform.bing.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "edge-tts",
+   "version": "7.4.2",
+   "file": "edge_tts/constants.py",
+   "line": 29,
+   "comment": false
+  },
+  {
+   "host": "speech.platform.bing.com",
+   "template": false,
+   "url": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/voices/list?trustedclienttoken=6A5AA1D4EAFF4E9FB37E23D68491D6F4",
+   "source": "custom",
+   "package": "hasscc/hass-edge-tts",
+   "version": "9e1a6bc333b9",
+   "file": "custom_components/edge_tts/const.py",
+   "line": 5,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

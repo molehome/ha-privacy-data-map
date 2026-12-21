@@ -1,0 +1,234 @@
+{
+ "domain": "nest",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "google-nest-sdm": "9.2.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "console.cloud.google.com",
+   "template": false,
+   "url": "https://console.cloud.google.com/apis/credentials/consent",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/application_credentials.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "console.cloud.google.com",
+   "template": false,
+   "url": "https://console.cloud.google.com/home/dashboard",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/config_flow.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "console.nest.google.com",
+   "template": false,
+   "url": "https://console.nest.google.com/device-access/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/config_flow.py",
+   "line": 66,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/nest/device-access/api",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/nest/device-access/api/authorization",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/auth.py",
+   "line": 6,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/nest/device-access/get-started",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/google_nest.py",
+   "line": 6,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/nest/device-access/subscribe-to-events",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/const.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/nest/device-access/api/camera#handle_camera_events",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/media_source.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "nestservices.google.com",
+   "template": false,
+   "url": "https://nestservices.google.com/partnerconnections/{project_id}/auth",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/google_nest_subscriber.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "nestservices.google.com",
+   "template": false,
+   "url": "https://nestservices.google.com/partnerconnections/{project_id}/auth",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/const.py",
+   "line": 30,
+   "comment": false
+  },
+  {
+   "host": "preprod-smartdevicemanagement.googleapis.com",
+   "template": false,
+   "url": "https://preprod-smartdevicemanagement.googleapis.com/v1",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/google_nest_subscriber.py",
+   "line": 58,
+   "comment": false
+  },
+  {
+   "host": "pubsub.googleapis.com",
+   "template": false,
+   "url": "https://pubsub.googleapis.com/v1",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/admin_client.py",
+   "line": 35,
+   "comment": false
+  },
+  {
+   "host": "sdm.devices.traits.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/device.py",
+   "line": 55,
+   "comment": false
+  },
+  {
+   "host": "sdm.devices.traits.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/traits.py",
+   "line": 37,
+   "comment": false
+  },
+  {
+   "host": "sdm.structures.traits.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/structure.py",
+   "line": 40,
+   "comment": false
+  },
+  {
+   "host": "sdmresourcepicker-preprod.sandbox.google.com",
+   "template": false,
+   "url": "https://sdmresourcepicker-preprod.sandbox.google.com/partnerconnections/{project_id}/auth",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/google_nest_subscriber.py",
+   "line": 57,
+   "comment": false
+  },
+  {
+   "host": "smartdevicemanagement.googleapis.com",
+   "template": false,
+   "url": "https://smartdevicemanagement.googleapis.com/v1",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/google_nest_subscriber.py",
+   "line": 51,
+   "comment": false
+  },
+  {
+   "host": "smartdevicemanagement.googleapis.com",
+   "template": false,
+   "url": "https://smartdevicemanagement.googleapis.com/v1",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/const.py",
+   "line": 37,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/oauth2/v4/token",
+   "source": "library",
+   "package": "google-nest-sdm",
+   "version": "9.2.1",
+   "file": "google_nest_sdm/google_nest_subscriber.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/oauth2/v4/token",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "nest/const.py",
+   "line": 32,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

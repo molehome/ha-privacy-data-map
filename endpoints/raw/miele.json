@@ -1,0 +1,47 @@
+{
+ "domain": "miele",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pymiele": "0.6.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.mcs3.miele.com",
+   "template": false,
+   "url": "https://api.mcs3.miele.com/v1",
+   "source": "library",
+   "package": "pymiele",
+   "version": "0.6.3",
+   "file": "pymiele/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "auth.domestic.miele-iot.com",
+   "template": false,
+   "url": "https://auth.domestic.miele-iot.com",
+   "source": "library",
+   "package": "pymiele",
+   "version": "0.6.3",
+   "file": "pymiele/const.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "www.miele.com",
+   "template": false,
+   "url": "https://www.miele.com/f/com/en/register_api.aspx",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "miele/application_credentials.py",
+   "line": 20,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

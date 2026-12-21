@@ -1,0 +1,388 @@
+{
+ "domain": "yandex_smart_home",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "dext0r/yandex_smart_home": "7d1121923c91fdd190f3d13d75be8896aed18735"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "community-assets.home-assistant.io",
+   "template": false,
+   "url": "https://community-assets.home-assistant.io/original/3X/6/a/6a99ebb8d0b585a00b407123ff76964cb3e18780.png",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 74,
+   "comment": false
+  },
+  {
+   "host": "dialogs.yandex.net",
+   "template": false,
+   "url": "https://dialogs.yandex.net/api/v1/skills/{self._config.skill_id}/callback",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/notifier.py",
+   "line": 456,
+   "comment": false
+  },
+  {
+   "host": "dialogs.yandex.ru",
+   "template": false,
+   "url": "https://dialogs.yandex.ru/developer/smart-home",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 71,
+   "comment": false
+  },
+  {
+   "host": "docs.yaha-cloud.ru",
+   "template": false,
+   "url": "https://docs.yaha-cloud.ru/v1.1.x",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/const.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "docs.yaha-cloud.ru",
+   "template": false,
+   "url": "https://docs.yaha-cloud.ru/v1.1.x/",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/manifest.json",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "oauth.yandex.ru",
+   "template": false,
+   "url": "https://oauth.yandex.ru/authorize?response_type=token&client_id=c473ca268cd749d3a8371351a8f2bcbd",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 73,
+   "comment": false
+  },
+  {
+   "host": "platform.vk.com",
+   "template": false,
+   "url": "https://platform.vk.com",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 77,
+   "comment": false
+  },
+  {
+   "host": "social.yandex.net",
+   "template": false,
+   "url": "https://social.yandex.net/",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 72,
+   "comment": false
+  },
+  {
+   "host": "stream.yaha-cloud.ru",
+   "template": false,
+   "url": "https://stream.yaha-cloud.ru",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/const.py",
+   "line": 78,
+   "comment": false
+  },
+  {
+   "host": "t.me",
+   "template": false,
+   "url": "https://t.me/yandex_smart_home",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 491,
+   "comment": false
+  },
+  {
+   "host": "trk.mail.ru",
+   "template": false,
+   "url": "https://trk.mail.ru/c/u2dc49",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 68,
+   "comment": false
+  },
+  {
+   "host": "vc.go.mail.ru",
+   "template": false,
+   "url": "https://vc.go.mail.ru",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 78,
+   "comment": false
+  },
+  {
+   "host": "vc.go.mail.ru",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/helpers.py",
+   "line": 133,
+   "comment": false
+  },
+  {
+   "host": "ya.cc",
+   "template": false,
+   "url": "https://ya.cc/iot_app",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_flow.py",
+   "line": 67,
+   "comment": false
+  },
+  {
+   "host": "yaha-cloud.ru",
+   "template": false,
+   "url": "https://yaha-cloud.ru",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/const.py",
+   "line": 77,
+   "comment": false
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/color_setting.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/capability_color.py",
+   "line": 55,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/alice/doc/smart-home/concepts/mode-docpage/",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/capability_mode.py",
+   "line": 151,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/alice/doc/smart-home/concepts/on_off-docpage/",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/capability_onoff.py",
+   "line": 76,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/alice/doc/smart-home/concepts/range-docpage/",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/capability_range.py",
+   "line": 68,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/alice/doc/smart-home/concepts/toggle-docpage/",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/capability_toggle.py",
+   "line": 37,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/mode-instance-modes.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/config_schema.py",
+   "line": 195,
+   "comment": false
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/reference/get-devices.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/handlers.py",
+   "line": 65,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/reference-alerts/resources-alerts.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/callback.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/color_setting.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/capability_color.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/mode.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/capability_mode.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/on_off.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/capability_onoff.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/range.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/capability_range.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/toggle.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/capability_toggle.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/video_stream.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/capability_video.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/reference/get-devices.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/device.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/properties-types.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/property.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/event.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/property_event.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/float.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/property_float.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "yandex.ru",
+   "template": false,
+   "url": "https://yandex.ru/dev/dialogs/smart-home/doc/concepts/response-codes.html",
+   "source": "custom",
+   "package": "dext0r/yandex_smart_home",
+   "version": "7d1121923c91",
+   "file": "custom_components/yandex_smart_home/schema/response.py",
+   "line": 3,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

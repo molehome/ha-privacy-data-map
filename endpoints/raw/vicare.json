@@ -1,0 +1,80 @@
+{
+ "domain": "vicare",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "PyViCare": "2.67.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.viessmann-climatesolutions.com",
+   "template": false,
+   "url": "https://api.viessmann-climatesolutions.com/iot/v2",
+   "source": "library",
+   "package": "PyViCare",
+   "version": "2.67.0",
+   "file": "PyViCare/PyViCareAbstractOAuthManager.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "app.developer.viessmann-climatesolutions.com",
+   "template": false,
+   "url": "https://app.developer.viessmann-climatesolutions.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "vicare/const.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "heating.solar",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "PyViCare",
+   "version": "2.67.0",
+   "file": "PyViCare/PyViCareDevice.py",
+   "line": 121,
+   "comment": false
+  },
+  {
+   "host": "iam.viessmann-climatesolutions.com",
+   "template": false,
+   "url": "https://iam.viessmann-climatesolutions.com/idp/v3/authorize",
+   "source": "library",
+   "package": "PyViCare",
+   "version": "2.67.0",
+   "file": "PyViCare/PyViCareAbstractOAuthManager.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "vitodata300.viessmann.com",
+   "template": false,
+   "url": "https://vitodata300.viessmann.com/vd300/ApplicationHelp/VD300/1031_de_DE/Ger%C3%A4teliste.html",
+   "source": "library",
+   "package": "PyViCare",
+   "version": "2.67.0",
+   "file": "PyViCare/PyViCareDeviceConfig.py",
+   "line": 119,
+   "comment": true
+  },
+  {
+   "host": "www.viessmann-community.com",
+   "template": false,
+   "url": "https://www.viessmann-community.com/t5/Gas/Mathematische-Formel-fuer-Vorlauftemperatur-aus-den-vier/m-p/68890#M27556",
+   "source": "library",
+   "package": "PyViCare",
+   "version": "2.67.0",
+   "file": "PyViCare/PyViCareHeatingDevice.py",
+   "line": 1081,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

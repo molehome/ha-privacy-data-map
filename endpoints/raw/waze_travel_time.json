@@ -1,0 +1,80 @@
+{
+ "domain": "waze_travel_time",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pywaze": "1.2.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "gapi.waze.com",
+   "template": false,
+   "url": "https://gapi.waze.com/autocomplete/q",
+   "source": "library",
+   "package": "pywaze",
+   "version": "1.2.4",
+   "file": "pywaze/route_calculator.py",
+   "line": 65,
+   "comment": false
+  },
+  {
+   "host": "routing-livemap-am.waze.com",
+   "template": false,
+   "url": "https://routing-livemap-am.waze.com/RoutingManager/routingRequest",
+   "source": "library",
+   "package": "pywaze",
+   "version": "1.2.4",
+   "file": "pywaze/route_calculator.py",
+   "line": 74,
+   "comment": false
+  },
+  {
+   "host": "routing-livemap-il.waze.com",
+   "template": false,
+   "url": "https://routing-livemap-il.waze.com/RoutingManager/routingRequest",
+   "source": "library",
+   "package": "pywaze",
+   "version": "1.2.4",
+   "file": "pywaze/route_calculator.py",
+   "line": 77,
+   "comment": false
+  },
+  {
+   "host": "routing-livemap-row.waze.com",
+   "template": false,
+   "url": "https://routing-livemap-row.waze.com/RoutingManager/routingRequest",
+   "source": "library",
+   "package": "pywaze",
+   "version": "1.2.4",
+   "file": "pywaze/route_calculator.py",
+   "line": 76,
+   "comment": false
+  },
+  {
+   "host": "www.waze.com",
+   "template": false,
+   "url": "https://www.waze.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "waze_travel_time/sensor.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "www.waze.com",
+   "template": false,
+   "url": "https://www.waze.com/",
+   "source": "library",
+   "package": "pywaze",
+   "version": "1.2.4",
+   "file": "pywaze/route_calculator.py",
+   "line": 53,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

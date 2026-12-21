@@ -1,0 +1,95 @@
+{
+ "domain": "dreo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "JeffSteinbok/hass-dreo": "ad76a9c3b80aaa85989a1f143f6bb47a4ac33d70",
+   "dreo-team/hass-dreoverse": "86327d5547b7dd759db51df842acb14d1b154717"
+  },
+  "libraries": {
+   "websockets": "17.4",
+   "pydreo-cloud": "1.0.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "app-api-*.dreo-tech.com",
+   "template": true,
+   "url": "https://app-api-{0}.dreo-tech.com",
+   "source": "custom",
+   "package": "JeffSteinbok/hass-dreo",
+   "version": "ad76a9c3b80a",
+   "file": "custom_components/dreo/pydreo/constant.py",
+   "line": 119,
+   "comment": false
+  },
+  {
+   "host": "open-api-eu.dreo-tech.com",
+   "template": false,
+   "url": "https://open-api-eu.dreo-tech.com",
+   "source": "library",
+   "package": "pydreo-cloud",
+   "version": "1.0.0",
+   "file": "pydreo/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "open-api-us.dreo-tech.com",
+   "template": false,
+   "url": "https://open-api-us.dreo-tech.com",
+   "source": "library",
+   "package": "pydreo-cloud",
+   "version": "1.0.0",
+   "file": "pydreo/const.py",
+   "line": 4,
+   "comment": false
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/asyncio/router.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/sync/router.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/trio/router.py",
+   "line": 54,
+   "comment": true
+  },
+  {
+   "host": "wsb-*.dreo-tech.com",
+   "template": true,
+   "url": "wss://wsb-{self._api_server_region}.dreo-tech.com/websocket?accessToken={self._token}&timestamp={Helpers.api_timestamp(",
+   "source": "custom",
+   "package": "JeffSteinbok/hass-dreo",
+   "version": "ad76a9c3b80a",
+   "file": "custom_components/dreo/pydreo/commandtransport.py",
+   "line": 141,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

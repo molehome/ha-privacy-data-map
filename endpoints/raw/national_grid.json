@@ -1,0 +1,47 @@
+{
+ "domain": "national_grid",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "JRascagneres/HA-NationalGrid": "3c6f94e01a62473e701434d8ade3ede75525d015"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "api.carbonintensity.org.uk",
+   "template": false,
+   "url": "https://api.carbonintensity.org.uk/intensity/{formatted_datetime}/pt24h",
+   "source": "custom",
+   "package": "JRascagneres/HA-NationalGrid",
+   "version": "3c6f94e01a62",
+   "file": "custom_components/national_grid/coordinators/national_grid.py",
+   "line": 998,
+   "comment": false
+  },
+  {
+   "host": "api.neso.energy",
+   "template": false,
+   "url": "https://api.neso.energy/dataset/7a12172a-939c-404c-b581-a6128b74f588/resource/177f6fa4-ae49-4182-81ea-0c6b35f26ca6/download/demanddataupdate.csv",
+   "source": "custom",
+   "package": "JRascagneres/HA-NationalGrid",
+   "version": "3c6f94e01a62",
+   "file": "custom_components/national_grid/coordinators/national_grid.py",
+   "line": 682,
+   "comment": false
+  },
+  {
+   "host": "data.elexon.co.uk",
+   "template": false,
+   "url": "https://data.elexon.co.uk/bmrs/api/v1/forecast/generation/wind/{forecast_type}",
+   "source": "custom",
+   "package": "JRascagneres/HA-NationalGrid",
+   "version": "3c6f94e01a62",
+   "file": "custom_components/national_grid/coordinators/national_grid.py",
+   "line": 481,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

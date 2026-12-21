@@ -1,0 +1,168 @@
+{
+ "domain": "open_meteo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "open-meteo": "1.0.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "air-quality-api.open-meteo.com",
+   "template": false,
+   "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 2123,
+   "comment": false
+  },
+  {
+   "host": "api.open-meteo.com",
+   "template": false,
+   "url": "https://api.open-meteo.com/v1/forecast",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 587,
+   "comment": false
+  },
+  {
+   "host": "archive-api.open-meteo.com",
+   "template": false,
+   "url": "https://archive-api.open-meteo.com/v1/archive",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1467,
+   "comment": false
+  },
+  {
+   "host": "climate-api.open-meteo.com",
+   "template": false,
+   "url": "https://climate-api.open-meteo.com/v1/climate",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1820,
+   "comment": false
+  },
+  {
+   "host": "ensemble-api.open-meteo.com",
+   "template": false,
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 954,
+   "comment": false
+  },
+  {
+   "host": "flood-api.open-meteo.com",
+   "template": false,
+   "url": "https://flood-api.open-meteo.com/v1/flood",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 2022,
+   "comment": false
+  },
+  {
+   "host": "geocoding-api.open-meteo.com",
+   "template": false,
+   "url": "https://geocoding-api.open-meteo.com/v1/search",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 2185,
+   "comment": false
+  },
+  {
+   "host": "historical-forecast-api.open-meteo.com",
+   "template": false,
+   "url": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 766,
+   "comment": false
+  },
+  {
+   "host": "marine-api.open-meteo.com",
+   "template": false,
+   "url": "https://marine-api.open-meteo.com/v1/marine",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1716,
+   "comment": false
+  },
+  {
+   "host": "previous-runs-api.open-meteo.com",
+   "template": false,
+   "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1126,
+   "comment": false
+  },
+  {
+   "host": "satellite-api.open-meteo.com",
+   "template": false,
+   "url": "https://satellite-api.open-meteo.com/v1/archive",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1363,
+   "comment": false
+  },
+  {
+   "host": "seasonal-api.open-meteo.com",
+   "template": false,
+   "url": "https://seasonal-api.open-meteo.com/v1/seasonal",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1944,
+   "comment": false
+  },
+  {
+   "host": "single-runs-api.open-meteo.com",
+   "template": false,
+   "url": "https://single-runs-api.open-meteo.com/v1/forecast",
+   "source": "library",
+   "package": "open-meteo",
+   "version": "1.0.1",
+   "file": "open_meteo/open_meteo.py",
+   "line": 1266,
+   "comment": false
+  },
+  {
+   "host": "www.weather.gov",
+   "template": false,
+   "url": "https://www.weather.gov/tg/wmo",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "open_meteo/const.py",
+   "line": 25,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

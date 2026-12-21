@@ -1,0 +1,82 @@
+{
+ "domain": "dwd",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "hg1337/homeassistant-dwd": "7c0880e94eefb3ca71ed4c8a6c00d1d51965486c"
+  },
+  "libraries": {
+   "defusedxml": "0.7.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/README.txt",
+   "source": "custom",
+   "package": "hg1337/homeassistant-dwd",
+   "version": "7c0880e94eef",
+   "file": "custom_components/dwd/const.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/weather/lib/pointforecast_dwd_extension_V1_0.xsd",
+   "source": "custom",
+   "package": "hg1337/homeassistant-dwd",
+   "version": "7c0880e94eef",
+   "file": "custom_components/dwd/coordinator.py",
+   "line": 180,
+   "comment": false
+  },
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/weather/lib/MetElementDefinition.xml",
+   "source": "custom",
+   "package": "hg1337/homeassistant-dwd",
+   "version": "7c0880e94eef",
+   "file": "custom_components/dwd/weather.py",
+   "line": 355,
+   "comment": true
+  },
+  {
+   "host": "www.dwd.de",
+   "template": false,
+   "url": "https://www.dwd.de/DE/leistungen/opendata/help/schluessel_datenformate/csv/poi_present_weather_zuordnung_pdf.pdf",
+   "source": "custom",
+   "package": "hg1337/homeassistant-dwd",
+   "version": "7c0880e94eef",
+   "file": "custom_components/dwd/const.py",
+   "line": 54,
+   "comment": true
+  },
+  {
+   "host": "www.dwd.de",
+   "template": false,
+   "url": "https://www.dwd.de/DE/leistungen/opendata/help/schluessel_datenformate/kml/mosmix_element_weather_xls.xlsx",
+   "source": "custom",
+   "package": "hg1337/homeassistant-dwd",
+   "version": "7c0880e94eef",
+   "file": "custom_components/dwd/weather.py",
+   "line": 358,
+   "comment": true
+  },
+  {
+   "host": "www.opengis.net",
+   "template": false,
+   "url": "http://www.opengis.net/kml/2.2",
+   "source": "custom",
+   "package": "hg1337/homeassistant-dwd",
+   "version": "7c0880e94eef",
+   "file": "custom_components/dwd/coordinator.py",
+   "line": 179,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

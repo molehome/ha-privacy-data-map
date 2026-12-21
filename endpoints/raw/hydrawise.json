@@ -1,0 +1,36 @@
+{
+ "domain": "hydrawise",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pydrawise": "2026.11.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.hydrawise.com",
+   "template": false,
+   "url": "https://api.hydrawise.com/api/v1",
+   "source": "library",
+   "package": "pydrawise",
+   "version": "2026.11.0",
+   "file": "pydrawise/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "app.hydrawise.com",
+   "template": false,
+   "url": "https://app.hydrawise.com/api/v2/graph",
+   "source": "library",
+   "package": "pydrawise",
+   "version": "2026.11.0",
+   "file": "pydrawise/const.py",
+   "line": 5,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

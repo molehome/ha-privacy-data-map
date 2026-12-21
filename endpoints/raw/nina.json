@@ -1,0 +1,47 @@
+{
+ "domain": "nina",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pynina": "1.0.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "warnung.bund.de",
+   "template": false,
+   "url": "https://warnung.bund.de/api31/dashboard/",
+   "source": "library",
+   "package": "pynina",
+   "version": "1.0.4",
+   "file": "pynina/const.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "www.xoev.de",
+   "template": false,
+   "url": "http://www.xoev.de/de/xrepository/framework/1/datenbereitstellung",
+   "source": "library",
+   "package": "pynina",
+   "version": "1.0.4",
+   "file": "pynina/const.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "www.xrepository.de",
+   "template": false,
+   "url": "https://www.xrepository.de/api/codeliste/",
+   "source": "library",
+   "package": "pynina",
+   "version": "1.0.4",
+   "file": "pynina/const.py",
+   "line": 4,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,93 @@
+{
+ "domain": "connectlife",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "oyvindwe/connectlife-ha": "272c91377f77c44c69b160d22a05621c2ff8708c"
+  },
+  "libraries": {
+   "connectlife": "0.16.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.eu1.gigya.com",
+   "template": false,
+   "url": "https://accounts.eu1.gigya.com/accounts.login",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/api.py",
+   "line": 237,
+   "comment": false
+  },
+  {
+   "host": "api.connectlife.io",
+   "template": false,
+   "url": "https://api.connectlife.io/swagger/oauth2-redirect.html",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/api.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "clife-eu-gateway.hijuconn.com",
+   "template": false,
+   "url": "https://clife-eu-gateway.hijuconn.com",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/api.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "clife-ru2-gateway.hijuconn.com",
+   "template": false,
+   "url": "https://clife-ru2-gateway.hijuconn.com",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/trir.py",
+   "line": 48,
+   "comment": false
+  },
+  {
+   "host": "juapi-3rd.hijuconn.com",
+   "template": false,
+   "url": "https://juapi-3rd.hijuconn.com",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/oauth.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "oauth.hijuconn.com",
+   "template": false,
+   "url": "https://oauth.hijuconn.com/oauth/authorize",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/api.py",
+   "line": 240,
+   "comment": false
+  },
+  {
+   "host": "oauth.hijuconn.com",
+   "template": false,
+   "url": "https://oauth.hijuconn.com/login",
+   "source": "library",
+   "package": "connectlife",
+   "version": "0.16.0",
+   "file": "connectlife/oauth.py",
+   "line": 43,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

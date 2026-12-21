@@ -1,0 +1,80 @@
+{
+ "domain": "husqvarna_automower",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aioautomower": "3.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.amc.husqvarna.dev",
+   "template": false,
+   "url": "https://api.amc.husqvarna.dev/v1",
+   "source": "library",
+   "package": "aioautomower",
+   "version": "3.2.0",
+   "file": "aioautomower/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "api.authentication.husqvarnagroup.dev",
+   "template": false,
+   "url": "https://api.authentication.husqvarnagroup.dev/v1",
+   "source": "library",
+   "package": "aioautomower",
+   "version": "3.2.0",
+   "file": "aioautomower/const.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "api.authentication.husqvarnagroup.dev",
+   "template": false,
+   "url": "https://api.authentication.husqvarnagroup.dev/v1/oauth2/authorize",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "husqvarna_automower/const.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "developer.husqvarnagroup.cloud",
+   "template": false,
+   "url": "https://developer.husqvarnagroup.cloud/",
+   "source": "library",
+   "package": "aioautomower",
+   "version": "3.2.0",
+   "file": "aioautomower/const.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "developer.husqvarnagroup.cloud",
+   "template": false,
+   "url": "https://developer.husqvarnagroup.cloud/applications",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "husqvarna_automower/config_flow.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "ws.openapi.husqvarna.dev",
+   "template": false,
+   "url": "wss://ws.openapi.husqvarna.dev/v1",
+   "source": "library",
+   "package": "aioautomower",
+   "version": "3.2.0",
+   "file": "aioautomower/const.py",
+   "line": 18,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

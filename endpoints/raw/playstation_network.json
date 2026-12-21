@@ -1,0 +1,125 @@
+{
+ "domain": "playstation_network",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "PSNAWP": "3.1.0",
+   "pyrate-limiter": "4.5.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "ca.account.sony.com",
+   "template": false,
+   "url": "https://ca.account.sony.com/api",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/utils/endpoints.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "ca.account.sony.com",
+   "template": false,
+   "url": "https://ca.account.sony.com/api/v1/ssocookie",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "playstation_network/const.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "dms.api.playstation.com",
+   "template": false,
+   "url": "https://dms.api.playstation.com/api",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/utils/endpoints.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "m.np.playstation.com",
+   "template": false,
+   "url": "https://m.np.playstation.com/api/userProfile/v1/internal/users",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/utils/endpoints.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "playstation.com",
+   "template": false,
+   "url": "https://playstation.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "playstation_network/const.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "serialstation.com",
+   "template": false,
+   "url": "https://serialstation.com/trophies/",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/psnawp.py",
+   "line": 187,
+   "comment": true
+  },
+  {
+   "host": "tmdb.np.dl.playstation.net",
+   "template": false,
+   "url": "https://tmdb.np.dl.playstation.net/tmdb/{self.title_id}_{digest}/ICON0.PNG",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/models/game_title.py",
+   "line": 209,
+   "comment": false
+  },
+  {
+   "host": "us-prof.np.community.playstation.net",
+   "template": false,
+   "url": "https://us-prof.np.community.playstation.net/userProfile/v1/users",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/utils/endpoints.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "www.sqlite.org",
+   "template": false,
+   "url": "https://www.sqlite.org/wal.html",
+   "source": "library",
+   "package": "pyrate-limiter",
+   "version": "4.5.1",
+   "file": "pyrate_limiter/buckets/sqlite_bucket.py",
+   "line": 269,
+   "comment": true
+  },
+  {
+   "host": "www.truetrophies.com",
+   "template": false,
+   "url": "https://www.truetrophies.com/leaderboard/gamer/gamesplayed",
+   "source": "library",
+   "package": "PSNAWP",
+   "version": "3.1.0",
+   "file": "psnawp_api/psnawp.py",
+   "line": 211,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

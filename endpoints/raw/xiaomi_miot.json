@@ -1,0 +1,502 @@
+{
+ "domain": "xiaomi_miot",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "al-one/hass-xiaomi-miot": "2d59c1ea1565458c96837a52d3cd10c04af677f3"
+  },
+  "libraries": {
+   "construct": "2.10.70",
+   "python-miio": "0.5.12",
+   "micloud": "0.6"
+  }
+ },
+ "hits": [
+  {
+   "host": "account.xiaomi.com",
+   "template": false,
+   "url": "https://account.xiaomi.com",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/xiaomi_cloud.py",
+   "line": 63,
+   "comment": false
+  },
+  {
+   "host": "account.xiaomi.com",
+   "template": false,
+   "url": "https://account.xiaomi.com/pass/serviceLogin?sid=xiaomiio&_json=true",
+   "source": "library",
+   "package": "micloud",
+   "version": "0.6",
+   "file": "micloud-0.6/micloud/micloud.py",
+   "line": 132,
+   "comment": false
+  },
+  {
+   "host": "api.io.mi.com",
+   "template": false,
+   "url": "https://api.io.mi.com",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/system_health.py",
+   "line": 26,
+   "comment": false
+  },
+  {
+   "host": "api2.mina.mi.com",
+   "template": false,
+   "url": "https://api2.mina.mi.com/admin/v2/device_list",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/xiaomi_cloud.py",
+   "line": 298,
+   "comment": false
+  },
+  {
+   "host": "api2.mina.mi.com",
+   "template": false,
+   "url": "https://api2.mina.mi.com/admin/v2/device_list",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/media_player.py",
+   "line": 403,
+   "comment": false
+  },
+  {
+   "host": "business.smartcamera.api.io.mi.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/camera.py",
+   "line": 200,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/protocol-buffers/docs/encoding",
+   "source": "library",
+   "package": "construct",
+   "version": "2.10.70",
+   "file": "construct/core.py",
+   "line": 1600,
+   "comment": true
+  },
+  {
+   "host": "docs.scipy.org",
+   "template": false,
+   "url": "https://docs.scipy.org/doc/numpy/reference/generated/numpy.load.html#numpy.load",
+   "source": "library",
+   "package": "construct",
+   "version": "2.10.70",
+   "file": "construct/core.py",
+   "line": 3346,
+   "comment": true
+  },
+  {
+   "host": "ffmpeg.org",
+   "template": false,
+   "url": "http://ffmpeg.org/ffmpeg-all.html",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/camera.py",
+   "line": 121,
+   "comment": true
+  },
+  {
+   "host": "hacc.miot-spec.com",
+   "template": false,
+   "url": "https://hacc.miot-spec.com/api/track",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/utils.py",
+   "line": 413,
+   "comment": false
+  },
+  {
+   "host": "home.miot-spec.com",
+   "template": false,
+   "url": "https://home.miot-spec.com/spec/{model}",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/config_flow.py",
+   "line": 929,
+   "comment": false
+  },
+  {
+   "host": "home.miot-spec.com",
+   "template": false,
+   "url": "https://home.miot-spec.com/s/{self.model}",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/device.py",
+   "line": 385,
+   "comment": false
+  },
+  {
+   "host": "home.miot-spec.com",
+   "template": false,
+   "url": "https://home.miot-spec.com/spec/mrbond.airer.m33a",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/light.py",
+   "line": 98,
+   "comment": true
+  },
+  {
+   "host": "home.miot-spec.com",
+   "template": false,
+   "url": "https://home.miot-spec.com/?cant-reach",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/system_health.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "home.miot-spec.com",
+   "template": false,
+   "url": "https://home.miot-spec.com/spec/mmgg.pet_waterer.s1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/petwaterdispenser/device.py",
+   "line": 19,
+   "comment": true
+  },
+  {
+   "host": "home.miot-spec.com",
+   "template": false,
+   "url": "https://home.miot-spec.com/spec/dreame.vacuum.mc1808",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/vacuum/dreame/dreamevacuum_miot.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "i.mi.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/xiaomi_cloud.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "iot.mi.com",
+   "template": false,
+   "url": "https://iot.mi.com/new/doc/embedded-development/ble/object-definition",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/binary_sensor.py",
+   "line": 203,
+   "comment": true
+  },
+  {
+   "host": "iot.mi.com",
+   "template": false,
+   "url": "https://iot.mi.com/new/doc/accesses/direct-access/other-platform-access/control-api#MIOT%E7%8A%B6%E6%80%81%E7%A0%81",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/miot_spec.py",
+   "line": 38,
+   "comment": true
+  },
+  {
+   "host": "iot.mi.com",
+   "template": false,
+   "url": "https://iot.mi.com/new/doc/accesses/direct-access/embedded-development/ble/object-definition#%E7%89%99%E5%88%B7%E4%BA%8B%E4%BB%B6",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/templates.py",
+   "line": 4,
+   "comment": true
+  },
+  {
+   "host": "iot.mi.com",
+   "template": false,
+   "url": "https://iot.mi.com/new/doc/tools-and-resources/design/spec/description",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/translation_languages.py",
+   "line": 1,
+   "comment": true
+  },
+  {
+   "host": "live.xmcdn.com",
+   "template": false,
+   "url": "http://live.xmcdn.com/live/764/64.m3u8",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/gateway/radio.py",
+   "line": 32,
+   "comment": true
+  },
+  {
+   "host": "miio.info",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/device.py",
+   "line": 1914,
+   "comment": false
+  },
+  {
+   "host": "miio.info",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/mini_miio.py",
+   "line": 203,
+   "comment": false
+  },
+  {
+   "host": "miio.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/device.py",
+   "line": 153,
+   "comment": false
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/miot_spec.py",
+   "line": 462,
+   "comment": false
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/spec/services",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/system_health.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2",
+   "source": "library",
+   "package": "micloud",
+   "version": "0.6",
+   "file": "micloud-0.6/micloud/miotspec.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "http://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:air-conditioner:0000A004:xiaomi-mc4:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/airconditioner_miot.py",
+   "line": 22,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:air-monitor:0000A008:cgllc-cgdn1:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/airqualitymonitor_miot.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "http://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:curtain:0000A00C:lumi-hagl05:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/curtain_youpin.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:heater:0000A01A:zhimi-mc2:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/heater_miot.py",
+   "line": 14,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:air-purifier:0000A007:zhimi-mb4:2",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/airpurifier/zhimi/airpurifier_miot.py",
+   "line": 50,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:fan:0000A005:dmaker-p9:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/fan/dmaker/fan_miot.py",
+   "line": 21,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:fan:0000A005:zhimi-za5:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/fan/zhimi/zhimi_miot.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:humidifier:0000A00E:deerma-jsqs:2",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/humidifier/deerma/airhumidifier_jsqs.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "http://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:humidifier:0000A00E:zhimi-ca4:2",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/humidifier/zhimi/airhumidifier_miot.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "https://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:vacuum:0000A006:mijia-v1:1",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/vacuum/mijia/g1vacuum.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "miot-spec.org",
+   "template": false,
+   "url": "http://miot-spec.org/miot-spec-v2/instance?type=urn:miot-spec-v2:device:switch:0000A003:yeelink-sw1:1:0000C809",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/yeelight_dual_switch.py",
+   "line": 22,
+   "comment": true
+  },
+  {
+   "host": "processor.smartcamera.api.io.mi.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/camera.py",
+   "line": 283,
+   "comment": false
+  },
+  {
+   "host": "spec.miot-spec.com",
+   "template": false,
+   "url": "https://spec.miot-spec.com",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/core/miot_spec.py",
+   "line": 463,
+   "comment": false
+  },
+  {
+   "host": "sts.api.io.mi.com",
+   "template": false,
+   "url": "https://sts.api.io.mi.com/sts",
+   "source": "library",
+   "package": "micloud",
+   "version": "0.6",
+   "file": "micloud-0.6/micloud/micloud.py",
+   "line": 160,
+   "comment": false
+  },
+  {
+   "host": "userprofile.mina.mi.com",
+   "template": false,
+   "url": "https://userprofile.mina.mi.com/device_profile/v2/conversation",
+   "source": "custom",
+   "package": "al-one/hass-xiaomi-miot",
+   "version": "2d59c1ea1565",
+   "file": "custom_components/xiaomi_miot/sensor.py",
+   "line": 776,
+   "comment": false
+  },
+  {
+   "host": "www.yeelight.com",
+   "template": false,
+   "url": "https://www.yeelight.com/download/Yeelight_Inter-Operation_Spec.pdf",
+   "source": "library",
+   "package": "python-miio",
+   "version": "0.5.12",
+   "file": "miio/integrations/light/yeelight/yeelight.py",
+   "line": 249,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,25 @@
+{
+ "domain": "pushover",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pushover_complete": "1.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.pushover.net",
+   "template": false,
+   "url": "https://api.pushover.net/1/",
+   "source": "library",
+   "package": "pushover_complete",
+   "version": "1.2.0",
+   "file": "pushover_complete/pushover_api.py",
+   "line": 14,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

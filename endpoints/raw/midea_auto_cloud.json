@@ -1,0 +1,38 @@
+{
+ "domain": "midea_auto_cloud",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "sususweet/midea_auto_cloud": "116515622725f5ec67893a6ec40f70697c20f864"
+  },
+  "libraries": {
+   "lupa": "2.9"
+  }
+ },
+ "hits": [
+  {
+   "host": "mp-prod.appsmb.com",
+   "template": false,
+   "url": "https://mp-prod.appsmb.com/mas/v5/app/proxy?alias=",
+   "source": "custom",
+   "package": "sususweet/midea_auto_cloud",
+   "version": "116515622725",
+   "file": "custom_components/midea_auto_cloud/core/cloud.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "mp-prod.smartmidea.net",
+   "template": false,
+   "url": "https://mp-prod.smartmidea.net/mas/v5/app/proxy?alias=",
+   "source": "custom",
+   "package": "sususweet/midea_auto_cloud",
+   "version": "116515622725",
+   "file": "custom_components/midea_auto_cloud/core/cloud.py",
+   "line": 24,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

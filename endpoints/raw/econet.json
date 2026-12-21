@@ -1,0 +1,25 @@
+{
+ "domain": "econet",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyeconet": "0.3.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "rheem.rheemconnect.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyeconet",
+   "version": "0.3.1",
+   "file": "pyeconet/api.py",
+   "line": 21,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

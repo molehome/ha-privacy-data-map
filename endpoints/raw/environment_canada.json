@@ -1,0 +1,135 @@
+{
+ "domain": "environment_canada",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "env-canada": "0.20.8"
+  }
+ },
+ "hits": [
+  {
+   "host": "climate.weather.gc.ca",
+   "template": false,
+   "url": "https://climate.weather.gc.ca/historical_data/search_historic_data_stations_{}.html",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_historical.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "dd.weather.gc.ca",
+   "template": false,
+   "url": "https://dd.weather.gc.ca/today/air_quality/doc/AQHI_XML_File_List.xml",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_aqhi.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "dd.weather.gc.ca",
+   "template": false,
+   "url": "https://dd.weather.gc.ca/today/hydrometric/doc/hydrometric_StationList.csv",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_hydro.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "dd.weather.gc.ca",
+   "template": false,
+   "url": "https://dd.weather.gc.ca/today/citypage_weather/docs/site_list_towns_en.csv",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_weather.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "dd.weatheroffice.ec.gc.ca",
+   "template": false,
+   "url": "http://dd.weatheroffice.ec.gc.ca/citypage_weather/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "environment_canada/weather.py",
+   "line": 43,
+   "comment": true
+  },
+  {
+   "host": "geo.weather.gc.ca",
+   "template": false,
+   "url": "https://geo.weather.gc.ca/geomet",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_alerts.py",
+   "line": 37,
+   "comment": false
+  },
+  {
+   "host": "geo.weather.gc.ca",
+   "template": false,
+   "url": "https://geo.weather.gc.ca/geomet",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_geomet.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "maps.geogratis.gc.ca",
+   "template": false,
+   "url": "https://maps.geogratis.gc.ca/wms/CBMT",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_map.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "weather.gc.ca",
+   "template": false,
+   "url": "https://weather.gc.ca",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_legend.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "weather.gc.ca",
+   "template": false,
+   "url": "https://weather.gc.ca/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "environment_canada/coordinator.py",
+   "line": 60,
+   "comment": false
+  },
+  {
+   "host": "www.opengis.net",
+   "template": false,
+   "url": "http://www.opengis.net/wms",
+   "source": "library",
+   "package": "env-canada",
+   "version": "0.20.8",
+   "file": "env_canada/ec_geomet.py",
+   "line": 45,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

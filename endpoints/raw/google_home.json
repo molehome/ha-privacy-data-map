@@ -1,0 +1,183 @@
+{
+ "domain": "google_home",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "leikoilja/ha-google-home": "029aa56a10dc434cb5cef5e94865d460705b0272"
+  },
+  "libraries": {
+   "bluetooth-data-tools": "1.29.24",
+   "ghome-local-api": "0.1.0",
+   "glocaltokens": "2.1.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.google.com",
+   "template": false,
+   "url": "https://accounts.google.com/.well-known/openid-configuration",
+   "source": "library",
+   "package": "glocaltokens",
+   "version": "2.1.1",
+   "file": "glocaltokens/const.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "accounts.google.com",
+   "template": false,
+   "url": "https://accounts.google.com/EmbeddedSetup",
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/config_flow.py",
+   "line": 82,
+   "comment": false
+  },
+  {
+   "host": "com.google.android.apps.chromecast.app",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "glocaltokens",
+   "version": "2.1.1",
+   "file": "glocaltokens/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "contributors.home-assistant.io",
+   "template": false,
+   "url": "https://contributors.home-assistant.io/core/quality-scale/rules/",
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/quality_scale.yaml",
+   "line": 2,
+   "comment": false
+  },
+  {
+   "host": "gmail.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/config_flow.py",
+   "line": 77,
+   "comment": false
+  },
+  {
+   "host": "googlemail.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/config_flow.py",
+   "line": 77,
+   "comment": false
+  },
+  {
+   "host": "ha-google-home.pages.dev",
+   "template": false,
+   "url": "https://ha-google-home.pages.dev/installation/",
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/config_flow.py",
+   "line": 80,
+   "comment": false
+  },
+  {
+   "host": "ha-google-home.pages.dev",
+   "template": false,
+   "url": "https://ha-google-home.pages.dev/configuration/#turn-off-polling",
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/const.py",
+   "line": 68,
+   "comment": false
+  },
+  {
+   "host": "ha-google-home.pages.dev",
+   "template": false,
+   "url": "https://ha-google-home.pages.dev/",
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/manifest.json",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "ha-google-home.pages.dev",
+   "template": false,
+   "url": "https://ha-google-home.pages.dev/troubleshooting/",
+   "source": "custom",
+   "package": "leikoilja/ha-google-home",
+   "version": "029aa56a10dc",
+   "file": "custom_components/google_home/system_health.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "lore.kernel.org",
+   "template": false,
+   "url": "https://lore.kernel.org/lkml/20170404171826.25030-1-marc.zyngier@arm.com/",
+   "source": "library",
+   "package": "bluetooth-data-tools",
+   "version": "1.29.24",
+   "file": "bluetooth_data_tools/time.py",
+   "line": 23,
+   "comment": true
+  },
+  {
+   "host": "openidconnect.googleapis.com",
+   "template": false,
+   "url": "https://openidconnect.googleapis.com/v1/userinfo",
+   "source": "library",
+   "package": "glocaltokens",
+   "version": "2.1.1",
+   "file": "glocaltokens/const.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "www.google.com",
+   "template": false,
+   "url": "https://www.google.com/accounts/OAuthLogin",
+   "source": "library",
+   "package": "glocaltokens",
+   "version": "2.1.1",
+   "file": "glocaltokens/const.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/userinfo.email",
+   "source": "library",
+   "package": "glocaltokens",
+   "version": "2.1.1",
+   "file": "glocaltokens/const.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "www.mdpi.com",
+   "template": false,
+   "url": "https://www.mdpi.com/2227-7390/10/22/4346",
+   "source": "library",
+   "package": "bluetooth-data-tools",
+   "version": "1.29.24",
+   "file": "bluetooth_data_tools/privacy.py",
+   "line": 10,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,457 @@
+{
+ "domain": "teamtracker",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "vasqued2/ha-teamtracker": "5fff9bdf5101924af2e32d4c5a6c1def2fb9266e"
+  },
+  "libraries": {
+   "arrow": "1.4.0",
+   "aiofiles": "25.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "1000logos.net",
+   "template": false,
+   "url": "https://1000logos.net/wp-content/uploads/2019/02/CFL-Logo-SVG_001.svg",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "bchl.ca",
+   "template": false,
+   "url": "https://bchl.ca/wp-content/uploads/2015/12/BCHL-Footer-Logo.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 236,
+   "comment": false
+  },
+  {
+   "host": "cdn.chl.ca",
+   "template": false,
+   "url": "https://cdn.chl.ca/uploads/chl/2014/05/06154138/CHL.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 117,
+   "comment": false
+  },
+  {
+   "host": "cdn0.iconfinder.com",
+   "template": false,
+   "url": "https://cdn0.iconfinder.com/data/icons/shift-interfaces/32/Error-512.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/const.py",
+   "line": 183,
+   "comment": false
+  },
+  {
+   "host": "cflscoreboard.cfl.ca",
+   "template": false,
+   "url": "https://cflscoreboard.cfl.ca/json/scoreboard",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_cflscoreboard.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "chl.ca",
+   "template": false,
+   "url": "https://chl.ca/ohl/gamecentre/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 124,
+   "comment": false
+  },
+  {
+   "host": "dbukjj6eu5tsf.cloudfront.net",
+   "template": false,
+   "url": "https://dbukjj6eu5tsf.cloudfront.net/ushl.sidearmsports.com/images/responsive_2022/ushl_on-dark.svg",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 222,
+   "comment": false
+  },
+  {
+   "host": "docs.microsoft.com",
+   "template": false,
+   "url": "https://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/ctime-ctime32-ctime64-wctime-wctime32-wctime64",
+   "source": "library",
+   "package": "arrow",
+   "version": "1.4.0",
+   "file": "arrow/constants.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "gsm-widgets.betstream.betgenius.com",
+   "template": false,
+   "url": "https://gsm-widgets.betstream.betgenius.com/img/competitions/cfl/competitors-logos/dark/83579.svg",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "lscluster.hockeytech.com",
+   "template": false,
+   "url": "https://lscluster.hockeytech.com/feed/index.php",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_hockeytech.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "media.chl.ca",
+   "template": false,
+   "url": "https://media.chl.ca/wp-content/uploads/sites/5/2023/05/25210408/logo_OHL_lg_white-1.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 123,
+   "comment": false
+  },
+  {
+   "host": "mintlify.wiki",
+   "template": false,
+   "url": "https://mintlify.wiki/Pharaoh-Labs/teamarr/reference/provider-hockeytech",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_hockeytech.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "site.api.espn.com",
+   "template": false,
+   "url": "https://site.api.espn.com/apis/site/v2/sports",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_espn.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "site.api.espn.com",
+   "template": false,
+   "url": "https://site.api.espn.com/apis/site/v2/sports",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_espn_all.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "sports.core.api.espn.com",
+   "template": false,
+   "url": "https://sports.core.api.espn.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_espn_all.py",
+   "line": 26,
+   "comment": false
+  },
+  {
+   "host": "statsapi.mlb.com",
+   "template": false,
+   "url": "https://statsapi.mlb.com/api",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_mlbstats.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "theahl.com",
+   "template": false,
+   "url": "https://theahl.com/stats/game-center/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 145,
+   "comment": false
+  },
+  {
+   "host": "ticats.ca",
+   "template": false,
+   "url": "https://ticats.ca",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "upload.wikimedia.org",
+   "template": false,
+   "url": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a5/Maritime_Junior_A_Hockey_League_Logo.svg/250px-Maritime_Junior_A_Hockey_League_Logo.svg.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 263,
+   "comment": false
+  },
+  {
+   "host": "ushl.com",
+   "template": false,
+   "url": "https://ushl.com/ht/#/game-summary/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 223,
+   "comment": false
+  },
+  {
+   "host": "www.ajhl.ca",
+   "template": false,
+   "url": "https://www.ajhl.ca/wp-content/uploads/sites/2/2023/06/ajhl.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 250,
+   "comment": false
+  },
+  {
+   "host": "www.argonauts.ca",
+   "template": false,
+   "url": "https://www.argonauts.ca",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 105,
+   "comment": false
+  },
+  {
+   "host": "www.bclions.com",
+   "template": false,
+   "url": "https://www.bclions.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 60,
+   "comment": false
+  },
+  {
+   "host": "www.bluebombers.com",
+   "template": false,
+   "url": "https://www.bluebombers.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 78,
+   "comment": false
+  },
+  {
+   "host": "www.cfl.ca",
+   "template": false,
+   "url": "https://www.cfl.ca/games/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "www.goelks.com",
+   "template": false,
+   "url": "https://www.goelks.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 96,
+   "comment": false
+  },
+  {
+   "host": "www.milb.com",
+   "template": false,
+   "url": "https://www.milb.com/gameday/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 552,
+   "comment": false
+  },
+  {
+   "host": "www.mjhlhockey.ca",
+   "template": false,
+   "url": "https://www.mjhlhockey.ca/wp-content/uploads/sites/2/2024/08/MJHL-8.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 257,
+   "comment": false
+  },
+  {
+   "host": "www.mlb.com",
+   "template": false,
+   "url": "https://www.mlb.com/gameday/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 274,
+   "comment": false
+  },
+  {
+   "host": "www.mlbstatic.com",
+   "template": false,
+   "url": "https://www.mlbstatic.com/team-logos/league-on-light/1.svg",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 273,
+   "comment": false
+  },
+  {
+   "host": "www.montrealalouettes.com",
+   "template": false,
+   "url": "https://www.montrealalouettes.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 42,
+   "comment": false
+  },
+  {
+   "host": "www.ojhl.ca",
+   "template": false,
+   "url": "https://www.ojhl.ca/wp-content/uploads/sites/2/2023/04/default-300x200.jpg",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 229,
+   "comment": false
+  },
+  {
+   "host": "www.ottawaredblacks.com",
+   "template": false,
+   "url": "https://www.ottawaredblacks.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 51,
+   "comment": false
+  },
+  {
+   "host": "www.reddit.com",
+   "template": false,
+   "url": "https://www.reddit.com/r/Sabermetrics/comments/wcf3kr/how_to_get_live_milb_game_data/",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/provide_mlbstats.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "www.riderville.com",
+   "template": false,
+   "url": "https://www.riderville.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 69,
+   "comment": false
+  },
+  {
+   "host": "www.sample.com",
+   "template": false,
+   "url": "https://www.sample.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "www.sjhl.ca",
+   "template": false,
+   "url": "https://www.sjhl.ca/wp-content/uploads/sites/2/2019/04/cropped-sjhl-512.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 243,
+   "comment": false
+  },
+  {
+   "host": "www.stampeders.com",
+   "template": false,
+   "url": "https://www.stampeders.com",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 87,
+   "comment": false
+  },
+  {
+   "host": "www.themhl.ca",
+   "template": false,
+   "url": "https://www.themhl.ca/wp-content/uploads/sites/2/2018/10/QMJHL-Logo.png",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 137,
+   "comment": false
+  },
+  {
+   "host": "www.thepwhl.com",
+   "template": false,
+   "url": "https://www.thepwhl.com/en/stats/game-center/{event_id}",
+   "source": "custom",
+   "package": "vasqued2/ha-teamtracker",
+   "version": "5fff9bdf5101",
+   "file": "custom_components/teamtracker/overrides/default.json",
+   "line": 158,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

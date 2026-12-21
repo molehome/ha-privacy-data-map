@@ -1,0 +1,50 @@
+{
+ "domain": "solcast_solar",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "BJReplay/ha-solcast-solar": "5a15089952f135051cb51f6afac9f5eac04f52d8"
+  },
+  "libraries": {
+   "aiofiles": "25.1.0",
+   "asyncinotify": "4.4.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.solcast.com.au",
+   "template": false,
+   "url": "https://api.solcast.com.au",
+   "source": "custom",
+   "package": "BJReplay/ha-solcast-solar",
+   "version": "5a15089952f1",
+   "file": "custom_components/solcast_solar/const.py",
+   "line": 150,
+   "comment": false
+  },
+  {
+   "host": "man7.org",
+   "template": false,
+   "url": "http://man7.org/linux/man-pages/man7/inotify.7.html",
+   "source": "library",
+   "package": "asyncinotify",
+   "version": "4.4.4",
+   "file": "asyncinotify/__init__.py",
+   "line": 326,
+   "comment": true
+  },
+  {
+   "host": "toolkit.solcast.com.au",
+   "template": false,
+   "url": "https://toolkit.solcast.com.au/",
+   "source": "custom",
+   "package": "BJReplay/ha-solcast-solar",
+   "version": "5a15089952f1",
+   "file": "custom_components/solcast_solar/const.py",
+   "line": 99,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

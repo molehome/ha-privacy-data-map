@@ -1,0 +1,25 @@
+{
+ "domain": "carbon_intensity",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "BottlecapDave/HomeAssistant-CarbonIntensity": "f17bd5d83c468297783af520725e0f72706b855d"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "api.carbonintensity.org.uk",
+   "template": false,
+   "url": "https://api.carbonintensity.org.uk",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-CarbonIntensity",
+   "version": "f17bd5d83c46",
+   "file": "custom_components/carbon_intensity/api_client/__init__.py",
+   "line": 12,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

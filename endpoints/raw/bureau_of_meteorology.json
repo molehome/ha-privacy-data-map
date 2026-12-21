@@ -1,0 +1,82 @@
+{
+ "domain": "bureau_of_meteorology",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "bremor/bureau_of_meteorology": "7f849d2f4a8fc1246ec3df48467c5c3c8dd91d8f"
+  },
+  "libraries": {
+   "iso8601": "2.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.bom.gov.au",
+   "template": false,
+   "url": "https://api.bom.gov.au/apikey/v1",
+   "source": "custom",
+   "package": "bremor/bureau_of_meteorology",
+   "version": "7f849d2f4a8f",
+   "file": "custom_components/bureau_of_meteorology/PyBoM/api_client.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "bitbucket.org",
+   "template": false,
+   "url": "https://bitbucket.org/micktwomey/pyiso8601/issues/19",
+   "source": "library",
+   "package": "iso8601",
+   "version": "2.1.0",
+   "file": "iso8601/test_iso8601.py",
+   "line": 21,
+   "comment": true
+  },
+  {
+   "host": "code.google.com",
+   "template": false,
+   "url": "https://code.google.com/p/pyiso8601/issues/detail?id=14",
+   "source": "library",
+   "package": "iso8601",
+   "version": "2.1.0",
+   "file": "iso8601/test_iso8601.py",
+   "line": 55,
+   "comment": true
+  },
+  {
+   "host": "delete.me.uk",
+   "template": false,
+   "url": "http://delete.me.uk/2005/03/iso8601.html",
+   "source": "library",
+   "package": "iso8601",
+   "version": "2.1.0",
+   "file": "iso8601/iso8601.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "www.bom.gov.au",
+   "template": false,
+   "url": "https://www.bom.gov.au",
+   "source": "custom",
+   "package": "bremor/bureau_of_meteorology",
+   "version": "7f849d2f4a8f",
+   "file": "custom_components/bureau_of_meteorology/PyBoM/api_client.py",
+   "line": 184,
+   "comment": false
+  },
+  {
+   "host": "www.bom.gov.au",
+   "template": false,
+   "url": "https://www.bom.gov.au/warning/{slug}/{product_id}",
+   "source": "custom",
+   "package": "bremor/bureau_of_meteorology",
+   "version": "7f849d2f4a8f",
+   "file": "custom_components/bureau_of_meteorology/PyBoM/warning_mapper.py",
+   "line": 172,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

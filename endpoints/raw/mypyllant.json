@@ -1,0 +1,82 @@
+{
+ "domain": "mypyllant",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "signalkraft/mypyllant-component": "f5a083c19f196f814a68fb285d3e442f60c6771d"
+  },
+  "libraries": {
+   "myPyllant": "0.9.23"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.vaillant-group.com",
+   "template": false,
+   "url": "https://api.vaillant-group.com/service-connected-control/end-user-app-api/v1",
+   "source": "library",
+   "package": "myPyllant",
+   "version": "0.9.23",
+   "file": "myPyllant/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "api.vaillant-group.com",
+   "template": false,
+   "url": "https://api.vaillant-group.com/",
+   "source": "custom",
+   "package": "signalkraft/mypyllant-component",
+   "version": "f5a083c19f19",
+   "file": "custom_components/mypyllant/coordinator.py",
+   "line": 108,
+   "comment": false
+  },
+  {
+   "host": "docs.aiohttp.org",
+   "template": false,
+   "url": "https://docs.aiohttp.org/en/stable/tracing_reference.html#aiohttp.TraceConfig.on_request_start",
+   "source": "library",
+   "package": "myPyllant",
+   "version": "0.9.23",
+   "file": "myPyllant/http_client.py",
+   "line": 62,
+   "comment": true
+  },
+  {
+   "host": "identity.vaillant-group.com",
+   "template": false,
+   "url": "https://identity.vaillant-group.com/auth/realms",
+   "source": "library",
+   "package": "myPyllant",
+   "version": "0.9.23",
+   "file": "myPyllant/const.py",
+   "line": 1,
+   "comment": false
+  },
+  {
+   "host": "www.eu-data-act.vaillant-group.com",
+   "template": false,
+   "url": "https://www.eu-data-act.vaillant-group.com",
+   "source": "library",
+   "package": "myPyllant",
+   "version": "0.9.23",
+   "file": "myPyllant/const.py",
+   "line": 89,
+   "comment": false
+  },
+  {
+   "host": "www.eu-data-act.vaillant-group.com",
+   "template": false,
+   "url": "https://www.eu-data-act.vaillant-group.com",
+   "source": "library",
+   "package": "myPyllant",
+   "version": "0.9.23",
+   "file": "myPyllant/data_act.py",
+   "line": 3,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

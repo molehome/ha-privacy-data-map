@@ -1,0 +1,67 @@
+{
+ "domain": "analytics",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "analytics-api-dev.home-assistant.io",
+   "template": false,
+   "url": "https://analytics-api-dev.home-assistant.io/v1",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "analytics/const.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "analytics-api.home-assistant.io",
+   "template": false,
+   "url": "https://analytics-api.home-assistant.io/v1",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "analytics/const.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "device-database.eco-dev-aws.openhomefoundation.com",
+   "template": false,
+   "url": "https://device-database.eco-dev-aws.openhomefoundation.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "analytics/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "forms.gle",
+   "template": false,
+   "url": "https://forms.gle/GqvRmgmghSDco8M46",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "analytics/manifest.json",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "www.openhomefoundation.org",
+   "template": false,
+   "url": "https://www.openhomefoundation.org/device-database-data-use-statement",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "analytics/strings.json",
+   "line": 9,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

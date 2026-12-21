@@ -1,0 +1,80 @@
+{
+ "domain": "surepetcare",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "surepy": "0.10.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "app.api.surehub.io",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "surepy",
+   "version": "0.10.0",
+   "file": "surepy/client.py",
+   "line": 146,
+   "comment": false
+  },
+  {
+   "host": "app.api.surehub.io",
+   "template": false,
+   "url": "https://app.api.surehub.io/api",
+   "source": "library",
+   "package": "surepy",
+   "version": "0.10.0",
+   "file": "surepy/const.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "surehub.io",
+   "template": false,
+   "url": "https://surehub.io/assets/images/hub-icon.svg",
+   "source": "library",
+   "package": "surepy",
+   "version": "0.10.0",
+   "file": "surepy/entities/devices.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "surehub.io",
+   "template": false,
+   "url": "https://surehub.io/assets/images/no-pet-pic-dark.svg",
+   "source": "library",
+   "package": "surepy",
+   "version": "0.10.0",
+   "file": "surepy/entities/pet.py",
+   "line": 77,
+   "comment": false
+  },
+  {
+   "host": "surepetcare.io",
+   "template": false,
+   "url": "https://surepetcare.io/dashboard/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "surepetcare/entity.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "surepetcare.io",
+   "template": false,
+   "url": "https://surepetcare.io",
+   "source": "library",
+   "package": "surepy",
+   "version": "0.10.0",
+   "file": "surepy/client.py",
+   "line": 150,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

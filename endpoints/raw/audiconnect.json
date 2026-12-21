@@ -1,0 +1,247 @@
+{
+ "domain": "audiconnect",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "audiconnect/audi_connect_ha": "21cad9c4392194a5b8589fe92f3573258b09b029"
+  },
+  "libraries": {
+   "beautifulsoup4": "4.15.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "*.bff.cariad.digital",
+   "template": true,
+   "url": "https://{region}.bff.cariad.digital",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 772,
+   "comment": false
+  },
+  {
+   "host": "api.cariad.com",
+   "template": false,
+   "url": "https://api.cariad.com",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 284,
+   "comment": false
+  },
+  {
+   "host": "app-api.live-my.audi.com",
+   "template": false,
+   "url": "https://app-api.live-my.audi.com/vgql/v1/graphql",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 537,
+   "comment": false
+  },
+  {
+   "host": "app-api.my.aoa.audi.com",
+   "template": false,
+   "url": "https://app-api.my.aoa.audi.com/vgql/v1/graphql",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 535,
+   "comment": false
+  },
+  {
+   "host": "audi.de",
+   "template": false,
+   "url": "http://audi.de/connect/rlu",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 849,
+   "comment": true
+  },
+  {
+   "host": "bugs.launchpad.net",
+   "template": false,
+   "url": "https://bugs.launchpad.net/lxml/+bug/1846906",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/builder/_lxml.py",
+   "line": 116,
+   "comment": true
+  },
+  {
+   "host": "content.app.my.audi.com",
+   "template": false,
+   "url": "https://content.app.my.audi.com/service/mobileapp/configurations/markets",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 2130,
+   "comment": false
+  },
+  {
+   "host": "emea.bff.cariad.digital",
+   "template": false,
+   "url": "https://emea.bff.cariad.digital/vehicle/v1/vehicles/{vin}/pendingrequests",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 1403,
+   "comment": true
+  },
+  {
+   "host": "group.identity.vwgroup.io",
+   "template": false,
+   "url": "https://group.identity.vwgroup.io/authorize",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 282,
+   "comment": false
+  },
+  {
+   "host": "group.identity.vwgroup.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/diagnostic_events.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "ha-5a.prd.eu.vwg.vwautocloud.net",
+   "template": false,
+   "url": "https://ha-5a.prd.eu.vwg.vwautocloud.net",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 626,
+   "comment": true
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/#metadata-content",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/builder/__init__.py",
+   "line": 592,
+   "comment": true
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/dammit.py",
+   "line": 171,
+   "comment": true
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/multipage/scripting.html#the-template-element",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/element.py",
+   "line": 1813,
+   "comment": true
+  },
+  {
+   "host": "identity.vwgroup.io",
+   "template": false,
+   "url": "https://identity.vwgroup.io/oidc/v1/authorize",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 2176,
+   "comment": false
+  },
+  {
+   "host": "identity.vwgroup.io",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/diagnostic_events.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "mal-1a.prd.ece.vwg-connect.com",
+   "template": false,
+   "url": "https://mal-1a.prd.ece.vwg-connect.com/api/rolesrights/operationlist/v3/vehicles/",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 501,
+   "comment": false
+  },
+  {
+   "host": "mal-3a.prd.eu.dp.vwg-connect.com",
+   "template": false,
+   "url": "https://mal-3a.prd.eu.dp.vwg-connect.com",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 629,
+   "comment": false
+  },
+  {
+   "host": "mbboauth-1d.prd.ece.vwg-connect.com",
+   "template": false,
+   "url": "https://mbboauth-1d.prd.ece.vwg-connect.com/mbbcoauth",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 2160,
+   "comment": false
+  },
+  {
+   "host": "msg.volkswagen.de",
+   "template": false,
+   "url": "https://msg.volkswagen.de/fs-car/usermanagement/users/v1/{self._type}/{self._country}/vehicles",
+   "source": "custom",
+   "package": "audiconnect/audi_connect_ha",
+   "version": "21cad9c43921",
+   "file": "custom_components/audiconnect/audi_services.py",
+   "line": 514,
+   "comment": false
+  },
+  {
+   "host": "www.crummy.com",
+   "template": false,
+   "url": "http://www.crummy.com/software/BeautifulSoup/",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/__init__.py",
+   "line": 3,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

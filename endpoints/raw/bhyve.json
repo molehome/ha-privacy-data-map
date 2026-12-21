@@ -1,0 +1,47 @@
+{
+ "domain": "bhyve",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "sebr/bhyve-home-assistant": "cda35327559c42411332b81cd5b21795ea4c24f2"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "api.orbitbhyve.com",
+   "template": false,
+   "url": "https://api.orbitbhyve.com",
+   "source": "custom",
+   "package": "sebr/bhyve-home-assistant",
+   "version": "cda35327559c",
+   "file": "custom_components/bhyve/pybhyve/const.py",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "techsupport.orbitbhyve.com",
+   "template": false,
+   "url": "https://techsupport.orbitbhyve.com/dashboard/support/device/{device_id}",
+   "source": "custom",
+   "package": "sebr/bhyve-home-assistant",
+   "version": "cda35327559c",
+   "file": "custom_components/bhyve/__init__.py",
+   "line": 192,
+   "comment": false
+  },
+  {
+   "host": "techsupport.orbitbhyve.com",
+   "template": false,
+   "url": "https://techsupport.orbitbhyve.com",
+   "source": "custom",
+   "package": "sebr/bhyve-home-assistant",
+   "version": "cda35327559c",
+   "file": "custom_components/bhyve/pybhyve/const.py",
+   "line": 4,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

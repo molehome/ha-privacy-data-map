@@ -1,0 +1,25 @@
+{
+ "domain": "schlage",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyschlage": "2026.11.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.allegion.yonomi.cloud",
+   "template": false,
+   "url": "https://api.allegion.yonomi.cloud/v1",
+   "source": "library",
+   "package": "pyschlage",
+   "version": "2026.11.1",
+   "file": "pyschlage/auth.py",
+   "line": 29,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

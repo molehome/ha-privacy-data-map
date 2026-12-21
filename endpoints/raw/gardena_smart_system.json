@@ -1,0 +1,126 @@
+{
+ "domain": "gardena_smart_system",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "py-smart-gardena/hass-gardena-smart-system": "1708d6b464c3ff589a068f616f3d5c6aeec4e864"
+  },
+  "libraries": {
+   "websockets": "17.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.authentication.husqvarnagroup.dev",
+   "template": false,
+   "url": "https://api.authentication.husqvarnagroup.dev",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/auth.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "api.smart.gardena.dev",
+   "template": false,
+   "url": "https://api.smart.gardena.dev",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/auth.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "api.smart.gardena.dev",
+   "template": false,
+   "url": "https://api.smart.gardena.dev/v2",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/const.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "api.smart.gardena.dev",
+   "template": false,
+   "url": "https://api.smart.gardena.dev",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/gardena_client.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "api.smart.gardena.dev",
+   "template": false,
+   "url": "wss://api.smart.gardena.dev/v1/websocket/TOKEN",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/test_diagnostics.py",
+   "line": 56,
+   "comment": false
+  },
+  {
+   "host": "api.smart.gardena.dev",
+   "template": false,
+   "url": "https://api.smart.gardena.dev/v2/websocket",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/websocket_client.py",
+   "line": 181,
+   "comment": false
+  },
+  {
+   "host": "test-websocket-url.com",
+   "template": false,
+   "url": "wss://test-websocket-url.com",
+   "source": "custom",
+   "package": "py-smart-gardena/hass-gardena-smart-system",
+   "version": "1708d6b464c3",
+   "file": "custom_components/gardena_smart_system/test_websocket.py",
+   "line": 65,
+   "comment": false
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/asyncio/router.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/sync/router.py",
+   "line": 58,
+   "comment": true
+  },
+  {
+   "host": "werkzeug.palletsprojects.com",
+   "template": false,
+   "url": "https://werkzeug.palletsprojects.com/",
+   "source": "library",
+   "package": "websockets",
+   "version": "17.4",
+   "file": "websockets/trio/router.py",
+   "line": 54,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

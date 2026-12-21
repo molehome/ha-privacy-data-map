@@ -1,0 +1,302 @@
+{
+ "domain": "bavariandata",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "JustChr/BavarianData": "831b2b506a2832e21866b234ebffbb51bf557f97"
+  },
+  "libraries": {
+   "paho-mqtt": "2.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api-cardata.bmwgroup.com",
+   "template": false,
+   "url": "https://api-cardata.bmwgroup.com",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "api.iternio.com",
+   "template": false,
+   "url": "https://api.iternio.com/1/tlm/send",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/abrp.py",
+   "line": 54,
+   "comment": false
+  },
+  {
+   "host": "api.open-meteo.com",
+   "template": false,
+   "url": "https://api.open-meteo.com/v1/forecast",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/route_weather.py",
+   "line": 42,
+   "comment": false
+  },
+  {
+   "host": "api.spritmonitor.de",
+   "template": false,
+   "url": "https://api.spritmonitor.de/v1/",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/spritmonitor.py",
+   "line": 66,
+   "comment": false
+  },
+  {
+   "host": "bmw-cardata.bmwgroup.com",
+   "template": false,
+   "url": "https://bmw-cardata.bmwgroup.com/customer/public/api-documentation/Id-Technical-registration_Step-1",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/config_flow.py",
+   "line": 60,
+   "comment": false
+  },
+  {
+   "host": "bmw.co.uk",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/onboarding.py",
+   "line": 128,
+   "comment": true
+  },
+  {
+   "host": "configure.bmw.de",
+   "template": false,
+   "url": "https://configure.bmw.de",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/configurator.py",
+   "line": 94,
+   "comment": false
+  },
+  {
+   "host": "configure.mini.de",
+   "template": false,
+   "url": "https://configure.mini.de",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/configurator.py",
+   "line": 95,
+   "comment": false
+  },
+  {
+   "host": "customer.bmwgroup.com",
+   "template": false,
+   "url": "https://customer.bmwgroup.com/gcdm/oauth/device/code",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "customer.streaming-cardata.bmwgroup.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/const.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "historical-forecast-api.open-meteo.com",
+   "template": false,
+   "url": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/route_weather.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "nominatim.openstreetmap.org",
+   "template": false,
+   "url": "https://nominatim.openstreetmap.org/reverse",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/history/geocoding.py",
+   "line": 35,
+   "comment": false
+  },
+  {
+   "host": "publib.boulder.ibm.com",
+   "template": false,
+   "url": "http://publib.boulder.ibm.com/infocenter/wmbhelp/v6r0m0/topic/com.ibm.etools.mft.doc/ac10870_.htm",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 3093,
+   "comment": true
+  },
+  {
+   "host": "www.bmw.at",
+   "template": false,
+   "url": "https://www.bmw.at``",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/flow_activator.py",
+   "line": 222,
+   "comment": true
+  },
+  {
+   "host": "www.bmw.at",
+   "template": false,
+   "url": "https://www.bmw.at",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/services.yaml",
+   "line": 432,
+   "comment": false
+  },
+  {
+   "host": "www.bmw.at",
+   "template": false,
+   "url": "https://www.bmw.at``,",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/stream_activation.py",
+   "line": 5,
+   "comment": true
+  },
+  {
+   "host": "www.bmw.co.uk",
+   "template": false,
+   "url": "https://www.bmw.co.uk/en-gb/mybmw/vehicle-overview",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/config_flow.py",
+   "line": 61,
+   "comment": false
+  },
+  {
+   "host": "www.bmw.de",
+   "template": false,
+   "url": "https://www.bmw.de/de-de/mybmw/vehicle-overview",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/config_flow.py",
+   "line": 62,
+   "comment": false
+  },
+  {
+   "host": "www.bmw.de",
+   "template": false,
+   "url": "https://www.bmw.de``",
+   "source": "custom",
+   "package": "JustChr/BavarianData",
+   "version": "831b2b506a28",
+   "file": "custom_components/bavariandata/stream_activation.py",
+   "line": 5,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/packettypes.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/properties.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/publish.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/reasoncodes.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribe.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribeoptions.py",
+   "line": 10,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

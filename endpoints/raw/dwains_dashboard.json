@@ -1,0 +1,25 @@
+{
+ "domain": "dwains_dashboard",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "dwainscheeren/dwains-lovelace-dashboard": "36b93f94ad2a042998840baff8fd71fc7e338767"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "dwains-dashboard.dwainscheeren.nl",
+   "template": false,
+   "url": "https://dwains-dashboard.dwainscheeren.nl/version?v={VERSION}",
+   "source": "custom",
+   "package": "dwainscheeren/dwains-lovelace-dashboard",
+   "version": "36b93f94ad2a",
+   "file": "custom_components/dwains_dashboard/update.py",
+   "line": 20,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

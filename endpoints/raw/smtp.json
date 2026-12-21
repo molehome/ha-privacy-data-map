@@ -1,0 +1,47 @@
+{
+ "domain": "smtp",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aiosmtplib": "5.1.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/gmail/imap/xoauth2-protocol",
+   "source": "library",
+   "package": "aiosmtplib",
+   "version": "5.1.3",
+   "file": "aiosmtplib/auth.py",
+   "line": 96,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/gmail/imap/xoauth2-protocol",
+   "source": "library",
+   "package": "aiosmtplib",
+   "version": "5.1.3",
+   "file": "aiosmtplib/smtp.py",
+   "line": 1297,
+   "comment": true
+  },
+  {
+   "host": "www.greenend.org.uk",
+   "template": false,
+   "url": "http://www.greenend.org.uk/rjk/tech/smtpreplies.html",
+   "source": "library",
+   "package": "aiosmtplib",
+   "version": "5.1.3",
+   "file": "aiosmtplib/typing.py",
+   "line": 35,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

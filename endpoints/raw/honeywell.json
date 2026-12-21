@@ -1,0 +1,25 @@
+{
+ "domain": "honeywell",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "AIOSomecomfort": "0.0.38"
+  }
+ },
+ "hits": [
+  {
+   "host": "mytotalconnectcomfort.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "AIOSomecomfort",
+   "version": "0.0.38",
+   "file": "aiosomecomfort/__init__.py",
+   "line": 15,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

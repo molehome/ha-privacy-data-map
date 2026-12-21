@@ -1,0 +1,113 @@
+{
+ "domain": "verisure",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "vsure": "2.10.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "automation01.verisure.com",
+   "template": false,
+   "url": "https://automation01.verisure.com",
+   "source": "library",
+   "package": "vsure",
+   "version": "2.10.0",
+   "file": "vsure-2.10.0/verisure/session.py",
+   "line": 143,
+   "comment": false
+  },
+  {
+   "host": "automation02.verisure.com",
+   "template": false,
+   "url": "https://automation02.verisure.com",
+   "source": "library",
+   "package": "vsure",
+   "version": "2.10.0",
+   "file": "vsure-2.10.0/verisure/session.py",
+   "line": 144,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/__init__.py",
+   "line": 63,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/alarm_control_panel.py",
+   "line": 53,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/binary_sensor.py",
+   "line": 66,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/camera.py",
+   "line": 68,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/lock.py",
+   "line": 68,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/sensor.py",
+   "line": 74,
+   "comment": false
+  },
+  {
+   "host": "mypages.verisure.com",
+   "template": false,
+   "url": "https://mypages.verisure.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "verisure/switch.py",
+   "line": 57,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

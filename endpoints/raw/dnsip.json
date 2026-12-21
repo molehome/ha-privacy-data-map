@@ -1,0 +1,25 @@
+{
+ "domain": "dnsip",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aiodns": "4.0.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "myip.opendns.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "dnsip/const.py",
+   "line": 17,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

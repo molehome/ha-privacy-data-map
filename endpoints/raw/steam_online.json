@@ -1,0 +1,91 @@
+{
+ "domain": "steam_online",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "steamodd": "5.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.steampowered.com",
+   "template": false,
+   "url": "https://api.steampowered.com/{0}/{1}/v{2}?{3}",
+   "source": "library",
+   "package": "steamodd",
+   "version": "5.0",
+   "file": "steam/api.py",
+   "line": 112,
+   "comment": false
+  },
+  {
+   "host": "cdn.steamcommunity.com",
+   "template": false,
+   "url": "http://cdn.steamcommunity.com/economy/image/",
+   "source": "library",
+   "package": "steamodd",
+   "version": "5.0",
+   "file": "steam/sim.py",
+   "line": 361,
+   "comment": false
+  },
+  {
+   "host": "shared.fastly.steamstatic.com",
+   "template": false,
+   "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "steam_online/const.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "steamcdn-a.akamaihd.net",
+   "template": false,
+   "url": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "steam_online/const.py",
+   "line": 36,
+   "comment": false
+  },
+  {
+   "host": "steamcommunity.com",
+   "template": false,
+   "url": "https://steamcommunity.com/dev/apikey",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "steam_online/const.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "steamcommunity.com",
+   "template": false,
+   "url": "http://steamcommunity.com/profiles/{0}/inventory/",
+   "source": "library",
+   "package": "steamodd",
+   "version": "5.0",
+   "file": "steam/sim.py",
+   "line": 85,
+   "comment": false
+  },
+  {
+   "host": "store.steampowered.com",
+   "template": false,
+   "url": "https://store.steampowered.com/account/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "steam_online/const.py",
+   "line": 14,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,36 @@
+{
+ "domain": "vesync",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyvesync": "3.5.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "smartapi.vesync.com",
+   "template": false,
+   "url": "https://smartapi.vesync.com",
+   "source": "library",
+   "package": "pyvesync",
+   "version": "3.5.1",
+   "file": "pyvesync/const.py",
+   "line": 40,
+   "comment": false
+  },
+  {
+   "host": "smartapi.vesync.eu",
+   "template": false,
+   "url": "https://smartapi.vesync.eu",
+   "source": "library",
+   "package": "pyvesync",
+   "version": "3.5.1",
+   "file": "pyvesync/const.py",
+   "line": 44,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

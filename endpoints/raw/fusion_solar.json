@@ -1,0 +1,36 @@
+{
+ "domain": "fusion_solar",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "tijsverkoyen/HomeAssistant-FusionSolar": "7074a0efe340a134887bcb2286fdd67bf845e818"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "eu5.fusionsolar.huawei.com",
+   "template": false,
+   "url": "https://eu5.fusionsolar.huawei.com/",
+   "source": "custom",
+   "package": "tijsverkoyen/HomeAssistant-FusionSolar",
+   "version": "7074a0efe340",
+   "file": "custom_components/fusion_solar/config_flow.py",
+   "line": 78,
+   "comment": false
+  },
+  {
+   "host": "forum.huawei.com",
+   "template": false,
+   "url": "https://forum.huawei.com/enterprise/en/communicate-with-fusionsolar-through-an-openapi-account/thread/591478-100027",
+   "source": "custom",
+   "package": "tijsverkoyen/HomeAssistant-FusionSolar",
+   "version": "7074a0efe340",
+   "file": "custom_components/fusion_solar/config_flow.py",
+   "line": 48,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,84 @@
+{
+ "domain": "smartthinq_sensors",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "ollo69/ha-smartthinq-sensors": "4b6228b21f61ff5f0c8032f256100724398bad18"
+  },
+  "libraries": {
+   "pycountry": "26.2.16",
+   "xmltodict": "1.1.1",
+   "charset_normalizer": "3.5.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "emp-oauth.lgecloud.com",
+   "template": false,
+   "url": "https://emp-oauth.lgecloud.com/emp/oauth2/token/empsession",
+   "source": "custom",
+   "package": "ollo69/ha-smartthinq-sensors",
+   "version": "4b6228b21f61",
+   "file": "custom_components/smartthinq_sensors/wideq/core_async.py",
+   "line": 68,
+   "comment": false
+  },
+  {
+   "host": "git.io",
+   "template": false,
+   "url": "https://git.io/JU166",
+   "source": "custom",
+   "package": "ollo69/ha-smartthinq-sensors",
+   "version": "4b6228b21f61",
+   "file": "custom_components/smartthinq_sensors/config_flow.py",
+   "line": 70,
+   "comment": false
+  },
+  {
+   "host": "kic.lgthinq.com",
+   "template": false,
+   "url": "https://kic.lgthinq.com:46030/api/common/gatewayUriList",
+   "source": "custom",
+   "package": "ollo69/ha-smartthinq-sensors",
+   "version": "4b6228b21f61",
+   "file": "custom_components/smartthinq_sensors/wideq/core_async.py",
+   "line": 86,
+   "comment": false
+  },
+  {
+   "host": "kr.m.lgaccount.com",
+   "template": false,
+   "url": "https://kr.m.lgaccount.com/{OAUTH_REDIRECT_PATH}",
+   "source": "custom",
+   "package": "ollo69/ha-smartthinq-sensors",
+   "version": "4b6228b21f61",
+   "file": "custom_components/smartthinq_sensors/wideq/core_async.py",
+   "line": 72,
+   "comment": false
+  },
+  {
+   "host": "route.lgthinq.com",
+   "template": false,
+   "url": "https://route.lgthinq.com:46030/v1/service/application/gateway-uri",
+   "source": "custom",
+   "package": "ollo69/ha-smartthinq-sensors",
+   "version": "4b6228b21f61",
+   "file": "custom_components/smartthinq_sensors/wideq/core_async.py",
+   "line": 63,
+   "comment": false
+  },
+  {
+   "host": "us.m.lgaccount.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "ollo69/ha-smartthinq-sensors",
+   "version": "4b6228b21f61",
+   "file": "custom_components/smartthinq_sensors/wideq/core_async.py",
+   "line": 69,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

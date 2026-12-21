@@ -1,0 +1,36 @@
+{
+ "domain": "energyzero",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "energyzero": "5.1.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.energyzero.nl",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "energyzero",
+   "version": "5.1.1",
+   "file": "energyzero/api/graphql.py",
+   "line": 93,
+   "comment": false
+  },
+  {
+   "host": "public.api.energyzero.nl",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "energyzero",
+   "version": "5.1.1",
+   "file": "energyzero/api/rest.py",
+   "line": 66,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

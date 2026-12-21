@@ -1,0 +1,36 @@
+{
+ "domain": "dwd_weather_warnings",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "dwdwfsapi": "1.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "maps.dwd.de",
+   "template": false,
+   "url": "https://maps.dwd.de/geoserver/dwd/ows?service=WFS",
+   "source": "library",
+   "package": "dwdwfsapi",
+   "version": "1.2.0",
+   "file": "dwdwfsapi/core.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "rcccm.dwd.de",
+   "template": false,
+   "url": "https://rcccm.dwd.de/DE/wetter/warnungen_aktuell/objekt_einbindung/objekteinbindung.html",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "dwd_weather_warnings/sensor.py",
+   "line": 4,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

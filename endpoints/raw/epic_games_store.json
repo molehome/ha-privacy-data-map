@@ -1,0 +1,69 @@
+{
+ "domain": "epic_games_store",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "epicstore-api": "0.1.9"
+  }
+ },
+ "hits": [
+  {
+   "host": "graphql.epicgames.com",
+   "template": false,
+   "url": "https://graphql.epicgames.com/graphql",
+   "source": "library",
+   "package": "epicstore-api",
+   "version": "0.1.9",
+   "file": "epicstore_api-0.1.9/epicstore_api/api.py",
+   "line": 440,
+   "comment": false
+  },
+  {
+   "host": "status.epicgames.com",
+   "template": false,
+   "url": "https://status.epicgames.com/api/v2/status.json",
+   "source": "library",
+   "package": "epicstore-api",
+   "version": "0.1.9",
+   "file": "epicstore_api-0.1.9/epicstore_api/api.py",
+   "line": 116,
+   "comment": false
+  },
+  {
+   "host": "store-content.ak.epicgames.com",
+   "template": false,
+   "url": "https://store-content.ak.epicgames.com",
+   "source": "library",
+   "package": "epicstore-api",
+   "version": "0.1.9",
+   "file": "epicstore_api-0.1.9/epicstore_api/api.py",
+   "line": 416,
+   "comment": false
+  },
+  {
+   "host": "store-site-backend-static.ak.epicgames.com",
+   "template": false,
+   "url": "https://store-site-backend-static.ak.epicgames.com/",
+   "source": "library",
+   "package": "epicstore-api",
+   "version": "0.1.9",
+   "file": "epicstore_api-0.1.9/epicstore_api/api.py",
+   "line": 103,
+   "comment": false
+  },
+  {
+   "host": "store.epicgames.com",
+   "template": false,
+   "url": "https://store.epicgames.com/{language}/{url_bundle_or_product}/{url_slug}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "epic_games_store/helper.py",
+   "line": 70,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

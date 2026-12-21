@@ -1,0 +1,81 @@
+{
+ "domain": "august",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "yalexs": "9.2.13",
+   "yalexs-ble": "4.1.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "account.aaecosystem.com",
+   "template": false,
+   "url": "https://account.aaecosystem.com",
+   "source": "library",
+   "package": "yalexs",
+   "version": "9.2.13",
+   "file": "yalexs/const.py",
+   "line": 95,
+   "comment": false
+  },
+  {
+   "host": "account.august.com",
+   "template": false,
+   "url": "https://account.august.com",
+   "source": "library",
+   "package": "yalexs",
+   "version": "9.2.13",
+   "file": "yalexs/const.py",
+   "line": 62,
+   "comment": false
+  },
+  {
+   "host": "api-production.august.com",
+   "template": false,
+   "url": "https://api-production.august.com",
+   "source": "library",
+   "package": "yalexs",
+   "version": "9.2.13",
+   "file": "yalexs/const.py",
+   "line": 61,
+   "comment": false
+  },
+  {
+   "host": "api.aaecosystem.com",
+   "template": false,
+   "url": "https://api.aaecosystem.com",
+   "source": "library",
+   "package": "yalexs",
+   "version": "9.2.13",
+   "file": "yalexs/const.py",
+   "line": 94,
+   "comment": false
+  },
+  {
+   "host": "auth.august.com",
+   "template": false,
+   "url": "https://auth.august.com/authorization",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "august/application_credentials.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "websocket.aaecosystem.com",
+   "template": false,
+   "url": "https://websocket.aaecosystem.com/?subscriberID={self._subscriber_id}",
+   "source": "library",
+   "package": "yalexs",
+   "version": "9.2.13",
+   "file": "yalexs/manager/socketio.py",
+   "line": 83,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

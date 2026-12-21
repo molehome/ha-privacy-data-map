@@ -1,0 +1,36 @@
+{
+ "domain": "sensibo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pysensibo": "1.2.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "home.sensibo.com",
+   "template": false,
+   "url": "https://home.sensibo.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "sensibo/entity.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "home.sensibo.com",
+   "template": false,
+   "url": "https://home.sensibo.com/api/v1",
+   "source": "library",
+   "package": "pysensibo",
+   "version": "1.2.1",
+   "file": "pysensibo/__init__.py",
+   "line": 16,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

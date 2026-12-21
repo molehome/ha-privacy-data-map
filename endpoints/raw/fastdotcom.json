@@ -1,0 +1,69 @@
+{
+ "domain": "fastdotcom",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "fastdotcom": "0.0.7"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.fast.com",
+   "template": false,
+   "url": "https://api.fast.com/",
+   "source": "library",
+   "package": "fastdotcom",
+   "version": "0.0.7",
+   "file": "fastdotcom/__init__.py",
+   "line": 154,
+   "comment": false
+  },
+  {
+   "host": "fast.com",
+   "template": false,
+   "url": "https://fast.com/",
+   "source": "library",
+   "package": "fastdotcom",
+   "version": "0.0.7",
+   "file": "fastdotcom/__init__.py",
+   "line": 84,
+   "comment": false
+  },
+  {
+   "host": "fast.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "fastdotcom/const.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "fast.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "fastdotcom/manifest.json",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "www.fast.com",
+   "template": false,
+   "url": "https://www.fast.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "fastdotcom/sensor.py",
+   "line": 47,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

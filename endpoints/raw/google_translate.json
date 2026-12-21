@@ -1,0 +1,102 @@
+{
+ "domain": "google_translate",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "gTTS": "2.5.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "2.python-requests.org",
+   "template": false,
+   "url": "https://2.python-requests.org/en/master/api/#requests.PreparedRequest",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/tts.py",
+   "line": 200,
+   "comment": true
+  },
+  {
+   "host": "cloud.google.com",
+   "template": false,
+   "url": "https://cloud.google.com/translate/docs/languages",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_translate/const.py",
+   "line": 22,
+   "comment": true
+  },
+  {
+   "host": "docs.python-requests.org",
+   "template": false,
+   "url": "http://docs.python-requests.org/en/master/api/",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/tts.py",
+   "line": 370,
+   "comment": true
+  },
+  {
+   "host": "translate.google",
+   "template": false,
+   "url": "https://translate.google.",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/cli.py",
+   "line": 131,
+   "comment": false
+  },
+  {
+   "host": "translate.google",
+   "template": false,
+   "url": "https://translate.google.",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/tts.py",
+   "line": 41,
+   "comment": true
+  },
+  {
+   "host": "translate.google",
+   "template": false,
+   "url": "https://translate.google.",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/utils.py",
+   "line": 75,
+   "comment": true
+  },
+  {
+   "host": "translate.google.com",
+   "template": false,
+   "url": "http://translate.google.com/",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/tts.py",
+   "line": 94,
+   "comment": false
+  },
+  {
+   "host": "translate.google.com",
+   "template": false,
+   "url": "https://translate.google.com/",
+   "source": "library",
+   "package": "gTTS",
+   "version": "2.5.4",
+   "file": "gtts/utils.py",
+   "line": 77,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

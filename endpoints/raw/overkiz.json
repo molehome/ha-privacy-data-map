@@ -1,0 +1,267 @@
+{
+ "domain": "overkiz",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyoverkiz": "2.3.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.somfy.com",
+   "template": false,
+   "url": "https://accounts.somfy.com",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 40,
+   "comment": false
+  },
+  {
+   "host": "adb2cservicesfrenduserprod.onmicrosoft.com",
+   "template": false,
+   "url": "https://adb2cservicesfrenduserprod.onmicrosoft.com/94f05108-65f7-477a-a84d-e67e1aed6f79/ExternalProvider",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 30,
+   "comment": false
+  },
+  {
+   "host": "api.egn.prd.aws-nexity.fr",
+   "template": false,
+   "url": "https://api.egn.prd.aws-nexity.fr",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "apis.groupe-atlantic.com",
+   "template": false,
+   "url": "https://apis.groupe-atlantic.com",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "backoffice-service.ovkube.net",
+   "template": false,
+   "url": "https://backoffice-service.ovkube.net/site-api/public/v1",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 54,
+   "comment": false
+  },
+  {
+   "host": "consumerlogin.rexelservices.fr",
+   "template": false,
+   "url": "https://consumerlogin.rexelservices.fr/670998c0-f737-4d75-a32f-ba9292755b70",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "contributors.home-assistant.io",
+   "template": false,
+   "url": "https://contributors.home-assistant.io/core/entities/water-heater/#states",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "overkiz/water_heater/atlantic_domestic_hot_water_production_mlb_component.py",
+   "line": 132,
+   "comment": true
+  },
+  {
+   "host": "econnect-api.rexelservices.fr",
+   "template": false,
+   "url": "https://econnect-api.rexelservices.fr/api/enduser",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "ginaite-prod.ovkube.net",
+   "template": false,
+   "url": "https://ginaite-prod.ovkube.net/realms/somfy-tahoma/protocol/openid-connect/token",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 48,
+   "comment": false
+  },
+  {
+   "host": "ha101-1.overkiz.com",
+   "template": false,
+   "url": "https://ha101-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 65,
+   "comment": false
+  },
+  {
+   "host": "ha106-1.overkiz.com",
+   "template": false,
+   "url": "https://ha106-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 265,
+   "comment": false
+  },
+  {
+   "host": "ha108-1.overkiz.com",
+   "template": false,
+   "url": "https://ha108-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 230,
+   "comment": false
+  },
+  {
+   "host": "ha110-1.overkiz.com",
+   "template": false,
+   "url": "https://ha110-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 216,
+   "comment": false
+  },
+  {
+   "host": "ha117-1.overkiz.com",
+   "template": false,
+   "url": "https://ha117-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 251,
+   "comment": false
+  },
+  {
+   "host": "ha129-1.overkiz.com",
+   "template": false,
+   "url": "https://ha129-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 336,
+   "comment": false
+  },
+  {
+   "host": "ha201-1.overkiz.com",
+   "template": false,
+   "url": "https://ha201-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 66,
+   "comment": false
+  },
+  {
+   "host": "ha203-1.overkiz.com",
+   "template": false,
+   "url": "https://ha203-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 244,
+   "comment": false
+  },
+  {
+   "host": "ha3-1.overkiz.com",
+   "template": false,
+   "url": "https://ha3-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 223,
+   "comment": false
+  },
+  {
+   "host": "ha401-1.overkiz.com",
+   "template": false,
+   "url": "https://ha401-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 67,
+   "comment": false
+  },
+  {
+   "host": "ha5-1.overkiz.com",
+   "template": false,
+   "url": "https://ha5-1.overkiz.com/enduser-mobile-web/enduserAPI/",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 237,
+   "comment": false
+  },
+  {
+   "host": "tahomalink.com",
+   "template": false,
+   "url": "https://tahomalink.com",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 290,
+   "comment": true
+  },
+  {
+   "host": "www.smartcontrol-app.com",
+   "template": false,
+   "url": "https://www.smartcontrol-app.com",
+   "source": "library",
+   "package": "pyoverkiz",
+   "version": "2.3.2",
+   "file": "pyoverkiz/const.py",
+   "line": 196,
+   "comment": false
+  },
+  {
+   "host": "www.tahomalink.com",
+   "template": false,
+   "url": "https://www.tahomalink.com/enduser-mobile-web/steer-html5-client/vendor/somfy/io/siren/const.js",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "overkiz/siren.py",
+   "line": 66,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

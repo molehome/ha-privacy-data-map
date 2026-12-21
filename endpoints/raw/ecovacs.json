@@ -1,0 +1,147 @@
+{
+ "domain": "ecovacs",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "py-sucks": "0.9.11",
+   "deebot-client": "18.9.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "dalek.rs",
+   "template": false,
+   "url": "https://dalek.rs/",
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client-18.9.0.dist-info/sboms/deebot_client.cyclonedx.json",
+   "line": 3009,
+   "comment": false
+  },
+  {
+   "host": "docs.rs",
+   "template": false,
+   "url": "https://docs.rs/adler2/",
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client-18.9.0.dist-info/sboms/deebot_client.cyclonedx.json",
+   "line": 70,
+   "comment": false
+  },
+  {
+   "host": "eco-*-api.ecovacs.com",
+   "template": true,
+   "url": "https://eco-{country}-api.ecovacs.com/v1/private/{country}/{lang}/{deviceId}/{appCode}/{appVersion}/{channel}/{deviceType}",
+   "source": "library",
+   "package": "py-sucks",
+   "version": "0.9.11",
+   "file": "sucks/__init__.py",
+   "line": 121,
+   "comment": false
+  },
+  {
+   "host": "ecouser.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client/const.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "ecouser.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "py-sucks",
+   "version": "0.9.11",
+   "file": "sucks/__init__.py",
+   "line": 123,
+   "comment": false
+  },
+  {
+   "host": "ipinfo.io",
+   "template": false,
+   "url": "http://ipinfo.io/json",
+   "source": "library",
+   "package": "py-sucks",
+   "version": "0.9.11",
+   "file": "sucks/cli.py",
+   "line": 121,
+   "comment": false
+  },
+  {
+   "host": "mq*.ecouser.net",
+   "template": true,
+   "url": null,
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client/mqtt_client.py",
+   "line": 91,
+   "comment": false
+  },
+  {
+   "host": "msg-*.ecouser.net",
+   "template": true,
+   "url": null,
+   "source": "library",
+   "package": "py-sucks",
+   "version": "0.9.11",
+   "file": "sucks/__init__.py",
+   "line": 503,
+   "comment": false
+  },
+  {
+   "host": "portal*.ecouser.net",
+   "template": true,
+   "url": "https://portal{continent_postfix}.ecouser.net",
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client/authentication.py",
+   "line": 84,
+   "comment": false
+  },
+  {
+   "host": "pyo3.rs",
+   "template": false,
+   "url": "https://pyo3.rs/",
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client-18.9.0.dist-info/sboms/deebot_client.cyclonedx.json",
+   "line": 2335,
+   "comment": false
+  },
+  {
+   "host": "serde.rs",
+   "template": false,
+   "url": "https://serde.rs",
+   "source": "library",
+   "package": "deebot-client",
+   "version": "18.9.0",
+   "file": "deebot_client-18.9.0.dist-info/sboms/deebot_client.cyclonedx.json",
+   "line": 2696,
+   "comment": false
+  },
+  {
+   "host": "users-*.ecouser.net",
+   "template": true,
+   "url": "https://users-{continent}.ecouser.net:8000/user.do",
+   "source": "library",
+   "package": "py-sucks",
+   "version": "0.9.11",
+   "file": "sucks/__init__.py",
+   "line": 122,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

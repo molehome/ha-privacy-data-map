@@ -1,0 +1,38 @@
+{
+ "domain": "myenergi",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "CJNE/ha-myenergi": "d940868965d1a7d05a1c319fe4f7442397b8a27d"
+  },
+  "libraries": {
+   "pymyenergi": "0.2.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "director.myenergi.net",
+   "template": false,
+   "url": "https://director.myenergi.net",
+   "source": "library",
+   "package": "pymyenergi",
+   "version": "0.2.3",
+   "file": "pymyenergi/connection.py",
+   "line": 36,
+   "comment": false
+  },
+  {
+   "host": "myaccount.myenergi.com",
+   "template": false,
+   "url": "https://myaccount.myenergi.com",
+   "source": "library",
+   "package": "pymyenergi",
+   "version": "0.2.3",
+   "file": "pymyenergi/connection.py",
+   "line": 39,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

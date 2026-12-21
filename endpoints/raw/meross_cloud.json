@@ -1,0 +1,160 @@
+{
+ "domain": "meross_cloud",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "blafoo/meross-homeassistant": "d4e942eab597476ab2c47ea5a396faec86a25484",
+   "albertogeniola/meross-homeassistant": "d4c5dfc84d3eb06bda8245b0fdeb1a264ee2afc2"
+  },
+  "libraries": {
+   "meross_iot": "0.4.10.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "appliance.hub.online",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/model/enums.py",
+   "line": 135,
+   "comment": false
+  },
+  {
+   "host": "appliance.system.online",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/model/enums.py",
+   "line": 84,
+   "comment": false
+  },
+  {
+   "host": "iot.meross.com",
+   "template": false,
+   "url": "https://iot.meross.com",
+   "source": "custom",
+   "package": "albertogeniola/meross-homeassistant",
+   "version": "d4c5dfc84d3e",
+   "file": "custom_components/meross_cloud/common.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "iot.meross.com",
+   "template": false,
+   "url": "https://iot.meross.com",
+   "source": "custom",
+   "package": "blafoo/meross-homeassistant",
+   "version": "d4e942eab597",
+   "file": "custom_components/meross_cloud/common.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "iot.meross.com",
+   "template": false,
+   "url": "http://iot.meross.com",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/model/credentials.py",
+   "line": 53,
+   "comment": false
+  },
+  {
+   "host": "iot.meross.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "utilities/meross_fake_app.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "iotx-ap.meross.com",
+   "template": false,
+   "url": "https://iotx-ap.meross.com",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/http_api.py",
+   "line": 590,
+   "comment": false
+  },
+  {
+   "host": "iotx-ap.meross.com",
+   "template": false,
+   "url": "https://iotx-ap.meross.com",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "utilities/meross_sniffer.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "iotx-eu.meross.com",
+   "template": false,
+   "url": "https://iotx-eu.meross.com,",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/http_api.py",
+   "line": 590,
+   "comment": false
+  },
+  {
+   "host": "iotx-eu.meross.com",
+   "template": false,
+   "url": "https://iotx-eu.meross.com",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "utilities/meross_sniffer.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "iotx-us.meross.com",
+   "template": false,
+   "url": "https://iotx-us.meross.com,",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/http_api.py",
+   "line": 590,
+   "comment": false
+  },
+  {
+   "host": "iotx-us.meross.com",
+   "template": false,
+   "url": "https://iotx-us.meross.com",
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "utilities/meross_sniffer.py",
+   "line": 57,
+   "comment": false
+  },
+  {
+   "host": "mqtt.meross.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "meross_iot",
+   "version": "0.4.10.4",
+   "file": "meross_iot/model/constants.py",
+   "line": 1,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

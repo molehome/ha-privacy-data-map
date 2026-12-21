@@ -1,0 +1,47 @@
+{
+ "domain": "evohome",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "evohome-async": "3.4.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "mytotalconnectcomfort.com",
+   "template": false,
+   "url": "https://mytotalconnectcomfort.com/WebApi/Help/LogIn",
+   "source": "library",
+   "package": "evohome-async",
+   "version": "3.4.0",
+   "file": "evohomeasync/auth.py",
+   "line": 41,
+   "comment": true
+  },
+  {
+   "host": "status.resideo.com",
+   "template": false,
+   "url": "https://status.resideo.com.",
+   "source": "library",
+   "package": "evohome-async",
+   "version": "3.4.0",
+   "file": "_evohome/const.py",
+   "line": 53,
+   "comment": false
+  },
+  {
+   "host": "tccna.resideo.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "evohome-async",
+   "version": "3.4.0",
+   "file": "_evohome/const.py",
+   "line": 15,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,25 @@
+{
+ "domain": "meater",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "meater-python": "0.0.8"
+  }
+ },
+ "hits": [
+  {
+   "host": "public-api.cloud.meater.com",
+   "template": false,
+   "url": "https://public-api.cloud.meater.com/v1/devices",
+   "source": "library",
+   "package": "meater-python",
+   "version": "0.0.8",
+   "file": "meater/MeaterApi.py",
+   "line": 32,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

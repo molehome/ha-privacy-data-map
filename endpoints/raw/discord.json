@@ -1,0 +1,311 @@
+{
+ "domain": "discord",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "nextcord": "3.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "cdn.discordapp.com",
+   "template": false,
+   "url": "https://cdn.discordapp.com",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/asset.py",
+   "line": 195,
+   "comment": false
+  },
+  {
+   "host": "dis.gd",
+   "template": false,
+   "url": "https://dis.gd/usernames",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/abc.py",
+   "line": 141,
+   "comment": true
+  },
+  {
+   "host": "dis.gd",
+   "template": false,
+   "url": "https://dis.gd/usernames",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/user.py",
+   "line": 313,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/channels/@me/{self.id}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/abc.py",
+   "line": 195,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/docs/game-sdk/applications#getticket",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/appinfo.py",
+   "line": 113,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/docs/interactions/application-commands#application-command-object-application-command-option-structure",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/application_command.py",
+   "line": 236,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/docs/resources/channel#embed-object-embed-types",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/embeds.py",
+   "line": 108,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/applications/",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/errors.py",
+   "line": 244,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/api/v{_API_VERSION}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/http.py",
+   "line": 119,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-authorizing-integration-owners-object",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/interactions.py",
+   "line": 173,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/channels/{guild_id}/{self.channel_id}/{self.message_id}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/message.py",
+   "line": 584,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/docs/topics/gateway#message-update",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/raw_models.py",
+   "line": 115,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/channels/{self.guild.id}/{self.id}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/threads.py",
+   "line": 306,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/oauth2/authorize?client_id={client_id}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/utils.py",
+   "line": 317,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/developers/docs/resources/voice#voice-state-object",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/voice_client.py",
+   "line": 102,
+   "comment": true
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/api/webhooks/{self.id}/{self.token}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/webhook/async_.py",
+   "line": 1061,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/api/webhooks/{self.id}/{self.token}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/webhook/sync.py",
+   "line": 555,
+   "comment": false
+  },
+  {
+   "host": "discord.com",
+   "template": false,
+   "url": "https://discord.com/api/guilds/{self.id}/widget.json",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/widget.py",
+   "line": 262,
+   "comment": false
+  },
+  {
+   "host": "discord.dev",
+   "template": false,
+   "url": "https://discord.dev/topics/voice-connections#ip-discovery",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/gateway.py",
+   "line": 914,
+   "comment": true
+  },
+  {
+   "host": "discord.dev",
+   "template": false,
+   "url": "https://discord.dev/topics/gateway-events#thread-create",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/state.py",
+   "line": 1561,
+   "comment": true
+  },
+  {
+   "host": "discord.gg",
+   "template": false,
+   "url": "https://discord.gg",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/invite.py",
+   "line": 325,
+   "comment": false
+  },
+  {
+   "host": "discord.new",
+   "template": false,
+   "url": "https://discord.new/{self.code}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/template.py",
+   "line": 305,
+   "comment": false
+  },
+  {
+   "host": "docs.nextcord.dev",
+   "template": false,
+   "url": "https://docs.nextcord.dev/en/stable/intents.html#what-happened-to-my-prefix-commands",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/ext/commands/bot.py",
+   "line": 201,
+   "comment": false
+  },
+  {
+   "host": "i.scdn.co",
+   "template": false,
+   "url": "https://i.scdn.co/image/",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/activity.py",
+   "line": 656,
+   "comment": false
+  },
+  {
+   "host": "msdn.microsoft.com",
+   "template": false,
+   "url": "https://msdn.microsoft.com/en-us/library/windows/desktop/aa365247%28v=vs.85%29.aspx",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/__main__.py",
+   "line": 144,
+   "comment": true
+  },
+  {
+   "host": "open.spotify.com",
+   "template": false,
+   "url": "https://open.spotify.com/track/{self.track_id}",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/activity.py",
+   "line": 669,
+   "comment": false
+  },
+  {
+   "host": "support.discord.com",
+   "template": false,
+   "url": "https://support.discord.com/hc/en-us/articles/4406046651927-Discord-Student-Hubs-FAQ",
+   "source": "library",
+   "package": "nextcord",
+   "version": "3.1.0",
+   "file": "nextcord/enums.py",
+   "line": 168,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

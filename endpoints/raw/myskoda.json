@@ -1,0 +1,148 @@
+{
+ "domain": "myskoda",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "skodaconnect/homeassistant-myskoda": "fc2e7a92aef2f9713cb4401f3fe077104991d095"
+  },
+  "libraries": {
+   "myskoda": "2.17.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "identity.vwgroup.io",
+   "template": false,
+   "url": "https://identity.vwgroup.io/.well-known/openid-configuration",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/auth/authorization.py",
+   "line": 175,
+   "comment": true
+  },
+  {
+   "host": "identity.vwgroup.io",
+   "template": false,
+   "url": "https://identity.vwgroup.io",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/const.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "ip-modcwp.azureedge.net",
+   "template": false,
+   "url": "https://ip-modcwp.azureedge.net/path/render.png",
+   "source": "custom",
+   "package": "skodaconnect/homeassistant-myskoda",
+   "version": "fc2e7a92aef2",
+   "file": "custom_components/myskoda/entity.py",
+   "line": 91,
+   "comment": true
+  },
+  {
+   "host": "mqtt.messagehub.de",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/const.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "mysmob.api.connect.skoda-auto.cz",
+   "template": false,
+   "url": "https://mysmob.api.connect.skoda-auto.cz/api",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/cli/raw_request.py",
+   "line": 32,
+   "comment": true
+  },
+  {
+   "host": "mysmob.api.connect.skoda-auto.cz",
+   "template": false,
+   "url": "https://mysmob.api.connect.skoda-auto.cz",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "openid.net",
+   "template": false,
+   "url": "https://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/auth/authorization.py",
+   "line": 291,
+   "comment": true
+  },
+  {
+   "host": "prod.emea.mobile.charging.cariad.digital",
+   "template": false,
+   "url": "https://prod.emea.mobile.charging.cariad.digital",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/const.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "skodaid.vwgroup.io",
+   "template": false,
+   "url": "https://skodaid.vwgroup.io,",
+   "source": "custom",
+   "package": "skodaconnect/homeassistant-myskoda",
+   "version": "fc2e7a92aef2",
+   "file": "custom_components/myskoda/__init__.py",
+   "line": 121,
+   "comment": false
+  },
+  {
+   "host": "skodaid.vwgroup.io",
+   "template": false,
+   "url": "https://skodaid.vwgroup.io",
+   "source": "custom",
+   "package": "skodaconnect/homeassistant-myskoda",
+   "version": "fc2e7a92aef2",
+   "file": "custom_components/myskoda/config_flow.py",
+   "line": 132,
+   "comment": false
+  },
+  {
+   "host": "skodaid.vwgroup.io",
+   "template": false,
+   "url": "https://skodaid.vwgroup.io/landing-page",
+   "source": "custom",
+   "package": "skodaconnect/homeassistant-myskoda",
+   "version": "fc2e7a92aef2",
+   "file": "custom_components/myskoda/issues.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "www.oauth.com",
+   "template": false,
+   "url": "https://www.oauth.com/oauth2-servers/pkce/authorization-request/",
+   "source": "library",
+   "package": "myskoda",
+   "version": "2.17.3",
+   "file": "myskoda/auth/authorization.py",
+   "line": 160,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

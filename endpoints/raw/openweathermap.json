@@ -1,0 +1,47 @@
+{
+ "domain": "openweathermap",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyopenweathermap": "0.3.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.openweathermap.org",
+   "template": false,
+   "url": "https://api.openweathermap.org/data/2.5/air_pollution",
+   "source": "library",
+   "package": "pyopenweathermap",
+   "version": "0.3.0",
+   "file": "pyopenweathermap/client/air_pollution_client.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "api.openweathermap.org",
+   "template": false,
+   "url": "https://api.openweathermap.org/data/2.5/weather",
+   "source": "library",
+   "package": "pyopenweathermap",
+   "version": "0.3.0",
+   "file": "pyopenweathermap/client/free_client.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "api.openweathermap.org",
+   "template": false,
+   "url": "https://api.openweathermap.org/data/3.0/onecall",
+   "source": "library",
+   "package": "pyopenweathermap",
+   "version": "0.3.0",
+   "file": "pyopenweathermap/client/onecall_client.py",
+   "line": 12,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

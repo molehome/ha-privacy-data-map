@@ -1,0 +1,58 @@
+{
+ "domain": "blink",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "blinkpy": "0.25.9"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.oauth.blink.com",
+   "template": false,
+   "url": "https://api.oauth.blink.com",
+   "source": "library",
+   "package": "blinkpy",
+   "version": "0.25.9",
+   "file": "blinkpy/api.py",
+   "line": 868,
+   "comment": false
+  },
+  {
+   "host": "api.oauth.blink.com",
+   "template": false,
+   "url": "https://api.oauth.blink.com",
+   "source": "library",
+   "package": "blinkpy",
+   "version": "0.25.9",
+   "file": "blinkpy/helpers/constants.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "blink.com",
+   "template": false,
+   "url": "https://blink.com/.../end?code=XXX&state=YYY",
+   "source": "library",
+   "package": "blinkpy",
+   "version": "0.25.9",
+   "file": "blinkpy/api.py",
+   "line": 979,
+   "comment": true
+  },
+  {
+   "host": "immedia-semi.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "blinkpy",
+   "version": "0.25.9",
+   "file": "blinkpy/helpers/constants.py",
+   "line": 10,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,47 @@
+{
+ "domain": "tankerkoenig",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aiotankerkoenig": "0.5.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "creativecommons.tankerkoenig.de",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aiotankerkoenig",
+   "version": "0.5.5",
+   "file": "aiotankerkoenig/aiotankerkoenig.py",
+   "line": 57,
+   "comment": false
+  },
+  {
+   "host": "www.tankerkoenig.de",
+   "template": false,
+   "url": "https://www.tankerkoenig.de",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tankerkoenig/const.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "www.tankerkoenig.de",
+   "template": false,
+   "url": "https://www.tankerkoenig.de",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tankerkoenig/entity.py",
+   "line": 28,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

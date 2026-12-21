@@ -1,0 +1,47 @@
+{
+ "domain": "meteo_france",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "meteofrance-api": "1.5.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "janakiev.com",
+   "template": false,
+   "url": "https://janakiev.com/blog/gps-points-distance-python/",
+   "source": "library",
+   "package": "meteofrance-api",
+   "version": "1.5.0",
+   "file": "meteofrance_api/helpers.py",
+   "line": 112,
+   "comment": true
+  },
+  {
+   "host": "webservice.meteofrance.com",
+   "template": false,
+   "url": "https://webservice.meteofrance.com",
+   "source": "library",
+   "package": "meteofrance-api",
+   "version": "1.5.0",
+   "file": "meteofrance_api/const.py",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "ws.meteofrance.com",
+   "template": false,
+   "url": "http://ws.meteofrance.com/ws//getDetail/france/330630.json",
+   "source": "library",
+   "package": "meteofrance-api",
+   "version": "1.5.0",
+   "file": "meteofrance_api/client.py",
+   "line": 17,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

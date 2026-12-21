@@ -1,0 +1,80 @@
+{
+ "domain": "volvo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "volvocarsapi": "0.6.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.volvocars.com",
+   "template": false,
+   "url": "https://api.volvocars.com",
+   "source": "library",
+   "package": "volvocarsapi",
+   "version": "0.6.0",
+   "file": "volvocarsapi/api.py",
+   "line": 36,
+   "comment": false
+  },
+  {
+   "host": "auth.volvocars.com",
+   "template": false,
+   "url": "https://auth.volvocars.com/realms/volvocars/protocol/openid-connect/auth",
+   "source": "library",
+   "package": "volvocarsapi",
+   "version": "0.6.0",
+   "file": "volvocarsapi/auth.py",
+   "line": 49,
+   "comment": false
+  },
+  {
+   "host": "developer.volvocars.com",
+   "template": false,
+   "url": "https://developer.volvocars.com/account/#your-api-applications",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "volvo/const.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "developer.volvocars.com",
+   "template": false,
+   "url": "https://developer.volvocars.com/news/volvoid-migration/",
+   "source": "library",
+   "package": "volvocarsapi",
+   "version": "0.6.0",
+   "file": "volvocarsapi/auth.py",
+   "line": 65,
+   "comment": false
+  },
+  {
+   "host": "public-developer-portal-bff.weu-prod.ecpaz.volvocars.biz",
+   "template": false,
+   "url": "https://public-developer-portal-bff.weu-prod.ecpaz.volvocars.biz/api/v1/backend-status",
+   "source": "library",
+   "package": "volvocarsapi",
+   "version": "0.6.0",
+   "file": "volvocarsapi/api.py",
+   "line": 37,
+   "comment": false
+  },
+  {
+   "host": "volvoid.eu.volvocars.com",
+   "template": false,
+   "url": "https://volvoid.eu.volvocars.com/as/authorization.oauth2",
+   "source": "library",
+   "package": "volvocarsapi",
+   "version": "0.6.0",
+   "file": "volvocarsapi/auth.py",
+   "line": 56,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,378 @@
+{
+ "domain": "elevenlabs",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "elevenlabs": "2.51.0",
+   "sentence-stream": "1.3.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/environment.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/history",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/history/client.py",
+   "line": 232,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/history",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/history/raw_client.py",
+   "line": 293,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "wss://api.elevenlabs.io",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/realtime/scribe.py",
+   "line": 131,
+   "comment": false
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/realtime_tts.py",
+   "line": 63,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/convai/speech-engine",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/speech_engine/resource.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/text_to_speech/client.py",
+   "line": 209,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/text_to_speech/raw_client.py",
+   "line": 235,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/text_to_voice/client.py",
+   "line": 312,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/text_to_voice/raw_client.py",
+   "line": 363,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/pvc/client.py",
+   "line": 105,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/pvc/raw_client.py",
+   "line": 115,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/pvc/verification/captcha/client.py",
+   "line": 37,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/pvc/verification/captcha/raw_client.py",
+   "line": 31,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/pvc/verification/client.py",
+   "line": 50,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/pvc/verification/raw_client.py",
+   "line": 38,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/settings/client.py",
+   "line": 63,
+   "comment": true
+  },
+  {
+   "host": "api.elevenlabs.io",
+   "template": false,
+   "url": "https://api.elevenlabs.io/v1/voices",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/voices/settings/raw_client.py",
+   "line": 68,
+   "comment": true
+  },
+  {
+   "host": "api.eu.residency.elevenlabs.io",
+   "template": false,
+   "url": "https://api.eu.residency.elevenlabs.io",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/environment.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "api.exotel.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/exotel_api_subdomain.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "api.in.exotel.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/exotel_api_subdomain.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "api.in.residency.elevenlabs.io",
+   "template": false,
+   "url": "https://api.in.residency.elevenlabs.io",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/environment.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "api.us.elevenlabs.io",
+   "template": false,
+   "url": "https://api.us.elevenlabs.io",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/environment.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "elevenlabs.io",
+   "template": false,
+   "url": "https://elevenlabs.io/blog/the_first_ai_that_can_laugh/",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/audio_native/client.py",
+   "line": 263,
+   "comment": true
+  },
+  {
+   "host": "ffmpeg.org",
+   "template": false,
+   "url": "https://ffmpeg.org/",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/play.py",
+   "line": 35,
+   "comment": false
+  },
+  {
+   "host": "ffmpeg.org",
+   "template": false,
+   "url": "https://ffmpeg.org/download.html",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/realtime/scribe.py",
+   "line": 305,
+   "comment": false
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/core/http_sse/_decoders.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "mpv.io",
+   "template": false,
+   "url": "https://mpv.io/",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/play.py",
+   "line": 74,
+   "comment": false
+  },
+  {
+   "host": "schema.ocsf.io",
+   "template": false,
+   "url": "https://schema.ocsf.io/1.6.0/objects/actor",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/actor_model.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "schema.ocsf.io",
+   "template": false,
+   "url": "https://schema.ocsf.io/1.6.0/objects/device",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/device_model.py",
+   "line": 14,
+   "comment": true
+  },
+  {
+   "host": "schema.ocsf.io",
+   "template": false,
+   "url": "https://schema.ocsf.io/1.6.0/objects/http_request",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/http_request_model.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "schema.ocsf.io",
+   "template": false,
+   "url": "https://schema.ocsf.io/1.6.0/objects/url",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/url_model.py",
+   "line": 14,
+   "comment": true
+  },
+  {
+   "host": "schema.ocsf.io",
+   "template": false,
+   "url": "https://schema.ocsf.io/1.6.0/objects/user",
+   "source": "library",
+   "package": "elevenlabs",
+   "version": "2.51.0",
+   "file": "elevenlabs/types/user_model.py",
+   "line": 15,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,169 @@
+{
+ "domain": "haier",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "banto6/haier": "dfc880a3812b5e5d2f8a97bd37400a903dd5273b",
+   "sfairy/ha_haier": "7b6a273807f133e4533bcfe088c563df4111a939"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "account-api.haier.net",
+   "template": false,
+   "url": "https://account-api.haier.net/v2/haier/userinfo",
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/core/client.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "account-api.haier.net",
+   "template": false,
+   "url": "https://account-api.haier.net/v2/haier/userinfo",
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/core/client.py",
+   "line": 48,
+   "comment": false
+  },
+  {
+   "host": "account.haier.com",
+   "template": false,
+   "url": "https://account.haier.com/oauth/authorize",
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/const.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "account.haier.com",
+   "template": false,
+   "url": "https://account.haier.com/oauth/authorize",
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/const.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "data.haier.net",
+   "template": false,
+   "url": "https://data.haier.net/bigdata-mobile-rest",
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/core/client.py",
+   "line": 53,
+   "comment": false
+  },
+  {
+   "host": "gw.haier.net",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/core/local/key_client.py",
+   "line": 22,
+   "comment": false
+  },
+  {
+   "host": "ha.haier.net",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/const.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "ha.haier.net",
+   "template": false,
+   "url": "https://ha.haier.net/api-gw/ha/se/account/refresh/token",
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/core/client.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "ha.haier.net",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/const.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "ha.haier.net",
+   "template": false,
+   "url": "https://ha.haier.net/api-gw/ha/se/account/refresh/token",
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/core/client.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "uws.haier.net",
+   "template": false,
+   "url": "https://uws.haier.net/uds/v1/protected/deviceinfos",
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/core/client.py",
+   "line": 47,
+   "comment": false
+  },
+  {
+   "host": "uws.haier.net",
+   "template": false,
+   "url": "https://uws.haier.net/uds/v1/protected/deviceinfos",
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/core/client.py",
+   "line": 49,
+   "comment": false
+  },
+  {
+   "host": "zj.haier.net",
+   "template": false,
+   "url": "https://zj.haier.net/api-gw/oauthserver/account/v1/refreshToken",
+   "source": "custom",
+   "package": "banto6/haier",
+   "version": "dfc880a3812b",
+   "file": "custom_components/haier/core/client.py",
+   "line": 42,
+   "comment": false
+  },
+  {
+   "host": "zj.haier.net",
+   "template": false,
+   "url": "https://zj.haier.net/api-gw/oauthserver/account/v1/refreshToken",
+   "source": "custom",
+   "package": "sfairy/ha_haier",
+   "version": "7b6a273807f1",
+   "file": "custom_components/haier/core/client.py",
+   "line": 44,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

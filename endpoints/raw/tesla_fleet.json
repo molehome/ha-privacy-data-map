@@ -1,0 +1,190 @@
+{
+ "domain": "tesla_fleet",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "tesla-fleet-api": "1.24.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "*.teslemetry.com",
+   "template": true,
+   "url": "https://{region}.teslemetry.com",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/teslemetry/teslemetry.py",
+   "line": 149,
+   "comment": false
+  },
+  {
+   "host": "api.teslemetry.com",
+   "template": false,
+   "url": "https://api.teslemetry.com/oauth/register",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/teslemetry/teslemetry.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "api.teslemetry.pro",
+   "template": false,
+   "url": "https://api.teslemetry.pro",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/teslemetry/business.py",
+   "line": 47,
+   "comment": false
+  },
+  {
+   "host": "api.tessie.com",
+   "template": false,
+   "url": "https://api.tessie.com",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/tessie/tessie.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "auth.tesla.cn",
+   "template": false,
+   "url": "https://auth.tesla.cn/oauth2/v3/token",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/const.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "auth.tesla.cn",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/tesla/oauth.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "auth.tesla.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/tesla/oauth.py",
+   "line": 61,
+   "comment": false
+  },
+  {
+   "host": "developer.tesla.com",
+   "template": false,
+   "url": "https://developer.tesla.com/en_AU/dashboard/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tesla_fleet/config_flow.py",
+   "line": 167,
+   "comment": false
+  },
+  {
+   "host": "developer.tesla.com",
+   "template": false,
+   "url": "https://developer.tesla.com/docs/fleet-api#response-codes",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/exceptions.py",
+   "line": 1336,
+   "comment": true
+  },
+  {
+   "host": "developer.tesla.com",
+   "template": false,
+   "url": "https://developer.tesla.com/docs/fleet-api",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/tesla/fleet.py",
+   "line": 61,
+   "comment": true
+  },
+  {
+   "host": "fleet-api.prd.cn.vn.cloud.tesla.cn",
+   "template": false,
+   "url": "https://fleet-api.prd.cn.vn.cloud.tesla.cn",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/const.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "fleet-api.prd.eu.vn.cloud.tesla.com",
+   "template": false,
+   "url": "https://fleet-api.prd.eu.vn.cloud.tesla.com",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/const.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "fleet-api.prd.na.vn.cloud.tesla.com",
+   "template": false,
+   "url": "https://fleet-api.prd.na.vn.cloud.tesla.com",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "fleet-auth.prd.vn.cloud.tesla.com",
+   "template": false,
+   "url": "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/authorize",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tesla_fleet/const.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "fleet-auth.prd.vn.cloud.tesla.com",
+   "template": false,
+   "url": "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token",
+   "source": "library",
+   "package": "tesla-fleet-api",
+   "version": "1.24.0",
+   "file": "tesla_fleet_api/const.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "www.tesla.com",
+   "template": false,
+   "url": "https://www.tesla.com/_ak/{self.domain}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tesla_fleet/config_flow.py",
+   "line": 235,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

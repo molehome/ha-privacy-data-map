@@ -1,0 +1,58 @@
+{
+ "domain": "ifttt",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyfttt": "0.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "blah.com",
+   "template": false,
+   "url": "http://blah.com/api/1.0/somekey/blah?woop=21&blah=12",
+   "source": "library",
+   "package": "pyfttt",
+   "version": "0.3",
+   "file": "pyfttt-0.3/pyfttt/server.py",
+   "line": 25,
+   "comment": true
+  },
+  {
+   "host": "ifttt.com",
+   "template": false,
+   "url": "https://ifttt.com/maker_webhooks",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "ifttt/config_flow.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "ifttt.com",
+   "template": false,
+   "url": "https://ifttt.com/channels/maker",
+   "source": "library",
+   "package": "pyfttt",
+   "version": "0.3",
+   "file": "pyfttt-0.3/pyfttt/cmd_script.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "maker.ifttt.com",
+   "template": false,
+   "url": "https://maker.ifttt.com/trigger/{e}/with/key/{k}/",
+   "source": "library",
+   "package": "pyfttt",
+   "version": "0.3",
+   "file": "pyfttt-0.3/pyfttt/sending.py",
+   "line": 9,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

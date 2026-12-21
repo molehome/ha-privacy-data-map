@@ -1,0 +1,270 @@
+{
+ "domain": "anker_solix",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "thomluther/ha-anker-solix": "d41f56730297153d5a670a6fcd3c54073aca1cd8"
+  },
+  "libraries": {
+   "aiofiles": "25.1.0",
+   "paho-mqtt": "2.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "aiot-mqtt-eu.anker.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/session.py",
+   "line": 917,
+   "comment": true
+  },
+  {
+   "host": "ankerpower-api-eu.anker.com",
+   "template": false,
+   "url": "https://ankerpower-api-eu.anker.com/cloud/powerservice/shelly_callback",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/apibase.py",
+   "line": 2004,
+   "comment": true
+  },
+  {
+   "host": "ankerpower-api-eu.anker.com",
+   "template": false,
+   "url": "https://ankerpower-api-eu.anker.com",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/apitypes.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "ankerpower-api-eu.anker.com",
+   "template": false,
+   "url": "https://ankerpower-api-eu.anker.com/power_service/v1/app/device/get_device_attrs",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/session.py",
+   "line": 503,
+   "comment": true
+  },
+  {
+   "host": "ankerpower-api.anker.com",
+   "template": false,
+   "url": "https://ankerpower-api.anker.com",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/apitypes.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "edge-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com",
+   "template": false,
+   "url": "https://edge-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com/anker_power/edge/screen_saver/2026/07/12/472497a8f3bc0e58f449f3fa98972f07b5e2df4c/NA7sOGF4wHqzrE90.cropped_image.jpg?X-Amz-Algorithm=",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/charger.py",
+   "line": 286,
+   "comment": true
+  },
+  {
+   "host": "my.shelly.cloud",
+   "template": false,
+   "url": "https://my.shelly.cloud/integrator.html",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/apibase.py",
+   "line": 2004,
+   "comment": true
+  },
+  {
+   "host": "publib.boulder.ibm.com",
+   "template": false,
+   "url": "http://publib.boulder.ibm.com/infocenter/wmbhelp/v6r0m0/topic/com.ibm.etools.mft.doc/ac10870_.htm",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 3093,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com/anker-power/public/product/anker-power/e9478c2d-e665-4d84-95d7-dd4844f82055/20230719-144818.png",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/api.py",
+   "line": 1633,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com/anker-power/public/product/anker-power/e9478c2d-e665-4d84-95d7-dd4844f82055/20230719-144818.png",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/apibase.py",
+   "line": 1649,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com/anker-power/public/product/anker-power/e9478c2d-e665-4d84-95d7-dd4844f82055/20230719-144818.png",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/poller.py",
+   "line": 47,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-fra-prod.s3.dualstack.eu-central-1.amazonaws.com/anker-power/public/product/2025/06/24/iot-admin/6eBAql2OBqMlGG1W/20250624-201743.png\\",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/schedule.py",
+   "line": 228,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-fra-prod.s3.eu-central-1.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-fra-prod.s3.eu-central-1.amazonaws.com/anker-power/public/banner/2023/08/21/iot-admin/2ZacNVApQvHbpyFe/picl_A17C0_normal.png",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/apibase.py",
+   "line": 1982,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-ore-qa.s3.dualstack.us-west-2.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-ore-qa.s3.dualstack.us-west-2.amazonaws.com/anker-power/public/banner/2025/03/26/iot-admin/T5IyObNNgxhUVPH8/%E6%B0%94%E6%B3%A1.jpg",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/charger.py",
+   "line": 247,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-ore-qa.s3.dualstack.us-west-2.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-ore-qa.s3.dualstack.us-west-2.amazonaws.com/anker-power/public/banner/2025/03/26/iot-admin/T5IyObNNgxhUVPH8/%E6%B0%94%E6%B3%A1.jpg",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/poller.py",
+   "line": 1419,
+   "comment": true
+  },
+  {
+   "host": "public-aiot-ore-qa.s3.us-west-2.amazonaws.com",
+   "template": false,
+   "url": "https://public-aiot-ore-qa.s3.us-west-2.amazonaws.com/product/870cd979-95d8-4cc1-89c4-04a26511c9b1/picl_A1771_normal.png",
+   "source": "custom",
+   "package": "thomluther/ha-anker-solix",
+   "version": "d41f56730297",
+   "file": "custom_components/anker_solix/solixapi/api.py",
+   "line": 1707,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/client.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/packettypes.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/properties.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/publish.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/reasoncodes.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribe.py",
+   "line": 8,
+   "comment": true
+  },
+  {
+   "host": "www.eclipse.org",
+   "template": false,
+   "url": "http://www.eclipse.org/legal/epl-v20.html",
+   "source": "library",
+   "package": "paho-mqtt",
+   "version": "2.2.0",
+   "file": "paho/mqtt/subscribeoptions.py",
+   "line": 10,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

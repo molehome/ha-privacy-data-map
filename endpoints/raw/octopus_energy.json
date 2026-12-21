@@ -1,0 +1,335 @@
+{
+ "domain": "octopus_energy",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "BottlecapDave/HomeAssistant-OctopusEnergy": "b6c8534072ff488d0d6936b960d4bb32f58b4990"
+  },
+  "libraries": {
+   "pydantic": "2.14.4"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.backend.octopus.energy",
+   "template": false,
+   "url": "https://api.backend.octopus.energy",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/api_client/__init__.py",
+   "line": 850,
+   "comment": false
+  },
+  {
+   "host": "api.oegb-kraken.energy",
+   "template": false,
+   "url": "https://api.oegb-kraken.energy",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/api_client/__init__.py",
+   "line": 849,
+   "comment": false
+  },
+  {
+   "host": "bar.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 445,
+   "comment": false
+  },
+  {
+   "host": "developer.octopus.energy",
+   "template": false,
+   "url": "https://developer.octopus.energy/rest/guides/endpoints,",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/utils/conversions.py",
+   "line": 19,
+   "comment": true
+  },
+  {
+   "host": "docs.rs",
+   "template": false,
+   "url": "https://docs.rs/regex",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/config.py",
+   "line": 967,
+   "comment": true
+  },
+  {
+   "host": "exam_ple.com",
+   "template": false,
+   "url": "http://exam_ple.com`",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 720,
+   "comment": false
+  },
+  {
+   "host": "foo.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 444,
+   "comment": false
+  },
+  {
+   "host": "forum.octopus.energy",
+   "template": false,
+   "url": "https://forum.octopus.energy/t/for-the-pro-user/8453/2892",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/api_client_home_pro/__init__.py",
+   "line": 81,
+   "comment": true
+  },
+  {
+   "host": "forum.octopus.energy",
+   "template": false,
+   "url": "https://forum.octopus.energy/t/pending-and-completed-octopus-intelligent-dispatches/8510/102",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/intelligent/__init__.py",
+   "line": 242,
+   "comment": true
+  },
+  {
+   "host": "httpbin.org",
+   "template": false,
+   "url": "http://httpbin.org/headers",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/api_client/__init__.py",
+   "line": 1100,
+   "comment": false
+  },
+  {
+   "host": "nats.io",
+   "template": false,
+   "url": "https://nats.io",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 950,
+   "comment": false
+  },
+  {
+   "host": "octopus.energy",
+   "template": false,
+   "url": "https://octopus.energy/help-and-faqs/articles/what-is-an-economy-7-meter-and-tariff/",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/api_client/__init__.py",
+   "line": 2414,
+   "comment": true
+  },
+  {
+   "host": "octopus.energy",
+   "template": false,
+   "url": "https://octopus.energy/dashboard",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/config_flow.py",
+   "line": 138,
+   "comment": false
+  },
+  {
+   "host": "oe-api.davidskendall.co.uk",
+   "template": false,
+   "url": "https://oe-api.davidskendall.co.uk/free_electricity.json",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/api_client/__init__.py",
+   "line": 1425,
+   "comment": false
+  },
+  {
+   "host": "pydantic-docs.helpmanual.io",
+   "template": false,
+   "url": "https://pydantic-docs.helpmanual.io/usage/settings/#environment-variable-names",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/v1/env_settings.py",
+   "line": 104,
+   "comment": false
+  },
+  {
+   "host": "pydantic.org",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/types.py",
+   "line": 1215,
+   "comment": true
+  },
+  {
+   "host": "python-devtools.helpmanual.io",
+   "template": false,
+   "url": "https://python-devtools.helpmanual.io/",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/_internal/_repr.py",
+   "line": 31,
+   "comment": true
+  },
+  {
+   "host": "python-devtools.helpmanual.io",
+   "template": false,
+   "url": "https://python-devtools.helpmanual.io/",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/v1/utils.py",
+   "line": 365,
+   "comment": true
+  },
+  {
+   "host": "www.guylipman.com",
+   "template": false,
+   "url": "https://www.guylipman.com/octopus/api_guide.html#s1b,",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/const.py",
+   "line": 123,
+   "comment": true
+  },
+  {
+   "host": "www.theenergyshop.com",
+   "template": false,
+   "url": "https://www.theenergyshop.com/guides/how-to-convert-gas-units-to-kwh",
+   "source": "custom",
+   "package": "BottlecapDave/HomeAssistant-OctopusEnergy",
+   "version": "b6c8534072ff",
+   "file": "custom_components/octopus_energy/gas/__init__.py",
+   "line": 15,
+   "comment": true
+  },
+  {
+   "host": "www.xn--80ak6aa92e.com",
+   "template": false,
+   "url": "https://www.xn--80ak6aa92e.com/",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 701,
+   "comment": true
+  },
+  {
+   "host": "www.xudongz.com",
+   "template": false,
+   "url": "https://www.xudongz.com/blog/2017/idn-phishing/",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 688,
+   "comment": false
+  },
+  {
+   "host": "xn--punycode-eja.com",
+   "template": false,
+   "url": "http://xn--punycode-eja.com/",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/networks.py",
+   "line": 698,
+   "comment": true
+  },
+  {
+   "host": "youtrack.jetbrains.com",
+   "template": false,
+   "url": "https://youtrack.jetbrains.com/issue/PY-21915",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/deprecated/class_validators.py",
+   "line": 72,
+   "comment": true
+  },
+  {
+   "host": "youtrack.jetbrains.com",
+   "template": false,
+   "url": "https://youtrack.jetbrains.com/issue/PY-21915",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/deprecated/config.py",
+   "line": 12,
+   "comment": true
+  },
+  {
+   "host": "youtrack.jetbrains.com",
+   "template": false,
+   "url": "https://youtrack.jetbrains.com/issue/PY-21915",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/deprecated/decorator.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "youtrack.jetbrains.com",
+   "template": false,
+   "url": "https://youtrack.jetbrains.com/issue/PY-21915",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/deprecated/json.py",
+   "line": 23,
+   "comment": true
+  },
+  {
+   "host": "youtrack.jetbrains.com",
+   "template": false,
+   "url": "https://youtrack.jetbrains.com/issue/PY-21915",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/deprecated/parse.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "youtrack.jetbrains.com",
+   "template": false,
+   "url": "https://youtrack.jetbrains.com/issue/PY-21915",
+   "source": "library",
+   "package": "pydantic",
+   "version": "2.14.4",
+   "file": "pydantic/deprecated/tools.py",
+   "line": 15,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

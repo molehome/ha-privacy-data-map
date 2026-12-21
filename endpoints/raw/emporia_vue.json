@@ -1,0 +1,413 @@
+{
+ "domain": "emporia_vue",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "magico13/ha-emporia-vue": "57f5f63356c18a51cce09ede74268ea75c0f0f1b"
+  },
+  "libraries": {
+   "pyemvue": "0.19.3",
+   "boto3": "1.45.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.emporiaenergy.com",
+   "template": false,
+   "url": "https://api.emporiaenergy.com/v1",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/async_auth.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "api.emporiaenergy.com",
+   "template": false,
+   "url": "https://api.emporiaenergy.com",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/async_client.py",
+   "line": 40,
+   "comment": false
+  },
+  {
+   "host": "api.emporiaenergy.com",
+   "template": false,
+   "url": "https://api.emporiaenergy.com",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/pyemvue.py",
+   "line": 40,
+   "comment": false
+  },
+  {
+   "host": "api.emporiaenergy.com",
+   "template": false,
+   "url": "https://api.emporiaenergy.com/v1/customers/stream",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/stream.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "auth.emporiaenergy.com",
+   "template": false,
+   "url": "https://auth.emporiaenergy.com/oauth2/authorize",
+   "source": "custom",
+   "package": "magico13/ha-emporia-vue",
+   "version": "57f5f63356c1",
+   "file": "custom_components/emporia_vue/config_flow.py",
+   "line": 181,
+   "comment": false
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/__init__.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/blogs/developer/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/compat.py",
+   "line": 71,
+   "comment": false
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/crt.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/dynamodb/__init__.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/dynamodb/conditions.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/dynamodb/table.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/dynamodb/transform.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/dynamodb/types.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/ec2/__init__.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/ec2/createtags.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/ec2/deletetags.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/exceptions.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/action.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/base.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/collection.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/factory.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/model.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/params.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/resources/response.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/s3/__init__.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/s3/constants.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/s3/inject.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/s3/transfer.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/session.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "aws.amazon.com",
+   "template": false,
+   "url": "https://aws.amazon.com/apache2.0/",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/utils.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "cognito-idp.us-east-2.amazonaws.com",
+   "template": false,
+   "url": "https://cognito-idp.us-east-2.amazonaws.com/",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/async_auth.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "cognito-idp.us-east-2.amazonaws.com",
+   "template": false,
+   "url": "https://cognito-idp.us-east-2.amazonaws.com/",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/async_client.py",
+   "line": 41,
+   "comment": false
+  },
+  {
+   "host": "cognito-idp.us-east-2.amazonaws.com",
+   "template": false,
+   "url": "https://cognito-idp.us-east-2.amazonaws.com/{USER_POOL}",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/auth.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "docs.aws.amazon.com",
+   "template": false,
+   "url": "https://docs.aws.amazon.com/botocore/latest/reference/config.html",
+   "source": "library",
+   "package": "boto3",
+   "version": "1.45.5",
+   "file": "boto3/session.py",
+   "line": 310,
+   "comment": true
+  },
+  {
+   "host": "help.emporiaenergy.com",
+   "template": false,
+   "url": "https://help.emporiaenergy.com/en/articles/13297125-developer-access-future-integrations",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/pyemvue.py",
+   "line": 746,
+   "comment": true
+  },
+  {
+   "host": "s3.amazonaws.com",
+   "template": false,
+   "url": "https://s3.amazonaws.com/com.emporiaenergy.manual.ota/maintenance/maintenance.json",
+   "source": "library",
+   "package": "pyemvue",
+   "version": "0.19.3",
+   "file": "pyemvue/pyemvue.py",
+   "line": 107,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

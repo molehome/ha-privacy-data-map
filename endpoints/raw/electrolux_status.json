@@ -1,0 +1,83 @@
+{
+ "domain": "electrolux_status",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "albaintor/homeassistant_electrolux_status": "9cb741009ff0b7b715734267c4059543008cf4b8"
+  },
+  "libraries": {
+   "pyelectroluxocp": "0.1.3",
+   "aiofiles": "25.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.eu1.gigya.com",
+   "template": false,
+   "url": "https://accounts.eu1.gigya.com/accounts.login",
+   "source": "library",
+   "package": "pyelectroluxocp",
+   "version": "0.1.3",
+   "file": "pyelectroluxocp/gigyaClient.py",
+   "line": 208,
+   "comment": true
+  },
+  {
+   "host": "api.ocp.electrolux.one",
+   "template": false,
+   "url": "https://api.ocp.electrolux.one",
+   "source": "library",
+   "package": "pyelectroluxocp",
+   "version": "0.1.3",
+   "file": "pyelectroluxocp/const.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "api.ocp.electrolux.one",
+   "template": false,
+   "url": "https://api.ocp.electrolux.one/one-account-authorization/api/v1/token",
+   "source": "library",
+   "package": "pyelectroluxocp",
+   "version": "0.1.3",
+   "file": "pyelectroluxocp/urls.py",
+   "line": 42,
+   "comment": true
+  },
+  {
+   "host": "emea-production.api.electrolux.net",
+   "template": false,
+   "url": "https://emea-production.api.electrolux.net/masterdata-service/api/v1/languages",
+   "source": "custom",
+   "package": "albaintor/homeassistant_electrolux_status",
+   "version": "9cb741009ff0",
+   "file": "custom_components/electrolux_status/const.py",
+   "line": 55,
+   "comment": true
+  },
+  {
+   "host": "socialize.eu1.gigya.com",
+   "template": false,
+   "url": "https://socialize.eu1.gigya.com/socialize.getIDs",
+   "source": "library",
+   "package": "pyelectroluxocp",
+   "version": "0.1.3",
+   "file": "pyelectroluxocp/gigyaClient.py",
+   "line": 177,
+   "comment": true
+  },
+  {
+   "host": "ws.ocp.electrolux.one",
+   "template": false,
+   "url": "wss://ws.ocp.electrolux.one",
+   "source": "library",
+   "package": "pyelectroluxocp",
+   "version": "0.1.3",
+   "file": "pyelectroluxocp/const.py",
+   "line": 11,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

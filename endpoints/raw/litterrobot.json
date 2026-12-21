@@ -1,0 +1,135 @@
+{
+ "domain": "litterrobot",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pylitterbot": "2025.8.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "42nk7qrhdg.execute-api.us-east-1.amazonaws.com",
+   "template": false,
+   "url": "https://42nk7qrhdg.execute-api.us-east-1.amazonaws.com/prod/command/feeder",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/robot/feederrobot.py",
+   "line": 36,
+   "comment": false
+  },
+  {
+   "host": "7mnuil943l.execute-api.us-east-1.amazonaws.com",
+   "template": false,
+   "url": "https://7mnuil943l.execute-api.us-east-1.amazonaws.com",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/camera.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "8s1fz54a82.execute-api.us-east-1.amazonaws.com",
+   "template": false,
+   "url": "https://8s1fz54a82.execute-api.us-east-1.amazonaws.com/prod",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/robot/litterrobot3.py",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "cognito.hasura.iothings.site",
+   "template": false,
+   "url": "https://cognito.hasura.iothings.site/v1/graphql",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/robot/feederrobot.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "lr4.iothings.site",
+   "template": false,
+   "url": "https://lr4.iothings.site/graphql",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/robot/litterrobot4.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "pet-profile.iothings.site",
+   "template": false,
+   "url": "https://pet-profile.iothings.site/graphql/",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/pet.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "rrntg65uwf.execute-api.us-east-1.amazonaws.com",
+   "template": false,
+   "url": "https://rrntg65uwf.execute-api.us-east-1.amazonaws.com",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/camera.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "ub.prod.iothings.site",
+   "template": false,
+   "url": "https://ub.prod.iothings.site",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/robot/litterrobot5.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "v2.api.whisker.iothings.site",
+   "template": false,
+   "url": "https://v2.api.whisker.iothings.site",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/const.py",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "watford.ienso-dev.com",
+   "template": false,
+   "url": "https://watford.ienso-dev.com",
+   "source": "library",
+   "package": "pylitterbot",
+   "version": "2025.8.0",
+   "file": "pylitterbot/camera.py",
+   "line": 37,
+   "comment": false
+  },
+  {
+   "host": "www.litter-robot.com",
+   "template": false,
+   "url": "https://www.litter-robot.com/releases.html",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "litterrobot/update.py",
+   "line": 30,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

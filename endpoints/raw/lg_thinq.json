@@ -1,0 +1,36 @@
+{
+ "domain": "lg_thinq",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "thinqconnect": "1.0.14"
+  }
+ },
+ "hits": [
+  {
+   "host": "connect-pat.lgthinq.com",
+   "template": false,
+   "url": "https://connect-pat.lgthinq.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "lg_thinq/const.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "www.amazontrust.com",
+   "template": false,
+   "url": "https://www.amazontrust.com/repository",
+   "source": "library",
+   "package": "thinqconnect",
+   "version": "1.0.14",
+   "file": "thinqconnect/mqtt_client.py",
+   "line": 25,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

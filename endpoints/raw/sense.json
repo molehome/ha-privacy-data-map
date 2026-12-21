@@ -1,0 +1,58 @@
+{
+ "domain": "sense",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "sense-energy": "0.15.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.sense.com",
+   "template": false,
+   "url": "https://api.sense.com/apiservice/api/v1/",
+   "source": "library",
+   "package": "sense-energy",
+   "version": "0.15.1",
+   "file": "sense_energy/sense_api.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "clientrt.sense.com",
+   "template": false,
+   "url": "wss://clientrt.sense.com/monitors/%s/realtimefeed?access_token=%s",
+   "source": "library",
+   "package": "sense-energy",
+   "version": "0.15.1",
+   "file": "sense_energy/sense_api.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "home.sense.com",
+   "template": false,
+   "url": "https://home.sense.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "sense/__init__.py",
+   "line": 134,
+   "comment": false
+  },
+  {
+   "host": "home.sense.com",
+   "template": false,
+   "url": "https://home.sense.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "sense/entity.py",
+   "line": 41,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

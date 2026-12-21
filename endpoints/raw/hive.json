@@ -1,0 +1,256 @@
+{
+ "domain": "hive",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyhive-integration": "1.0.10"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.prod.bgchprod.info",
+   "template": false,
+   "url": "https://api.prod.bgchprod.info/omnia/accessTokens",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_api.py",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "api.prod.bgchprod.info",
+   "template": false,
+   "url": "https://api.prod.bgchprod.info/omnia/accessTokens",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_async_api.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "api.prod.bgchprod.info",
+   "template": false,
+   "url": "https://api.prod.bgchprod.info/omnia/accessTokens",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_api.py",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "api.prod.bgchprod.info",
+   "template": false,
+   "url": "https://api.prod.bgchprod.info/omnia/accessTokens",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_async_api.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "beekeeper-uk.hivehome.com",
+   "template": false,
+   "url": "https://beekeeper-uk.hivehome.com/1.0",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_api.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "beekeeper-uk.hivehome.com",
+   "template": false,
+   "url": "https://beekeeper-uk.hivehome.com/1.0",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_api.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "beekeeper.hivehome.com",
+   "template": false,
+   "url": "https://beekeeper.hivehome.com/1.0/cognito/login",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_api.py",
+   "line": 30,
+   "comment": false
+  },
+  {
+   "host": "beekeeper.hivehome.com",
+   "template": false,
+   "url": "https://beekeeper.hivehome.com/1.0",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_async_api.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "beekeeper.hivehome.com",
+   "template": false,
+   "url": "https://beekeeper.hivehome.com/1.0/cognito/login",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_api.py",
+   "line": 30,
+   "comment": false
+  },
+  {
+   "host": "beekeeper.hivehome.com",
+   "template": false,
+   "url": "https://beekeeper.hivehome.com/1.0",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_async_api.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "prod.hcam.bgchtest.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_api.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "prod.hcam.bgchtest.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_async_api.py",
+   "line": 29,
+   "comment": false
+  },
+  {
+   "host": "prod.hcam.bgchtest.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_api.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "prod.hcam.bgchtest.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_async_api.py",
+   "line": 29,
+   "comment": false
+  },
+  {
+   "host": "sso.hivehome.com",
+   "template": false,
+   "url": "https://sso.hivehome.com/",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_api.py",
+   "line": 29,
+   "comment": false
+  },
+  {
+   "host": "sso.hivehome.com",
+   "template": false,
+   "url": "https://sso.hivehome.com/",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_async_api.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "sso.hivehome.com",
+   "template": false,
+   "url": "https://sso.hivehome.com/",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_api.py",
+   "line": 29,
+   "comment": false
+  },
+  {
+   "host": "sso.hivehome.com",
+   "template": false,
+   "url": "https://sso.hivehome.com/",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_async_api.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "weather.prod.bgchprod.info",
+   "template": false,
+   "url": "https://weather.prod.bgchprod.info/weather",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_api.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "weather.prod.bgchprod.info",
+   "template": false,
+   "url": "https://weather.prod.bgchprod.info/weather",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "apyhiveapi/api/hive_async_api.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "weather.prod.bgchprod.info",
+   "template": false,
+   "url": "https://weather.prod.bgchprod.info/weather",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_api.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "weather.prod.bgchprod.info",
+   "template": false,
+   "url": "https://weather.prod.bgchprod.info/weather",
+   "source": "library",
+   "package": "pyhive-integration",
+   "version": "1.0.10",
+   "file": "pyhiveapi/api/hive_async_api.py",
+   "line": 44,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

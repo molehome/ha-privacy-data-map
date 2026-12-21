@@ -1,0 +1,102 @@
+{
+ "domain": "todoist",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "todoist-api-python": "4.0.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.todoist.com",
+   "template": false,
+   "url": "https://api.todoist.com/api/v1/sync",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "todoist/services.py",
+   "line": 214,
+   "comment": false
+  },
+  {
+   "host": "api.todoist.com",
+   "template": false,
+   "url": "https://api.todoist.com/api/{API_VERSION}",
+   "source": "library",
+   "package": "todoist-api-python",
+   "version": "4.0.1",
+   "file": "todoist_api_python/_core/endpoints.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "app.todoist.com",
+   "template": false,
+   "url": "https://app.todoist.com/app/settings/integrations/developer",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "todoist/config_flow.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "app.todoist.com",
+   "template": false,
+   "url": "https://app.todoist.com/app/project",
+   "source": "library",
+   "package": "todoist-api-python",
+   "version": "4.0.1",
+   "file": "todoist_api_python/_core/endpoints.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "developer.todoist.com",
+   "template": false,
+   "url": "https://developer.todoist.com/api/v1/#tag/Sync/Reminders/Add-a-reminder",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "todoist/services.py",
+   "line": 187,
+   "comment": true
+  },
+  {
+   "host": "developer.todoist.com",
+   "template": false,
+   "url": "https://developer.todoist.com/rest/v2/#update-a-task",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "todoist/todo.py",
+   "line": 57,
+   "comment": true
+  },
+  {
+   "host": "todoist.com",
+   "template": false,
+   "url": "https://todoist.com/showTask?id={data.id}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "todoist/calendar.py",
+   "line": 364,
+   "comment": false
+  },
+  {
+   "host": "todoist.com",
+   "template": false,
+   "url": "https://todoist.com/oauth",
+   "source": "library",
+   "package": "todoist-api-python",
+   "version": "4.0.1",
+   "file": "todoist_api_python/_core/endpoints.py",
+   "line": 9,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

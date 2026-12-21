@@ -1,0 +1,289 @@
+{
+ "domain": "icloud",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyicloud": "2026.11.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "apple.com",
+   "template": false,
+   "url": "https://apple.com",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/base.py",
+   "line": 1272,
+   "comment": false
+  },
+  {
+   "host": "apple.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/mcp/content.py",
+   "line": 53,
+   "comment": false
+  },
+  {
+   "host": "cvws.icloud-content.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/mail/service.py",
+   "line": 242,
+   "comment": false
+  },
+  {
+   "host": "gatewayws.icloud.com",
+   "template": false,
+   "url": "https://gatewayws.icloud.com/acsegateway/v4",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/invites/entitlement.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "go.microsoft.com",
+   "template": false,
+   "url": "https://go.microsoft.com/fwlink/?linkid=830387",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/.vscode/launch.json",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "icloud-content.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/mcp/content.py",
+   "line": 52,
+   "comment": false
+  },
+  {
+   "host": "icloud-content.com.cn",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/mcp/content.py",
+   "line": 55,
+   "comment": false
+  },
+  {
+   "host": "icloud.com",
+   "template": false,
+   "url": "https://icloud.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "icloud/device_tracker.py",
+   "line": 117,
+   "comment": false
+  },
+  {
+   "host": "icloud.com",
+   "template": false,
+   "url": "https://icloud.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "icloud/entity.py",
+   "line": 26,
+   "comment": false
+  },
+  {
+   "host": "icloud.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/mcp/content.py",
+   "line": 51,
+   "comment": false
+  },
+  {
+   "host": "icloud.com",
+   "template": false,
+   "url": "https://icloud.com/",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/session.py",
+   "line": 528,
+   "comment": false
+  },
+  {
+   "host": "icloud.com.cn",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/mcp/content.py",
+   "line": 54,
+   "comment": false
+  },
+  {
+   "host": "idmsa.apple.com",
+   "template": false,
+   "url": "https://idmsa.apple.com",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/base.py",
+   "line": 251,
+   "comment": false
+  },
+  {
+   "host": "iforgot.apple.com",
+   "template": false,
+   "url": "https://iforgot.apple.com/password/verify/appleid?returnUrl=https%3A%2F%2Fwww.icloud.com%2F&prs_account_nm={url_encoded_apple_account}&unlock=true``.",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/exceptions.py",
+   "line": 144,
+   "comment": true
+  },
+  {
+   "host": "iptc.org",
+   "template": false,
+   "url": "http://iptc.org/std/Iptc4xmpExt/2008-02-29/",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/photos/materialize.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "ns.adobe.com",
+   "template": false,
+   "url": "http://ns.adobe.com/exif/1.0/",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/photos/materialize.py",
+   "line": 314,
+   "comment": false
+  },
+  {
+   "host": "purl.org",
+   "template": false,
+   "url": "http://purl.org/dc/elements/1.1/",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/photos/materialize.py",
+   "line": 307,
+   "comment": false
+  },
+  {
+   "host": "support.apple.com",
+   "template": false,
+   "url": "https://support.apple.com/en-us/HT208351",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/base.py",
+   "line": 249,
+   "comment": true
+  },
+  {
+   "host": "websocket.push.apple.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/hsa2_bridge.py",
+   "line": 61,
+   "comment": false
+  },
+  {
+   "host": "websocket.sandbox.push.apple.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/hsa2_bridge.py",
+   "line": 62,
+   "comment": false
+  },
+  {
+   "host": "www.icloud.com",
+   "template": false,
+   "url": "https://www.icloud.com/terms",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "icloud/config_flow.py",
+   "line": 57,
+   "comment": false
+  },
+  {
+   "host": "www.icloud.com",
+   "template": false,
+   "url": "https://www.icloud.com",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/base.py",
+   "line": 115,
+   "comment": false
+  },
+  {
+   "host": "www.icloud.com",
+   "template": false,
+   "url": "https://www.icloud.com/invites/008ABCDEFGHIJ",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/cli/commands/invites.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "www.icloud.com",
+   "template": false,
+   "url": "https://www.icloud.com/invites/",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/invites/_constants.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "www.icloud.com",
+   "template": false,
+   "url": "https://www.icloud.com/invites/",
+   "source": "library",
+   "package": "pyicloud",
+   "version": "2026.11.1",
+   "file": "pyicloud/services/invites/models/dto.py",
+   "line": 131,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

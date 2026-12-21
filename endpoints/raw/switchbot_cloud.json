@@ -1,0 +1,25 @@
+{
+ "domain": "switchbot_cloud",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "switchbot-api": "2.14.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.switch-bot.com",
+   "template": false,
+   "url": "https://api.switch-bot.com",
+   "source": "library",
+   "package": "switchbot-api",
+   "version": "2.14.0",
+   "file": "switchbot_api/__init__.py",
+   "line": 155,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

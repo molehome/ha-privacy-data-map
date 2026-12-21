@@ -1,0 +1,47 @@
+{
+ "domain": "tailscale",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "tailscale": "1.0.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.tailscale.com",
+   "template": false,
+   "url": "https://api.tailscale.com/api/v2/",
+   "source": "library",
+   "package": "tailscale",
+   "version": "1.0.0",
+   "file": "tailscale/tailscale.py",
+   "line": 277,
+   "comment": false
+  },
+  {
+   "host": "login.tailscale.com",
+   "template": false,
+   "url": "https://login.tailscale.com/admin/settings/oauth",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tailscale/config_flow.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "login.tailscale.com",
+   "template": false,
+   "url": "https://login.tailscale.com/admin/machines/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tailscale/entity.py",
+   "line": 39,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

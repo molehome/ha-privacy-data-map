@@ -1,0 +1,36 @@
+{
+ "domain": "nws",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pynws": "1.8.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.weather.gov",
+   "template": false,
+   "url": "https://api.weather.gov/",
+   "source": "library",
+   "package": "pynws",
+   "version": "1.8.2",
+   "file": "pynws/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "api.weather.gov",
+   "template": false,
+   "url": "https://api.weather.gov/icons/land/day/skc/tsra,40?size=medium",
+   "source": "library",
+   "package": "pynws",
+   "version": "1.8.2",
+   "file": "pynws/simple_nws.py",
+   "line": 176,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

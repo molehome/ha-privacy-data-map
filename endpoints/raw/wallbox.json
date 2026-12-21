@@ -1,0 +1,47 @@
+{
+ "domain": "wallbox",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "wallbox": "0.9.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.wall-box.com",
+   "template": false,
+   "url": "https://api.wall-box.com/",
+   "source": "library",
+   "package": "wallbox",
+   "version": "0.9.0",
+   "file": "wallbox/wallbox.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "my.wallbox.com",
+   "template": false,
+   "url": "https://my.wallbox.com/src/utilities/charger/chargerStatuses.js",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "wallbox/coordinator.py",
+   "line": 52,
+   "comment": true
+  },
+  {
+   "host": "user-api.wall-box.com",
+   "template": false,
+   "url": "https://user-api.wall-box.com/",
+   "source": "library",
+   "package": "wallbox",
+   "version": "0.9.0",
+   "file": "wallbox/wallbox.py",
+   "line": 21,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

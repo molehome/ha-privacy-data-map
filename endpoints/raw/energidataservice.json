@@ -1,0 +1,105 @@
+{
+ "domain": "energidataservice",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "MTrab/energidataservice": "6ccd716c6ab9d8edb5ac18594db8488b2867aa44"
+  },
+  "libraries": {
+   "async-retrying-ng": "0.1.3",
+   "CurrencyConverter": "0.18.24"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.energidataservice.dk",
+   "template": false,
+   "url": "https://api.energidataservice.dk/dataset/",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/connectors/energidataservice/__init__.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "api.energidataservice.dk",
+   "template": false,
+   "url": "https://api.energidataservice.dk/dataset/DatahubPricelist",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/tariffs/energidataservice/__init__.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "dataportal-api.nordpoolgroup.com",
+   "template": false,
+   "url": "https://dataportal-api.nordpoolgroup.com/api/DayAheadPrices?currency=EUR&date={}&market=DayAhead&deliveryArea={}",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/connectors/nordpool/__init__.py",
+   "line": 22,
+   "comment": false
+  },
+  {
+   "host": "greenpowerdenmark.dk",
+   "template": false,
+   "url": "https://greenpowerdenmark.dk/vejledning-teknik/nettilslutning/find-netselskab",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/const.py",
+   "line": 67,
+   "comment": false
+  },
+  {
+   "host": "whale-app-dquqw.ondigitalocean.app",
+   "template": false,
+   "url": "https://whale-app-dquqw.ondigitalocean.app/openapi/get_predict",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/forecasts/carnot/__init__.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "www.carnot.dk",
+   "template": false,
+   "url": "https://www.carnot.dk",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/forecasts/carnot/__init__.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "www.ecb.europa.eu",
+   "template": false,
+   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+   "source": "library",
+   "package": "CurrencyConverter",
+   "version": "0.18.24",
+   "file": "currency_converter/currency_converter.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "www.nordpoolgroup.com",
+   "template": false,
+   "url": "https://www.nordpoolgroup.com/api/marketdata/page/10?currency=EUR&endDate=%s",
+   "source": "custom",
+   "package": "MTrab/energidataservice",
+   "version": "6ccd716c6ab9",
+   "file": "custom_components/energidataservice/connectors/nordpool/__init__.py",
+   "line": 19,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

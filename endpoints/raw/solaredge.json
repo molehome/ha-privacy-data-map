@@ -1,0 +1,59 @@
+{
+ "domain": "solaredge",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aiosolaredge": "1.0.2",
+   "solaredge-web": "0.5.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "login.solaredge.com",
+   "template": false,
+   "url": "https://login.solaredge.com/oauth2/authorize",
+   "source": "library",
+   "package": "solaredge-web",
+   "version": "0.5.1",
+   "file": "solaredge_web/solaredge.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "monitoring.solaredge.com",
+   "template": false,
+   "url": "https://monitoring.solaredge.com/mfe/auth/callback",
+   "source": "library",
+   "package": "solaredge-web",
+   "version": "0.5.1",
+   "file": "solaredge_web/solaredge.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "monitoringapi.solaredge.com",
+   "template": false,
+   "url": "https://monitoringapi.solaredge.com",
+   "source": "library",
+   "package": "aiosolaredge",
+   "version": "1.0.2",
+   "file": "aiosolaredge/solaredge.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "solaredge.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "solaredge-web",
+   "version": "0.5.1",
+   "file": "solaredge_web/solaredge.py",
+   "line": 34,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

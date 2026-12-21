@@ -1,0 +1,27 @@
+{
+ "domain": "ariston",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {
+   "fustom/ariston-remotethermo-home-assistant-v3": "635e67e0f4087f685a0ce6c944466d6b71fdfb75"
+  },
+  "libraries": {
+   "ariston": "0.19.27"
+  }
+ },
+ "hits": [
+  {
+   "host": "www.ariston-net.remotethermo.com",
+   "template": false,
+   "url": "https://www.ariston-net.remotethermo.com/api/v2/",
+   "source": "library",
+   "package": "ariston",
+   "version": "0.19.27",
+   "file": "ariston/const.py",
+   "line": 6,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

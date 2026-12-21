@@ -1,0 +1,36 @@
+{
+ "domain": "zonneplan_one",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "fsaris/home-assistant-zonneplan-one": "b7e6443b4bbac9813a4900e013e4598f1af1073d"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "app-api.zonneplan.nl",
+   "template": false,
+   "url": "https://app-api.zonneplan.nl/",
+   "source": "custom",
+   "package": "fsaris/home-assistant-zonneplan-one",
+   "version": "b7e6443b4bba",
+   "file": "custom_components/zonneplan_one/api.py",
+   "line": 45,
+   "comment": false
+  },
+  {
+   "host": "app-api.zonneplan.nl",
+   "template": false,
+   "url": "https://app-api.zonneplan.nl/oauth/authorize-challenge",
+   "source": "custom",
+   "package": "fsaris/home-assistant-zonneplan-one",
+   "version": "b7e6443b4bba",
+   "file": "custom_components/zonneplan_one/zonneplan_api/api.py",
+   "line": 14,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

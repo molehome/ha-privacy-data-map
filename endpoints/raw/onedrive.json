@@ -1,0 +1,47 @@
+{
+ "domain": "onedrive",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "onedrive-personal-sdk": "0.2.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "graph.microsoft.com",
+   "template": false,
+   "url": "https://graph.microsoft.com/v1.0",
+   "source": "library",
+   "package": "onedrive-personal-sdk",
+   "version": "0.2.1",
+   "file": "onedrive_personal_sdk/const.py",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "login.microsoftonline.com",
+   "template": false,
+   "url": "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "onedrive/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "onedrive.live.com",
+   "template": false,
+   "url": "https://onedrive.live.com/?id=root&cid={coordinator.data.id}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "onedrive/sensor.py",
+   "line": 111,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

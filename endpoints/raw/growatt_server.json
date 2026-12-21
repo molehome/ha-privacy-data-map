@@ -1,0 +1,168 @@
+{
+ "domain": "growatt_server",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "growattServer": "2.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "ess-server.atesspower.com",
+   "template": false,
+   "url": "http://ess-server.atesspower.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "openapi-au.growatt.com",
+   "template": false,
+   "url": "https://openapi-au.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "openapi-cn.growatt.com",
+   "template": false,
+   "url": "https://openapi-cn.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 24,
+   "comment": false
+  },
+  {
+   "host": "openapi-us.growatt.com",
+   "template": false,
+   "url": "https://openapi-us.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 22,
+   "comment": false
+  },
+  {
+   "host": "openapi.growatt.com",
+   "template": false,
+   "url": "https://openapi.growatt.com/",
+   "source": "library",
+   "package": "growattServer",
+   "version": "2.2.0",
+   "file": "growattServer/base_api.py",
+   "line": 52,
+   "comment": false
+  },
+  {
+   "host": "openapi.growatt.com",
+   "template": false,
+   "url": "https://openapi.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "server-api.growatt.com",
+   "template": false,
+   "url": "https://server-api.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "server-us.growatt.com",
+   "template": false,
+   "url": "https://server-us.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "server.growatt.com",
+   "template": false,
+   "url": "https://server.growatt.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "server.smten.com",
+   "template": false,
+   "url": "http://server.smten.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "growatt_server/const.py",
+   "line": 26,
+   "comment": false
+  },
+  {
+   "host": "www.showdoc.com.cn",
+   "template": false,
+   "url": "https://www.showdoc.com.cn/262556420217021/1494055648380019",
+   "source": "library",
+   "package": "growattServer",
+   "version": "2.2.0",
+   "file": "growattServer/exceptions.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "www.showdoc.com.cn",
+   "template": false,
+   "url": "https://www.showdoc.com.cn/262556420217021/0.",
+   "source": "library",
+   "package": "growattServer",
+   "version": "2.2.0",
+   "file": "growattServer/open_api_v1/__init__.py",
+   "line": 37,
+   "comment": true
+  },
+  {
+   "host": "www.showdoc.com.cn",
+   "template": false,
+   "url": "https://www.showdoc.com.cn/262556420217021/6129816412127075",
+   "source": "library",
+   "package": "growattServer",
+   "version": "2.2.0",
+   "file": "growattServer/open_api_v1/devices/min.py",
+   "line": 31,
+   "comment": true
+  },
+  {
+   "host": "www.showdoc.com.cn",
+   "template": false,
+   "url": "https://www.showdoc.com.cn/262556420217021/6129763571291058",
+   "source": "library",
+   "package": "growattServer",
+   "version": "2.2.0",
+   "file": "growattServer/open_api_v1/devices/sph.py",
+   "line": 31,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

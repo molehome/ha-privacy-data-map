@@ -1,0 +1,36 @@
+{
+ "domain": "aemet",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "AEMET-OpenData": "0.6.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "opendata.aemet.es",
+   "template": false,
+   "url": "https://opendata.aemet.es/opendata/api",
+   "source": "library",
+   "package": "AEMET-OpenData",
+   "version": "0.6.5",
+   "file": "aemet_opendata/const.py",
+   "line": 137,
+   "comment": false
+  },
+  {
+   "host": "opendata.aemet.es",
+   "template": false,
+   "url": "https://opendata.aemet.es/centrodedescargas/altaUsuario",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "aemet/config_flow.py",
+   "line": 28,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

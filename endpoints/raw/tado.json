@@ -1,0 +1,124 @@
+{
+ "domain": "tado",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "python-tado": "0.18.16"
+  }
+ },
+ "hits": [
+  {
+   "host": "app.tado.com",
+   "template": false,
+   "url": "https://app.tado.com/en/main/settings/rooms-and-devices/device/{device[",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tado/__init__.py",
+   "line": 114,
+   "comment": false
+  },
+  {
+   "host": "app.tado.com",
+   "template": false,
+   "url": "https://app.tado.com/en/main/settings/rooms-and-devices/device/{self.device_name}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tado/entity.py",
+   "line": 40,
+   "comment": false
+  },
+  {
+   "host": "app.tado.com",
+   "template": false,
+   "url": "https://app.tado.com/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 188,
+   "comment": false
+  },
+  {
+   "host": "energy-insights.tado.com",
+   "template": false,
+   "url": "https://energy-insights.tado.com/api/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 36,
+   "comment": false
+  },
+  {
+   "host": "genie.tado.com",
+   "template": false,
+   "url": "https://genie.tado.com/api/v2/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "hops.tado.com",
+   "template": false,
+   "url": "https://hops.tado.com/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "login.tado.com",
+   "template": false,
+   "url": "https://login.tado.com/oauth2/token",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 431,
+   "comment": false
+  },
+  {
+   "host": "minder.tado.com",
+   "template": false,
+   "url": "https://minder.tado.com/v1/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 39,
+   "comment": false
+  },
+  {
+   "host": "my.tado.com",
+   "template": false,
+   "url": "https://my.tado.com/api/v2/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "tariff-experience.tado.com",
+   "template": false,
+   "url": "https://tariff-experience.tado.com/api/",
+   "source": "library",
+   "package": "python-tado",
+   "version": "0.18.16",
+   "file": "PyTado/http.py",
+   "line": 37,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

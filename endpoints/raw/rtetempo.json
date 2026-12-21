@@ -1,0 +1,71 @@
+{
+ "domain": "rtetempo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "hekmon/rtetempo": "8f75d790f1e1dbd6c92138d51731285910ab3346"
+  },
+  "libraries": {
+   "requests-oauthlib": "2.0.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.twitter.com",
+   "template": false,
+   "url": "https://api.twitter.com/oauth/request_token",
+   "source": "library",
+   "package": "requests-oauthlib",
+   "version": "2.0.0",
+   "file": "requests_oauthlib/oauth1_session.py",
+   "line": 65,
+   "comment": true
+  },
+  {
+   "host": "data.rte-france.com",
+   "template": false,
+   "url": "https://data.rte-france.com/documents/20182/224298/FR_GU_API_Tempo_Like_Supply_Contract_v01.02.pdf",
+   "source": "custom",
+   "package": "hekmon/rtetempo",
+   "version": "8f75d790f1e1",
+   "file": "custom_components/rtetempo/api_worker.py",
+   "line": 53,
+   "comment": true
+  },
+  {
+   "host": "data.rte-france.com",
+   "template": false,
+   "url": "https://data.rte-france.com/group/guest/apps",
+   "source": "custom",
+   "package": "hekmon/rtetempo",
+   "version": "8f75d790f1e1",
+   "file": "custom_components/rtetempo/const.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "developer.ebay.com",
+   "template": false,
+   "url": "https://developer.ebay.com/api-docs/static/oauth-client-credentials-grant.html",
+   "source": "library",
+   "package": "requests-oauthlib",
+   "version": "2.0.0",
+   "file": "requests_oauthlib/compliance_fixes/ebay.py",
+   "line": 9,
+   "comment": true
+  },
+  {
+   "host": "digital.iservices.rte-france.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "hekmon/rtetempo",
+   "version": "8f75d790f1e1",
+   "file": "custom_components/rtetempo/const.py",
+   "line": 39,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,49 @@
+{
+ "domain": "daikin_onecta",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "jwillemsen/daikin_onecta": "3a54f66ac4db77c9ffeb740f8b461da583f80303"
+  },
+  "libraries": {
+   "daikin-onecta": "0.7.11"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.onecta.daikineurope.com",
+   "template": false,
+   "url": "https://api.onecta.daikineurope.com",
+   "source": "library",
+   "package": "daikin-onecta",
+   "version": "0.7.11",
+   "file": "daikin_onecta/client.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "developer.cloud.daikineurope.com",
+   "template": false,
+   "url": "https://developer.cloud.daikineurope.com/docs/b0dffcaa-7b51-428a-bdff-a7c8a64195c0/getting_started.",
+   "source": "custom",
+   "package": "jwillemsen/daikin_onecta",
+   "version": "3a54f66ac4db",
+   "file": "custom_components/daikin_onecta/application_credentials.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "idp.onecta.daikineurope.com",
+   "template": false,
+   "url": "https://idp.onecta.daikineurope.com/v1/oidc/authorize",
+   "source": "custom",
+   "package": "jwillemsen/daikin_onecta",
+   "version": "3a54f66ac4db",
+   "file": "custom_components/daikin_onecta/const.py",
+   "line": 27,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,107 @@
+{
+ "domain": "samsungtv_smart",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "ollo69/ha-samsungtv-smart": "0fd29c456effd9619794b01a441e2fac4c6e7999"
+  },
+  "libraries": {
+   "websocket-client": "1.9.2",
+   "wakeonlan": "4.0.0",
+   "aiofiles": "25.1.0",
+   "casttube": "0.2.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.smartthings.com",
+   "template": false,
+   "url": "https://api.smartthings.com/v1",
+   "source": "custom",
+   "package": "ollo69/ha-samsungtv-smart",
+   "version": "0fd29c456eff",
+   "file": "custom_components/samsungtv_smart/api/smartthings.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "bjoern.hoehrmann.de",
+   "template": false,
+   "url": "http://bjoern.hoehrmann.de/utf-8/decoder/dfa/",
+   "source": "library",
+   "package": "websocket-client",
+   "version": "1.9.2",
+   "file": "websocket/_utils.py",
+   "line": 43,
+   "comment": true
+  },
+  {
+   "host": "man7.org",
+   "template": false,
+   "url": "https://man7.org/linux/man-pages/man3/getaddrinfo.3.html",
+   "source": "library",
+   "package": "wakeonlan",
+   "version": "4.0.0",
+   "file": "wakeonlan/__init__.py",
+   "line": 88,
+   "comment": true
+  },
+  {
+   "host": "schemas.xmlsoap.org",
+   "template": false,
+   "url": "http://schemas.xmlsoap.org/soap/envelope/",
+   "source": "custom",
+   "package": "ollo69/ha-samsungtv-smart",
+   "version": "0fd29c456eff",
+   "file": "custom_components/samsungtv_smart/api/upnp.py",
+   "line": 38,
+   "comment": true
+  },
+  {
+   "host": "websockets.chilkat.io",
+   "template": false,
+   "url": "ws://websockets.chilkat.io/wsChilkatEcho.ashx",
+   "source": "library",
+   "package": "websocket-client",
+   "version": "1.9.2",
+   "file": "websocket/_core.py",
+   "line": 67,
+   "comment": true
+  },
+  {
+   "host": "websockets.chilkat.io",
+   "template": false,
+   "url": "ws://websockets.chilkat.io/wsChilkatEcho.ashx",
+   "source": "library",
+   "package": "websocket-client",
+   "version": "1.9.2",
+   "file": "websocket/_wsdump.py",
+   "line": 65,
+   "comment": false
+  },
+  {
+   "host": "www.youtube.com",
+   "template": false,
+   "url": "https://www.youtube.com/",
+   "source": "library",
+   "package": "casttube",
+   "version": "0.2.1",
+   "file": "casttube/YouTubeSession.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "youtube.com",
+   "template": false,
+   "url": "http://youtube.com/watch?v=video_id",
+   "source": "library",
+   "package": "casttube",
+   "version": "0.2.1",
+   "file": "casttube/YouTubeSession.py",
+   "line": 84,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

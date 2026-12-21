@@ -1,0 +1,102 @@
+{
+ "domain": "buienradar",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "buienradar": "1.0.9"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.buienradar.nl",
+   "template": false,
+   "url": "https://api.buienradar.nl/",
+   "source": "library",
+   "package": "buienradar",
+   "version": "1.0.9",
+   "file": "buienradar/urls.py",
+   "line": 4,
+   "comment": false
+  },
+  {
+   "host": "api.buienradar.nl",
+   "template": false,
+   "url": "https://api.buienradar.nl/image/1.0/RadarMap{self._country}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "buienradar/camera.py",
+   "line": 109,
+   "comment": false
+  },
+  {
+   "host": "data.buienradar.nl",
+   "template": false,
+   "url": "https://data.buienradar.nl/2.0/feed/json",
+   "source": "library",
+   "package": "buienradar",
+   "version": "1.0.9",
+   "file": "buienradar/urls.py",
+   "line": 2,
+   "comment": false
+  },
+  {
+   "host": "gps.buienradar.nl",
+   "template": false,
+   "url": "https://gps.buienradar.nl/getrr.php?lat={lat}&lon={lon}",
+   "source": "library",
+   "package": "buienradar",
+   "version": "1.0.9",
+   "file": "buienradar/urls.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "www.buienradar.nl",
+   "template": false,
+   "url": "https://www.buienradar.nl/resources/images/icons/weather/30x30/a.png",
+   "source": "library",
+   "package": "buienradar",
+   "version": "1.0.9",
+   "file": "buienradar/buienradar_json.py",
+   "line": 402,
+   "comment": true
+  },
+  {
+   "host": "www.buienradar.nl",
+   "template": false,
+   "url": "https://www.buienradar.nl/overbuienradar/gratis-weerdata",
+   "source": "library",
+   "package": "buienradar",
+   "version": "1.0.9",
+   "file": "buienradar/buienradar_xml.py",
+   "line": 316,
+   "comment": true
+  },
+  {
+   "host": "www.buienradar.nl",
+   "template": false,
+   "url": "https://www.buienradar.nl/overbuienradar/gratis-weerdata",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "buienradar/camera.py",
+   "line": 56,
+   "comment": true
+  },
+  {
+   "host": "xml.buienradar.nl",
+   "template": false,
+   "url": "https://xml.buienradar.nl/",
+   "source": "library",
+   "package": "buienradar",
+   "version": "1.0.9",
+   "file": "buienradar/urls.py",
+   "line": 3,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,91 @@
+{
+ "domain": "google_assistant_sdk",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "gassist-text": "0.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.google.com",
+   "template": false,
+   "url": "https://accounts.google.com/o/oauth2/v2/auth",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_assistant_sdk/application_credentials.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "console.cloud.google.com",
+   "template": false,
+   "url": "https://console.cloud.google.com/apis/credentials/consent",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_assistant_sdk/application_credentials.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/assistant/sdk/reference/rpc/languages",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_assistant_sdk/const.py",
+   "line": 11,
+   "comment": true
+  },
+  {
+   "host": "embeddedassistant.googleapis.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "gassist-text",
+   "version": "0.1.0",
+   "file": "gassist_text/textinput.py",
+   "line": 48,
+   "comment": false
+  },
+  {
+   "host": "oauth2.googleapis.com",
+   "template": false,
+   "url": "https://oauth2.googleapis.com/token",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_assistant_sdk/application_credentials.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "support.google.com",
+   "template": false,
+   "url": "https://support.google.com/assistant/answer/9071582?hl=en",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_assistant_sdk/notify.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/assistant-sdk-prototype",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_assistant_sdk/config_flow.py",
+   "line": 42,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

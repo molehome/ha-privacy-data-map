@@ -1,0 +1,47 @@
+{
+ "domain": "wundergroundpws",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "cytech/Home-Assistant-wundergroundpws": "54921daad891d6601d6bbb1f1455b08c43eb2cb4"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "api.weather.com",
+   "template": false,
+   "url": "https://api.weather.com/v2/pws/observations/current?stationId={pws_id}&format=json&units=e",
+   "source": "custom",
+   "package": "cytech/Home-Assistant-wundergroundpws",
+   "version": "54921daad891",
+   "file": "custom_components/wundergroundpws/config_flow.py",
+   "line": 118,
+   "comment": false
+  },
+  {
+   "host": "api.weather.com",
+   "template": false,
+   "url": "https://api.weather.com/v2/pws/observations/current?stationId={stationId}",
+   "source": "custom",
+   "package": "cytech/Home-Assistant-wundergroundpws",
+   "version": "54921daad891",
+   "file": "custom_components/wundergroundpws/coordinator.py",
+   "line": 46,
+   "comment": false
+  },
+  {
+   "host": "www.wunderground.com",
+   "template": false,
+   "url": "https://www.wunderground.com/member/api-keys",
+   "source": "custom",
+   "package": "cytech/Home-Assistant-wundergroundpws",
+   "version": "54921daad891",
+   "file": "custom_components/wundergroundpws/strings.json",
+   "line": 10,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

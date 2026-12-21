@@ -1,0 +1,58 @@
+{
+ "domain": "airthings",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "airthings-cloud": "0.3.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts-api.airthings.com",
+   "template": false,
+   "url": "https://accounts-api.airthings.com/v1/token",
+   "source": "library",
+   "package": "airthings-cloud",
+   "version": "0.3.1",
+   "file": "airthings/__init__.py",
+   "line": 237,
+   "comment": false
+  },
+  {
+   "host": "consumer-api-doc.airthings.com",
+   "template": false,
+   "url": "https://consumer-api-doc.airthings.com/dashboard",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "airthings/config_flow.py",
+   "line": 24,
+   "comment": false
+  },
+  {
+   "host": "dashboard.airthings.com",
+   "template": false,
+   "url": "https://dashboard.airthings.com/devices/{airthings_device.device_id}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "airthings/sensor.py",
+   "line": 174,
+   "comment": false
+  },
+  {
+   "host": "ext-api.airthings.com",
+   "template": false,
+   "url": "https://ext-api.airthings.com/v1/",
+   "source": "library",
+   "package": "airthings-cloud",
+   "version": "0.3.1",
+   "file": "airthings/__init__.py",
+   "line": 14,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

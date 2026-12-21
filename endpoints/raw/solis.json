@@ -1,0 +1,38 @@
+{
+ "domain": "solis",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "hultenvp/solis-sensor": "9cd9bf75e4b94e04ede927666f6889221810ab63"
+  },
+  "libraries": {
+   "aiofiles": "25.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "v3.soliscloud.com",
+   "template": false,
+   "url": "https://v3.soliscloud.com:13333",
+   "source": "custom",
+   "package": "hultenvp/solis-sensor",
+   "version": "9cd9bf75e4b9",
+   "file": "custom_components/solis/const.py",
+   "line": 50,
+   "comment": false
+  },
+  {
+   "host": "www.soliscloud.com",
+   "template": false,
+   "url": "https://www.soliscloud.com:13333",
+   "source": "custom",
+   "package": "hultenvp/solis-sensor",
+   "version": "9cd9bf75e4b9",
+   "file": "custom_components/solis/strings.json",
+   "line": 12,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

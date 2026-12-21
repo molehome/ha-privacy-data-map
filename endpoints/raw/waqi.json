@@ -1,0 +1,25 @@
+{
+ "domain": "waqi",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aiowaqi": "3.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.waqi.info",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aiowaqi",
+   "version": "3.1.0",
+   "file": "aiowaqi/waqi.py",
+   "line": 35,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

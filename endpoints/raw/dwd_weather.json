@@ -1,0 +1,139 @@
+{
+ "domain": "dwd_weather",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "FL550/dwd_weather": "dad207c4d0b61b120b5f10a547ee630f91f4b31c"
+  },
+  "libraries": {
+   "simple_dwd_weatherforecast": "3.9.0",
+   "markdownify": "1.2.4",
+   "suntimes": "1.1.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "maps.dwd.de",
+   "template": false,
+   "url": "https://maps.dwd.de/geoserver/dwd/wms",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdmap.py",
+   "line": 24,
+   "comment": false
+  },
+  {
+   "host": "michelf.ca",
+   "template": false,
+   "url": "https://michelf.ca/projects/php-markdown/extra/#def-list",
+   "source": "library",
+   "package": "markdownify",
+   "version": "1.2.4",
+   "file": "markdownify/__init__.py",
+   "line": 542,
+   "comment": true
+  },
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/climate_environment/health/forecasts/air_quality/lq_forecast_{now}.csv",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdairquality.py",
+   "line": 72,
+   "comment": false
+  },
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/climate_environment/CDC/derived_germany/fire_danger_index",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdfire.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/weather/lib/pointforecast_dwd_extension_V1_0.xsd",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdforecast.py",
+   "line": 205,
+   "comment": false
+  },
+  {
+   "host": "opendata.dwd.de",
+   "template": false,
+   "url": "https://opendata.dwd.de/weather/radar/composite/rv/composite_rv_LATEST.tar",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdradar.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "pandoc.org",
+   "template": false,
+   "url": "https://pandoc.org/MANUAL.html#definition-lists",
+   "source": "library",
+   "package": "markdownify",
+   "version": "1.2.4",
+   "file": "markdownify/__init__.py",
+   "line": 541,
+   "comment": true
+  },
+  {
+   "host": "sgx.geodatenzentrum.de",
+   "template": false,
+   "url": "https://sgx.geodatenzentrum.de/wms_topplus_open",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/basemap.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "www.dwd.de",
+   "template": false,
+   "url": "https://www.dwd.de/DWD/wetter/wv_allg/deutschland/text/vhdl13_{region_code}.html",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdforecast.py",
+   "line": 1487,
+   "comment": false
+  },
+  {
+   "host": "www.govdata.de",
+   "template": false,
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/basemap.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "www.opengis.net",
+   "template": false,
+   "url": "http://www.opengis.net/kml/2.2",
+   "source": "library",
+   "package": "simple_dwd_weatherforecast",
+   "version": "3.9.0",
+   "file": "simple_dwd_weatherforecast/dwdforecast.py",
+   "line": 204,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

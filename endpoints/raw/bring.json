@@ -1,0 +1,80 @@
+{
+ "domain": "bring",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "bring-api": "1.1.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.getbring.com",
+   "template": false,
+   "url": "https://api.getbring.com/rest/",
+   "source": "library",
+   "package": "bring-api",
+   "version": "1.1.2",
+   "file": "bring_api/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "api.getbring.com",
+   "template": false,
+   "url": "https://api.getbring.com/rest/v2/bringusers/profilepictures/{public_uuid}",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "bring/event.py",
+   "line": 100,
+   "comment": false
+  },
+  {
+   "host": "itunes.apple.com",
+   "template": false,
+   "url": "https://itunes.apple.com/app/apple-store/id580669177",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "bring/config_flow.py",
+   "line": 75,
+   "comment": false
+  },
+  {
+   "host": "play.google.com",
+   "template": false,
+   "url": "https://play.google.com/store/apps/details?id=ch.publisheria.bring",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "bring/config_flow.py",
+   "line": 74,
+   "comment": false
+  },
+  {
+   "host": "web.getbring.com",
+   "template": false,
+   "url": "https://web.getbring.com/locale/",
+   "source": "library",
+   "package": "bring-api",
+   "version": "1.1.2",
+   "file": "bring_api/const.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "web.getbring.com",
+   "template": false,
+   "url": "https://web.getbring.com/app/lists/{list(self.coordinator.lists",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "bring/entity.py",
+   "line": 35,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

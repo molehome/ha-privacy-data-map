@@ -1,0 +1,50 @@
+{
+ "domain": "hubspace",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "jdeath/Hubspace-Homeassistant": "bc55b993118dc23b861bfadc1d622f931978bf1f"
+  },
+  "libraries": {
+   "aioafero": "9.5.0",
+   "aiofiles": "25.1.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.hubspaceconnect.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aioafero",
+   "version": "9.5.0",
+   "file": "aioafero/v1/v1_const.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "api2.afero.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aioafero",
+   "version": "9.5.0",
+   "file": "aioafero/v1/v1_const.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "semantics2.afero.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "aioafero",
+   "version": "9.5.0",
+   "file": "aioafero/v1/v1_const.py",
+   "line": 8,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

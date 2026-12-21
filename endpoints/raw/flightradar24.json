@@ -1,0 +1,105 @@
+{
+ "domain": "flightradar24",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "AlexandrErohin/home-assistant-flightradar24": "055777320b55bff5e732d33b588477b200ca436c"
+  },
+  "libraries": {
+   "FlightRadarAPI": "1.6.1",
+   "pycountry": "26.2.16"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.flightradar24.com",
+   "template": false,
+   "url": "https://api.flightradar24.com/common/v1",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/core.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "cdn.flightradar24.com",
+   "template": false,
+   "url": "https://cdn.flightradar24.com",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/core.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "data-cloud.flightradar24.com",
+   "template": false,
+   "url": "https://data-cloud.flightradar24.com",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/core.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "data-live.flightradar24.com",
+   "template": false,
+   "url": "https://data-live.flightradar24.com",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/core.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "www.flightradar24.com",
+   "template": false,
+   "url": "https://www.flightradar24.com/",
+   "source": "custom",
+   "package": "AlexandrErohin/home-assistant-flightradar24",
+   "version": "055777320b55",
+   "file": "custom_components/flightradar24/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "www.flightradar24.com",
+   "template": false,
+   "url": "https://www.flightradar24.com/premium/",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/__init__.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "www.flightradar24.com",
+   "template": false,
+   "url": "https://www.flightradar24.com",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/core.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "www.flightradar24.com",
+   "template": false,
+   "url": "https://www.flightradar24.com",
+   "source": "library",
+   "package": "FlightRadarAPI",
+   "version": "1.6.1",
+   "file": "FlightRadarAPI/entities/airport.py",
+   "line": 163,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

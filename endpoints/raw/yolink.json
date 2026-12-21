@@ -1,0 +1,58 @@
+{
+ "domain": "yolink",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "yolink-api": "0.6.6"
+  }
+ },
+ "hits": [
+  {
+   "host": "api-eu.yosmart.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "yolink-api",
+   "version": "0.6.6",
+   "file": "yolink/endpoint.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "api.yosmart.com",
+   "template": false,
+   "url": "https://api.yosmart.com/oauth/v2/authorization.htm",
+   "source": "library",
+   "package": "yolink-api",
+   "version": "0.6.6",
+   "file": "yolink/const.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "api.yosmart.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "yolink-api",
+   "version": "0.6.6",
+   "file": "yolink/endpoint.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "mqtt.api.yosmart.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "yolink-api",
+   "version": "0.6.6",
+   "file": "yolink/endpoint.py",
+   "line": 33,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

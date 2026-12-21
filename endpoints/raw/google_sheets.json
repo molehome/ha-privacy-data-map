@@ -1,0 +1,223 @@
+{
+ "domain": "google_sheets",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "gspread": "6.2.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.google.com",
+   "template": false,
+   "url": "https://accounts.google.com/o/oauth2/v2/auth",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_sheets/application_credentials.py",
+   "line": 10,
+   "comment": false
+  },
+  {
+   "host": "console.cloud.google.com",
+   "template": false,
+   "url": "https://console.cloud.google.com/apis/credentials/consent",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_sheets/application_credentials.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/drive/api/guides/ref-export-formats",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/client.py",
+   "line": 261,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/http_client.py",
+   "line": 131,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/spreadsheet.py",
+   "line": 93,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/other#GridRange",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/utils.py",
+   "line": 481,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/sheets/api/reference/rest/v4/ValueRenderOption",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/worksheet.py",
+   "line": 316,
+   "comment": true
+  },
+  {
+   "host": "docs.google.com",
+   "template": false,
+   "url": "https://docs.google.com/spreadsheet/ccc?key=0Bm...FE&hl",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/client.py",
+   "line": 187,
+   "comment": true
+  },
+  {
+   "host": "docs.google.com",
+   "template": false,
+   "url": "https://docs.google.com/spreadsheets/d/%s",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/urls.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "drive.google.com",
+   "template": false,
+   "url": "https://drive.google.com/drive/u/0/folders/",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/client.py",
+   "line": 86,
+   "comment": true
+  },
+  {
+   "host": "issuetracker.google.com",
+   "template": false,
+   "url": "https://issuetracker.google.com/issues/36761154",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/worksheet.py",
+   "line": 1941,
+   "comment": false
+  },
+  {
+   "host": "oauth2.googleapis.com",
+   "template": false,
+   "url": "https://oauth2.googleapis.com/token",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_sheets/application_credentials.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "sheets.googleapis.com",
+   "template": false,
+   "url": "https://sheets.googleapis.com/v4/spreadsheets",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/urls.py",
+   "line": 9,
+   "comment": false
+  },
+  {
+   "host": "spreadsheets.google.com",
+   "template": false,
+   "url": "https://spreadsheets.google.com/feeds",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/utils.py",
+   "line": 213,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/spreadsheets",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/auth.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/drive``",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/client.py",
+   "line": 295,
+   "comment": true
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/drive/v3/files",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/urls.py",
+   "line": 24,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/drive",
+   "source": "library",
+   "package": "gspread",
+   "version": "6.2.1",
+   "file": "gspread/utils.py",
+   "line": 212,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/auth/drive.file",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_sheets/const.py",
+   "line": 6,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

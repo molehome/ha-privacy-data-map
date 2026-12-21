@@ -1,0 +1,125 @@
+{
+ "domain": "roborock",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "python-roborock": "7.26.1",
+   "vacuum-map-parser-roborock": "0.1.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "*iot.roborock.com",
+   "template": true,
+   "url": "https://{region}iot.roborock.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "roborock/config_flow.py",
+   "line": 88,
+   "comment": false
+  },
+  {
+   "host": "*iot.roborock.com",
+   "template": true,
+   "url": "https://{self.cloud.user_data.region}iot.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/testing/cloud.py",
+   "line": 79,
+   "comment": false
+  },
+  {
+   "host": "api-us.roborock.com",
+   "template": false,
+   "url": "https://api-us.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/testing/cloud.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "awsusor0.fds.api.xiaomi.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/testing/v1_simulator.py",
+   "line": 110,
+   "comment": false
+  },
+  {
+   "host": "cniot.roborock.com",
+   "template": false,
+   "url": "https://cniot.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/web_api/_base.py",
+   "line": 34,
+   "comment": false
+  },
+  {
+   "host": "euiot.roborock.com",
+   "template": false,
+   "url": "https://euiot.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/web_api/_base.py",
+   "line": 33,
+   "comment": false
+  },
+  {
+   "host": "ruiot.roborock.com",
+   "template": false,
+   "url": "https://ruiot.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/web_api/_base.py",
+   "line": 35,
+   "comment": false
+  },
+  {
+   "host": "usiot.roborock.com",
+   "template": false,
+   "url": "https://usiot.roborock.com",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "roborock/config_flow.py",
+   "line": 145,
+   "comment": false
+  },
+  {
+   "host": "usiot.roborock.com",
+   "template": false,
+   "url": "https://usiot.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/web_api/_base.py",
+   "line": 32,
+   "comment": false
+  },
+  {
+   "host": "wood-us.roborock.com",
+   "template": false,
+   "url": "https://wood-us.roborock.com",
+   "source": "library",
+   "package": "python-roborock",
+   "version": "7.26.1",
+   "file": "roborock/testing/cloud.py",
+   "line": 45,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

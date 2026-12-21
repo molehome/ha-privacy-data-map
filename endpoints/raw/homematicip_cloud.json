@@ -1,0 +1,36 @@
+{
+ "domain": "homematicip_cloud",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "homematicip": "2.23.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "lookup.homematic.com",
+   "template": false,
+   "url": "https://lookup.homematic.com:48335/getHost",
+   "source": "library",
+   "package": "homematicip",
+   "version": "2.23.1",
+   "file": "homematicip/connection/connection_context.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "www.voidspace.org.uk",
+   "template": false,
+   "url": "http://www.voidspace.org.uk/python/weblog/arch_d7_2007_02_03.shtml#e616",
+   "source": "library",
+   "package": "homematicip",
+   "version": "2.23.1",
+   "file": "homematicip/EventHook.py",
+   "line": 1,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

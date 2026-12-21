@@ -1,0 +1,236 @@
+{
+ "domain": "robovac_mqtt",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "jeppesens/eufy-clean": "2706d1a21a70c90a1cd38455d9d28272cbcd04ae"
+  },
+  "libraries": {
+   "tinytuya": "1.22.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "a1.tuyaeu.com",
+   "template": false,
+   "url": "https://a1.tuyaeu.com/api.json",
+   "source": "custom",
+   "package": "jeppesens/eufy-clean",
+   "version": "2706d1a21a70",
+   "file": "custom_components/robovac_mqtt/const.py",
+   "line": 908,
+   "comment": false
+  },
+  {
+   "host": "a1.tuyaus.com",
+   "template": false,
+   "url": "https://a1.tuyaus.com/api.json",
+   "source": "custom",
+   "package": "jeppesens/eufy-clean",
+   "version": "2706d1a21a70",
+   "file": "custom_components/robovac_mqtt/const.py",
+   "line": 909,
+   "comment": false
+  },
+  {
+   "host": "aiot-clean-api-pr.eufylife.com",
+   "template": false,
+   "url": "https://aiot-clean-api-pr.eufylife.com",
+   "source": "custom",
+   "package": "jeppesens/eufy-clean",
+   "version": "2706d1a21a70",
+   "file": "custom_components/robovac_mqtt/const.py",
+   "line": 51,
+   "comment": false
+  },
+  {
+   "host": "api.eufylife.com",
+   "template": false,
+   "url": "https://api.eufylife.com",
+   "source": "custom",
+   "package": "jeppesens/eufy-clean",
+   "version": "2706d1a21a70",
+   "file": "custom_components/robovac_mqtt/const.py",
+   "line": 49,
+   "comment": false
+  },
+  {
+   "host": "cryptography.io",
+   "template": false,
+   "url": "https://cryptography.io/en/latest/",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/core/crypto_helper.py",
+   "line": 12,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/product-function-definition?id=K9tp155s4th6b",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/BulbDevice.py",
+   "line": 879,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/cloud/device-connection-service?id=Kb0b8geg6o761",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 28,
+   "comment": true
+  },
+  {
+   "host": "developer.tuya.com",
+   "template": false,
+   "url": "https://developer.tuya.com/en/docs/iot/open-api/api-list/api?id=K989ru6gtvspg",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/wizard.py",
+   "line": 20,
+   "comment": true
+  },
+  {
+   "host": "home-api.eufylife.com",
+   "template": false,
+   "url": "https://home-api.eufylife.com",
+   "source": "custom",
+   "package": "jeppesens/eufy-clean",
+   "version": "2706d1a21a70",
+   "file": "custom_components/robovac_mqtt/const.py",
+   "line": 50,
+   "comment": false
+  },
+  {
+   "host": "images.tuyacn.com",
+   "template": false,
+   "url": "https://images.tuyacn.com/smart/docs/python_iot_code_sample.py",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 85,
+   "comment": true
+  },
+  {
+   "host": "iot.tuya.com",
+   "template": false,
+   "url": "https://iot.tuya.com/cloud/products/detail",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 86,
+   "comment": true
+  },
+  {
+   "host": "iot.tuya.com",
+   "template": false,
+   "url": "https://iot.tuya.com",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/wizard.py",
+   "line": 195,
+   "comment": false
+  },
+  {
+   "host": "openapi-sg.iotbing.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 145,
+   "comment": false
+  },
+  {
+   "host": "openapi-ueaz.tuyaus.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 137,
+   "comment": false
+  },
+  {
+   "host": "openapi-weaz.tuyaeu.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 141,
+   "comment": false
+  },
+  {
+   "host": "openapi.tuyacn.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 133,
+   "comment": false
+  },
+  {
+   "host": "openapi.tuyaeu.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 139,
+   "comment": false
+  },
+  {
+   "host": "openapi.tuyain.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 143,
+   "comment": false
+  },
+  {
+   "host": "openapi.tuyaus.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/Cloud.py",
+   "line": 135,
+   "comment": false
+  },
+  {
+   "host": "www.pycrypto.org",
+   "template": false,
+   "url": "https://www.pycrypto.org/",
+   "source": "library",
+   "package": "tinytuya",
+   "version": "1.22.0",
+   "file": "tinytuya/core/crypto_helper.py",
+   "line": 25,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

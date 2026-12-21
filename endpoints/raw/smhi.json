@@ -1,0 +1,157 @@
+{
+ "domain": "smhi",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pysmhi": "3.0.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "opendata-download-metfcst.smhi.se",
+   "template": false,
+   "url": "https://opendata-download-metfcst.smhi.se/api/category",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/const.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "opendata-download-metobs.smhi.se",
+   "template": false,
+   "url": "https://opendata-download-metobs.smhi.se/api/version/latest",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/const.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "opendata-download-metobs.smhi.se",
+   "template": false,
+   "url": "https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/13/codes.json",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_observations.py",
+   "line": 54,
+   "comment": true
+  },
+  {
+   "host": "opendata-download-radar.smhi.se",
+   "template": false,
+   "url": "https://opendata-download-radar.smhi.se/api/version/latest/area/sweden/product/comp",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/const.py",
+   "line": 30,
+   "comment": false
+  },
+  {
+   "host": "opendata-download-satellite.smhi.se",
+   "template": false,
+   "url": "https://opendata-download-satellite.smhi.se/api/category",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/const.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "opendata-download-warnings.smhi.se",
+   "template": false,
+   "url": "https://opendata-download-warnings.smhi.se/ibww/api/version/1/warning.json",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/const.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "http://opendata.smhi.se/apidocs/metfcst/parameters.html",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "smhi/entity.py",
+   "line": 38,
+   "comment": false
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "https://opendata.smhi.se/satellite/firedetections/data",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_fire_detections.py",
+   "line": 45,
+   "comment": true
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "https://opendata.smhi.se/apidocs/metfcst/parameters.html",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_fire_forecast.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "https://opendata.smhi.se/apidocs/metfcst/parameters.html",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_forecast.py",
+   "line": 18,
+   "comment": true
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "https://opendata.smhi.se/metobs/resources/parameter",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_observations.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "https://opendata.smhi.se/radar/data",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_radar.py",
+   "line": 56,
+   "comment": true
+  },
+  {
+   "host": "opendata.smhi.se",
+   "template": false,
+   "url": "https://opendata.smhi.se/warnings/objects",
+   "source": "library",
+   "package": "pysmhi",
+   "version": "3.0.1",
+   "file": "pysmhi/smhi_warnings.py",
+   "line": 105,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

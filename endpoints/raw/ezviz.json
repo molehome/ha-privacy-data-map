@@ -1,0 +1,146 @@
+{
+ "domain": "ezviz",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyezvizapi": "2.6.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "*auth.ezvizlife.com",
+   "template": true,
+   "url": "https://{region}auth.ezvizlife.com",
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/streaming/cloud/bootstrap.py",
+   "line": 2065,
+   "comment": false
+  },
+  {
+   "host": "api.ezvizlife.com",
+   "template": false,
+   "url": "https://api.ezvizlife.com/api/area/domain",
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/cloud/region.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "api.ezvizru.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/cloud/region.py",
+   "line": 48,
+   "comment": false
+  },
+  {
+   "host": "apiieu.ezvizlife.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "ezviz/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "apiieu.ezvizlife.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/cli/arguments.py",
+   "line": 1597,
+   "comment": false
+  },
+  {
+   "host": "apiieu.ezvizlife.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/cli/mqtt_listener.py",
+   "line": 64,
+   "comment": false
+  },
+  {
+   "host": "apiieu.ezvizlife.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/client.py",
+   "line": 798,
+   "comment": false
+  },
+  {
+   "host": "apiieu.ezvizlife.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/cloud/cas.py",
+   "line": 415,
+   "comment": false
+  },
+  {
+   "host": "apirus.ezvizru.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "ezviz/const.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "dev.ezvizru.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/streaming/local/hcnetsdk/api.py",
+   "line": 2053,
+   "comment": false
+  },
+  {
+   "host": "eustatics.ezvizlife.com",
+   "template": false,
+   "url": "https://eustatics.ezvizlife.com/ovs_mall/web/img/index/EZVIZ_logo.png?ver=3007907502",
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/devices/camera.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "www.88075998.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyezvizapi",
+   "version": "2.6.0",
+   "file": "pyezvizapi/push/longlink/codec.py",
+   "line": 46,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

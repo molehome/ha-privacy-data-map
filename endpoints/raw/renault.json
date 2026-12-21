@@ -1,0 +1,91 @@
+{
+ "domain": "renault",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "renault-api": "0.6.3"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.eu1.gigya.com",
+   "template": false,
+   "url": "https://accounts.eu1.gigya.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 22,
+   "comment": false
+  },
+  {
+   "host": "accounts.us1.gigya.com",
+   "template": false,
+   "url": "https://accounts.us1.gigya.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "api-wired-prod-1-apn1.wrd-aws.com",
+   "template": false,
+   "url": "https://api-wired-prod-1-apn1.wrd-aws.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 25,
+   "comment": false
+  },
+  {
+   "host": "api-wired-prod-1-euw1.wrd-aws.com",
+   "template": false,
+   "url": "https://api-wired-prod-1-euw1.wrd-aws.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 26,
+   "comment": false
+  },
+  {
+   "host": "api-wired-prod-1-usw2.wrd-aws.com",
+   "template": false,
+   "url": "https://api-wired-prod-1-usw2.wrd-aws.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "gigya-prod-au1.renaultgroup.com",
+   "template": false,
+   "url": "https://gigya-prod-au1.renaultgroup.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "renault-wrd-prod-1-euw1-myrapp-one.s3-eu-west-1.amazonaws.com",
+   "template": false,
+   "url": "https://renault-wrd-prod-1-euw1-myrapp-one.s3-eu-west-1.amazonaws.com",
+   "source": "library",
+   "package": "renault-api",
+   "version": "0.6.3",
+   "file": "renault_api/const.py",
+   "line": 30,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

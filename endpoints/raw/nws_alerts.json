@@ -1,0 +1,47 @@
+{
+ "domain": "nws_alerts",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "finity69x2/nws_alerts": "61dd1c93317f78d9557f1daf4d2d04fadf50740d"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "api.weather.gov",
+   "template": false,
+   "url": "https://api.weather.gov",
+   "source": "custom",
+   "package": "finity69x2/nws_alerts",
+   "version": "61dd1c93317f",
+   "file": "custom_components/nws_alerts/const.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "forecast-v3.weather.gov",
+   "template": false,
+   "url": "https://forecast-v3.weather.gov/documentation",
+   "source": "custom",
+   "package": "finity69x2/nws_alerts",
+   "version": "61dd1c93317f",
+   "file": "custom_components/nws_alerts/sensor.py",
+   "line": 30,
+   "comment": true
+  },
+  {
+   "host": "www.weather.gov",
+   "template": false,
+   "url": "https://www.weather.gov/documentation/services-web-api",
+   "source": "custom",
+   "package": "finity69x2/nws_alerts",
+   "version": "61dd1c93317f",
+   "file": "custom_components/nws_alerts/sensor.py",
+   "line": 29,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

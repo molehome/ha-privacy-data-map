@@ -1,0 +1,47 @@
+{
+ "domain": "co2signal",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "aioelectricitymaps": "1.1.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.electricitymaps.com",
+   "template": false,
+   "url": "https://api.electricitymaps.com/v3",
+   "source": "library",
+   "package": "aioelectricitymaps",
+   "version": "1.1.1",
+   "file": "aioelectricitymaps/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "app.electricitymaps.com",
+   "template": false,
+   "url": "https://app.electricitymaps.com/home-assistant",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "co2signal/config_flow.py",
+   "line": 48,
+   "comment": false
+  },
+  {
+   "host": "www.electricitymaps.com",
+   "template": false,
+   "url": "https://www.electricitymaps.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "co2signal/sensor.py",
+   "line": 87,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,25 @@
+{
+ "domain": "openuv",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyopenuv": "2023.2.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.openuv.io",
+   "template": false,
+   "url": "https://api.openuv.io/api/v1",
+   "source": "library",
+   "package": "pyopenuv",
+   "version": "2023.2.0",
+   "file": "pyopenuv/client.py",
+   "line": 13,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

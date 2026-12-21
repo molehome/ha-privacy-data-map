@@ -1,0 +1,116 @@
+{
+ "domain": "aarlo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "twrecked/hass-aarlo": "171aaa1a51761edfa61ce95830a4d279d0ddd10d"
+  },
+  "libraries": {
+   "unidecode": "1.4.0",
+   "pyaarlo": "0.9.0b10"
+  }
+ },
+ "hits": [
+  {
+   "host": "aarlo-dot-twrecked-tools.nn.r.appspot.com",
+   "template": false,
+   "url": "https://aarlo-dot-twrecked-tools.nn.r.appspot.com",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/constant.py",
+   "line": 85,
+   "comment": false
+  },
+  {
+   "host": "imap.gmail.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/cli/main_cmd.py",
+   "line": 356,
+   "comment": false
+  },
+  {
+   "host": "mqtt-cluster.arloxcld.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/constant.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "my.arlo.com",
+   "template": false,
+   "url": "https://my.arlo.com`.",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/__init__.py",
+   "line": 151,
+   "comment": true
+  },
+  {
+   "host": "my.arlo.com",
+   "template": false,
+   "url": "https://my.arlo.com",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/constant.py",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "my.arlo.com",
+   "template": false,
+   "url": "https://my.arlo.com",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/ratls.py",
+   "line": 146,
+   "comment": false
+  },
+  {
+   "host": "myapi.arlo.com",
+   "template": false,
+   "url": "https://myapi.arlo.com",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/constant.py",
+   "line": 1,
+   "comment": false
+  },
+  {
+   "host": "ocapi-app.arlo.com",
+   "template": false,
+   "url": "https://ocapi-app.arlo.com",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "0.9.0b10",
+   "file": "pyaarlo/constant.py",
+   "line": 44,
+   "comment": false
+  },
+  {
+   "host": "unknown.imap.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "twrecked/hass-aarlo",
+   "version": "171aaa1a5176",
+   "file": "custom_components/aarlo/const.py",
+   "line": 100,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

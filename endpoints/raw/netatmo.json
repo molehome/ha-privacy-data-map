@@ -1,0 +1,91 @@
+{
+ "domain": "netatmo",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pyatmo": "9.9.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.netatmo.com",
+   "template": false,
+   "url": "https://api.netatmo.com/oauth2/authorize",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "netatmo/const.py",
+   "line": 74,
+   "comment": false
+  },
+  {
+   "host": "api.netatmo.com",
+   "template": false,
+   "url": "https://api.netatmo.com/",
+   "source": "library",
+   "package": "pyatmo",
+   "version": "9.9.0",
+   "file": "pyatmo/const.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "app.netatmo.net",
+   "template": false,
+   "url": "https://app.netatmo.net/",
+   "source": "library",
+   "package": "pyatmo",
+   "version": "9.9.0",
+   "file": "pyatmo/const.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "dev.netatmo.com",
+   "template": false,
+   "url": "https://dev.netatmo.com/apidocumentation",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "netatmo/const.py",
+   "line": 195,
+   "comment": true
+  },
+  {
+   "host": "home.netatmo.com",
+   "template": false,
+   "url": "https://home.netatmo.com/security",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "netatmo/const.py",
+   "line": 26,
+   "comment": false
+  },
+  {
+   "host": "my.netatmo.com",
+   "template": false,
+   "url": "https://my.netatmo.com/app/energy",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "netatmo/const.py",
+   "line": 27,
+   "comment": false
+  },
+  {
+   "host": "weathermap.netatmo.com",
+   "template": false,
+   "url": "https://weathermap.netatmo.com/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "netatmo/const.py",
+   "line": 30,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

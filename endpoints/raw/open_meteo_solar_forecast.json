@@ -1,0 +1,82 @@
+{
+ "domain": "open_meteo_solar_forecast",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "rany2/ha-open-meteo-solar-forecast": "7af5d681c3ffeb7d8f678fd4eadd7f5aebd2a1ac"
+  },
+  "libraries": {
+   "open_meteo_solar_forecast": "0.1.32"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.open-meteo.com",
+   "template": false,
+   "url": "https://api.open-meteo.com",
+   "source": "library",
+   "package": "open_meteo_solar_forecast",
+   "version": "0.1.32",
+   "file": "open_meteo_solar_forecast/open_meteo_solar_forecast.py",
+   "line": 69,
+   "comment": false
+  },
+  {
+   "host": "api.open-meteo.com",
+   "template": false,
+   "url": "https://api.open-meteo.com",
+   "source": "custom",
+   "package": "rany2/ha-open-meteo-solar-forecast",
+   "version": "7af5d681c3ff",
+   "file": "custom_components/open_meteo_solar_forecast/config_flow.py",
+   "line": 269,
+   "comment": false
+  },
+  {
+   "host": "open-meteo.com",
+   "template": false,
+   "url": "https://open-meteo.com",
+   "source": "custom",
+   "package": "rany2/ha-open-meteo-solar-forecast",
+   "version": "7af5d681c3ff",
+   "file": "custom_components/open_meteo_solar_forecast/sensor.py",
+   "line": 270,
+   "comment": false
+  },
+  {
+   "host": "www.mdpi.com",
+   "template": false,
+   "url": "https://www.mdpi.com/2071-1050/14/3/1500",
+   "source": "library",
+   "package": "open_meteo_solar_forecast",
+   "version": "0.1.32",
+   "file": "open_meteo_solar_forecast/open_meteo_solar_forecast.py",
+   "line": 271,
+   "comment": true
+  },
+  {
+   "host": "www.researchgate.net",
+   "template": false,
+   "url": "https://www.researchgate.net/publication/372240079_Solar_Prediction_Strategy_for_Managing_Virtual_Power_Stations",
+   "source": "library",
+   "package": "open_meteo_solar_forecast",
+   "version": "0.1.32",
+   "file": "open_meteo_solar_forecast/constants.py",
+   "line": 7,
+   "comment": true
+  },
+  {
+   "host": "www.researchgate.net",
+   "template": false,
+   "url": "https://www.researchgate.net/publication/275438802_Thermal_effects_of_the_extended_holographic_regions_for_holographic_planar_concentrator",
+   "source": "library",
+   "package": "open_meteo_solar_forecast",
+   "version": "0.1.32",
+   "file": "open_meteo_solar_forecast/open_meteo_solar_forecast.py",
+   "line": 284,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

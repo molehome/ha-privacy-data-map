@@ -1,0 +1,80 @@
+{
+ "domain": "tomorrowio",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "pytomorrowio": "0.3.6"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.tomorrow.io",
+   "template": false,
+   "url": "https://api.tomorrow.io/v4/timelines",
+   "source": "library",
+   "package": "pytomorrowio",
+   "version": "0.3.6",
+   "file": "pytomorrowio/const.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "app.tomorrow.io",
+   "template": false,
+   "url": "https://app.tomorrow.io/signup",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tomorrowio/config_flow.py",
+   "line": 122,
+   "comment": false
+  },
+  {
+   "host": "cfpub.epa.gov",
+   "template": false,
+   "url": "https://cfpub.epa.gov/ncer_abstracts/index.cfm/fuseaction/display.files/fileID/14285",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tomorrowio/sensor.py",
+   "line": 100,
+   "comment": true
+  },
+  {
+   "host": "tomorrow.io",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tomorrowio/const.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "tomorrow.io",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tomorrowio/manifest.json",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "www.theunitconverter.com",
+   "template": false,
+   "url": "https://www.theunitconverter.com/watt-square-meter-to-btu-hour-square-foot-conversion/",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "tomorrowio/sensor.py",
+   "line": 133,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

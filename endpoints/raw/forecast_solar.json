@@ -1,0 +1,69 @@
+{
+ "domain": "forecast_solar",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "forecast-solar": "6.0.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "api.forecast.solar",
+   "template": false,
+   "url": "https://api.forecast.solar",
+   "source": "library",
+   "package": "forecast-solar",
+   "version": "6.0.0",
+   "file": "forecast_solar/forecast_solar.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "doc.forecast.solar",
+   "template": false,
+   "url": "https://doc.forecast.solar/doku.php?id=api#invalid_request",
+   "source": "library",
+   "package": "forecast-solar",
+   "version": "6.0.0",
+   "file": "forecast_solar/exceptions.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "doc.forecast.solar",
+   "template": false,
+   "url": "https://doc.forecast.solar/doku.php?id=api#headers",
+   "source": "library",
+   "package": "forecast-solar",
+   "version": "6.0.0",
+   "file": "forecast_solar/models.py",
+   "line": 234,
+   "comment": true
+  },
+  {
+   "host": "forecast.solar",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "forecast_solar/manifest.json",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "forecast.solar",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "forecast_solar/sensor.py",
+   "line": 174,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,80 @@
+{
+ "domain": "google_weather",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "python-google-weather-api": "0.0.11"
+  }
+ },
+ "hits": [
+  {
+   "host": "contributors.home-assistant.io",
+   "template": false,
+   "url": "https://contributors.home-assistant.io/core/entities/weather/#conditions",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_weather/weather.py",
+   "line": 77,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/maps/documentation/weather/get-api-key",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_weather/config_flow.py",
+   "line": 124,
+   "comment": false
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/maps/documentation/weather/weather-condition-icons",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "google_weather/weather.py",
+   "line": 76,
+   "comment": true
+  },
+  {
+   "host": "developers.google.com",
+   "template": false,
+   "url": "https://developers.google.com/maps/documentation/weather/reference/rest/v1/currentConditions/lookup",
+   "source": "library",
+   "package": "python-google-weather-api",
+   "version": "0.0.11",
+   "file": "google_weather_api/api.py",
+   "line": 147,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.google.com",
+   "template": false,
+   "url": "https://docs.cloud.google.com/docs/authentication/api-keys-use",
+   "source": "library",
+   "package": "python-google-weather-api",
+   "version": "0.0.11",
+   "file": "google_weather_api/api.py",
+   "line": 40,
+   "comment": true
+  },
+  {
+   "host": "weather.googleapis.com",
+   "template": false,
+   "url": "https://weather.googleapis.com/v1",
+   "source": "library",
+   "package": "python-google-weather-api",
+   "version": "0.0.11",
+   "file": "google_weather_api/api.py",
+   "line": 39,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

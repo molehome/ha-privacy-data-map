@@ -1,0 +1,399 @@
+{
+ "domain": "xbox",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "python-xbox": "0.4.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "accounts.xboxlive.com",
+   "template": false,
+   "url": "https://accounts.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/account/__init__.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "achievements.xboxlive.com",
+   "template": false,
+   "url": "https://achievements.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/achievements/__init__.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "auth.xboxlive.com",
+   "template": false,
+   "url": "http://auth.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/manager.py",
+   "line": 112,
+   "comment": false
+  },
+  {
+   "host": "auth.xboxlive.com",
+   "template": false,
+   "url": "http://auth.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 148,
+   "comment": false
+  },
+  {
+   "host": "avatar-ssl.xboxlive.com",
+   "template": false,
+   "url": "https://avatar-ssl.xboxlive.com/avatar/{person.gamertag}/avatar-body.png",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "xbox/image.py",
+   "line": 120,
+   "comment": false
+  },
+  {
+   "host": "cqs.xboxlive.com",
+   "template": false,
+   "url": "https://cqs.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/cqs/__init__.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "device.auth.xboxlive.com",
+   "template": false,
+   "url": "https://device.auth.xboxlive.com/device/authenticate",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 145,
+   "comment": false
+  },
+  {
+   "host": "displaycatalog.mp.microsoft.com",
+   "template": false,
+   "url": "https://displaycatalog.mp.microsoft.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/catalog/__init__.py",
+   "line": 16,
+   "comment": false
+  },
+  {
+   "host": "eplists.xboxlive.com",
+   "template": false,
+   "url": "https://eplists.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/lists/__init__.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "gameclipsmetadata.xboxlive.com",
+   "template": false,
+   "url": "https://gameclipsmetadata.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/gameclips/__init__.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "images-eds-ssl.xboxlive.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "xbox/entity.py",
+   "line": 178,
+   "comment": false
+  },
+  {
+   "host": "images-eds.xboxlive.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "xbox/entity.py",
+   "line": 177,
+   "comment": false
+  },
+  {
+   "host": "login.live.com",
+   "template": false,
+   "url": "https://login.live.com/oauth20_authorize.srf",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "xbox/const.py",
+   "line": 5,
+   "comment": false
+  },
+  {
+   "host": "login.live.com",
+   "template": false,
+   "url": "https://login.live.com/oauth20_authorize.srf",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/manager.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "login.live.com",
+   "template": false,
+   "url": "https://login.live.com/oauth20_desktop.srf",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 59,
+   "comment": false
+  },
+  {
+   "host": "mediahub.xboxlive.com",
+   "template": false,
+   "url": "https://mediahub.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/mediahub/__init__.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "peoplehub.xboxlive.com",
+   "template": false,
+   "url": "https://peoplehub.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/people/__init__.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "profile.xboxlive.com",
+   "template": false,
+   "url": "https://profile.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/profile/__init__.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "screenshotsmetadata.xboxlive.com",
+   "template": false,
+   "url": "https://screenshotsmetadata.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/screenshots/__init__.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "sisu.xboxlive.com",
+   "template": false,
+   "url": "https://sisu.xboxlive.com/authenticate",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 210,
+   "comment": false
+  },
+  {
+   "host": "social.xboxlive.com",
+   "template": false,
+   "url": "https://social.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/people/__init__.py",
+   "line": 19,
+   "comment": false
+  },
+  {
+   "host": "support.microsoft.com",
+   "template": false,
+   "url": "http://support.microsoft.com/kb/167296",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/common/filetimes.py",
+   "line": 30,
+   "comment": true
+  },
+  {
+   "host": "title.mgt.xboxlive.com",
+   "template": false,
+   "url": "https://title.mgt.xboxlive.com/titles/default/endpoints",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 125,
+   "comment": false
+  },
+  {
+   "host": "titlehub.xboxlive.com",
+   "template": false,
+   "url": "https://titlehub.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/titlehub/__init__.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "user.auth.xboxlive.com",
+   "template": false,
+   "url": "https://user.auth.xboxlive.com/user/authenticate",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/manager.py",
+   "line": 116,
+   "comment": false
+  },
+  {
+   "host": "user.auth.xboxlive.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 253,
+   "comment": false
+  },
+  {
+   "host": "user.mgt.xboxlive.com",
+   "template": false,
+   "url": "https://user.mgt.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/account/__init__.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "userpresence.xboxlive.com",
+   "template": false,
+   "url": "https://userpresence.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/presence/__init__.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "usersearch.xboxlive.com",
+   "template": false,
+   "url": "https://usersearch.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/usersearch/__init__.py",
+   "line": 12,
+   "comment": false
+  },
+  {
+   "host": "userstats.xboxlive.com",
+   "template": false,
+   "url": "https://userstats.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/userstats/__init__.py",
+   "line": 15,
+   "comment": false
+  },
+  {
+   "host": "xblmessaging.xboxlive.com",
+   "template": false,
+   "url": "https://xblmessaging.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/message/__init__.py",
+   "line": 21,
+   "comment": false
+  },
+  {
+   "host": "xboxlive.com",
+   "template": false,
+   "url": "http://xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/manager.py",
+   "line": 135,
+   "comment": false
+  },
+  {
+   "host": "xccs.xboxlive.com",
+   "template": false,
+   "url": "https://xccs.xboxlive.com",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/api/provider/smartglass/__init__.py",
+   "line": 28,
+   "comment": false
+  },
+  {
+   "host": "xsts.auth.xboxlive.com",
+   "template": false,
+   "url": "https://xsts.auth.xboxlive.com/xsts/authorize",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/manager.py",
+   "line": 138,
+   "comment": false
+  },
+  {
+   "host": "xsts.auth.xboxlive.com",
+   "template": false,
+   "url": "https://xsts.auth.xboxlive.com/xsts/authorize",
+   "source": "library",
+   "package": "python-xbox",
+   "version": "0.4.0",
+   "file": "pythonxbox/authentication/xal.py",
+   "line": 274,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

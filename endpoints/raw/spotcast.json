@@ -1,0 +1,182 @@
+{
+ "domain": "spotcast",
+ "scanned": "2026-12-21",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "Mincka/spotcast": "177159fab30ebdbef272174dc43ff76c80adbbf7"
+  },
+  "libraries": {
+   "spotipy": "2.26.0",
+   "RapidFuzz": "4.0.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "2.python-requests.org",
+   "template": false,
+   "url": "https://2.python-requests.org/en/master/user/advanced/#proxies",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/client.py",
+   "line": 158,
+   "comment": true
+  },
+  {
+   "host": "accounts.spotify.com",
+   "template": false,
+   "url": "https://accounts.spotify.com/en/authorize",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/const.py",
+   "line": 14,
+   "comment": false
+  },
+  {
+   "host": "accounts.spotify.com",
+   "template": false,
+   "url": "https://accounts.spotify.com",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/sessions/desktop_session.py",
+   "line": 22,
+   "comment": false
+  },
+  {
+   "host": "accounts.spotify.com",
+   "template": false,
+   "url": "https://accounts.spotify.com/api/token",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/oauth2.py",
+   "line": 132,
+   "comment": false
+  },
+  {
+   "host": "api.spotify.com",
+   "template": false,
+   "url": "https://api.spotify.com",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/sessions/public_session.py",
+   "line": 42,
+   "comment": false
+  },
+  {
+   "host": "api.spotify.com",
+   "template": false,
+   "url": "https://api.spotify.com/v1/",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/client.py",
+   "line": 175,
+   "comment": false
+  },
+  {
+   "host": "developer.spotify.com",
+   "template": false,
+   "url": "https://developer.spotify.com/dashboard",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/application_credentials.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "developer.spotify.com",
+   "template": false,
+   "url": "https://developer.spotify.com/documentation/web-api/reference/search",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/services.yaml",
+   "line": 243,
+   "comment": false
+  },
+  {
+   "host": "developer.spotify.com",
+   "template": false,
+   "url": "https://developer.spotify.com/documentation/web-api/concepts/spotify-uris-ids",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/client.py",
+   "line": 109,
+   "comment": true
+  },
+  {
+   "host": "developer.spotify.com",
+   "template": false,
+   "url": "https://developer.spotify.com/documentation/general/guides/authorization-guide/#authorization-code-flow-with-proof-key-for-code-exchange-pkce",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/oauth2.py",
+   "line": 701,
+   "comment": true
+  },
+  {
+   "host": "developer.spotify.com",
+   "template": false,
+   "url": "https://developer.spotify.com/my-applications",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/util.py",
+   "line": 85,
+   "comment": true
+  },
+  {
+   "host": "docs.djangoproject.com",
+   "template": false,
+   "url": "https://docs.djangoproject.com/en/3.2/topics/http/sessions/",
+   "source": "library",
+   "package": "spotipy",
+   "version": "2.26.0",
+   "file": "spotipy/cache_handler.py",
+   "line": 131,
+   "comment": true
+  },
+  {
+   "host": "open.spotify.com",
+   "template": false,
+   "url": "https://open.spotify.com",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/spotify/account/profile.py",
+   "line": 84,
+   "comment": false
+  },
+  {
+   "host": "spclient.wg.spotify.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/chromecast/spotify_controller.py",
+   "line": 93,
+   "comment": false
+  },
+  {
+   "host": "spclient.wg.spotify.com",
+   "template": false,
+   "url": "https://spclient.wg.spotify.com",
+   "source": "custom",
+   "package": "Mincka/spotcast",
+   "version": "177159fab30e",
+   "file": "custom_components/spotcast/spotify/internal_api.py",
+   "line": 21,
+   "comment": false
+  }
+ ],
+ "errors": []
+}
