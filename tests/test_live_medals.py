@@ -225,6 +225,7 @@ async def test_options_text_says_only_network_call(hass: HomeAssistant) -> None:
     )
     text = strings["options"]["step"]["init"]["description"]
     assert "only network call" in text
+    assert "http" not in text  # links go in placeholders (hassfest)
     assert "Off by default" in text
     assert "only if you choose it" in text
     assert config_entries  # imported for flow types

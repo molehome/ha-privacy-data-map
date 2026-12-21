@@ -8,6 +8,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Held at the versions Home Assistant's own test harness pins.
+      - dependency-name: habluetooth
+      - dependency-name: bluetooth-auto-recovery
   - package-ecosystem: npm
     directory: /site
     schedule:

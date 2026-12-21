@@ -50,6 +50,10 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         current = bool(self.config_entry.options.get(CONF_LIVE_MEDALS, False))
         return self.async_show_form(
             step_id="init",
+            description_placeholders={
+                "site": "privacydatamap.org",
+                "privacy_url": "https://privacydatamap.org/privacy/#live-medals",
+            },
             data_schema=probatio.Schema(
                 {probatio.Optional(CONF_LIVE_MEDALS, default=current): bool}
             ),

@@ -46,9 +46,9 @@
     "step": {
       "init": {
         "title": "Live medal updates (optional)",
-        "description": "Off by default. Leave this off and Privacy Data Map never connects to the internet: medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from privacydatamap.org. **This is the only network call Privacy Data Map can ever make, and it happens only if you choose it.**\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for privacydatamap.org](https://privacydatamap.org/privacy/)",
+        "description": "Off by default. Leave this off and Privacy Data Map never connects to the internet: medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from {site}. **This is the only network call Privacy Data Map can ever make, and it happens only if you choose it.**\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
         "data": {
-          "live_medals": "Download review medals daily from privacydatamap.org"
+          "live_medals": "Download review medals once a day"
         },
         "data_description": {
           "live_medals": "Off unless you turn it on. The only network call Privacy Data Map can make."
