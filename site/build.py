@@ -226,7 +226,9 @@ def page(
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{SITE_URL}{e(path)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <meta name="theme-color" content="#172033">
@@ -913,9 +915,10 @@ Canonical: {SITE_URL}/.well-known/security.txt
 Policy: {REPO}/security/policy
 """
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#172033"/>
-<path d="M7 16 16 9l9 7v9H7z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="16" cy="19.5" r="2.3" fill="#fff"/><path d="M18 18.8 27 14.5" stroke="#E39A1C" stroke-width="2.2" stroke-linecap="round"/></svg>"""
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<path fill="#1576B0" fill-rule="evenodd" d="M73 72 140 145.9V240A8 8 0 0 1 132 248H14A8 8 0 0 1 6 240V145.9ZM53 248V186A20 20 0 0 1 93 186V248Z"/>
+<g fill="#E39A1C"><circle cx="150" cy="214" r="13"/><circle cx="200.5" cy="187.8" r="13"/><circle cx="212.9" cy="144.3" r="13"/>
+<path fill-rule="evenodd" d="M212 129.5 178 60.9A38 38 0 1 1 246 60.9ZM212 29A15 15 0 1 0 212 59 15 15 0 1 0 212 29Z"/></g></svg>"""
 
 
 def write(rel: str, content: str) -> None:
@@ -931,7 +934,7 @@ def main() -> None:
     DIST.mkdir(parents=True)
     shutil.copytree(SRC / "fonts", DIST / "fonts")
     shutil.copytree(SRC / "img", DIST / "img")
-    for name in ("styles.css", "app.js", "_headers", "_redirects"):
+    for name in ("styles.css", "app.js", "_headers", "_redirects", "favicon.ico", "apple-touch-icon.png"):
         shutil.copy(SRC / name, DIST / name)
     write("favicon.svg", FAVICON)
     write(

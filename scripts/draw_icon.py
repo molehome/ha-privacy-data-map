@@ -39,13 +39,13 @@ def pin(ctx, cx, cy, rad):
     ctx.close_path()
 
 
-def draw(ctx, S):
+def draw(ctx, S, small=False):
+    """small: fewer, bigger dots so the route survives at browser-tab size."""
     ctx.scale(S / 256, S / 256)
     # dotted route from the house to the pin
     ctx.set_source_rgb(*AMBER)
     p0, c1, c2, p3 = (150, 214), (196, 214), (218, 170), (212, 136)
-    for i in range(4):
-        t = i / 3
+    for t in (0, 0.5, 0.92) if small else (0, 1 / 3, 2 / 3, 1):
         x = (
             (1 - t) ** 3 * p0[0]
             + 3 * (1 - t) ** 2 * t * c1[0]
@@ -58,7 +58,7 @@ def draw(ctx, S):
             + 3 * (1 - t) * t**2 * c2[1]
             + t**3 * p3[1]
         )
-        ctx.arc(x, y, 8, 0, 2 * math.pi)
+        ctx.arc(x, y, 13 if small else 8, 0, 2 * math.pi)
         ctx.fill()
     # house
     house(ctx, 6, 72, 134, 176)
@@ -82,15 +82,52 @@ def draw(ctx, S):
     ctx.set_operator(cairo.OPERATOR_OVER)
 
 
-def render(path, S):
+def surface(S, small=False, background=None, inset=0):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
     ctx = cairo.Context(surf)
-    draw(ctx, S)
-    surf.write_to_png(path)
+    if background:
+        ctx.set_source_rgb(*background)
+        ctx.paint()
+        # The door and pin hole are cut out, so draw on a layer and composite it.
+        ctx.push_group()
+    ctx.translate(inset, inset)
+    draw(ctx, S - 2 * inset, small)
+    if background:
+        ctx.pop_group_to_source()
+        ctx.paint()
+    return surf
+
+
+def render(path, S):
+    surface(S).write_to_png(path)
+
+
+def site(out):
+    """Favicon (.ico, 16/32/48px) and Apple touch icon (180px, white: iOS ignores transparency)."""
+    import io
+
+    from PIL import Image
+
+    sizes = (16, 32, 48)
+    frames = []
+    for size in sizes:
+        buf = io.BytesIO()
+        surface(size * 4, small=True).write_to_png(buf)
+        frames.append(Image.open(buf).resize((size, size), Image.LANCZOS))
+    frames[-1].save(
+        f"{out}/favicon.ico", sizes=[(s, s) for s in sizes], append_images=frames[:-1]
+    )
+    surface(180, background=(1, 1, 1), inset=18).write_to_png(
+        f"{out}/apple-touch-icon.png"
+    )
 
 
 # Draws custom_components/privacy_data_map/brand/icon.png (256px) and icon@2x.png (512px). Colours match the site (styles.css).
 if __name__ == "__main__":
-    out = sys.argv[1]
-    render(f"{out}/icon.png", 256)
-    render(f"{out}/icon@2x.png", 512)
+    # python scripts/draw_icon.py custom_components/privacy_data_map/brand
+    # python scripts/draw_icon.py --site site/src
+    if sys.argv[1] == "--site":
+        site(sys.argv[2])
+    else:
+        render(f"{sys.argv[1]}/icon.png", 256)
+        render(f"{sys.argv[1]}/icon@2x.png", 512)
