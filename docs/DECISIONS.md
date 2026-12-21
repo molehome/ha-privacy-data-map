@@ -4,6 +4,10 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | DNS integration covers Home Assistant's own lookups only | Maintainer's choice. Other devices' lookups are the household's browsing |
+| 2026-12-21 | Read DNS servers directly, TelltaleDNS only at first; no generic log sensor. The maintainer runs it before release | Maintainer wants to run it himself for a while. A sensor would copy lookups into the recorder |
+| 2026-12-21 | DNS alerts: quiet learning, then alert on new domains. An integration that says it is local but looks up its vendor's cloud is flagged even while learning | Maintainer's choice of learn-then-alert. The exception and an end-of-learning summary stop a baseline hiding what was already happening |
+| 2026-12-21 | Tie lookups to integrations in ordered evidence steps, each with its own label (Matched, One of, Likely, Possibly, Not identified). Design in [DNS-INTEGRATION.md](DNS-INTEGRATION.md) | Users can't be expected to investigate hostnames; weak evidence must not look like proof |
 | 2026-12-21 | Public "No privacy policy found" page (`kb/_no-policy.yaml`), with a form for anyone to send the policy link; links go to a `policy-submission` issue, shown as code, and the issue closes when the integration leaves the list | Maintainer's request. A service is only listed after a real search, with where we looked and the date; the page says plainly it isn't an accusation |
 | 2026-12-21 | Site menu item reads "Request an addition" | Maintainer's wording |
 | 2026-12-21 | Knowledge-base scope: the top 500 integrations by installs; only cloud ones get hand-written entries; anything needing the maintainer goes in `docs/kb-needs-you.yaml` | Maintainer's direction; local and internal integrations are already shown correctly from their manifests |
@@ -56,4 +60,4 @@ Newest first.
 ## Open
 
 - Report format: the panel exports Markdown today; decide whether PDF is needed
-- DNS source: read TelltaleDNS, Pi-hole and AdGuard Home directly, or accept a generic log sensor
+- DNS integration: whether to fill the baseline from TelltaleDNS's history instead of waiting 14 days

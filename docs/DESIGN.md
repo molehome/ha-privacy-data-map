@@ -44,7 +44,7 @@ Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_
 | --- | --- | --- | --- |
 | Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
 | Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a snapshot refreshed every two weeks | Company responsible, regions, transfers, recipients, retention, AI training |
-| Observation (optional) | Observed | DNS logs (Pi-hole, AdGuard Home, TelltaleDNS) filtered to the HA host | Actual destinations; undeclared flows |
+| Observation (optional) | Observed | Planned: DNS lookups by the HA host only, read from TelltaleDNS first ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
 
 A field with no evidence shows **Unknown**. Connections are shown as Cloud, Local, Internal (manifest `calculated`) or Unknown; built-in hardware integrations count as Local.
 
@@ -59,7 +59,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | `lock`, `alarm_control_panel` | Home security state |
 | Weight, body composition, blood pressure, sleep sensors | Health (special category) |
 
-**Mismatch flag (Phase 3, not built):** traffic to a vendor domain from an integration declared `local_*`, or to a domain no installed integration accounts for, is flagged for review.
+**Mismatch flag (Phase 3, not built):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Exposures
 
@@ -101,7 +101,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 
 ## Design principles
 
-- No network calls unless the user turns on live medal updates (off by default; the only one); `iot_class: calculated`, which describes the default.
+- No network calls unless the user turns on live medal updates (off by default; the only one); `iot_class: calculated`, which describes the default. Phase 3 would add one more opt-in call, to the user's own DNS server on the local network.
 - Read-only.
 - No new copies of personal data.
 - Facts, not verdicts; no score.
@@ -115,7 +115,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | --- | --- | --- |
 | 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
 | 2 — Knowledge base (in progress) | 40 entries drafted; review site, medals and GitHub reviews live; next: more entries by install count, first tagged release | Entries for the most-installed integrations reviewed |
-| 3 — Observation | DNS log correlation; mismatch flags for custom integrations; contributor tooling; staleness checks in CI | — |
+| 3 — Observation (designed, not built) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS first, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
 
 ## Risks
 

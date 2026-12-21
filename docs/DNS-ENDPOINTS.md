@@ -2,12 +2,14 @@
 
 Status: data collection only. Nothing here is bundled with the integration, shown in the panel or published on
 privacydatamap.org yet. The data is for a future DNS feature: matching the DNS queries seen by a local resolver
-(TelltaleDNS, Pi-hole, AdGuard Home and similar) to the Home Assistant integration that caused them.
+(TelltaleDNS first; Pi-hole, AdGuard Home and similar later) to the Home Assistant integration that caused them.
+That feature's design is in [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Principles
 
 - **Local only.** Matching will run on the user's own Home Assistant against data bundled with the release. DNS
-  logs never leave the house, and the feature adds no network call.
+  logs never leave the house. Matching itself makes no network call; reading the DNS server is an opt-in call on
+  the local network.
 - **Machine data, not claims.** Endpoints come from code, vendor network documentation or observation. They are
   not reviewed for medals; each host carries its provenance instead, and corrections come through GitHub.
 - **Separate from the policy entries.** Endpoint files live apart from `kb/<domain>.yaml`, so adding or
@@ -80,14 +82,18 @@ curated file. `tests/test_endpoints.py` fails if any host is still waiting for a
 
 ## Matching rules (for the future feature)
 
+How a lookup is tied to an integration, including lookups this data doesn't cover, is in
+[DNS-INTEGRATION.md](DNS-INTEGRATION.md). These rules cover matching against this data only.
+
 1. Normalise the query name: lower case, no trailing dot.
 2. Exact match first, then the longest `suffix` match.
-3. Follow CNAME chains the resolver reports, and match each name in the chain.
+3. Match the name that was looked up. If the resolver also reports the CNAME chain, match each name in it;
+   TelltaleDNS's query log does not.
 4. A host claimed by several integrations is attributed only if exactly one of those integrations is set up on
-   this Home Assistant; otherwise it is reported as ambiguous.
-5. `shared` hosts are never attributed alone. They only count when the same client asked for a vendor host
-   moments before.
-6. Unmatched queries from Home Assistant's own address are listed as unrecognised, not guessed.
+   this Home Assistant; otherwise it is reported as "One of X or Y".
+5. `shared` hosts are never attributed alone.
+6. A lookup that matches nothing here goes on to the later evidence steps, and is shown as "Not identified" if
+   those find nothing either.
 
 ## Collection
 
