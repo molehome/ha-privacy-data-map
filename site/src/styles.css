@@ -181,6 +181,8 @@ p, li, dd { max-width: var(--measure); }
 
 /* prose */
 .prose h2 { margin-top: 2.2rem; }
+.template code { background: none; padding: 0; font: inherit; }
+.template { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 1.2rem 1.4rem; overflow-x: auto; font: 400 0.9rem/1.55 ui-monospace, Menlo, monospace; }
 .data-table, .medal-table { border-collapse: collapse; width: 100%; max-width: 60rem; margin: 1rem 0 1.5rem; font-size: 0.98rem; }
 .data-table th, .data-table td, .medal-table th, .medal-table td { text-align: left; vertical-align: top; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--rule); }
 .data-table thead th, .medal-table thead th { font: 700 0.92rem var(--display); border-bottom: 2px solid var(--ink); }

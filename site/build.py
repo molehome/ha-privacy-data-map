@@ -270,6 +270,7 @@ def page(
     <ul class="foot-links">
       <li><a href="/privacy/">Privacy notice</a></li>
       <li><a href="/no-policy/">No privacy policy found</a></li>
+      <li><a href="/policy-guide/">Writing a privacy policy</a></li>
       <li><a href="/.well-known/security.txt">Security contact</a></li>
       <li><a href="{REPO}">Source code (MIT)</a></li>
       <li><a href="{REPO}/tree/main/kb">Knowledge base data (CC BY 4.0)</a></li>
@@ -807,6 +808,7 @@ def no_policy_page(items: dict[str, dict]) -> str:
   <p>If your service has a privacy policy, or you've just published one, send us the link. We read it, write the
   knowledge-base entry from it and take the integration off this list. Anyone can send a link; we check the page
   ourselves before changing anything.</p>
+  <p>Haven't written one yet? <a href="/policy-guide/">Our guide</a> covers what to say and has a template to copy.</p>
   <form class="request-form" data-policy novalidate>
     <label class="field"><span>Integration</span>
       <select name="domain" required><option value="">Choose…</option>{options}</select></label>
@@ -913,6 +915,10 @@ CREDITS = f"""
 """
 
 
+def policy_guide() -> str:
+    return (SRC / "policy-guide.html").read_text().replace("REPO/", f"{REPO}/")
+
+
 def privacy() -> str:
     return (SRC / "privacy.html").read_text()
 
@@ -986,6 +992,15 @@ def main() -> None:
         ),
     )
     write(
+        "policy-guide/index.html",
+        simple(
+            "How to write a great privacy policy for an integration",
+            policy_guide(),
+            "/policy-guide/",
+            "What to put in a privacy policy for a Home Assistant integration, with a template to copy. Good advice, not legal advice.",
+        ),
+    )
+    write(
         "privacy/index.html",
         simple(
             "Privacy notice",
@@ -1035,6 +1050,7 @@ def main() -> None:
         "/kb/",
         "/request/",
         "/no-policy/",
+        "/policy-guide/",
         "/reviews/",
         "/privacy/",
         "/credits/",

@@ -1,0 +1,153 @@
+<h1>How to write a great privacy policy for a Home Assistant integration</h1>
+<p class="lede">Most people decide whether to trust an integration in a minute or two. A short, specific policy answers
+their questions in that time. Here is what to put in it, and a template to start from.</p>
+<p class="banner"><strong>This is good advice, not legal advice.</strong> It comes from reading a lot of these policies to
+write our knowledge base. Whether privacy law applies to you, and what it asks for, depends on who you are and what you do
+with people's data. If you run a service or a business, get proper advice.</p>
+
+<h2 id="which">First, work out which kind you have</h2>
+<p>The question that decides almost everything is: <strong>does any data reach a computer you run?</strong></p>
+<table class="medal-table">
+  <thead><tr><th scope="col">Your integration</th><th scope="col">What to write</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Only talks to things at home</strong></td><td>A few lines in the README. Say that nothing leaves the
+    home, and mention any exception, such as a firmware check.</td></tr>
+    <tr><td><strong>Talks to someone else's cloud</strong></td><td>A section in the README: what you send them, why, and a
+    link to <em>their</em> policy. Say plainly that you never receive the data yourself.</td></tr>
+    <tr><td><strong>Talks to a server you run</strong></td><td>A full policy at its own address. You hold people's data, so
+    you have to say what happens to it.</td></tr>
+  </tbody>
+</table>
+<p>A relay, a sign-in proxy, a crash reporter and a usage counter are all servers you run, even if a hosting company owns
+the machine.</p>
+
+<h2 id="check">Check the code before you write</h2>
+<p>Policies go wrong when they are written from memory. Spend half an hour on this first:</p>
+<ul>
+  <li><strong>Search your code for web addresses</strong>, then do the same in the libraries you depend on. Libraries often
+  contact places their users don't know about.</li>
+  <li><strong>Watch it run.</strong> Look at your DNS server's log for a day and see what your integration asks for.</li>
+  <li><strong>Read one real request</strong> to each address. Look at the headers and the address itself as well as the
+  body: serial numbers and account IDs tend to hide there.</li>
+  <li><strong>Download your own diagnostics file</strong> and turn on debug logging. Would you be happy to post both in
+  public? Your users will.</li>
+</ul>
+
+<h2 id="cover">What to cover</h2>
+<h3>1. The short version</h3>
+<p>Start with two or three sentences that someone could read and stop. Say where data goes and whether you can see it.</p>
+<h3>2. Who you are</h3>
+<p>A name and a way to reach you that isn't a public issue tracker, since people may need to tell you something private.
+Separate yourself from the company whose product you support: "I'm not connected with Acme" saves confusion.</p>
+<h3>3. Where data goes</h3>
+<p>This is the heart of it. List every destination with what is sent, why, and how often. A table works well. Include the
+host names, so people can check them against their own network.</p>
+<h3>4. What is personal about it</h3>
+<p>Say what the data shows, not just what the field is called. A motion sensor's history is when people are home. A
+thermostat schedule is when they sleep. An energy reading can be both. If you handle location, camera images, voice or
+health data, name it early.</p>
+<h3>5. What stays at home</h3>
+<p>Say what you store in Home Assistant, including passwords and tokens. Home Assistant keeps these in ordinary files that
+also go into backups, so don't call them encrypted unless you encrypt them yourself.</p>
+<h3>6. Anything optional</h3>
+<p>Give usage statistics, crash reports and update checks a line each: what is sent, whether it is on by default, and
+exactly where to turn it off. Better still, leave them off until someone chooses them.</p>
+<h3>7. Logs and diagnostics</h3>
+<p>Say what you remove from diagnostics files, and what might still be in debug logs. Home Assistant has
+<a href="https://developers.home-assistant.io/docs/core/integration/diagnostics">a helper that removes sensitive values</a>.</p>
+<h3>8. How long it's kept, and how to delete it</h3>
+<p>Give a period for each kind of data on your server. "30 days" is useful; "as long as necessary" tells people nothing. Say
+what removing the integration does, and what it leaves behind, such as an account with the vendor.</p>
+<h3>9. When it last changed</h3>
+<p>Date it, and say how you'll tell people about changes. If it lives in your repository, link to its history: anyone can
+then see exactly what changed.</p>
+
+<h2 id="server">If you run a server, add these</h2>
+<ul>
+  <li><strong>Who else handles the data</strong>, by name: your host, your email sender, your crash reporter.</li>
+  <li><strong>Which countries</strong> it is stored in or can be reached from.</li>
+  <li><strong>IP addresses.</strong> Your server sees one with every request. Say whether you log it and for how long.</li>
+  <li><strong>How to get a copy or have it deleted</strong>, and how long you'll take to answer.</li>
+  <li><strong>What happens if you stop.</strong> Side projects end. Say that you'll delete the data rather than hand it on.</li>
+</ul>
+<p>If people in the UK or EU use it, data protection law may set out more that you must say, such as your legal reason for
+using the data and the right to complain to a regulator. The UK regulator's
+<a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide">list
+of what to tell people</a> is a clear place to start.</p>
+
+<h2 id="wording">Say it so people believe it</h2>
+<table class="medal-table">
+  <thead><tr><th scope="col">Instead of</th><th scope="col">Write</th></tr></thead>
+  <tbody>
+    <tr><td>We take your privacy seriously.</td><td>Nothing. Leave it out and get to the facts.</td></tr>
+    <tr><td>We may collect certain device information.</td><td>We receive your heat pump's serial number and its
+    temperature every five minutes.</td></tr>
+    <tr><td>Data may be shared with trusted partners.</td><td>Crash reports go to Sentry, in Germany. Nobody else receives
+    anything.</td></tr>
+    <tr><td>All data is anonymous.</td><td>Reports have no name or account, but they carry a random ID that stays the same
+    until you reinstall.</td></tr>
+    <tr><td>This integration is 100% local.</td><td>It controls your lights over your own network. Once a day it asks
+    example.com whether there is new firmware.</td></tr>
+  </tbody>
+</table>
+<p>Only promise what your code does today. If you don't know something, such as what the vendor does with the data, say
+that you don't know.</p>
+
+<h2 id="template">A template to copy</h2>
+<p>This suits an integration that talks to someone else's cloud. Change every line in square brackets, and delete what
+doesn't apply. Use it freely; no credit needed.</p>
+<pre class="template" tabindex="0" aria-label="Privacy policy template"><code># Privacy
+
+**The short version:** this integration sends [what] to [vendor] so that
+[what it does for the user]. I never receive any of your data.
+
+Last updated: [date]. [Link to this file's history]
+
+## Who I am
+[Name or handle]. This is a community project and is not connected with
+[vendor]. For anything private, contact [email address or private form].
+
+## Where data goes
+| Destination | What is sent | Why | When |
+|---|---|---|---|
+| api.[vendor].com | Your sign-in, [device readings] | [Reason] | Every [n] minutes |
+| [other host] | [What] | [Reason] | [When] |
+
+[Vendor] decides what happens to the data after that. Its privacy policy:
+[link]. It covers [where data is stored and for how long, if it says so].
+
+## What this can show about you
+[For example: when you are home, when you sleep, where you are.]
+
+## What stays in your home
+Home Assistant stores [your sign-in token and settings] on your own
+system, and in any backups you make.
+
+## Optional features
+- [Feature]: off by default. Sends [what] to [where]. Turn it off in
+  [exact place].
+
+## Logs and diagnostics
+Diagnostics files leave out [tokens, serial numbers, location]. Debug logs
+may contain [what], so read them before you post them.
+
+## Stopping and deleting
+Removing the integration deletes [what] from Home Assistant. Your
+[vendor] account remains; delete it at [link].
+
+## Changes
+Changes are listed in the release notes.</code></pre>
+
+<h2 id="publish">Put it where people look</h2>
+<ul>
+  <li><strong>Give it an address that won't change</strong>, such as <code>PRIVACY.md</code> in your repository.</li>
+  <li><strong>Link it from the top of the README</strong>, which is the page people see before they install.</li>
+  <li><strong>Mention it during setup</strong>, on the screen that asks for a sign-in.</li>
+  <li><strong>Check it at each release.</strong> Add a line to your release checklist: "Any new address, field or library?"</li>
+</ul>
+
+<h2 id="final-check">A final check</h2>
+<p>Give it to someone who doesn't write code and ask three questions: Where does my data go? Who can see it? How do I stop
+it? If they can answer in a minute, it's a great policy.</p>
+<p>Already published one? If we've listed your integration as having none, <a href="/no-policy/#submit">send us the
+link</a>. Ours is <a href="/privacy/">here</a>, and you can <a href="REPO/issues">tell us</a> where it falls short.</p>
