@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: wyzeapi
+name: Wyze (custom)
+vendor: Wyze
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Wyze Privacy Statement
+  url: https://www.wyze.com/policies/privacy-policy
+  version: Effective 19 May 2026
+controllers:
+- name: Wyze Labs, Inc.
+  country: US
+  role: controller
+  source: https://www.wyze.com/policies/privacy-policy
+categories:
+- images
+- occupancy
+- audio
+stated_data:
+  statement: Information from your use of Wyze products and services, including device and network data; video according
+    to your storage settings.
+  source: https://www.wyze.com/policies/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.wyze.com/policies/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.wyze.com/policies/privacy-policy
+transfers:
+  statement: Transfers rely on consent, European Commission adequacy decisions or Standard Contractual Clauses,
+    as applicable law requires.
+  source: https://www.wyze.com/policies/privacy-policy
+training:
+  statement: Descriptive Alerts use generative AI models to describe activity in your videos; videos you choose
+    to submit may be used to improve the services.
+  source: https://www.wyze.com/policies/privacy-policy
+user_controls:
+- statement: Wyze says it does not sell or share facial data or other biometric information.
+  source: https://www.wyze.com/policies/privacy-policy

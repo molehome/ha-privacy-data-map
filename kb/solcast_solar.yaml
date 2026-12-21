@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: solcast_solar
+name: Solcast PV Forecast (custom)
+vendor: Solcast
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Solcast privacy notice
+  url: https://solcast.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Solar and Storage Modelling Pty Ltd (Solcast)
+  country: AU
+  role: controller
+  source: https://solcast.com/privacy-policy
+categories:
+- location
+- energy
+stated_data:
+  statement: Account information and information collected when you use Solcast's services, including the API.
+  source: https://solcast.com/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://solcast.com/privacy-policy
+regions:
+  statement: Solcast's servers are in Australia; data from users elsewhere is transferred there.
+  source: https://solcast.com/privacy-policy
+transfers:
+  statement: Transfers rely on the European Commission's Standard Contractual Clauses.
+  source: https://solcast.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://solcast.com/privacy-policy
+user_controls:
+- statement: Solcast says it has not sold or disclosed personal information to third parties for a business purpose
+    in the past 12 months.
+  source: https://solcast.com/privacy-policy
+notes:
+- The integration sends your rooftop site's ID with your API key; the site holds your array's location.

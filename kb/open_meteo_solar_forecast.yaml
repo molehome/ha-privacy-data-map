@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: open_meteo_solar_forecast
+name: Open-Meteo Solar Forecast (custom)
+vendor: Open-Meteo
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Open-Meteo terms of use and privacy
+  url: https://open-meteo.com/en/terms
+  version: Not dated
+controllers:
+- name: OpenMeteo GmbH
+  country: Not stated
+  role: independent controller
+  source: https://open-meteo.com/en/terms
+categories:
+- location
+stated_data:
+  statement: Web server logs kept for troubleshooting may contain sensitive information such as geographical coordinates;
+    rate limits are applied by IP address.
+  source: https://open-meteo.com/en/terms
+recipients:
+  statement: Open-Meteo says it does not share log data with any third party.
+  source: https://open-meteo.com/en/terms
+regions:
+  statement: Not stated in the policy.
+  source: https://open-meteo.com/en/terms
+transfers:
+  statement: Not stated in the policy.
+  source: https://open-meteo.com/en/terms
+training:
+  statement: Not stated in the policy.
+  source: https://open-meteo.com/en/terms
+retention:
+- data: Web server log files
+  period: Deleted after 90 days
+  source: https://open-meteo.com/en/terms
+notes:
+- This custom integration sends your solar array's coordinates, tilt and direction to Open-Meteo.
+- The terms are governed by Swiss law; where data is hosted is not stated.

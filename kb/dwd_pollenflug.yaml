@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: dwd_pollenflug
+name: DWD Pollenflug (custom)
+vendor: Deutscher Wetterdienst
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Deutscher Wetterdienst data protection
+  url: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+  version: Not dated
+controllers:
+- name: Deutscher Wetterdienst (Offenbach)
+  country: DE
+  role: controller (German federal agency)
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+categories: []
+stated_data:
+  statement: When you use DWD's web services, the IP address of your device is processed, then anonymised and stored
+    in log files.
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+retention:
+- data: Anonymised log files
+  period: Deleted automatically after 183 days
+  source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
+notes:
+- This custom integration requests pollen forecasts for the region you choose from DWD.

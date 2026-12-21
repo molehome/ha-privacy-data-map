@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: nws_alerts
+name: NWS Alerts (custom)
+vendor: US National Weather Service (NOAA)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: National Weather Service privacy policy
+  url: https://www.weather.gov/privacy
+  version: Not dated
+controllers:
+- name: National Weather Service, NOAA
+  country: US
+  role: US government agency
+  source: https://www.weather.gov/privacy
+categories:
+- location
+stated_data:
+  statement: Automatically collected technical information such as the type of browser and operating system; information
+    you send by email is used only to respond.
+  source: https://www.weather.gov/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.weather.gov/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.weather.gov/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.weather.gov/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.weather.gov/privacy
+retention:
+- data: Automatically collected data
+  period: Only as long as required by law or programme need, under the National Archives General Records Schedule
+    20
+  source: https://www.weather.gov/privacy
+notes:
+- This custom integration requests weather alerts for the zone or coordinates you choose.

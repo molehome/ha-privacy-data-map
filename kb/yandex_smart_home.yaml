@@ -1,0 +1,37 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: yandex_smart_home
+name: Yandex Smart Home (custom)
+vendor: Yandex
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Yandex Privacy Policy
+  url: https://yandex.com/legal/confidential/en/
+  version: Not dated
+controllers:
+- name: YANDEX LLC and affiliated entities
+  country: RU
+  role: controller
+  source: https://yandex.com/legal/confidential/en/
+categories:
+- audio
+- occupancy
+stated_data:
+  statement: Information about users of Yandex products and services, including activity while using them.
+  source: https://yandex.com/legal/confidential/en/
+recipients:
+  statement: Not stated in the policy.
+  source: https://yandex.com/legal/confidential/en/
+regions:
+  statement: Not stated in the policy.
+  source: https://yandex.com/legal/confidential/en/
+transfers:
+  statement: 'For EEA users: Russia is outside the EEA and has no European Commission adequacy decision.'
+  source: https://yandex.com/legal/confidential/en/
+training:
+  statement: Not stated in the policy.
+  source: https://yandex.com/legal/confidential/en/
+notes:
+- The integration exposes your Home Assistant devices to Yandex's Alice voice assistant.

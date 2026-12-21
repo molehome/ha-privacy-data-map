@@ -1,0 +1,36 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: sense
+name: Sense
+vendor: Sense
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Sense privacy policy
+  url: https://sense.com/privacy/
+  version: Not dated
+controllers:
+- name: Sense
+  country: Not stated
+  role: controller
+  source: https://sense.com/privacy/
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: The Sense monitor analyses your home's electricity use to work out which devices are in use; a subset
+    of this data is sent to and stored on Sense's servers. The app also collects account and location data.
+  source: https://sense.com/privacy/
+recipients:
+  statement: Service providers for research, customer support and their services, and others where the law requires.
+  source: https://sense.com/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://sense.com/privacy/
+transfers:
+  statement: Not stated in the policy.
+  source: https://sense.com/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://sense.com/privacy/

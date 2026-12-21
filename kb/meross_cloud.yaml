@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: meross_cloud
+name: Meross Cloud (custom)
+vendor: Meross
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Meross Privacy Policy
+  url: https://www.meross.com/en-gc/privacy-policy
+  version: Not dated
+controllers:
+- name: Chengdu Meross Technology Co., Ltd. and affiliates
+  country: CN
+  role: controller
+  source: https://www.meross.com/en-gc/privacy-policy
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Connected devices automatically report information to Meross's servers, including set-up details, and
+    Meross collects data from your apps and devices.
+  source: https://www.meross.com/en-gc/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.meross.com/en-gc/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.meross.com/en-gc/privacy-policy
+transfers:
+  statement: For the EEA, Meross says it meets legal requirements for adequate safeguards on transfers to other
+    countries.
+  source: https://www.meross.com/en-gc/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.meross.com/en-gc/privacy-policy
+retention:
+- data: Personal data
+  period: Only as long as needed for the purposes collected, or as law permits
+  source: https://www.meross.com/en-gc/privacy-policy

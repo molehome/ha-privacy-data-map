@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: xiaomi_miot
+name: Xiaomi Miot Auto (custom)
+vendor: Xiaomi
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Xiaomi Privacy Policy
+  url: https://privacy.mi.com/all/en_GB/
+  version: Not dated
+controllers:
+- name: Xiaomi Technology Netherlands B.V. (for the EEA, UK and Switzerland)
+  country: NL
+  role: controller
+  source: https://privacy.mi.com/all/en_GB/
+categories:
+- occupancy
+- images
+stated_data:
+  statement: Personal information described in the policy and in each product's own privacy notice; data may be
+    used for analysis, research and statistics to improve products.
+  source: https://privacy.mi.com/all/en_GB/
+recipients:
+  statement: Third-party service providers and business partners, including some outside the EEA, UK and Switzerland.
+  source: https://privacy.mi.com/all/en_GB/
+regions:
+  statement: Stored on secure servers in controlled facilities; the policy points to each product's privacy notice
+    for locations.
+  source: https://privacy.mi.com/all/en_GB/
+transfers:
+  statement: Where no adequacy decision exists, Xiaomi generally relies on the European Commission's standard contractual
+    clauses.
+  source: https://privacy.mi.com/all/en_GB/
+training:
+  statement: Data may be used for analysis and development, for example machine learning or model training, to improve
+    products and services.
+  source: https://privacy.mi.com/all/en_GB/
+notes:
+- This custom integration controls Xiaomi Mi Home devices, through Xiaomi's cloud or locally depending on your settings.
+- The official Xiaomi Home integration talks to Xiaomi's cloud with your Xiaomi account.

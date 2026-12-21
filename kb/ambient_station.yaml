@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ambient_station
+name: Ambient Weather Station
+vendor: Ambient Weather (Nielsen-Kellerman)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Nielsen-Kellerman (Ambient Weather) Privacy Policy
+  url: https://privacy.nkhome.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Nielsen-Kellerman Co. and affiliates
+  country: US
+  role: controller
+  source: https://privacy.nkhome.com/privacy-policy
+categories:
+- location
+stated_data:
+  statement: Personal information you provide when you buy products or visit the website, as listed in the policy.
+  source: https://privacy.nkhome.com/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://privacy.nkhome.com/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://privacy.nkhome.com/privacy-policy
+transfers:
+  statement: Data of people in the EEA, UK and Switzerland may go to third countries including the United States,
+    for example on service providers' cloud servers.
+  source: https://privacy.nkhome.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://privacy.nkhome.com/privacy-policy
+retention:
+- data: Personal data
+  period: No longer than necessary, following the policy's retention guidelines
+  source: https://privacy.nkhome.com/privacy-policy
+user_controls:
+- statement: Nielsen-Kellerman says it does not sell personal data.
+  source: https://privacy.nkhome.com/privacy-policy
+notes:
+- This integration reads your own weather station's data from Ambient Weather's cloud with your API keys.

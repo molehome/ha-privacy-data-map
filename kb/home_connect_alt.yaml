@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: home_connect_alt
+name: Home Connect Alt (custom)
+vendor: Home Connect (BSH)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Home Connect app data protection information (GB)
+  url: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  version: Not dated
+controllers:
+- name: Home Connect GmbH (Munich)
+  country: DE
+  role: controller
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Account data and appliance usage data, including programme selection and progress, used for statistics
+    such as energy consumption; usage by other people you let use your appliances is stored too.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+regions:
+  statement: Not stated in the policy.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+transfers:
+  statement: Content such as recipes you create may be transferred to other BSH companies, including internationally,
+    for technical processing.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+training:
+  statement: Data may be used to improve the products and services of the operator and its affiliated companies,
+    especially the appliances; AI training is not mentioned.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+retention:
+- data: Appliance usage data
+  period: 30 days in personalised form, then pseudonymised
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+notes:
+- This custom integration is an alternative to the built-in Home Connect integration and uses the same Home Connect
+  API.

@@ -1,0 +1,34 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: todoist
+name: Todoist
+vendor: Doist
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Todoist Privacy Policy
+  url: https://www.todoist.com/privacy
+  version: Effective 27 August 2026
+controllers:
+- name: Todoist Inc. (Delaware)
+  country: US
+  role: controller
+  source: https://www.todoist.com/privacy
+categories: []
+stated_data:
+  statement: Your tasks and other information you put into the services; with AI features, the text, voice-to-text
+    and documents you submit.
+  source: https://www.todoist.com/privacy
+recipients:
+  statement: Service providers including Microsoft Azure, Amazon Web Services and Google Cloud for data storage.
+  source: https://www.todoist.com/privacy
+regions:
+  statement: Processed by staff and service providers in the US; storage providers are based in the US.
+  source: https://www.todoist.com/privacy
+transfers:
+  statement: Information from the EEA and UK is processed in the US.
+  source: https://www.todoist.com/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.todoist.com/privacy

@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: dreo
+name: Dreo (custom)
+vendor: Dreo (Hesung Innovation)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Dreo Privacy Policy
+  url: https://www.dreo.com/pages/privacy-policy
+  version: Not dated
+controllers:
+- name: Hesung Innovation Corporation and affiliates, including Dreo Incorporated
+  country: US
+  role: controller
+  source: https://www.dreo.com/pages/privacy-policy
+categories: []
+stated_data:
+  statement: Usage data from devices you register online, used for statistics, diagnostics and device performance;
+    it may be uploaded to Dreo's or a service provider's servers.
+  source: https://www.dreo.com/pages/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.dreo.com/pages/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.dreo.com/pages/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.dreo.com/pages/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.dreo.com/pages/privacy-policy
+user_controls:
+- statement: Dreo says it does not sell personal information for money, but may sell or share it for non-monetary
+    value, for example with advertising partners.
+  source: https://www.dreo.com/pages/privacy-policy

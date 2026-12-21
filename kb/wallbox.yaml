@@ -1,0 +1,36 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: wallbox
+name: Wallbox
+vendor: Wallbox
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Wallbox UK privacy policy
+  url: https://wallbox.com/en_uk/privacy-policy
+  version: Not dated
+controllers:
+- name: WALLBOX UK Ltd
+  country: GB
+  role: controller
+  source: https://wallbox.com/en_uk/privacy-policy
+categories:
+- energy
+- location
+stated_data:
+  statement: Personal information Wallbox collects, stores, uses and shares, as described in the policy.
+  source: https://wallbox.com/en_uk/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://wallbox.com/en_uk/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://wallbox.com/en_uk/privacy-policy
+transfers:
+  statement: Unless agreed with you beforehand, Wallbox says it will not transfer your personal information outside
+    the EEA.
+  source: https://wallbox.com/en_uk/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://wallbox.com/en_uk/privacy-policy

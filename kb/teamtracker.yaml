@@ -1,0 +1,36 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: teamtracker
+name: Team Tracker (custom)
+vendor: ESPN (The Walt Disney Company)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: The Walt Disney Company privacy policy (covers ESPN)
+  url: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  version: Not dated
+controllers:
+- name: The Walt Disney Company and affiliates
+  country: US
+  role: controller
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+categories: []
+stated_data:
+  statement: Information provided or collected on Disney's sites and applications where this policy is posted.
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+regions:
+  statement: Not stated in the policy.
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+transfers:
+  statement: Information may be transferred to and processed in locations around the world, with reasonable steps
+    to protect it.
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+training:
+  statement: Not stated in the policy.
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+notes:
+- The integration reads scores from ESPN's public, undocumented API; it sends only the team and league you choose.

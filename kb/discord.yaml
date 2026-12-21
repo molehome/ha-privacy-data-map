@@ -1,0 +1,36 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: discord
+name: Discord
+vendor: Discord
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Discord Privacy Policy
+  url: https://discord.com/privacy
+  version: Last updated 23 November 2026
+controllers:
+- name: Discord Netherlands BV (EEA); Discord Inc. elsewhere
+  country: NL/US
+  role: controller
+  source: https://discord.com/privacy
+categories: []
+stated_data:
+  statement: Content you add to the services, such as messages and voice messages, and information collected automatically.
+  source: https://discord.com/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://discord.com/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://discord.com/privacy
+transfers:
+  statement: Outside the EEA, Discord uses standard contractual clauses with UK addendums, and adequacy decisions
+    where they exist.
+  source: https://discord.com/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://discord.com/privacy
+notes:
+- The integration sends notifications from Home Assistant to the Discord channels or users you choose.

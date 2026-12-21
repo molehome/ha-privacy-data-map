@@ -25,6 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "KB-QUEUE.md"
 NEEDS_YOU = ROOT / "docs" / "kb-needs-you.yaml"
+NO_VENDOR = ROOT / "docs" / "kb-no-vendor.yaml"
 ANALYTICS = "https://analytics.home-assistant.io/data.json"
 CUSTOM = "https://analytics.home-assistant.io/custom_integrations.json"
 HACS = "https://data-v2.hacs.xyz/integration/data.json"
@@ -56,6 +57,7 @@ def main() -> int:
     hacs = {v.get("domain"): v for v in fetch(HACS).values() if v.get("domain")}
     kb = {p.stem for p in (ROOT / "kb").glob("*.yaml") if not p.name.startswith("_")}
     needs_you = yaml.safe_load(NEEDS_YOU.read_text()) if NEEDS_YOU.exists() else {}
+    no_vendor = yaml.safe_load(NO_VENDOR.read_text()) if NO_VENDOR.exists() else {}
 
     rows: dict[str, dict] = {}
     for path in Path(components.__file__).parent.glob("*/manifest.json"):
@@ -99,6 +101,8 @@ def main() -> int:
         row = (rank, d, r)
         if d in kb:
             groups["done"].append(row)
+        elif d in no_vendor:
+            groups["none"].append(row)
         elif d in needs_you:
             groups["you"].append(row)
         elif r["iot"] is None or r["iot"] == "not declared":
@@ -133,6 +137,7 @@ Generated {datetime.now(UTC).date().isoformat()} by `scripts/kb_queue.py` from H
 | Cloud, still to write | {len(groups["todo"])} |
 | Custom, connection type not declared or not found | {len(groups["unclear"])} |
 | Local or internal: no entry needed (shown from the manifest) | {len(groups["local"])} |
+| No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | {len(groups["none"])} |
 
 ## Needs you
 

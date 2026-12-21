@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: spotcast
+name: Spotcast (custom)
+vendor: Spotify
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Spotify Privacy Policy (UK)
+  url: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+  version: Effective 12 June 2026
+controllers:
+- name: Spotify AB
+  country: SE
+  role: controller
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+categories:
+- media
+stated_data:
+  statement: Actions in the service with date and time, streaming history, device information, and data needed to
+    connect with third-party devices and applications.
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+recipients:
+  statement: 'Categories only: service providers, payment partners, advertising and marketing partners, podcast
+    hosts, academic researchers, group companies.'
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+regions:
+  statement: Not stated in the policy.
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+transfers:
+  statement: To adequate countries and others under Standard Contractual Clauses, with encryption and pseudonymisation.
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+retention:
+- data: Streaming history
+  period: Life of the account
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+- data: Search query input
+  period: 90 days
+  source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
+notes:
+- This custom integration starts Spotify playback on your speakers through your Spotify account.

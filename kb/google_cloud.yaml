@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: google_cloud
+name: Google Cloud
+vendor: Google
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Google Cloud Privacy Notice
+  url: https://cloud.google.com/terms/cloud-privacy-notice
+  version: Effective 15 October 2026
+controllers:
+- name: Google (the responsible entity varies by service and region)
+  country: Not stated
+  role: controller for Service Data
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+categories:
+- audio
+stated_data:
+  statement: 'Service Data: account and usage information Google collects when you use Google Cloud, such as configurations
+    and billing.'
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+recipients:
+  statement: Not stated in the policy.
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+regions:
+  statement: Not stated in the policy.
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+transfers:
+  statement: Transfers rely on adequacy decisions or standard contractual clauses, depending on the jurisdiction.
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+training:
+  statement: Not stated in the policy.
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+retention:
+- data: Service Data
+  period: Varies by type, use and your settings; deleted or anonymised when no longer needed
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+user_controls:
+- statement: Google says it does not sell your Service Data.
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+notes:
+- The integration sends text and recorded speech to Google Cloud's text-to-speech and speech-to-text APIs under
+  your own Google Cloud account; the content you send is customer data under Google Cloud's terms, not Service Data.

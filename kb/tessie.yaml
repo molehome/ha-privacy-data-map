@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tessie
+name: Tessie
+vendor: Tessie
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tessie privacy policy
+  url: https://www.tessie.com/privacy
+  version: Not dated
+controllers:
+- name: Tessie
+  country: Not stated
+  role: controller
+  source: https://www.tessie.com/privacy
+categories:
+- location
+- energy
+- security
+stated_data:
+  statement: Data collected through Tessie's apps and services, including your location with your consent.
+  source: https://www.tessie.com/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.tessie.com/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.tessie.com/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.tessie.com/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.tessie.com/privacy
+retention:
+- data: Personal information
+  period: As long as needed to provide your account, unless law requires longer
+  source: https://www.tessie.com/privacy
+user_controls:
+- statement: Tessie says it never sells or shares your data with any third party.
+  source: https://www.tessie.com/privacy
+notes:
+- Tessie reads your Tesla's data from Tesla on your behalf; Tesla's own policy also applies.

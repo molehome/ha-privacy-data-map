@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: dreame_vacuum
+name: Dreame Vacuum (custom)
+vendor: Dreame
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Dreame Privacy Policy
+  url: https://www.dreametech.com/pages/privacy-policy
+  version: Not dated
+controllers:
+- name: Dreame International (Hongkong) Limited and affiliates
+  country: HK
+  role: controller
+  source: https://www.dreametech.com/pages/privacy-policy
+categories:
+- images
+- occupancy
+stated_data:
+  statement: Personal data collected through Dreame's products, apps and services, as described in the policy.
+  source: https://www.dreametech.com/pages/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.dreametech.com/pages/privacy-policy
+regions:
+  statement: Dreame runs data centres in the United States, Germany and Singapore, and stores your data on the server
+    for the region you live in.
+  source: https://www.dreametech.com/pages/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.dreametech.com/pages/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.dreametech.com/pages/privacy-policy
+retention:
+- data: Personal data
+  period: For the purposes in the policy, or as local law requires
+  source: https://www.dreametech.com/pages/privacy-policy

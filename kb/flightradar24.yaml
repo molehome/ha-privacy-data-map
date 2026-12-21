@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: flightradar24
+name: Flightradar24 (custom)
+vendor: Flightradar24
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Flightradar24 privacy policy
+  url: https://www.flightradar24.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Flightradar24 AB (Stockholm)
+  country: SE
+  role: controller
+  source: https://www.flightradar24.com/privacy-policy
+categories:
+- location
+stated_data:
+  statement: Data from users of Flightradar24's website and apps.
+  source: https://www.flightradar24.com/privacy-policy
+recipients:
+  statement: Third-party providers of system and sales performance services; other users only if you opt in.
+  source: https://www.flightradar24.com/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.flightradar24.com/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.flightradar24.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.flightradar24.com/privacy-policy
+retention:
+- data: Account data
+  period: During the relationship; deleted after 12 months of inactivity
+  source: https://www.flightradar24.com/privacy-policy
+notes:
+- The integration sends the coordinates and radius you set to find flights nearby.

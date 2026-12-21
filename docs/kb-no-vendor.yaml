@@ -1,0 +1,17 @@
+# Integrations that get no knowledge-base entry because they talk to a server or provider the
+# user chooses, so there is no single policy to cite. domain: why. Read by scripts/kb_queue.py.
+caldav: "Your own CalDAV server or provider."
+remote_calendar: "Any calendar URL you give it."
+scrape: "Any web page you point it at."
+uptime_kuma: "Usually your own Uptime Kuma server."
+cert_expiry: "Checks certificates on hosts you choose."
+html5: "Push goes through whichever push service your browser uses (Google, Mozilla, Apple, Microsoft)."
+opower: "Data comes from your utility, which is the controller; Opower (Oracle) acts for many utilities."
+feedreader: "Any feed you subscribe to."
+imap: "Your own mail provider."
+webdav: "Your own WebDAV server or provider."
+nextcloud: "Your own Nextcloud server or provider."
+llmvision: "Sends images to the AI provider you configure (OpenAI, Anthropic, Google, local models and others)."
+extended_openai_conversation: "Sends prompts to any OpenAI-compatible endpoint you configure."
+ai_automation_suggester: "Sends your setup to the AI provider you configure."
+afvalbeheer: "Supports many Dutch and Belgian waste collectors; each has its own policy."

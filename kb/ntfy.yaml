@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ntfy
+name: ntfy
+vendor: ntfy
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: ntfy.sh privacy policy
+  url: https://docs.ntfy.sh/privacy/
+  version: Not dated
+controllers:
+- name: ntfy LLC
+  country: US
+  role: controller (for ntfy.sh)
+  source: https://docs.ntfy.sh/privacy/
+categories: []
+stated_data:
+  statement: Topic names you publish or subscribe to, the messages themselves, optional account details, and server
+    logs with your IP address, time and requested URL.
+  source: https://docs.ntfy.sh/privacy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://docs.ntfy.sh/privacy/
+regions:
+  statement: Not stated in the policy.
+  source: https://docs.ntfy.sh/privacy/
+transfers:
+  statement: Not stated in the policy.
+  source: https://docs.ntfy.sh/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://docs.ntfy.sh/privacy/
+retention:
+- data: Published messages
+  period: Cached on ntfy's servers, by default for 12 hours, then deleted
+  source: https://docs.ntfy.sh/privacy/
+notes:
+- If you self-host an ntfy server, nothing goes to ntfy.sh.
