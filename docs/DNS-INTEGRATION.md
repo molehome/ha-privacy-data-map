@@ -142,7 +142,7 @@ Users are not expected to investigate. There are three choices:
 | 3e | Public release, off by default | README and privacy wording updated |
 | Later | Pi-hole and AdGuard Home | Separate decision |
 
-Work stays on `main`. Until 3e the option is hidden in normal releases, and the trial uses pre-releases.
+Not part of any release until the maintainer's trial is complete.
 
 **The trial also measures the evidence.** Record how often steps 4, 5 and 6 are right. If "Possibly X" is mostly wrong,
 drop step 6. Every unidentified domain becomes a fix to the hostname data before other users see it.
