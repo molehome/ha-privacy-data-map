@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: airthings
+name: Airthings
+vendor: Airthings
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Airthings privacy notice
+  url: https://www.airthings.com/legal/privacy-notice
+  version: Not dated
+controllers:
+- name: Airthings ASA (Oslo)
+  country: 'NO'
+  role: controller
+  source: https://www.airthings.com/legal/privacy-notice
+categories: []
+stated_data:
+  statement: Sensor data from the device to measure and analyse air quality, and data about the device; used to
+    improve the service and for other services such as the Radon Map.
+  source: https://www.airthings.com/legal/privacy-notice
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.airthings.com/legal/privacy-notice
+regions:
+  statement: Not stated in the policy.
+  source: https://www.airthings.com/legal/privacy-notice
+transfers:
+  statement: Personal data may be transferred outside the EEA to provide services and where subcontractors are used,
+    with appropriate safeguards.
+  source: https://www.airthings.com/legal/privacy-notice
+training:
+  statement: Not stated in the policy.
+  source: https://www.airthings.com/legal/privacy-notice
+retention:
+- data: Account data, including location
+  period: Until you delete your account; then aggregated and kept for up to five years
+  source: https://www.airthings.com/legal/privacy-notice

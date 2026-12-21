@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: co2signal
+name: Electricity Maps
+vendor: Electricity Maps
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Electricity Maps Privacy Policy
+  url: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  version: Last updated 2 February 2026
+controllers:
+- name: Electricity Maps ApS (Copenhagen)
+  country: DK
+  role: controller
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+categories:
+- location
+stated_data:
+  statement: Data collected when browsing the website and to create and manage user accounts, including connection
+    logs.
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+recipients:
+  statement: Authorised Electricity Maps staff, technical service providers, analytics providers, advertising providers,
+    and legal counsel when necessary.
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+transfers:
+  statement: Data may be transferred outside the EU with appropriate safeguards under Article 46 GDPR.
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+retention:
+- data: Connection logs
+  period: Between 90 days and 1 year, depending on the service
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+notes:
+- The integration sends your home's coordinates or country code with your API key.

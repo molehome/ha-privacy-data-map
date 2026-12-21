@@ -1,5 +1,57 @@
 {
  "entries": {
+  "airthings": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NO",
+     "name": "Airthings ASA (Oslo)",
+     "role": "controller",
+     "source": "https://www.airthings.com/legal/privacy-notice"
+    }
+   ],
+   "domain": "airthings",
+   "last_checked": "2026-12-21",
+   "name": "Airthings",
+   "policies": [
+    {
+     "title": "Airthings privacy notice",
+     "url": "https://www.airthings.com/legal/privacy-notice",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.airthings.com/legal/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.airthings.com/legal/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Account data, including location",
+     "period": "Until you delete your account; then aggregated and kept for up to five years",
+     "source": "https://www.airthings.com/legal/privacy-notice"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.airthings.com/legal/privacy-notice",
+    "statement": "Sensor data from the device to measure and analyse air quality, and data about the device; used to improve the service and for other services such as the Radon Map."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.airthings.com/legal/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.airthings.com/legal/privacy-notice",
+    "statement": "Personal data may be transferred outside the EEA to provide services and where subcontractors are used, with appropriate safeguards."
+   },
+   "vendor": "Airthings"
+  },
   "alexa_devices": {
    "categories": [
     "audio",
@@ -477,6 +529,61 @@
    },
    "vendor": "BMW"
   },
+  "bring": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CH",
+     "name": "Bring! Labs AG",
+     "role": "controller",
+     "source": "https://www.getbring.com/en/privacy-policy"
+    }
+   ],
+   "domain": "bring",
+   "last_checked": "2026-12-21",
+   "name": "Bring!",
+   "notes": [
+    "The notice still cites the EU-US Privacy Shield, which the EU Court of Justice invalidated in 2020."
+   ],
+   "policies": [
+    {
+     "title": "Bring! Privacy Notice",
+     "url": "https://www.getbring.com/en/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.getbring.com/en/privacy-policy",
+    "statement": "Service providers and partners, which may be outside the EEA; Firebase Analytics records sessions, device models, region and app use."
+   },
+   "regions": {
+    "source": "https://www.getbring.com/en/privacy-policy",
+    "statement": "Bring!'s servers are located in the USA."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Deleted when there is no longer a legitimate business need, subject to legal retention duties",
+     "source": "https://www.getbring.com/en/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.getbring.com/en/privacy-policy",
+    "statement": "Personal data collected when you use the Bring! mobile or web app; location data only if you separately agree, for location-specific offers."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.getbring.com/en/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.getbring.com/en/privacy-policy",
+    "statement": "For processing outside the EEA, Bring! says it has suitable guarantees, citing Privacy Shield certification among others."
+   },
+   "vendor": "Bring! Labs"
+  },
   "carbon_intensity": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -582,6 +689,118 @@
     "statement": "Some recipients may be outside your home country."
    },
    "vendor": "Nabu Casa"
+  },
+  "cloudflare": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Cloudflare, Inc.",
+     "role": "controller for customer and administrator data",
+     "source": "https://www.cloudflare.com/privacypolicy/"
+    }
+   ],
+   "domain": "cloudflare",
+   "last_checked": "2026-12-21",
+   "name": "Cloudflare (DNS updater)",
+   "notes": [
+    "The integration updates DNS records in your Cloudflare account with your home's public IP address."
+   ],
+   "policies": [
+    {
+     "title": "Cloudflare Privacy Policy",
+     "url": "https://www.cloudflare.com/privacypolicy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.cloudflare.com/privacypolicy/",
+    "statement": "Cloudflare may aggregate data about customers, administrators and end users, for example to study how crawlers index the internet."
+   },
+   "regions": {
+    "source": "https://www.cloudflare.com/privacypolicy/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "As long as consistent with the business purposes in the policy, or as legally required",
+     "source": "https://www.cloudflare.com/privacypolicy/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.cloudflare.com/privacypolicy/",
+    "statement": "Personal information of Cloudflare's customers, administrators and end users, plus network data Cloudflare derives from traffic and servers."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.cloudflare.com/privacypolicy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.cloudflare.com/privacypolicy/",
+    "statement": "For transfers from the EEA, Switzerland and the UK to the US, Cloudflare relies on its EU-US Data Privacy Framework certifications."
+   },
+   "vendor": "Cloudflare"
+  },
+  "co2signal": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DK",
+     "name": "Electricity Maps ApS (Copenhagen)",
+     "role": "controller",
+     "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy"
+    }
+   ],
+   "domain": "co2signal",
+   "last_checked": "2026-12-21",
+   "name": "Electricity Maps",
+   "notes": [
+    "The integration sends your home's coordinates or country code with your API key."
+   ],
+   "policies": [
+    {
+     "title": "Electricity Maps Privacy Policy",
+     "url": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
+     "version": "Last updated 2 February 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
+    "statement": "Authorised Electricity Maps staff, technical service providers, analytics providers, advertising providers, and legal counsel when necessary."
+   },
+   "regions": {
+    "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Connection logs",
+     "period": "Between 90 days and 1 year, depending on the service",
+     "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
+    "statement": "Data collected when browsing the website and to create and manage user accounts, including connection logs."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
+    "statement": "Data may be transferred outside the EU with appropriate safeguards under Article 46 GDPR."
+   },
+   "vendor": "Electricity Maps"
   },
   "dnsip": {
    "categories": [],
@@ -724,6 +943,118 @@
     "statement": "Safeguards where required by law."
    },
    "vendor": "ecobee (Generac)"
+  },
+  "elevenlabs": {
+   "categories": [
+    "audio"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Eleven Labs Inc.",
+     "role": "controller",
+     "source": "https://elevenlabs.io/privacy-policy"
+    }
+   ],
+   "domain": "elevenlabs",
+   "last_checked": "2026-12-21",
+   "name": "ElevenLabs",
+   "policies": [
+    {
+     "title": "ElevenLabs Privacy Policy",
+     "url": "https://elevenlabs.io/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://elevenlabs.io/privacy-policy",
+    "statement": "Third parties that help provide and market the services."
+   },
+   "regions": {
+    "source": "https://elevenlabs.io/privacy-policy",
+    "statement": "Affiliates, partners and service providers work in many countries, so data may leave the area where you live."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://elevenlabs.io/privacy-policy",
+    "statement": "Information about how you use the services, including what you view and how and when you use them."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://elevenlabs.io/privacy-policy",
+    "statement": "ElevenLabs uses your personal information to research, build, train, test and improve its AI models, including learning patterns in speech and audio."
+   },
+   "transfers": {
+    "source": "https://elevenlabs.io/privacy-policy",
+    "statement": "Where ElevenLabs transfers data abroad, it says it implements measures to protect it adequately."
+   },
+   "user_controls": [
+    {
+     "source": "https://elevenlabs.io/privacy-policy",
+     "statement": "You can opt out of training at any time in the 'Data use' menu under 'Terms and Privacy' in your ElevenLabs account."
+    }
+   ],
+   "vendor": "ElevenLabs"
+  },
+  "ezviz": {
+   "categories": [
+    "images",
+    "occupancy",
+    "audio"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "EZVIZ",
+     "role": "controller for ezviz.com/uk services",
+     "source": "https://www.ezviz.com/uk/legal/privacy-policy"
+    }
+   ],
+   "domain": "ezviz",
+   "gaps": [
+    "This policy covers ezviz.com; it points to separate policies for EZVIZ services such as the camera app, which were not located."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "EZVIZ",
+   "policies": [
+    {
+     "title": "EZVIZ privacy policy (UK site)",
+     "url": "https://www.ezviz.com/uk/legal/privacy-policy",
+     "version": "Last updated 19 November 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.ezviz.com/uk/legal/privacy-policy",
+    "statement": "Third-party partners, service providers and affiliates that help provide services."
+   },
+   "regions": {
+    "source": "https://www.ezviz.com/uk/legal/privacy-policy",
+    "statement": "Stored on EZVIZ's servers, which run on third-party servers; locations are not given."
+   },
+   "retention": [
+    {
+     "data": "Your information",
+     "period": "Until you delete or edit it, or while your account exists or EZVIZ needs it",
+     "source": "https://www.ezviz.com/uk/legal/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.ezviz.com/uk/legal/privacy-policy",
+    "statement": "Information you provide and information collected automatically from your device, including marketplace activity."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.ezviz.com/uk/legal/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.ezviz.com/uk/legal/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "EZVIZ"
   },
   "feedparser": {
    "categories": [],
@@ -1268,6 +1599,61 @@
    },
    "vendor": "Hive (Centrica)"
   },
+  "home_connect": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Home Connect GmbH (Munich)",
+     "role": "controller",
+     "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection"
+    }
+   ],
+   "domain": "home_connect",
+   "last_checked": "2026-12-21",
+   "name": "Home Connect",
+   "policies": [
+    {
+     "title": "Home Connect app data protection information (GB)",
+     "url": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Appliance usage data",
+     "period": "30 days in personalised form, then pseudonymised",
+     "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
+    "statement": "Account data and appliance usage data, including programme selection and progress, used for statistics such as energy consumption; usage by other people you let use your appliances is stored too."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
+    "statement": "Data may be used to improve the products and services of the operator and its affiliated companies, especially the appliances; AI training is not mentioned."
+   },
+   "transfers": {
+    "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
+    "statement": "Content such as recipes you create may be transferred to other BSH companies, including internationally, for technical processing."
+   },
+   "vendor": "Home Connect (BSH)"
+  },
   "honeywell": {
    "categories": [
     "occupancy",
@@ -1372,6 +1758,64 @@
     "statement": "Apple's international transfers rely on Standard Contractual Clauses, which you can request a copy of."
    },
    "vendor": "Apple"
+  },
+  "ifttt": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "IFTTT, Inc.",
+     "role": "controller",
+     "source": "https://ifttt.ai/terms#privacy-policy"
+    }
+   ],
+   "domain": "ifttt",
+   "last_checked": "2026-12-21",
+   "name": "IFTTT",
+   "policies": [
+    {
+     "title": "IFTTT Privacy Policy (in IFTTT's terms)",
+     "url": "https://ifttt.ai/terms#privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://ifttt.ai/terms#privacy-policy",
+    "statement": "Third-party service providers, for example for web analytics."
+   },
+   "regions": {
+    "source": "https://ifttt.ai/terms#privacy-policy",
+    "statement": "The service is hosted and operated in the United States through IFTTT and its service providers."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as your account is open or as needed to provide the service; longer where legally required",
+     "source": "https://ifttt.ai/terms#privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://ifttt.ai/terms#privacy-policy",
+    "statement": "Registration information including email address and password, and information third-party services send IFTTT when you sign in with them or share through them."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://ifttt.ai/terms#privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://ifttt.ai/terms#privacy-policy",
+    "statement": "If you live outside the US, your data is processed in the US, where laws may differ."
+   },
+   "user_controls": [
+    {
+     "source": "https://ifttt.ai/terms#privacy-policy",
+     "statement": "IFTTT says it does not sell or rent your personal information to third parties without your consent."
+    }
+   ],
+   "vendor": "IFTTT"
   },
   "kia_uvo": {
    "categories": [
@@ -1705,6 +2149,177 @@
     "statement": "None stated; logs stay in Oslo."
    },
    "vendor": "Norwegian Meteorological Institute"
+  },
+  "meteo_france": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "FR",
+     "name": "Météo-France",
+     "role": "controller (French public body)",
+     "source": "https://meteofrance.com/politique-de-confidentialite"
+    }
+   ],
+   "domain": "meteo_france",
+   "last_checked": "2026-12-21",
+   "name": "Météo-France",
+   "notes": [
+    "The policy is in French.",
+    "The integration sends the city or coordinates you choose."
+   ],
+   "policies": [
+    {
+     "title": "Météo-France politique de confidentialité (French)",
+     "url": "https://meteofrance.com/politique-de-confidentialite",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://meteofrance.com/politique-de-confidentialite",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://meteofrance.com/politique-de-confidentialite",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://meteofrance.com/politique-de-confidentialite",
+    "statement": "Your IP address when you use Météo-France's forecast websites and apps, among other data described in the policy."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://meteofrance.com/politique-de-confidentialite",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://meteofrance.com/politique-de-confidentialite",
+    "statement": "Only for monetising its digital services with targeted advertising, which needs your consent: transfers to US entities in the EU-US Data Privacy Framework."
+   },
+   "vendor": "Météo-France"
+  },
+  "metoffice": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "Met Office, Exeter (on behalf of the Department for Business, Innovation, Science and Trade)",
+     "role": "controller",
+     "source": "https://www.metoffice.gov.uk/policies/privacy"
+    }
+   ],
+   "domain": "metoffice",
+   "last_checked": "2026-12-21",
+   "name": "Met Office",
+   "notes": [
+    "The integration sends your home's coordinates with your DataHub API key; the policy has no API-specific section."
+   ],
+   "policies": [
+    {
+     "title": "Met Office privacy policy",
+     "url": "https://www.metoffice.gov.uk/policies/privacy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.metoffice.gov.uk/policies/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.metoffice.gov.uk/policies/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "As long as necessary for its purposes, including legal and regulatory requirements",
+     "source": "https://www.metoffice.gov.uk/policies/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.metoffice.gov.uk/policies/privacy",
+    "statement": "Personal information the Met Office collects through its services, as described in its privacy policy."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.metoffice.gov.uk/policies/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.metoffice.gov.uk/policies/privacy",
+    "statement": "Not transferred outside the UK or EEA unless suitable safeguards, such as Commission-approved contractual clauses, are in place."
+   },
+   "vendor": "Met Office"
+  },
+  "miele": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Miele & Cie. KG (Gütersloh)",
+     "role": "controller",
+     "source": "https://developer.miele.com/data-protection"
+    }
+   ],
+   "domain": "miele",
+   "last_checked": "2026-12-21",
+   "name": "Miele",
+   "notes": [
+    "This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer privacy policy."
+   ],
+   "policies": [
+    {
+     "title": "Data privacy statement for the Miele 3rd Party API service",
+     "url": "https://developer.miele.com/data-protection",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://developer.miele.com/data-protection",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://developer.miele.com/data-protection",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as required for the relevant purpose",
+     "source": "https://developer.miele.com/data-protection"
+    },
+    {
+     "data": "Log data in non-anonymised form",
+     "period": "Used only to find faults and keep the system secure",
+     "source": "https://developer.miele.com/data-protection"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://developer.miele.com/data-protection",
+    "statement": "Registration data for your Miele app account and the third-party API, Miele customer number, appliance machine numbers and features, and log data: IP address, time of use, client ID, user agent and endpoints called."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://developer.miele.com/data-protection",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://developer.miele.com/data-protection",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Miele"
   },
   "myenergi": {
    "categories": [
@@ -2225,6 +2840,61 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Open-Meteo"
+  },
+  "open_router": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "OpenRouter, Inc.",
+     "role": "controller",
+     "source": "https://openrouter.ai/privacy"
+    }
+   ],
+   "domain": "open_router",
+   "last_checked": "2026-12-21",
+   "name": "OpenRouter",
+   "notes": [
+    "What each model provider keeps depends on that provider's own terms."
+   ],
+   "policies": [
+    {
+     "title": "OpenRouter Privacy Policy",
+     "url": "https://openrouter.ai/privacy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://openrouter.ai/privacy",
+    "statement": "Model providers you choose receive your inputs and may retain them under their own terms; OpenRouter does not send prompt content to advertising platforms."
+   },
+   "regions": {
+    "source": "https://openrouter.ai/privacy",
+    "statement": "Your data may go to OpenRouter's servers in the US."
+   },
+   "retention": [
+    {
+     "data": "Image, audio and video sent for inference",
+     "period": "Not kept beyond the time needed to route the request, with stated exceptions",
+     "source": "https://openrouter.ai/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://openrouter.ai/privacy",
+    "statement": "Account and usage data; your inputs (prompts) are sent to the model provider you select to generate outputs."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://openrouter.ai/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://openrouter.ai/privacy",
+    "statement": "Data may be transferred to the US or other countries outside the EEA."
+   },
+   "vendor": "OpenRouter"
   },
   "openai_conversation": {
    "categories": [],
@@ -3018,6 +3688,60 @@
    "status": "draft",
    "vendor": "Your email provider (configured by you)"
   },
+  "solaredge": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US/IL",
+     "name": "SolarEdge Technologies Inc. and affiliates",
+     "role": "controller",
+     "source": "https://www.solaredge.com/en/privacy-policy"
+    }
+   ],
+   "domain": "solaredge",
+   "last_checked": "2026-12-21",
+   "name": "SolarEdge",
+   "policies": [
+    {
+     "title": "SolarEdge Privacy Statement",
+     "url": "https://www.solaredge.com/en/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.solaredge.com/en/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.solaredge.com/en/privacy-policy",
+    "statement": "Stored and processed wherever SolarEdge has facilities or service providers, mainly in the EU or Israel."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Varies by purpose, business need and legal requirements",
+     "source": "https://www.solaredge.com/en/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.solaredge.com/en/privacy-policy",
+    "statement": "Data about customers registered on SolarEdge's monitoring platform, as installer or system owner, and users of its websites and apps."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.solaredge.com/en/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.solaredge.com/en/privacy-policy",
+    "statement": "By using the monitoring platform you consent to transfers outside your country, including to the United States."
+   },
+   "vendor": "SolarEdge"
+  },
   "speedtestdotnet": {
    "categories": [
     "location"
@@ -3126,6 +3850,111 @@
     "statement": "To adequate countries and others under Standard Contractual Clauses, with encryption and pseudonymisation."
    },
    "vendor": "Spotify"
+  },
+  "steam_online": {
+   "categories": [
+    "media"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Valve Corporation",
+     "role": "controller",
+     "source": "https://store.steampowered.com/privacy_agreement/"
+    }
+   ],
+   "domain": "steam_online",
+   "last_checked": "2026-12-21",
+   "name": "Steam",
+   "notes": [
+    "The integration reads the online status and current game of the Steam accounts you add."
+   ],
+   "policies": [
+    {
+     "title": "Steam Privacy Policy Agreement",
+     "url": "https://store.steampowered.com/privacy_agreement/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://store.steampowered.com/privacy_agreement/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://store.steampowered.com/privacy_agreement/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://store.steampowered.com/privacy_agreement/",
+    "statement": "Personal data that identifies you or can be connected to you, including data needed to detect and prevent fraud and cheating."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://store.steampowered.com/privacy_agreement/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://store.steampowered.com/privacy_agreement/",
+    "statement": "As a US company with a worldwide service, Valve may transfer data outside the EEA, UK or Switzerland, with additional safeguards."
+   },
+   "vendor": "Valve"
+  },
+  "switchbot_cloud": {
+   "categories": [
+    "occupancy",
+    "images"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "SWITCHBOT INC / WONDERLABS, INC. and affiliates",
+     "role": "controller",
+     "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy"
+    }
+   ],
+   "domain": "switchbot_cloud",
+   "last_checked": "2026-12-21",
+   "name": "SwitchBot Cloud",
+   "policies": [
+    {
+     "title": "SwitchBot Privacy Policy",
+     "url": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
+     "version": "Last updated 20 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
+    "statement": "Third-party providers of infrastructure, technical support, cloud storage, customer support, payment and logistics."
+   },
+   "regions": {
+    "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
+    "statement": "Stored and processed at SwitchBot, affiliate or service-provider facilities in Europe, the United States or other countries."
+   },
+   "retention": [
+    {
+     "data": "Camera cloud recordings",
+     "period": "According to your cloud storage subscription",
+     "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
+    "statement": "To enable product features, data such as device name, hardware model, firmware version, unique device identifiers and IP address may be sent to SwitchBot; camera footage is stored if you activate cloud storage."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "SwitchBot (Wonderlabs)"
   },
   "tado": {
    "categories": [
@@ -3464,6 +4293,107 @@
    },
    "vendor": "Tesla"
   },
+  "tibber": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NO",
+     "name": "Tibber AS (parent company); each local Tibber company for its own customers",
+     "role": "controller",
+     "source": "https://www.tibber.com/en/terms/privacy-policy"
+    }
+   ],
+   "domain": "tibber",
+   "gaps": [
+    "The Tibber app has its own privacy notice, referred to but not linked from this page; it could not be located."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Tibber",
+   "policies": [
+    {
+     "title": "Tibber AS privacy notice (group)",
+     "url": "https://www.tibber.com/en/terms/privacy-policy",
+     "version": "Updated March 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.tibber.com/en/terms/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.tibber.com/en/terms/privacy-policy",
+    "statement": "Tibber aims to process data in the EU/EEA; its central IT system uses only cloud services in the EU/EEA, though some suppliers may process data outside it."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.tibber.com/en/terms/privacy-policy",
+    "statement": "Data from Tibber devices installed in your home for detailed analysis and steering, and data you give when installing them; the API lets you or a third party you choose read your account data."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.tibber.com/en/terms/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.tibber.com/en/terms/privacy-policy",
+    "statement": "For any transfer outside the EU, Tibber relies first on European Commission adequacy decisions, for example for the UK and the US."
+   },
+   "vendor": "Tibber"
+  },
+  "tile": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Life360, Inc.",
+     "role": "controller",
+     "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy"
+    }
+   ],
+   "domain": "tile",
+   "last_checked": "2026-12-21",
+   "name": "Tile",
+   "notes": [
+    "tile.com/privacy redirects to Life360's privacy policy, which says it applies to Tile trackers."
+   ],
+   "policies": [
+    {
+     "title": "Life360 Privacy Policy (covers Tile)",
+     "url": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
+    "statement": "Information may be transferred, processed and stored anywhere in the world, including the United States, the United Kingdom and the European Union."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
+    "statement": "Account and preference information for Life360, Tile and Jiobit accounts, and location and movement information from apps and devices, including Tile trackers."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Life360 (Tile)"
+  },
   "tuya": {
    "categories": [
     "occupancy",
@@ -3582,6 +4512,125 @@
     "statement": "EU-US Data Privacy Framework, including the UK Extension."
    },
    "vendor": "VeSync (Levoit, Cosori, Etekcity)"
+  },
+  "vicare": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Viessmann Holding International GmbH",
+     "role": "controller",
+     "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html"
+    }
+   ],
+   "domain": "vicare",
+   "last_checked": "2026-12-21",
+   "name": "Viessmann ViCare",
+   "policies": [
+    {
+     "title": "Privacy Policy for the ViCare and Vitotrol apps (GB, PDF)",
+     "url": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
+    "statement": "Viessmann IT Service GmbH runs the back-end servers as processor; Viessmann Climate Solutions Berlin GmbH operates the websites."
+   },
+   "regions": {
+    "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
+    "statement": "Heating data is transferred to Viessmann servers in the European Union and stored there."
+   },
+   "retention": [
+    {
+     "data": "Server log files",
+     "period": "Deleted or anonymised after 30 days",
+     "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html"
+    },
+    {
+     "data": "Other data",
+     "period": "While you have your account, unless you revoke consent or it is no longer needed",
+     "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
+    "statement": "Heating data: configuration and operating data, the fault log and temperature profiles your heating system sends through its communication module."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Viessmann"
+  },
+  "volvo": {
+   "categories": [
+    "location",
+    "energy",
+    "security"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SE",
+     "name": "Volvo Car Corporation (Gothenburg)",
+     "role": "controller",
+     "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/"
+    }
+   ],
+   "domain": "volvo",
+   "last_checked": "2026-12-21",
+   "name": "Volvo",
+   "notes": [
+    "The UK link for the Volvo Cars App notice redirects to this general notice; app-specific notices exist for other markets."
+   ],
+   "policies": [
+    {
+     "title": "Volvo Cars General Privacy Notice (UK)",
+     "url": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
+    "statement": "Other Volvo Cars group companies for customer care, IT systems, data storage, websites and product administration."
+   },
+   "regions": {
+    "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Customer case data",
+     "period": "Between 1 and 10 years after the case closes, depending on your country",
+     "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
+    "statement": "Vehicle identifiers (VIN, registration, battery ID) and vehicle information, fault codes and diagnostics, charging data, the status of onboard systems, alarms, warnings and security logs."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
+    "statement": "In many cases Volvo has signed the European Commission's standard contractual clauses and uses other safeguards such as encryption."
+   },
+   "vendor": "Volvo Cars"
   },
   "waqi": {
    "categories": [

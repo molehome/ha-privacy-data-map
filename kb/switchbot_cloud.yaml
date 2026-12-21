@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: switchbot_cloud
+name: SwitchBot Cloud
+vendor: SwitchBot (Wonderlabs)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SwitchBot Privacy Policy
+  url: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  version: Last updated 20 December 2026
+controllers:
+- name: SWITCHBOT INC / WONDERLABS, INC. and affiliates
+  country: Not stated
+  role: controller
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+categories:
+- occupancy
+- images
+stated_data:
+  statement: To enable product features, data such as device name, hardware model, firmware version, unique device
+    identifiers and IP address may be sent to SwitchBot; camera footage is stored if you activate cloud storage.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+recipients:
+  statement: Third-party providers of infrastructure, technical support, cloud storage, customer support, payment
+    and logistics.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+regions:
+  statement: Stored and processed at SwitchBot, affiliate or service-provider facilities in Europe, the United States
+    or other countries.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+retention:
+- data: Camera cloud recordings
+  period: According to your cloud storage subscription
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy

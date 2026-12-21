@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: elevenlabs
+name: ElevenLabs
+vendor: ElevenLabs
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: ElevenLabs Privacy Policy
+  url: https://elevenlabs.io/privacy-policy
+  version: Not dated
+controllers:
+- name: Eleven Labs Inc.
+  country: US
+  role: controller
+  source: https://elevenlabs.io/privacy-policy
+categories:
+- audio
+stated_data:
+  statement: Information about how you use the services, including what you view and how and when you use them.
+  source: https://elevenlabs.io/privacy-policy
+recipients:
+  statement: Third parties that help provide and market the services.
+  source: https://elevenlabs.io/privacy-policy
+regions:
+  statement: Affiliates, partners and service providers work in many countries, so data may leave the area where
+    you live.
+  source: https://elevenlabs.io/privacy-policy
+transfers:
+  statement: Where ElevenLabs transfers data abroad, it says it implements measures to protect it adequately.
+  source: https://elevenlabs.io/privacy-policy
+training:
+  statement: ElevenLabs uses your personal information to research, build, train, test and improve its AI models,
+    including learning patterns in speech and audio.
+  source: https://elevenlabs.io/privacy-policy
+user_controls:
+- statement: You can opt out of training at any time in the 'Data use' menu under 'Terms and Privacy' in your ElevenLabs
+    account.
+  source: https://elevenlabs.io/privacy-policy

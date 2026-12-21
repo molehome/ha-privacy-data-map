@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ezviz
+name: EZVIZ
+vendor: EZVIZ
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: EZVIZ privacy policy (UK site)
+  url: https://www.ezviz.com/uk/legal/privacy-policy
+  version: Last updated 19 November 2026
+controllers:
+- name: EZVIZ
+  country: Not stated
+  role: controller for ezviz.com/uk services
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+categories:
+- images
+- occupancy
+- audio
+stated_data:
+  statement: Information you provide and information collected automatically from your device, including marketplace
+    activity.
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+recipients:
+  statement: Third-party partners, service providers and affiliates that help provide services.
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+regions:
+  statement: Stored on EZVIZ's servers, which run on third-party servers; locations are not given.
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+retention:
+- data: Your information
+  period: Until you delete or edit it, or while your account exists or EZVIZ needs it
+  source: https://www.ezviz.com/uk/legal/privacy-policy
+gaps:
+- This policy covers ezviz.com; it points to separate policies for EZVIZ services such as the camera app, which
+  were not located.

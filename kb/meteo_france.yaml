@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: meteo_france
+name: Météo-France
+vendor: Météo-France
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Météo-France politique de confidentialité (French)
+  url: https://meteofrance.com/politique-de-confidentialite
+  version: Not dated
+controllers:
+- name: Météo-France
+  country: FR
+  role: controller (French public body)
+  source: https://meteofrance.com/politique-de-confidentialite
+categories:
+- location
+stated_data:
+  statement: Your IP address when you use Météo-France's forecast websites and apps, among other data described
+    in the policy.
+  source: https://meteofrance.com/politique-de-confidentialite
+recipients:
+  statement: Not stated in the policy.
+  source: https://meteofrance.com/politique-de-confidentialite
+regions:
+  statement: Not stated in the policy.
+  source: https://meteofrance.com/politique-de-confidentialite
+transfers:
+  statement: 'Only for monetising its digital services with targeted advertising, which needs your consent: transfers
+    to US entities in the EU-US Data Privacy Framework.'
+  source: https://meteofrance.com/politique-de-confidentialite
+training:
+  statement: Not stated in the policy.
+  source: https://meteofrance.com/politique-de-confidentialite
+notes:
+- The policy is in French.
+- The integration sends the city or coordinates you choose.

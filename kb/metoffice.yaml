@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: metoffice
+name: Met Office
+vendor: Met Office
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Met Office privacy policy
+  url: https://www.metoffice.gov.uk/policies/privacy
+  version: Not dated
+controllers:
+- name: Met Office, Exeter (on behalf of the Department for Business, Innovation, Science and Trade)
+  country: GB
+  role: controller
+  source: https://www.metoffice.gov.uk/policies/privacy
+categories:
+- location
+stated_data:
+  statement: Personal information the Met Office collects through its services, as described in its privacy policy.
+  source: https://www.metoffice.gov.uk/policies/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.metoffice.gov.uk/policies/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.metoffice.gov.uk/policies/privacy
+transfers:
+  statement: Not transferred outside the UK or EEA unless suitable safeguards, such as Commission-approved contractual
+    clauses, are in place.
+  source: https://www.metoffice.gov.uk/policies/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.metoffice.gov.uk/policies/privacy
+retention:
+- data: Personal information
+  period: As long as necessary for its purposes, including legal and regulatory requirements
+  source: https://www.metoffice.gov.uk/policies/privacy
+notes:
+- The integration sends your home's coordinates with your DataHub API key; the policy has no API-specific section.

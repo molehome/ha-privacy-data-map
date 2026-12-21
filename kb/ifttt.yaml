@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ifttt
+name: IFTTT
+vendor: IFTTT
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: IFTTT Privacy Policy (in IFTTT's terms)
+  url: https://ifttt.ai/terms#privacy-policy
+  version: Not dated
+controllers:
+- name: IFTTT, Inc.
+  country: US
+  role: controller
+  source: https://ifttt.ai/terms#privacy-policy
+categories: []
+stated_data:
+  statement: Registration information including email address and password, and information third-party services
+    send IFTTT when you sign in with them or share through them.
+  source: https://ifttt.ai/terms#privacy-policy
+recipients:
+  statement: Third-party service providers, for example for web analytics.
+  source: https://ifttt.ai/terms#privacy-policy
+regions:
+  statement: The service is hosted and operated in the United States through IFTTT and its service providers.
+  source: https://ifttt.ai/terms#privacy-policy
+transfers:
+  statement: If you live outside the US, your data is processed in the US, where laws may differ.
+  source: https://ifttt.ai/terms#privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://ifttt.ai/terms#privacy-policy
+retention:
+- data: Personal data
+  period: As long as your account is open or as needed to provide the service; longer where legally required
+  source: https://ifttt.ai/terms#privacy-policy
+user_controls:
+- statement: IFTTT says it does not sell or rent your personal information to third parties without your consent.
+  source: https://ifttt.ai/terms#privacy-policy

@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: vicare
+name: Viessmann ViCare
+vendor: Viessmann
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Privacy Policy for the ViCare and Vitotrol apps (GB, PDF)
+  url: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  version: Not dated
+controllers:
+- name: Viessmann Holding International GmbH
+  country: DE
+  role: controller
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: 'Heating data: configuration and operating data, the fault log and temperature profiles your heating
+    system sends through its communication module.'
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+recipients:
+  statement: Viessmann IT Service GmbH runs the back-end servers as processor; Viessmann Climate Solutions Berlin
+    GmbH operates the websites.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+regions:
+  statement: Heating data is transferred to Viessmann servers in the European Union and stored there.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+training:
+  statement: Not stated in the policy.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+retention:
+- data: Server log files
+  period: Deleted or anonymised after 30 days
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+- data: Other data
+  period: While you have your account, unless you revoke consent or it is no longer needed
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html

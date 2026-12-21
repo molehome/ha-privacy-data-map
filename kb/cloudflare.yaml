@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: cloudflare
+name: Cloudflare (DNS updater)
+vendor: Cloudflare
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Cloudflare Privacy Policy
+  url: https://www.cloudflare.com/privacypolicy/
+  version: Not dated
+controllers:
+- name: Cloudflare, Inc.
+  country: US
+  role: controller for customer and administrator data
+  source: https://www.cloudflare.com/privacypolicy/
+categories: []
+stated_data:
+  statement: Personal information of Cloudflare's customers, administrators and end users, plus network data Cloudflare
+    derives from traffic and servers.
+  source: https://www.cloudflare.com/privacypolicy/
+recipients:
+  statement: Cloudflare may aggregate data about customers, administrators and end users, for example to study how
+    crawlers index the internet.
+  source: https://www.cloudflare.com/privacypolicy/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.cloudflare.com/privacypolicy/
+transfers:
+  statement: For transfers from the EEA, Switzerland and the UK to the US, Cloudflare relies on its EU-US Data Privacy
+    Framework certifications.
+  source: https://www.cloudflare.com/privacypolicy/
+training:
+  statement: Not stated in the policy.
+  source: https://www.cloudflare.com/privacypolicy/
+retention:
+- data: Personal information
+  period: As long as consistent with the business purposes in the policy, or as legally required
+  source: https://www.cloudflare.com/privacypolicy/
+notes:
+- The integration updates DNS records in your Cloudflare account with your home's public IP address.

@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tile
+name: Tile
+vendor: Life360 (Tile)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Life360 Privacy Policy (covers Tile)
+  url: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  version: Not dated
+controllers:
+- name: Life360, Inc.
+  country: US
+  role: controller
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+categories:
+- location
+stated_data:
+  statement: Account and preference information for Life360, Tile and Jiobit accounts, and location and movement
+    information from apps and devices, including Tile trackers.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+regions:
+  statement: Information may be transferred, processed and stored anywhere in the world, including the United States,
+    the United Kingdom and the European Union.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+training:
+  statement: Not stated in the policy.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+notes:
+- tile.com/privacy redirects to Life360's privacy policy, which says it applies to Tile trackers.

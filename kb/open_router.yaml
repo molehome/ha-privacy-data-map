@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: open_router
+name: OpenRouter
+vendor: OpenRouter
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: OpenRouter Privacy Policy
+  url: https://openrouter.ai/privacy
+  version: Not dated
+controllers:
+- name: OpenRouter, Inc.
+  country: US
+  role: controller
+  source: https://openrouter.ai/privacy
+categories: []
+stated_data:
+  statement: Account and usage data; your inputs (prompts) are sent to the model provider you select to generate
+    outputs.
+  source: https://openrouter.ai/privacy
+recipients:
+  statement: Model providers you choose receive your inputs and may retain them under their own terms; OpenRouter
+    does not send prompt content to advertising platforms.
+  source: https://openrouter.ai/privacy
+regions:
+  statement: Your data may go to OpenRouter's servers in the US.
+  source: https://openrouter.ai/privacy
+transfers:
+  statement: Data may be transferred to the US or other countries outside the EEA.
+  source: https://openrouter.ai/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://openrouter.ai/privacy
+retention:
+- data: Image, audio and video sent for inference
+  period: Not kept beyond the time needed to route the request, with stated exceptions
+  source: https://openrouter.ai/privacy
+notes:
+- What each model provider keeps depends on that provider's own terms.

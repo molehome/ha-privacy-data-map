@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: solaredge
+name: SolarEdge
+vendor: SolarEdge
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SolarEdge Privacy Statement
+  url: https://www.solaredge.com/en/privacy-policy
+  version: Not dated
+controllers:
+- name: SolarEdge Technologies Inc. and affiliates
+  country: US/IL
+  role: controller
+  source: https://www.solaredge.com/en/privacy-policy
+categories:
+- energy
+stated_data:
+  statement: Data about customers registered on SolarEdge's monitoring platform, as installer or system owner, and
+    users of its websites and apps.
+  source: https://www.solaredge.com/en/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.solaredge.com/en/privacy-policy
+regions:
+  statement: Stored and processed wherever SolarEdge has facilities or service providers, mainly in the EU or Israel.
+  source: https://www.solaredge.com/en/privacy-policy
+transfers:
+  statement: By using the monitoring platform you consent to transfers outside your country, including to the United
+    States.
+  source: https://www.solaredge.com/en/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.solaredge.com/en/privacy-policy
+retention:
+- data: Personal data
+  period: Varies by purpose, business need and legal requirements
+  source: https://www.solaredge.com/en/privacy-policy

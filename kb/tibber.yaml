@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tibber
+name: Tibber
+vendor: Tibber
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Tibber AS privacy notice (group)
+  url: https://www.tibber.com/en/terms/privacy-policy
+  version: Updated March 2026
+controllers:
+- name: Tibber AS (parent company); each local Tibber company for its own customers
+  country: 'NO'
+  role: controller
+  source: https://www.tibber.com/en/terms/privacy-policy
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Data from Tibber devices installed in your home for detailed analysis and steering, and data you give
+    when installing them; the API lets you or a third party you choose read your account data.
+  source: https://www.tibber.com/en/terms/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.tibber.com/en/terms/privacy-policy
+regions:
+  statement: Tibber aims to process data in the EU/EEA; its central IT system uses only cloud services in the EU/EEA,
+    though some suppliers may process data outside it.
+  source: https://www.tibber.com/en/terms/privacy-policy
+transfers:
+  statement: For any transfer outside the EU, Tibber relies first on European Commission adequacy decisions, for
+    example for the UK and the US.
+  source: https://www.tibber.com/en/terms/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.tibber.com/en/terms/privacy-policy
+gaps:
+- The Tibber app has its own privacy notice, referred to but not linked from this page; it could not be located.

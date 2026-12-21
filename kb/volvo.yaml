@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: volvo
+name: Volvo
+vendor: Volvo Cars
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Volvo Cars General Privacy Notice (UK)
+  url: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  version: Not dated
+controllers:
+- name: Volvo Car Corporation (Gothenburg)
+  country: SE
+  role: controller
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+categories:
+- location
+- energy
+- security
+stated_data:
+  statement: Vehicle identifiers (VIN, registration, battery ID) and vehicle information, fault codes and diagnostics,
+    charging data, the status of onboard systems, alarms, warnings and security logs.
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+recipients:
+  statement: Other Volvo Cars group companies for customer care, IT systems, data storage, websites and product
+    administration.
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+transfers:
+  statement: In many cases Volvo has signed the European Commission's standard contractual clauses and uses other
+    safeguards such as encryption.
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+training:
+  statement: Not stated in the policy.
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+retention:
+- data: Customer case data
+  period: Between 1 and 10 years after the case closes, depending on your country
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+notes:
+- The UK link for the Volvo Cars App notice redirects to this general notice; app-specific notices exist for other
+  markets.

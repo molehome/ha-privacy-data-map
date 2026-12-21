@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: miele
+name: Miele
+vendor: Miele
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Data privacy statement for the Miele 3rd Party API service
+  url: https://developer.miele.com/data-protection
+  version: Not dated
+controllers:
+- name: Miele & Cie. KG (Gütersloh)
+  country: DE
+  role: controller
+  source: https://developer.miele.com/data-protection
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: 'Registration data for your Miele app account and the third-party API, Miele customer number, appliance
+    machine numbers and features, and log data: IP address, time of use, client ID, user agent and endpoints called.'
+  source: https://developer.miele.com/data-protection
+recipients:
+  statement: Not stated in the policy.
+  source: https://developer.miele.com/data-protection
+regions:
+  statement: Not stated in the policy.
+  source: https://developer.miele.com/data-protection
+transfers:
+  statement: Not stated in the policy.
+  source: https://developer.miele.com/data-protection
+training:
+  statement: Not stated in the policy.
+  source: https://developer.miele.com/data-protection
+retention:
+- data: Personal data
+  period: Only as long as required for the relevant purpose
+  source: https://developer.miele.com/data-protection
+- data: Log data in non-anonymised form
+  period: Used only to find faults and keep the system secure
+  source: https://developer.miele.com/data-protection
+notes:
+- This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer
+  privacy policy.
