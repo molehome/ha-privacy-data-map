@@ -46,3 +46,12 @@ energyzero:
   - https://www.energyzero.nl/privacybeleid
   - https://www.energyzero.nl/privacy-statement
   - https://www.energyzero.nl/privacyverklaring
+aemet:
+  name: AEMET
+  vendor: AEMET (Spanish State Meteorological Agency)
+  checked: '2026-12-21'
+  looked_at:
+  - https://www.aemet.es/en/nota_legal
+  - https://sede.aemet.gob.es/AEMET/es/GestionPeticiones/ProteccionDatos
+  - https://opendata.aemet.es/centrodedescargas/inicio
+  - https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf

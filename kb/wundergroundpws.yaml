@@ -1,0 +1,46 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: wundergroundpws
+name: Weather Underground PWS
+vendor: Weather Underground (The Weather Company)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: The Weather Company Privacy Policy (Weather Underground)
+  url: https://trust.weather.com/en-GB/privacy/privacy-policy
+  version: Effective 18 December 2026
+scope:
+- global
+controllers:
+- name: The Weather Company, LLC, with subsidiaries and affiliates
+  country: US
+  role: controller
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+categories:
+- location
+stated_data:
+  statement: Connecting a personal weather station to Weather Underground lets The Weather Company use its local
+    atmospheric data in its services, as part of its forecast system.
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+regions:
+  statement: Its services are supported by servers and people inside and outside the United States; using them means
+    consenting to processing in the US and other jurisdictions.
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+retention:
+- data: Personal data
+  period: As long as needed to provide and improve the services, or longer if law requires; de-identified data may
+    be kept indefinitely
+  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+notes:
+- The integration reads your station's data, or nearby stations', from the Weather Underground API with your API
+  key.

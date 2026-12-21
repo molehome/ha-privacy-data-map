@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: environment_canada
+name: Environment Canada
+vendor: Environment and Climate Change Canada
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Canada.ca Privacy notice (linked from weather.gc.ca)
+  url: https://www.canada.ca/en/transparency/privacy.html
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Government of Canada (Canada.ca is administered by Employment and Social Development Canada)
+  country: CA
+  role: controller
+  source: https://www.canada.ca/en/transparency/privacy.html
+categories: []
+stated_data:
+  statement: IP addresses are collected incidentally as part of any internet communication and used to work out
+    visitors' city, province or country, but are never stored in a form that identifies an individual.
+  source: https://www.canada.ca/en/transparency/privacy.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.canada.ca/en/transparency/privacy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.canada.ca/en/transparency/privacy.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.canada.ca/en/transparency/privacy.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.canada.ca/en/transparency/privacy.html
+retention:
+- data: Web analytics information
+  period: Up to 37 months
+  source: https://www.canada.ca/en/transparency/privacy.html
+notes:
+- The integration fetches public weather data for your location from Environment Canada's servers.
+gaps:
+- The notice covers Canada.ca websites; it doesn't describe the weather data servers the integration calls.

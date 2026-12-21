@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: aemet
+name: AEMET
+vendor: AEMET (Spanish State Meteorological Agency)
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: AEMET register of processing activities (Spanish; does not cover OpenData)
+  url: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  version: Not dated
+scope:
+- EU
+controllers:
+- name: Agencia Estatal de Meteorología (AEMET), Madrid
+  country: ES
+  role: controller
+  source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+categories:
+- location
+stated_data:
+  statement: 'Sent by the integration: your configured location and your AEMET OpenData API key, which is registered
+    with an email address.'
+  source: https://www.home-assistant.io/integrations/aemet/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+regions:
+  statement: Not stated in the policy.
+  source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+training:
+  statement: Not stated in the policy.
+  source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+gaps:
+- AEMET publishes no privacy notice we could find for OpenData, the API the integration uses; its register of processing
+  activities covers other services such as paid requests and billing.

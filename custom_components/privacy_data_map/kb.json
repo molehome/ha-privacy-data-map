@@ -59,6 +59,59 @@
    },
    "vendor": "Arlo"
   },
+  "aemet": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "ES",
+     "name": "Agencia Estatal de Meteorología (AEMET), Madrid",
+     "role": "controller",
+     "source": "https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf"
+    }
+   ],
+   "domain": "aemet",
+   "gaps": [
+    "AEMET publishes no privacy notice we could find for OpenData, the API the integration uses; its register of processing activities covers other services such as paid requests and billing."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "AEMET",
+   "policies": [
+    {
+     "title": "AEMET register of processing activities (Spanish; does not cover OpenData)",
+     "url": "https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/aemet/",
+    "statement": "Sent by the integration: your configured location and your AEMET OpenData API key, which is registered with an email address."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "AEMET (Spanish State Meteorological Agency)"
+  },
   "airthings": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -2966,6 +3019,67 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "EnergyZero (The Sharing Group)"
+  },
+  "environment_canada": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CA",
+     "name": "Government of Canada (Canada.ca is administered by Employment and Social Development Canada)",
+     "role": "controller",
+     "source": "https://www.canada.ca/en/transparency/privacy.html"
+    }
+   ],
+   "domain": "environment_canada",
+   "gaps": [
+    "The notice covers Canada.ca websites; it doesn't describe the weather data servers the integration calls."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Environment Canada",
+   "notes": [
+    "The integration fetches public weather data for your location from Environment Canada's servers."
+   ],
+   "policies": [
+    {
+     "title": "Canada.ca Privacy notice (linked from weather.gc.ca)",
+     "url": "https://www.canada.ca/en/transparency/privacy.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.canada.ca/en/transparency/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.canada.ca/en/transparency/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Web analytics information",
+     "period": "Up to 37 months",
+     "source": "https://www.canada.ca/en/transparency/privacy.html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.canada.ca/en/transparency/privacy.html",
+    "statement": "IP addresses are collected incidentally as part of any internet communication and used to work out visitors' city, province or country, but are never stored in a form that identifies an individual."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.canada.ca/en/transparency/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.canada.ca/en/transparency/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Environment and Climate Change Canada"
   },
   "epic_games_store": {
    "categories": [],
@@ -11850,6 +11964,66 @@
     "statement": "Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only exceptions for ECG services."
    },
    "vendor": "Withings"
+  },
+  "wundergroundpws": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "The Weather Company, LLC, with subsidiaries and affiliates",
+     "role": "controller",
+     "source": "https://trust.weather.com/en-GB/privacy/privacy-policy"
+    }
+   ],
+   "domain": "wundergroundpws",
+   "last_checked": "2026-12-21",
+   "name": "Weather Underground PWS",
+   "notes": [
+    "The integration reads your station's data, or nearby stations', from the Weather Underground API with your API key."
+   ],
+   "policies": [
+    {
+     "title": "The Weather Company Privacy Policy (Weather Underground)",
+     "url": "https://trust.weather.com/en-GB/privacy/privacy-policy",
+     "version": "Effective 18 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
+    "statement": "Its services are supported by servers and people inside and outside the United States; using them means consenting to processing in the US and other jurisdictions."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as needed to provide and improve the services, or longer if law requires; de-identified data may be kept indefinitely",
+     "source": "https://trust.weather.com/en-GB/privacy/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
+    "statement": "Connecting a personal weather station to Weather Underground lets The Weather Company use its local atmospheric data in its services, as part of its forecast system."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Weather Underground (The Weather Company)"
   },
   "wyzeapi": {
    "categories": [

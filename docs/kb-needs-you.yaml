@@ -1,7 +1,4 @@
 # Integrations whose knowledge-base entry needs the maintainer. domain: reason
 # Remove a line once its entry is written. Read by scripts/kb_queue.py.
 ecovacs: "Ecovacs Europe's site policy defers to a separate ECOVACS HOME app policy that is only shown inside the app — open the app (Settings > Privacy Policy) and send the link or text."
-wundergroundpws: "The Weather Company privacy policy (trust.weather.com) is script-rendered and Chrome asks you to approve each action on that site."
-environment_canada: "Canada.ca privacy notice is blocked from the workspace, and Chrome asks you to approve access to www.canada.ca."
-aemet: "AEMET (Spanish state agency) surely has a data-protection notice, but it is not linked from aemet.es, its e-office or OpenData in a way we could find; needs a Spanish-language look."
 ariston: "Ariston NET links no privacy policy from its login site or App Store listing; it is probably only shown in the app."
