@@ -282,10 +282,11 @@ def page(
 """
 
 
-MARK = """<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-<path d="M5 15 16 6l11 9v12H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-<circle cx="16" cy="19" r="2.6" fill="currentColor"/>
-<path d="M18.4 18.2 29 13" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round"/>
+# The brand icon (scripts/draw_icon.py): house, dotted route, map pin. Same shapes as FAVICON.
+MARK = """<svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+<path fill="var(--sky)" fill-rule="evenodd" d="M73 72 140 145.9V240A8 8 0 0 1 132 248H14A8 8 0 0 1 6 240V145.9ZM53 248V186A20 20 0 0 1 93 186V248Z"/>
+<g fill="var(--amber)"><circle cx="150" cy="214" r="13"/><circle cx="200.5" cy="187.8" r="13"/><circle cx="212.9" cy="144.3" r="13"/>
+<path fill-rule="evenodd" d="M212 129.5 178 60.9A38 38 0 1 1 246 60.9ZM212 29A15 15 0 1 0 212 59 15 15 0 1 0 212 29Z"/></g>
 </svg>"""
 
 
