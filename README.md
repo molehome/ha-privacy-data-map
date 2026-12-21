@@ -8,7 +8,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-record-dark.webp">
-  <img alt="The Privacy panel's Record of processing for a demo home: 15 integrations, 9 sending data to a cloud, one row per integration with the personal data it handles, the company that receives it and a review medal." src="site/src/img/panel-record-light.webp">
+  <img alt="The Privacy panel's Record of processing for a demo home: a new-data alert for BavarianData, 15 integrations, 9 sending data to a cloud, one row per integration with the personal data it handles, the company that receives it and a review medal." src="site/src/img/panel-record-light.webp">
 </picture>
 
 _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._

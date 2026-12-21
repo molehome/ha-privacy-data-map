@@ -298,10 +298,11 @@ def hero_svg(entries: dict[str, dict]) -> str:
 # --------------------------------------------------------------------------- screenshots
 SHOTS = {
     "record": (
-        "The Record of processing in the Privacy panel of a demo home. Summary tiles: 15 integrations, "
+        "The Record of processing in the Privacy panel of a demo home. A banner says new data is leaving the "
+        "home through BavarianData, with a Mark as reviewed button. Summary tiles: 15 integrations, "
         "9 sending data to a cloud, 6 categories of personal data leaving, 1 active exposure. Below, one row "
-        "per integration, such as Ring: cloud, images of people and occupancy patterns, Ring LLC in the US, "
-        "Needs review, with a link to its policy. Local integrations such as Zigbee say Stays in your home."
+        "per integration, such as Google Nest: cloud, images of people and occupancy patterns, Google LLC in the "
+        "US, Needs review, with a link to its policy. Alexa Devices shows a Bronze review medal."
     ),
     "exposures": (
         "The Exposures tab: Alexa and Google Assistant through Home Assistant Cloud are off, 8 entities are "
