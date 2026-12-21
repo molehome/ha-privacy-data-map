@@ -96,6 +96,7 @@ def main() -> int:
         "todo": [],
         "unclear": [],
         "local": [],
+        "none": [],
     }
     for rank, (d, r) in enumerate(top, 1):
         row = (rank, d, r)
