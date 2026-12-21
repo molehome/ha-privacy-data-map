@@ -47,3 +47,74 @@ user_controls:
 notes:
 - Unofficial integration using the Alexa app's API; Amazon does not document this use.
 - amazon.co.uk help pages block automated reading; sources are the same pages on Amazon's own help mirror.
+by_region:
+  EU:
+    policies:
+    - title: Amazon.de Privacy Notice (English)
+      url: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      version: Last updated 28 October 2026
+    controllers:
+    - name: Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital Germany
+        GmbH
+      country: LU/DE
+      role: controller
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    stated_data:
+      statement: Personal information from Amazon Services, including Alexa voice requests used to respond to you,
+        provide the service and improve services.
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    transfers:
+      statement: The notice includes a section on the EU-US and Swiss-US Data Privacy Framework.
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    notes:
+    - Each EU Amazon store publishes its own notice; this is Amazon.de's English version.
+  US:
+    policies:
+    - title: Amazon.com Privacy Notice
+      url: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      version: Last updated 30 June 2026
+    controllers:
+    - name: Amazon.com and its affiliates
+      country: US
+      role: controller
+      source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    stated_data:
+      statement: Personal information from Amazon services, including Alexa voice requests used to respond to you,
+        provide the service and improve services.
+      source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+  CA:
+    policies:
+    - title: Amazon.ca Privacy Notice
+      url: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      version: Last updated 1 September 2026
+    controllers:
+    - name: Amazon.com.ca ULC and its affiliates
+      country: CA
+      role: controller
+      source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    stated_data:
+      statement: Personal information from Amazon services, including Alexa voice requests used to respond to you,
+        provide the service and improve services.
+      source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    transfers:
+      statement: Transfers outside your province or territory, or outside Canada, follow the notice and applicable
+        law.
+      source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+  AU:
+    policies:
+    - title: Amazon.com.au Privacy Notice
+      url: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      version: Last updated 10 December 2026
+    controllers:
+    - name: Amazon Commercial Services Pty Limited and its affiliates
+      country: AU
+      role: controller
+      source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    stated_data:
+      statement: Personal information from Amazon services, including Alexa voice requests used to respond to you,
+        provide the service and improve services.
+      source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    transfers:
+      statement: Amazon entities and service providers that receive personal information may be located in other
+        countries.
+      source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ

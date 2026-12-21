@@ -42,3 +42,100 @@ retention:
   source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
 notes:
 - This custom integration starts Spotify playback on your speakers through your Spotify account.
+by_region:
+  EU:
+    policies:
+    - title: Spotify Privacy Policy (Ireland)
+      url: https://www.spotify.com/ie/legal/privacy-policy/
+      version: Effective 12 June 2026
+    controllers:
+    - name: Spotify AB, Stockholm
+      country: SE
+      role: controller
+      source: https://www.spotify.com/ie/legal/privacy-policy/
+    transfers:
+      statement: Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA
+        law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses.
+      source: https://www.spotify.com/ie/legal/privacy-policy/
+    retention:
+    - data: Search query input
+      period: Deleted after 90 days
+      source: https://www.spotify.com/ie/legal/privacy-policy/
+    - data: Streaming history
+      period: Kept for the life of the account
+      source: https://www.spotify.com/ie/legal/privacy-policy/
+    - data: Username and profile information
+      period: Until the account is deleted
+      source: https://www.spotify.com/ie/legal/privacy-policy/
+  US:
+    policies:
+    - title: Spotify Privacy Policy (US)
+      url: https://www.spotify.com/us/legal/privacy-policy/
+      version: Effective 1 July 2026
+    controllers:
+    - name: Spotify USA Inc., New York
+      country: US
+      role: controller
+      source: https://www.spotify.com/us/legal/privacy-policy/
+    transfers:
+      statement: Spotify transfers personal data internationally with group companies, subcontractors and partners,
+        using tools to make transfers comply with applicable law plus extra protections such as encryption and pseudonymisation.
+      source: https://www.spotify.com/us/legal/privacy-policy/
+    retention:
+    - data: Search query input
+      period: Deleted after 90 days
+      source: https://www.spotify.com/us/legal/privacy-policy/
+    - data: Streaming history
+      period: Kept for the life of the account
+      source: https://www.spotify.com/us/legal/privacy-policy/
+    - data: Username and profile information
+      period: Until the account is deleted
+      source: https://www.spotify.com/us/legal/privacy-policy/
+  CA:
+    policies:
+    - title: Spotify Privacy Policy (Canada)
+      url: https://www.spotify.com/ca-en/legal/privacy-policy/
+      version: Effective 12 June 2026
+    controllers:
+    - name: Spotify AB, Stockholm
+      country: SE
+      role: controller
+      source: https://www.spotify.com/ca-en/legal/privacy-policy/
+    transfers:
+      statement: Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA
+        law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses.
+      source: https://www.spotify.com/ca-en/legal/privacy-policy/
+    retention:
+    - data: Search query input
+      period: Deleted after 90 days
+      source: https://www.spotify.com/ca-en/legal/privacy-policy/
+    - data: Streaming history
+      period: Kept for the life of the account
+      source: https://www.spotify.com/ca-en/legal/privacy-policy/
+    - data: Username and profile information
+      period: Until the account is deleted
+      source: https://www.spotify.com/ca-en/legal/privacy-policy/
+  AU:
+    policies:
+    - title: Spotify Privacy Policy (Australia)
+      url: https://www.spotify.com/au/legal/privacy-policy/
+      version: Effective 12 June 2026
+    controllers:
+    - name: Spotify AB, Stockholm
+      country: SE
+      role: controller
+      source: https://www.spotify.com/au/legal/privacy-policy/
+    transfers:
+      statement: Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA
+        law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses.
+      source: https://www.spotify.com/au/legal/privacy-policy/
+    retention:
+    - data: Search query input
+      period: Deleted after 90 days
+      source: https://www.spotify.com/au/legal/privacy-policy/
+    - data: Streaming history
+      period: Kept for the life of the account
+      source: https://www.spotify.com/au/legal/privacy-policy/
+    - data: Username and profile information
+      period: Until the account is deleted
+      source: https://www.spotify.com/au/legal/privacy-policy/

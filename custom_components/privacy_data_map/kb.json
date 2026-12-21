@@ -183,6 +183,107 @@
    "vendor": "Genie (Overhead Door Corporation)"
   },
   "alexa_devices": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "AU",
+       "name": "Amazon Commercial Services Pty Limited and its affiliates",
+       "role": "controller",
+       "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Amazon.com.au Privacy Notice",
+       "url": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 10 December 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     },
+     "transfers": {
+      "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Amazon entities and service providers that receive personal information may be located in other countries."
+     }
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "CA",
+       "name": "Amazon.com.ca ULC and its affiliates",
+       "role": "controller",
+       "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Amazon.ca Privacy Notice",
+       "url": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 1 September 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     },
+     "transfers": {
+      "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Transfers outside your province or territory, or outside Canada, follow the notice and applicable law."
+     }
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "LU/DE",
+       "name": "Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital Germany GmbH",
+       "role": "controller",
+       "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "notes": [
+      "Each EU Amazon store publishes its own notice; this is Amazon.de's English version."
+     ],
+     "policies": [
+      {
+       "title": "Amazon.de Privacy Notice (English)",
+       "url": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 28 October 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon Services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     },
+     "transfers": {
+      "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "The notice includes a section on the EU-US and Swiss-US Data Privacy Framework."
+     }
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Amazon.com and its affiliates",
+       "role": "controller",
+       "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Amazon.com Privacy Notice",
+       "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 30 June 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     }
+    }
+   },
    "categories": [
     "audio",
     "media",
@@ -254,6 +355,107 @@
    "vendor": "Amazon"
   },
   "alexa_media": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "AU",
+       "name": "Amazon Commercial Services Pty Limited and its affiliates",
+       "role": "controller",
+       "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Amazon.com.au Privacy Notice",
+       "url": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 10 December 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     },
+     "transfers": {
+      "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Amazon entities and service providers that receive personal information may be located in other countries."
+     }
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "CA",
+       "name": "Amazon.com.ca ULC and its affiliates",
+       "role": "controller",
+       "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Amazon.ca Privacy Notice",
+       "url": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 1 September 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     },
+     "transfers": {
+      "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Transfers outside your province or territory, or outside Canada, follow the notice and applicable law."
+     }
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "LU/DE",
+       "name": "Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital Germany GmbH",
+       "role": "controller",
+       "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "notes": [
+      "Each EU Amazon store publishes its own notice; this is Amazon.de's English version."
+     ],
+     "policies": [
+      {
+       "title": "Amazon.de Privacy Notice (English)",
+       "url": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 28 October 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon Services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     },
+     "transfers": {
+      "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "The notice includes a section on the EU-US and Swiss-US Data Privacy Framework."
+     }
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Amazon.com and its affiliates",
+       "role": "controller",
+       "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Amazon.com Privacy Notice",
+       "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+       "version": "Last updated 30 June 2026"
+      }
+     ],
+     "stated_data": {
+      "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
+      "statement": "Personal information from Amazon services, including Alexa voice requests used to respond to you, provide the service and improve services."
+     }
+    }
+   },
    "categories": [
     "audio",
     "media",
@@ -9373,6 +9575,160 @@
    "vendor": "Ookla"
   },
   "spotcast": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "SE",
+       "name": "Spotify AB, Stockholm",
+       "role": "controller",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (Australia)",
+       "url": "https://www.spotify.com/au/legal/privacy-policy/",
+       "version": "Effective 12 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/au/legal/privacy-policy/",
+      "statement": "Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses."
+     }
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "SE",
+       "name": "Spotify AB, Stockholm",
+       "role": "controller",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (Canada)",
+       "url": "https://www.spotify.com/ca-en/legal/privacy-policy/",
+       "version": "Effective 12 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/ca-en/legal/privacy-policy/",
+      "statement": "Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses."
+     }
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "SE",
+       "name": "Spotify AB, Stockholm",
+       "role": "controller",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (Ireland)",
+       "url": "https://www.spotify.com/ie/legal/privacy-policy/",
+       "version": "Effective 12 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/ie/legal/privacy-policy/",
+      "statement": "Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses."
+     }
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Spotify USA Inc., New York",
+       "role": "controller",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (US)",
+       "url": "https://www.spotify.com/us/legal/privacy-policy/",
+       "version": "Effective 1 July 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/us/legal/privacy-policy/",
+      "statement": "Spotify transfers personal data internationally with group companies, subcontractors and partners, using tools to make transfers comply with applicable law plus extra protections such as encryption and pseudonymisation."
+     }
+    }
+   },
    "categories": [
     "media"
    ],
@@ -9434,6 +9790,160 @@
    "vendor": "Spotify"
   },
   "spotify": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "SE",
+       "name": "Spotify AB, Stockholm",
+       "role": "controller",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (Australia)",
+       "url": "https://www.spotify.com/au/legal/privacy-policy/",
+       "version": "Effective 12 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/au/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/au/legal/privacy-policy/",
+      "statement": "Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses."
+     }
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "SE",
+       "name": "Spotify AB, Stockholm",
+       "role": "controller",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (Canada)",
+       "url": "https://www.spotify.com/ca-en/legal/privacy-policy/",
+       "version": "Effective 12 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/ca-en/legal/privacy-policy/",
+      "statement": "Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses."
+     }
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "SE",
+       "name": "Spotify AB, Stockholm",
+       "role": "controller",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (Ireland)",
+       "url": "https://www.spotify.com/ie/legal/privacy-policy/",
+       "version": "Effective 12 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/ie/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/ie/legal/privacy-policy/",
+      "statement": "Spotify shares data internationally, including with countries whose laws may be weaker than EU/EEA law; transfers rely on adequacy decisions, otherwise Standard Contractual Clauses."
+     }
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Spotify USA Inc., New York",
+       "role": "controller",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Spotify Privacy Policy (US)",
+       "url": "https://www.spotify.com/us/legal/privacy-policy/",
+       "version": "Effective 1 July 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Search query input",
+       "period": "Deleted after 90 days",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      },
+      {
+       "data": "Streaming history",
+       "period": "Kept for the life of the account",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      },
+      {
+       "data": "Username and profile information",
+       "period": "Until the account is deleted",
+       "source": "https://www.spotify.com/us/legal/privacy-policy/"
+      }
+     ],
+     "transfers": {
+      "source": "https://www.spotify.com/us/legal/privacy-policy/",
+      "statement": "Spotify transfers personal data internationally with group companies, subcontractors and partners, using tools to make transfers comply with applicable law plus extra protections such as encryption and pseudonymisation."
+     }
+    }
+   },
    "categories": [
     "media"
    ],
