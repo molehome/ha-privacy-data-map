@@ -30,9 +30,7 @@ CHROME = "/usr/bin/google-chrome"
 
 
 def post(url: str, data: dict, form: bool = False) -> dict:
-    body = (
-        urllib.parse.urlencode(data).encode() if form else json.dumps(data).encode()
-    )
+    body = urllib.parse.urlencode(data).encode() if form else json.dumps(data).encode()
     req = urllib.request.Request(url, data=body, method="POST")
     req.add_header(
         "content-type",
@@ -80,7 +78,9 @@ def save(png: bytes, name: str, max_css_height: int | None = None) -> None:
 
 async def capture(base: str, tok: dict) -> None:
     async with async_playwright() as pw:
-        browser = await pw.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        browser = await pw.chromium.launch(
+            executable_path=CHROME, args=["--no-sandbox"]
+        )
         for theme in ("light", "dark"):
             ctx = await browser.new_context(
                 viewport={"width": 1240, "height": 1000},
@@ -108,7 +108,9 @@ async def capture(base: str, tok: dict) -> None:
                 save(await cats.screenshot(), f"panel-categories-{theme}")
             await panel.locator('button[data-value="exposures"]').click()
             await page.wait_for_timeout(800)
-            exposures = panel.locator("section.card", has_text="Settings that send data out")
+            exposures = panel.locator(
+                "section.card", has_text="Settings that send data out"
+            )
             save(await exposures.first.screenshot(), f"panel-exposures-{theme}")
             await ctx.close()
         await browser.close()
