@@ -64,9 +64,15 @@ def main() -> int:
     custom = fetch(CUSTOM)
     hacs = {v.get("domain"): v for v in fetch(HACS).values() if v.get("domain")}
     kb = {p.stem for p in (ROOT / "kb").glob("*.yaml") if not p.name.startswith("_")}
-    needs_you = yaml.safe_load(NEEDS_YOU.read_text()) if NEEDS_YOU.exists() else {}
-    no_vendor = yaml.safe_load(NO_VENDOR.read_text()) if NO_VENDOR.exists() else {}
-    overrides = yaml.safe_load(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
+    needs_you = (
+        yaml.safe_load(NEEDS_YOU.read_text()) if NEEDS_YOU.exists() else None
+    ) or {}
+    no_vendor = (
+        yaml.safe_load(NO_VENDOR.read_text()) if NO_VENDOR.exists() else None
+    ) or {}
+    overrides = (
+        yaml.safe_load(OVERRIDES.read_text()) if OVERRIDES.exists() else None
+    ) or {}
 
     rows: dict[str, dict] = {}
     for path in Path(components.__file__).parent.glob("*/manifest.json"):

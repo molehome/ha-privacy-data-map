@@ -875,6 +875,60 @@
    },
    "vendor": "Anthropic"
   },
+  "ariston": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "IT",
+     "name": "Ariston SpA",
+     "role": "not stated",
+     "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login"
+    }
+   ],
+   "domain": "ariston",
+   "gaps": [
+    "Ariston NET links no privacy policy from its login site or its App Store listing; it may only be shown inside the app."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Ariston",
+   "policies": [
+    {
+     "title": "Ariston NET login site (no privacy policy linked)",
+     "url": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://github.com/fustom/ariston-remotethermo-home-assistant-v3",
+    "statement": "Sent by the integration: your Ariston NET login and commands to your boiler or heat pump, and its status and readings from Ariston's cloud."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Ariston"
+  },
   "audiconnect": {
    "categories": [
     "location"
@@ -2681,6 +2735,60 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Rheem"
+  },
+  "ecovacs": {
+   "categories": [
+    "location",
+    "images"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Ecovacs Europe GmbH, Düsseldorf (website)",
+     "role": "controller",
+     "source": "https://www.ecovacs.com/uk/privacy-policy"
+    }
+   ],
+   "domain": "ecovacs",
+   "gaps": [
+    "Ecovacs's website policy says the ECOVACS HOME app and devices are covered by a separate app privacy policy, which we could not find published outside the app."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Ecovacs",
+   "policies": [
+    {
+     "title": "Ecovacs UK privacy policy (defers to a separate in-app policy)",
+     "url": "https://www.ecovacs.com/uk/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.ecovacs.com/uk/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.ecovacs.com/uk/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.home-assistant.io/integrations/ecovacs/",
+    "statement": "Sent by the integration: your Ecovacs account login and commands to your robot, and the robot's status, maps and, on camera models, images from Ecovacs's cloud."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://www.ecovacs.com/uk/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.ecovacs.com/uk/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Ecovacs"
   },
   "edge_tts": {
    "categories": [

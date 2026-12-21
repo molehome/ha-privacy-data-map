@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ariston
+name: Ariston
+vendor: Ariston
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Ariston NET login site (no privacy policy linked)
+  url: https://www.ariston-net.remotethermo.com/R2/Account/Login
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Ariston SpA
+  country: IT
+  role: not stated
+  source: https://www.ariston-net.remotethermo.com/R2/Account/Login
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: 'Sent by the integration: your Ariston NET login and commands to your boiler or heat pump, and its
+    status and readings from Ariston''s cloud.'
+  source: https://github.com/fustom/ariston-remotethermo-home-assistant-v3
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.ariston-net.remotethermo.com/R2/Account/Login
+regions:
+  statement: Not stated in the policy.
+  source: https://www.ariston-net.remotethermo.com/R2/Account/Login
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.ariston-net.remotethermo.com/R2/Account/Login
+training:
+  statement: Not stated in the policy.
+  source: https://www.ariston-net.remotethermo.com/R2/Account/Login
+gaps:
+- Ariston NET links no privacy policy from its login site or its App Store listing; it may only be shown inside
+  the app.

@@ -8,7 +8,7 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | Pre-release, not tagged. Phase 1 plus opt-in live medal updates (off by default). v0.1.0 waits for a bigger knowledge base (maintainer's call, 2026-12-21); when ready, run Actions → Release → Run workflow on `main` |
 | Knowledge base (`kb/`) | 198 entries, all drafts ("Needs review"); 6 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`: no policy found; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
-| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 5 that need the maintainer ([kb-needs-you.yaml](kb-needs-you.yaml)) and 18 with no single vendor. Next: regional policies for the 45+ entries whose policy covers only some regions |
+| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 45+ entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
 | No privacy policy found | `/no-policy/`: 2 integrations (`forecast_solar`, `radio_browser`). Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
@@ -58,8 +58,7 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
 1. **Knowledge base: keep working through [KB-QUEUE.md](KB-QUEUE.md).** Same process: draft from the vendor's own
    policy (fetched to text; Chrome for script-rendered pages), every statement linked to its source, a second check
    that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
-2. **Ecovacs** ([kb-needs-you.yaml](kb-needs-you.yaml)): the only item left on the "needs you" list; its app policy is
-   shown only inside the ECOVACS HOME app.
+2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. **Classify the 17 unclear custom integrations** (no `iot_class` in their manifest).
 4. **Retire or update `bmw_connected_drive`**: the core BMW integration was removed in Home Assistant 2026.10; the
    community replacement is `bavariandata` (already in the knowledge base).

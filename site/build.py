@@ -770,7 +770,7 @@ def load_no_policy() -> dict[str, dict]:
 
 def no_policy_page(items: dict[str, dict]) -> str:
     rows = "".join(
-        f"""<tr><th scope="row">{e(v["name"])}<span class="dom">{e(d)}</span></th><td>{e(v["vendor"])}</td>
+        f"""<tr><th scope="row">{e(v["name"])}<span class="dom">{e(d)}</span></th><td>{e(v["vendor"])}{f'<p class="fine">{e(v["note"])}</p>' if v.get("note") else ""}</td>
 <td>{e(v["checked"])}</td><td><ul class="looked">{"".join(f"<li>{e(host(u))}{e(u.split(host(u), 1)[-1])}</li>" for u in v.get("looked_at", []))}</ul></td></tr>"""
         for d, v in sorted(items.items(), key=lambda kv: kv[1]["name"].lower())
     )

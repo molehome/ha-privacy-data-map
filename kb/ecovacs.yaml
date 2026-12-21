@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ecovacs
+name: Ecovacs
+vendor: Ecovacs
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Ecovacs UK privacy policy (defers to a separate in-app policy)
+  url: https://www.ecovacs.com/uk/privacy-policy
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Ecovacs Europe GmbH, Düsseldorf (website)
+  country: DE
+  role: controller
+  source: https://www.ecovacs.com/uk/privacy-policy
+categories:
+- location
+- images
+stated_data:
+  statement: 'Sent by the integration: your Ecovacs account login and commands to your robot, and the robot''s status,
+    maps and, on camera models, images from Ecovacs''s cloud.'
+  source: https://www.home-assistant.io/integrations/ecovacs/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.ecovacs.com/uk/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.ecovacs.com/uk/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.ecovacs.com/uk/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.ecovacs.com/uk/privacy-policy
+gaps:
+- Ecovacs's website policy says the ECOVACS HOME app and devices are covered by a separate app privacy policy, which
+  we could not find published outside the app.

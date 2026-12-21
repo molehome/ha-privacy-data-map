@@ -5,8 +5,8 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 192 |
-| **Needs you** (approval, sign-in, or no findable policy) | 2 |
+| Already in the knowledge base | 194 |
+| **Needs you** (approval, sign-in, or no findable policy) | 0 |
 | Cloud, still to write | 0 |
 | Custom, connection type not declared or not found | 0 |
 | Local or internal: no entry needed (shown from the manifest) | 288 |
@@ -19,8 +19,6 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 
 | Rank | Integration | Domain | Type | Installs | Why |
 | --- | --- | --- | --- | --- | --- |
-| 165 | Ecovacs | `ecovacs` | built-in | 11,499 | Ecovacs Europe's site policy defers to a separate ECOVACS HOME app policy that is only shown inside the app — open the app (Settings > Privacy Policy) and send the link or text. |
-| 405 | Ariston | `ariston` | custom | 2,871 | Ariston NET links no privacy policy from its login site or App Store listing; it is probably only shown in the app. |
 
 ## Cloud, still to write
 

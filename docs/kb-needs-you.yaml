@@ -1,4 +1,2 @@
 # Integrations whose knowledge-base entry needs the maintainer. domain: reason
 # Remove a line once its entry is written. Read by scripts/kb_queue.py.
-ecovacs: "Ecovacs Europe's site policy defers to a separate ECOVACS HOME app policy that is only shown inside the app — open the app (Settings > Privacy Policy) and send the link or text."
-ariston: "Ariston NET links no privacy policy from its login site or App Store listing; it is probably only shown in the app."
