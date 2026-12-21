@@ -1,0 +1,263 @@
+# Hand decisions for DNS endpoint curation. These always win over the automatic rules.
+#
+# Shape: integration domain -> {host: kind}. A key starting with "." covers that
+# domain and every host under it. "*" as a host sets the default for that
+# integration's unmatched hosts; "*" as the integration applies everywhere.
+#
+# Kinds:
+#   vendor      the integration needs it to work (the vendor's cloud, or a platform the vendor runs on)
+#   auth        sign-in shared across a vendor's products
+#   shared      generic cloud or CDN host
+#   telemetry   analytics or crash reporting
+#   web         the vendor's public website, not an API
+#   optional    a third-party service used only when a feature is turned on
+#   selectable  depends on what the user picks (a council, a radio station, a feed)
+#   drop        not an endpoint: documentation, examples, standards, test values
+#
+# Decided 21 Dec 2026 from the first deep scan (core 2026.12.3).
+
+"*":
+  # Documentation, standards, academic and example hosts found in library code.
+  .ibm.com: drop
+  .eclipse.org: drop
+  .whatwg.org: drop
+  .itu.int: drop
+  .man7.org: drop
+  .python-httpx.org: drop
+  .launchpad.net: drop
+  letsencrypt.org: drop
+  .nist.gov: drop
+  .opengis.net: drop
+  .docs.rs: drop
+  docs.rs: drop
+  .rs: drop
+  .palletsprojects.com: drop
+  .owasp.org: drop
+  .psu.edu: drop
+  coolaj86.com: drop
+  cr.yp.to: drop
+  crypto.io: drop
+  .venona.com: drop
+  .acm.org: drop
+  .libsodium.org: drop
+  .doi.org: drop
+  .iacr.org: drop
+  .tedunangst.com: drop
+  .cryptographyengineering.com: drop
+  .openbsd.org: drop
+  foo.com: drop
+  bar.com: drop
+  acme.com: drop
+  exam_ple.com: drop
+  www.sample.com: drop
+  test-websocket-url.com: drop
+  unknown.imap.com: drop
+  .protobuf.dev: drop
+  .nats.io: drop
+  .helpmanual.io: drop
+  .xudongz.com: drop
+  httpbin.org: drop
+  .scipy.org: drop
+  web.archive.org: drop
+  .mitre.org: drop
+  .redhat.com: drop
+  .rtfd.io: drop
+  .dabeaz.com: drop
+  .googlesource.com: drop
+  .cyclonedx.org: drop
+  .osgeo.org: drop
+  freetype.org: drop
+  ijg.org: drop
+  .libjpeg-turbo.org: drop
+  .gitlab.io: drop
+  .adobe.com: drop
+  pngquant.org: drop
+  preview.app: drop
+  .python-pillow.org: drop
+  .littlecms.com: drop
+  .openjpeg.org: drop
+  .freedesktop.org: drop
+  zlib.net: drop
+  iptc.org: drop
+  purl.org: drop
+  oauth.net: drop
+  specs.openid.net: drop
+  .markdownguide.org: drop
+  .xoev.de: drop
+  .xrepository.de: drop
+  curl.se: drop
+  ffmpeg.org: drop
+  mpv.io: drop
+  .nextcord.dev: drop
+  esphome.io: drop
+  .amazontrust.com: drop
+  forms.gle: drop
+  goo.gl: drop
+  git.io: drop
+  www.youtube.com: drop
+  .appbrain.com: drop
+  contributors.home-assistant.io: drop
+  community-assets.home-assistant.io: drop
+  www.cloudflarestatus.com: drop
+  miio.info: drop
+  miot-spec.org: drop
+  .parallel.ai: drop
+  numpy.org: drop
+  schemas.microsoft.com: drop
+  servicebusname.servicebus.windows.net: drop
+  console.cloud.google.com: web
+  itunes.apple.com: web
+  play.google.com: web
+  apps.apple.com: web
+  # Strings the extractor read as hosts: Android package names, Python attribute paths.
+  com.be: drop
+  www.amazon: drop
+  d.in: drop
+  user.info: drop
+  heating.solar: drop
+  device.online: drop
+  .online: drop
+  .traits.info: drop
+  devices.capabilities.online: drop
+  com.google.android.apps.chromecast.app: drop
+  .oneapp.eu: drop
+  gmail.com: drop
+  www.88075998.com: drop
+  valleyboard16460.info: drop
+  echo.websocket.events: drop
+  # Third-party services some integrations call when a feature is on.
+  nominatim.openstreetmap.org: optional
+  api.iternio.com: optional
+  api.spritmonitor.de: optional
+  .open-meteo.com: optional
+  # AI provider SDKs list every regional and cloud-hosted endpoint they could use.
+  .api.aws: drop
+  api.aws: drop
+  amazonaws.com.cn: drop
+  amazonaws.eu: drop
+  .amazonwebservices.com.cn: drop
+  .amazonwebservices.eu: drop
+  .adc-e.uk: drop
+  management.azure.com: drop
+  services.ai.azure.com: drop
+
+# Integrations whose hosts depend on what the user chooses.
+waste_collection_schedule: {"*": selectable, _strict: true}
+radio_browser: {"*": selectable, _strict: true, .radio-browser.info: vendor, _api._tcp.radio-browser.info: drop}
+feedparser: {"*": selectable}
+teamtracker: {"*": selectable, _strict: true, site.api.espn.com: vendor, .espncdn.com: vendor}
+smtp: {"*": selectable, _note: "Sends to the mail server the user configures."}
+
+# Our own integration: only privacydatamap.org, and only when live medals are on.
+privacy_data_map: {"*": drop, privacydatamap.org: vendor}
+
+# The Google client library ships a catalogue of every Google API; keep Gmail and Tasks only.
+google_mail: {"*": drop, _strict: true, gmail.googleapis.com: vendor, oauth2.googleapis.com: auth, accounts.google.com: auth, www.googleapis.com: vendor}
+google_tasks: {"*": drop, _strict: true, tasks.googleapis.com: vendor, oauth2.googleapis.com: auth, accounts.google.com: auth, www.googleapis.com: vendor}
+
+cloud: {".openai.com": drop, soniox.com: drop, acme-v02.api.letsencrypt.org: vendor}
+analytics: {analytics-api.home-assistant.io: telemetry, analytics-api-dev.home-assistant.io: drop}
+ios: {ios-push.home-assistant.io: vendor}
+icloud3: {ios-push.home-assistant.io: optional, .icloud.com: vendor, api.impersonate.pro: drop, attest.android.com: drop, www.waze.com: drop}
+hacs: {"*": drop}
+marketplace: {"*": drop}
+open_router: {"*": drop}
+openai_conversation: {"*": drop}
+anthropic: {"*": drop}
+google_generative_ai_conversation: {"*": drop}
+google_home: {"*": drop}
+nest_protect: {"*": drop}
+ntfy: {"*": drop}
+panasonic_cc: {api.github.com: optional, "*": drop}
+discord: {"*": drop}
+samsungtv_smart: {"*": drop}
+telegram_bot: {t.me: web}
+onedrive: {onedrive.live.com: web}
+
+aarlo: {imap.gmail.com: optional}
+alexa_media: {.a2z.com: vendor}
+ring: {.a2z.com: vendor}
+audiconnect: {.cariad.digital: vendor, api.cariad.com: vendor, .vwgroup.io: auth, .vwg-connect.com: vendor, msg.volkswagen.de: vendor}
+myskoda: {mqtt.messagehub.de: vendor, .cariad.digital: vendor}
+vag_connect:
+  "*": vendor
+  data-api.tibber.com: optional
+  thewall.tibber.com: optional
+  mcs.android.com: drop
+  receiver.push.com: drop
+  www.cupraofficial.com: web
+  www.seat.com: web
+  www.skoda-auto.com: web
+  www.vw.com: web
+  porsche.com: web
+  my.porsche.com: web
+  my.audi.com: web
+  identity.porsche.com: auth
+august: {.aaecosystem.com: vendor}
+yale: {.aaecosystem.com: vendor, .august.com: vendor}
+bavariandata: {.bmwgroup.com: vendor, configure.bmw.de: web, configure.mini.de: web, www.bmw.at: web, www.bmw.de: web}
+blink: {.immedia-semi.com: vendor, immedia-semi.com: vendor}
+blitzortung: {blitzortung.ha.sed.pl: vendor}
+connectlife: {.hijuconn.com: vendor, .gigya.com: auth}
+renault: {.gigya.com: auth, .wrd-aws.com: vendor}
+stellantis_vehicles:
+  "*": vendor
+  .gigya.com: auth
+  m.inwebo.com: auth
+  homeassistant-stellantis-vehicles-worker.onrender.com: vendor
+  appgateway.leapmotor-international.de: vendor
+  authz.sdpr-02.prep.fcagcv.com: drop
+  mfa.fcl-02.prep.fcagcv.com: drop
+  login-stage-us.chrysler.com: drop
+kia_uvo: {"*": vendor}
+dreame_vacuum: {account.xiaomi.com: auth, .xiaomi.com: vendor, xiaomi.com: web, mi.com: web, sts.api.io.mi.com: vendor, .tasshack.com: drop}
+roborock: {.xiaomi.com: vendor}
+xiaomi_home: {cdn.cnbj1.fds.api.mi-img.com: vendor, www.baidu.com: drop, www.bing.com: drop}
+xiaomi_cloud_map_extractor: {"*": drop}
+xiaomi_miot: {"*": drop}
+ecovacs: {.ecouser.net: vendor, ecouser.net: vendor, ipinfo.io: optional}
+ecoflow_cloud: {"*": drop}
+edge_tts: {speech.platform.bing.com: vendor}
+elevenlabs: {"*": drop}
+energidataservice: {dataportal-api.nordpoolgroup.com: optional, greenpowerdenmark.dk: optional, www.carnot.dk: optional, www.ecb.europa.eu: optional}
+environment_canada: {.weather.gc.ca: vendor, weather.gc.ca: web, maps.geogratis.gc.ca: vendor}
+fordpass: {.autonomic.ai: vendor, login.lincoln.com: auth}
+growatt_server: {ess-server.atesspower.com: vendor, server.smten.com: vendor}
+hive: {.bgchprod.info: vendor, prod.hcam.bgchtest.info: drop}
+home_connect: {api.home-connect.cn: vendor}
+home_connect_alt: {api.home-connect.cn: vendor}
+hon: {account2.hon-smarthome.com: auth}
+hubspace: {.afero.net: vendor}
+knmi: {weerlive.nl: vendor}
+landroid_cloud: {"*": vendor}
+litterrobot: {.iothings.site: vendor, watford.ienso-dev.com: drop}
+mbapi2020: {.corpinter.net: vendor, .corpinter.net.cn: vendor}
+meross_cloud: {"*": drop}
+midea_auto_cloud: {mp-prod.appsmb.com: vendor}
+national_grid: {api.carbonintensity.org.uk: vendor}
+navimow: {navimow-fra.ninebot.com: vendor}
+nest: {"*": drop}
+nina: {"*": drop}
+octopus_energy: {api.oegb-kraken.energy: vendor, oe-api.davidskendall.co.uk: optional}
+overkiz: {"*": vendor, www.smartcontrol-app.com: web, adb2cservicesfrenduserprod.onmicrosoft.com: auth}
+petkit: {"*": vendor, .agora.io: vendor, api.sd-rtn.com: vendor}
+pirateweather: {pirate-weather.apiable.io: web}
+rachio: {.rach.io: vendor}
+robovac_mqtt: {"*": vendor}
+schlage: {api.allegion.yonomi.cloud: vendor}
+smartthinq_sensors: {"*": vendor}
+tesla_custom: {tesla-api.timdorr.com: drop}
+tesla_fleet: {"*": optional, www.tesla.com: web}
+tessie: {.tesla.com: vendor, .tesla.cn: vendor, auth.tesla.com: auth, auth.tesla.cn: auth, "*": optional}
+tuya: {apigw.iotbing.com: vendor}
+xtend_tuya: {.iotbing.com: vendor}
+wallbox: {.wall-box.com: vendor}
+yandex_smart_home: {.yaha-cloud.ru: optional, docs.yaha-cloud.ru: drop, platform.vk.com: drop, t.me: drop, trk.mail.ru: drop, vc.go.mail.ru: drop, ya.cc: drop}
+zaptec: {servicebus.azure.net: shared, .servicebus.windows.net: shared}
+open_meteo: {.open-meteo.com: vendor}
+open_meteo_solar_forecast: {.open-meteo.com: vendor, open-meteo.com: web}
+dwd_weather: {sgx.geodatenzentrum.de: optional}
+eufy_security:
+  _note: >-
+    Home Assistant talks only to the local eufy-security-ws add-on; the add-on, not
+    this integration, reaches Eufy's cloud. Its hosts need a scan of that add-on.

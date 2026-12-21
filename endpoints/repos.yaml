@@ -1,0 +1,172 @@
+# Custom integrations scanned for DNS endpoints: domain -> GitHub repositories (forks sharing a domain are all scanned).
+aarlo:
+- twrecked/hass-aarlo
+alexa_media:
+- alandtse/alexa_media_player
+anker_solix:
+- thomluther/ha-anker-solix
+ariston:
+- fustom/ariston-remotethermo-home-assistant-v3
+audiconnect:
+- audiconnect/audi_connect_ha
+bavariandata:
+- JustChr/BavarianData
+bhyve:
+- sebr/bhyve-home-assistant
+blitzortung:
+- mrk-its/homeassistant-blitzortung
+bureau_of_meteorology:
+- bremor/bureau_of_meteorology
+carbon_intensity:
+- BottlecapDave/HomeAssistant-CarbonIntensity
+connectlife:
+- oyvindwe/connectlife-ha
+daikin_onecta:
+- jwillemsen/daikin_onecta
+dreame_vacuum:
+- Tasshack/dreame-vacuum
+dreo:
+- JeffSteinbok/hass-dreo
+- dreo-team/hass-dreoverse
+dwains_dashboard:
+- dwainscheeren/dwains-lovelace-dashboard
+dwd:
+- hg1337/homeassistant-dwd
+dwd_pollenflug:
+- mampfes/hacs_dwd_pollenflug
+dwd_weather:
+- FL550/dwd_weather
+easee:
+- nordicopen/easee_hass
+ecoflow_cloud:
+- snell-evan-itt/hassio-ecoflow-cloud-US
+edge_tts:
+- hasscc/hass-edge-tts
+electrolux_status:
+- albaintor/homeassistant_electrolux_status
+emporia_vue:
+- magico13/ha-emporia-vue
+energidataservice:
+- MTrab/energidataservice
+eufy_security:
+- fuatakgun/eufy_security
+feedparser:
+- custom-components/feedparser
+flightradar24:
+- AlexandrErohin/home-assistant-flightradar24
+fordpass:
+- itchannel/fordpass-ha
+- marq24/ha-fordpass
+fusion_solar:
+- tijsverkoyen/HomeAssistant-FusionSolar
+gardena_smart_system:
+- py-smart-gardena/hass-gardena-smart-system
+garmin_connect:
+- cyberjunky/home-assistant-garmin_connect
+ge_home:
+- simbaja/ha_gehome
+google_home:
+- leikoilja/ha-google-home
+govee:
+- lasswellt/govee-homeassistant
+- LaggAt/hacs-govee
+hacs:
+- hacs/integration
+haier:
+- banto6/haier
+- sfairy/ha_haier
+helios_forecast:
+- ReikanYsora/Helios-Forecast
+home_connect_alt:
+- ekutner/home-connect-hass
+hon:
+- gvigroux/hon
+hubspace:
+- jdeath/Hubspace-Homeassistant
+icloud3:
+- gcobb321/icloud3
+kia_uvo:
+- Hyundai-Kia-Connect/kia_uvo
+knmi:
+- golles/ha-knmi
+landroid_cloud:
+- MTrab/landroid_cloud
+mbapi2020:
+- ReneNulschDE/mbapi2020
+meross_cloud:
+- blafoo/meross-homeassistant
+- albertogeniola/meross-homeassistant
+midea_auto_cloud:
+- sususweet/midea_auto_cloud
+myenergi:
+- CJNE/ha-myenergi
+mypyllant:
+- signalkraft/mypyllant-component
+myskoda:
+- skodaconnect/homeassistant-myskoda
+national_grid:
+- JRascagneres/HA-NationalGrid
+navimow:
+- niddu85/home-assistant-navimow
+nest_protect:
+- iMicknl/ha-nest-protect
+nws_alerts:
+- finity69x2/nws_alerts
+octopus_energy:
+- BottlecapDave/HomeAssistant-OctopusEnergy
+open_meteo_solar_forecast:
+- rany2/ha-open-meteo-solar-forecast
+openplantbook:
+- Olen/home-assistant-openplantbook
+- slaxor505/home-assistant-openplantbook
+panasonic_cc:
+- sockless-coding/panasonic_cc
+petkit:
+- RobertD502/home-assistant-petkit
+- Jezza34000/homeassistant_petkit
+pirateweather:
+- Pirate-Weather/pirate-weather-ha
+privacy_data_map:
+- molehome/ha-privacy-data-map
+robovac_mqtt:
+- jeppesens/eufy-clean
+rtetempo:
+- hekmon/rtetempo
+samsungtv_smart:
+- ollo69/ha-samsungtv-smart
+smartthinq_sensors:
+- ollo69/ha-smartthinq-sensors
+solcast_solar:
+- BJReplay/ha-solcast-solar
+solis:
+- hultenvp/solis-sensor
+spotcast:
+- Mincka/spotcast
+stellantis_vehicles:
+- andreadegiovine/homeassistant-stellantis-vehicles
+teamtracker:
+- vasqued2/ha-teamtracker
+tesla_custom:
+- alandtse/tesla
+vag_connect:
+- its-me-prash/vwgroup-connect-ha
+waste_collection_schedule:
+- mampfes/hacs_waste_collection_schedule
+wundergroundpws:
+- cytech/Home-Assistant-wundergroundpws
+wyzeapi:
+- SecKatie/ha-wyzeapi
+xiaomi_cloud_map_extractor:
+- PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor
+xiaomi_home:
+- XiaoMi/ha_xiaomi_home
+xiaomi_miot:
+- al-one/hass-xiaomi-miot
+xtend_tuya:
+- azerty9971/xtend_tuya
+yandex_smart_home:
+- dext0r/yandex_smart_home
+zaptec:
+- custom-components/zaptec
+zonneplan_one:
+- fsaris/home-assistant-zonneplan-one
