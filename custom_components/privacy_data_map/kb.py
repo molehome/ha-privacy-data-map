@@ -219,8 +219,13 @@ def summarise(
     today: date | None = None,
     live: dict[str, Any] | None = None,
     region: str | None = None,
+    country_set: bool = False,
 ) -> dict[str, Any]:
-    """The subset of an entry the panel shows, for the user's region."""
+    """The subset of an entry the panel shows, for the user's region.
+
+    ``country_set`` says whether Home Assistant has a country at all, so the panel
+    can tell "set your country" apart from "your country isn't covered".
+    """
     today = today or date.today()
     entry, region_info = resolve(entry, region)
     checked = entry.get("last_checked")
@@ -271,6 +276,7 @@ def summarise(
         "gaps": list(entry.get("gaps") or []),
         "region": {
             **region_info,
+            "country_set": country_set,
             "shown_label": ", ".join(
                 REGION_NAMES.get(r, r) for r in region_info["shown"]
             ),

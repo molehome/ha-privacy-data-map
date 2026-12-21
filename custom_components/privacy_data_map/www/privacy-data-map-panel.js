@@ -82,7 +82,9 @@ function regionNote(kb) {
   if (r.covered) return `Policy for ${r.shown_label}`;
   const why = r.user_region
     ? "The knowledge base doesn't have this vendor's policy for your region yet"
-    : "Set your country in Settings → System → General to see your region's policy";
+    : r.country_set
+      ? "The knowledge base holds regional policies for the EU/EEA, the UK, the US, Canada and Australia, not yet for your country"
+      : "Set your country in Settings → System → General to see your region's policy";
   return `${why}. Showing the policy for ${r.shown_label}.`;
 }
 

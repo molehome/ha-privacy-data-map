@@ -239,3 +239,16 @@ def test_regional_block_inherits_from_a_worldwide_main_block() -> None:
     us = kb.summarise(entry, region="US")
     assert us["transfers"]["statement"] == "UK transfers"
     assert us["controllers"][0]["name"] == "X Inc"
+
+
+def test_summary_says_whether_a_country_is_set() -> None:
+    entry = {
+        "domain": "x",
+        "scope": ["US"],
+        "policies": [{"url": "https://example.com/p"}],
+    }
+    outside = kb.summarise(entry, region=kb.region_for_country("JP"), country_set=True)
+    assert outside["region"]["covered"] is False
+    assert outside["region"]["country_set"] is True
+    unset = kb.summarise(entry, region=None)
+    assert unset["region"]["country_set"] is False

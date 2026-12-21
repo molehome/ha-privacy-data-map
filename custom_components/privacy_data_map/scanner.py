@@ -254,6 +254,7 @@ async def async_scan(
                     entry_kb,
                     live=live,
                     region=kb_module.region_for_country(hass.config.country),
+                    country_set=bool(hass.config.country),
                 )
                 if entry_kb
                 else None,
