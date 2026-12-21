@@ -5,9 +5,9 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 124 |
+| Already in the knowledge base | 133 |
 | **Needs you** (approval, sign-in, or no findable policy) | 10 |
-| Cloud, still to write | 57 |
+| Cloud, still to write | 48 |
 | Custom, connection type not declared or not found | 17 |
 | Local or internal: no entry needed (shown from the manifest) | 277 |
 | No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 15 |
@@ -38,20 +38,16 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 193 | Daikin Onecta | `daikin_onecta` | custom | 8,576 |
 | 236 | Blitzortung | `blitzortung` | custom | 6,545 |
 | 242 | Garmin Connect | `garmin_connect` | custom | 6,199 |
-| 250 | SamsungTV Smart | `samsungtv_smart` | custom | 5,837 |
 | 258 | OpenPlantbook | `openplantbook` | custom | 5,413 |
 | 275 | Landroid Cloud | `landroid_cloud` | custom | 4,829 |
 | 286 | myVAILLANT | `mypyllant` | custom | 4,578 |
-| 288 | Ecoflow-Cloud | `ecoflow_cloud` | custom | 4,569 |
 | 293 | EPEX Spot | `epex_spot` | custom | 4,311 |
 | 299 | hOn | `hon` | custom | 4,252 |
-| 301 | Easee EV charger | `easee` | custom | 4,206 |
 | 302 | ConnectLife | `connectlife` | custom | 4,199 |
 | 310 | Bureau of Meteorology | `bureau_of_meteorology` | custom | 4,098 |
 | 314 | Panasonic Comfort Cloud | `panasonic_cc` | custom | 4,047 |
 | 343 | Environment Canada | `environment_canada` | built-in | 3,579 |
 | 344 | Gardena Smart System integration | `gardena_smart_system` | custom | 3,571 |
-| 348 | Aurora | `aurora` | built-in | 3,519 |
 | 350 | Duck DNS | `duckdns` | built-in | 3,516 |
 | 360 | MercedesME 2020 | `mbapi2020` | custom | 3,316 |
 | 368 | Dwains Dashboard | `dwains_dashboard` | custom | 3,234 |
@@ -68,18 +64,13 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 405 | Ariston | `ariston` | custom | 2,871 |
 | 406 | EnergyZero | `energyzero` | built-in | 2,864 |
 | 409 | VW Group Connect | `vag_connect` | custom | 2,823 |
-| 420 | Verisure | `verisure` | built-in | 2,663 |
 | 422 | zaptec | `zaptec` | custom | 2,630 |
 | 426 | Husqvarna Automower | `husqvarna_automower` | built-in | 2,576 |
 | 427 | FordPass | `fordpass` | custom | 2,551 |
 | 434 | Helios Forecast | `helios_forecast` | custom | 2,484 |
 | 438 | Afvalwijzer | `afvalwijzer` | custom | 2,453 |
-| 439 | Arlo Camera Support | `aarlo` | custom | 2,430 |
 | 444 | Zonneplan ONE | `zonneplan_one` | custom | 2,403 |
 | 446 | Stellantis Vehicles | `stellantis_vehicles` | custom | 2,395 |
-| 447 | Honeywell Total Connect Comfort (Europe) | `evohome` | built-in | 2,372 |
-| 449 | Eufy Robovac MQTT | `robovac_mqtt` | custom | 2,320 |
-| 450 | Sure Petcare | `surepetcare` | built-in | 2,289 |
 | 455 | SleepIQ | `sleepiq` | built-in | 2,229 |
 | 458 | KNMI | `knmi` | custom | 2,191 |
 | 467 | Rheem EcoNet Products | `econet` | built-in | 2,145 |

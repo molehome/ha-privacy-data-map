@@ -1,0 +1,36 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: easee
+name: Easee (custom)
+vendor: Easee
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Easee Privacy Notice
+  url: https://easee.com/en/privacy/
+  version: Not dated
+controllers:
+- name: Easee Energy Services AS
+  country: 'NO'
+  role: controller
+  source: https://easee.com/en/privacy/
+categories:
+- energy
+- location
+stated_data:
+  statement: Personal data Easee collects as controller when you use its chargers, apps and services.
+  source: https://easee.com/en/privacy/
+recipients:
+  statement: Processors for cloud hosting (AWS Europe, Ireland), payments, customer support, email, marketing and
+    analytics.
+  source: https://easee.com/en/privacy/
+regions:
+  statement: Cloud hosting on AWS Europe (Ireland).
+  source: https://easee.com/en/privacy/
+transfers:
+  statement: Data is processed or stored outside the UK, including in Norway, Ireland and the United States.
+  source: https://easee.com/en/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://easee.com/en/privacy/

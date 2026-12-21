@@ -1,0 +1,37 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: surepetcare
+name: Sure Petcare
+vendor: Sure Petcare (SureFlap)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Sure Petcare privacy policy (UK)
+  url: https://www.surepetcare.com/en-gb/privacy
+  version: Not dated
+controllers:
+- name: SureFlap Limited (Sure Petcare)
+  country: GB
+  role: controller
+  source: https://www.surepetcare.com/en-gb/privacy
+categories:
+- occupancy
+stated_data:
+  statement: Personal data from visiting the website, buying products and using Sure Petcare's services, including
+    technical data such as IP address and login information.
+  source: https://www.surepetcare.com/en-gb/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.surepetcare.com/en-gb/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.surepetcare.com/en-gb/privacy
+transfers:
+  statement: Transfers use Standard Contractual Clauses, a copy of which is available on request.
+  source: https://www.surepetcare.com/en-gb/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.surepetcare.com/en-gb/privacy
+notes:
+- The integration reads pet flap and feeder activity, which shows when your pets, and so often you, come and go.

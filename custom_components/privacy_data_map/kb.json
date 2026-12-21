@@ -1,5 +1,61 @@
 {
  "entries": {
+  "aarlo": {
+   "categories": [
+    "images",
+    "occupancy",
+    "audio"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Arlo",
+     "role": "controller",
+     "source": "https://us.arlo.com/pages/privacy-notice"
+    }
+   ],
+   "domain": "aarlo",
+   "last_checked": "2026-12-21",
+   "name": "Arlo (aarlo, custom)",
+   "policies": [
+    {
+     "title": "Arlo Privacy Notice",
+     "url": "https://us.arlo.com/pages/privacy-notice",
+     "version": "Last updated 2 September 2024"
+    }
+   ],
+   "recipients": {
+    "source": "https://us.arlo.com/pages/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://us.arlo.com/pages/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Account information",
+     "period": "While your account is active, and as needed for the purposes in the notice or by law",
+     "source": "https://us.arlo.com/pages/privacy-notice"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://us.arlo.com/pages/privacy-notice",
+    "statement": "Information from Arlo's website, apps, devices and services, depending on how you use them and what is offered in your region; used to set up devices and provide services, including emergency response."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://us.arlo.com/pages/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://us.arlo.com/pages/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Arlo"
+  },
   "airthings": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -523,6 +579,63 @@
     "statement": "For UK and EU users, August says it uses a variety of legal mechanisms; none is named."
    },
    "vendor": "August (Master Lock)"
+  },
+  "aurora": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "National Weather Service, NOAA",
+     "role": "US government agency",
+     "source": "https://www.weather.gov/privacy"
+    }
+   ],
+   "domain": "aurora",
+   "last_checked": "2026-12-21",
+   "name": "Aurora (NOAA)",
+   "notes": [
+    "This integration requests the aurora forecast from NOAA's Space Weather Prediction Center for your home's coordinates."
+   ],
+   "policies": [
+    {
+     "title": "National Weather Service privacy policy",
+     "url": "https://www.weather.gov/privacy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.weather.gov/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.weather.gov/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Automatically collected data",
+     "period": "Only as long as required by law or programme need, under the National Archives General Records Schedule 20",
+     "source": "https://www.weather.gov/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.weather.gov/privacy",
+    "statement": "Automatically collected technical information such as the type of browser and operating system; information you send by email is used only to respond."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.weather.gov/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.weather.gov/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "US National Weather Service (NOAA)"
   },
   "bavariandata": {
    "categories": [
@@ -1442,6 +1555,54 @@
    },
    "vendor": "Deutscher Wetterdienst"
   },
+  "easee": {
+   "categories": [
+    "energy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NO",
+     "name": "Easee Energy Services AS",
+     "role": "controller",
+     "source": "https://easee.com/en/privacy/"
+    }
+   ],
+   "domain": "easee",
+   "last_checked": "2026-12-21",
+   "name": "Easee (custom)",
+   "policies": [
+    {
+     "title": "Easee Privacy Notice",
+     "url": "https://easee.com/en/privacy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://easee.com/en/privacy/",
+    "statement": "Processors for cloud hosting (AWS Europe, Ireland), payments, customer support, email, marketing and analytics."
+   },
+   "regions": {
+    "source": "https://easee.com/en/privacy/",
+    "statement": "Cloud hosting on AWS Europe (Ireland)."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://easee.com/en/privacy/",
+    "statement": "Personal data Easee collects as controller when you use its chargers, apps and services."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://easee.com/en/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://easee.com/en/privacy/",
+    "statement": "Data is processed or stored outside the UK, including in Norway, Ireland and the United States."
+   },
+   "vendor": "Easee"
+  },
   "ecobee": {
    "categories": [
     "occupancy",
@@ -1495,6 +1656,53 @@
     "statement": "Safeguards where required by law."
    },
    "vendor": "ecobee (Generac)"
+  },
+  "ecoflow_cloud": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "EcoFlow Inc. and affiliated companies",
+     "role": "controller",
+     "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html"
+    }
+   ],
+   "domain": "ecoflow_cloud",
+   "last_checked": "2026-12-21",
+   "name": "EcoFlow Cloud (custom)",
+   "policies": [
+    {
+     "title": "EcoFlow Privacy Policy",
+     "url": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
+     "version": "16 October 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
+    "statement": "Device operating-environment and usage data from EcoFlow's apps and devices; photos stay on the device unless you separately consent."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
+    "statement": "Transfers rely on standard contractual clauses (model clauses)."
+   },
+   "vendor": "EcoFlow"
   },
   "edge_tts": {
    "categories": [
@@ -1660,6 +1868,64 @@
     }
    ],
    "vendor": "Anker (eufy)"
+  },
+  "evohome": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Resideo Technologies, Inc.",
+     "role": "controller",
+     "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/"
+    }
+   ],
+   "domain": "evohome",
+   "last_checked": "2026-12-21",
+   "name": "Honeywell evohome",
+   "notes": [
+    "This integration reads and controls your evohome heating zones through Resideo's Total Connect Comfort cloud."
+   ],
+   "policies": [
+    {
+     "title": "Resideo Privacy Statement",
+     "url": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
+    "statement": "Web analytics providers including Google Analytics, Adobe Analytics, Facebook Pixels, Sitecore Analytics and Coveo, plus group companies, suppliers, distributors and partners."
+   },
+   "regions": {
+    "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "Varies by purpose",
+     "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
+    "statement": "Personal information Resideo collects through its sites, products and services."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
+    "statement": "Personal information may be collected in, transferred to and accessed by Resideo's group companies, suppliers, distributors and partners outside your country."
+   },
+   "vendor": "Resideo"
   },
   "ezviz": {
    "categories": [
@@ -5252,6 +5518,137 @@
    },
    "vendor": "Roborock"
   },
+  "robovac_mqtt": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Anker Innovations (controller depends on your region)",
+     "role": "controller",
+     "source": "https://www.eufy.com/policies/privacy-policy"
+    }
+   ],
+   "domain": "robovac_mqtt",
+   "last_checked": "2026-12-21",
+   "name": "Eufy RoboVac MQTT (custom)",
+   "notes": [
+    "This custom integration controls eufy robot vacuums through eufy's cloud MQTT service with your eufy account."
+   ],
+   "policies": [
+    {
+     "title": "Anker Privacy Notice (all Anker brands, including eufy and Anker SOLIX)",
+     "url": "https://www.eufy.com/policies/privacy-policy",
+     "version": "Last updated 15 November 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.eufy.com/policies/privacy-policy",
+    "statement": "Third-party contractors and service providers, such as email and marketing providers, under confidentiality terms."
+   },
+   "regions": {
+    "source": "https://www.eufy.com/policies/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.eufy.com/policies/privacy-policy",
+    "statement": "Device data for cloud features, for example event recordings and images for cloud backup and thumbnails briefly stored for push notifications; retention per feature is set out in the notice's Annex 1."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.eufy.com/policies/privacy-policy",
+    "statement": "Anker says your personal data is not used to train AI models; any such use would need your separate explicit consent."
+   },
+   "transfers": {
+    "source": "https://www.eufy.com/policies/privacy-policy",
+    "statement": "Transfers go to countries with an adequacy decision or rely on other safeguards in the notice."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.eufy.com/policies/privacy-policy",
+     "statement": "Anker says personal data is not sold or used for advertising."
+    }
+   ],
+   "vendor": "Anker (eufy)"
+  },
+  "samsungtv_smart": {
+   "categories": [
+    "media"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "KR",
+     "name": "Samsung Electronics Co., Ltd. (Suwon, South Korea)",
+     "role": "controller",
+     "source": "https://www.samsung.com/uk/info/privacy/"
+    },
+    {
+     "country": "GB",
+     "name": "Samsung Electronics (UK) Limited",
+     "role": "local subsidiary; Samsung subsidiaries act as controller for customer service and some marketing",
+     "source": "https://www.samsung.com/uk/info/privacy/"
+    }
+   ],
+   "domain": "samsungtv_smart",
+   "last_checked": "2026-12-21",
+   "name": "SamsungTV Smart (custom)",
+   "notes": [
+    "This custom integration controls Samsung TVs locally and, optionally, through your SmartThings account.",
+    "SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific section. US users get a separate SmartThings notice."
+   ],
+   "policies": [
+    {
+     "title": "Samsung UK Privacy Policy (linked as the \"SmartThings UK Privacy Policy\")",
+     "url": "https://www.samsung.com/uk/info/privacy/",
+     "version": "Effective 30 September 2026"
+    },
+    {
+     "title": "SmartThings privacy (UK support article)",
+     "url": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
+     "version": "Article updated 10 November 2020"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Samsung affiliates, companies providing services on Samsung's behalf, trusted partner companies, and third-party analytics (Google Analytics, Firebase Analytics, Adobe Analytics)."
+   },
+   "regions": {
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Processed within and outside your country of residence; data will be transferred to the Republic of Korea."
+   },
+   "retention": [
+    {
+     "data": "General",
+     "period": "At least as long as used to provide the service, as required by law or contract, or as long as necessary for the purpose (or longer for statistics, with safeguards)",
+     "source": "https://www.samsung.com/uk/info/privacy/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Device information including connected devices (model, manufacturer, software), unique identifiers such as IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices and services."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Data may go to the EEA, Korea, the US, the UK, Switzerland, Singapore, Vietnam, India, Canada, Mexico, the Philippines, Japan and Egypt, among others; Samsung relies on adequacy (including for Korea) and standard contractual clauses."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.samsung.com/uk/info/privacy/",
+     "statement": "You can ask Samsung to restrict processing, sharing or transfer, object to legitimate-interest processing and profiling, and request data portability."
+    }
+   ],
+   "vendor": "Samsung"
+  },
   "sense": {
    "categories": [
     "energy",
@@ -5840,6 +6237,56 @@
     "statement": "As a US company with a worldwide service, Valve may transfer data outside the EEA, UK or Switzerland, with additional safeguards."
    },
    "vendor": "Valve"
+  },
+  "surepetcare": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "SureFlap Limited (Sure Petcare)",
+     "role": "controller",
+     "source": "https://www.surepetcare.com/en-gb/privacy"
+    }
+   ],
+   "domain": "surepetcare",
+   "last_checked": "2026-12-21",
+   "name": "Sure Petcare",
+   "notes": [
+    "The integration reads pet flap and feeder activity, which shows when your pets, and so often you, come and go."
+   ],
+   "policies": [
+    {
+     "title": "Sure Petcare privacy policy (UK)",
+     "url": "https://www.surepetcare.com/en-gb/privacy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.surepetcare.com/en-gb/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.surepetcare.com/en-gb/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.surepetcare.com/en-gb/privacy",
+    "statement": "Personal data from visiting the website, buying products and using Sure Petcare's services, including technical data such as IP address and login information."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.surepetcare.com/en-gb/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.surepetcare.com/en-gb/privacy",
+    "statement": "Transfers use Standard Contractual Clauses, a copy of which is available on request."
+   },
+   "vendor": "Sure Petcare (SureFlap)"
   },
   "switchbot_cloud": {
    "categories": [
@@ -6550,6 +6997,55 @@
     "statement": "May be processed outside the country of collection; non-adequate countries under Standard Contractual Clauses."
    },
    "vendor": "Tuya"
+  },
+  "verisure": {
+   "categories": [
+    "security",
+    "images",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "Verisure Services (UK) Ltd",
+     "role": "controller",
+     "source": "https://www.verisure.co.uk/privacy-notice"
+    }
+   ],
+   "domain": "verisure",
+   "last_checked": "2026-12-21",
+   "name": "Verisure",
+   "policies": [
+    {
+     "title": "Verisure UK privacy notice",
+     "url": "https://www.verisure.co.uk/privacy-notice",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.verisure.co.uk/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.verisure.co.uk/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.verisure.co.uk/privacy-notice",
+    "statement": "Personal data from using Verisure's website, app and products, including identity information and system access data."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.verisure.co.uk/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.verisure.co.uk/privacy-notice",
+    "statement": "Verisure may transfer personal data to other Verisure Group companies under an intra-group agreement."
+   },
+   "vendor": "Verisure"
   },
   "vesync": {
    "categories": [

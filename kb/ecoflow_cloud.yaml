@@ -1,0 +1,35 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ecoflow_cloud
+name: EcoFlow Cloud (custom)
+vendor: EcoFlow
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: EcoFlow Privacy Policy
+  url: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  version: 16 October 2025
+controllers:
+- name: EcoFlow Inc. and affiliated companies
+  country: Not stated
+  role: controller
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+categories:
+- energy
+stated_data:
+  statement: Device operating-environment and usage data from EcoFlow's apps and devices; photos stay on the device
+    unless you separately consent.
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+transfers:
+  statement: Transfers rely on standard contractual clauses (model clauses).
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+training:
+  statement: Not stated in the policy.
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html

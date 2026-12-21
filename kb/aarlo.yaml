@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: aarlo
+name: Arlo (aarlo, custom)
+vendor: Arlo
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Arlo Privacy Notice
+  url: https://us.arlo.com/pages/privacy-notice
+  version: Last updated 2 September 2024
+controllers:
+- name: Arlo
+  country: Not stated
+  role: controller
+  source: https://us.arlo.com/pages/privacy-notice
+categories:
+- images
+- occupancy
+- audio
+stated_data:
+  statement: Information from Arlo's website, apps, devices and services, depending on how you use them and what
+    is offered in your region; used to set up devices and provide services, including emergency response.
+  source: https://us.arlo.com/pages/privacy-notice
+recipients:
+  statement: Not stated in the policy.
+  source: https://us.arlo.com/pages/privacy-notice
+regions:
+  statement: Not stated in the policy.
+  source: https://us.arlo.com/pages/privacy-notice
+transfers:
+  statement: Not stated in the policy.
+  source: https://us.arlo.com/pages/privacy-notice
+training:
+  statement: Not stated in the policy.
+  source: https://us.arlo.com/pages/privacy-notice
+retention:
+- data: Account information
+  period: While your account is active, and as needed for the purposes in the notice or by law
+  source: https://us.arlo.com/pages/privacy-notice

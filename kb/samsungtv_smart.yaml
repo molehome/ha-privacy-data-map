@@ -1,0 +1,60 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: samsungtv_smart
+name: SamsungTV Smart (custom)
+vendor: Samsung
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Samsung UK Privacy Policy (linked as the "SmartThings UK Privacy Policy")
+  url: https://www.samsung.com/uk/info/privacy/
+  version: Effective 30 September 2026
+- title: SmartThings privacy (UK support article)
+  url: https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation
+  version: Article updated 10 November 2020
+controllers:
+- name: Samsung Electronics Co., Ltd. (Suwon, South Korea)
+  country: KR
+  role: controller
+  source: https://www.samsung.com/uk/info/privacy/
+- name: Samsung Electronics (UK) Limited
+  country: GB
+  role: local subsidiary; Samsung subsidiaries act as controller for customer service and some marketing
+  source: https://www.samsung.com/uk/info/privacy/
+categories:
+- media
+stated_data:
+  statement: Device information including connected devices (model, manufacturer, software), unique identifiers
+    such as IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices
+    and services.
+  source: https://www.samsung.com/uk/info/privacy/
+recipients:
+  statement: Samsung affiliates, companies providing services on Samsung's behalf, trusted partner companies, and
+    third-party analytics (Google Analytics, Firebase Analytics, Adobe Analytics).
+  source: https://www.samsung.com/uk/info/privacy/
+regions:
+  statement: Processed within and outside your country of residence; data will be transferred to the Republic of
+    Korea.
+  source: https://www.samsung.com/uk/info/privacy/
+transfers:
+  statement: Data may go to the EEA, Korea, the US, the UK, Switzerland, Singapore, Vietnam, India, Canada, Mexico,
+    the Philippines, Japan and Egypt, among others; Samsung relies on adequacy (including for Korea) and standard
+    contractual clauses.
+  source: https://www.samsung.com/uk/info/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://www.samsung.com/uk/info/privacy/
+retention:
+- data: General
+  period: At least as long as used to provide the service, as required by law or contract, or as long as necessary
+    for the purpose (or longer for statistics, with safeguards)
+  source: https://www.samsung.com/uk/info/privacy/
+user_controls:
+- statement: You can ask Samsung to restrict processing, sharing or transfer, object to legitimate-interest processing
+    and profiling, and request data portability.
+  source: https://www.samsung.com/uk/info/privacy/
+notes:
+- This custom integration controls Samsung TVs locally and, optionally, through your SmartThings account.
+- SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific
+  section. US users get a separate SmartThings notice.

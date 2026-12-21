@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: robovac_mqtt
+name: Eufy RoboVac MQTT (custom)
+vendor: Anker (eufy)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Anker Privacy Notice (all Anker brands, including eufy and Anker SOLIX)
+  url: https://www.eufy.com/policies/privacy-policy
+  version: Last updated 15 November 2026
+controllers:
+- name: Anker Innovations (controller depends on your region)
+  country: Not stated
+  role: controller
+  source: https://www.eufy.com/policies/privacy-policy
+categories:
+- occupancy
+stated_data:
+  statement: Device data for cloud features, for example event recordings and images for cloud backup and thumbnails
+    briefly stored for push notifications; retention per feature is set out in the notice's Annex 1.
+  source: https://www.eufy.com/policies/privacy-policy
+recipients:
+  statement: Third-party contractors and service providers, such as email and marketing providers, under confidentiality
+    terms.
+  source: https://www.eufy.com/policies/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.eufy.com/policies/privacy-policy
+transfers:
+  statement: Transfers go to countries with an adequacy decision or rely on other safeguards in the notice.
+  source: https://www.eufy.com/policies/privacy-policy
+training:
+  statement: Anker says your personal data is not used to train AI models; any such use would need your separate
+    explicit consent.
+  source: https://www.eufy.com/policies/privacy-policy
+user_controls:
+- statement: Anker says personal data is not sold or used for advertising.
+  source: https://www.eufy.com/policies/privacy-policy
+notes:
+- This custom integration controls eufy robot vacuums through eufy's cloud MQTT service with your eufy account.
