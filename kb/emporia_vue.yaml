@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: emporia_vue
+name: Emporia Vue
+vendor: Emporia
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Emporia Privacy Policy
+  url: https://emporiaenergy.com/privacy-policy/
+  version: Last updated and effective 2 December 2026
+controllers:
+- name: Emporia Corp
+  country: US
+  role: controller
+  source: https://emporiaenergy.com/privacy-policy/
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Identity data, device data and power data (electricity storage, generation, use, metering and consumption)
+    from the products you install.
+  source: https://emporiaenergy.com/privacy-policy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://emporiaenergy.com/privacy-policy/
+regions:
+  statement: Not stated in the policy.
+  source: https://emporiaenergy.com/privacy-policy/
+transfers:
+  statement: Data is processed in the United States and in countries where Emporia's subprocessors are; transfers
+    out of the EEA, Switzerland or UK use appropriate safeguards.
+  source: https://emporiaenergy.com/privacy-policy/
+training:
+  statement: Not stated in the policy.
+  source: https://emporiaenergy.com/privacy-policy/
+notes:
+- The integration reads your Vue energy monitor's data from Emporia's cloud.

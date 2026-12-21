@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: panasonic_cc
+name: Panasonic Comfort Cloud
+vendor: Panasonic
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Panasonic Privacy Notice (Comfort Cloud)
+  url: https://accsmart.panasonic.com/Privacy/privacy.html
+  version: Last updated 19 October 2026
+controllers:
+- name: Panasonic HVAC & CC Co., Ltd.
+  country: JP
+  role: controller
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: Profile and usage data such as when and for how long you use the app or services, and login data.
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+transfers:
+  statement: Transfers outside the EEA go only to countries with an adequacy decision or under appropriate safeguards;
+    similar rules apply to Serbia, Switzerland, Turkey and the UK.
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+training:
+  statement: Not stated in the policy.
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+retention:
+- data: Personal data
+  period: Only as long as needed for its purposes, legal obligations and legal claims
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+user_controls:
+- statement: Panasonic says it has not sold and will not sell CCPA personal data.
+  source: https://accsmart.panasonic.com/Privacy/privacy.html

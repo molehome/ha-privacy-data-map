@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: mypyllant
+name: myPyllant
+vendor: Vaillant
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: My Vaillant app privacy notice (UK)
+  url: https://my-vaillant.web.app/vaillant-pp.html
+  version: Not dated
+controllers:
+- name: Vaillant Group UK Limited
+  country: GB
+  role: controller
+  source: https://my-vaillant.web.app/vaillant-pp.html
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Appliance and home conditions such as current temperatures and event settings, and energy consumption
+    and savings.
+  source: https://my-vaillant.web.app/vaillant-pp.html
+recipients:
+  statement: Some processing is carried out for Vaillant UK by its head office, Vaillant GmbH in Germany.
+  source: https://my-vaillant.web.app/vaillant-pp.html
+regions:
+  statement: Not stated in the policy.
+  source: https://my-vaillant.web.app/vaillant-pp.html
+transfers:
+  statement: Transfers outside the UK to a country without a UK adequacy decision use agreed safeguards.
+  source: https://my-vaillant.web.app/vaillant-pp.html
+training:
+  statement: Not stated in the policy.
+  source: https://my-vaillant.web.app/vaillant-pp.html
+retention:
+- data: Personal data in the app
+  period: Until you delete your account in the app
+  source: https://my-vaillant.web.app/vaillant-pp.html
+notes:
+- This is the UK notice; other countries' myVAILLANT apps name their local Vaillant company.

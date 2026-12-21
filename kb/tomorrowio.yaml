@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: tomorrowio
+name: Tomorrow.io
+vendor: Tomorrow.io
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Weather by Tomorrow Consumer Mobile App Privacy Policy
+  url: https://www.tomorrow.io/legal/app-privacy-policy/
+  version: Last updated 30 March 2021
+controllers:
+- name: The Tomorrow Companies Inc.
+  country: US
+  role: controller
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+categories:
+- location
+stated_data:
+  statement: Device information that may include geolocation, IP address and unique identifiers.
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+transfers:
+  statement: Personal information may be transferred outside the EU, to Israel and the USA, for storage and service
+    management.
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+training:
+  statement: Not stated in the policy.
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+user_controls:
+- statement: Tomorrow.io says it does not rent, sell or share personal information except as the policy describes.
+  source: https://www.tomorrow.io/legal/app-privacy-policy/
+notes:
+- The integration sends your configured location to Tomorrow.io's weather API using your API key; this is the company's
+  consumer app policy, the closest published one.
+gaps:
+- Tomorrow.io publishes no separate privacy policy for its weather API.

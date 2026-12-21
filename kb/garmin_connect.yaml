@@ -1,0 +1,45 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: garmin_connect
+name: Garmin Connect
+vendor: Garmin
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Garmin Connect Privacy Policy
+  url: https://www.garmin.com/en-GB/privacy/connect/policy/
+  version: Last updated 9 January 2026
+controllers:
+- name: Garmin Würzburg GmbH (EEA, UK and Switzerland)
+  country: DE
+  role: controller
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+categories:
+- health
+- location
+stated_data:
+  statement: Activities and health data you upload, such as steps, distance, pace, calories, heart rate, sleep,
+    location, menstrual cycle information and hydration.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+regions:
+  statement: Account data is stored on servers in the U.S., U.K. and/or Australia (mainland China has its own arrangement).
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+training:
+  statement: Not stated in the policy.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+retention:
+- data: Personal data
+  period: As long as your Garmin account is active, or as law requires
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+user_controls:
+- statement: Activity data is set to Private by default.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+notes:
+- The integration reads your Garmin Connect health and activity data into Home Assistant.

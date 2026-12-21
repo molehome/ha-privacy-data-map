@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: navimow
+name: Navimow
+vendor: Segway Navimow
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Navimow Privacy Notice
+  url: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  version: Last updated 8 May 2025
+controllers:
+- name: Navimow B.V., Navimow Inc. and affiliated companies
+  country: NL
+  role: controller
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+categories:
+- location
+stated_data:
+  statement: The mower's operational and technical status, and location data (such as GNSS, IP address and country
+    code) from your phone if you enable it; the robots use location for anti-theft, virtual boundaries and navigation.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+regions:
+  statement: Not stated in the policy.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+transfers:
+  statement: Transfers outside your jurisdiction, to affiliates or service providers, follow applicable laws.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+training:
+  statement: Not stated in the policy.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+retention:
+- data: Personal information
+  period: As long as needed for the notice's purposes and to comply with law
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy

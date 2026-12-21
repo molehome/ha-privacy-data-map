@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: hubspace
+name: Hubspace
+vendor: Hubspace (The Home Depot)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: The Home Depot Privacy and Security Statement (linked from the Hubspace app)
+  url: https://www.homedepot.com/privacy/privacy-and-security-statement
+  version: Not dated
+controllers:
+- name: The Home Depot, Inc. and its subsidiaries
+  country: US
+  role: controller
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+categories:
+- occupancy
+stated_data:
+  statement: Information about the devices you use for its digital services, including applications for connected
+    devices.
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+regions:
+  statement: Not stated in the policy.
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+training:
+  statement: Not stated in the policy.
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+retention:
+- data: Personal information
+  period: As long as reasonably necessary for the purposes it was collected for
+  source: https://www.homedepot.com/privacy/privacy-and-security-statement
+notes:
+- The Hubspace app is published by Afero, Inc. and its App Store listing links to this Home Depot statement.

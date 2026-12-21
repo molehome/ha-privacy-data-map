@@ -1,0 +1,47 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: landroid_cloud
+name: Landroid Cloud
+vendor: Worx (Positec)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Landroid Privacy Notice Supplement (Positec)
+  url: https://id.worx.com/documents/en/privacy-notice
+  version: Not dated
+controllers:
+- name: Positec
+  country: CN
+  role: controller
+  source: https://id.worx.com/documents/en/privacy-notice
+categories:
+- location
+- images
+stated_data:
+  statement: Information gathered by the Landroid mower, including GPS data and, on models that capture them, images
+    of your garden and surroundings.
+  source: https://id.worx.com/documents/en/privacy-notice
+recipients:
+  statement: Not stated in the policy.
+  source: https://id.worx.com/documents/en/privacy-notice
+regions:
+  statement: Images go first to Positec's servers in Europe (AWS) and are then uploaded to Positec's own servers
+    in China.
+  source: https://id.worx.com/documents/en/privacy-notice
+transfers:
+  statement: Data may be transferred outside the EEA, under standard contractual clauses with Positec's Chinese
+    and US affiliates.
+  source: https://id.worx.com/documents/en/privacy-notice
+training:
+  statement: Not stated in the policy.
+  source: https://id.worx.com/documents/en/privacy-notice
+retention:
+- data: Collected information
+  period: Until no longer useful for assessing and improving the mower, then deleted
+  source: https://id.worx.com/documents/en/privacy-notice
+- data: Personal information in images (faces, number plates, house numbers)
+  period: Blurred before upload; not retained
+  source: https://id.worx.com/documents/en/privacy-notice
+notes:
+- This supplement is read together with Positec's general privacy policy.

@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: knmi
+name: KNMI
+vendor: KNMI (Royal Netherlands Meteorological Institute)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: KNMI privacyverklaring
+  url: https://www.knmi.nl/privacy
+  version: Not dated
+controllers:
+- name: Koninklijk Nederlands Meteorologisch Instituut (KNMI)
+  country: NL
+  role: controller
+  source: https://www.knmi.nl/privacy
+categories: []
+stated_data:
+  statement: KNMI uses personal data only for the purpose you gave it for, such as a contact form.
+  source: https://www.knmi.nl/privacy
+recipients:
+  statement: KNMI does not share your data with third parties, except where needed to meet a legal obligation.
+  source: https://www.knmi.nl/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.knmi.nl/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.knmi.nl/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.knmi.nl/privacy
+retention:
+- data: Personal data
+  period: Deleted when no longer needed
+  source: https://www.knmi.nl/privacy
+- data: Recorded calls to the weather room
+  period: 100 days
+  source: https://www.knmi.nl/privacy
+notes:
+- The integration fetches public weather data for your configured location; KNMI's statement covers its website
+  and app rather than its open-data API.

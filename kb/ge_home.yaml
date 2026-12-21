@@ -1,0 +1,43 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ge_home
+name: GE Home (SmartHQ)
+vendor: GE Appliances (Haier)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SmartHQ Privacy Statement (GE Appliances, outside the EU)
+  url: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  version: Effective April 2026
+controllers:
+- name: GE Appliances, a Haier company (Louisville, Kentucky)
+  country: US
+  role: controller
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+categories:
+- occupancy
+- location
+stated_data:
+  statement: Real-time appliance usage, such as how often an appliance is turned on or off, the cycles and modes
+    used, and its installation date, plus location and communication information.
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+regions:
+  statement: Not stated in the policy.
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+transfers:
+  statement: Access to consumers' personal data from countries of concern defined by the U.S. Department of Justice,
+    including China, is prohibited.
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+training:
+  statement: Not stated in the policy.
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+user_controls:
+- statement: GE Appliances may sell product-registration details to extended-service-contract providers; you can
+    opt out with its Do Not Sell or Share link.
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+notes:
+- Fisher & Paykel and Haier customers in the UK and EU have their own SmartHQ statements.

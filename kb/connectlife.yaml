@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: connectlife
+name: ConnectLife
+vendor: ConnectLife (Hisense Group)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: ConnectLife Privacy Policy (v10.0)
+  url: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  version: Version 10.0
+controllers:
+- name: ConnectLife, data technologies, LLC, Velenje
+  country: SI
+  role: controller
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+categories:
+- occupancy
+stated_data:
+  statement: Data from the ConnectLife app, platform and connected appliances, including appliance data such as
+    brand, model and serial number.
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+recipients:
+  statement: Not stated in the policy.
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+regions:
+  statement: Not stated in the policy.
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+transfers:
+  statement: Not stated in the policy.
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+training:
+  statement: Not stated in the policy.
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+retention:
+- data: Personal data
+  period: Set by legal and contractual requirements and what the service needs to work securely
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+notes:
+- The same account may be used for services run by other Hisense Group companies in some markets.

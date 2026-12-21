@@ -1,0 +1,36 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: bureau_of_meteorology
+name: Bureau of Meteorology
+vendor: Bureau of Meteorology (Australia)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Bureau of Meteorology privacy notice and policy
+  url: https://www.bom.gov.au/privacy
+  version: Collection notice updated 19 October 2020
+controllers:
+- name: Bureau of Meteorology
+  country: AU
+  role: controller
+  source: https://www.bom.gov.au/privacy
+categories: []
+stated_data:
+  statement: Information the bureau may collect when you use its website, handled under the Privacy Act 1988 (Commonwealth).
+  source: https://www.bom.gov.au/privacy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.bom.gov.au/privacy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.bom.gov.au/privacy
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.bom.gov.au/privacy
+training:
+  statement: Not stated in the policy.
+  source: https://www.bom.gov.au/privacy
+notes:
+- The integration fetches public forecasts and observations for your configured location; the bureau's notice covers
+  its website.

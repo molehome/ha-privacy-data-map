@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: hon
+name: hOn
+vendor: Haier Europe (Candy, Hoover, Haier)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: hOn User Privacy Policy (Haier Europe)
+  url: https://go.he.services/privacy/V3/en_GB/privacy.html
+  version: Not dated
+controllers:
+- name: Candy Hoover Group S.r.l. (Haier Europe)
+  country: IT
+  role: controller
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+categories:
+- occupancy
+- audio
+stated_data:
+  statement: Data on the operation and status of connected appliances (for example on/off and errors), sent to Haier
+    Europe's server periodically.
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+recipients:
+  statement: Data processors in third countries outside the EU (United States, Canada, Serbia, Albania and the United
+    Kingdom), and other Haier Europe group companies.
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+transfers:
+  statement: Not stated in the policy.
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+training:
+  statement: Not stated in the policy.
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+retention:
+- data: Voice command files a product couldn't recognise
+  period: Up to 3 months for maintenance and troubleshooting, then erased
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html

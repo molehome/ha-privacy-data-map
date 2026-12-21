@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: duckdns
+name: Duck DNS
+vendor: Duck DNS
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Duck DNS FAQs (data questions)
+  url: https://www.duckdns.org/faqs.jsp
+  version: Not dated
+controllers:
+- name: Duck DNS
+  country: US
+  role: controller
+  source: https://www.duckdns.org/faqs.jsp
+categories: []
+stated_data:
+  statement: Besides service logs, Duck DNS stores your email address, IP address, token, domains and the IP addresses
+    your domains point to.
+  source: https://www.duckdns.org/faqs.jsp
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.duckdns.org/faqs.jsp
+regions:
+  statement: The service is hosted on AWS.
+  source: https://www.duckdns.org/faqs.jsp
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.duckdns.org/faqs.jsp
+training:
+  statement: Not stated in the policy.
+  source: https://www.duckdns.org/faqs.jsp
+user_controls:
+- statement: Duck DNS says your data goes into a private database and will never be sold.
+  source: https://www.duckdns.org/faqs.jsp
+notes:
+- The integration sends your token and domain to Duck DNS so it can update the domain's IP address; Duck DNS sees
+  your home IP address.
+gaps:
+- Duck DNS publishes FAQs rather than a full privacy policy; retention and controller details aren't stated.

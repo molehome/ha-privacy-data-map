@@ -983,6 +983,54 @@
    ],
    "vendor": "Buienradar (DPG Media)"
   },
+  "bureau_of_meteorology": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "AU",
+     "name": "Bureau of Meteorology",
+     "role": "controller",
+     "source": "https://www.bom.gov.au/privacy"
+    }
+   ],
+   "domain": "bureau_of_meteorology",
+   "last_checked": "2026-12-21",
+   "name": "Bureau of Meteorology",
+   "notes": [
+    "The integration fetches public forecasts and observations for your configured location; the bureau's notice covers its website."
+   ],
+   "policies": [
+    {
+     "title": "Bureau of Meteorology privacy notice and policy",
+     "url": "https://www.bom.gov.au/privacy",
+     "version": "Collection notice updated 19 October 2020"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.bom.gov.au/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.bom.gov.au/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.bom.gov.au/privacy",
+    "statement": "Information the bureau may collect when you use its website, handled under the Privacy Act 1988 (Commonwealth)."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.bom.gov.au/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.bom.gov.au/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Bureau of Meteorology (Australia)"
+  },
   "carbon_intensity": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -1201,6 +1249,63 @@
    },
    "vendor": "Electricity Maps"
   },
+  "connectlife": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SI",
+     "name": "ConnectLife, data technologies, LLC, Velenje",
+     "role": "controller",
+     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0"
+    }
+   ],
+   "domain": "connectlife",
+   "last_checked": "2026-12-21",
+   "name": "ConnectLife",
+   "notes": [
+    "The same account may be used for services run by other Hisense Group companies in some markets."
+   ],
+   "policies": [
+    {
+     "title": "ConnectLife Privacy Policy (v10.0)",
+     "url": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
+     "version": "Version 10.0"
+    }
+   ],
+   "recipients": {
+    "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Set by legal and contractual requirements and what the service needs to work securely",
+     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
+    "statement": "Data from the ConnectLife app, platform and connected appliances, including appliance data such as brand, model and serial number."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "ConnectLife (Hisense Group)"
+  },
   "discord": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -1387,6 +1492,63 @@
     }
    ],
    "vendor": "Dreo (Hesung Innovation)"
+  },
+  "duckdns": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Duck DNS",
+     "role": "controller",
+     "source": "https://www.duckdns.org/faqs.jsp"
+    }
+   ],
+   "domain": "duckdns",
+   "gaps": [
+    "Duck DNS publishes FAQs rather than a full privacy policy; retention and controller details aren't stated."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Duck DNS",
+   "notes": [
+    "The integration sends your token and domain to Duck DNS so it can update the domain's IP address; Duck DNS sees your home IP address."
+   ],
+   "policies": [
+    {
+     "title": "Duck DNS FAQs (data questions)",
+     "url": "https://www.duckdns.org/faqs.jsp",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.duckdns.org/faqs.jsp",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.duckdns.org/faqs.jsp",
+    "statement": "The service is hosted on AWS."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.duckdns.org/faqs.jsp",
+    "statement": "Besides service logs, Duck DNS stores your email address, IP address, token, domains and the IP addresses your domains point to."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.duckdns.org/faqs.jsp",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.duckdns.org/faqs.jsp",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.duckdns.org/faqs.jsp",
+     "statement": "Duck DNS says your data goes into a private database and will never be sold."
+    }
+   ],
+   "vendor": "Duck DNS"
   },
   "dwd": {
    "categories": [
@@ -1871,6 +2033,57 @@
    ],
    "vendor": "ElevenLabs"
   },
+  "emporia_vue": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Emporia Corp",
+     "role": "controller",
+     "source": "https://emporiaenergy.com/privacy-policy/"
+    }
+   ],
+   "domain": "emporia_vue",
+   "last_checked": "2026-12-21",
+   "name": "Emporia Vue",
+   "notes": [
+    "The integration reads your Vue energy monitor's data from Emporia's cloud."
+   ],
+   "policies": [
+    {
+     "title": "Emporia Privacy Policy",
+     "url": "https://emporiaenergy.com/privacy-policy/",
+     "version": "Last updated and effective 2 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://emporiaenergy.com/privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://emporiaenergy.com/privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://emporiaenergy.com/privacy-policy/",
+    "statement": "Identity data, device data and power data (electricity storage, generation, use, metering and consumption) from the products you install."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://emporiaenergy.com/privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://emporiaenergy.com/privacy-policy/",
+    "statement": "Data is processed in the United States and in countries where Emporia's subprocessors are; transfers out of the EEA, Switzerland or UK use appropriate safeguards."
+   },
+   "vendor": "Emporia"
+  },
   "eufy_security": {
    "categories": [
     "images",
@@ -2221,6 +2434,186 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Forecast.Solar (Knut Kohl Consulting)"
+  },
+  "gardena_smart_system": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "GARDENA GmbH, Ulm",
+     "role": "controller",
+     "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY"
+    }
+   ],
+   "domain": "gardena_smart_system",
+   "last_checked": "2026-12-21",
+   "name": "Gardena Smart System",
+   "policies": [
+    {
+     "title": "GARDENA smart system Privacy Notice",
+     "url": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
+    "statement": "Mapbox, Inc. displays map data for LONA Intelligence and stores your IP address for 30 days."
+   },
+   "regions": {
+    "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as GARDENA needs it for the stated purposes, never longer than the law allows",
+     "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY"
+    },
+    {
+     "data": "IP address at Mapbox",
+     "period": "30 days",
+     "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
+    "statement": "Data in connection with the GARDENA smart system; some services need your location, for example to show local weather."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
+    "statement": "Transfers to the USA rely on standard contractual clauses."
+   },
+   "vendor": "GARDENA (Husqvarna Group)"
+  },
+  "garmin_connect": {
+   "categories": [
+    "health",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Garmin Würzburg GmbH (EEA, UK and Switzerland)",
+     "role": "controller",
+     "source": "https://www.garmin.com/en-GB/privacy/connect/policy/"
+    }
+   ],
+   "domain": "garmin_connect",
+   "last_checked": "2026-12-21",
+   "name": "Garmin Connect",
+   "notes": [
+    "The integration reads your Garmin Connect health and activity data into Home Assistant."
+   ],
+   "policies": [
+    {
+     "title": "Garmin Connect Privacy Policy",
+     "url": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+     "version": "Last updated 9 January 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+    "statement": "Account data is stored on servers in the U.S., U.K. and/or Australia (mainland China has its own arrangement)."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as your Garmin account is active, or as law requires",
+     "source": "https://www.garmin.com/en-GB/privacy/connect/policy/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+    "statement": "Activities and health data you upload, such as steps, distance, pace, calories, heart rate, sleep, location, menstrual cycle information and hydration."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
+     "statement": "Activity data is set to Private by default."
+    }
+   ],
+   "vendor": "Garmin"
+  },
+  "ge_home": {
+   "categories": [
+    "occupancy",
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "GE Appliances, a Haier company (Louisville, Kentucky)",
+     "role": "controller",
+     "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html"
+    }
+   ],
+   "domain": "ge_home",
+   "last_checked": "2026-12-21",
+   "name": "GE Home (SmartHQ)",
+   "notes": [
+    "Fisher & Paykel and Haier customers in the UK and EU have their own SmartHQ statements."
+   ],
+   "policies": [
+    {
+     "title": "SmartHQ Privacy Statement (GE Appliances, outside the EU)",
+     "url": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+     "version": "Effective April 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+    "statement": "Real-time appliance usage, such as how often an appliance is turned on or off, the cycles and modes used, and its installation date, plus location and communication information."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+    "statement": "Access to consumers' personal data from countries of concern defined by the U.S. Department of Justice, including China, is prohibited."
+   },
+   "user_controls": [
+    {
+     "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
+     "statement": "GE Appliances may sell product-registration details to extended-service-contract providers; you can opt out with its Do Not Sell or Share link."
+    }
+   ],
+   "vendor": "GE Appliances (Haier)"
   },
   "github": {
    "categories": [],
@@ -3366,6 +3759,61 @@
    },
    "vendor": "Homematic IP (eQ-3)"
   },
+  "hon": {
+   "categories": [
+    "occupancy",
+    "audio"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "IT",
+     "name": "Candy Hoover Group S.r.l. (Haier Europe)",
+     "role": "controller",
+     "source": "https://go.he.services/privacy/V3/en_GB/privacy.html"
+    }
+   ],
+   "domain": "hon",
+   "last_checked": "2026-12-21",
+   "name": "hOn",
+   "policies": [
+    {
+     "title": "hOn User Privacy Policy (Haier Europe)",
+     "url": "https://go.he.services/privacy/V3/en_GB/privacy.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
+    "statement": "Data processors in third countries outside the EU (United States, Canada, Serbia, Albania and the United Kingdom), and other Haier Europe group companies."
+   },
+   "regions": {
+    "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Voice command files a product couldn't recognise",
+     "period": "Up to 3 months for maintenance and troubleshooting, then erased",
+     "source": "https://go.he.services/privacy/V3/en_GB/privacy.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
+    "statement": "Data on the operation and status of connected appliances (for example on/off and errors), sent to Haier Europe's server periodically."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Haier Europe (Candy, Hoover, Haier)"
+  },
   "honeywell": {
    "categories": [
     "occupancy",
@@ -3420,6 +3868,117 @@
     "statement": "Personal information may be collected in, transferred to and accessed by Resideo's group companies, suppliers, distributors and partners outside your country."
    },
    "vendor": "Resideo"
+  },
+  "hubspace": {
+   "categories": [
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "The Home Depot, Inc. and its subsidiaries",
+     "role": "controller",
+     "source": "https://www.homedepot.com/privacy/privacy-and-security-statement"
+    }
+   ],
+   "domain": "hubspace",
+   "last_checked": "2026-12-21",
+   "name": "Hubspace",
+   "notes": [
+    "The Hubspace app is published by Afero, Inc. and its App Store listing links to this Home Depot statement."
+   ],
+   "policies": [
+    {
+     "title": "The Home Depot Privacy and Security Statement (linked from the Hubspace app)",
+     "url": "https://www.homedepot.com/privacy/privacy-and-security-statement",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "As long as reasonably necessary for the purposes it was collected for",
+     "source": "https://www.homedepot.com/privacy/privacy-and-security-statement"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
+    "statement": "Information about the devices you use for its digital services, including applications for connected devices."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Hubspace (The Home Depot)"
+  },
+  "husqvarna_automower": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "SE",
+     "name": "Husqvarna AB (publ.)",
+     "role": "controller",
+     "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/"
+    }
+   ],
+   "domain": "husqvarna_automower",
+   "last_checked": "2026-12-21",
+   "name": "Husqvarna Automower",
+   "policies": [
+    {
+     "title": "Husqvarna Group Privacy Notice",
+     "url": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
+    "statement": "Google Maps displays map data in Automower Connect; Google Firebase (Google Ireland Limited) analyses app usage."
+   },
+   "regions": {
+    "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as needed for a lawful purpose",
+     "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
+    "statement": "Personal data from using Husqvarna's apps, including with an Automower robotic mower, and device information such as model, operating system and app version."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
+    "statement": "Transfers outside the EEA to countries without an adequacy decision use standard contractual clauses."
+   },
+   "vendor": "Husqvarna"
   },
   "hydrawise": {
    "categories": [
@@ -3779,6 +4338,129 @@
     "statement": "South Korea (adequacy decision); USA under the EU-US Data Privacy Framework or SCCs; some Cerence sub-processors may be outside the EU/EEA."
    },
    "vendor": "Kia"
+  },
+  "knmi": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "Koninklijk Nederlands Meteorologisch Instituut (KNMI)",
+     "role": "controller",
+     "source": "https://www.knmi.nl/privacy"
+    }
+   ],
+   "domain": "knmi",
+   "last_checked": "2026-12-21",
+   "name": "KNMI",
+   "notes": [
+    "The integration fetches public weather data for your configured location; KNMI's statement covers its website and app rather than its open-data API."
+   ],
+   "policies": [
+    {
+     "title": "KNMI privacyverklaring",
+     "url": "https://www.knmi.nl/privacy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.knmi.nl/privacy",
+    "statement": "KNMI does not share your data with third parties, except where needed to meet a legal obligation."
+   },
+   "regions": {
+    "source": "https://www.knmi.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Deleted when no longer needed",
+     "source": "https://www.knmi.nl/privacy"
+    },
+    {
+     "data": "Recorded calls to the weather room",
+     "period": "100 days",
+     "source": "https://www.knmi.nl/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.knmi.nl/privacy",
+    "statement": "KNMI uses personal data only for the purpose you gave it for, such as a contact form."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.knmi.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.knmi.nl/privacy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "KNMI (Royal Netherlands Meteorological Institute)"
+  },
+  "landroid_cloud": {
+   "categories": [
+    "location",
+    "images"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CN",
+     "name": "Positec",
+     "role": "controller",
+     "source": "https://id.worx.com/documents/en/privacy-notice"
+    }
+   ],
+   "domain": "landroid_cloud",
+   "last_checked": "2026-12-21",
+   "name": "Landroid Cloud",
+   "notes": [
+    "This supplement is read together with Positec's general privacy policy."
+   ],
+   "policies": [
+    {
+     "title": "Landroid Privacy Notice Supplement (Positec)",
+     "url": "https://id.worx.com/documents/en/privacy-notice",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://id.worx.com/documents/en/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://id.worx.com/documents/en/privacy-notice",
+    "statement": "Images go first to Positec's servers in Europe (AWS) and are then uploaded to Positec's own servers in China."
+   },
+   "retention": [
+    {
+     "data": "Collected information",
+     "period": "Until no longer useful for assessing and improving the mower, then deleted",
+     "source": "https://id.worx.com/documents/en/privacy-notice"
+    },
+    {
+     "data": "Personal information in images (faces, number plates, house numbers)",
+     "period": "Blurred before upload; not retained",
+     "source": "https://id.worx.com/documents/en/privacy-notice"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://id.worx.com/documents/en/privacy-notice",
+    "statement": "Information gathered by the Landroid mower, including GPS data and, on models that capture them, images of your garden and surroundings."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://id.worx.com/documents/en/privacy-notice",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://id.worx.com/documents/en/privacy-notice",
+    "statement": "Data may be transferred outside the EEA, under standard contractual clauses with Positec's Chinese and US affiliates."
+   },
+   "vendor": "Worx (Positec)"
   },
   "lg_thinq": {
    "categories": [
@@ -4444,6 +5126,64 @@
    },
    "vendor": "myenergi"
   },
+  "mypyllant": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "GB",
+     "name": "Vaillant Group UK Limited",
+     "role": "controller",
+     "source": "https://my-vaillant.web.app/vaillant-pp.html"
+    }
+   ],
+   "domain": "mypyllant",
+   "last_checked": "2026-12-21",
+   "name": "myPyllant",
+   "notes": [
+    "This is the UK notice; other countries' myVAILLANT apps name their local Vaillant company."
+   ],
+   "policies": [
+    {
+     "title": "My Vaillant app privacy notice (UK)",
+     "url": "https://my-vaillant.web.app/vaillant-pp.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://my-vaillant.web.app/vaillant-pp.html",
+    "statement": "Some processing is carried out for Vaillant UK by its head office, Vaillant GmbH in Germany."
+   },
+   "regions": {
+    "source": "https://my-vaillant.web.app/vaillant-pp.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data in the app",
+     "period": "Until you delete your account in the app",
+     "source": "https://my-vaillant.web.app/vaillant-pp.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://my-vaillant.web.app/vaillant-pp.html",
+    "statement": "Appliance and home conditions such as current temperatures and event settings, and energy consumption and savings."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://my-vaillant.web.app/vaillant-pp.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://my-vaillant.web.app/vaillant-pp.html",
+    "statement": "Transfers outside the UK to a country without a UK adequacy decision use agreed safeguards."
+   },
+   "vendor": "Vaillant"
+  },
   "national_grid": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -4473,6 +5213,60 @@
    },
    "status": "draft",
    "vendor": "Elexon and NESO (public data)"
+  },
+  "navimow": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "Navimow B.V., Navimow Inc. and affiliated companies",
+     "role": "controller",
+     "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy"
+    }
+   ],
+   "domain": "navimow",
+   "last_checked": "2026-12-21",
+   "name": "Navimow",
+   "policies": [
+    {
+     "title": "Navimow Privacy Notice",
+     "url": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
+     "version": "Last updated 8 May 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "As long as needed for the notice's purposes and to comply with law",
+     "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
+    "statement": "The mower's operational and technical status, and location data (such as GNSS, IP address and country code) from your phone if you enable it; the robots use location for anti-theft, virtual boundaries and navigation."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
+    "statement": "Transfers outside your jurisdiction, to affiliates or service providers, follow applicable laws."
+   },
+   "vendor": "Segway Navimow"
   },
   "nest": {
    "categories": [
@@ -5428,6 +6222,67 @@
     "statement": "Outside EU/EEA/Switzerland under the European Commission's Standard Contractual Clauses."
    },
    "vendor": "Somfy"
+  },
+  "panasonic_cc": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "JP",
+     "name": "Panasonic HVAC & CC Co., Ltd.",
+     "role": "controller",
+     "source": "https://accsmart.panasonic.com/Privacy/privacy.html"
+    }
+   ],
+   "domain": "panasonic_cc",
+   "last_checked": "2026-12-21",
+   "name": "Panasonic Comfort Cloud",
+   "policies": [
+    {
+     "title": "Panasonic Privacy Notice (Comfort Cloud)",
+     "url": "https://accsmart.panasonic.com/Privacy/privacy.html",
+     "version": "Last updated 19 October 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as needed for its purposes, legal obligations and legal claims",
+     "source": "https://accsmart.panasonic.com/Privacy/privacy.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
+    "statement": "Profile and usage data such as when and for how long you use the app or services, and login data."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
+    "statement": "Transfers outside the EEA go only to countries with an adequacy decision or under appropriate safeguards; similar rules apply to Serbia, Switzerland, Turkey and the UK."
+   },
+   "user_controls": [
+    {
+     "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
+     "statement": "Panasonic says it has not sold and will not sell CCPA personal data."
+    }
+   ],
+   "vendor": "Panasonic"
   },
   "petkit": {
    "categories": [
@@ -7419,6 +8274,65 @@
    },
    "vendor": "Doist"
   },
+  "tomorrowio": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "The Tomorrow Companies Inc.",
+     "role": "controller",
+     "source": "https://www.tomorrow.io/legal/app-privacy-policy/"
+    }
+   ],
+   "domain": "tomorrowio",
+   "gaps": [
+    "Tomorrow.io publishes no separate privacy policy for its weather API."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Tomorrow.io",
+   "notes": [
+    "The integration sends your configured location to Tomorrow.io's weather API using your API key; this is the company's consumer app policy, the closest published one."
+   ],
+   "policies": [
+    {
+     "title": "Weather by Tomorrow Consumer Mobile App Privacy Policy",
+     "url": "https://www.tomorrow.io/legal/app-privacy-policy/",
+     "version": "Last updated 30 March 2021"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
+    "statement": "Device information that may include geolocation, IP address and unique identifiers."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
+    "statement": "Personal information may be transferred outside the EU, to Israel and the USA, for storage and service management."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.tomorrow.io/legal/app-privacy-policy/",
+     "statement": "Tomorrow.io says it does not rent, sell or share personal information except as the policy describes."
+    }
+   ],
+   "vendor": "Tomorrow.io"
+  },
   "tuya": {
    "categories": [
     "occupancy",
@@ -7477,6 +8391,69 @@
     "statement": "May be processed outside the country of collection; non-adequate countries under Standard Contractual Clauses."
    },
    "vendor": "Tuya"
+  },
+  "vag_connect": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "Volkswagen AG",
+     "role": "controller",
+     "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html"
+    },
+    {
+     "country": "DE",
+     "name": "CARIAD SE",
+     "role": "processor",
+     "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html"
+    }
+   ],
+   "domain": "vag_connect",
+   "last_checked": "2026-12-21",
+   "name": "VAG Connect",
+   "notes": [
+    "The integration covers several Volkswagen Group brands; this is Volkswagen's own app policy. Audi, Škoda, SEAT and Cupra publish their own."
+   ],
+   "policies": [
+    {
+     "title": "Volkswagen app privacy policy (Volkswagen ID)",
+     "url": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
+     "version": "Latest version"
+    }
+   ],
+   "recipients": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
+    "statement": "Data CARIAD SE processes to provide the app is stored in a cloud run by Microsoft Ireland Operations Limited."
+   },
+   "retention": [
+    {
+     "data": "Data stored temporarily in the app",
+     "period": "Deleted on log-out, or after a year without use",
+     "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
+    "statement": "Your Volkswagen ID account and data for your vehicle's functions; device position is used only for location features such as finding your vehicle, if you allow it."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Volkswagen Group"
   },
   "verisure": {
    "categories": [

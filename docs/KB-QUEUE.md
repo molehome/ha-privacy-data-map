@@ -5,9 +5,9 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 142 |
+| Already in the knowledge base | 159 |
 | **Needs you** (approval, sign-in, or no findable policy) | 1 |
-| Cloud, still to write | 54 |
+| Cloud, still to write | 37 |
 | Custom, connection type not declared or not found | 0 |
 | Local or internal: no entry needed (shown from the manifest) | 288 |
 | No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 15 |
@@ -28,25 +28,12 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 191 | Pirate Weather | `pirateweather` | custom | 8,691 |
 | 193 | Daikin Onecta | `daikin_onecta` | custom | 8,576 |
 | 236 | Blitzortung | `blitzortung` | custom | 6,545 |
-| 242 | Garmin Connect | `garmin_connect` | custom | 6,199 |
 | 258 | OpenPlantbook | `openplantbook` | custom | 5,413 |
-| 268 | emporia_vue | `emporia_vue` | custom | 5,087 |
-| 275 | Landroid Cloud | `landroid_cloud` | custom | 4,829 |
-| 286 | myVAILLANT | `mypyllant` | custom | 4,578 |
 | 293 | EPEX Spot | `epex_spot` | custom | 4,311 |
-| 299 | hOn | `hon` | custom | 4,252 |
-| 302 | ConnectLife | `connectlife` | custom | 4,199 |
-| 310 | Bureau of Meteorology | `bureau_of_meteorology` | custom | 4,098 |
-| 314 | Panasonic Comfort Cloud | `panasonic_cc` | custom | 4,047 |
-| 322 | ge_home | `ge_home` | custom | 3,927 |
 | 343 | Environment Canada | `environment_canada` | built-in | 3,579 |
-| 344 | Gardena Smart System integration | `gardena_smart_system` | custom | 3,571 |
-| 350 | Duck DNS | `duckdns` | built-in | 3,516 |
 | 360 | MercedesME 2020 | `mbapi2020` | custom | 3,316 |
 | 368 | Dwains Dashboard | `dwains_dashboard` | custom | 3,234 |
-| 370 | Navimow (Unofficial) | `navimow` | custom | 3,204 |
 | 373 | SMHI | `smhi` | built-in | 3,183 |
-| 377 | Tomorrow.io | `tomorrowio` | built-in | 3,137 |
 | 379 | AEMET OpenData | `aemet` | built-in | 3,101 |
 | 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 |
 | 386 | FusionSolar | `fusion_solar` | custom | 3,033 |
@@ -57,10 +44,7 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 402 | Energi Data Service | `energidataservice` | custom | 2,900 |
 | 405 | Ariston | `ariston` | custom | 2,871 |
 | 406 | EnergyZero | `energyzero` | built-in | 2,864 |
-| 409 | VW Group Connect | `vag_connect` | custom | 2,823 |
-| 415 | hubspace | `hubspace` | custom | 2,732 |
 | 422 | zaptec | `zaptec` | custom | 2,630 |
-| 426 | Husqvarna Automower | `husqvarna_automower` | built-in | 2,576 |
 | 427 | FordPass | `fordpass` | custom | 2,551 |
 | 434 | Helios Forecast | `helios_forecast` | custom | 2,484 |
 | 438 | Afvalwijzer | `afvalwijzer` | custom | 2,453 |
@@ -68,7 +52,6 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 | 446 | Stellantis Vehicles | `stellantis_vehicles` | custom | 2,395 |
 | 451 | rtetempo | `rtetempo` | custom | 2,279 |
 | 455 | SleepIQ | `sleepiq` | built-in | 2,229 |
-| 458 | KNMI | `knmi` | custom | 2,191 |
 | 467 | Rheem EcoNet Products | `econet` | built-in | 2,145 |
 | 474 | haier | `haier` | custom | 2,104 |
 | 475 | Electrolux Status | `electrolux_status` | custom | 2,094 |

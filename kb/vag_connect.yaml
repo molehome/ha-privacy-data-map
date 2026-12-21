@@ -1,0 +1,47 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: vag_connect
+name: VAG Connect
+vendor: Volkswagen Group
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Volkswagen app privacy policy (Volkswagen ID)
+  url: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  version: Latest version
+controllers:
+- name: Volkswagen AG
+  country: DE
+  role: controller
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- name: CARIAD SE
+  country: DE
+  role: processor
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+categories:
+- location
+stated_data:
+  statement: Your Volkswagen ID account and data for your vehicle's functions; device position is used only for
+    location features such as finding your vehicle, if you allow it.
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+recipients:
+  statement: Not stated in the policy.
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+regions:
+  statement: Data CARIAD SE processes to provide the app is stored in a cloud run by Microsoft Ireland Operations
+    Limited.
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+transfers:
+  statement: Not stated in the policy.
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+training:
+  statement: Not stated in the policy.
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+retention:
+- data: Data stored temporarily in the app
+  period: Deleted on log-out, or after a year without use
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+notes:
+- The integration covers several Volkswagen Group brands; this is Volkswagen's own app policy. Audi, Škoda, SEAT
+  and Cupra publish their own.

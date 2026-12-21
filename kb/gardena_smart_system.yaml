@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: gardena_smart_system
+name: Gardena Smart System
+vendor: GARDENA (Husqvarna Group)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: GARDENA smart system Privacy Notice
+  url: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  version: Not dated
+controllers:
+- name: GARDENA GmbH, Ulm
+  country: DE
+  role: controller
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+categories:
+- location
+stated_data:
+  statement: Data in connection with the GARDENA smart system; some services need your location, for example to
+    show local weather.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+recipients:
+  statement: Mapbox, Inc. displays map data for LONA Intelligence and stores your IP address for 30 days.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+regions:
+  statement: Not stated in the policy.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+transfers:
+  statement: Transfers to the USA rely on standard contractual clauses.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+training:
+  statement: Not stated in the policy.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+retention:
+- data: Personal data
+  period: As long as GARDENA needs it for the stated purposes, never longer than the law allows
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+- data: IP address at Mapbox
+  period: 30 days
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
