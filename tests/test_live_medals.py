@@ -32,6 +32,7 @@ from custom_components.privacy_data_map.const import (
     LIVE_MEDALS_URL,
 )
 from custom_components.privacy_data_map.live_medals import SignatureError, verify
+from custom_components.privacy_data_map.scanner import LIVE_MEDALS_NOTE
 
 KEY = Ed25519PrivateKey.generate()
 PUB = base64.b64encode(
@@ -166,7 +167,7 @@ async def test_on_fetches_bare_request_and_lists_itself(
     own = next(i for i in report.integrations if i.domain == DOMAIN)
     assert own.connection == "cloud"
     assert own.leaves_home is True
-    assert "privacydatamap.org" in own.note
+    assert own.note == LIVE_MEDALS_NOTE
     assert f"integration:{DOMAIN}" in report.flows
     hive = next(i for i in report.integrations if i.domain == "hive")
     assert hive.kb["medal"] == "gold"
