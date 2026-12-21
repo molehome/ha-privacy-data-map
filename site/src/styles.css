@@ -216,3 +216,5 @@ p, li, dd { max-width: var(--measure); }
 .shot-pair { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .no-policy .looked { margin: 0; padding-left: 1.1rem; font-family: var(--mono, monospace); font-size: 0.85em; }
 .request-form select { font: inherit; padding: 0.7rem 0.85rem; border: 1.5px solid var(--ink-2); border-radius: 6px; background: var(--surface); color: var(--ink); width: 100%; }
+.banner { border: 1.5px solid var(--amber, #e39a1c); background: #fff8eb; border-radius: 8px; padding: 0.9rem 1.1rem; margin: 1.2rem 0; }
+.banner p { margin: 0.3rem 0; }

@@ -252,6 +252,9 @@
   function policyForm() {
     const form = document.querySelector("[data-policy]");
     if (!form) return;
+    // Preselect the integration when arriving from its entry page (?domain=…).
+    const wanted = new URLSearchParams(window.location.search).get("domain");
+    if (wanted && [...form.domain.options].some((o) => o.value === wanted)) form.domain.value = wanted;
     const msg = form.querySelector("[data-msg]");
     const button = form.querySelector("button[type=submit]");
     const say = (text, error = false) => { msg.textContent = text; msg.classList.toggle("error", error); };

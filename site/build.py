@@ -439,7 +439,7 @@ def home(entries: list[dict]) -> str:
     )
 
 
-def kb_index(entries: list[dict]) -> str:
+def kb_index(entries: list[dict], no_policy: dict[str, dict] | None = None) -> str:
     rows = []
     for x in entries:
         regions = (x.get("regions") or {}).get("statement", "Not stated in the policy.")
@@ -459,6 +459,7 @@ def kb_index(entries: list[dict]) -> str:
   <h1>Knowledge base</h1>
   <p class="lede">What {len(entries)} companies say happens to data from their Home Assistant integrations.
   Every statement links to its source.</p>
+  {no_policy_banner(no_policy or {})}
   <label class="search"><span>Find an integration</span>
     <input type="search" data-filter placeholder="Hive, Ring, Tesla…" autocomplete="off"></label>
 </section>
@@ -482,7 +483,7 @@ def kb_index(entries: list[dict]) -> str:
     )
 
 
-def entry_page(x: dict) -> str:
+def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
     rows = "".join(
         f"""<div class="stmt"><dt>{e(s["label"])}</dt><dd><p>{e(s["text"])}</p>
 <a class="src" href="{e(s["source"])}" rel="noopener noreferrer">Source: {e(host(s["source"]))}</a></dd></div>"""
@@ -516,6 +517,7 @@ def entry_page(x: dict) -> str:
       <a class="btn primary" href="/review/{e(x["domain"])}/">Review this entry</a></div>
   </header>
   {f'<p class="notice">{e(status_note)}</p>' if status_note else ""}
+  {no_policy_notice(x["domain"]) if x["domain"] in (no_policy or {}) else ""}
   <section>
     <h2>What the company says</h2>
     <dl class="ledger">{rows or "<p>No statements yet.</p>"}</dl>
@@ -618,6 +620,28 @@ def request_page() -> str:
         path="/request/",
         description="Ask for a Home Assistant integration to be added to the Privacy Data Map knowledge base.",
         scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"),
+    )
+
+
+def no_policy_banner(items: dict[str, dict]) -> str:
+    if not items:
+        return ""
+    n = len(items)
+    noun = "integration has" if n == 1 else "integrations have"
+    return (
+        f'<p class="banner"><strong>{n} {noun} no privacy policy we could find.</strong> '
+        f'<a href="/no-policy/">See the list</a>. Run one of these services? '
+        f'<a href="/no-policy/#submit">Send us the link</a>.</p>'
+    )
+
+
+def no_policy_notice(domain: str) -> str:
+    return (
+        '<div class="banner"><p><strong>No privacy policy found.</strong> We couldn\'t find a published privacy '
+        "policy for this service, so we can't say what happens to your data. "
+        '<a href="/no-policy/">Where we looked</a>.</p>'
+        f'<p>Run this service? <a class="btn primary" href="/no-policy/?domain={e(domain)}#submit">'
+        "Send us your privacy policy link</a></p></div>"
     )
 
 
@@ -797,13 +821,13 @@ def main() -> None:
         f"User-agent: *\nAllow: /\nDisallow: /review/\nSitemap: {SITE_URL}/sitemap.xml\n",
     )
     write(".well-known/security.txt", SECURITY_TXT)
+    no_policy = load_no_policy()
     write("index.html", home(entries))
-    write("kb/index.html", kb_index(entries))
+    write("kb/index.html", kb_index(entries, no_policy))
     for x in entries:
-        write(f"kb/{x['domain']}/index.html", entry_page(x))
+        write(f"kb/{x['domain']}/index.html", entry_page(x, no_policy))
         write(f"review/{x['domain']}/index.html", review_page(x))
     write("request/index.html", request_page())
-    no_policy = load_no_policy()
     write("no-policy/index.html", no_policy_page(no_policy))
     write(
         "reviews/index.html",
