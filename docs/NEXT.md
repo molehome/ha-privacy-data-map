@@ -7,7 +7,7 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 | Part | State |
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | Pre-release, not tagged. Phase 1 plus opt-in live medal updates (off by default). v0.1.0 waits for a bigger knowledge base (maintainer's call, 2026-12-21); when ready, run Actions → Release → Run workflow on `main` |
-| Knowledge base (`kb/`) | 198 entries, all drafts ("Needs review"); 6 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`: no policy found; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
+| Knowledge base (`kb/`) | 203 entries, all drafts ("Needs review"); 9 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 45+ entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
 | No privacy policy found | `/no-policy/`: 2 integrations (`forecast_solar`, `radio_browser`). Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |
