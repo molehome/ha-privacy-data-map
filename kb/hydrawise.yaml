@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: hydrawise
+name: Hunter Hydrawise
+vendor: Hunter Industries
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Hunter Industries Data Privacy Notice (linked from hydrawise.com)
+  url: https://www.hunterirrigation.com/privacy-policy
+  version: Not dated
+controllers:
+- name: Hunter Industries (San Marcos, California), subsidiaries and affiliates
+  country: US
+  role: controller
+  source: https://www.hunterirrigation.com/privacy-policy
+categories:
+- location
+stated_data:
+  statement: Information collected when you use Hunter's websites and other online products and services, which
+    include Hydrawise.
+  source: https://www.hunterirrigation.com/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.hunterirrigation.com/privacy-policy
+regions:
+  statement: Not stated in the policy.
+  source: https://www.hunterirrigation.com/privacy-policy
+transfers:
+  statement: When personal data leaves the EEA, Hunter uses appropriate safeguards such as the EU standard contractual
+    clauses.
+  source: https://www.hunterirrigation.com/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://www.hunterirrigation.com/privacy-policy
+retention:
+- data: Personal data
+  period: As long as necessary for the relationship, or as the law allows or requires
+  source: https://www.hunterirrigation.com/privacy-policy
+notes:
+- hydrawise.com's privacy link goes to this Hunter notice; it has no Hydrawise-specific section.

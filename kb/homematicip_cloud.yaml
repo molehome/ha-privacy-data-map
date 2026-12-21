@@ -1,0 +1,42 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: homematicip_cloud
+name: Homematic IP Cloud
+vendor: Homematic IP (eQ-3)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Homematic IP Data Protection (App)
+  url: https://homematic-ip.com/en/data-protection-app
+  version: Not dated
+controllers:
+- name: eQ-3 AG, Leer
+  country: DE
+  role: controller
+  source: https://homematic-ip.com/en/data-protection-app
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: An anonymous usage account with an automatically assigned ID, the access point's SGTIN (type code and
+    serial number) and the PIN you choose; this is stored in the Homematic IP Cloud.
+  source: https://homematic-ip.com/en/data-protection-app
+recipients:
+  statement: Not stated in the policy.
+  source: https://homematic-ip.com/en/data-protection-app
+regions:
+  statement: Not stated in the policy.
+  source: https://homematic-ip.com/en/data-protection-app
+transfers:
+  statement: Not stated in the policy.
+  source: https://homematic-ip.com/en/data-protection-app
+training:
+  statement: Not stated in the policy.
+  source: https://homematic-ip.com/en/data-protection-app
+retention:
+- data: Personal data
+  period: Deleted or blocked once the purpose of storage no longer applies, or when a legal storage period expires
+  source: https://homematic-ip.com/en/data-protection-app
+notes:
+- The notice says the app sets up an anonymous usage account when installed.

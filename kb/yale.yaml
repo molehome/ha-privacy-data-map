@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: yale
+name: Yale
+vendor: Yale (ASSA ABLOY)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Yale Smart Products Privacy Notice (Europe, English)
+  url: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  version: Notice version 6.0, February 2025
+controllers:
+- name: Security & Risk Communications Limited (trading as Yale), Dublin
+  country: IE
+  role: controller
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+categories:
+- security
+- occupancy
+stated_data:
+  statement: Device ID, IP address and activity logging for the smart products and app.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+regions:
+  statement: Not stated in the policy.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+transfers:
+  statement: Some recipients are outside the UK/EU/EEA; Yale uses standard contractual clauses for those transfers.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+training:
+  statement: Not stated in the policy.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+retention:
+- data: Personal data
+  period: As long as needed for the purpose, under Yale's internal retention schedule
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+- data: Camera recordings viewed in the app
+  period: 3 days
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+notes:
+- This is the European notice; other regions have their own versions on the same page.

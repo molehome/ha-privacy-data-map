@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: melcloud
+name: MELCloud
+vendor: Mitsubishi Electric
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Mitsubishi Electric Europe Customer Privacy Policy (linked from MELCloud)
+  url: https://europe.mitsubishielectric.com/en/privacy/
+  version: Not dated
+controllers:
+- name: Mitsubishi Electric Europe B.V. and group members
+  country: NL
+  role: controller
+  source: https://europe.mitsubishielectric.com/en/privacy/
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: Personal data you give Mitsubishi Electric and data from your use of its websites and services, including
+    IP address and browser details.
+  source: https://europe.mitsubishielectric.com/en/privacy/
+recipients:
+  statement: Not stated in the policy.
+  source: https://europe.mitsubishielectric.com/en/privacy/
+regions:
+  statement: Stored on Mitsubishi Electric's own servers or on secure servers run by vetted third-party service
+    providers.
+  source: https://europe.mitsubishielectric.com/en/privacy/
+transfers:
+  statement: Transfers from the EEA or UK to other countries may need extra safeguards, which the policy says it
+    applies.
+  source: https://europe.mitsubishielectric.com/en/privacy/
+training:
+  statement: Not stated in the policy.
+  source: https://europe.mitsubishielectric.com/en/privacy/
+retention:
+- data: Personal data
+  period: As long as necessary for the processing purposes, based on business and legal needs
+  source: https://europe.mitsubishielectric.com/en/privacy/
+notes:
+- MELCloud's 'Privacy' link opens this group-wide policy; it has no MELCloud-specific section.

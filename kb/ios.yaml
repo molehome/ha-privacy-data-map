@@ -1,0 +1,50 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: ios
+name: Home Assistant iOS
+vendor: Home Assistant Companion app
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: 'Home Assistant Companion docs: Privacy, rate limiting and security (notifications)'
+  url: https://companion.home-assistant.io/docs/notifications/notification-details
+  version: Not dated
+controllers:
+- name: Google Firebase Cloud Messaging (notification delivery)
+  country: US
+  role: processor
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+categories: []
+stated_data:
+  statement: Notifications are delivered through Google's Firebase Cloud Messaging; only the push registration data
+    and a simple counter are kept, and no notification content is stored on remote servers.
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+recipients:
+  statement: Not stated in the policy.
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+regions:
+  statement: Not stated in the policy.
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+transfers:
+  statement: Not stated in the policy.
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+training:
+  statement: Not stated in the policy.
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+retention:
+- data: Rate-limit counter
+  period: Resets at midnight UTC each day
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+- data: Notification content
+  period: Not stored on remote servers
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+user_controls:
+- statement: You can opt out of the Firebase services in the Privacy section of the Companion App settings, which
+    stops notifications working.
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+notes:
+- The docs say notification contents are not encrypted on the Firebase service, though traffic is sent over SSL.
+- Each device may receive up to 500 push notifications a day.
+gaps:
+- The docs don't name a privacy policy for the push relay or say where it is hosted.

@@ -1,0 +1,44 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: schlage
+name: Schlage
+vendor: Schlage (Allegion)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Allegion Privacy Statement (Schlage)
+  url: https://www.schlage.com/en/home/privacy-policy.html
+  version: Last updated 24 November 2025
+controllers:
+- name: Allegion plc, subsidiaries and affiliates (the responsible entity depends on your location and the service)
+  country: IE
+  role: controller
+  source: https://www.schlage.com/en/home/privacy-policy.html
+categories:
+- security
+- occupancy
+stated_data:
+  statement: Personal information from Allegion's websites and from its software applications on computers, mobile
+    devices and connected devices, unless a separate statement covers them.
+  source: https://www.schlage.com/en/home/privacy-policy.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.schlage.com/en/home/privacy-policy.html
+regions:
+  statement: Not stated in the policy.
+  source: https://www.schlage.com/en/home/privacy-policy.html
+transfers:
+  statement: Information may be used, processed and stored outside the country where it was collected, such as in
+    the United States.
+  source: https://www.schlage.com/en/home/privacy-policy.html
+training:
+  statement: Not stated in the policy.
+  source: https://www.schlage.com/en/home/privacy-policy.html
+retention:
+- data: Personal information
+  period: As long as needed for its purpose and for legal, regulatory, tax and accounting requirements
+  source: https://www.schlage.com/en/home/privacy-policy.html
+user_controls:
+- statement: Allegion says it does not and will not sell personal information to third parties.
+  source: https://www.schlage.com/en/home/privacy-policy.html

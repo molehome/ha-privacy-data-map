@@ -1,12 +1,3 @@
 # Integrations whose knowledge-base entry needs the maintainer. domain: reason
 # Remove a line once its entry is written. Read by scripts/kb_queue.py.
-buienradar: "DPG Media's privacy page only opens after a consent screen in the browser."
-hydrawise: "Hunter's privacy notice doesn't mention Hydrawise; the Hydrawise app policy needs finding (likely behind the app or a sign-in)."
-ios: "Push notifications go through a relay; which company runs it and under which policy needs confirming."
-nordpool: "Nord Pool's privacy page address couldn't be found (old links are 404)."
-melcloud: "MELCloud's privacy page couldn't be found without signing in to MELCloud."
-schlage: "Schlage's privacy page is rendered by script and redirects; needs a browser session you approve."
-yale: "The Yale Home app's privacy policy isn't linked publicly; App Store points to Assa Abloy Ltd without a policy URL."
-ecovacs: "Ecovacs's site policy points to a separate Ecovacs Home app policy that isn't linked publicly."
-homematicip_cloud: "The public policy covers the website only; the Homematic IP cloud/app policy needs locating."
-midea_auto_cloud: "Midea's public policy covers its website only; the SmartHome / MSmartHome app policy needs locating."
+ecovacs: "Ecovacs Europe's site policy defers to a separate ECOVACS HOME app policy that is only shown inside the app — open the app (Settings > Privacy Policy) and send the link or text."

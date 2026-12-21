@@ -926,6 +926,63 @@
    },
    "vendor": "Bring! Labs"
   },
+  "buienradar": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "DPG Media B.V. (Amsterdam-Duivendrecht)",
+     "role": "controller",
+     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy"
+    }
+   ],
+   "domain": "buienradar",
+   "last_checked": "2026-12-21",
+   "name": "Buienradar",
+   "notes": [
+    "The policy is in Dutch.",
+    "The integration requests forecasts for your home's coordinates from Buienradar's data feed; the website's pay-or-consent screen doesn't apply to it."
+   ],
+   "policies": [
+    {
+     "title": "DPG Media privacy policy (Dutch; Buienradar links here)",
+     "url": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+     "version": "Published 2 December 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+    "statement": "Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your location from your IP address."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+    "statement": "Where suppliers process data outside the EEA, DPG uses standard contractual clauses unless the country has a European Commission adequacy decision."
+   },
+   "user_controls": [
+    {
+     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
+     "statement": "DPG Media says it does not sell your personal data and does not let recipients use it for their own purposes."
+    }
+   ],
+   "vendor": "Buienradar (DPG Media)"
+  },
   "carbon_intensity": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -3251,6 +3308,64 @@
    },
    "vendor": "Home Connect (BSH)"
   },
+  "homematicip_cloud": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "DE",
+     "name": "eQ-3 AG, Leer",
+     "role": "controller",
+     "source": "https://homematic-ip.com/en/data-protection-app"
+    }
+   ],
+   "domain": "homematicip_cloud",
+   "last_checked": "2026-12-21",
+   "name": "Homematic IP Cloud",
+   "notes": [
+    "The notice says the app sets up an anonymous usage account when installed."
+   ],
+   "policies": [
+    {
+     "title": "Homematic IP Data Protection (App)",
+     "url": "https://homematic-ip.com/en/data-protection-app",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://homematic-ip.com/en/data-protection-app",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://homematic-ip.com/en/data-protection-app",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Deleted or blocked once the purpose of storage no longer applies, or when a legal storage period expires",
+     "source": "https://homematic-ip.com/en/data-protection-app"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://homematic-ip.com/en/data-protection-app",
+    "statement": "An anonymous usage account with an automatically assigned ID, the access point's SGTIN (type code and serial number) and the PIN you choose; this is stored in the Homematic IP Cloud."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://homematic-ip.com/en/data-protection-app",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://homematic-ip.com/en/data-protection-app",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Homematic IP (eQ-3)"
+  },
   "honeywell": {
    "categories": [
     "occupancy",
@@ -3305,6 +3420,63 @@
     "statement": "Personal information may be collected in, transferred to and accessed by Resideo's group companies, suppliers, distributors and partners outside your country."
    },
    "vendor": "Resideo"
+  },
+  "hydrawise": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Hunter Industries (San Marcos, California), subsidiaries and affiliates",
+     "role": "controller",
+     "source": "https://www.hunterirrigation.com/privacy-policy"
+    }
+   ],
+   "domain": "hydrawise",
+   "last_checked": "2026-12-21",
+   "name": "Hunter Hydrawise",
+   "notes": [
+    "hydrawise.com's privacy link goes to this Hunter notice; it has no Hydrawise-specific section."
+   ],
+   "policies": [
+    {
+     "title": "Hunter Industries Data Privacy Notice (linked from hydrawise.com)",
+     "url": "https://www.hunterirrigation.com/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.hunterirrigation.com/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.hunterirrigation.com/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as necessary for the relationship, or as the law allows or requires",
+     "source": "https://www.hunterirrigation.com/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.hunterirrigation.com/privacy-policy",
+    "statement": "Information collected when you use Hunter's websites and other online products and services, which include Hydrawise."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.hunterirrigation.com/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.hunterirrigation.com/privacy-policy",
+    "statement": "When personal data leaves the EEA, Hunter uses appropriate safeguards such as the EU standard contractual clauses."
+   },
+   "vendor": "Hunter Industries"
   },
   "icloud": {
    "categories": [
@@ -3463,6 +3635,76 @@
     }
    ],
    "vendor": "IFTTT"
+  },
+  "ios": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Google Firebase Cloud Messaging (notification delivery)",
+     "role": "processor",
+     "source": "https://companion.home-assistant.io/docs/notifications/notification-details"
+    }
+   ],
+   "domain": "ios",
+   "gaps": [
+    "The docs don't name a privacy policy for the push relay or say where it is hosted."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Home Assistant iOS",
+   "notes": [
+    "The docs say notification contents are not encrypted on the Firebase service, though traffic is sent over SSL.",
+    "Each device may receive up to 500 push notifications a day."
+   ],
+   "policies": [
+    {
+     "title": "Home Assistant Companion docs: Privacy, rate limiting and security (notifications)",
+     "url": "https://companion.home-assistant.io/docs/notifications/notification-details",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Rate-limit counter",
+     "period": "Resets at midnight UTC each day",
+     "source": "https://companion.home-assistant.io/docs/notifications/notification-details"
+    },
+    {
+     "data": "Notification content",
+     "period": "Not stored on remote servers",
+     "source": "https://companion.home-assistant.io/docs/notifications/notification-details"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
+    "statement": "Notifications are delivered through Google's Firebase Cloud Messaging; only the push registration data and a simple counter are kept, and no notification content is stored on remote servers."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
+     "statement": "You can opt out of the Firebase services in the Privacy section of the Companion App settings, which stops notifications working."
+    }
+   ],
+   "vendor": "Home Assistant Companion app"
   },
   "kia_uvo": {
    "categories": [
@@ -3738,6 +3980,64 @@
    ],
    "vendor": "Apption Labs"
   },
+  "melcloud": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "Mitsubishi Electric Europe B.V. and group members",
+     "role": "controller",
+     "source": "https://europe.mitsubishielectric.com/en/privacy/"
+    }
+   ],
+   "domain": "melcloud",
+   "last_checked": "2026-12-21",
+   "name": "MELCloud",
+   "notes": [
+    "MELCloud's 'Privacy' link opens this group-wide policy; it has no MELCloud-specific section."
+   ],
+   "policies": [
+    {
+     "title": "Mitsubishi Electric Europe Customer Privacy Policy (linked from MELCloud)",
+     "url": "https://europe.mitsubishielectric.com/en/privacy/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://europe.mitsubishielectric.com/en/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://europe.mitsubishielectric.com/en/privacy/",
+    "statement": "Stored on Mitsubishi Electric's own servers or on secure servers run by vetted third-party service providers."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as necessary for the processing purposes, based on business and legal needs",
+     "source": "https://europe.mitsubishielectric.com/en/privacy/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://europe.mitsubishielectric.com/en/privacy/",
+    "statement": "Personal data you give Mitsubishi Electric and data from your use of its websites and services, including IP address and browser details."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://europe.mitsubishielectric.com/en/privacy/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://europe.mitsubishielectric.com/en/privacy/",
+    "statement": "Transfers from the EEA or UK to other countries may need extra safeguards, which the policy says it applies."
+   },
+   "vendor": "Mitsubishi Electric"
+  },
   "meross_cloud": {
    "categories": [
     "energy",
@@ -3959,6 +4259,70 @@
     "statement": "Not transferred outside the UK or EEA unless suitable safeguards, such as Commission-approved contractual clauses, are in place."
    },
    "vendor": "Met Office"
+  },
+  "midea_auto_cloud": {
+   "categories": [
+    "occupancy",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "CN",
+     "name": "Shenzhen Shuzhi Scene Positioning Technology Co., Ltd. and affiliates",
+     "role": "controller",
+     "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html"
+    }
+   ],
+   "domain": "midea_auto_cloud",
+   "last_checked": "2026-12-21",
+   "name": "Midea Auto Cloud",
+   "notes": [
+    "The App Store names this company as the SmartHome app's developer; Midea's own website policy covers only its website."
+   ],
+   "policies": [
+    {
+     "title": "SmartHome (MSmartHome) app Privacy Policy, linked from the App Store",
+     "url": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+    "statement": "Data from EEA operations is stored in data centres in Germany; data from regions outside the listed ones is stored on servers in the United States."
+   },
+   "retention": [
+    {
+     "data": "Warranty information and transaction records",
+     "period": "Kept as required by law, even after the account is cancelled",
+     "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+    "statement": "Mobile device information, network activity, and appliance use read through the app: device model, operating status and frequency of use."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+    "statement": "Transfers of EEA data outside the EEA follow the GDPR's data protection mechanisms."
+   },
+   "user_controls": [
+    {
+     "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
+     "statement": "The policy says the company does not sell sensitive information or use it for profiling or targeted advertising."
+    }
+   ],
+   "vendor": "Midea SmartHome (MSmartHome)"
   },
   "miele": {
    "categories": [
@@ -4370,6 +4734,61 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Federal Office of Civil Protection and Disaster Assistance (BBK)"
+  },
+  "nordpool": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NO",
+     "name": "Nord Pool Group (Nord Pool Holding AS, Nord Pool AS and others)",
+     "role": "controller",
+     "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/"
+    }
+   ],
+   "domain": "nordpool",
+   "last_checked": "2026-12-21",
+   "name": "Nord Pool",
+   "notes": [
+    "The integration fetches public day-ahead electricity prices for the areas you choose; it sends no account or home data."
+   ],
+   "policies": [
+    {
+     "title": "Nord Pool Privacy Policy",
+     "url": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
+    "statement": "Data processors that may only use the data to provide services to Nord Pool."
+   },
+   "regions": {
+    "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "Only as long as needed for its purposes",
+     "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
+    "statement": "Visit information is kept only for the duration of your visit and typically doesn't identify you, except what you send through the contact form."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
+    "statement": "Some processors may transfer data outside the EU/EEA, under standard data protection clauses."
+   },
+   "vendor": "Nord Pool"
   },
   "ntfy": {
    "categories": [],
@@ -5648,6 +6067,67 @@
     }
    ],
    "vendor": "Samsung"
+  },
+  "schlage": {
+   "categories": [
+    "security",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "IE",
+     "name": "Allegion plc, subsidiaries and affiliates (the responsible entity depends on your location and the service)",
+     "role": "controller",
+     "source": "https://www.schlage.com/en/home/privacy-policy.html"
+    }
+   ],
+   "domain": "schlage",
+   "last_checked": "2026-12-21",
+   "name": "Schlage",
+   "policies": [
+    {
+     "title": "Allegion Privacy Statement (Schlage)",
+     "url": "https://www.schlage.com/en/home/privacy-policy.html",
+     "version": "Last updated 24 November 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.schlage.com/en/home/privacy-policy.html",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.schlage.com/en/home/privacy-policy.html",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "As long as needed for its purpose and for legal, regulatory, tax and accounting requirements",
+     "source": "https://www.schlage.com/en/home/privacy-policy.html"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.schlage.com/en/home/privacy-policy.html",
+    "statement": "Personal information from Allegion's websites and from its software applications on computers, mobile devices and connected devices, unless a separate statement covers them."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.schlage.com/en/home/privacy-policy.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.schlage.com/en/home/privacy-policy.html",
+    "statement": "Information may be used, processed and stored outside the country where it was collected, such as in the United States."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.schlage.com/en/home/privacy-policy.html",
+     "statement": "Allegion says it does not and will not sell personal information to third parties."
+    }
+   ],
+   "vendor": "Schlage (Allegion)"
   },
   "sense": {
    "categories": [
@@ -7824,6 +8304,69 @@
     "statement": "May be processed outside the country of collection; non-adequate countries under Standard Contractual Clauses."
    },
    "vendor": "Tuya"
+  },
+  "yale": {
+   "categories": [
+    "security",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "IE",
+     "name": "Security & Risk Communications Limited (trading as Yale), Dublin",
+     "role": "controller",
+     "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english"
+    }
+   ],
+   "domain": "yale",
+   "last_checked": "2026-12-21",
+   "name": "Yale",
+   "notes": [
+    "This is the European notice; other regions have their own versions on the same page."
+   ],
+   "policies": [
+    {
+     "title": "Yale Smart Products Privacy Notice (Europe, English)",
+     "url": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
+     "version": "Notice version 6.0, February 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Personal data",
+     "period": "As long as needed for the purpose, under Yale's internal retention schedule",
+     "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english"
+    },
+    {
+     "data": "Camera recordings viewed in the app",
+     "period": "3 days",
+     "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english"
+    }
+   ],
+   "reviewed_by": null,
+   "stated_data": {
+    "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
+    "statement": "Device ID, IP address and activity logging for the smart products and app."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
+    "statement": "Some recipients are outside the UK/EU/EEA; Yale uses standard contractual clauses for those transfers."
+   },
+   "vendor": "Yale (ASSA ABLOY)"
   },
   "yandex_smart_home": {
    "categories": [

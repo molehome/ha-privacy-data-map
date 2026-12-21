@@ -7,8 +7,8 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 | Part | State |
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | Pre-release, not tagged. Phase 1 plus opt-in live medal updates (off by default). v0.1.0 waits for a bigger knowledge base (maintainer's call, 2026-12-21); when ready, run Actions → Release → Run workflow on `main` |
-| Knowledge base (`kb/`) | 142 entries, all drafts ("Needs review"); 3 incomplete (`radio_browser`, `forecast_solar`: no policy exists; `growatt_server`/`yolink`/`ezviz`/`tibber` carry gaps) |
-| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. 48 cloud entries still to write, 10 that need the maintainer ([kb-needs-you.yaml](kb-needs-you.yaml)), 17 with unclear connection type |
+| Knowledge base (`kb/`) | 151 entries, all drafts ("Needs review"); 3 incomplete (`radio_browser`, `forecast_solar`: no policy exists; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
+| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. 48 cloud entries still to write, 1 that needs the maintainer (Ecovacs) ([kb-needs-you.yaml](kb-needs-you.yaml)), 17 with unclear connection type |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
 | No privacy policy found | `/no-policy/`: 2 integrations (`forecast_solar`, `radio_browser`). Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
@@ -21,7 +21,7 @@ Last updated: 2026-12-21, second build session. Pre-release: v0.1.0 is not tagge
 | Item | Detail |
 | --- | --- |
 | Domains | `privacydatamap.org` (main), `privacydatamap.com` and `www.` redirect. Cloudflare Registrar, locked, auto-renew, WHOIS privacy |
-| DNSSEC | Turned on 2026-12-20, pending at the time of writing. Do not toggle it; check it went active |
+| DNSSEC | Turned on 2026-12-20; activation takes a few days. Do not toggle it |
 | TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
 | Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY` (Ed25519 `secret_key`, sign only, generated inside Cloudflare, never exported). Invocation logs off |
 | Database | D1 `privacydatamap-reviews`: tables `reviews`, `requests`, `request_log` |
@@ -58,13 +58,12 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
 1. **Knowledge base: keep working through [KB-QUEUE.md](KB-QUEUE.md).** Same process: draft from the vendor's own
    policy (fetched to text; Chrome for script-rendered pages), every statement linked to its source, a second check
    that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
-2. **Do the "needs you" list together** ([kb-needs-you.yaml](kb-needs-you.yaml)): sites that need approval or a
-   sign-in, or whose policy couldn't be found.
-3. **Check DNSSEC went active** on both domains (it was still pending on 2026-12-21). Don't toggle it.
-4. **Classify the 17 unclear custom integrations** (no `iot_class` in their manifest).
-5. **Retire or update `bmw_connected_drive`**: the core BMW integration was removed in Home Assistant 2026.10; the
+2. **Ecovacs** ([kb-needs-you.yaml](kb-needs-you.yaml)): the only item left on the "needs you" list; its app policy is
+   shown only inside the ECOVACS HOME app.
+3. **Classify the 17 unclear custom integrations** (no `iot_class` in their manifest).
+4. **Retire or update `bmw_connected_drive`**: the core BMW integration was removed in Home Assistant 2026.10; the
    community replacement is `bavariandata` (already in the knowledge base).
-6. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry,
+5. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry,
    Tier 3 generated "stays local" stubs.
 
 ## Built 2026-12-21: showing the panel on the site (original proposal)

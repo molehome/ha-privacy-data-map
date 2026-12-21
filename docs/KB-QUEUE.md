@@ -5,8 +5,8 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 133 |
-| **Needs you** (approval, sign-in, or no findable policy) | 10 |
+| Already in the knowledge base | 142 |
+| **Needs you** (approval, sign-in, or no findable policy) | 1 |
 | Cloud, still to write | 48 |
 | Custom, connection type not declared or not found | 17 |
 | Local or internal: no entry needed (shown from the manifest) | 277 |
@@ -19,16 +19,7 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 
 | Rank | Integration | Domain | Type | Installs | Why |
 | --- | --- | --- | --- | --- | --- |
-| 127 | Home Assistant iOS | `ios` | built-in | 16,870 | Push notifications go through a relay; which company runs it and under which policy needs confirming. |
-| 152 | Buienradar | `buienradar` | built-in | 12,010 | DPG Media's privacy page only opens after a consent screen in the browser. |
-| 165 | Ecovacs | `ecovacs` | built-in | 11,499 | Ecovacs's site policy points to a separate Ecovacs Home app policy that isn't linked publicly. |
-| 194 | HomematicIP Cloud | `homematicip_cloud` | built-in | 8,476 | The public policy covers the website only; the Homematic IP cloud/app policy needs locating. |
-| 208 | Nord Pool | `nordpool` | built-in | 7,722 | Nord Pool's privacy page address couldn't be found (old links are 404). |
-| 216 | MELCloud | `melcloud` | built-in | 7,407 | MELCloud's privacy page couldn't be found without signing in to MELCloud. |
-| 278 | Yale Home | `yale` | built-in | 4,816 | The Yale Home app's privacy policy isn't linked publicly; App Store points to Assa Abloy Ltd without a policy URL. |
-| 333 | Schlage | `schlage` | built-in | 3,769 | Schlage's privacy page is rendered by script and redirects; needs a browser session you approve. |
-| 369 | Hunter Hydrawise | `hydrawise` | built-in | 3,228 | Hunter's privacy notice doesn't mention Hydrawise; the Hydrawise app policy needs finding (likely behind the app or a sign-in). |
-| 461 | Midea Auto Cloud | `midea_auto_cloud` | custom | 2,175 | Midea's public policy covers its website only; the SmartHome / MSmartHome app policy needs locating. |
+| 165 | Ecovacs | `ecovacs` | built-in | 11,499 | Ecovacs Europe's site policy defers to a separate ECOVACS HOME app policy that is only shown inside the app — open the app (Settings > Privacy Policy) and send the link or text. |
 
 ## Cloud, still to write
 

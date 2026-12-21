@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: nordpool
+name: Nord Pool
+vendor: Nord Pool
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Nord Pool Privacy Policy
+  url: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  version: Not dated
+controllers:
+- name: Nord Pool Group (Nord Pool Holding AS, Nord Pool AS and others)
+  country: 'NO'
+  role: controller
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+categories: []
+stated_data:
+  statement: Visit information is kept only for the duration of your visit and typically doesn't identify you, except
+    what you send through the contact form.
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+recipients:
+  statement: Data processors that may only use the data to provide services to Nord Pool.
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+transfers:
+  statement: Some processors may transfer data outside the EU/EEA, under standard data protection clauses.
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+training:
+  statement: Not stated in the policy.
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+retention:
+- data: Personal data
+  period: Only as long as needed for its purposes
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+notes:
+- The integration fetches public day-ahead electricity prices for the areas you choose; it sends no account or home
+  data.

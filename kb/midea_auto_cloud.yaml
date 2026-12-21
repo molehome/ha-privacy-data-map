@@ -1,0 +1,48 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: midea_auto_cloud
+name: Midea Auto Cloud
+vendor: Midea SmartHome (MSmartHome)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: SmartHome (MSmartHome) app Privacy Policy, linked from the App Store
+  url: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+  version: Not dated
+controllers:
+- name: Shenzhen Shuzhi Scene Positioning Technology Co., Ltd. and affiliates
+  country: CN
+  role: controller
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+categories:
+- occupancy
+- energy
+stated_data:
+  statement: 'Mobile device information, network activity, and appliance use read through the app: device model,
+    operating status and frequency of use.'
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+recipients:
+  statement: Not stated in the policy.
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+regions:
+  statement: Data from EEA operations is stored in data centres in Germany; data from regions outside the listed
+    ones is stored on servers in the United States.
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+transfers:
+  statement: Transfers of EEA data outside the EEA follow the GDPR's data protection mechanisms.
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+training:
+  statement: Not stated in the policy.
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+retention:
+- data: Warranty information and transaction records
+  period: Kept as required by law, even after the account is cancelled
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+user_controls:
+- statement: The policy says the company does not sell sensitive information or use it for profiling or targeted
+    advertising.
+  source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
+notes:
+- The App Store names this company as the SmartHome app's developer; Midea's own website policy covers only its
+  website.
