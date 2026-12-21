@@ -605,9 +605,9 @@
    ],
    "domain": "forecast_solar",
    "gaps": [
-    "The privacy page contains no statement about API logging, coordinates, retention or hosting."
+    "No privacy policy exists to check (21 Dec 2026). forecast.solar/privacy and forecast.solar/datenschutz show the homepage, and doc.forecast.solar/privacy says the topic does not exist yet. Nothing is stated about API logging, coordinates, retention or hosting."
    ],
-   "last_checked": "2026-12-20",
+   "last_checked": "2026-12-21",
    "name": "Forecast.Solar",
    "policies": [
     {
@@ -1119,39 +1119,78 @@
     "audio"
    ],
    "checked_by": "Claude (AI draft)",
-   "controllers": [],
-   "domain": "netatmo",
-   "gaps": [
-    "Netatmo's own privacy policy could not be located; only third-party summaries were found, which do not meet the source rule."
+   "controllers": [
+    {
+     "country": "FR",
+     "name": "NETATMO SAS (Boulogne-Billancourt)",
+     "role": "controller",
+     "source": "https://legals.netatmo.com/"
+    }
    ],
-   "last_checked": "2026-12-20",
+   "domain": "netatmo",
+   "last_checked": "2026-12-21",
    "name": "Netatmo",
+   "notes": [
+    "The policy still cites the EU-US Privacy Shield, which the EU Court of Justice invalidated in 2020.",
+    "Legrand's Home + Control app (also served by this integration) has its own policy at legals-legrand.netatmo.com, which names Microsoft Azure for hosting and links back to this Netatmo policy."
+   ],
    "policies": [
     {
-     "title": "Netatmo privacy policy",
-     "url": "https://www.netatmo.com/en-gb/company",
-     "version": "Not found"
+     "title": "Netatmo Privacy Policy (legals.netatmo.com, \"Privacy Policy\" section)",
+     "url": "https://legals.netatmo.com/",
+     "version": "Amended 2 May 2018; updated 4 March 2021 and 6 May 2025"
     }
    ],
    "recipients": {
-    "source": "https://www.netatmo.com/en-gb/company",
-    "statement": "Not read."
+    "source": "https://legals.netatmo.com/",
+    "statement": "Named service providers include Microsoft Azure (cloud hosting of all product data), CROC (Russian users' emails), ONLINE (France), Mailchimp and Zendesk (US)."
    },
    "regions": {
-    "source": "https://www.netatmo.com/en-gb/company",
-    "statement": "Not read."
+    "source": "https://legals.netatmo.com/",
+    "statement": "Product and service data is hosted on Microsoft Azure data centres in the Netherlands."
    },
-   "retention": [],
+   "retention": [
+    {
+     "data": "Account data",
+     "period": "For the contractual relationship, until you ask for deletion at privacy@netatmo.com",
+     "source": "https://legals.netatmo.com/"
+    },
+    {
+     "data": "Inactive accounts",
+     "period": "Deleted after 3 years of inactivity, unless you object",
+     "source": "https://legals.netatmo.com/"
+    },
+    {
+     "data": "Customer service data",
+     "period": "Up to 6 years",
+     "source": "https://legals.netatmo.com/"
+    },
+    {
+     "data": "Camera events",
+     "period": "Until you delete them, or the period you set",
+     "source": "https://legals.netatmo.com/"
+    }
+   ],
    "reviewed_by": null,
    "stated_data": {
-    "source": "https://www.netatmo.com/en-gb/company",
-    "statement": "Not read."
+    "source": "https://legals.netatmo.com/",
+    "statement": "Account data and the measurements collected by Netatmo's connected products (the policy's \"Measurements\"); camera events Netatmo hosts until you delete them or the period you set; weather station location if you agree to appear on the WeatherMap."
    },
-   "status": "incomplete",
+   "status": "draft",
+   "training": {
+    "source": "https://legals.netatmo.com/",
+    "statement": "Only with consent, a camera video you send to customer support may be used to improve Netatmo's algorithms. No other use for training is stated."
+   },
    "transfers": {
-    "source": "https://www.netatmo.com/en-gb/company",
-    "statement": "Not read."
+    "source": "https://legals.netatmo.com/",
+    "statement": "Some providers (Mailchimp, Zendesk, social platforms) receive data in the US; the policy cites Privacy Shield and, for Zendesk, the EU Standard Contractual Clauses."
    },
+   "user_controls": [
+    {
+     "source": "https://legals.netatmo.com/",
+     "statement": "Weather station data appears on the public WeatherMap only with your explicit consent; otherwise only you see your station."
+    }
+   ],
    "vendor": "Netatmo (Legrand)"
   },
   "octopus_energy": {
@@ -1614,14 +1653,32 @@
     "location"
    ],
    "checked_by": "Claude (AI draft)",
-   "controllers": [],
-   "domain": "smartthings",
-   "gaps": [
-    "The UK privacy link redirects to a US-only notice; the UK/EU SmartThings notice still needs locating."
+   "controllers": [
+    {
+     "country": "KR",
+     "name": "Samsung Electronics Co., Ltd. (Suwon, South Korea)",
+     "role": "controller",
+     "source": "https://www.samsung.com/uk/info/privacy/"
+    },
+    {
+     "country": "GB",
+     "name": "Samsung Electronics (UK) Limited",
+     "role": "local subsidiary; Samsung subsidiaries act as controller for customer service and some marketing",
+     "source": "https://www.samsung.com/uk/info/privacy/"
+    }
    ],
-   "last_checked": "2026-12-20",
+   "domain": "smartthings",
+   "last_checked": "2026-12-21",
    "name": "SmartThings",
+   "notes": [
+    "SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific section. US users get a separate SmartThings notice."
+   ],
    "policies": [
+    {
+     "title": "Samsung UK Privacy Policy (linked as the \"SmartThings UK Privacy Policy\")",
+     "url": "https://www.samsung.com/uk/info/privacy/",
+     "version": "Effective 30 September 2026"
+    },
     {
      "title": "SmartThings privacy (UK support article)",
      "url": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
@@ -1629,24 +1686,40 @@
     }
    ],
    "recipients": {
-    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
-    "statement": "Not read."
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Samsung affiliates, companies providing services on Samsung's behalf, trusted partner companies, and third-party analytics (Google Analytics, Firebase Analytics, Adobe Analytics)."
    },
    "regions": {
-    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
-    "statement": "Not read."
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Processed within and outside your country of residence; data will be transferred to the Republic of Korea."
    },
-   "retention": [],
+   "retention": [
+    {
+     "data": "General",
+     "period": "At least as long as used to provide the service, as required by law or contract, or as long as necessary for the purpose (or longer for statistics, with safeguards)",
+     "source": "https://www.samsung.com/uk/info/privacy/"
+    }
+   ],
    "reviewed_by": null,
    "stated_data": {
-    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
-    "statement": "Not read."
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Device information including connected devices (model, manufacturer, software), unique identifiers such as IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices and services."
    },
-   "status": "incomplete",
+   "status": "draft",
+   "training": {
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Not stated in the policy."
+   },
    "transfers": {
-    "source": "https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation",
-    "statement": "Not read."
+    "source": "https://www.samsung.com/uk/info/privacy/",
+    "statement": "Data may go to the EEA, Korea, the US, the UK, Switzerland, Singapore, Vietnam, India, Canada, Mexico, the Philippines, Japan and Egypt, among others; Samsung relies on adequacy (including for Korea) and standard contractual clauses."
    },
+   "user_controls": [
+    {
+     "source": "https://www.samsung.com/uk/info/privacy/",
+     "statement": "You can ask Samsung to restrict processing, sharing or transfer, object to legitimate-interest processing and profiling, and request data portability."
+    }
+   ],
    "vendor": "Samsung"
   },
   "smtp": {

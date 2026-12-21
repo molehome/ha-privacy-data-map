@@ -2,32 +2,61 @@
 domain: netatmo
 name: Netatmo
 vendor: Netatmo (Legrand)
-status: incomplete
-last_checked: '2026-12-20'
+status: draft
+last_checked: '2026-12-21'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Netatmo privacy policy
-  url: https://www.netatmo.com/en-gb/company
-  version: Not found
-controllers: []
+- title: Netatmo Privacy Policy (legals.netatmo.com, "Privacy Policy" section)
+  url: https://legals.netatmo.com/
+  version: Amended 2 May 2018; updated 4 March 2021 and 6 May 2025
+controllers:
+- name: NETATMO SAS (Boulogne-Billancourt)
+  country: FR
+  role: controller
+  source: https://legals.netatmo.com/
 categories:
 - occupancy
 - images
 - audio
 stated_data:
-  statement: Not read.
-  source: https://www.netatmo.com/en-gb/company
+  statement: Account data and the measurements collected by Netatmo's connected products (the policy's "Measurements");
+    camera events Netatmo hosts until you delete them or the period you set; weather station location if you agree to
+    appear on the WeatherMap.
+  source: https://legals.netatmo.com/
 recipients:
-  statement: Not read.
-  source: https://www.netatmo.com/en-gb/company
+  statement: 'Named service providers include Microsoft Azure (cloud hosting of all product data), CROC (Russian users''
+    emails), ONLINE (France), Mailchimp and Zendesk (US).'
+  source: https://legals.netatmo.com/
 regions:
-  statement: Not read.
-  source: https://www.netatmo.com/en-gb/company
+  statement: Product and service data is hosted on Microsoft Azure data centres in the Netherlands.
+  source: https://legals.netatmo.com/
 transfers:
-  statement: Not read.
-  source: https://www.netatmo.com/en-gb/company
-retention: []
-gaps:
-- Netatmo's own privacy policy could not be located; only third-party summaries were found, which do not meet the
-  source rule.
+  statement: Some providers (Mailchimp, Zendesk, social platforms) receive data in the US; the policy cites Privacy
+    Shield and, for Zendesk, the EU Standard Contractual Clauses.
+  source: https://legals.netatmo.com/
+training:
+  statement: Only with consent, a camera video you send to customer support may be used to improve Netatmo's algorithms.
+    No other use for training is stated.
+  source: https://legals.netatmo.com/
+retention:
+- data: Account data
+  period: For the contractual relationship, until you ask for deletion at privacy@netatmo.com
+  source: https://legals.netatmo.com/
+- data: Inactive accounts
+  period: Deleted after 3 years of inactivity, unless you object
+  source: https://legals.netatmo.com/
+- data: Customer service data
+  period: Up to 6 years
+  source: https://legals.netatmo.com/
+- data: Camera events
+  period: Until you delete them, or the period you set
+  source: https://legals.netatmo.com/
+user_controls:
+- statement: Weather station data appears on the public WeatherMap only with your explicit consent; otherwise only you
+    see your station.
+  source: https://legals.netatmo.com/
+notes:
+- The policy still cites the EU-US Privacy Shield, which the EU Court of Justice invalidated in 2020.
+- Legrand's Home + Control app (also served by this integration) has its own policy at legals-legrand.netatmo.com,
+  which names Microsoft Azure for hosting and links back to this Netatmo policy.
