@@ -28,12 +28,16 @@ from .const import (
     CONF_DNS_URL,
     CONF_DNS_VERIFY_SSL,
     CONF_LIVE_MEDALS,
+    DATA_DNS_TOKEN,
     DNS_LEARNING_DAYS,
     DOMAIN,
     NAME,
 )
 from .dns_source import DnsSourceError, async_check, clean_url, parse_ip
 from .observation import async_detect_addresses, async_dns_available
+
+# Leave the saved DNS token as it is.
+_KEEP = "<keep>"
 
 
 class PrivacyDataMapConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -102,7 +106,10 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         if user_input is not None:
             config, error = await self._async_check_dns(user_input, saved)
             if error is None:
-                return self._save({CONF_DNS: {**config, CONF_DNS_DETECTED: detected}})
+                token = config.pop(CONF_DNS_TOKEN)
+                return self._save(
+                    {CONF_DNS: {**config, CONF_DNS_DETECTED: detected}}, token=token
+                )
             errors["base"] = error
         shown = user_input or {
             **saved,
@@ -146,7 +153,7 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         """Confirm; setup deletes what was learned when the option is gone."""
         if user_input is None:
             return self.async_show_form(step_id="dns_off")
-        return self._save({CONF_DNS: None})
+        return self._save({CONF_DNS: None}, token=None)
 
     async def _async_check_dns(
         self, user_input: dict[str, Any], saved: dict[str, Any]
@@ -163,7 +170,7 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         token = str(user_input.get(CONF_DNS_TOKEN) or "").strip()
         if not token and url == saved.get(CONF_DNS_URL):
             # A saved token is only ever sent to the server it was entered for.
-            token = str(saved.get(CONF_DNS_TOKEN) or "")
+            token = str(self.config_entry.data.get(DATA_DNS_TOKEN) or "")
         if not token:
             return {}, "token_needed"
         config = {
@@ -185,9 +192,21 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
             return {}, err.key
         return config, None
 
-    def _save(self, changes: dict[str, Any]) -> ConfigFlowResult:
-        """Save one option without touching the other."""
-        options = {**self.config_entry.options, **changes}
-        return self.async_create_entry(
-            data={key: value for key, value in options.items() if value is not None}
-        )
+    def _save(
+        self, changes: dict[str, Any], token: str | None = _KEEP
+    ) -> ConfigFlowResult:
+        """Save one option without touching the other, and the DNS token apart."""
+        entry = self.config_entry
+        options = {**entry.options, **changes}
+        options = {key: value for key, value in options.items() if value is not None}
+        if token is not _KEEP:
+            data = {k: v for k, v in entry.data.items() if k != DATA_DNS_TOKEN}
+            if token:
+                data[DATA_DNS_TOKEN] = token
+            if (
+                self.hass.config_entries.async_update_entry(entry, data=data)
+                and options == entry.options
+            ):
+                # Only changed options reload by themselves, not a new token.
+                self.hass.config_entries.async_schedule_reload(entry.entry_id)
+        return self.async_create_entry(data=options)

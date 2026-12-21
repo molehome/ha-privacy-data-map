@@ -20,7 +20,11 @@ from homeassistant.util import dt as dt_util
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.privacy_data_map.const import CONF_DNS, DOMAIN
+from custom_components.privacy_data_map.const import (
+    CONF_DNS,
+    DATA_DNS_TOKEN,
+    DOMAIN,
+)
 from custom_components.privacy_data_map.diagnostics import (
     async_get_config_entry_diagnostics,
 )
@@ -61,6 +65,7 @@ class FakeTelltale:
         self.page = 1000
         self.ignore_client = False
         self.url = ""
+        self.token = TOKEN
 
     def look_up(
         self, name: str, when: datetime, client: str = HA, status: str = "cached"
@@ -77,7 +82,7 @@ class FakeTelltale:
 
     async def handle(self, request: web.Request) -> web.Response:
         """Filter and page like the real endpoint."""
-        assert request.headers["Authorization"] == f"Bearer {TOKEN}"
+        assert request.headers["Authorization"] == f"Bearer {self.token}"
         query = dict(request.query)
         self.calls.append(query)
         if self.status != 200:
@@ -287,10 +292,10 @@ async def setup_dns_fixture(
         entry = MockConfigEntry(
             domain=DOMAIN,
             title="Privacy Data Map",
+            data={DATA_DNS_TOKEN: TOKEN},
             options={
                 CONF_DNS: {
                     "url": telltale.url,
-                    "token": TOKEN,
                     "addresses": [HA],
                     "detected": [HA],
                     "verify_ssl": True,
@@ -628,7 +633,8 @@ async def test_options_add_change_and_turn_off(
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
     saved = loaded.options[CONF_DNS]
-    assert saved["token"] == TOKEN
+    assert loaded.data == {DATA_DNS_TOKEN: TOKEN}
+    assert TOKEN not in str(dict(loaded.options))
     assert saved["detected"] == [HA]
     assert loaded.runtime_data.dns is not None
 
@@ -640,7 +646,7 @@ async def test_options_add_change_and_turn_off(
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    assert loaded.options[CONF_DNS]["token"] == TOKEN
+    assert loaded.data == {DATA_DNS_TOKEN: TOKEN}
     assert loaded.options[CONF_DNS]["addresses"] == [HA, "fd00::5"]
     # ...and never sent to a different one.
     result = await open_dns(hass, loaded)
@@ -657,6 +663,7 @@ async def test_options_add_change_and_turn_off(
     await configure(result["flow_id"], {})
     await hass.async_block_till_done()
     assert CONF_DNS not in loaded.options
+    assert loaded.data == {}
     assert loaded.runtime_data.dns is None
     assert "privacy_data_map.dns" not in hass_storage
 
@@ -721,5 +728,63 @@ async def test_options_do_not_overwrite_each_other(
         result["flow_id"], {"live_medals": False}
     )
     await hass.async_block_till_done()
-    assert entry.options[CONF_DNS]["token"] == TOKEN
+    assert entry.data == {DATA_DNS_TOKEN: TOKEN}
+    assert entry.options[CONF_DNS]["url"]
     assert entry.options["live_medals"] is False
+
+
+async def test_token_leaves_the_options(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """0.2.0b1 kept the token in the options, which connected tools can read."""
+    entry = await setup_dns(token=TOKEN)
+    assert entry.data == {DATA_DNS_TOKEN: TOKEN}
+    assert "token" not in entry.options[CONF_DNS]
+    await step(entry, freezer, minutes=15)  # and it still works
+
+
+async def test_new_token_alone_takes_effect(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale
+) -> None:
+    """Replacing only the token reloads, so the old one stops being used."""
+    entry = await setup_dns(verify_ssl=True)
+    telltale.look_up("beekeeper.hivehome.com", dt_util.utcnow() - timedelta(minutes=5))
+    before = dict(entry.options)
+    observer = entry.runtime_data.dns
+    telltale.token = "tt_new_secret"
+    result = await open_dns(hass, entry)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {"url": telltale.url, "token": "tt_new_secret", "addresses": HA},
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    await hass.async_block_till_done()
+    assert dict(entry.options) == before
+    assert entry.data == {DATA_DNS_TOKEN: "tt_new_secret"}
+    assert entry.runtime_data.dns is not observer
+    await entry.runtime_data.dns.async_read()
+    assert entry.runtime_data.dns.status.error is None
+
+
+async def test_long_first_read_survives_a_restart(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer, hass_storage
+) -> None:
+    """Each day read from history is saved before the next is asked for."""
+    for day in range(1, 15):
+        telltale.look_up("beekeeper.hivehome.com", NOW - timedelta(days=day))
+    entry = await setup_dns(learn_from_history=True)
+    source = entry.runtime_data.dns._source
+    real, count = source.async_read, 0
+
+    async def _fails_on_the_fifth(start: datetime, end: datetime):
+        nonlocal count
+        count += 1
+        if count == 5:
+            raise DnsSourceError("gone")
+        return await real(start, end)
+
+    with patch.object(source, "async_read", _fails_on_the_fifth):
+        await entry.runtime_data.dns.async_read()
+    stored = hass_storage["privacy_data_map.dns"]["data"]
+    assert stored["read_day"] == "2026-12-10"
+    assert stored["hosts"]

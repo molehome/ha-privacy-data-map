@@ -384,6 +384,8 @@ class DnsObserver:
             self._credit(data, start, end, result)
             self._from = end
             data["read_day"] = _day(end - timedelta(microseconds=1))
+            # So a restart during a long first read carries on from this day.
+            await _store(self.hass).async_save(data)
         self._finish_learning(data, now)
         _LOGGER.debug("DNS baseline holds %s hosts", len(data["hosts"]))
         await _store(self.hass).async_save(data)

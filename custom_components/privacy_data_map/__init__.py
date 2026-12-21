@@ -9,7 +9,9 @@ from homeassistant.helpers.start import async_at_started
 
 from .const import (
     CONF_DNS,
+    CONF_DNS_TOKEN,
     CONF_LIVE_MEDALS,
+    DATA_DNS_TOKEN,
     DOMAIN,
     ISSUE_NEW_FLOWS,
     SERVICE_RESCAN,
@@ -21,6 +23,21 @@ from .panel import async_register_panel, async_unregister_panel
 from .websocket import async_register_websocket
 
 PLATFORMS: list[Platform] = [Platform.SENSOR]
+
+
+def _move_token(hass: HomeAssistant, entry: PrivacyConfigEntry) -> None:
+    """0.2.0b1 kept the DNS token in the options; move it out of them."""
+    dns = entry.options.get(CONF_DNS)
+    if not dns or CONF_DNS_TOKEN not in dns:
+        return
+    dns = dict(dns)
+    token = dns.pop(CONF_DNS_TOKEN)
+    hass.config_entries.async_update_entry(
+        entry,
+        # A token already in the data is newer.
+        data={DATA_DNS_TOKEN: token, **entry.data},
+        options={**entry.options, CONF_DNS: dns},
+    )
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> bool:
@@ -45,13 +62,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
         )
         entry.async_on_unload(coordinator.live_medals.async_stop)
 
+    _move_token(hass, entry)
     dns = entry.options.get(CONF_DNS)
     if dns and await async_dns_available(hass):
         # Off by default, and only offered in beta versions. Only when the user has
         # added their own DNS server: reads Home Assistant's lookups from it, on
         # the local network.
         coordinator.dns = DnsObserver(
-            hass, dict(dns), coordinator.async_update_listeners, coordinator.connections
+            hass,
+            {**dns, CONF_DNS_TOKEN: entry.data.get(DATA_DNS_TOKEN, "")},
+            coordinator.async_update_listeners,
+            coordinator.connections,
         )
         await coordinator.dns.async_load()
         entry.async_on_unload(coordinator.dns.async_stop)

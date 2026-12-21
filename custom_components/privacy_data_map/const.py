@@ -38,6 +38,9 @@ LIVE_MEDALS_PUBLIC_KEY: Final = "57iHZvtHtqegjDeus5F2DBFa5bQOE2tlg+yUwmshmuM="
 CONF_DNS: Final = "dns"
 CONF_DNS_URL: Final = "url"
 CONF_DNS_TOKEN: Final = "token"
+# Where the token is kept: the entry's data, never its options. Home Assistant
+# hands options to connected tools (such as an MCP server) as they are.
+DATA_DNS_TOKEN: Final = "dns_token"
 CONF_DNS_ADDRESSES: Final = "addresses"
 CONF_DNS_VERIFY_SSL: Final = "verify_ssl"
 CONF_DNS_HISTORY: Final = "learn_from_history"

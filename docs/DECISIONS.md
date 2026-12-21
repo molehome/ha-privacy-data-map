@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | The DNS token lives in the config entry's `data`, not its `options` | 0.2.0b1 kept it in the options, and a connected MCP server returned it to an AI chat |
 | 2026-12-21 | The DNS trial runs in the public repository, as beta versions; normal releases hide the option | Maintainer's choice: simpler than a second repository, and installs through the Marketplace. Anyone who turns on betas can join |
 | 2026-12-21 | The release workflow marks a version like `0.2.0b1` as a pre-release by itself | A beta can't be published as a normal release by mistake |
 | 2026-12-21 | DNS integration covers Home Assistant's own lookups only | Maintainer's choice. Other devices' lookups are the household's browsing |
