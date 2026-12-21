@@ -28,8 +28,12 @@ and queue; this page has what you need first.
 
 ## Known, and expected
 
-- **ZHA may raise "says it's local, but uses the internet".** It is real: zigpy, a library ZHA needs, downloads Zigbee
-  firmware lists. Mark it Expected.
+- **First run of 0.2.0b3 on the live system:** 58 rows, of which 41 are certain (31 matched, 10 Home Assistant itself), 6
+  are "one of" several, 9 likely and 2 not identified. 19 of the 27 integrations that send data show Observed. No alerts.
+- **ZHA doesn't raise "says it's local", though it does use the internet.** zigpy, a library it needs, downloads Zigbee
+  firmware lists. Home Assistant Hardware needs the same library, so the panel says "One of", which never alerts. On a
+  system without Home Assistant Hardware it would alert. Decide in the trial whether "One of" should alert when every
+  candidate says it is local.
 - **One storage address under `cloudflarestorage.com`** is still unexplained. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
 - **Regions of TelltaleDNS missing** ("part of your cluster didn't answer") are read again next time, not lost.
