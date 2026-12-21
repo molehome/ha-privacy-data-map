@@ -46,3 +46,49 @@ retention:
   source: https://ring.com/eu/en/privacy-notice
 notes:
 - For recordings the user is the controller and Ring acts as processor.
+by_region:
+  GB:
+    policies:
+    - title: Ring Privacy Notice (UK)
+      url: https://en-uk.ring.com/pages/privacy-notice
+      version: Updated 31 March 2026
+    controllers:
+    - name: Ring LLC and affiliates
+      country: US
+      role: controller
+      source: https://en-uk.ring.com/pages/privacy-notice
+    stated_data:
+      statement: Account and device information, and recordings from your products when you have a subscription
+        plan with recording turned on.
+      source: https://en-uk.ring.com/pages/privacy-notice
+    transfers:
+      statement: The notice covers data transfers, including under the EU-U.S. and Swiss-U.S. Data Privacy Framework.
+      source: https://en-uk.ring.com/pages/privacy-notice
+    retention:
+    - data: Recordings
+      period: Kept during your recording subscription period
+      source: https://en-uk.ring.com/pages/privacy-notice
+    user_controls:
+    - statement: Ring says it does not sell or otherwise share personal information except as the notice describes.
+      source: https://en-uk.ring.com/pages/privacy-notice
+  US:
+    policies:
+    - title: Ring Privacy Notice (US)
+      url: https://ring.com/privacy-notice
+      version: Last updated 5 June 2026
+    controllers:
+    - name: Ring LLC and affiliates
+      country: US
+      role: controller
+      source: https://ring.com/privacy-notice
+    stated_data:
+      statement: Account and device information, and recordings from your products when you have a subscription
+        plan with recording turned on.
+      source: https://ring.com/privacy-notice
+    retention:
+    - data: Recordings
+      period: Kept during your recording subscription period
+      source: https://ring.com/privacy-notice
+    user_controls:
+    - statement: Ring says it does not sell or otherwise share personal information except as the notice describes.
+      source: https://ring.com/privacy-notice

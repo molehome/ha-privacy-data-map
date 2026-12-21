@@ -29,19 +29,21 @@ categories:
 - energy
 - location
 stated_data:
-  statement: Device information including connected devices (model, manufacturer, software), unique identifiers such as
-    IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices and services.
+  statement: Device information including connected devices (model, manufacturer, software), unique identifiers
+    such as IP and MAC address, and activity on connected devices over time; one policy covers all Samsung devices
+    and services.
   source: https://www.samsung.com/uk/info/privacy/
 recipients:
   statement: Samsung affiliates, companies providing services on Samsung's behalf, trusted partner companies, and
     third-party analytics (Google Analytics, Firebase Analytics, Adobe Analytics).
   source: https://www.samsung.com/uk/info/privacy/
 regions:
-  statement: Processed within and outside your country of residence; data will be transferred to the Republic of Korea.
+  statement: Processed within and outside your country of residence; data will be transferred to the Republic of
+    Korea.
   source: https://www.samsung.com/uk/info/privacy/
 transfers:
-  statement: Data may go to the EEA, Korea, the US, the UK, Switzerland, Singapore, Vietnam, India, Canada, Mexico, the
-    Philippines, Japan and Egypt, among others; Samsung relies on adequacy (including for Korea) and standard
+  statement: Data may go to the EEA, Korea, the US, the UK, Switzerland, Singapore, Vietnam, India, Canada, Mexico,
+    the Philippines, Japan and Egypt, among others; Samsung relies on adequacy (including for Korea) and standard
     contractual clauses.
   source: https://www.samsung.com/uk/info/privacy/
 training:
@@ -59,3 +61,50 @@ user_controls:
 notes:
 - SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific
   section. US users get a separate SmartThings notice.
+by_region:
+  EU:
+    policies:
+    - title: Samsung Datenschutzerklärung (Germany, German)
+      url: https://www.samsung.com/de/info/privacy/
+      version: Not dated
+    controllers:
+    - name: Samsung Electronics Co., Ltd. (Suwon, South Korea)
+      country: KR
+      role: controller
+      source: https://www.samsung.com/de/info/privacy/
+    - name: Samsung Electronics GmbH (SEG)
+      country: DE
+      role: controller for its own services
+      source: https://www.samsung.com/de/info/privacy/
+    notes:
+    - Each EU country has its own Samsung privacy page; this is Germany's, in German.
+  US:
+    policies:
+    - title: Samsung Privacy Policy (US)
+      url: https://www.samsung.com/us/account/privacy-policy/
+      version: Effective 20 July 2026
+    controllers:
+    - name: Samsung Electronics Co., Ltd. and its affiliates
+      country: KR
+      role: controller
+      source: https://www.samsung.com/us/account/privacy-policy/
+  CA:
+    policies:
+    - title: Samsung Privacy Policy (Canada)
+      url: https://www.samsung.com/ca/info/privacy/
+      version: Not dated
+    controllers:
+    - name: Samsung Electronics Co., Ltd. and affiliates, including Samsung Electronics Canada Inc.
+      country: KR/CA
+      role: controller
+      source: https://www.samsung.com/ca/info/privacy/
+  AU:
+    policies:
+    - title: Samsung Privacy Policy (Australia)
+      url: https://www.samsung.com/au/info/privacy/
+      version: Effective 21 February 2023
+    controllers:
+    - name: Samsung Electronics Australia Pty Limited
+      country: AU
+      role: controller
+      source: https://www.samsung.com/au/info/privacy/

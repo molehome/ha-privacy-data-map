@@ -60,3 +60,50 @@ notes:
 - This custom integration controls Samsung TVs locally and, optionally, through your SmartThings account.
 - SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific
   section. US users get a separate SmartThings notice.
+by_region:
+  EU:
+    policies:
+    - title: Samsung Datenschutzerklärung (Germany, German)
+      url: https://www.samsung.com/de/info/privacy/
+      version: Not dated
+    controllers:
+    - name: Samsung Electronics Co., Ltd. (Suwon, South Korea)
+      country: KR
+      role: controller
+      source: https://www.samsung.com/de/info/privacy/
+    - name: Samsung Electronics GmbH (SEG)
+      country: DE
+      role: controller for its own services
+      source: https://www.samsung.com/de/info/privacy/
+    notes:
+    - Each EU country has its own Samsung privacy page; this is Germany's, in German.
+  US:
+    policies:
+    - title: Samsung Privacy Policy (US)
+      url: https://www.samsung.com/us/account/privacy-policy/
+      version: Effective 20 July 2026
+    controllers:
+    - name: Samsung Electronics Co., Ltd. and its affiliates
+      country: KR
+      role: controller
+      source: https://www.samsung.com/us/account/privacy-policy/
+  CA:
+    policies:
+    - title: Samsung Privacy Policy (Canada)
+      url: https://www.samsung.com/ca/info/privacy/
+      version: Not dated
+    controllers:
+    - name: Samsung Electronics Co., Ltd. and affiliates, including Samsung Electronics Canada Inc.
+      country: KR/CA
+      role: controller
+      source: https://www.samsung.com/ca/info/privacy/
+  AU:
+    policies:
+    - title: Samsung Privacy Policy (Australia)
+      url: https://www.samsung.com/au/info/privacy/
+      version: Effective 21 February 2023
+    controllers:
+    - name: Samsung Electronics Australia Pty Limited
+      country: AU
+      role: controller
+      source: https://www.samsung.com/au/info/privacy/

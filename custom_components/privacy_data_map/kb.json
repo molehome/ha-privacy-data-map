@@ -8569,6 +8569,80 @@
    "vendor": "Renault"
   },
   "ring": {
+   "by_region": {
+    "GB": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Ring LLC and affiliates",
+       "role": "controller",
+       "source": "https://en-uk.ring.com/pages/privacy-notice"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Ring Privacy Notice (UK)",
+       "url": "https://en-uk.ring.com/pages/privacy-notice",
+       "version": "Updated 31 March 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Recordings",
+       "period": "Kept during your recording subscription period",
+       "source": "https://en-uk.ring.com/pages/privacy-notice"
+      }
+     ],
+     "stated_data": {
+      "source": "https://en-uk.ring.com/pages/privacy-notice",
+      "statement": "Account and device information, and recordings from your products when you have a subscription plan with recording turned on."
+     },
+     "transfers": {
+      "source": "https://en-uk.ring.com/pages/privacy-notice",
+      "statement": "The notice covers data transfers, including under the EU-U.S. and Swiss-U.S. Data Privacy Framework."
+     },
+     "user_controls": [
+      {
+       "source": "https://en-uk.ring.com/pages/privacy-notice",
+       "statement": "Ring says it does not sell or otherwise share personal information except as the notice describes."
+      }
+     ]
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Ring LLC and affiliates",
+       "role": "controller",
+       "source": "https://ring.com/privacy-notice"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Ring Privacy Notice (US)",
+       "url": "https://ring.com/privacy-notice",
+       "version": "Last updated 5 June 2026"
+      }
+     ],
+     "retention": [
+      {
+       "data": "Recordings",
+       "period": "Kept during your recording subscription period",
+       "source": "https://ring.com/privacy-notice"
+      }
+     ],
+     "stated_data": {
+      "source": "https://ring.com/privacy-notice",
+      "statement": "Account and device information, and recordings from your products when you have a subscription plan with recording turned on."
+     },
+     "user_controls": [
+      {
+       "source": "https://ring.com/privacy-notice",
+       "statement": "Ring says it does not sell or otherwise share personal information except as the notice describes."
+      }
+     ]
+    }
+   },
    "categories": [
     "images",
     "audio",
@@ -8805,6 +8879,85 @@
    "vendor": "RTE (Réseau de Transport d'Électricité)"
   },
   "samsungtv_smart": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "AU",
+       "name": "Samsung Electronics Australia Pty Limited",
+       "role": "controller",
+       "source": "https://www.samsung.com/au/info/privacy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Samsung Privacy Policy (Australia)",
+       "url": "https://www.samsung.com/au/info/privacy/",
+       "version": "Effective 21 February 2023"
+      }
+     ]
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "KR/CA",
+       "name": "Samsung Electronics Co., Ltd. and affiliates, including Samsung Electronics Canada Inc.",
+       "role": "controller",
+       "source": "https://www.samsung.com/ca/info/privacy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Samsung Privacy Policy (Canada)",
+       "url": "https://www.samsung.com/ca/info/privacy/",
+       "version": "Not dated"
+      }
+     ]
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "KR",
+       "name": "Samsung Electronics Co., Ltd. (Suwon, South Korea)",
+       "role": "controller",
+       "source": "https://www.samsung.com/de/info/privacy/"
+      },
+      {
+       "country": "DE",
+       "name": "Samsung Electronics GmbH (SEG)",
+       "role": "controller for its own services",
+       "source": "https://www.samsung.com/de/info/privacy/"
+      }
+     ],
+     "notes": [
+      "Each EU country has its own Samsung privacy page; this is Germany's, in German."
+     ],
+     "policies": [
+      {
+       "title": "Samsung Datenschutzerklärung (Germany, German)",
+       "url": "https://www.samsung.com/de/info/privacy/",
+       "version": "Not dated"
+      }
+     ]
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "KR",
+       "name": "Samsung Electronics Co., Ltd. and its affiliates",
+       "role": "controller",
+       "source": "https://www.samsung.com/us/account/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Samsung Privacy Policy (US)",
+       "url": "https://www.samsung.com/us/account/privacy-policy/",
+       "version": "Effective 20 July 2026"
+      }
+     ]
+    }
+   },
    "categories": [
     "media"
    ],
@@ -9116,6 +9269,85 @@
    "vendor": "Sleep Number"
   },
   "smartthings": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "AU",
+       "name": "Samsung Electronics Australia Pty Limited",
+       "role": "controller",
+       "source": "https://www.samsung.com/au/info/privacy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Samsung Privacy Policy (Australia)",
+       "url": "https://www.samsung.com/au/info/privacy/",
+       "version": "Effective 21 February 2023"
+      }
+     ]
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "KR/CA",
+       "name": "Samsung Electronics Co., Ltd. and affiliates, including Samsung Electronics Canada Inc.",
+       "role": "controller",
+       "source": "https://www.samsung.com/ca/info/privacy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Samsung Privacy Policy (Canada)",
+       "url": "https://www.samsung.com/ca/info/privacy/",
+       "version": "Not dated"
+      }
+     ]
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "KR",
+       "name": "Samsung Electronics Co., Ltd. (Suwon, South Korea)",
+       "role": "controller",
+       "source": "https://www.samsung.com/de/info/privacy/"
+      },
+      {
+       "country": "DE",
+       "name": "Samsung Electronics GmbH (SEG)",
+       "role": "controller for its own services",
+       "source": "https://www.samsung.com/de/info/privacy/"
+      }
+     ],
+     "notes": [
+      "Each EU country has its own Samsung privacy page; this is Germany's, in German."
+     ],
+     "policies": [
+      {
+       "title": "Samsung Datenschutzerklärung (Germany, German)",
+       "url": "https://www.samsung.com/de/info/privacy/",
+       "version": "Not dated"
+      }
+     ]
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "KR",
+       "name": "Samsung Electronics Co., Ltd. and its affiliates",
+       "role": "controller",
+       "source": "https://www.samsung.com/us/account/privacy-policy/"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Samsung Privacy Policy (US)",
+       "url": "https://www.samsung.com/us/account/privacy-policy/",
+       "version": "Effective 20 July 2026"
+      }
+     ]
+    }
+   },
    "categories": [
     "occupancy",
     "energy",
