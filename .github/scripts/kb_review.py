@@ -83,6 +83,8 @@ SAFE_DOMAIN = re.compile(r"^[a-z0-9_]{1,64}$")
 
 
 def message(login: str, domain: str, result: dict) -> str:
+    if result.get("status") == "withdrawn":
+        return "This review no longer counts."
     # Only repeat the domain if it looks like a real integration domain: no markup, no @mentions.
     if not SAFE_DOMAIN.match(domain or ""):
         return "Thanks. We couldn't record this review: the integration domain isn't valid. Edit the issue to fix it."
@@ -99,8 +101,6 @@ def message(login: str, domain: str, result: dict) -> str:
             "so the entry shows **Disputed** until a maintainer corrects it. "
             "If you haven't already, say which statement is wrong and what the source says."
         )
-    if status == "withdrawn":
-        return "This review no longer counts."
     return f"@{login}, this review doesn't count yet: {result.get('reason', 'it could not be processed')} Edit the issue to fix it."
 
 

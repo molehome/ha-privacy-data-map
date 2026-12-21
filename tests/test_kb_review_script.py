@@ -72,3 +72,10 @@ def test_messages() -> None:
     assert "doesn't count" in kb_review.message(
         "al", "hive", {"status": "rejected", "reason": "x."}
     )
+
+
+def test_withdrawn_message_needs_no_domain() -> None:
+    """Closing a review as not planned says it no longer counts (found in the 2026-12-21 end-to-end test)."""
+    assert kb_review.message("someone", "", {"status": "withdrawn"}) == (
+        "This review no longer counts."
+    )
