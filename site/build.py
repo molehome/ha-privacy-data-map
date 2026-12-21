@@ -126,7 +126,7 @@ def host(url: str) -> str:
 # --------------------------------------------------------------------------- layout
 NAV = [
     ("/kb/", "Knowledge base"),
-    ("/request/", "Request an integration"),
+    ("/request/", "Request an addition"),
     ("/reviews/", "How reviews work"),
     ("/#install", "Install"),
 ]
