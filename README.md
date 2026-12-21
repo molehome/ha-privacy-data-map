@@ -2,7 +2,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** pre-release, not yet tagged. Install from `main` through a custom repository. The first release (v0.1.0) waits until the knowledge base is bigger. The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** first release, v0.1.0. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
 > **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on.
 
@@ -39,6 +39,7 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
 | Action | `privacy_data_map.rescan` |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
+| Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
 | Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default) |
 
 Example automation for the change alert:
@@ -79,6 +80,20 @@ Each integration's connection carries one of these labels. Nothing is guessed.
 Connections are shown as **Cloud** (talks to a company's servers), **Local** (talks to a device on your network), **Internal** (talks to nothing; it only works things out inside Home Assistant, such as Sun or templates; the manifest calls this `calculated`) or **Unknown**.
 
 What a vendor says happens to the data comes from the bundled knowledge base: each statement is linked to the vendor's own policy and dated.
+
+## Regions
+
+Some vendors publish different privacy policies for different places. The knowledge base can hold one per region:
+the EU and EEA, the UK, the US, Canada and Australia. Privacy Data Map picks the one that applies to you from the
+country set in **Settings → System → General**. It reads that setting locally; nothing is looked up online.
+
+| What you see | Meaning |
+| --- | --- |
+| No label | The vendor publishes one policy worldwide, or the knowledge base has the policy for your region |
+| **Not your region** | The knowledge base doesn't have this vendor's policy for your region yet. The entry shows the policy it does have, labelled with the region it covers, so you can tell it may not apply to you |
+
+Entries on [privacydatamap.org](https://privacydatamap.org) have a tab for each region, and reviews count per region.
+Know where a vendor's policy for your region is? [Tell us](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_entry.yml&title=Regional%20policy%3A%20).
 
 ## Reviews and medals
 
