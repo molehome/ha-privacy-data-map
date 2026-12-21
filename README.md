@@ -96,7 +96,7 @@ or by opening a [review issue](https://github.com/molehome/ha-privacy-data-map/i
 A confirmed email review is worth 1 point and a GitHub review 2. Medals reset when an entry changes. By default the panel shows
 medals from a snapshot bundled with the integration, refreshed every two weeks, and only when an entry's medal changes, so the integration never contacts the site.
 More reviews that keep an entry at the same medal don't create an update.
-[How to contribute an entry](kb/README.md). Missing an integration? [Request it](https://privacydatamap.org/request/).
+[How to contribute an entry](kb/README.md). Missing an integration? [Request an addition](https://privacydatamap.org/request/).
 
 ### Live medal updates (optional, off by default)
 

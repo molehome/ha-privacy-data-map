@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | Site menu item reads "Request an addition" | Maintainer's wording |
+| 2026-12-21 | Knowledge-base scope: the top 500 integrations by installs; only cloud ones get hand-written entries; anything needing the maintainer goes in `docs/kb-needs-you.yaml` | Maintainer's direction; local and internal integrations are already shown correctly from their manifests |
+| 2026-12-21 | HTML5 push, Opower, CalDAV, IMAP, Scrape, Feedreader, Remote Calendar, Certificate Expiry and Uptime Kuma get no vendor entry | They talk to a server or company the user chooses, so there is no single policy to cite |
 | 2026-12-21 | **Opt-in live medal updates**, amending "no network calls": off by default; when on, one daily `GET /api/live-medals` at a random minute, no identifier, version, query string or cookie, fixed User-Agent | Maintainer agreed, on condition that every doc and the options screen say plainly it is the only network call and only if you want it |
 | 2026-12-21 | Live medals are signed with Ed25519; the private key was generated inside Cloudflare and exists only as a non-exportable Worker `secret_key`; the public key ships in `const.py` | A compromised or spoofed site can't change what installs show, and the key never passed through anyone's machine |
 | 2026-12-21 | Live medals can change medal levels only, in memory; entries still change only in releases; a file older than 45 days is ignored | Remote data can change a badge, never what the map says about data flows |

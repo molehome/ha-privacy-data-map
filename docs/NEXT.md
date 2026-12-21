@@ -1,18 +1,19 @@
 # Handover: where things stand and what's next
 
-Last updated: 2026-12-20, end of the first build session (after the security review and its fixes).
+Last updated: 2026-12-21, end of the second build session (v0.1.0 release).
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | Phase 1 complete, running on the maintainer's live Home Assistant from `main`. No release tagged yet |
-| Knowledge base (`kb/`) | 40 entries: 38 draft, 2 incomplete (`netatmo`, `smartthings`). Covers all 25 cloud integrations on the maintainer's instance plus 15 more |
-| Site ([privacydatamap.org](https://privacydatamap.org)) | Live. Built from `site/` by Cloudflare Workers Builds on every push to `main` |
-| Reviews | Email (1 point) and GitHub (2 points) both live. One real review so far: `alexa_devices`, Bronze |
-| Medals in the panel | The medal pill (or "Needs review") links to the entry's review page; there is no separate review link. Snapshot `kb/medals.json`, refreshed every other Monday by `refresh-medals.yml`, only when a medal level changes |
-| Review protections | Security review done 2026-12-20; all findings fixed (see below) |
-| CI | `validate.yml` (hassfest, HACS, tests, lint, bundle check, site build, Worker tests), CodeQL, Dependabot (actions, pip, npm in `site/`) |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21. Phase 1 plus opt-in live medal updates (off by default) |
+| Knowledge base (`kb/`) | 89 entries, all drafts ("Needs review"); 3 incomplete (`radio_browser`, `forecast_solar`: no policy exists; `growatt_server`/`yolink`/`ezviz`/`tibber` carry gaps) |
+| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. 117 cloud entries still to write, 9 that need the maintainer ([kb-needs-you.yaml](kb-needs-you.yaml)), 17 with unclear connection type |
+| Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
+| Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
+| Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
+| Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
+| CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them) |
 
 ## Infrastructure
 
@@ -21,8 +22,8 @@ Last updated: 2026-12-20, end of the first build session (after the security rev
 | Domains | `privacydatamap.org` (main), `privacydatamap.com` and `www.` redirect. Cloudflare Registrar, locked, auto-renew, WHOIS privacy |
 | DNSSEC | Turned on 2026-12-20, pending at the time of writing. Do not toggle it; check it went active |
 | TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
-| Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER` |
-| Database | D1 `privacydatamap-reviews` |
+| Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY` (Ed25519 `secret_key`, sign only, generated inside Cloudflare, never exported). Invocation logs off |
+| Database | D1 `privacydatamap-reviews`: tables `reviews`, `requests`, `request_log` |
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
 | Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk. Quota 200 a day (checked 2026-12-20 via `GET /accounts/{id}/email/sending/limits`); it rises automatically with reputation, or on request. Workers Paid includes 3,000 a month, then $0.35 per 1,000. Reputation healthy; suspension risk at 2% complaints, 70% bounces or 40% spam rejections (after 100 sends) sustained for 168 h. If the quota rises, raise `MAX_EMAILS_PER_DAY` to about 75% of it |
 | Email in | `privacy@privacydatamap.org` forwards to the maintainer; everything else is dropped |
@@ -32,7 +33,7 @@ Last updated: 2026-12-20, end of the first build session (after the security rev
 ## Decided, so don't reopen
 
 - One branch: `main`.
-- The integration makes no network calls; medals ship as a snapshot.
+- The integration makes no network calls unless the user turns on live medal updates (off by default, the only one); bundled medals ship as a snapshot.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
 - Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.
@@ -53,22 +54,19 @@ Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` pl
 
 ## Next, in order
 
-1. **Requests from the site.** Somewhere on privacydatamap.org for anyone to ask for an integration to be added
-   (proposal below). Not built yet.
-2. **Show the panel on the site.** The site explains the knowledge base but never shows what the integration
-   looks like in Home Assistant (proposal below). Not built yet.
-3. **Decide: first release before or after expanding the knowledge base.** Recommendation: tag v0.1.0 first.
-4. **Fix the two incomplete entries**: `smartthings` (now live on the maintainer's instance) and `netatmo`.
-5. **Expand the knowledge base, batch 3**: about 50 of the most-installed cloud integrations without an entry,
-   using Home Assistant's public install counts. Same process as batches 1 and 2: draft from the vendor's own
-   policy, check every statement against its source a second time, fix, build, deploy. Long-term target and
-   tiers: see "Knowledge base: how big it should get" below.
-6. **Test a real GitHub review** end to end (open an issue from the `kb_review` template).
-7. **Merge open Dependabot pull requests.**
-8. **Decide: opt-in live medal updates** (proposal below). Not built; would amend the "no network calls" decision.
-9. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry.
+1. **Knowledge base: keep working through [KB-QUEUE.md](KB-QUEUE.md).** Same process: draft from the vendor's own
+   policy (fetched to text; Chrome for script-rendered pages), every statement linked to its source, a second check
+   that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
+2. **Do the "needs you" list together** ([kb-needs-you.yaml](kb-needs-you.yaml)): sites that need approval or a
+   sign-in, or whose policy couldn't be found.
+3. **Check DNSSEC went active** on both domains (it was still pending on 2026-12-21). Don't toggle it.
+4. **Classify the 17 unclear custom integrations** (no `iot_class` in their manifest).
+5. **Retire or update `bmw_connected_drive`**: the core BMW integration was removed in Home Assistant 2026.10; the
+   community replacement is `bavariandata` (already in the knowledge base).
+6. Later: Phase 3 (DNS observation via TelltaleDNS), default Marketplace listing, Home Assistant brands entry,
+   Tier 3 generated "stays local" stubs.
 
-## Proposal: showing the panel on the site
+## Built 2026-12-21: showing the panel on the site (original proposal)
 
 Requested by the maintainer on 2026-12-20: the website needs an example of the dashboard to show what this
 actually does.
@@ -84,7 +82,7 @@ actually does.
 | Not doing | No live or interactive demo: it would need a hosted Home Assistant, and a static image tells the story |
 | Optional | An annotated version of the Record of processing shot, with three numbered callouts: the connection, the company and region, the medal you can select to review the entry |
 
-## Proposal: requesting an integration
+## Built 2026-12-21: requesting an integration (original proposal; as built: no free-text note, threshold 1)
 
 - A "Request an integration" form on the knowledge-base page and on a page of its own.
 - Fields: integration domain or name (required), optional link to its Home Assistant docs page, optional note.
@@ -130,7 +128,7 @@ Biggest gaps on 2026-12-20, by installs: `co2signal`, `google`, `speedtestdotnet
 
 Caveat: `iot_class` is the developer's own label. A "local" integration found to call a cloud gets a hand-written entry.
 
-## Proposal: opt-in live medal updates
+## Built 2026-12-21: opt-in live medal updates (original proposal; as built, see DESIGN.md)
 
 Asked by the maintainer on 2026-12-20: could users who want faster review updates switch on pulling medals from
 privacydatamap.org, instead of waiting for the bundled snapshot? Yes; `GET /api/medals` already exists and
