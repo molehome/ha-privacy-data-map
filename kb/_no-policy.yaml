@@ -1,0 +1,18 @@
+# Integrations whose service publishes no privacy policy we could find.
+# Shown on privacydatamap.org/no-policy/. Only list a service after a real search,
+# and record where you looked. Remove it once its policy is found and its entry is written.
+forecast_solar:
+  name: Forecast.Solar
+  vendor: Forecast.Solar
+  checked: '2026-12-21'
+  looked_at:
+  - https://forecast.solar/privacy
+  - https://forecast.solar/datenschutz
+  - https://doc.forecast.solar/privacy
+radio_browser:
+  name: Radio Browser
+  vendor: radio-browser.info (community project)
+  checked: '2026-12-21'
+  looked_at:
+  - https://www.radio-browser.info/
+  - https://api.radio-browser.info/

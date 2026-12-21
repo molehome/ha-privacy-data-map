@@ -112,3 +112,10 @@ addresses, is kept. The Worker's own warnings and errors still are; they never i
 
 `src/img/panel-*.webp` are captured by `scripts/screenshots.py` from a throwaway Home Assistant with a demo home, never
 a real one. Re-run it whenever the panel changes.
+
+## No privacy policy found
+
+`/no-policy/` lists the integrations in `kb/_no-policy.yaml`. `POST /api/policy-submissions` takes a domain from that
+list and an https link (Turnstile, 5 per network per day; D1 `policy_submissions`, deleted after 90 days).
+`.github/workflows/policy-submissions.yml` reads them hourly from `POST /api/policy-submissions/pending` with its own
+OIDC token and keeps one `policy-submission` issue per integration.

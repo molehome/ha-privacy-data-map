@@ -248,8 +248,47 @@
     showList();
   }
 
+  // Send the link to a privacy policy for an integration on /no-policy/.
+  function policyForm() {
+    const form = document.querySelector("[data-policy]");
+    if (!form) return;
+    const msg = form.querySelector("[data-msg]");
+    const button = form.querySelector("button[type=submit]");
+    const say = (text, error = false) => { msg.textContent = text; msg.classList.toggle("error", error); };
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.domain.value) { say("Choose the integration.", true); form.domain.focus(); return; }
+      if (!form.url.value.trim().startsWith("https://")) { say("Enter the full https:// link.", true); form.url.focus(); return; }
+      const token = form.querySelector("[name='cf-turnstile-response']");
+      if (!token || !token.value) { say("Wait for the bot check to finish, then send again.", true); return; }
+      button.disabled = true;
+      say("Sending…");
+      try {
+        const res = await fetch("/api/policy-submissions", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ domain: form.domain.value, url: form.url.value.trim(), turnstile: token.value }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok) {
+          say(body.status === "already"
+            ? "We already have that link. Thank you."
+            : "Thank you. We'll read the policy, write the entry and update this list.");
+          form.url.value = "";
+        } else {
+          say(body.error || "That couldn't be sent. Try again in a minute.", true);
+        }
+      } catch {
+        say("That couldn't be sent. Check your connection and try again.", true);
+      }
+      button.disabled = false;
+      if (window.turnstile) window.turnstile.reset();
+    });
+  }
+
   medals();
   search();
   reviewForm();
   requestForm();
+  policyForm();
 })();

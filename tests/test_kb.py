@@ -137,3 +137,17 @@ def test_unknown_or_missing_medal_is_needs_review() -> None:
     entry = _entries()["hive"]
     assert kb.summarise(entry)["medal"] == "none"
     assert kb.summarise({**entry, "_medal": {"medal": "platinum"}})["medal"] == "none"
+
+
+def test_no_policy_list_matches_incomplete_entries() -> None:
+    """Every integration on /no-policy/ has an entry marked incomplete, with where we looked."""
+    import yaml
+
+    kb_dir = Path(__file__).parents[1] / "kb"
+    listed = yaml.safe_load((kb_dir / "_no-policy.yaml").read_text()) or {}
+    for domain, info in listed.items():
+        entry = yaml.safe_load((kb_dir / f"{domain}.yaml").read_text())
+        assert entry["status"] == "incomplete", domain
+        assert info["looked_at"] and all(
+            u.startswith("https://") for u in info["looked_at"]
+        ), domain

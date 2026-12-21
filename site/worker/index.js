@@ -355,6 +355,7 @@ async function githubKeys(force = false) {
 
 const b64urlDecode = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 
+export const POLICY_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/policy-submissions.yml@refs/heads/main` };
 export const HELD_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/held-reviews.yml@refs/heads/main` };
 
 export async function verifyGithubToken(token, audience, now = Date.now(), expect = { events: ["issues"], workflow: GH_WORKFLOW }) {
@@ -615,6 +616,86 @@ async function liveMedals(request, env, ctx) {
   return request.method === "HEAD" ? new Response(null, { status: 200, headers: res.headers }) : res;
 }
 
+// ---------------------------------------------------------------- policy links
+// For integrations listed at /no-policy/: anyone (usually the service's owner) can send
+// the link to its privacy policy. Only the link is kept; a maintainer checks the page.
+const POLICY_PER_NET_PER_DAY = 5;
+const POLICY_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+export function policyUrl(raw) {
+  const text = String(raw || "").trim();
+  if (text.length > 300) return null;
+  let u;
+  try {
+    u = new URL(text);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:" || u.username || u.password || !u.hostname.includes(".")) return null;
+  if (/^(localhost|127\.|10\.|192\.168\.|\[)/.test(u.hostname)) return null;
+  u.hash = "";
+  return u.toString();
+}
+
+let noPolicyCache = null;
+async function noPolicy(env, origin) {
+  if (!noPolicyCache) {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/data/no-policy.json`));
+    noPolicyCache = new Set(await res.json());
+  }
+  return noPolicyCache;
+}
+
+async function submitPolicy(request, env) {
+  const url = new URL(env.SITE_ORIGIN);
+  if (request.headers.get("origin") !== url.origin) return json(403, { error: "Links can only be sent from privacydatamap.org." });
+  if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send it as JSON." });
+  const raw = await request.text();
+  if (raw.length > 4096) return json(413, { error: "That's too long." });
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json(400, { error: "That couldn't be read." });
+  }
+  const domain = requestDomain(body.domain);
+  if (!domain || !(await noPolicy(env, url.origin)).has(domain)) return json(404, { error: "Choose an integration from the list." });
+  const link = policyUrl(body.url);
+  if (!link) return json(400, { error: "Enter the full https:// link to the privacy policy." });
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (!body.turnstile || !(await verifyTurnstile(env, String(body.turnstile), ip)))
+    return json(400, { error: "The bot check didn't pass. Reload the page and try again." });
+  const now = Date.now();
+  const prefix = networkPrefix(ip);
+  const netHash = prefix ? await hmac(env.PEPPER, `pol:${prefix}`) : null;
+  if (netHash) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM policy_submissions WHERE net_hash = ? AND created_at > ?")
+      .bind(netHash, now - 24 * 60 * 60 * 1000).first();
+    if (recent.n >= POLICY_PER_NET_PER_DAY) return json(429, { error: "Too many links from your network today. Try again tomorrow." });
+  }
+  const dup = await env.DB.prepare("SELECT 1 FROM policy_submissions WHERE domain = ? AND url = ?").bind(domain, link).first();
+  if (!dup) {
+    await env.DB.prepare("INSERT INTO policy_submissions (domain, url, net_hash, created_at) VALUES (?, ?, ?, ?)")
+      .bind(domain, link, netHash, now).run();
+  }
+  return json(200, { status: dup ? "already" : "received" });
+}
+
+// Submitted links, for the policy-submissions workflow only.
+async function pendingPolicies(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  try {
+    await verifyGithubToken(auth.replace(/^Bearer\s+/i, ""), env.SITE_ORIGIN, Date.now(), POLICY_TOKEN);
+  } catch (err) {
+    console.warn("policy list: token rejected", err.message);
+    return json(401, { error: "Not allowed." });
+  }
+  const { results } = await env.DB.prepare(
+    "SELECT domain, url, MIN(created_at) AS first FROM policy_submissions GROUP BY domain, url ORDER BY domain, first",
+  ).all();
+  return json(200, { submissions: results.map((r) => ({ domain: r.domain, url: r.url, first: new Date(r.first).toISOString().slice(0, 10) })) });
+}
+
 async function cleanup(env) {
   const now = Date.now();
   await env.DB.batch([
@@ -622,6 +703,8 @@ async function cleanup(env) {
     env.DB.prepare("UPDATE reviews SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?").bind(now - IP_TTL_MS),
     env.DB.prepare("UPDATE reviews SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - NET_TTL_MS),
     env.DB.prepare("DELETE FROM request_log WHERE created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
+    env.DB.prepare("UPDATE policy_submissions SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
+    env.DB.prepare("DELETE FROM policy_submissions WHERE created_at < ?").bind(now - POLICY_TTL_MS),
   ]);
 }
 
@@ -653,6 +736,14 @@ export default {
         if (request.method === "POST") return await submitRequest(request, env);
         if (request.method === "GET" || request.method === "HEAD") return await listRequests(env);
         return json(405, { error: "Use GET or POST." }, { allow: "GET, POST" });
+      }
+      if (url.pathname === "/api/policy-submissions") {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        return await submitPolicy(request, env);
+      }
+      if (url.pathname === "/api/policy-submissions/pending") {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        return await pendingPolicies(request, env);
       }
       if (url.pathname === "/api/live-medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });

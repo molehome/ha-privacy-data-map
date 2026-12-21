@@ -40,3 +40,13 @@ CREATE TABLE IF NOT EXISTS request_log (
 CREATE INDEX IF NOT EXISTS request_log_net ON request_log (net_hash, created_at);
 CREATE INDEX IF NOT EXISTS request_log_domain ON request_log (domain, net_hash);
 CREATE INDEX IF NOT EXISTS request_log_time ON request_log (created_at);
+
+-- Links to privacy policies sent for integrations on /no-policy/. Deleted after 90 days.
+CREATE TABLE IF NOT EXISTS policy_submissions (
+  domain     TEXT NOT NULL,
+  url        TEXT NOT NULL,                 -- https link only
+  net_hash   TEXT,                          -- HMAC of the network block, cleared after 30 days
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS policy_submissions_net ON policy_submissions (net_hash, created_at);
+CREATE INDEX IF NOT EXISTS policy_submissions_domain ON policy_submissions (domain, url);

@@ -186,6 +186,7 @@ def page(
     </div>
     <ul class="foot-links">
       <li><a href="/privacy/">Privacy notice</a></li>
+      <li><a href="/no-policy/">No privacy policy found</a></li>
       <li><a href="/.well-known/security.txt">Security contact</a></li>
       <li><a href="{REPO}">Source code (MIT)</a></li>
       <li><a href="{REPO}/tree/main/kb">Knowledge base data (CC BY 4.0)</a></li>
@@ -469,7 +470,8 @@ def kb_index(entries: list[dict]) -> str:
   </table>
   </div>
   <p class="empty" data-empty hidden>No integration matches that. <a href="/request/">Ask for it to be added</a>.</p>
-  <p class="fine">Missing an integration you use? <a href="/request/">Request it</a>. The most requested are written first.</p>
+  <p class="fine">Missing an integration you use? <a href="/request/">Request it</a>. The most requested are written first.
+  Some services publish no privacy policy at all: <a href="/no-policy/">see the list</a>.</p>
 </section>"""
     return page(
         "Knowledge base",
@@ -619,6 +621,62 @@ def request_page() -> str:
     )
 
 
+def load_no_policy() -> dict[str, dict]:
+    path = KB / "_no-policy.yaml"
+    return yaml.safe_load(path.read_text()) or {} if path.exists() else {}
+
+
+def no_policy_page(items: dict[str, dict]) -> str:
+    rows = "".join(
+        f"""<tr><th scope="row">{e(v["name"])}<span class="dom">{e(d)}</span></th><td>{e(v["vendor"])}</td>
+<td>{e(v["checked"])}</td><td><ul class="looked">{"".join(f"<li>{e(host(u))}{e(u.split(host(u), 1)[-1])}</li>" for u in v.get("looked_at", []))}</ul></td></tr>"""
+        for d, v in sorted(items.items(), key=lambda kv: kv[1]["name"].lower())
+    )
+    options = "".join(
+        f'<option value="{e(d)}">{e(v["name"])}</option>'
+        for d, v in sorted(items.items(), key=lambda kv: kv[1]["name"].lower())
+    )
+    body = f"""
+<article class="wrap prose no-policy">
+  <h1>No privacy policy found</h1>
+  <p class="lede">These integrations send data to a service that, as far as we could find, publishes no privacy policy.
+  Without one, we can't say what happens to your data.</p>
+  <p>This isn't an accusation. Many are small community projects. It means only that we looked and couldn't find
+  a policy, and the knowledge base shows these integrations as incomplete until we can.</p>
+  <div class="table-scroll">
+  <table class="register">
+    <thead><tr><th scope="col">Integration</th><th scope="col">Service</th><th scope="col">Last checked</th><th scope="col">Where we looked</th></tr></thead>
+    <tbody>{rows or '<tr><td colspan="4">None at the moment.</td></tr>'}</tbody>
+  </table>
+  </div>
+
+  <h2 id="submit">Run one of these services? Send us the link</h2>
+  <p>If your service has a privacy policy, or you've just published one, send us the link. We read it, write the
+  knowledge-base entry from it and take the integration off this list. Anyone can send a link; we check the page
+  ourselves before changing anything.</p>
+  <form class="request-form" data-policy novalidate>
+    <label class="field"><span>Integration</span>
+      <select name="domain" required><option value="">Choose…</option>{options}</select></label>
+    <label class="field"><span>Link to the privacy policy</span>
+      <input type="url" name="url" required maxlength="300" placeholder="https://…" autocomplete="off"></label>
+    <div class="cf-turnstile" data-sitekey="{e(TURNSTILE_SITEKEY)}" data-theme="light"></div>
+    <p class="form-msg" role="status" aria-live="polite" data-msg></p>
+    <button class="btn primary" type="submit">Send the link</button>
+  </form>
+  <p class="fine">No email or account needed. We keep the link you send and, for 30 days, a one-way fingerprint of
+  your network to stop floods of submissions. The link is posted in a public issue on
+  <a href="{REPO}/issues?q=label%3Apolicy-submission">GitHub</a> so the change can be tracked.
+  <a href="/privacy/#policy-links">Privacy notice</a>.</p>
+</article>"""
+    return page(
+        "No privacy policy found",
+        body,
+        path="/no-policy/",
+        description="Home Assistant integrations whose services publish no privacy policy we could find.",
+        scripts=("/app.js", "https://challenges.cloudflare.com/turnstile/v0/api.js"),
+    )
+
+
 def simple(title: str, inner: str, path: str, description: str) -> str:
     return page(
         title,
@@ -745,6 +803,8 @@ def main() -> None:
         write(f"kb/{x['domain']}/index.html", entry_page(x))
         write(f"review/{x['domain']}/index.html", review_page(x))
     write("request/index.html", request_page())
+    no_policy = load_no_policy()
+    write("no-policy/index.html", no_policy_page(no_policy))
     write(
         "reviews/index.html",
         simple(
@@ -808,9 +868,15 @@ def main() -> None:
             "Page not found.",
         ),
     )
-    urls = ["/", "/kb/", "/request/", "/reviews/", "/privacy/", "/credits/"] + [
-        f"/kb/{x['domain']}/" for x in entries
-    ]
+    urls = [
+        "/",
+        "/kb/",
+        "/request/",
+        "/no-policy/",
+        "/reviews/",
+        "/privacy/",
+        "/credits/",
+    ] + [f"/kb/{x['domain']}/" for x in entries]
     write(
         "sitemap.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -835,6 +901,7 @@ def main() -> None:
     )
     for name in ("disposable-domains.txt", "integrations.json"):
         shutil.copy(SITE / "data" / name, DIST / "data" / name)
+    write("data/no-policy.json", json.dumps(sorted(no_policy)))
     print(f"Built {len(entries)} entries into {DIST.relative_to(ROOT)}")
 
 

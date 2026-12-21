@@ -10,6 +10,7 @@ Last updated: 2026-12-21, end of the second build session (v0.1.0 release).
 | Knowledge base (`kb/`) | 89 entries, all drafts ("Needs review"); 3 incomplete (`radio_browser`, `forecast_solar`: no policy exists; `growatt_server`/`yolink`/`ezviz`/`tibber` carry gaps) |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. 117 cloud entries still to write, 9 that need the maintainer ([kb-needs-you.yaml](kb-needs-you.yaml)), 17 with unclear connection type |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice |
+| No privacy policy found | `/no-policy/`: 2 integrations (`forecast_solar`, `radio_browser`). Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |

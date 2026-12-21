@@ -1,7 +1,7 @@
 // node --test site/test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyGithubToken, normaliseEmail, medalFor, networkPrefix, HELD_TOKEN, requestDomain, signedMedals } from "../worker/index.js";
+import { verifyGithubToken, normaliseEmail, medalFor, networkPrefix, HELD_TOKEN, requestDomain, signedMedals, policyUrl, POLICY_TOKEN } from "../worker/index.js";
 
 const enc = new TextEncoder();
 const b64url = (buf) => Buffer.from(buf).toString("base64url");
@@ -119,4 +119,18 @@ test("live medals are signed, stable and carry medal levels only", async () => {
   assert.equal(await crypto.subtle.verify("Ed25519", publicKey, Buffer.from(env.sig, "base64"), tampered), false);
   const c = await signedMedals({ ...levels, ring: "bronze" }, privateKey);
   assert.notEqual(a.etag, c.etag);
+});
+
+test("policy links must be plain public https URLs", () => {
+  assert.equal(policyUrl(" https://example.com/privacy#top "), "https://example.com/privacy");
+  for (const bad of ["http://example.com/privacy", "javascript:alert(1)", "https://user:pw@example.com/", "https://localhost/x",
+    "https://192.168.1.1/", "ftp://example.com", "not a url", "https://" + "a".repeat(300) + ".com"]) {
+    assert.equal(policyUrl(bad), null, bad);
+  }
+});
+
+test("policy list endpoint accepts only its own workflow", async () => {
+  const pol = { ...good, event_name: "schedule", job_workflow_ref: POLICY_TOKEN.workflow };
+  await verifyGithubToken(await sign(real.privateKey, "k1", pol), AUD, Date.now(), POLICY_TOKEN);
+  await assert.rejects(verifyGithubToken(await sign(real.privateKey, "k1", held), AUD, Date.now(), POLICY_TOKEN));
 });

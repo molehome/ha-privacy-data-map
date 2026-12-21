@@ -214,3 +214,5 @@ p, li, dd { max-width: var(--measure); }
 .shot figcaption { margin-top: 0.75rem; max-width: 46rem; color: var(--ink-2); }
 .shot-main { margin-top: 1.5rem; }
 .shot-pair { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.no-policy .looked { margin: 0; padding-left: 1.1rem; font-family: var(--mono, monospace); font-size: 0.85em; }
+.request-form select { font: inherit; padding: 0.7rem 0.85rem; border: 1.5px solid var(--ink-2); border-radius: 6px; background: var(--surface); color: var(--ink); width: 100%; }

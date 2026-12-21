@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-21 | Public "No privacy policy found" page (`kb/_no-policy.yaml`), with a form for anyone to send the policy link; links go to a `policy-submission` issue, shown as code, and the issue closes when the integration leaves the list | Maintainer's request. A service is only listed after a real search, with where we looked and the date; the page says plainly it isn't an accusation |
 | 2026-12-21 | Site menu item reads "Request an addition" | Maintainer's wording |
 | 2026-12-21 | Knowledge-base scope: the top 500 integrations by installs; only cloud ones get hand-written entries; anything needing the maintainer goes in `docs/kb-needs-you.yaml` | Maintainer's direction; local and internal integrations are already shown correctly from their manifests |
 | 2026-12-21 | HTML5 push, Opower, CalDAV, IMAP, Scrape, Feedreader, Remote Calendar, Certificate Expiry and Uptime Kuma get no vendor entry | They talk to a server or company the user chooses, so there is no single policy to cite |
