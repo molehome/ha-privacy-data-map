@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: blitzortung
+name: Blitzortung
+vendor: Blitzortung.org (community network)
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Blitzortung.org imprint / contact page (no privacy policy found)
+  url: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Blitzortung.org
+  country: Not stated
+  role: not stated
+  source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
+categories: []
+stated_data:
+  statement: 'Sent by the integration: a connection to Blitzortung''s live lightning feed, which reveals your IP
+    address; lightning near your configured location is filtered on your own Home Assistant.'
+  source: https://github.com/mrk-its/homeassistant-blitzortung
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
+regions:
+  statement: Not stated in the policy.
+  source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
+training:
+  statement: Not stated in the policy.
+  source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
+gaps:
+- Blitzortung.org publishes no privacy policy we could find; the page its privacy link opens is an imprint and contact
+  page.

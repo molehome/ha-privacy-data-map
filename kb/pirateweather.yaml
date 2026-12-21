@@ -1,0 +1,39 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: pirateweather
+name: Pirate Weather
+vendor: Pirate Weather
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Pirate Weather documentation (no privacy policy found)
+  url: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Pirate Weather
+  country: Not stated
+  role: not stated
+  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+categories:
+- location
+stated_data:
+  statement: 'Sent by the integration: your configured location and your Pirate Weather API key.'
+  source: https://github.com/Pirate-Weather/pirate-weather-ha
+recipients:
+  statement: Not stated in the policy.
+  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+regions:
+  statement: Not stated in the policy.
+  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+transfers:
+  statement: Not stated in the policy.
+  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+training:
+  statement: Not stated in the policy.
+  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+gaps:
+- Pirate Weather publishes no privacy policy we could find; its docs only note that the browser demo sends your
+  key straight to the API.

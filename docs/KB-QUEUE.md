@@ -5,12 +5,12 @@ Generated 2026-12-21 by `scripts/kb_queue.py` from Home Assistant's public analy
 
 | | Count |
 | --- | --- |
-| Already in the knowledge base | 173 |
+| Already in the knowledge base | 182 |
 | **Needs you** (approval, sign-in, or no findable policy) | 1 |
-| Cloud, still to write | 23 |
+| Cloud, still to write | 12 |
 | Custom, connection type not declared or not found | 0 |
 | Local or internal: no entry needed (shown from the manifest) | 288 |
-| No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 15 |
+| No single vendor (server or provider you choose; `docs/kb-no-vendor.yaml`) | 17 |
 
 ## Needs you
 
@@ -25,28 +25,17 @@ or a vendor whose policy couldn't be found. Reasons are kept in `docs/kb-needs-y
 
 | Rank | Integration | Domain | Type | Installs |
 | --- | --- | --- | --- | --- |
-| 191 | Pirate Weather | `pirateweather` | custom | 8,691 |
-| 236 | Blitzortung | `blitzortung` | custom | 6,545 |
-| 258 | OpenPlantbook | `openplantbook` | custom | 5,413 |
 | 293 | EPEX Spot | `epex_spot` | custom | 4,311 |
 | 343 | Environment Canada | `environment_canada` | built-in | 3,579 |
-| 368 | Dwains Dashboard | `dwains_dashboard` | custom | 3,234 |
 | 373 | SMHI | `smhi` | built-in | 3,183 |
 | 379 | AEMET OpenData | `aemet` | built-in | 3,101 |
 | 384 | wundergroundpws | `wundergroundpws` | custom | 3,075 |
-| 386 | FusionSolar | `fusion_solar` | custom | 3,033 |
-| 395 | F1 Sensor | `f1_sensor` | custom | 2,984 |
 | 397 | OpenUV | `openuv` | built-in | 2,959 |
 | 402 | Energi Data Service | `energidataservice` | custom | 2,900 |
 | 405 | Ariston | `ariston` | custom | 2,871 |
 | 406 | EnergyZero | `energyzero` | built-in | 2,864 |
-| 434 | Helios Forecast | `helios_forecast` | custom | 2,484 |
-| 438 | Afvalwijzer | `afvalwijzer` | custom | 2,453 |
 | 451 | rtetempo | `rtetempo` | custom | 2,279 |
-| 467 | Rheem EcoNet Products | `econet` | built-in | 2,145 |
 | 474 | haier | `haier` | custom | 2,104 |
-| 481 | Epic Games Store | `epic_games_store` | built-in | 2,035 |
-| 492 | Aladdin Connect | `aladdin_connect` | built-in | 1,933 |
 | 493 | MeteoAlarm | `meteoalarm` | built-in | 1,918 |
 
 ## Connection type unclear

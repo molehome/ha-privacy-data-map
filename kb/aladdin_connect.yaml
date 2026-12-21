@@ -1,0 +1,48 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: aladdin_connect
+name: Aladdin Connect
+vendor: Genie (Overhead Door Corporation)
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: The Genie Company Privacy Policy (US)
+  url: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  version: Effective 5 December 2024
+scope:
+- US
+controllers:
+- name: The Genie Company
+  country: US
+  role: controller
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+categories:
+- location
+- security
+stated_data:
+  statement: Information from Genie's US websites, mobile apps and digital-assistant services, including specific
+    location if you enable location services.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+regions:
+  statement: Not stated in the policy.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+training:
+  statement: Not stated in the policy.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+retention:
+- data: Your information
+  period: May be kept as long as your account is active
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+user_controls:
+- statement: Genie says it does not sell or rent personal information to unaffiliated parties except as the policy
+    describes.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+- statement: You can turn off location services on your device to stop the app accessing your location.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions

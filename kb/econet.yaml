@@ -1,0 +1,41 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: econet
+name: Rheem EcoNet
+vendor: Rheem
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Rheem Manufacturing Company Privacy Notice
+  url: https://www.rheem.com/legal/
+  version: Effective 7 July 2025
+scope:
+- US
+controllers:
+- name: Rheem Manufacturing Company
+  country: US
+  role: controller
+  source: https://www.rheem.com/legal/
+categories:
+- energy
+- occupancy
+stated_data:
+  statement: Your Rheem app account and data from connected products, including internal and surrounding temperature,
+    usage history, functionality and other statistics, used to manage the products and send fault alerts and status
+    updates.
+  source: https://www.rheem.com/legal/
+recipients:
+  statement: Not stated in the policy.
+  source: https://www.rheem.com/legal/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.rheem.com/legal/
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.rheem.com/legal/
+training:
+  statement: Not stated in the policy.
+  source: https://www.rheem.com/legal/
+notes:
+- Rheem publishes separate privacy pages for other countries on its Privacy by Country page.

@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: epic_games_store
+name: Epic Games Store
+vendor: Epic Games
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Epic Games Privacy Policy
+  url: https://legal.epicgames.com/epicgames/privacy-policy
+  version: Not dated
+scope:
+- global
+controllers:
+- name: The Epic entity responsible for your information, such as Epic Games, Inc.
+  country: US
+  role: controller
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+categories: []
+stated_data:
+  statement: Information that can identify you on Epic's services; for this integration, the requests Epic's store
+    receives, which carry your IP address.
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+recipients:
+  statement: Not stated in the policy.
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+regions:
+  statement: Epic is based in the United States but operates globally.
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+transfers:
+  statement: Not stated in the policy.
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+training:
+  statement: Not stated in the policy.
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+notes:
+- The integration reads Epic's public list of free and discounted games; it doesn't sign in to an Epic account.

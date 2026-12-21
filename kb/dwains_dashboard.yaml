@@ -1,0 +1,38 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: dwains_dashboard
+name: Dwains Dashboard
+vendor: Dwains Dashboard (Dwain Scheeren)
+status: incomplete
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Dwains Dashboard documentation (no privacy policy found)
+  url: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Dwain Scheeren (project author)
+  country: Not stated
+  role: not stated
+  source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+categories: []
+stated_data:
+  statement: 'Sent by the integration: every 12 hours, a request to the project''s update server carrying the installed
+    version number, which also reveals your IP address.'
+  source: https://github.com/dwainscheeren/dwains-lovelace-dashboard/blob/master/custom_components/dwains_dashboard/update.py
+recipients:
+  statement: Not stated in the policy.
+  source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+regions:
+  statement: Not stated in the policy.
+  source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+transfers:
+  statement: Not stated in the policy.
+  source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+training:
+  statement: Not stated in the policy.
+  source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+gaps:
+- The project publishes no privacy policy we could find for its update server.

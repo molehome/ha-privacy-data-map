@@ -114,6 +114,74 @@
    },
    "vendor": "Airthings"
   },
+  "aladdin_connect": {
+   "categories": [
+    "location",
+    "security"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "The Genie Company",
+     "role": "controller",
+     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions"
+    }
+   ],
+   "domain": "aladdin_connect",
+   "last_checked": "2026-12-21",
+   "name": "Aladdin Connect",
+   "policies": [
+    {
+     "title": "The Genie Company Privacy Policy (US)",
+     "url": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+     "version": "Effective 5 December 2024"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Your information",
+     "period": "May be kept as long as your account is active",
+     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+    "statement": "Information from Genie's US websites, mobile apps and digital-assistant services, including specific location if you enable location services."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+     "statement": "Genie says it does not sell or rent personal information to unaffiliated parties except as the policy describes."
+    },
+    {
+     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
+     "statement": "You can turn off location services on your device to stop the app accessing your location."
+    }
+   ],
+   "vendor": "Genie (Overhead Door Corporation)"
+  },
   "alexa_devices": {
    "categories": [
     "audio",
@@ -901,6 +969,57 @@
     "statement": "Transfers outside the EEA follow the notice and applicable data protection law; no mechanism is named."
    },
    "vendor": "Blink (Amazon)"
+  },
+  "blitzortung": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Blitzortung.org",
+     "role": "not stated",
+     "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1"
+    }
+   ],
+   "domain": "blitzortung",
+   "gaps": [
+    "Blitzortung.org publishes no privacy policy we could find; the page its privacy link opens is an imprint and contact page."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Blitzortung",
+   "policies": [
+    {
+     "title": "Blitzortung.org imprint / contact page (no privacy policy found)",
+     "url": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://github.com/mrk-its/homeassistant-blitzortung",
+    "statement": "Sent by the integration: a connection to Blitzortung's live lightning feed, which reveals your IP address; lightning near your configured location is filtered on your own Home Assistant."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Blitzortung.org (community network)"
   },
   "bmw_connected_drive": {
    "categories": [
@@ -1809,6 +1928,57 @@
    ],
    "vendor": "Duck DNS"
   },
+  "dwains_dashboard": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Dwain Scheeren (project author)",
+     "role": "not stated",
+     "source": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/"
+    }
+   ],
+   "domain": "dwains_dashboard",
+   "gaps": [
+    "The project publishes no privacy policy we could find for its update server."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Dwains Dashboard",
+   "policies": [
+    {
+     "title": "Dwains Dashboard documentation (no privacy policy found)",
+     "url": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://github.com/dwainscheeren/dwains-lovelace-dashboard/blob/master/custom_components/dwains_dashboard/update.py",
+    "statement": "Sent by the integration: every 12 hours, a request to the project's update server carrying the installed version number, which also reveals your IP address."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://dwainscheeren.github.io/dwains-lovelace-dashboard/",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Dwains Dashboard (Dwain Scheeren)"
+  },
   "dwd": {
    "categories": [
     "location"
@@ -2203,6 +2373,60 @@
    },
    "vendor": "EcoFlow"
   },
+  "econet": {
+   "categories": [
+    "energy",
+    "occupancy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Rheem Manufacturing Company",
+     "role": "controller",
+     "source": "https://www.rheem.com/legal/"
+    }
+   ],
+   "domain": "econet",
+   "last_checked": "2026-12-21",
+   "name": "Rheem EcoNet",
+   "notes": [
+    "Rheem publishes separate privacy pages for other countries on its Privacy by Country page."
+   ],
+   "policies": [
+    {
+     "title": "Rheem Manufacturing Company Privacy Notice",
+     "url": "https://www.rheem.com/legal/",
+     "version": "Effective 7 July 2025"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.rheem.com/legal/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://www.rheem.com/legal/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://www.rheem.com/legal/",
+    "statement": "Your Rheem app account and data from connected products, including internal and surrounding temperature, usage history, functionality and other statistics, used to manage the products and send fault alerts and status updates."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.rheem.com/legal/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://www.rheem.com/legal/",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Rheem"
+  },
   "edge_tts": {
    "categories": [
     "audio"
@@ -2429,6 +2653,57 @@
     "statement": "Data is processed in the United States and in countries where Emporia's subprocessors are; transfers out of the EEA, Switzerland or UK use appropriate safeguards."
    },
    "vendor": "Emporia"
+  },
+  "epic_games_store": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "The Epic entity responsible for your information, such as Epic Games, Inc.",
+     "role": "controller",
+     "source": "https://legal.epicgames.com/epicgames/privacy-policy"
+    }
+   ],
+   "domain": "epic_games_store",
+   "last_checked": "2026-12-21",
+   "name": "Epic Games Store",
+   "notes": [
+    "The integration reads Epic's public list of free and discounted games; it doesn't sign in to an Epic account."
+   ],
+   "policies": [
+    {
+     "title": "Epic Games Privacy Policy",
+     "url": "https://legal.epicgames.com/epicgames/privacy-policy",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://legal.epicgames.com/epicgames/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://legal.epicgames.com/epicgames/privacy-policy",
+    "statement": "Epic is based in the United States but operates globally."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://legal.epicgames.com/epicgames/privacy-policy",
+    "statement": "Information that can identify you on Epic's services; for this integration, the requests Epic's store receives, which carry your IP address."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://legal.epicgames.com/epicgames/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://legal.epicgames.com/epicgames/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Epic Games"
   },
   "eufy_security": {
    "categories": [
@@ -2892,6 +3167,76 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "Forecast.Solar (Knut Kohl Consulting)"
+  },
+  "fusion_solar": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "NL",
+     "name": "Digital Power Technologies B.V. (DPBV)",
+     "role": "controller",
+     "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html"
+    }
+   ],
+   "domain": "fusion_solar",
+   "last_checked": "2026-12-21",
+   "name": "FusionSolar",
+   "notes": [
+    "This is the European statement; FusionSolar serves other regions from other hosts with their own statements."
+   ],
+   "policies": [
+    {
+     "title": "FusionSolar Privacy Statement (Europe)",
+     "url": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
+     "version": "Released 30 October 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
+    "statement": "For example Huawei Technologies S.R.L. (Romania), which provides maintenance services such as the hotline."
+   },
+   "regions": {
+    "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
+    "statement": "Personal data is stored in the EEA."
+   },
+   "retention": [
+    {
+     "data": "Historical device data and hourly reports",
+     "period": "15 months",
+     "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html"
+    },
+    {
+     "data": "Daily and monthly reports",
+     "period": "5 years",
+     "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html"
+    },
+    {
+     "data": "Yearly reports",
+     "period": "25 years",
+     "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "EU"
+   ],
+   "stated_data": {
+    "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
+    "statement": "Your account and data generated by energy devices connected to FusionSolar, including PV inverters, batteries, charging equipment and monitoring devices."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Huawei FusionSolar"
   },
   "gardena_smart_system": {
    "categories": [
@@ -4043,6 +4388,71 @@
     "statement": "Data from the EU, UK and Switzerland goes to countries without an adequacy decision; GitHub generally relies on the European Commission's standard contractual clauses."
    },
    "vendor": "GitHub (Microsoft)"
+  },
+  "helios_forecast": {
+   "categories": [
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "OpenMeteo GmbH",
+     "role": "independent controller",
+     "source": "https://open-meteo.com/en/terms"
+    }
+   ],
+   "domain": "helios_forecast",
+   "gaps": [
+    "helios-ha.org, which receives the optional benchmark upload, publishes no privacy policy we could find."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Helios Forecast",
+   "notes": [
+    "The integration sends your location to Open-Meteo for weather forecasts.",
+    "Optional and off by default: an hourly upload to the project's benchmark at helios-ha.org of your forecast, measured solar production, installation geometry and coordinates rounded to about a kilometre, under an anonymous ID."
+   ],
+   "policies": [
+    {
+     "title": "Open-Meteo terms of use and privacy",
+     "url": "https://open-meteo.com/en/terms",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://open-meteo.com/en/terms",
+    "statement": "Open-Meteo says it does not share log data with any third party."
+   },
+   "regions": {
+    "source": "https://open-meteo.com/en/terms",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Web server log files",
+     "period": "Deleted after 90 days",
+     "source": "https://open-meteo.com/en/terms"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://open-meteo.com/en/terms",
+    "statement": "Web server logs kept for troubleshooting may contain sensitive information such as geographical coordinates; rate limits are applied by IP address."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://open-meteo.com/en/terms",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://open-meteo.com/en/terms",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Open-Meteo (weather data)"
   },
   "hive": {
    "categories": [
@@ -6951,6 +7361,60 @@
    },
    "vendor": "OpenAI"
   },
+  "openplantbook": {
+   "categories": [],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Open Plantbook",
+     "role": "controller",
+     "source": "https://plantbook.io/privacy-policy-for-plantbook/"
+    }
+   ],
+   "domain": "openplantbook",
+   "gaps": [
+    "The policy is written for website visitors; it doesn't describe API use, data location or retention."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Open Plantbook",
+   "notes": [
+    "The integration looks up plant care data at open.plantbook.io using your API credentials."
+   ],
+   "policies": [
+    {
+     "title": "Privacy Policy for Plantbook",
+     "url": "https://plantbook.io/privacy-policy-for-plantbook/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://plantbook.io/privacy-policy-for-plantbook/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://plantbook.io/privacy-policy-for-plantbook/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://plantbook.io/privacy-policy-for-plantbook/",
+    "statement": "Information visitors share with or that is collected by Open Plantbook, including standard web server log files."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://plantbook.io/privacy-policy-for-plantbook/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://plantbook.io/privacy-policy-for-plantbook/",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Open Plantbook"
+  },
   "openweathermap": {
    "categories": [
     "location"
@@ -7198,6 +7662,59 @@
     }
    ],
    "vendor": "PETKIT"
+  },
+  "pirateweather": {
+   "categories": [
+    "location"
+   ],
+   "checked_by": "Claude (AI draft)",
+   "controllers": [
+    {
+     "country": "Not stated",
+     "name": "Pirate Weather",
+     "role": "not stated",
+     "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/"
+    }
+   ],
+   "domain": "pirateweather",
+   "gaps": [
+    "Pirate Weather publishes no privacy policy we could find; its docs only note that the browser demo sends your key straight to the API."
+   ],
+   "last_checked": "2026-12-21",
+   "name": "Pirate Weather",
+   "policies": [
+    {
+     "title": "Pirate Weather documentation (no privacy policy found)",
+     "url": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+     "version": "Not dated"
+    }
+   ],
+   "recipients": {
+    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "statement": "Not stated in the policy."
+   },
+   "regions": {
+    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "statement": "Not stated in the policy."
+   },
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://github.com/Pirate-Weather/pirate-weather-ha",
+    "statement": "Sent by the integration: your configured location and your Pirate Weather API key."
+   },
+   "status": "incomplete",
+   "training": {
+    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "statement": "Not stated in the policy."
+   },
+   "transfers": {
+    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "statement": "Not stated in the policy."
+   },
+   "vendor": "Pirate Weather"
   },
   "playstation_network": {
    "categories": [

@@ -1,0 +1,40 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: openplantbook
+name: Open Plantbook
+vendor: Open Plantbook
+status: draft
+last_checked: '2026-12-21'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: Privacy Policy for Plantbook
+  url: https://plantbook.io/privacy-policy-for-plantbook/
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Open Plantbook
+  country: Not stated
+  role: controller
+  source: https://plantbook.io/privacy-policy-for-plantbook/
+categories: []
+stated_data:
+  statement: Information visitors share with or that is collected by Open Plantbook, including standard web server
+    log files.
+  source: https://plantbook.io/privacy-policy-for-plantbook/
+recipients:
+  statement: Not stated in the policy.
+  source: https://plantbook.io/privacy-policy-for-plantbook/
+regions:
+  statement: Not stated in the policy.
+  source: https://plantbook.io/privacy-policy-for-plantbook/
+transfers:
+  statement: Not stated in the policy.
+  source: https://plantbook.io/privacy-policy-for-plantbook/
+training:
+  statement: Not stated in the policy.
+  source: https://plantbook.io/privacy-policy-for-plantbook/
+notes:
+- The integration looks up plant care data at open.plantbook.io using your API credentials.
+gaps:
+- The policy is written for website visitors; it doesn't describe API use, data location or retention.
