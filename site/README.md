@@ -95,7 +95,8 @@ If the site sends anything but entry names and the five medal levels, the run st
 ## Email
 
 - Reviews send from `review@privacydatamap.org` via Cloudflare Email Service (DKIM signed, return path `cf-bounce`).
-- `privacy@privacydatamap.org` forwards to the maintainer (Email Routing); every other address is dropped.
+- `privacy@privacydatamap.org` forwards to the maintainer (Email Routing), and so does `dmarc@privacydatamap.org`, which gets the
+  daily DMARC reports; every other address is dropped.
 
 ## Tests
 
