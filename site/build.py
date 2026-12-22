@@ -1037,7 +1037,7 @@ def main() -> None:
             "How to write a great privacy policy for an integration",
             policy_guide(),
             "/policy-guide/",
-            "What to put in a privacy policy for a Home Assistant integration, with a template to copy. Good advice, not legal advice.",
+            "What to put in a privacy policy for a Home Assistant integration, with a template to copy. Advice, not legal advice.",
         ),
     )
     write(

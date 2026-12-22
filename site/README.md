@@ -7,7 +7,7 @@ a Cloudflare Worker serves them and runs the review API.
 | --- | --- |
 | `build.py` | Builds `dist/` from the knowledge base |
 | `src/` | Styles, page script, headers, privacy notice, self-hosted fonts (OFL) |
-| `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Good advice, not legal advice |
+| `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
 | `worker/index.js` | Review API: submit, confirm, medals; daily clean-up |
 | `schema.sql` | D1 schema (`privacydatamap-reviews`) |
 | `data/disposable-domains.txt` | Disposable email domains (ivolo/disposable-email-domains, MIT) |
