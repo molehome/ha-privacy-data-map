@@ -1,0 +1,68 @@
+blueprint:
+  name: Privacy alert
+  description: >-
+    Sends a notification when Privacy Data Map notices something new. Notifications
+    name the integration, never the address it looked up: open the Privacy panel for
+    that.
+  domain: automation
+  author: molehome
+  source_url: https://github.com/molehome/ha-privacy-data-map/blob/main/blueprints/automation/privacy_data_map/privacy_alert.yaml
+  homeassistant:
+    min_version: 2026.10.0
+  input:
+    activity:
+      name: Privacy Data Map activity
+      description: The Activity entity that Privacy Data Map adds.
+      selector:
+        entity:
+          filter:
+            - integration: privacy_data_map
+              domain: event
+    kinds:
+      name: What to be told about
+      description: The two DNS choices only do anything while DNS lookups are on.
+      default:
+        - new_data_flow
+        - new_lookup
+        - local_looked_up_vendor
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: New data leaving home
+              value: new_data_flow
+            - label: New DNS lookup
+              value: new_lookup
+            - label: A local integration looked up its vendor
+              value: local_looked_up_vendor
+    notify:
+      name: Who to tell
+      description: The phones or other notification entities to send to.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: notify
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: !input activity
+    options:
+      event_type: !input kinds
+
+actions:
+  - variables:
+      titles:
+        new_data_flow: New data leaving your home
+        new_lookup: Home Assistant looked up somewhere new
+        local_looked_up_vendor: A local integration looked up its vendor
+  - action: notify.send_message
+    target:
+      entity_id: !input notify
+    data:
+      title: "{{ titles[trigger.to_state.attributes.event_type] }}"
+      message: "{{ trigger.to_state.attributes.description }}. Open Privacy in Home Assistant for details."

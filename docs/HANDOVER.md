@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b6: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b7: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open. Leave it alone: its one failing check, "No labels defined", is on their side. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -32,7 +32,7 @@ and queue; this page has what you need first.
 
 ## Waiting for the next beta
 
-- `privacy_data_map.rescan` is for administrators only (security review, 22 December). Put it in the release notes.
+Nothing.
 
 ## Known, and expected
 
@@ -44,6 +44,8 @@ and queue; this page has what you need first.
   candidate says it is local.
 - **One storage address under `cloudflarestorage.com`** is still unexplained. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
+- **The Configure menu, with the System options text, appears only in betas.** A normal release has one option, so it opens
+  that directly. The menu returns when DNS lookups do (step 3e).
 - **Regions of TelltaleDNS missing** ("part of your cluster didn't answer") are read again next time, not lost.
 - **TelltaleDNS privacy level 2 or 3 looks like silence.** Level 1 hides names, which is noticed. Level 2 drops devices'
   addresses and level 3 keeps no log, so nothing comes back, and a token with only `querylog:read` can't ask why. Setup
@@ -51,6 +53,7 @@ and queue; this page has what you need first.
 
 ## Rules that are easy to break
 
+- **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
 - **Every normal release needs a new beta straight after it**, or beta users are offered the normal one and lose DNS
   lookups. See [Releases](NEXT.md#releases).
 - **Never put the DNS token, password or user name in the config entry's `options`.** Home Assistant hands

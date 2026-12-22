@@ -25,7 +25,7 @@ from .observation import DnsObserver, async_dns_available, async_remove_store
 from .panel import async_register_panel, async_unregister_panel
 from .websocket import async_register_websocket
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.EVENT, Platform.SENSOR]
 
 
 def _move_token(hass: HomeAssistant, entry: PrivacyConfigEntry) -> None:
@@ -97,9 +97,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
         if coordinator.dns is not None:
             coordinator.dns.async_start()
 
-    entry.async_on_unload(async_at_started(hass, _first_scan))
-
+    # Entities first, so the activity entity hears what the first scan finds.
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    entry.async_on_unload(async_at_started(hass, _first_scan))
     return True
 
 

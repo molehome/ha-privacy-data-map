@@ -9,16 +9,19 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.debounce import Debouncer
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    ACTIVITY_NEW_FLOW,
     DOMAIN,
     EVENT_NEW_FLOW,
     ISSUE_NEW_FLOWS,
     RESCAN_DEBOUNCE_SECONDS,
     SCAN_INTERVAL,
+    SIGNAL_ACTIVITY,
     STORAGE_KEY,
     STORAGE_VERSION,
 )
@@ -158,6 +161,9 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                 self.hass.bus.async_fire(
                     EVENT_NEW_FLOW, {"flow": key, "description": label}
                 )
+            async_dispatcher_send(
+                self.hass, SIGNAL_ACTIVITY, ACTIVITY_NEW_FLOW, list(new.values())
+            )
             _LOGGER.info("New outbound data flows: %s", ", ".join(new.values()))
 
         self._async_update_issue()
@@ -190,6 +196,13 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         await self._store.async_save(self.baseline)
         self._async_update_issue()
         self.async_update_listeners()
+
+    def to_review(self) -> dict[str, int]:
+        """How many alerts are still open, by kind."""
+        counts = {"new_data_flows": len(self.baseline["pending"])}
+        if self.dns is not None:
+            counts["dns_lookups"] = self.dns.open_alerts()
+        return counts
 
     def connections(self) -> dict[str, str]:
         """Each integration's connection label, from the latest scan."""

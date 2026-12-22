@@ -35,27 +35,60 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Feature | Details |
 | --- | --- |
 | Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown, counts only) |
-| Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` |
-| Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
+| Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants`, `..._items_to_review` |
+| Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description`. An Activity entity and a blueprint make [automations](#alerts-and-automations) easy |
 | Action | `privacy_data_map.rescan`, for administrators and automations |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
 | Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default). Beta versions add [DNS lookups](#dns-lookups-beta-off-by-default) |
 
-Example automation for the change alert:
+### Alerts and automations
+
+New in beta 0.2.0b7: the Activity entity, the "Items to review" sensor and the blueprint. The event `privacy_data_map_new_flow` and the other sensors are in every version.
+
+**The easy way** is the ready-made blueprint. Choose what to be told about and which phone to tell:
+
+[![Import the blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmolehome%2Fha-privacy-data-map%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fprivacy_data_map%2Fprivacy_alert.yaml)
+
+**To build your own**, use `event.privacy_data_map_activity` with the trigger **Event received**:
+
+| Event type | When |
+| --- | --- |
+| `new_data_flow` | A new cloud integration, voice assistant, AI agent, remote access or backup location |
+| `new_lookup` | An integration looked up somewhere new, or nothing explains the address. Not during the 14 days of learning |
+| `local_looked_up_vendor` | An integration that says it is local looked up an internet address |
+
+The last two exist only while [DNS lookups](#dns-lookups-beta-off-by-default) are on. Each event has a `count` and a `description` that names integrations, never the address looked up, because Home Assistant's history keeps what entities say.
 
 ```yaml
-automation:
-  - alias: Privacy alert
-    triggers:
-      - trigger: event
-        event_type: privacy_data_map_new_flow
-    actions:
-      - action: notify.notify
-        data:
-          title: New data leaving the house
-          message: "{{ trigger.event.data.description }}"
+alias: Privacy alert
+triggers:
+  - trigger: event.received
+    target:
+      entity_id: event.privacy_data_map_activity
+    options:
+      event_type:
+        - new_data_flow
+        - local_looked_up_vendor
+actions:
+  - action: notify.notify
+    data:
+      title: Privacy Data Map
+      message: "{{ trigger.to_state.attributes.description }}"
 ```
+
+`sensor.privacy_data_map_items_to_review` counts the alerts still open. It goes back to 0 once you have dealt with them.
+
+### System options
+
+Home Assistant adds two switches to every integration, under **System options**. Leave both on.
+
+| Switch | On | Off |
+| --- | --- | --- |
+| Enable newly added entities | Sensors added in a future version start working straight away | They are added but stay disabled until you enable them. Your existing sensors don't change |
+| Enable polling for changes | Your setup is rescanned every six hours, inside Home Assistant. Nothing is sent out | It still rescans when your integrations or entities change |
+
+Turning polling off doesn't turn off DNS lookups or live medal updates. Those are under **Configure**.
 
 ## What it will show
 

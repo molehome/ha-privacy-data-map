@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-22 | An Activity event entity, an "Items to review" sensor and a blueprint, so alerts need no YAML | Maintainer's request. The bus event stays, for existing automations |
+| 2026-12-22 | The Activity entity names integrations, never the address looked up, and groups each kind into one event | The recorder keeps entity attributes, and one scan can find several things: one notification is enough |
+| 2026-12-22 | Home Assistant's System options are explained on our Configure screen and in the README | The dialog is Home Assistant's own and can't be changed by an integration |
 | 2026-12-22 | Learn which integration asked from reloads, weighed against chance | The data covers about 200 integrations and code search can't see hostnames built while running. This works for any integration, now or later, and stays in the home |
 | 2026-12-22 | Score that method on hosts already identified | It gives the trial a real error rate before anyone relies on it for the unidentified ones |
 | 2026-12-22 | One reviewer or network can have five disputes counted in 24 hours; the rest are held | One account could mark every entry Disputed, and live medals would carry that into homes. A single dispute still pauses a medal, as decided on 20 December |

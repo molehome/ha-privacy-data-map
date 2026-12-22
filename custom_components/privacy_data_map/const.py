@@ -23,6 +23,13 @@ PANEL_ICON: Final = "mdi:shield-home-outline"
 EVENT_NEW_FLOW: Final = f"{DOMAIN}_new_flow"
 ISSUE_NEW_FLOWS: Final = "new_data_flows"
 
+# What the activity event entity reports. Sent inside Home Assistant only.
+SIGNAL_ACTIVITY: Final = f"{DOMAIN}_activity"
+ACTIVITY_NEW_FLOW: Final = "new_data_flow"
+# These two only while DNS lookups are on.
+ACTIVITY_NEW_LOOKUP: Final = "new_lookup"
+ACTIVITY_LOCAL_LOOKUP: Final = "local_looked_up_vendor"
+
 SERVICE_RESCAN: Final = "rescan"
 
 # Opt-in live medal updates (off by default): the integration's only internet

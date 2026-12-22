@@ -17,7 +17,7 @@ from homeassistant.config_entries import (
     ConfigEntryChange,
     ConfigEntryState,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.dispatcher import async_dispatcher_send
@@ -835,6 +835,62 @@ async def test_somewhere_new_alerts_straight_away(
     assert issue_text(issue_registry, "dns_new_lookups") == (
         "- Hive: elsewhere-example.com"
     )
+
+
+async def test_activity_names_integrations_never_addresses(
+    hass: HomeAssistant, learned, telltale: FakeTelltale, freezer
+) -> None:
+    """Each kind is told once, and history gets no hostname."""
+    seen = []
+
+    @callback
+    def _changed(event: Event) -> None:
+        if event.data["entity_id"] == "event.privacy_data_map_activity":
+            seen.append(event.data["new_state"].as_dict())
+
+    hass.bus.async_listen("state_changed", _changed)
+    now = dt_util.utcnow()
+    for host in ("elsewhere-example.com", "mystery-example.com", "ota.zig-vendor.com"):
+        telltale.look_up(host, now)
+    with patch(
+        "custom_components.privacy_data_map.observation.search",
+        return_value={
+            "elsewhere-example.com": {"hive"},
+            "ota.zig-vendor.com": {"zha"},
+        },
+    ):
+        await step(learned, freezer, minutes=15)
+        await hass.async_block_till_done()
+        await step(learned, freezer, minutes=15)
+        await hass.async_block_till_done()
+    told = {
+        s["attributes"]["event_type"]: (
+            s["attributes"]["count"],
+            s["attributes"]["description"],
+        )
+        for s in seen
+    }
+    assert len(seen) == 2
+    assert told == {
+        "new_lookup": (2, "Hive, Not identified"),
+        "local_looked_up_vendor": (1, "Zigbee Home Automation"),
+    }
+    assert "example.com" not in str(seen)
+    assert "zig-vendor" not in str(seen)
+
+    review = hass.states.get("sensor.privacy_data_map_items_to_review")
+    assert review.state == "3"
+    assert review.attributes["dns_lookups"] == 3
+    assert "example.com" not in str(review.as_dict())
+
+    # A reload keeps the count and tells nobody again.
+    assert await hass.config_entries.async_reload(learned.entry_id)
+    await hass.async_block_till_done()
+    review = hass.states.get("sensor.privacy_data_map_items_to_review")
+    assert review.state == "3"
+    assert not [
+        s for s in seen[2:] if s["state"] not in {"unavailable", seen[1]["state"]}
+    ]
 
 
 async def test_says_local_alerts_while_learning(  # noqa: PLR0917 - fixtures

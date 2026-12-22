@@ -20,6 +20,23 @@
       },
       "exposed_entities": {
         "name": "Entities exposed to assistants"
+      },
+      "to_review": {
+        "name": "Items to review"
+      }
+    },
+    "event": {
+      "activity": {
+        "name": "Activity",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_data_flow": "New data leaving home",
+              "new_lookup": "New DNS lookup",
+              "local_looked_up_vendor": "Local integration looked up its vendor"
+            }
+          }
+        }
       }
     }
   },
@@ -72,7 +89,7 @@
     "step": {
       "init": {
         "title": "Privacy Data Map options",
-        "description": "Both are optional and off by default.",
+        "description": "The options below are optional and off by default.\n\n**Looking for System options?** Home Assistant adds two switches there for every integration. Leave both on.\n\n**Enable newly added entities** decides whether sensors added in a future version start working straight away. If it's off, they are added but stay disabled until you enable them. Your existing sensors don't change.\n\n**Enable polling for changes** lets Privacy Data Map rescan your setup every six hours. The scan happens inside Home Assistant and sends nothing out. If it's off, it still rescans when your integrations or entities change. This switch does not turn off DNS lookups or live medal updates: use the options below for those.",
         "menu_options": {
           "medals": "Live medal updates",
           "dns": "DNS lookups (beta)",

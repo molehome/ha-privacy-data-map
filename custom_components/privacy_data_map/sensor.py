@@ -13,12 +13,11 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, NAME
 from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
+from .entity import device_info
 from .scanner import Report
 
 PARALLEL_UPDATES = 0
@@ -72,7 +71,10 @@ async def async_setup_entry(
     """Set up the sensors."""
     coordinator = entry.runtime_data
     async_add_entities(
-        PrivacySensor(coordinator, description) for description in SENSORS
+        [
+            *(PrivacySensor(coordinator, description) for description in SENSORS),
+            ToReviewSensor(coordinator),
+        ]
     )
 
 
@@ -93,12 +95,7 @@ class PrivacySensor(CoordinatorEntity[PrivacyDataMapCoordinator], SensorEntity):
         self.entity_description = description
         entry_id = coordinator.config_entry.entry_id
         self._attr_unique_id = f"{entry_id}_{description.key}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry_id)},
-            name=NAME,
-            entry_type=DeviceEntryType.SERVICE,
-            manufacturer="Privacy Data Map",
-        )
+        self._attr_device_info = device_info(entry_id)
 
     @property
     def available(self) -> bool:
@@ -118,3 +115,34 @@ class PrivacySensor(CoordinatorEntity[PrivacyDataMapCoordinator], SensorEntity):
         if (report := self.coordinator.data) is None:
             return None
         return self.entity_description.attrs_fn(report)
+
+
+class ToReviewSensor(CoordinatorEntity[PrivacyDataMapCoordinator], SensorEntity):
+    """How many alerts are waiting for the user. Counts only."""
+
+    _attr_has_entity_name = True
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_translation_key = "to_review"
+
+    def __init__(self, coordinator: PrivacyDataMapCoordinator) -> None:
+        """Initialise the sensor."""
+        super().__init__(coordinator)
+        entry_id = coordinator.config_entry.entry_id
+        self._attr_unique_id = f"{entry_id}_to_review"
+        self._attr_device_info = device_info(entry_id)
+
+    @property
+    def available(self) -> bool:
+        """Available once the first scan has finished."""
+        return super().available and self.coordinator.data is not None
+
+    @property
+    def native_value(self) -> int:
+        """Return the total."""
+        return sum(self.coordinator.to_review().values())
+
+    @property
+    def extra_state_attributes(self) -> dict[str, int]:
+        """Return the count of each kind."""
+        return self.coordinator.to_review()

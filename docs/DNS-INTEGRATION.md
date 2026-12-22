@@ -177,6 +177,9 @@ A new domain, never a change in volume: DNS caching makes counts unreliable.
 Each domain alerts once. There are two repairs, one per kind, each listing its open domains; confirming one marks them
 all as Expected. A lookup that happens monthly can miss the learning period and alert once; that is accepted.
 
+The first time a domain alerts, `event.privacy_data_map_activity` also fires (since 0.2.0b7), once per kind for each read.
+It names the integration or says "Not identified", never the domain.
+
 ### What the user can do
 
 Users are not expected to investigate. There are three choices:
@@ -230,6 +233,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | 3d (under way) | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
 | 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
 | Added (0.2.0b6) | Learning from reloads (step 6) | The trial shows it is right far more often than wrong |
+| Added (0.2.0b7) | Alerts as an event entity, a count of open alerts and a blueprint | No hostname reaches an entity |
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
 | Later | Reading more than one server | Separate decision |
 

@@ -36,7 +36,9 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 3. **Report**: dated export of the record and exposures.
 4. **Change alerts**: a repair issue and an event when a new integration, exposed entity or LLM agent adds a flow.
 
-Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_integrations_with_unknown_connection`, `sensor.privacy_data_map_entities_exposed_to_assistants`.
+Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_integrations_with_unknown_connection`, `sensor.privacy_data_map_entities_exposed_to_assistants`, `sensor.privacy_data_map_items_to_review` (open alerts, counts only).
+
+Event entity: `event.privacy_data_map_activity`, one event for each kind of alert in a scan or DNS read (`new_data_flow`, and `new_lookup` and `local_looked_up_vendor` while DNS lookups are on). It names integrations, never hostnames, because the recorder keeps it. The blueprint in `blueprints/automation/privacy_data_map/` uses it.
 
 ## Evidence model
 

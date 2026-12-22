@@ -3,7 +3,11 @@
     "sensor": {
       "cloud_integrations": { "default": "mdi:cloud-upload-outline" },
       "unknown_integrations": { "default": "mdi:help-circle-outline" },
-      "exposed_entities": { "default": "mdi:account-voice" }
+      "exposed_entities": { "default": "mdi:account-voice" },
+      "to_review": { "default": "mdi:clipboard-check-outline" }
+    },
+    "event": {
+      "activity": { "default": "mdi:shield-alert-outline" }
     }
   },
   "services": {

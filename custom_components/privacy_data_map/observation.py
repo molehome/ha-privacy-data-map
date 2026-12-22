@@ -28,7 +28,10 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
-from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.loader import (
@@ -40,6 +43,8 @@ from homeassistant.util import dt as dt_util
 
 from .code_search import CodeLocation, search
 from .const import (
+    ACTIVITY_LOCAL_LOOKUP,
+    ACTIVITY_NEW_LOOKUP,
     CONF_DNS_ADDRESSES,
     CONF_DNS_DETECTED,
     CONF_DNS_HISTORY,
@@ -60,6 +65,7 @@ from .const import (
     ISSUE_DNS_NEW,
     LIVE_MEDALS_URL,
     NAME,
+    SIGNAL_ACTIVITY,
 )
 from .dns_source import (
     SERVER_TELLTALE,
@@ -597,6 +603,7 @@ class DnsObserver:
         """Keep the two repairs in step with what is still open."""
         rows = [r for r in self._rows(data) if r["alert"]]
         alerted = set(data["alerted"])
+        before = set(alerted)
         if raise_new:
             today = _day(dt_util.utcnow())
             alerted |= {r["key"] for r in rows if r["alert"] != ALERT_UNKNOWN}
@@ -606,10 +613,41 @@ class DnsObserver:
                 data["unknown_day"] = today
             data["alerted"] = sorted(alerted)
         shown = [r for r in rows if r["key"] in alerted]
+        self._announce([r for r in shown if r["key"] not in before])
         self._set_issue(
             ISSUE_DNS_LOCAL, [r for r in shown if r["alert"] == ALERT_LOCAL]
         )
         self._set_issue(ISSUE_DNS_NEW, [r for r in shown if r["alert"] != ALERT_LOCAL])
+
+    def _announce(self, rows: list[dict[str, Any]]) -> None:
+        """Tell the activity entity, naming integrations but never addresses.
+
+        Home Assistant's history keeps what an entity says.
+        """
+        found: dict[str, list[str]] = {}
+        for row in rows:
+            kind = (
+                ACTIVITY_LOCAL_LOOKUP
+                if row["alert"] == ALERT_LOCAL
+                else ACTIVITY_NEW_LOOKUP
+            )
+            if row["alert"] == ALERT_UNKNOWN or not row["owners"]:
+                label = "Not identified"
+            else:
+                label = " or ".join(row["owners"])
+            found.setdefault(kind, []).append(label)
+        for kind, labels in found.items():
+            async_dispatcher_send(self.hass, SIGNAL_ACTIVITY, kind, labels)
+
+    def open_alerts(self) -> int:
+        """How many lookups are waiting for the user."""
+        if self._data is None or self._matcher is None:
+            return 0
+        alerted = set(self._data["alerted"])
+        return sum(
+            bool(row["alert"]) and row["key"] in alerted
+            for row in self._rows(self._data)
+        )
 
     def _set_issue(self, issue: str, rows: list[dict[str, Any]]) -> None:
         if not rows:
