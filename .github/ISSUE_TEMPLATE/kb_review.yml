@@ -8,6 +8,7 @@ body:
       value: |
         Open the entry on https://privacydatamap.org/kb/ and check each statement against the page it links to.
         A review only counts if you check every statement.
+        Where an entry says "Not stated", it matches if the page doesn't say.
   - type: input
     id: domain
     attributes:
@@ -21,7 +22,7 @@ body:
       label: Result
       options:
         - Every statement matches its source
-        - Some statements don't match, or I couldn't find them
+        - Some statements don't match, or I couldn't find them (except "Not stated" ones)
     validations:
       required: true
   - type: textarea

@@ -29,6 +29,12 @@ TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 - Secrets on the Worker: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY`. `PEPPER` keys every fingerprint; rotating it resets duplicate detection.
 - No email address is ever stored. See `src/privacy.html`.
 
+## Review form
+
+Any answer except `yes` disputes the entry. A statement that only says "Not stated" (`is_silent()` in `build.py`) offers
+`yes` (the page doesn't say) and `no` (it does), without "I can't find it". Write a silent finding as exactly "Not stated."
+or "Not stated in the policy." so the form recognises it.
+
 ## Moderation
 
 A confirmed review is stored with status `held`, and doesn't count, when `held_reason` is:

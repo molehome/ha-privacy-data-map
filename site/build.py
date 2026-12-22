@@ -56,6 +56,19 @@ def entry_hash(entry: dict) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()[:16]
 
 
+SILENT = re.compile(r"(?:not|none) stated(?: in the policy)?\.?", re.I)
+
+
+def is_silent(text: str) -> bool:
+    """Whether a statement's whole finding is that the source says nothing.
+
+    Such a statement is right when the reviewer finds nothing, so the review form has to
+    ask about it the other way round. One that says something as well ("Not stated;
+    processors may be anywhere") is an ordinary statement.
+    """
+    return SILENT.fullmatch(text.strip()) is not None
+
+
 def statements(entry: dict) -> list[dict]:
     """Every checkable statement, with a stable id."""
     out = []
@@ -77,6 +90,7 @@ def statements(entry: dict) -> list[dict]:
                     "label": label,
                     "text": item["statement"],
                     "source": item["source"],
+                    "silent": is_silent(item["statement"]),
                 }
             )
     for i, r in enumerate(entry.get("retention") or []):
@@ -86,6 +100,7 @@ def statements(entry: dict) -> list[dict]:
                 "label": "How long it is kept",
                 "text": f"{r['data']}: {r['period']}",
                 "source": r["source"],
+                "silent": is_silent(r["period"]),
             }
         )
     for i, u in enumerate(entry.get("user_controls") or []):
@@ -653,6 +668,32 @@ def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
     )
 
 
+def review_options(s: dict) -> str:
+    """The answers offered for one statement. Anything but "yes" disputes the entry."""
+    if s.get("silent"):
+        hint = '<p class="fine">We found nothing about this on the page. Is that right?</p>'
+        options = (
+            ("yes", "Yes, the page doesn't say"),
+            ("no", "No, the page does say"),
+        )
+    else:
+        hint = ""
+        options = (
+            ("yes", "This matches the source"),
+            ("no", "The source says something different"),
+            ("missing", "I can't find it on the page"),
+        )
+    sid = e(s["id"])
+    labels = "\n    ".join(
+        f'<label><input type="radio" name="s:{sid}" value="{value}" required> {e(text)}</label>'
+        for value, text in options
+    )
+    return f"""{hint}
+  <div class="opts" role="radiogroup">
+    {labels}
+  </div>"""
+
+
 def review_page(x: dict, v: dict | None = None) -> str:
     v = v or x["_views"][0]
     others = [o for o in x["_views"] if o is not v]
@@ -671,11 +712,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
         items.append(f"""<fieldset class="check" data-statement="{sid}">
   <legend><span class="what">{e(s["label"])}</span>{e(s["text"])}</legend>
   <a class="src" href="{e(s["source"])}" target="_blank" rel="noopener noreferrer">Open the source on {e(host(s["source"]))}</a>
-  <div class="opts" role="radiogroup">
-    <label><input type="radio" name="s:{sid}" value="yes" required> The source says this</label>
-    <label><input type="radio" name="s:{sid}" value="no"> The source says something different</label>
-    <label><input type="radio" name="s:{sid}" value="missing"> I can't find it on the page</label>
-  </div>
+  {review_options(s)}
 </fieldset>""")
     body = f"""
 <article class="wrap review">
@@ -848,7 +885,7 @@ REVIEWS = f"""
 <h2>What a review is</h2>
 <ol class="steps compact">
   <li><h3>Pick an entry</h3><p>Ideally one for an integration you use.</p></li>
-  <li><h3>Open each source</h3><p>For every statement, say whether the source says this, says something different, or doesn't mention it.</p></li>
+  <li><h3>Open each source</h3><p>For every statement, say whether it matches the source, the source says something different, or you can't find it. Where we say "Not stated", say whether the page really is silent.</p></li>
   <li><h3>Confirm</h3><p>Click the link we email you, or review on GitHub instead.</p></li>
 </ol>
 <h2>Medals</h2>

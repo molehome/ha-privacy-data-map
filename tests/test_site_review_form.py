@@ -1,0 +1,64 @@
+"""The review form on privacydatamap.org asks each statement the right question."""
+
+import importlib.util
+from pathlib import Path
+import re
+
+import pytest
+
+_SPEC = importlib.util.spec_from_file_location(
+    "site_build", Path(__file__).parent.parent / "site" / "build.py"
+)
+build = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(build)
+
+
+def values(html: str) -> list[str]:
+    """The answers a piece of the form offers."""
+    return re.findall(r'value="(yes|no|missing)"', html)
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["Not stated.", "Not stated in the policy.", "None stated", " not stated "],
+)
+def test_silent(text: str) -> None:
+    """The whole finding is that the source says nothing."""
+    assert build.is_silent(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Not stated; processors may be located anywhere in the world.",
+        "None stated; logs stay in Oslo.",
+        "Use of your own account content for training is not stated here.",
+        "Stored in the EU.",
+    ],
+)
+def test_not_silent(text: str) -> None:
+    """There is something on the page to find."""
+    assert not build.is_silent(text)
+
+
+def test_silent_statement_cannot_be_answered_not_found() -> None:
+    """Not finding anything agrees with "Not stated", so it must not be a dispute."""
+    silent = {"id": "regions", "silent": True}
+    assert values(build.review_options(silent)) == ["yes", "no"]
+    assert "the page doesn&#x27;t say" in build.review_options(silent)
+    assert values(build.review_options({"id": "regions"})) == ["yes", "no", "missing"]
+
+
+def test_every_entry() -> None:
+    """Each statement in the knowledge base gets the answers that fit it."""
+    silent = 0
+    for entry in build.load():
+        for view in entry["_views"]:
+            page = build.review_page(entry, view)
+            for s in view["statements"]:
+                block = page.split(f'data-statement="{s["id"]}"')[1]
+                block = block.split("</fieldset>")[0]
+                quiet = s.get("silent", False)
+                silent += quiet
+                assert values(block) == ["yes", "no"] + ([] if quiet else ["missing"])
+    assert silent > 100
