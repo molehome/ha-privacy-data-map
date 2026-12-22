@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-22 | Learn which integration asked from reloads, weighed against chance | The data covers about 200 integrations and code search can't see hostnames built while running. This works for any integration, now or later, and stays in the home |
+| 2026-12-22 | Score that method on hosts already identified | It gives the trial a real error rate before anyone relies on it for the unidentified ones |
 | 2026-12-22 | One reviewer or network can have five disputes counted in 24 hours; the rest are held | One account could mark every entry Disputed, and live medals would carry that into homes. A single dispute still pauses a medal, as decided on 20 December |
 | 2026-12-22 | A withdrawn GitHub review is remembered for a year, and only reopening the issue restores it. A maintainer's withdrawal also blocks a new issue from that account for the same entry version | Editing the closed issue used to bring the review back |
 | 2026-12-22 | The hourly limit counts an IPv6 /64, not one address, and a network block can send 20 confirmation emails a day | A home has a huge number of IPv6 addresses, so one person could use up the site's 150 emails |

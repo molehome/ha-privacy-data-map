@@ -2,7 +2,7 @@
 
 Runs only while the user has added a DNS server. Stored per hostname: the first
 and last day seen, the probable integration and the evidence for it. No times of
-day, counts or raw log are stored, no entity carries a hostname, and nothing is
+day, numbers of lookups or raw log are stored, no entity carries a hostname, and nothing is
 sent anywhere. See docs/DNS-INTEGRATION.md.
 """
 
@@ -74,6 +74,7 @@ from .endpoints import (
     STEP_CODE,
     STEP_DOMAIN,
     STEP_HOME_ASSISTANT,
+    STEP_LEARNED,
     STEP_MATCHED,
     STEP_NONE,
     STEP_NOT_SET_UP,
@@ -83,6 +84,7 @@ from .endpoints import (
     Matcher,
     hosts_in,
 )
+from .timing import Clues, TimingLearner
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -99,6 +101,8 @@ NODE_PATIENCE = timedelta(days=1)
 MINUTES_FOR_A_DAY = 12 * 60
 TIMING_WINDOW = timedelta(minutes=10)
 TIMING_KEEP = timedelta(hours=26)
+# Ignore the rush when Home Assistant starts.
+SETTLE = timedelta(minutes=5)
 # Beyond this many names under one domain, keep one line for the rest.
 MAX_HOSTS_PER_GROUP = 25
 MAX_HOSTS = 3000
@@ -129,6 +133,10 @@ _REASONS = {
     STEP_SETTINGS: "This address is in its settings",
     STEP_CODE: "This address appears in its code",
     STEP_DOMAIN: "Same domain as hosts it is known to use",
+    STEP_LEARNED: (
+        "Looked up when it reloads, or no longer once it was turned off, "
+        "too often to be chance"
+    ),
     STEP_TIMING: "First seen just after it was added or reloaded",
     STEP_NOT_SET_UP: "Known to use this address, but not set up here. You may have removed it",
 }
@@ -172,6 +180,10 @@ class Stored(TypedDict):
     unknown_day: str | None
     # Totals when learning ended, until the user closes them.
     summary: dict[str, Any] | None
+    # What reloads have shown, per host and integration. No times.
+    clues: Clues
+    # Reloads and stops judged so far.
+    judged: int
 
 
 @dataclass(slots=True)
@@ -257,6 +269,8 @@ def _empty(today: str) -> Stored:
         "alerted": [],
         "unknown_day": None,
         "summary": None,
+        "clues": {},
+        "judged": 0,
     }
 
 
@@ -300,6 +314,8 @@ class DnsObserver:
     # When each integration was added or finished loading, for step 6.
     _loaded_at: dict[str, list[datetime]] = field(default_factory=dict)
     _states: dict[str, ConfigEntryState] = field(default_factory=dict)
+    _setup_at: dict[str, datetime] = field(default_factory=dict)
+    _learner: TimingLearner | None = None
     # Names folded into a "*.domain" line, and domains already searched for.
     _folded: dict[str, str] = field(default_factory=dict)
     _searched: dict[str, set[str]] = field(default_factory=dict)
@@ -345,6 +361,9 @@ class DnsObserver:
             if self.config.get(CONF_DNS_HISTORY) and not self._data["learned_on"]:
                 self._history_until = now
         self._from = max(start, now - MAX_CATCH_UP)
+        self._learner = TimingLearner(
+            self._data["clues"], (now + SETTLE).timestamp(), judged=self._data["judged"]
+        )
         # Repairs aren't kept across a restart; put back any still open.
         self._update_alerts(self._data, raise_new=False)
         self._states = {
@@ -379,19 +398,46 @@ class DnsObserver:
     @callback
     def _entry_changed(self, change: ConfigEntryChange, entry: ConfigEntry) -> None:
         """Note when one integration was added or (re)loaded."""
-        if entry.domain == DOMAIN or change is ConfigEntryChange.REMOVED:
+        if entry.domain == DOMAIN:
+            return
+        now = dt_util.utcnow()
+        if change is ConfigEntryChange.REMOVED:
+            self._states.pop(entry.entry_id, None)
+            self._setup_at.pop(entry.entry_id, None)
+            self._note_stop(entry, now)
             return
         # Entries also report an update when, say, a sign-in is renewed. Only a
         # change to "loaded" counts.
         before = self._states.get(entry.entry_id)
         self._states[entry.entry_id] = entry.state
+        if entry.state is before:
+            pass
+        elif entry.state is ConfigEntryState.SETUP_IN_PROGRESS:
+            self._setup_at[entry.entry_id] = now
+        elif entry.state is ConfigEntryState.LOADED:
+            started = self._setup_at.pop(entry.entry_id, None)
+            if self._learner is not None:
+                self._learner.loaded(entry.domain, started, now)
+        elif entry.state is ConfigEntryState.NOT_LOADED and entry.disabled_by:
+            self._note_stop(entry, now)
         if change is ConfigEntryChange.ADDED or (
             entry.state is ConfigEntryState.LOADED and before is not entry.state
         ):
-            now = dt_util.utcnow()
             times = self._loaded_at.setdefault(entry.domain, [])
             times[:] = [t for t in times if now - t < TIMING_KEEP]
             times.append(now)
+
+    @callback
+    def _note_stop(self, entry: ConfigEntry, now: datetime) -> None:
+        """An entry was turned off or removed: did its integration go quiet?"""
+        still_on = any(
+            other.entry_id != entry.entry_id
+            and other.disabled_by is None
+            and other.source != SOURCE_IGNORE
+            for other in self.hass.config_entries.async_entries(entry.domain)
+        )
+        if self._learner is not None and not still_on:
+            self._learner.stopped(entry.domain, now)
 
     async def _scheduled(self, _now: datetime | None = None) -> None:
         if not self._lock.locked():
@@ -433,6 +479,8 @@ class DnsObserver:
                     f"{source.name} is hiding names (privacy level 1 or above)"
                 )
             await self._async_observe(result.hosts, data)
+            if self._learner is not None and not result.truncated:
+                self._learner.remember((h, s.times) for h, s in result.hosts.items())
             if result.missing_nodes and now - start < NODE_PATIENCE:
                 # Read this part again next time, when the node may be back.
                 break
@@ -441,6 +489,10 @@ class DnsObserver:
             data["read_day"] = _day(end - timedelta(microseconds=1))
             # So a restart during a long first read carries on from this day.
             await _store(self.hass).async_save(data)
+        if self._learner is not None:
+            # Hosts with a new answer are looked at again just below.
+            self._fresh -= self._learner.judge(self._from, data["hosts"].keys())
+            data["judged"] = self._learner.judged
         await self._async_recheck(data)
         self._finish_learning(data, now)
         self._update_alerts(data)
@@ -628,12 +680,14 @@ class DnsObserver:
         A host that isn't looked up any more would otherwise never benefit from
         better data or a newly added integration.
         """
-        weak = (STEP_NONE, STEP_NOT_SET_UP, STEP_TIMING)
+        weak = (STEP_NONE, STEP_NOT_SET_UP, STEP_TIMING, STEP_LEARNED)
         now = dt_util.utcnow()
         hosts = {
             key: HostSeen(now, now, record["blocked"])
             for key, record in data["hosts"].items()
-            if record["step"] in weak and key not in self._fresh and "*" not in key
+            if (record["step"] in weak or len(record["owners"]) > 1)
+            and key not in self._fresh
+            and "*" not in key
         }
         if not hosts:
             return
@@ -789,11 +843,47 @@ class DnsObserver:
                 found[host] = result
             else:
                 found[host] = (
-                    self._by_timing(seen, host in data["hosts"])
+                    self._by_learning(host, installed)
+                    or self._by_timing(seen, host in data["hosts"])
                     or matcher.not_set_up(host, installed.domains)
                     or Attribution()
                 )
-        return found
+        return {host: self._narrow(host, result) for host, result in found.items()}
+
+    def _narrow(self, host: str, result: Attribution) -> Attribution:
+        """Between several candidates, reloads can show which one it is."""
+        if len(result.owners) > 1 and (owner := self._learned(host)) in result.owners:
+            return Attribution(STEP_LEARNED, (owner,), result.optional)
+        return result
+
+    def _learned(self, host: str) -> str:
+        return (self._learner.owner(host) if self._learner else None) or ""
+
+    def _by_learning(self, host: str, installed: _Installed) -> Attribution | None:
+        """What reloading, or turning off, one integration has shown."""
+        if not (owner := self._learned(host)):
+            return None
+        step = STEP_LEARNED if owner in installed.domains else STEP_NOT_SET_UP
+        return Attribution(step, (owner,))
+
+    def _timing_check(self) -> dict[str, int]:
+        """How the timing clue does on hosts whose integration is known.
+
+        This is what the trial measures: whether to trust it on the others.
+        """
+        totals = Counter(judged=0, right=0, wrong=0, answered=0)
+        if self._data is None or self._learner is None:
+            return dict(totals)
+        totals["judged"] = self._data["judged"]
+        sure = (STEP_MATCHED, STEP_CODE, STEP_SETTINGS, STEP_HOME_ASSISTANT)
+        for host, record in self._data["hosts"].items():
+            if not (owner := self._learned(host)):
+                continue
+            if record["step"] in sure:
+                totals["right" if owner in record["owners"] else "wrong"] += 1
+            else:
+                totals["answered"] += 1
+        return dict(totals)
 
     def _by_timing(self, seen: HostSeen, seen_before: bool) -> Attribution | None:
         """The weakest clue: one integration had just been added or reloaded."""
@@ -984,6 +1074,7 @@ class DnsObserver:
                     r["step"] for r in (self._data or {"hosts": {}})["hosts"].values()
                 )
             ),
+            "timing_check": self._timing_check(),
             "learning": view["learning"],
             "status": view["status"],
         }

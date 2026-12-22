@@ -28,6 +28,7 @@ STEP_MATCHED = "matched"
 STEP_SETTINGS = "settings"
 STEP_CODE = "code"
 STEP_DOMAIN = "domain"
+STEP_LEARNED = "learned"
 STEP_TIMING = "timing"
 # Known for an integration that isn't set up here.
 STEP_NOT_SET_UP = "not_set_up"

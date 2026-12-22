@@ -12,14 +12,23 @@ from aiohttp import web
 from aiohttp.test_utils import TestServer
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components import persistent_notification
-from homeassistant.config_entries import ConfigEntryState
+from homeassistant.config_entries import (
+    SIGNAL_CONFIG_ENTRY_CHANGED,
+    ConfigEntryChange,
+    ConfigEntryState,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant_custom_component.common import (
+    MockConfigEntry,
+    MockModule,
+    mock_integration,
+)
 
 from custom_components.privacy_data_map.const import (
     CONF_DNS,
@@ -366,6 +375,8 @@ async def test_attributes_and_stores_little(
         "alerted",
         "unknown_day",
         "summary",
+        "clues",
+        "judged",
     }
     assert stored["hosts"]["beekeeper.hivehome.com"] == {
         "host": "beekeeper.hivehome.com",
@@ -499,12 +510,6 @@ async def test_timing_clue(
     added = MockConfigEntry(domain="hue", title="Hue")
     added.add_to_hass(hass)
     added.mock_state(hass, ConfigEntryState.LOADED)
-    from homeassistant.config_entries import (
-        SIGNAL_CONFIG_ENTRY_CHANGED,
-        ConfigEntryChange,
-    )
-    from homeassistant.helpers.dispatcher import async_dispatcher_send
-
     async_dispatcher_send(
         hass, SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntryChange.UPDATED, added
     )
@@ -520,6 +525,89 @@ async def test_timing_clue(
     assert found["just-after-example.com"]["confidence"] == "possibly"
     assert found["much-later-example.com"]["confidence"] == "not_identified"
     added.mock_state(hass, ConfigEntryState.NOT_LOADED)
+
+
+def report(hass: HomeAssistant, entry: MockConfigEntry, change: str) -> None:
+    """Say that an entry changed, as Home Assistant does."""
+    async_dispatcher_send(
+        hass, SIGNAL_CONFIG_ENTRY_CHANGED, ConfigEntryChange(change), entry
+    )
+
+
+async def test_reloads_identify_an_integration(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer, hass_storage
+) -> None:
+    """A host nothing else explains becomes Likely after repeated reloads."""
+    entry = await setup_dns()
+    hue = MockConfigEntry(domain="hue", title="Hue")
+    hue.add_to_hass(hass)
+    hue.mock_state(hass, ConfigEntryState.LOADED)
+    host = "odd.unexplained-example.com"
+    telltale.look_up(host, NOW + timedelta(minutes=30))
+    # A known host is the check on the method, and keeps its better reason.
+    known = "beekeeper.hivehome.com"
+    telltale.look_up(known, NOW + timedelta(minutes=30))
+    await step(entry, freezer, hours=5)
+    assert rows(entry)["unexplained-example.com"]["confidence"] == "not_identified"
+
+    for _reload in range(2):
+        for integration, name in ((hue, host), (hass_entry(hass, "hive"), known)):
+            integration.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
+            report(hass, integration, "updated")
+            freezer.tick(timedelta(seconds=2))
+            telltale.look_up(name, dt_util.utcnow())
+            freezer.tick(timedelta(seconds=2))
+            integration.mock_state(hass, ConfigEntryState.LOADED)
+            report(hass, integration, "updated")
+            await step(entry, freezer, hours=1)
+
+    row = rows(entry)["unexplained-example.com"]
+    assert (row["confidence"], row["owner_ids"]) == ("likely", ["hue"])
+    assert "when it reloads" in row["reason"]
+    assert rows(entry)["hivehome.com"]["confidence"] == "matched"
+    counts = entry.runtime_data.dns.counts()
+    assert counts["timing_check"] == {
+        "judged": 4,
+        "right": 1,
+        "wrong": 0,
+        "answered": 1,
+    }
+    assert "example" not in json.dumps(counts)
+
+    # It is still known after a restart.
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    await step(entry, freezer, minutes=15)
+    assert rows(entry)["unexplained-example.com"]["owner_ids"] == ["hue"]
+    hue.mock_state(hass, ConfigEntryState.NOT_LOADED)
+    hass_entry(hass, "hive").mock_state(hass, ConfigEntryState.NOT_LOADED)
+
+
+def hass_entry(hass: HomeAssistant, domain: str) -> MockConfigEntry:
+    return hass.config_entries.async_entries(domain)[0]
+
+
+async def test_turning_an_integration_off_identifies_it(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Lookups that stop when its last entry is removed were probably its own."""
+    entry = await setup_dns()
+    mock_integration(hass, MockModule("gadget"))
+    gadget = MockConfigEntry(domain="gadget", title="Gadget")
+    gadget.add_to_hass(hass)
+    for minutes in range(30, 300, 20):
+        telltale.look_up(
+            "odd.unexplained-example.com", NOW + timedelta(minutes=minutes)
+        )
+    for minutes in range(10, 900, 20):
+        telltale.look_up("beekeeper.hivehome.com", NOW + timedelta(minutes=minutes))
+    await step(entry, freezer, hours=5)
+    await hass.config_entries.async_remove(gadget.entry_id)
+    await step(entry, freezer, hours=1)
+    await step(entry, freezer, hours=1)
+    row = rows(entry)["unexplained-example.com"]
+    assert row["owner_ids"] == ["gadget"]
+    assert row["confidence"] == "not_set_up"
 
 
 async def test_many_names_under_one_domain_are_folded(

@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b5: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b6: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open. Leave it alone: its one failing check, "No labels defined", is on their side. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -22,6 +22,8 @@ and queue; this page has what you need first.
    integration's code, and add it to `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`. Then run
    `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and publish a new beta.
 3. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
+   For learning from reloads (0.2.0b6), read `timing_check` in the diagnostics. To give it something to judge, let Home
+   Assistant run for a few hours, then reload integrations one at a time, five minutes apart, three times each.
 4. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
 5. **Then step 3e**, the normal release: remove the beta check (`async_dns_available`), the word "beta" from the README,

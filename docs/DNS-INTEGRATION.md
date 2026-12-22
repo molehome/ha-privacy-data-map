@@ -1,7 +1,7 @@
 # DNS integration: design (Phase 3)
 
 Status, 2026-12-22: steps 3a to 3c are built, for beta versions only. It has been reading the maintainer's TelltaleDNS
-cluster since 0.2.0b1, and 0.2.0b4 adds AdGuard Home and Pi-hole. Step 3d, the trial, is under way. Normal releases
+cluster since 0.2.0b1, and 0.2.0b4 adds AdGuard Home and Pi-hole, and 0.2.0b6 learns from reloads. Step 3d, the trial, is under way. Normal releases
 don't offer it.
 
 Privacy Data Map reads the DNS lookups made by Home Assistant, works out which integration caused each one, and
@@ -33,8 +33,9 @@ server blocked still counts as an attempt, and is labelled as blocked.
 - **Home Assistant only.** Every request filters on Home Assistant's own addresses, and any row for another client is
   dropped unread. Those lookups are the household's browsing.
 - **Little is stored.** Per hostname: the name, first and last day seen, the integration, the evidence step, whether it
-  was blocked, whether it is new and what the user chose. No raw log, counts or times of day; exact times are
-  used in memory only, for step 6 below. While learning, it also keeps how many minutes of each day were read.
+  was blocked, whether it is new and what the user chose; for steps 3 and 6, how many of an integration's reloads it
+  followed and how unlikely that is by chance. No raw log, numbers of lookups or times of day; exact times are
+  kept in memory only, for two days at most, for steps 6 and 7 below. While learning, it also keeps how many minutes of each day were read.
   At most 25 hostnames are kept per domain and integration, then one `*.domain` line for the rest. Names that aren't
   public, such as `nas.local`, are ignored. Turning the option off deletes everything, the token included.
 - **Settings are read only for hostnames.** Step 4 looks for hostnames in integrations' settings, in memory. Nothing
@@ -92,7 +93,7 @@ ones. Changing to another server keeps what was learned, which is about Home Ass
 
 ## Which integration was it?
 
-Checked in this order, stopping at the first match. Only integrations set up on this Home Assistant are candidates in steps 1 to 6; ignored discoveries don't count as set up.
+Checked in this order, stopping at the first match. Only integrations set up on this Home Assistant are candidates in steps 1 to 7; ignored discoveries don't count as set up.
 
 | Step | Evidence | Shown as |
 | --- | --- | --- |
@@ -101,9 +102,10 @@ Checked in this order, stopping at the first match. Only integrations set up on 
 | 3 | Matches, but several installed integrations use it (such as Google sign-in) | One of X or Y |
 | 4 | The hostname is in an installed integration's settings, else in its code or the code of a library it requires | Likely X |
 | 5 | Same registrable domain as a host already linked to X | Likely X |
-| 6 | First seen within 10 minutes of X being added, updated or reloaded | Possibly X |
-| 7 | A known host of an integration that isn't set up here, such as one that was removed or ignored | Not identified, naming it |
-| 8 | None of these | Not identified |
+| 6 | Looked up each time X reloads, or no longer once X was turned off, too often to be chance ([below](#learning-from-reloads)) | Likely X |
+| 7 | First seen within 10 minutes of X being added, updated or reloaded | Possibly X |
+| 8 | A known host of an integration that isn't set up here, such as one that was removed or ignored | Not identified, naming it |
+| 9 | None of these | Not identified |
 
 - The panel gives the reason in plain words: "Likely Ecovacs: this address appears in its code."
 - **Host kinds.** `vendor`, `auth`, `telemetry` and `optional` hosts count at step 2. `web` hosts count only as
@@ -114,12 +116,36 @@ Checked in this order, stopping at the first match. Only integrations set up on 
   the built-in integrations in use, their libraries and the libraries those need (three levels, leaving out Home
   Assistant's own and any shared by more than three integrations), and ignores comments and docstrings, as
   `scripts/scan_endpoints.py` does. A library used by several integrations gives "One of X or Y".
-- **Step 6** ignores a full Home Assistant restart, because everything starts at once. It is the weakest evidence.
+- **Step 6** also settles step 3: if reloads point to one of the candidates, only that one is named.
+- **Step 7** ignores a full Home Assistant restart, because everything starts at once. It is the weakest evidence.
 - **Shared cloud hosts** (`kind: shared`, such as `amazonaws.com`) never identify an integration on their own. They
   can still be found at step 4 by their full hostname, or be Likely when the hostname data lists that exact host for
   one installed integration.
 - **Better data reaches old rows.** After each start, stored hosts with weak evidence are checked again.
 - **Privacy Data Map itself** is named for live medal downloads, and is never flagged as "says it's local".
+
+### Learning from reloads
+
+Every other step needs data or code. This one works for any integration, including new ones, private ones and those
+that build their hostnames while running. The code is `timing.py`.
+
+| Event | Counts as a clue when |
+| --- | --- |
+| An integration finishes loading | The host was looked up between the start of its setup and two minutes after it |
+| Its last entry is turned off or removed | A host looked up at least six times before goes quiet for an hour, and for three times its longest usual gap, while other lookups carry on |
+
+- **Weighed against chance.** Each reload clue is scored by how likely a lookup was at that moment anyway, from up to a
+  day before it. A host polled every few minutes gives no clue. An hourly one needs three or four reloads, a quiet one two.
+- **Enough evidence** is two reloads or more, at least half of those seen, together 1 in 10,000 by chance, and clearly
+  ahead of any other integration. Lookups that stop are enough on their own, unless they come back while it is still off.
+- **Left out:** the first five minutes after Home Assistant starts, the two hours after that (nothing to compare with),
+  and any two integrations loading at the same time.
+- **Limits.** Caching can hide a lookup after a reload, so one missing proves little. Something else that always runs
+  at the same moment, such as an automation that reloads an integration at 04:00, could be named by mistake.
+- **It never says an integration isn't local.** That repair needs data or code.
+- **In simulation** (90 hosts, 40 integrations, two weeks, 120 reloads) it named 26 hosts correctly for every 0.1 wrongly.
+- **The trial checks it.** Diagnostics hold `timing_check`: of the hosts whose integration is already known for certain,
+  how many it gets `right` and `wrong`, and how many others it has `answered`.
 
 ## Learning, then alerting
 
@@ -128,7 +154,7 @@ Checked in this order, stopping at the first match. Only integrations set up on 
 - Learning lasts 14 days. A day counts if at least 12 hours of it were read. Lookups missed while the server was away
   are read later and do count; time when Home Assistant was off doesn't.
 - **Past lookups can fill it.** An option, off by default, learns from up to 14 days the server already has. The timing
-  clue (step 6) can't work on those.
+  clues (steps 6 and 7) can't work on those.
 - Attribution runs from the first day; only alerts are held back.
 - **A baseline treats what is already happening as normal**, including anything unwanted. So learning ends with a
   summary in the panel, and a notification that gives totals only: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
@@ -178,7 +204,8 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | `endpoints.py`, `code_search.py` | Attribution: steps 1 to 5, offline |
 | `dns_source.py` | The only module that contacts the DNS server: one reader for each kind |
 | `scripts/dns_lab.sh`, `tests/test_dns_real_servers.py` | Run the readers against a real AdGuard Home and Pi-hole |
-| `observation.py` | Schedule, baseline, step 6 and the panel's list |
+| `timing.py` | Step 6: learning from reloads. No network, no Home Assistant code |
+| `observation.py` | Schedule, baseline, step 7 and the panel's list |
 
 ## Known blind spots
 
@@ -187,7 +214,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Home Assistant OS can fall back to its own DNS provider if the local server fails, bypassing TelltaleDNS | Document it, with the setting that turns the fallback off |
 | Home Assistant OS caches lookups | Report presence ("seen in the last 30 days"), never volume. Not seeing a host proves nothing |
 | Add-ons can share Home Assistant's address, and their code can't be searched | Not identified, unless the hostname data covers them. The panel says an add-on is possible |
-| Hostnames built at runtime | Missed by step 4; `suffix` matches cover the known ones |
+| Hostnames built at runtime | Missed by step 4; `suffix` matches cover the known ones, and step 6 can find the rest |
 | Fixed IP addresses, or an integration using its own encrypted DNS | Invisible to DNS. The documentation says so |
 | Two DNS servers that don't share a log | Only one is read. The setup screen says to choose the first |
 | A server in Docker that sees every device as one address | Home Assistant can't be told apart. The README says so |
@@ -198,10 +225,11 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Step | Scope | Done when |
 | --- | --- | --- |
 | 3a (built) | Build `endpoints.json`; write the list of Home Assistant's own traffic; matching steps 1 to 3 and 5 | Tests pass on made-up lookups |
-| 3b (built, 0.2.0b1) | TelltaleDNS reader, setup screen, baseline, step 4 code search and step 6 timing; a basic "DNS lookups" list in the panel | Reads the maintainer's cluster and finishes learning |
+| 3b (built, 0.2.0b1) | TelltaleDNS reader, setup screen, baseline, step 4 code search and the timing clue (step 7); a basic "DNS lookups" list in the panel | Reads the maintainer's cluster and finishes learning |
 | 3c (built, 0.2.0b3) | The full panel view: the "Observed" label in the record of processing, the end-of-learning summary and the collapsed "Not identified" section. Alerts, repairs and the three choices | A planted new domain alerts once, and only once |
 | 3d (under way) | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
 | 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
+| Added (0.2.0b6) | Learning from reloads (step 6) | The trial shows it is right far more often than wrong |
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
 | Later | Reading more than one server | Separate decision |
 
@@ -209,10 +237,10 @@ Only beta versions offer it until the maintainer's trial is complete. The check 
 normal releases can still be made from `main` meanwhile; see [NEXT.md](NEXT.md#releases).
 
 **The trial also measures the evidence.** Record how often steps 4, 5 and 6 are right. If "Possibly X" is mostly wrong,
-drop step 6. Every unidentified domain becomes a fix to the hostname data before other users see it.
+drop the step behind it. Every unidentified domain becomes a fix to the hostname data before other users see it.
 
 Tests check that only the DNS module and `live_medals.py` may open a connection, that public addresses and redirects are
-refused, that rows for other clients are never stored, and that stored data holds no times or counts.
+refused, that rows for other clients are never stored, and that stored data holds no times or numbers of lookups.
 
 ## Still open
 

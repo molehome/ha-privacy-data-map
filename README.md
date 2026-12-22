@@ -139,9 +139,10 @@ or [Pi-hole](https://pi-hole.net) (version 6 or later), Privacy Data Map can rea
 | Where it connects | Only to the server you enter, and only if it is on your local network. Nothing goes to the internet |
 | What it reads | Lookups made by Home Assistant itself, never by your other devices |
 | What it needs | **TelltaleDNS:** a token with only `querylog:read`. **Pi-hole:** an app password, which can't change settings unless you allowed it to. **AdGuard Home:** a user name and password; it has no read-only accounts, so this one could do more, but Privacy Data Map only reads. None is needed if your server has no sign-in |
-| What it stores | Hostnames, the first and last day seen, the likely integration and what you chose about it, in `.storage/privacy_data_map.dns`. No times or counts |
+| What it stores | Hostnames, the first and last day seen, the likely integration and what you chose about it, in `.storage/privacy_data_map.dns`. Also how many of an integration's reloads a lookup followed. No times of day, and not how often anything was looked up |
 | What it tells you | It learns quietly for 14 days, then shows a summary. After that, a new address raises a repair card, once, if an integration went somewhere we don't know for it or nothing explains the address. An integration that says it is local but looks up an internet address raises one straight away |
 | What you can do | Mark it **Expected**, **Report it** (opens a public GitHub form with the domain only; nothing is posted until you submit it), or choose **Not now** |
+| How it learns more | If an address is looked up each time one integration reloads, or stops when you turn that integration off, it is named as **Likely**. This needs nothing from you, and works for integrations we have no data on |
 | What it proves | That Home Assistant asked for an address, not that it connected or what it sent |
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a local connection, and the panel footer says so |
 | Turning it off | Choose **Turn off DNS lookups** in the same place. Everything it learned is deleted, the token or password included |

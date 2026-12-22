@@ -39,6 +39,8 @@ SIGN_OUT_TIMEOUT = aiohttp.ClientTimeout(total=5)
 USER_AGENT = "HomeAssistant-PrivacyDataMap"
 PAGE_SIZE = 1000
 # One read covers at most a day of one machine's lookups.
+# Times kept for each name in one read.
+MAX_TIMES = 2000
 MAX_PAGES = 300
 MAX_BYTES = 4 * 1024 * 1024
 
@@ -216,6 +218,8 @@ class HostSeen:
     last: datetime
     # Every lookup was blocked by the DNS server.
     blocked: bool
+    # When, for the most recent ones.
+    times: list[float] = field(default_factory=list)
 
 
 @dataclass(slots=True)
@@ -248,7 +252,10 @@ class ReadResult:
             seen.last = max(seen.last, when)
             seen.blocked = seen.blocked and blocked
         else:
-            self.hosts[name] = HostSeen(when, when, blocked)
+            seen = self.hosts[name] = HostSeen(when, when, blocked)
+        # Servers answer newest first.
+        if len(seen.times) < MAX_TIMES:
+            seen.times.append(when.timestamp())
 
 
 class DnsSource:
