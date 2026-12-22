@@ -1,8 +1,8 @@
 # DNS endpoints: design
 
-Status: bundled as `endpoints.json` and used only by DNS lookups, a beta feature. Not published on privacydatamap.org. The data is for matching the DNS queries seen by a local resolver
-(TelltaleDNS, AdGuard Home or Pi-hole) to the Home Assistant integration that caused them.
-That feature's design is in [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
+Status, 2026-12-22: bundled as `endpoints.json` and used only by DNS lookups, a beta feature. Not published on
+privacydatamap.org. The data is for matching the DNS queries seen by a local resolver (TelltaleDNS, AdGuard Home or
+Pi-hole) to the Home Assistant integration that caused them. That feature's design is in [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Principles
 
@@ -116,14 +116,15 @@ noise is dropped; the rest is judged by hand.
 ## Reruns
 
 The fortnightly scheduled task runs the scanner for integrations whose stamps changed, plus new
-knowledge-base entries, and open one issue listing new and removed hosts. Curated hosts stay unless their source
+knowledge-base entries, and decides any new hosts. Curated hosts stay unless their source
 line disappears.
 
 ## Findings
 
 First deep scan, 21 December 2026, Home Assistant 2026.12.3: all 202 knowledge-base integrations, 228
 libraries, about 2 minutes. Raw scans 5.3 MB in `endpoints/raw/`; curated files 1.7 MB in `kb/endpoints/`;
-download cache about 1 GB outside the repository.
+download cache about 1 GB outside the repository. The table is that first scan. With fixes made since, the data lists 883
+vendor and sign-in hosts for 198 of the 202.
 
 | | |
 |---|---|

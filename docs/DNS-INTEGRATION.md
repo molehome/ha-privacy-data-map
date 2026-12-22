@@ -1,8 +1,8 @@
 # DNS integration: design (Phase 3)
 
 Status, 2026-12-22: steps 3a to 3c are built, for beta versions only. It has been reading the maintainer's TelltaleDNS
-cluster since 0.2.0b1, and 0.2.0b4 adds AdGuard Home and Pi-hole, and 0.2.0b6 learns from reloads. Step 3d, the trial, is under way. Normal releases
-don't offer it.
+cluster since 0.2.0b1. 0.2.0b4 added AdGuard Home and Pi-hole, 0.2.0b6 learning from reloads, and 0.2.0b7 the Activity
+entity. Step 3d, the trial, is under way. Normal releases don't offer it.
 
 Privacy Data Map reads the DNS lookups made by Home Assistant, works out which integration caused each one, and
 raises an alert when something new appears. The hostname data it matches against is described in

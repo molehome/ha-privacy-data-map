@@ -23,6 +23,8 @@ Newest first.
 | 2026-12-22 | Sign out of Pi-hole after every run of reads | It allows 16 sessions, each lasting 30 minutes. Leaving them open locked its owner out in testing |
 | 2026-12-22 | The readers are tested against the real servers with `scripts/dns_lab.sh` | The maintainer runs neither, so a stand-in alone would only test our own assumptions |
 | 2026-12-22 | Credentials saved by Home Assistant's own AdGuard Home and Pi-hole integrations are not reused | They were given to another integration. The user should choose to give them to this one |
+| 2026-12-21 | v0.1.0 released and submitted to the HACS default list, with 202 entries | Maintainer's call: the knowledge base now covers every cloud integration in the top 500 that has a single vendor |
+| 2026-12-21 | Cloudflare Web Analytics on privacydatamap.org: no cookies, script tag added by our build, privacy notice updated | Maintainer's request. Adding it ourselves keeps `no-transform` and the strict CSP |
 | 2026-12-21 | A vendor's known host for an integration that isn't set up is named, but still counts as Not identified | It is often a removed or ignored integration, which is useful to know, but it is not proof |
 | 2026-12-21 | "Report it" fills in the registrable domain only, never the full hostname | Hostnames can hold an account or serial number |
 | 2026-12-21 | Hosts in the libraries of libraries count as evidence, up to three levels, unless more than three integrations share them | ZHA's firmware check is in zigpy, which ZHA requires only through another library |
@@ -32,7 +34,7 @@ Newest first.
 | 2026-12-21 | The DNS trial runs in the public repository, as beta versions; normal releases hide the option | Maintainer's choice: simpler than a second repository, and installs through the Marketplace. Anyone who turns on betas can join |
 | 2026-12-21 | The release workflow marks a version like `0.2.0b1` as a pre-release by itself | A beta can't be published as a normal release by mistake |
 | 2026-12-21 | DNS integration covers Home Assistant's own lookups only | Maintainer's choice. Other devices' lookups are the household's browsing |
-| 2026-12-21 | Read DNS servers directly, TelltaleDNS only at first; no generic log sensor. The maintainer runs it before release | Maintainer wants to run it himself for a while. A sensor would copy lookups into the recorder |
+| 2026-12-21 | Read DNS servers directly, TelltaleDNS only at first; no generic log sensor. The maintainer runs it before release *Amended 22 December: AdGuard Home and Pi-hole added* | Maintainer wants to run it himself for a while. A sensor would copy lookups into the recorder |
 | 2026-12-21 | DNS alerts: quiet learning, then alert on new domains. An integration that says it is local but looks up its vendor's cloud is flagged even while learning | Maintainer's choice of learn-then-alert. The exception and an end-of-learning summary stop a baseline hiding what was already happening |
 | 2026-12-21 | Tie lookups to integrations in ordered evidence steps, each with its own label (Matched, One of, Likely, Possibly, Not identified). Design in [DNS-INTEGRATION.md](DNS-INTEGRATION.md) | Users can't be expected to investigate hostnames; weak evidence must not look like proof |
 | 2026-12-21 | Public "No privacy policy found" page (`kb/_no-policy.yaml`), with a form for anyone to send the policy link; links go to a `policy-submission` issue, shown as code, and the issue closes when the integration leaves the list | Maintainer's request. A service is only listed after a real search, with where we looked and the date; the page says plainly it isn't an accusation |
@@ -48,7 +50,10 @@ Newest first.
 | 2026-12-21 | Requests: Turnstile only, no email, no account, **no free text**; only domains from Home Assistant's own lists (`site/data/integrations.json`) | Nothing personal is collected, and nothing arbitrary can reach the public list or a GitHub issue |
 | 2026-12-21 | Request threshold 1: every requested integration gets one `kb-request` issue, updated with its count and closed when the entry is published; at most 15 new issues per hourly run | Maintainer's choice; the domain allow-list and per-network counting stop it being used to spam issues |
 | 2026-12-21 | One counted request per network block per integration, fingerprint kept 30 days; max 10 requests per network per hour | Same approach as reviews: no cookies or browser fingerprinting |
-| 2026-12-21 | No release yet: v0.1.0 (with everything built on 21 December) waits until the knowledge base is bigger | Maintainer's call; the release workflow is ready (Actions → Release → Run workflow) |
+| 2026-12-21 | No release yet: v0.1.0 (with everything built on 21 December) waits until the knowledge base is bigger *Superseded: released the same day* | Maintainer's call; the release workflow is ready (Actions → Release → Run workflow) |
+| 2026-12-21 | Regional policies: each entry has a main block with a `scope` and optional `by_region` blocks (EU/EEA, UK, US, Canada, Australia). The integration picks the block from Home Assistant's configured country, locally; the site guesses the visitor's region in the browser (time zone, language) and remembers a manual choice in browser storage only | Users anywhere need the policy that applies to them, not the one the maintainer happened to read. No network call or server-side geolocation is added |
+| 2026-12-21 | Each region's policy is reviewed and earns its own medal (`domain@us`); the main block keeps its existing review hash so medals already earned still count | A review means "checked against the policy that applies where I live" |
+| 2026-12-21 | Retired the `bmw_connected_drive` entry; its site pages redirect to `bavariandata` | Home Assistant removed that integration in 2026.10, and this integration needs 2026.10 or later, so no user can have it |
 | 2026-12-20 | Minimum Home Assistant version 2026.10 | Config flows and websocket schemas moved from voluptuous to probatio; supporting older releases would need two code paths |
 | 2026-12-20 | The first scan is the baseline; only later additions raise an alert | Alerting on everything at install would be noise |
 | 2026-12-20 | Only flow keys (domains, assistant ids, backup agent ids) are stored; the report lives in memory | Keeps the promise of storing no personal data |
@@ -70,19 +75,15 @@ Newest first.
 | 2026-12-20 | Review site at privacydatamap.org (.com redirects), Cloudflare Worker + D1 + Turnstile + Email Service, built from `site/` on every push to `main` | One repository, one branch; the site can't drift from the knowledge base |
 | 2026-12-20 | GitHub reviews authenticated with the workflow's OIDC token, not a shared secret | Nothing to leak or rotate |
 | 2026-12-20 | Medals reach the integration as a bundled snapshot of medal levels only, refreshed every two weeks and only when a level changes | Keeps the no-network-calls promise without an update, and a restart, for every extra review |
-| 2026-12-20 | Site serves `no-transform` and a strict CSP | Stops Cloudflare injecting its analytics beacon, which the privacy notice rules out |
+| 2026-12-20 | Site serves `no-transform` and a strict CSP *Amended 21 December: we add the beacon ourselves* | Stops Cloudflare injecting its analytics beacon, which the privacy notice rules out |
 | 2026-12-20 | Schema stores sourced statements (`statement` + `source`), not ratings; "Not stated in the policy" is a valid answer | Silence in a policy is a finding; scores would be opinion |
 | 2026-12-20 | Entries carry `status` (draft, incomplete, reviewed); only a named person can mark one reviewed. *Superseded the same day by review medals* | AI drafts are useful but must be labelled as such in the panel |
 | 2026-12-20 | YAML is the source; `scripts/build_kb.py` bundles it to `kb.json`, and CI fails if the two differ | No YAML parsing or schema library at runtime; the integration only reads one JSON file |
 | 2026-12-20 | `connection_override` lets an entry correct a wrong manifest `iot_class` from config entry data (Overkiz cloud API) | The manifest describes the best case; the entry describes this home's setup |
 | 2026-12-20 | AI services are described by their API/commercial terms, not consumer terms | Home Assistant uses the user's own API key |
-
 | 2026-12-20 | Keep a keyed hash of each review's network block (IPv4 /24, IPv6 /48) for 90 days; one counted review per network per entry; Gold needs 3 networks or a GitHub review | Stops one person making Gold with several email addresses, without cookies or browser fingerprinting |
 | 2026-12-20 | Cap unclicked confirmation links at 3 per address per day, and all confirmation email at 150 per day | Stops the form being used to spam a stranger or exhaust the email allowance |
 | 2026-12-20 | In the panel, the medal pill is the link to review the entry; the separate "Review this entry" link is gone; medal pills use the theme's text colour for contrast in dark mode | One less line per row; the medal is where people look |
-| 2026-12-21 | Regional policies: each entry has a main block with a `scope` and optional `by_region` blocks (EU/EEA, UK, US, Canada, Australia). The integration picks the block from Home Assistant's configured country, locally; the site guesses the visitor's region in the browser (time zone, language) and remembers a manual choice in browser storage only | Users anywhere need the policy that applies to them, not the one the maintainer happened to read. No network call or server-side geolocation is added |
-| 2026-12-21 | Each region's policy is reviewed and earns its own medal (`domain@us`); the main block keeps its existing review hash so medals already earned still count | A review means "checked against the policy that applies where I live" |
-| 2026-12-21 | Retired the `bmw_connected_drive` entry; its site pages redirect to `bavariandata` | Home Assistant removed that integration in 2026.10, and this integration needs 2026.10 or later, so no user can have it |
 
 ## Open
 

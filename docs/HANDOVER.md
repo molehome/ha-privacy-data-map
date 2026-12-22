@@ -10,7 +10,7 @@ and queue; this page has what you need first.
 | Latest release | v0.1.0 |
 | Latest beta | v0.2.0b7: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
-| Marketplace listing | hacs/default #16920, open. Leave it alone: its one failing check, "No labels defined", is on their side. Betas don't affect it |
+| Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
 
 ## What to do next
@@ -32,7 +32,7 @@ and queue; this page has what you need first.
 
 ## Waiting for the next beta
 
-Nothing.
+Nothing. The next normal release's notes must say that `privacy_data_map.rescan` is now for administrators only.
 
 ## Known, and expected
 

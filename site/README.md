@@ -6,10 +6,11 @@ a Cloudflare Worker serves them and runs the review API.
 | Path | What |
 | --- | --- |
 | `build.py` | Builds `dist/` from the knowledge base |
-| `src/` | Styles, page script, headers, privacy notice, self-hosted fonts (OFL) |
+| `src/` | Styles, page script, headers, redirects, privacy notice, panel screenshots, self-hosted fonts (OFL) |
 | `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
-| `worker/index.js` | Review API: submit, confirm, medals; daily clean-up |
+| `worker/index.js` | The API: reviews, medals, live medals, integration requests, policy links; daily clean-up |
 | `schema.sql` | D1 schema (`privacydatamap-reviews`) |
+| `data/integrations.json` | Integrations that can be requested |
 | `data/disposable-domains.txt` | Disposable email domains (ivolo/disposable-email-domains, MIT) |
 
 ## Local development
@@ -35,7 +36,7 @@ Any answer except `yes` disputes the entry. A statement that only says "Not stat
 `yes` (the page doesn't say) and `no` (it does), without "I can't find it". Write a silent finding as exactly "Not stated."
 or "Not stated in the policy." so the form recognises it.
 
-## Moderation
+## Held reviews
 
 A confirmed review is stored with status `held`, and doesn't count, when `held_reason` is:
 
@@ -138,6 +139,12 @@ key; installs on the old release fall back to their bundled medals.
 
 Worker invocation logs are off (`observability.logs.invocation_logs: false`), so no per-request log, and no log of IP
 addresses, is kept. The Worker's own warnings and errors still are; they never include addresses.
+
+## Analytics
+
+Cloudflare Web Analytics counts page loads, without cookies. The script tag is added by `build.py`, not by Cloudflare,
+because pages are served `no-transform`; `src/_headers` allows only its two hosts. The privacy notice describes it, so
+change both together.
 
 ## Screenshots
 

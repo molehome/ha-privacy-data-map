@@ -33,7 +33,7 @@ Each entry covers what users in each region actually agree to:
 
 Anyone can review an entry at [privacydatamap.org](https://privacydatamap.org), or by opening a
 [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) (worth double).
-Medals are earned from reviews of the entry's current wording: Bronze 1 point, Silver 2-4, Gold 5+; Disputed if
+Medals are earned from reviews of the entry's current wording: Bronze 1 point, Silver 2-4, Gold 5+ (from at least three networks, or with a GitHub review); Disputed if
 anyone finds a statement the source doesn't support. Editing an entry resets its medal, so fix disputed
 statements promptly.
 

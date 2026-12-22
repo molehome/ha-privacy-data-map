@@ -2,7 +2,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** first release, v0.1.0; DNS lookups are on trial in beta versions. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** the latest release is v0.1.0; DNS lookups are on trial in beta versions. It has been submitted to the Marketplace (HACS) default list. Until it's accepted, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
 > **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on. Beta versions can also read your own DNS server on your local network, if you add it: [DNS lookups](#dns-lookups-beta-off-by-default).
 
@@ -35,16 +35,16 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Feature | Details |
 | --- | --- |
 | Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown, counts only) |
-| Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants`, `..._items_to_review` |
-| Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description`. An Activity entity and a blueprint make [automations](#alerts-and-automations) easy |
-| Action | `privacy_data_map.rescan`, for administrators and automations |
+| Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants`. Beta versions add `..._items_to_review` |
+| Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description`. Beta versions add an Activity entity and a blueprint for easy [automations](#alerts-and-automations) |
+| Action | `privacy_data_map.rescan`, for administrators and automations (in v0.1.0, any signed-in user can run it) |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
 | Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default). Beta versions add [DNS lookups](#dns-lookups-beta-off-by-default) |
 
 ### Alerts and automations
 
-New in beta 0.2.0b7: the Activity entity, the "Items to review" sensor and the blueprint. The event `privacy_data_map_new_flow` and the other sensors are in every version.
+The Activity entity, the "Items to review" sensor and the blueprint need beta 0.2.0b7 or later. The event `privacy_data_map_new_flow` and the other sensors are in every version.
 
 **The easy way** is the ready-made blueprint. Choose what to be told about and which phone to tell:
 
@@ -138,7 +138,7 @@ or by opening a [review issue](https://github.com/molehome/ha-privacy-data-map/i
 | Needs review | 0 | Drafted from the vendor's policy; no person has checked it |
 | ★ Bronze | 1 | Confirmed once |
 | ★ Silver | 2 to 4 | Confirmed more than once, or by a GitHub reviewer |
-| ★ Gold | 5 or more | Well established |
+| ★ Gold | 5 or more | Well established. Needs reviews from at least three different networks, or one from GitHub |
 | Disputed | – | A reviewer found a statement the source doesn't support |
 
 A confirmed email review is worth 1 point and a GitHub review 2. Medals reset when an entry changes. By default the panel shows
@@ -225,6 +225,7 @@ Analytics only counts as sending data when sharing is switched on.
 - [Knowledge base and how to contribute](kb/README.md)
 - [privacydatamap.org site and review service](site/README.md)
 - [Contributing](CONTRIBUTING.md)
+- [Privacy notice](https://privacydatamap.org/privacy/) for the website and live medal updates
 - [How to write a great privacy policy for an integration](https://privacydatamap.org/policy-guide/)
 - [Security](SECURITY.md)
 

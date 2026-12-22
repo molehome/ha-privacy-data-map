@@ -8,14 +8,14 @@ Last updated: 2026-12-22. v0.1.0 is the latest release; 0.2.0b7 is the latest be
 | Part | State |
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b7: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
-| Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
-| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 45+ entries whose policy covers only some regions |
-| Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
+| Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 of them incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app). Another 32 list something that couldn't be checked, under `gaps` |
+| Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 46 entries whose policy covers only some regions |
+| Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
 | No privacy policy found | `/no-policy/`: 9 integrations, listed in `kb/_no-policy.yaml`. Owners can send a link; `policy-submissions.yml` opens an issue. Add a service to `kb/_no-policy.yaml` only after a real search |
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
-| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: 881 vendor and sign-in hosts for 196 of 202 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for the DNS beta; not on the site. The fortnightly Saturday task rescans changed integrations and decides new hosts, then runs `python scripts/build_endpoints.py` |
+| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 883 vendor and sign-in hosts for 198 of 202 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for the DNS beta; not on the site. The fortnightly Saturday task rescans changed integrations and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them) |
 
 ## Releases
@@ -41,10 +41,11 @@ would otherwise be offered 0.1.1, which turns DNS lookups off (their settings an
 | TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
 | Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY` (Ed25519 `secret_key`, sign only, generated inside Cloudflare, never exported). Invocation logs off |
 | Database | D1 `privacydatamap-reviews`: tables `reviews`, `withdrawn`, `requests`, `request_log`, `policy_submissions`. Apply `site/schema.sql` changes before pushing the Worker code that needs them |
+| Analytics | Cloudflare Web Analytics, no cookies, script tag added by `site/build.py` (since 2026-12-21). Automatic insertion stays off |
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
 | Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk. Quota 200 a day (checked 2026-12-20 via `GET /accounts/{id}/email/sending/limits`); it rises automatically with reputation, or on request. Workers Paid includes 3,000 a month, then $0.35 per 1,000. Reputation healthy; suspension risk at 2% complaints, 70% bounces or 40% spam rejections (after 100 sends) sustained for 168 h. If the quota rises, raise `MAX_EMAILS_PER_DAY` to about 75% of it |
 | Email in | `privacy@privacydatamap.org` and `dmarc@privacydatamap.org` forward to the maintainer; everything else is dropped. DMARC is `p=reject`, with daily reports to `dmarc@` (since 2026-12-22) |
-| GitHub | Cloudflare Workers and Pages app has access to this repository (needed for automatic deploys). Labels `kb-review`, `held-reviews` exist |
+| GitHub | Cloudflare Workers and Pages app has access to this repository (needed for automatic deploys). Labels `kb-review`, `held-reviews`, `kb-request`, `policy-submission` and `knowledge-base` are used by the workflows and issue forms |
 | Build command | `pip install --quiet pyyaml==6.0.3 && python3 build.py` (PyYAML pinned; bump it here and in the Cloudflare trigger together) |
 
 ## Decided, so don't reopen
@@ -73,7 +74,7 @@ Nothing critical or high. No way found to reach email addresses, secrets or the 
 | L3 The medal refresh committed whatever the site sent | Entry names and medal levels are checked first |
 | L4 Names such as `constructor`, or a `null` body, caused a 500 | Answered with 400 or 404 |
 | L5 The privacy notice was wrong about where Turnstile runs and how soon unconfirmed reviews go | Corrected, with network fingerprints and withdrawn reviews described |
-| L6 Any Home Assistant user could call `rescan` | Administrators only. On `main`; reaches users with the next beta or release, so mention it in those notes |
+| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6. v0.1.0 still allows it, so mention it in the next normal release's notes |
 | L7 No alert when a certificate is issued | Turned on for both domains |
 | L8 Spoofed mail was rejected but never reported | DMARC reports go to `dmarc@privacydatamap.org` |
 
@@ -97,8 +98,9 @@ Accepted, not fixed: HSTS not preloaded; anyone with `PEPPER` plus the database 
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
 4. **DNS lookups**: the trial, step 3d in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order), then the normal release (3e).
-5. Later: default Marketplace listing, Home Assistant brands entry,
-   Tier 3 generated "stays local" stubs.
+5. **Default Marketplace listing**: hacs/default #16920 is in the review queue, oldest first. Don't comment on it or open
+   another; reviewers get in touch. Once it's merged, take the custom-repository step out of the README.
+6. Later: Tier 3 generated "stays local" stubs.
 
 ## Knowledge base: how big it should get
 

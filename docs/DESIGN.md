@@ -11,7 +11,7 @@ Privacy Data Map is a local-only Home Assistant integration that shows every hou
 - **Custom integrations are a blind spot.** Marketplace (formerly HACS) code is not reviewed by Home Assistant.
 - **New data flows are invisible.** Exposing entities to Alexa, Google or an LLM agent sends their states off-site, but nothing summarises what has been exposed.
 
-Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-monitor) covers logins, token use and outbound connections. Privacy Data Map covers the privacy side and links to it rather than duplicating it.
+Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-monitor) covers logins, token use and outbound connections. Privacy Data Map covers the privacy side and doesn't duplicate it.
 
 ## Goals
 
@@ -34,7 +34,7 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, which links to the entry's review page, and a link to the policy.
 2. **Exposures view** (below).
 3. **Report**: dated export of the record and exposures.
-4. **Change alerts**: a repair issue and an event when a new integration, exposed entity or LLM agent adds a flow.
+4. **Change alerts**: a repair issue and an event when a new cloud integration, voice assistant, LLM agent, remote access or off-site backup location adds a flow.
 
 Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_integrations_with_unknown_connection`, `sensor.privacy_data_map_entities_exposed_to_assistants`, `sensor.privacy_data_map_items_to_review` (open alerts, counts only).
 
@@ -54,12 +54,14 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 
 | Entity signal | Category |
 | --- | --- |
-| `person`, `device_tracker`, GPS attributes | Location |
+| `person`, `device_tracker`, `geo_location` | Location |
 | `camera`, `image` | Images of people |
-| `media_player`, `assist_satellite` | Listening and media habits; audio |
-| Energy, `climate`, occupancy and motion `binary_sensor` | Occupancy patterns |
+| `media_player` | Media and listening habits |
+| `assist_satellite`, `stt`, `wake_word` | Audio and voice |
+| `climate`, `water_heater`; door, window, motion and presence `binary_sensor` | Occupancy patterns |
+| Energy, power, gas and water sensors | Energy and utility use |
 | `lock`, `alarm_control_panel` | Home security state |
-| Weight, body composition, blood pressure, sleep sensors | Health (special category) |
+| Weight sensors, and sensors named for health data such as sleep, steps, heart rate or blood pressure | Health (special category) |
 
 **Mismatch flag (Phase 3, beta versions):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
@@ -128,7 +130,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | Knowledge base goes stale or wrong | Dated statements, staleness flags, review medals that reset when an entry changes, Unknown over guesses |
 | Vendors object to how they are described | Quote or closely paraphrase published policy, always linked; no ratings |
 | Read as legal advice | Clear disclaimer; no compliance language |
-| HA internal APIs change | Pin minimum HA version, CI against beta, degrade to Unknown |
-| Copycat forks | Signed releases, clear provenance, checkable no-network guarantee |
+| HA internal APIs change | Minimum HA version, internals kept in one adapter module, automated tests on 2026.10 with newer releases checked on a running instance, degrade to Unknown |
+| Copycat forks | Releases published only by this repository's public workflow, no-network guarantee anyone can check in the code and tests |
 | Maintainer workload | Anyone can review; medals replace maintainer sign-off; automation flags changes |
 | Gamed reviews | One per person per entry version, bots blocked, disposable emails refused, one counted review per network, rushed reviews held, email sends capped per address, connection and network, disputes capped per day, withdrawals remembered, limits enforced in the database so simultaneous requests can't pass them, GitHub accounts 30+ days old, any dispute pauses the medal |
