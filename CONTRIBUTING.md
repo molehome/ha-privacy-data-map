@@ -44,4 +44,11 @@ python site/build.py                 # site builds
 node --test site/test/*.test.mjs     # Worker tests
 ```
 
+Changes to `dns_source.py` must also pass against a real AdGuard Home and Pi-hole. On a throwaway Linux machine, as root:
+
+```bash
+sh scripts/dns_lab.sh /tmp/dns-lab && . /tmp/dns-lab/env
+pytest -q tests/test_dns_real_servers.py
+```
+
 The test harness currently pins Home Assistant 2026.10. Changes that touch Home Assistant internals (`adapters.py`) should also be checked on a running instance of the newest release.

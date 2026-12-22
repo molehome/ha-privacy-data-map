@@ -130,20 +130,31 @@ The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals
 
 ### DNS lookups (beta, off by default)
 
-Only in beta versions. If you run [TelltaleDNS](https://github.com/paimonsoror/telltaledns), Privacy Data Map can read which
-internet addresses Home Assistant looks up and work out which integration asked. Turn it on in
+Only in beta versions. If you run [TelltaleDNS](https://github.com/paimonsoror/telltaledns), [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome)
+or [Pi-hole](https://pi-hole.net) (version 6 or later), Privacy Data Map can read which internet addresses Home Assistant looks up and work out which integration asked. Turn it on in
 **Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**.
 
 | | |
 | --- | --- |
 | Where it connects | Only to the server you enter, and only if it is on your local network. Nothing goes to the internet |
 | What it reads | Lookups made by Home Assistant itself, never by your other devices |
+| What it needs | **TelltaleDNS:** a token with only `querylog:read`. **Pi-hole:** an app password, which can't change settings unless you allowed it to. **AdGuard Home:** a user name and password; it has no read-only accounts, so this one could do more, but Privacy Data Map only reads. None is needed if your server has no sign-in |
 | What it stores | Hostnames, the first and last day seen, the likely integration and what you chose about it, in `.storage/privacy_data_map.dns`. No times or counts |
 | What it tells you | It learns quietly for 14 days, then shows a summary. After that, a new address raises a repair card, once, if an integration went somewhere we don't know for it or nothing explains the address. An integration that says it is local but looks up an internet address raises one straight away |
 | What you can do | Mark it **Expected**, **Report it** (opens a public GitHub form with the domain only; nothing is posted until you submit it), or choose **Not now** |
 | What it proves | That Home Assistant asked for an address, not that it connected or what it sent |
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a local connection, and the panel footer says so |
-| Turning it off | Choose **Turn off DNS lookups** in the same place. Everything it learned is deleted, the token included |
+| Turning it off | Choose **Turn off DNS lookups** in the same place. Everything it learned is deleted, the token or password included |
+
+Some set-ups need a little more:
+
+| If | Then |
+| --- | --- |
+| AdGuard Home runs as a Home Assistant app | Enter `http://127.0.0.1:45158`, no user name or password, and keep `172.30.32.3` in the list of addresses. That is Home Assistant's own DNS service. This comes from the app's published code and hasn't been tried on a real one yet |
+| Pi-hole already has an app password | Use the same one. Pi-hole has only one, and making a new one signs other apps out |
+| Pi-hole uses the certificate it made for itself | Turn off **Check the security certificate** |
+| Home Assistant uses two DNS servers | Only one can be read. Choose the one listed first in Home Assistant's network settings |
+| Your server runs in Docker and shows every device as one address | It can't tell Home Assistant apart, so this won't work until it sees real addresses (host networking, for example) |
 
 The code is in [`dns_source.py`](custom_components/privacy_data_map/dns_source.py) (the connection) and
 [`observation.py`](custom_components/privacy_data_map/observation.py); the design is in [docs/DNS-INTEGRATION.md](docs/DNS-INTEGRATION.md).

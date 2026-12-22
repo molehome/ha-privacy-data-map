@@ -1,7 +1,8 @@
 # DNS integration: design (Phase 3)
 
-Status, 2026-12-21: steps 3a to 3c are built, for beta versions only (0.2.0b3). It has been reading the maintainer's
-TelltaleDNS cluster since 0.2.0b1. Step 3d, the trial, has started. Normal releases don't offer it.
+Status, 2026-12-22: steps 3a to 3c are built, for beta versions only. It has been reading the maintainer's TelltaleDNS
+cluster since 0.2.0b1, and 0.2.0b4 adds AdGuard Home and Pi-hole. Step 3d, the trial, is under way. Normal releases
+don't offer it.
 
 Privacy Data Map reads the DNS lookups made by Home Assistant, works out which integration caused each one, and
 raises an alert when something new appears. The hostname data it matches against is described in
@@ -12,7 +13,7 @@ raises an alert when something new appears. The hostname data it matches against
 | Question | Decision |
 | --- | --- |
 | Whose lookups | Home Assistant's own only. Other devices are out of scope |
-| DNS servers | TelltaleDNS only at first. Pi-hole and AdGuard Home may follow after the trial |
+| DNS servers | TelltaleDNS, AdGuard Home, and Pi-hole 6 or later. One server at a time |
 | How they are read | Directly, through the server's own API. No generic log sensor: it would copy lookups into the recorder |
 | Other integrations | None needed. It does not depend on a TelltaleDNS, Pi-hole or AdGuard Home integration |
 | Alerts | Quiet learning first, then alerts on anomalies |
@@ -59,10 +60,35 @@ Checked against the TelltaleDNS source on 2026-12-21 (commit `7311705`), and in 
 | Privacy level | Needs level 0 for Home Assistant's group. Level 1 and above hide the names, so setup stops and says why |
 | Token storage | In the config entry's `data`, so it is also in backups. Never in its `options`, which Home Assistant hands to connected tools; 0.2.0b1 did that. Setup says so, and asks for a token that can only read |
 
-The query log does not include the chain of redirected names (CNAMEs), so matching uses the name that was looked up.
+TelltaleDNS's query log does not include the chain of redirected names (CNAMEs), so matching uses the name that was looked up.
 
-Setup asks for the server address, the token and Home Assistant's addresses (detected, editable). It then makes one
-test read. If Home Assistant's addresses change, a repair asks the user to confirm the new ones.
+## Reading AdGuard Home and Pi-hole
+
+Checked against the source of AdGuard Home 1.0.3 and Pi-hole FTL 6.9.1, and against both running, on 2026-12-22.
+
+| Item | AdGuard Home | Pi-hole |
+| --- | --- | --- |
+| Requests | `GET /control/querylog`, `GET /control/querylog/config` | `GET /api/queries`, `GET /api/info/ftl`, `POST` and `DELETE /api/auth` |
+| Sign-in | User name and password, sent with each request. There are no read-only accounts | An app password. It can't change settings unless `webserver.api.app_sudo` is on, and needs no two-factor code |
+| Only Home Assistant | `search="<address>"`; the quotes make it exact. It also matches names, so each row's address is checked | `client_ip=<address>`, and each row's address is checked |
+| Going back | Newest first, with no start time. See the trap below | `from`, `until` and `cursor`. Memory holds about 24 hours; anything older needs `disk=true` |
+| Blocked | `reason` starts with `Filtered`, except safe search | `status` is one Pi-hole counts as blocked |
+| Silence that isn't | Query log off, or client addresses anonymised: checked before each run of reads | Privacy level above 0: checked before each run of reads |
+
+- **AdGuard Home's trap.** `older_than` must be the exact time of a logged lookup. For any other, the log file is skipped
+  and the answer is empty, with no error. So reading always starts from the newest, uses only times the server
+  returned, and remembers them so that past days, read oldest first, don't each start over.
+- **AdGuard Home and `limit`.** With one, it searches its whole log for enough rows. Without, it stops after 50,000
+  entries and says where. On a log of 600,000 lookups, 14 days took 39 requests and a usual read takes one.
+- **Pi-hole's sessions.** It allows 16, for 30 minutes each, so each run of reads signs in once and out at the end.
+- **AdGuard Home as a Home Assistant app** listens on `127.0.0.1:45158` with no sign-in, and should see Home Assistant as
+  `172.30.32.3`, its DNS service. Setup suggests both. Taken from the app's and Supervisor's code; not tried on a real one.
+
+## Setup
+
+Setup asks which kind of server, then its address, the token or password, and Home Assistant's addresses (detected,
+editable). It then makes one test read. If Home Assistant's addresses change, a repair asks the user to confirm the new
+ones. Changing to another server keeps what was learned, which is about Home Assistant, but never the saved password.
 
 ## Which integration was it?
 
@@ -150,7 +176,8 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | `endpoints/homeassistant.yaml` | Home Assistant's own traffic, by hand |
 | `scripts/build_endpoints.py` | Builds `endpoints.json` and `public_suffixes.txt` (the Public Suffix List, to find a name's registrable domain) |
 | `endpoints.py`, `code_search.py` | Attribution: steps 1 to 5, offline |
-| `dns_source.py` | The only module that contacts the DNS server |
+| `dns_source.py` | The only module that contacts the DNS server: one reader for each kind |
+| `scripts/dns_lab.sh`, `tests/test_dns_real_servers.py` | Run the readers against a real AdGuard Home and Pi-hole |
 | `observation.py` | Schedule, baseline, step 6 and the panel's list |
 
 ## Known blind spots
@@ -162,6 +189,8 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Add-ons can share Home Assistant's address, and their code can't be searched | Not identified, unless the hostname data covers them. The panel says an add-on is possible |
 | Hostnames built at runtime | Missed by step 4; `suffix` matches cover the known ones |
 | Fixed IP addresses, or an integration using its own encrypted DNS | Invisible to DNS. The documentation says so |
+| Two DNS servers that don't share a log | Only one is read. The setup screen says to choose the first |
+| A server in Docker that sees every device as one address | Home Assistant can't be told apart. The README says so |
 | Devices that contact their maker directly (Echo, Ring) | Out of scope: Home Assistant is not involved |
 
 ## Build order
@@ -173,7 +202,8 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | 3c (built, 0.2.0b3) | The full panel view: the "Observed" label in the record of processing, the end-of-learning summary and the collapsed "Not identified" section. Alerts, repairs and the three choices | A planted new domain alerts once, and only once |
 | 3d (under way) | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
 | 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
-| Later | Pi-hole and AdGuard Home | Separate decision |
+| Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
+| Later | Reading more than one server | Separate decision |
 
 Only beta versions offer it until the maintainer's trial is complete. The check is on the version in `manifest.json`, so
 normal releases can still be made from `main` meanwhile; see [NEXT.md](NEXT.md#releases).
@@ -186,4 +216,5 @@ refused, that rows for other clients are never stored, and that stored data hold
 
 ## Still open
 
+- **Is a user of each needed before 3e?** AdGuard Home and Pi-hole have only been read in tests.
 - **Starting values.** 14 days, 15 minutes, 10 minutes and 5 domains are guesses, to adjust in the trial.

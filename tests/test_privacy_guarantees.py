@@ -9,6 +9,8 @@ import re
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.privacy_data_map.dns_source import SOURCES
+
 COMPONENT = Path(__file__).parents[1] / "custom_components" / "privacy_data_map"
 
 FORBIDDEN_PYTHON = re.compile(
@@ -47,14 +49,29 @@ def test_live_medal_module_calls_one_fixed_address() -> None:
 
 
 def test_dns_module_stays_on_the_local_network() -> None:
-    """One connection, through the local-only resolver, never redirected."""
+    """One connection, through the local-only resolver, never redirected.
+
+    The only requests are the ones each reader lists, and those only read, apart
+    from signing in to and out of Pi-hole.
+    """
     source = (COMPONENT / LOCAL_NETWORK_MODULE).read_text()
     assert source.count("ClientSession(") == 1
-    assert source.count("self._session.get(") == 1
+    assert source.count("self._session.request(") == 1
+    assert source.count("self._session.") == 2  # and closing it
     assert "resolver=LocalResolver()" in source
     assert "allow_redirects=False" in source
     assert "trust_env=False" in source
-    assert not re.search(r"\.(post|put|patch|delete)\(", source)
+    assert not re.search(r"\.(get|post|put|patch|delete)\(\s*(self\._base|url)", source)
+    assert {name: reader.calls for name, reader in SOURCES.items()} == {
+        "telltale": {("GET", "api/v1/queries")},
+        "adguard": {("GET", "control/querylog"), ("GET", "control/querylog/config")},
+        "pihole": {
+            ("POST", "api/auth"),
+            ("DELETE", "api/auth"),
+            ("GET", "api/info/ftl"),
+            ("GET", "api/queries"),
+        },
+    }
     assert not re.search(r"https?://", source)
 
 

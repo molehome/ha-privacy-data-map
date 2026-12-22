@@ -269,10 +269,10 @@ async def test_name_that_leaves_the_network_is_refused() -> None:
 async def test_check(telltale: FakeTelltale) -> None:
     """The test read explains hidden names and wrong addresses."""
     with pytest.raises(NoLookupsError):
-        await async_check(telltale.url, TOKEN, [HA], True, NOW)
+        await async_check(TelltaleSource(telltale.url, TOKEN, [HA]), NOW)
     telltale.look_up("h0123456789abcdef", NOW - timedelta(minutes=5))
     with pytest.raises(HiddenNamesError):
-        await async_check(telltale.url, TOKEN, [HA], True, NOW)
+        await async_check(TelltaleSource(telltale.url, TOKEN, [HA]), NOW)
 
 
 # Learning
@@ -825,12 +825,16 @@ async def test_upgrade_from_earlier_beta(
 # The options screen
 
 
-async def open_dns(hass: HomeAssistant, entry: MockConfigEntry, step_id: str = "dns"):
+async def open_dns(
+    hass: HomeAssistant, entry: MockConfigEntry, step_id: str = "dns_telltale"
+):
+    configure = hass.config_entries.options.async_configure
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] is FlowResultType.MENU
-    return await hass.config_entries.options.async_configure(
-        result["flow_id"], {"next_step_id": step_id}
-    )
+    if step_id.startswith("dns_") and step_id != "dns_off":
+        result = await configure(result["flow_id"], {"next_step_id": "dns"})
+        assert result["menu_options"] == ["dns_telltale", "dns_adguard", "dns_pihole"]
+    return await configure(result["flow_id"], {"next_step_id": step_id})
 
 
 async def test_off_by_default(hass: HomeAssistant, loaded: MockConfigEntry) -> None:
@@ -983,7 +987,11 @@ async def test_new_token_alone_takes_effect(
     """Replacing only the token reloads, so the old one stops being used."""
     entry = await setup_dns(verify_ssl=True)
     telltale.look_up("beekeeper.hivehome.com", dt_util.utcnow() - timedelta(minutes=5))
-    before = dict(entry.options)
+    # Entries from before 0.2.0b4 don't say which server; saving adds it.
+    before = {
+        **entry.options,
+        CONF_DNS: {**entry.options[CONF_DNS], "server": "telltale"},
+    }
     observer = entry.runtime_data.dns
     telltale.token = "tt_new_secret"
     result = await open_dns(hass, entry)

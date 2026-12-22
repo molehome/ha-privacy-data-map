@@ -10,8 +10,10 @@ from homeassistant.helpers.start import async_at_started
 from .const import (
     CONF_DNS,
     CONF_DNS_TOKEN,
+    CONF_DNS_USERNAME,
     CONF_LIVE_MEDALS,
     DATA_DNS_TOKEN,
+    DATA_DNS_USERNAME,
     DOMAIN,
     ISSUE_NEW_FLOWS,
     SERVICE_RESCAN,
@@ -70,7 +72,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
         # the local network.
         coordinator.dns = DnsObserver(
             hass,
-            {**dns, CONF_DNS_TOKEN: entry.data.get(DATA_DNS_TOKEN, "")},
+            {
+                **dns,
+                CONF_DNS_TOKEN: entry.data.get(DATA_DNS_TOKEN, ""),
+                CONF_DNS_USERNAME: entry.data.get(DATA_DNS_USERNAME, ""),
+            },
             coordinator.async_update_listeners,
             coordinator.connections,
         )

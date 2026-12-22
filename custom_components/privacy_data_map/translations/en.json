@@ -75,7 +75,7 @@
         "description": "Both are optional and off by default.",
         "menu_options": {
           "medals": "Live medal updates",
-          "dns": "DNS lookups from TelltaleDNS (beta)",
+          "dns": "DNS lookups (beta)",
           "dns_off": "Turn off DNS lookups and delete what was learned"
         }
       },
@@ -91,6 +91,15 @@
       },
       "dns": {
         "title": "DNS lookups (beta, optional)",
+        "description": "Which DNS server does Home Assistant use? Privacy Data Map reads Home Assistant's own lookups from it, on your local network.\n\nIt reads one server. If Home Assistant uses two, choose the one listed first in its network settings.",
+        "menu_options": {
+          "dns_telltale": "TelltaleDNS",
+          "dns_adguard": "AdGuard Home",
+          "dns_pihole": "Pi-hole (version 6 or later)"
+        }
+      },
+      "dns_telltale": {
+        "title": "TelltaleDNS (beta, optional)",
         "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your TelltaleDNS server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The token:** create one in TelltaleDNS with only the `querylog:read` permission. To be stricter, put Home Assistant in its own TelltaleDNS group and limit the token to that group. The token is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
         "data": {
           "url": "TelltaleDNS address",
@@ -107,6 +116,44 @@
           "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
         }
       },
+      "dns_adguard": {
+        "title": "AdGuard Home (beta, optional)",
+        "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your AdGuard Home server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The sign-in:** AdGuard Home has no read-only accounts, so this one could also change its settings. Privacy Data Map only ever reads the query log and whether it is on. The sign-in is stored in Home Assistant, so it is also in your backups.\n- **Installed as a Home Assistant app?** Enter `{app_address}` as the address, leave the user name and password empty, and keep `{app_client}` in the list of IP addresses.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
+        "data": {
+          "url": "AdGuard Home address",
+          "username": "User name",
+          "password": "Password",
+          "addresses": "Home Assistant's own IP addresses",
+          "verify_ssl": "Check the security certificate",
+          "learn_from_history": "Learn from past lookups"
+        },
+        "data_description": {
+          "url": "For example {example}. Use https if your server offers it: over http the password crosses your network unencrypted.",
+          "username": "Leave empty if AdGuard Home doesn't ask you to sign in.",
+          "password": "Leave empty to keep the one already saved.",
+          "addresses": "Separate several with commas. Only lookups from these addresses are read.",
+          "verify_ssl": "Turn off only if your server uses a self-signed certificate.",
+          "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
+        }
+      },
+      "dns_pihole": {
+        "title": "Pi-hole (beta, optional)",
+        "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your Pi-hole server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The password:** use an app password, not your own. In Pi-hole, go to **Settings → Web interface / API**, switch to Expert, and choose **Configure app password**. An app password can read but not change Pi-hole's settings, unless you allowed that with `app_sudo`, and it works with two-factor sign-in. **Pi-hole has only one:** if another app already uses it, enter the same one, because making a new one signs the other app out. It is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
+        "data": {
+          "url": "Pi-hole address",
+          "password": "App password",
+          "addresses": "Home Assistant's own IP addresses",
+          "verify_ssl": "Check the security certificate",
+          "learn_from_history": "Learn from past lookups"
+        },
+        "data_description": {
+          "url": "For example {example}. Prefer https: over http the password crosses your network unencrypted.",
+          "password": "Leave empty to keep the one already saved, or if your Pi-hole has no password.",
+          "addresses": "Separate several with commas. Only lookups from these addresses are read.",
+          "verify_ssl": "Turn off if Pi-hole uses the certificate it made for itself, which is the default.",
+          "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
+        }
+      },
       "dns_off": {
         "title": "Turn off DNS lookups",
         "description": "Privacy Data Map will stop reading your DNS server and delete everything it learned from it, including the saved token."
@@ -115,13 +162,21 @@
     "error": {
       "invalid_url": "Enter just the server's address and port, starting with http or https and with nothing after the port.",
       "not_local": "That address is not on your local network, so Privacy Data Map will not connect to it.",
-      "cannot_connect": "Could not read lookups from that address. Check that it is right and that TelltaleDNS is running.",
-      "invalid_auth": "TelltaleDNS refused the token.",
+      "cannot_connect": "Could not read lookups from that address. Check that it is right and that {server} is running. Pi-hole needs to be version 6 or later.",
+      "invalid_auth": "{server} refused the sign-in.",
       "missing_permission": "The token works but cannot read the query log. It needs the querylog:read permission.",
       "names_hidden": "TelltaleDNS is hiding the names of Home Assistant's lookups. Set the privacy level to 0 for its group.",
-      "no_lookups": "Connected, but found no lookups from these addresses in the last day. Check the addresses, and that Home Assistant uses this DNS server.",
+      "no_lookups": "Connected to {server}, but found no lookups from these addresses in the last day. Check the addresses, and that Home Assistant uses this DNS server. If both run on the same machine, {server} may see Home Assistant under another address: look for it in the query log.",
       "invalid_addresses": "Enter Home Assistant's IP addresses, separated by commas.",
-      "token_needed": "Enter a token."
+      "token_needed": "Enter a token.",
+      "bad_certificate": "{server}'s security certificate isn't trusted. That is normal for a certificate the server made itself: if this is your own server, turn off \"Check the security certificate\".",
+      "redirected": "{server} sent Privacy Data Map to a different address, which it won't follow. If your server uses https, enter its https address.",
+      "sign_in_needed": "Enter both a user name and a password, or leave both empty.",
+      "log_off": "AdGuard Home's query log is turned off, so there is nothing to read. You can turn it on in Settings → General settings.",
+      "clients_hidden": "AdGuard Home is set to anonymise client IP addresses, so Home Assistant's lookups can't be told apart from your other devices'.",
+      "pihole_hidden": "Pi-hole's privacy level hides names or devices. It needs to be \"Show everything\" (level 0).",
+      "app_password_needed": "Pi-hole asks for a two-factor code. Use an app password instead.",
+      "too_many_sessions": "Pi-hole is refusing new sign-ins for now, usually because too many sessions are open. Wait a while, or sign out of some."
     }
   }
 }

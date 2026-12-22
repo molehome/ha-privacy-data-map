@@ -1,6 +1,6 @@
 # Handover: start here
 
-Written 2026-12-21 for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2026-12-22, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b3: DNS lookups from TelltaleDNS, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b4: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open. Leave it alone: its one failing check, "No labels defined", is on their side. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -22,7 +22,9 @@ and queue; this page has what you need first.
    integration's code, and add it to `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`. Then run
    `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and publish a new beta.
 3. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
-4. **Then step 3e**, the normal release: remove the beta check (`async_dns_available`), the word "beta" from the README,
+4. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
+   (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
+5. **Then step 3e**, the normal release: remove the beta check (`async_dns_available`), the word "beta" from the README,
    SECURITY.md, options text and site, and "the only network call" from `kb/privacy_data_map.yaml` and the site. Changing
    that entry resets its medal, which is why it has been left until then.
 
@@ -37,14 +39,18 @@ and queue; this page has what you need first.
 - **One storage address under `cloudflarestorage.com`** is still unexplained. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
 - **Regions of TelltaleDNS missing** ("part of your cluster didn't answer") are read again next time, not lost.
+- **A hidden name stops TelltaleDNS reads until it is out of the period being read.** If its privacy level is raised and
+  put back, reading stays stuck on those rows. AdGuard Home and Pi-hole check the setting instead. Not fixed yet.
 
 ## Rules that are easy to break
 
 - **Every normal release needs a new beta straight after it**, or beta users are offered the normal one and lose DNS
   lookups. See [Releases](NEXT.md#releases).
-- **Never put the TelltaleDNS token in the config entry's `options`.** Home Assistant hands options to connected tools,
-  including AI assistants. It lives in `data`. Don't print it, and don't ask for it in a chat.
+- **Never put the DNS token, password or user name in the config entry's `options`.** Home Assistant hands
+  options to connected tools, including AI assistants. They live in `data`. Don't print them, and don't ask for them in a chat.
 - **Nothing about the maintainer's home goes in this repository**: no addresses, node names or account-specific hostnames.
+- **A DNS reader makes only the requests in its `calls`.** Adding one means changing a test, the README and the design.
+- **Never send AdGuard Home an `older_than` it didn't give you.** It answers "nothing" instead of an error.
 - **Only `live_medals.py` and `dns_source.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
 - **Changing a `kb/<domain>.yaml` entry resets its medal.** Files in `kb/endpoints/` don't.
 - `main` deploys the website by itself. A website change needs no release.

@@ -11,6 +11,7 @@ from homeassistant.config_entries import (
     OptionsFlowWithReload,
 )
 from homeassistant.core import callback
+from homeassistant.helpers.hassio import is_hassio
 from homeassistant.helpers.selector import (
     TextSelector,
     TextSelectorConfig,
@@ -24,20 +25,40 @@ from .const import (
     CONF_DNS_ADDRESSES,
     CONF_DNS_DETECTED,
     CONF_DNS_HISTORY,
+    CONF_DNS_PASSWORD,
+    CONF_DNS_SERVER,
     CONF_DNS_TOKEN,
     CONF_DNS_URL,
+    CONF_DNS_USERNAME,
     CONF_DNS_VERIFY_SSL,
     CONF_LIVE_MEDALS,
     DATA_DNS_TOKEN,
+    DATA_DNS_USERNAME,
     DNS_LEARNING_DAYS,
     DOMAIN,
     NAME,
 )
-from .dns_source import DnsSourceError, async_check, clean_url, parse_ip
+from .dns_source import (
+    SERVER_ADGUARD,
+    SERVER_PIHOLE,
+    SERVER_TELLTALE,
+    SOURCES,
+    DnsSourceError,
+    async_check,
+    clean_url,
+    parse_ip,
+)
 from .observation import async_detect_addresses, async_dns_available
 
-# Leave the saved DNS token as it is.
-_KEEP = "<keep>"
+# An address with the usual port, for each kind of server.
+_EXAMPLES = {
+    SERVER_TELLTALE: "http://192.168.1.10:8053",
+    SERVER_ADGUARD: "http://192.168.1.10:3000",
+    SERVER_PIHOLE: "https://192.168.1.10",
+}
+# Home Assistant OS passes its lookups through its own DNS service at this fixed
+# address, which is what a DNS server on the same machine sees.
+_SUPERVISOR_DNS = "172.30.32.3"
 
 
 class PrivacyDataMapConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -99,53 +120,105 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
     async def async_step_dns(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Add or change the DNS server, after one test read."""
+        """Choose the kind of DNS server."""
+        return self.async_show_menu(
+            step_id="dns", menu_options=[f"dns_{server}" for server in SOURCES]
+        )
+
+    async def async_step_dns_telltale(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Add or change a TelltaleDNS server."""
+        return await self._async_dns_form(SERVER_TELLTALE, user_input)
+
+    async def async_step_dns_adguard(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Add or change an AdGuard Home."""
+        return await self._async_dns_form(SERVER_ADGUARD, user_input)
+
+    async def async_step_dns_pihole(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Add or change a Pi-hole."""
+        return await self._async_dns_form(SERVER_PIHOLE, user_input)
+
+    async def _async_dns_form(
+        self, server: str, user_input: dict[str, Any] | None
+    ) -> ConfigFlowResult:
+        """Ask for the server's details, and save them after one test read."""
         saved = dict(self.config_entry.options.get(CONF_DNS) or {})
+        if saved.get(CONF_DNS_SERVER, SERVER_TELLTALE) != server:
+            saved = {}
         detected = await async_detect_addresses(self.hass)
         errors: dict[str, str] = {}
         if user_input is not None:
-            config, error = await self._async_check_dns(user_input, saved)
+            config, secrets, error = await self._async_check_dns(
+                server, user_input, saved
+            )
             if error is None:
-                token = config.pop(CONF_DNS_TOKEN)
                 return self._save(
-                    {CONF_DNS: {**config, CONF_DNS_DETECTED: detected}}, token=token
+                    {CONF_DNS: {**config, CONF_DNS_DETECTED: detected}}, secrets
                 )
             errors["base"] = error
+        addresses = saved.get(CONF_DNS_ADDRESSES) or [
+            *detected,
+            *([_SUPERVISOR_DNS] if self._may_share_machine(server) else []),
+        ]
+        username = self.config_entry.data.get(DATA_DNS_USERNAME, "") if saved else ""
         shown = user_input or {
             **saved,
-            CONF_DNS_ADDRESSES: ", ".join(saved.get(CONF_DNS_ADDRESSES) or detected),
+            CONF_DNS_USERNAME: username,
+            CONF_DNS_ADDRESSES: ", ".join(addresses),
         }
         text = TextSelector()
+        # Never sent back to the browser, so it isn't pre-filled.
+        secret = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+        fields: dict[Any, Any] = {
+            probatio.Required(CONF_DNS_URL, default=shown.get(CONF_DNS_URL, "")): text
+        }
+        if server == SERVER_TELLTALE:
+            fields[probatio.Optional(CONF_DNS_TOKEN)] = secret
+        else:
+            if server == SERVER_ADGUARD:
+                # Suggested, not a default, so that it can be emptied.
+                fields[
+                    probatio.Optional(
+                        CONF_DNS_USERNAME,
+                        description={
+                            "suggested_value": shown.get(CONF_DNS_USERNAME, "")
+                        },
+                    )
+                ] = text
+            fields[probatio.Optional(CONF_DNS_PASSWORD)] = secret
+        fields |= {
+            probatio.Required(
+                CONF_DNS_ADDRESSES, default=shown.get(CONF_DNS_ADDRESSES, "")
+            ): text,
+            probatio.Optional(
+                CONF_DNS_VERIFY_SSL,
+                default=bool(shown.get(CONF_DNS_VERIFY_SSL, True)),
+            ): bool,
+            probatio.Optional(
+                CONF_DNS_HISTORY, default=bool(shown.get(CONF_DNS_HISTORY, False))
+            ): bool,
+        }
         return self.async_show_form(
-            step_id="dns",
+            step_id=f"dns_{server}",
             errors=errors,
             description_placeholders={
                 "days": str(DNS_LEARNING_DAYS),
-                "example": "http://192.168.1.10:8053",
+                "example": _EXAMPLES[server],
+                "server": SOURCES[server].name,
+                "app_address": "http://127.0.0.1:45158",
+                "app_client": _SUPERVISOR_DNS,
             },
-            data_schema=probatio.Schema(
-                {
-                    probatio.Required(
-                        CONF_DNS_URL, default=shown.get(CONF_DNS_URL, "")
-                    ): text,
-                    # Never sent back to the browser, so it isn't pre-filled.
-                    probatio.Optional(CONF_DNS_TOKEN): TextSelector(
-                        TextSelectorConfig(type=TextSelectorType.PASSWORD)
-                    ),
-                    probatio.Required(
-                        CONF_DNS_ADDRESSES, default=shown.get(CONF_DNS_ADDRESSES, "")
-                    ): text,
-                    probatio.Optional(
-                        CONF_DNS_VERIFY_SSL,
-                        default=bool(shown.get(CONF_DNS_VERIFY_SSL, True)),
-                    ): bool,
-                    probatio.Optional(
-                        CONF_DNS_HISTORY,
-                        default=bool(shown.get(CONF_DNS_HISTORY, False)),
-                    ): bool,
-                }
-            ),
+            data_schema=probatio.Schema(fields),
         )
+
+    def _may_share_machine(self, server: str) -> bool:
+        """AdGuard Home is often installed as a Home Assistant app."""
+        return server == SERVER_ADGUARD and is_hassio(self.hass)
 
     async def async_step_dns_off(
         self, user_input: dict[str, Any] | None = None
@@ -153,58 +226,78 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         """Confirm; setup deletes what was learned when the option is gone."""
         if user_input is None:
             return self.async_show_form(step_id="dns_off")
-        return self._save({CONF_DNS: None}, token=None)
+        return self._save({CONF_DNS: None}, {})
 
     async def _async_check_dns(
-        self, user_input: dict[str, Any], saved: dict[str, Any]
-    ) -> tuple[dict[str, Any], str | None]:
-        """Return the settings to save, or the error to show."""
+        self, server: str, user_input: dict[str, Any], saved: dict[str, Any]
+    ) -> tuple[dict[str, Any], dict[str, str], str | None]:
+        """Return the settings and sign-in to save, or the error to show."""
         parts = [p for p in str(user_input[CONF_DNS_ADDRESSES]).split(",") if p.strip()]
         addresses = [parse_ip(part) for part in parts]
         if not addresses or None in addresses:
-            return {}, "invalid_addresses"
+            return {}, {}, "invalid_addresses"
         try:
             url = clean_url(str(user_input[CONF_DNS_URL]))
         except DnsSourceError as err:
-            return {}, err.key
-        token = str(user_input.get(CONF_DNS_TOKEN) or "").strip()
-        if not token and url == saved.get(CONF_DNS_URL):
-            # A saved token is only ever sent to the server it was entered for.
-            token = str(self.config_entry.data.get(DATA_DNS_TOKEN) or "")
-        if not token:
-            return {}, "token_needed"
+            return {}, {}, err.key
+        username = str(user_input.get(CONF_DNS_USERNAME) or "").strip()
+        if server == SERVER_TELLTALE:
+            secret = str(user_input.get(CONF_DNS_TOKEN) or "").strip()
+        else:
+            secret = str(user_input.get(CONF_DNS_PASSWORD) or "")
+        data = self.config_entry.data
+        if (
+            not secret
+            and url == saved.get(CONF_DNS_URL)
+            and username == data.get(DATA_DNS_USERNAME, "")
+        ):
+            # A saved one is only ever sent to the server it was entered for.
+            secret = str(data.get(DATA_DNS_TOKEN) or "")
+        if not secret and server == SERVER_TELLTALE:
+            return {}, {}, "token_needed"
+        if bool(username) != bool(secret) and server == SERVER_ADGUARD:
+            return {}, {}, "sign_in_needed"
         config = {
+            CONF_DNS_SERVER: server,
             CONF_DNS_URL: url,
-            CONF_DNS_TOKEN: token,
             CONF_DNS_ADDRESSES: [str(a) for a in addresses],
             CONF_DNS_VERIFY_SSL: bool(user_input.get(CONF_DNS_VERIFY_SSL, True)),
             CONF_DNS_HISTORY: bool(user_input.get(CONF_DNS_HISTORY, False)),
         }
+        source = SOURCES[server](
+            url,
+            secret,
+            config[CONF_DNS_ADDRESSES],
+            config[CONF_DNS_VERIFY_SSL],
+            username,
+        )
         try:
-            await async_check(
-                url,
-                token,
-                config[CONF_DNS_ADDRESSES],
-                config[CONF_DNS_VERIFY_SSL],
-                dt_util.utcnow(),
-            )
+            await async_check(source, dt_util.utcnow())
         except DnsSourceError as err:
-            return {}, err.key
-        return config, None
+            return {}, {}, err.key
+        secrets = {DATA_DNS_TOKEN: secret, DATA_DNS_USERNAME: username}
+        return config, {k: v for k, v in secrets.items() if v}, None
 
     def _save(
-        self, changes: dict[str, Any], token: str | None = _KEEP
+        self, changes: dict[str, Any], secrets: dict[str, str] | None = None
     ) -> ConfigFlowResult:
-        """Save one option without touching the other, and the DNS token apart."""
+        """Save one option without touching the other, and the DNS sign-in apart.
+
+        secrets replaces the saved sign-in; None leaves it as it is.
+        """
         entry = self.config_entry
         options = {**entry.options, **changes}
         options = {key: value for key, value in options.items() if value is not None}
-        if token is not _KEEP:
-            data = {k: v for k, v in entry.data.items() if k != DATA_DNS_TOKEN}
-            if token:
-                data[DATA_DNS_TOKEN] = token
+        if secrets is not None:
+            kept = {
+                k: v
+                for k, v in entry.data.items()
+                if k not in (DATA_DNS_TOKEN, DATA_DNS_USERNAME)
+            }
             if (
-                self.hass.config_entries.async_update_entry(entry, data=data)
+                self.hass.config_entries.async_update_entry(
+                    entry, data={**kept, **secrets}
+                )
                 and options == entry.options
             ):
                 # Only changed options reload by themselves, not a new token.

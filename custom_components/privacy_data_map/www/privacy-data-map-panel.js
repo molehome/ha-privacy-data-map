@@ -500,7 +500,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     <section class="card flush">
       <div class="section-head"><h2>DNS lookups</h2>
         <span class="muted small">${
-          status.reading ? "Reading now…" : `Last read ${esc(fmtDate(status.last_read))}`
+          status.reading ? "Reading now…" : `Last read ${esc(fmtDate(status.last_read))} from ${esc(status.server)}`
         }</span></div>
       <div class="dns-intro small">
         <p>${progress}</p>

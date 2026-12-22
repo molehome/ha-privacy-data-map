@@ -1,6 +1,6 @@
 # Privacy Data Map — design
 
-Last updated: 2026-12-21. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, on trial in beta versions
+Last updated: 2026-12-22. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, on trial in beta versions
 
 Privacy Data Map is a local-only Home Assistant integration that shows every household what personal data leaves the house, through which integration, to which company and country. It produces a home-scale record of processing, modelled on GDPR Article 30, plus an Exposures view covering voice assistants, LLMs, remote access and backups.
 
@@ -44,7 +44,7 @@ Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_
 | --- | --- | --- | --- |
 | Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
 | Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a snapshot refreshed every two weeks | Company responsible, regions, transfers, recipients, retention, AI training |
-| Observation (optional) | Observed | In beta: DNS lookups by the HA host only, read from TelltaleDNS first ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
+| Observation (optional) | Observed | In beta: DNS lookups by the HA host only, read from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
 
 A field with no evidence shows **Unknown**. Connections are shown as Cloud, Local, Internal (manifest `calculated`) or Unknown; built-in hardware integrations count as Local.
 
@@ -116,7 +116,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | --- | --- | --- |
 | 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
 | 2 — Knowledge base (released, reviews in progress) | 202 entries drafted; review site, medals and GitHub reviews live; next: regional policies | Entries for the most-installed integrations reviewed |
-| 3 — Observation (built, on trial in beta) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS first, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
+| 3 — Observation (built, on trial in beta) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS, AdGuard Home and Pi-hole, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
 
 ## Risks
 

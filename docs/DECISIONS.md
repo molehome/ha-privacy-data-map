@@ -4,6 +4,12 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-22 | AdGuard Home and Pi-hole added during the trial, not after it | Maintainer's choice. They share everything but the reader, so the trial still tests the rest |
+| 2026-12-22 | Each DNS reader lists the only requests it can make, and any other is refused before it is sent | AdGuard Home has no read-only accounts, so the limit has to be on our side. A test pins the list |
+| 2026-12-22 | AdGuard Home's log is read only from times it returned itself, never from one we choose | From any other time it skips its log file and answers "nothing", with no error. Confirmed on 1.0.3 |
+| 2026-12-22 | Sign out of Pi-hole after every run of reads | It allows 16 sessions, each lasting 30 minutes. Leaving them open locked its owner out in testing |
+| 2026-12-22 | The readers are tested against the real servers with `scripts/dns_lab.sh` | The maintainer runs neither, so a stand-in alone would only test our own assumptions |
+| 2026-12-22 | Credentials saved by Home Assistant's own AdGuard Home and Pi-hole integrations are not reused | They were given to another integration. The user should choose to give them to this one |
 | 2026-12-21 | A vendor's known host for an integration that isn't set up is named, but still counts as Not identified | It is often a removed or ignored integration, which is useful to know, but it is not proof |
 | 2026-12-21 | "Report it" fills in the registrable domain only, never the full hostname | Hostnames can hold an account or serial number |
 | 2026-12-21 | Hosts in the libraries of libraries count as evidence, up to three levels, unless more than three integrations share them | ZHA's firmware check is in zigpy, which ZHA requires only through another library |

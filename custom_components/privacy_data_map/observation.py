@@ -43,8 +43,10 @@ from .const import (
     CONF_DNS_ADDRESSES,
     CONF_DNS_DETECTED,
     CONF_DNS_HISTORY,
+    CONF_DNS_SERVER,
     CONF_DNS_TOKEN,
     CONF_DNS_URL,
+    CONF_DNS_USERNAME,
     CONF_DNS_VERIFY_SSL,
     CONNECTION_CLOUD,
     CONNECTION_LOCAL,
@@ -59,7 +61,14 @@ from .const import (
     LIVE_MEDALS_URL,
     NAME,
 )
-from .dns_source import DnsSourceError, HostSeen, ReadResult, TelltaleSource
+from .dns_source import (
+    SERVER_TELLTALE,
+    SOURCES,
+    DnsSource,
+    DnsSourceError,
+    HostSeen,
+    ReadResult,
+)
 from .endpoints import (
     HOME_ASSISTANT,
     STEP_CODE,
@@ -82,7 +91,7 @@ SAVE_DELAY = 60
 FIRST_READ_DELAY = 60
 # Read a little of the previous window again, for lookups logged late.
 OVERLAP = timedelta(minutes=5)
-# TelltaleDNS keeps 30 days by default.
+# TelltaleDNS keeps 30 days by default; the others keep about 90.
 MAX_CATCH_UP = timedelta(days=30)
 # Wait this long for a cluster node that doesn't answer before moving on.
 NODE_PATIENCE = timedelta(days=1)
@@ -279,7 +288,7 @@ class DnsObserver:
     connections: Callable[[], dict[str, str]]
     status: _Status = field(default_factory=_Status)
     _data: Stored | None = None
-    _source: TelltaleSource | None = None
+    _source: DnsSource | None = None
     _matcher: Matcher | None = None
     _installed: _Installed | None = None
     _names: dict[str, str] = field(default_factory=dict)
@@ -304,11 +313,12 @@ class DnsObserver:
         if stored := await _store(self.hass).async_load():
             # Earlier betas stored fewer fields.
             self._data = {**_empty(stored["started"]), **stored}  # type: ignore[typeddict-item]
-        self._source = TelltaleSource(
+        self._source = SOURCES[self.config.get(CONF_DNS_SERVER, SERVER_TELLTALE)](
             self.config[CONF_DNS_URL],
             self.config[CONF_DNS_TOKEN],
             list(self.config[CONF_DNS_ADDRESSES]),
             bool(self.config.get(CONF_DNS_VERIFY_SSL, True)),
+            str(self.config.get(CONF_DNS_USERNAME) or ""),
         )
 
     @callback
@@ -403,13 +413,14 @@ class DnsObserver:
                 _LOGGER.debug("DNS lookups could not be read: %s", err)
                 self.status.error = str(err) or err.key
             finally:
+                await self._source.async_finish()
                 self.status.reading = False
                 self._task = None
                 # Keep integrations' settings in memory only while reading.
                 self._installed = None
         self.on_update()
 
-    async def _async_read_new(self, source: TelltaleSource, data: Stored) -> None:
+    async def _async_read_new(self, source: DnsSource, data: Stored) -> None:
         now = dt_util.utcnow()
         assert self._from is not None
         self.status.missing_nodes = self.status.truncated = False
@@ -419,7 +430,7 @@ class DnsObserver:
             self.status.truncated |= result.truncated
             if result.hidden:
                 raise DnsSourceError(
-                    "TelltaleDNS is hiding names (privacy level 1 or above)"
+                    f"{source.name} is hiding names (privacy level 1 or above)"
                 )
             await self._async_observe(result.hosts, data)
             if result.missing_nodes and now - start < NODE_PATIENCE:
@@ -908,6 +919,9 @@ class DnsObserver:
             row["report_url"] = _report_url(row)
         return {
             "status": {
+                "server": SOURCES[
+                    self.config.get(CONF_DNS_SERVER, SERVER_TELLTALE)
+                ].name,
                 "last_read": self.status.last_read,
                 "error": self.status.error,
                 "missing_nodes": self.status.missing_nodes,

@@ -36,11 +36,17 @@ LIVE_MEDALS_PUBLIC_KEY: Final = "57iHZvtHtqegjDeus5F2DBFa5bQOE2tlg+yUwmshmuM="
 # Opt-in DNS observation (off by default): reads Home Assistant's own lookups from
 # the user's DNS server on the local network. See dns_source.py and observation.py.
 CONF_DNS: Final = "dns"
+# Which kind of server; TelltaleDNS if missing, as in betas before 0.2.0b4.
+CONF_DNS_SERVER: Final = "server"
 CONF_DNS_URL: Final = "url"
 CONF_DNS_TOKEN: Final = "token"
-# Where the token is kept: the entry's data, never its options. Home Assistant
-# hands options to connected tools (such as an MCP server) as they are.
+CONF_DNS_USERNAME: Final = "username"
+CONF_DNS_PASSWORD: Final = "password"
+# Where the token or password is kept, and the user name: the entry's data, never
+# its options. Home Assistant hands options to connected tools (such as an MCP
+# server) as they are.
 DATA_DNS_TOKEN: Final = "dns_token"
+DATA_DNS_USERNAME: Final = "dns_username"
 CONF_DNS_ADDRESSES: Final = "addresses"
 CONF_DNS_VERIFY_SSL: Final = "verify_ssl"
 CONF_DNS_HISTORY: Final = "learn_from_history"
