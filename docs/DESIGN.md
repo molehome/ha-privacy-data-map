@@ -7,7 +7,7 @@ Privacy Data Map is a local-only Home Assistant integration that shows every hou
 ## Problem
 
 - **The only signal today is coarse.** Each integration's manifest has an `iot_class` (for example `cloud_push` or `local_polling`). It says *that* a cloud is involved, not *what* data goes, *where*, or *for how long*.
-- **Users have asked for it.** A [forum feature request](https://community.home-assistant.io/t/integration-category-according-security/268277) asked for integrations to be grouped by whether data is synchronised with an external site. The usual answer is that it is a vendor-by-vendor question.
+- **Users have asked for it.** A [forum feature request](https://community.home-assistant.io/t/integration-category-according-security/268277) asked for integration pages to say whether each one works locally or depends on the maker's cloud. The reply pointed to `iot_class`, which is the coarse signal above.
 - **Custom integrations are a blind spot.** Marketplace (formerly HACS) code is not reviewed by Home Assistant.
 - **New data flows are invisible.** Exposing entities to Alexa, Google or an LLM agent sends their states off-site, but nothing summarises what has been exposed.
 
