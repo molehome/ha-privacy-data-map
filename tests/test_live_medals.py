@@ -117,6 +117,9 @@ async def test_options_flow_defaults_off(hass: HomeAssistant, loaded) -> None:
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert loaded.options == {CONF_LIVE_MEDALS: True}
+    # Saving reloads the integration; let that finish, then stop its timers.
+    await hass.async_block_till_done()
+    assert await hass.config_entries.async_unload(loaded.entry_id)
 
 
 async def test_off_by_default_makes_no_request(
