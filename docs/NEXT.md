@@ -36,10 +36,11 @@ would otherwise be offered 0.1.1, which turns DNS lookups off (their settings an
 | Item | Detail |
 | --- | --- |
 | Domains | `privacydatamap.org` (main), `privacydatamap.com` and `www.` redirect. Cloudflare Registrar, locked, auto-renew, WHOIS privacy |
-| DNSSEC | Turned on 2026-12-20; activation takes a few days. Do not toggle it |
+| DNSSEC | Active on both domains (checked 2026-12-22). Do not toggle it |
+| Certificate alerts | On for both domains: Cloudflare emails the maintainer when a certificate is issued |
 | TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
 | Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY` (Ed25519 `secret_key`, sign only, generated inside Cloudflare, never exported). Invocation logs off |
-| Database | D1 `privacydatamap-reviews`: tables `reviews`, `requests`, `request_log` |
+| Database | D1 `privacydatamap-reviews`: tables `reviews`, `withdrawn`, `requests`, `request_log`, `policy_submissions`. Apply `site/schema.sql` changes before pushing the Worker code that needs them |
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
 | Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk. Quota 200 a day (checked 2026-12-20 via `GET /accounts/{id}/email/sending/limits`); it rises automatically with reputation, or on request. Workers Paid includes 3,000 a month, then $0.35 per 1,000. Reputation healthy; suspension risk at 2% complaints, 70% bounces or 40% spam rejections (after 100 sends) sustained for 168 h. If the quota rises, raise `MAX_EMAILS_PER_DAY` to about 75% of it |
 | Email in | `privacy@privacydatamap.org` forwards to the maintainer; everything else is dropped |
@@ -55,6 +56,28 @@ would otherwise be offered 0.1.1, which turns DNS lookups off (their settings an
 - Medal snapshot every two weeks, only on a level change.
 - Gold also needs breadth: reviews from at least 3 different networks, or one GitHub review. Otherwise 5+ points shows Silver.
 - Network block fingerprint (IPv4 /24, IPv6 /48) is kept 90 days; only the keyed hash, never the address. One counted review per network per entry version.
+- At most 5 disputes a day count from one reviewer or network; the rest are held.
+- Bot Fight Mode is off on purpose: it could block Home Assistant's medal downloads and the GitHub workflows.
+
+## Security review, 2026-12-22 (code, Worker, live site and Cloudflare settings)
+
+Nothing critical or high. No way found to reach email addresses, secrets or the signing key.
+
+| Finding | Fix |
+| --- | --- |
+| M1 The hourly limit counted single IPv6 addresses, so one home could use up the day's 150 confirmation emails | Counts an IPv6 /64; at most 20 emails a day per network block |
+| M2 Editing a closed issue brought a withdrawn review back | Edits to closed issues are ignored; `withdrawn` remembers them; only reopening restores one |
+| M3 One GitHub account could mark every entry Disputed | 5 disputes a day count per reviewer or network; the rest are held |
+| L1 Links or requests handled at the same moment could count twice or pass a limit | Unique index `reviews_once`; limits and holds decided inside the database |
+| L2 Every `/api/medals` and `/api/requests` call queried the database | Cached for 60 s in each Cloudflare location |
+| L3 The medal refresh committed whatever the site sent | Entry names and medal levels are checked first |
+| L4 Names such as `constructor`, or a `null` body, caused a 500 | Answered with 400 or 404 |
+| L5 The privacy notice was wrong about where Turnstile runs and how soon unconfirmed reviews go | Corrected, with network fingerprints and withdrawn reviews described |
+| L6 Any Home Assistant user could call `rescan` | Administrators only. On `main`; reaches users with the next beta or release, so mention it in those notes |
+| L7 No alert when a certificate is issued | Turned on for both domains |
+
+Open, for the maintainer: DMARC has no reporting address (`rua`), so spoofing attempts are rejected but not reported. It needs
+an address to send the daily reports to.
 
 ## Security review, 2026-12-20 (all fixed)
 
@@ -66,7 +89,7 @@ would otherwise be offered 0.1.1, which turns DNS lookups off (their settings an
 | L2 Unpinned PyYAML in the deploy build | Pinned to 6.0.3 in the Cloudflare build trigger |
 | L3 Held reviews sat unseen | `held-reviews.yml` runs daily at 07:23 UTC, asks `POST /api/held` (OIDC, that workflow only) and opens, updates or closes the "Reviews waiting for you" issue |
 
-Accepted, not fixed: HSTS not preloaded; DNSSEC pending; anyone with `PEPPER` plus the database could test guessed addresses; the Origin check only stops browser CSRF (Turnstile is the real control). Someone with five addresses on five networks can still make Gold; a single dispute pauses it.
+Accepted, not fixed: HSTS not preloaded; anyone with `PEPPER` plus the database could test guessed addresses; the Origin check only stops browser CSRF (Turnstile is the real control). Someone with five addresses on five networks can still make Gold; a single dispute pauses it.
 
 ## Next, in order
 

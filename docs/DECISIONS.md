@@ -4,6 +4,12 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-22 | One reviewer or network can have five disputes counted in 24 hours; the rest are held | One account could mark every entry Disputed, and live medals would carry that into homes. A single dispute still pauses a medal, as decided on 20 December |
+| 2026-12-22 | A withdrawn GitHub review is remembered for a year, and only reopening the issue restores it. A maintainer's withdrawal also blocks a new issue from that account for the same entry version | Editing the closed issue used to bring the review back |
+| 2026-12-22 | The hourly limit counts an IPv6 /64, not one address, and a network block can send 20 confirmation emails a day | A home has a huge number of IPv6 addresses, so one person could use up the site's 150 emails |
+| 2026-12-22 | Review limits are enforced inside database statements and by a unique index, as well as checked first | Requests sent at the same moment all passed the checks |
+| 2026-12-22 | Bot Fight Mode stays off for privacydatamap.org | It could challenge Home Assistant's live medal downloads and the GitHub workflows, which aren't browsers |
+| 2026-12-22 | `privacy_data_map.rescan` is for administrators; automations still work | The panel and its commands already are |
 | 2026-12-22 | Hidden names stop reading only while they are the latest thing seen | TelltaleDNS stores them hidden, so waiting for old rows to become readable would never end |
 | 2026-12-22 | AdGuard Home and Pi-hole added during the trial, not after it | Maintainer's choice. They share everything but the reader, so the trial still tests the rest |
 | 2026-12-22 | Each DNS reader lists the only requests it can make, and any other is refused before it is sent | AdGuard Home has no read-only accounts, so the limit has to be on our side. A test pins the list |

@@ -7,14 +7,14 @@ CREATE TABLE IF NOT EXISTS reviews (
   reviewer_hash TEXT NOT NULL,              -- HMAC of the normalised email, or of the GitHub user id
   answers       TEXT NOT NULL,              -- JSON: statement id -> yes | no | missing
   comment       TEXT NOT NULL DEFAULT '',
-  ip_hash       TEXT,                       -- HMAC of the IP, cleared after 30 days
+  ip_hash       TEXT,                       -- HMAC of the connection (IPv4 address, IPv6 /64), cleared after 30 days
   status        TEXT NOT NULL CHECK (status IN ('pending', 'confirmed', 'held')),
   token_hash    TEXT,                       -- SHA-256 of the confirmation token, cleared on use
   created_at    INTEGER NOT NULL,
   confirmed_at  INTEGER,
   ref           TEXT,                       -- github:#<issue> for GitHub reviews
   net_hash      TEXT,                       -- HMAC of the network block (IPv4 /24, IPv6 /48), cleared after 90 days
-  held_reason   TEXT                        -- network | burst | quick | no_sources, when held
+  held_reason   TEXT                        -- network | burst | quick | no_sources | disputes, when held
 );
 CREATE INDEX IF NOT EXISTS reviews_token ON reviews (token_hash);
 CREATE INDEX IF NOT EXISTS reviews_entry ON reviews (domain, entry_hash, status);
@@ -23,6 +23,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS reviews_ref ON reviews (ref) WHERE ref IS NOT 
 CREATE INDEX IF NOT EXISTS reviews_net ON reviews (domain, entry_hash, net_hash);
 CREATE INDEX IF NOT EXISTS reviews_reviewer_time ON reviews (reviewer_hash, created_at);
 CREATE INDEX IF NOT EXISTS reviews_time ON reviews (created_at);
+CREATE INDEX IF NOT EXISTS reviews_net_time ON reviews (net_hash, created_at);
+-- One review per person per entry version, even if two arrive at the same moment.
+CREATE UNIQUE INDEX IF NOT EXISTS reviews_once ON reviews (domain, entry_hash, reviewer_hash) WHERE status IN ('confirmed', 'held');
+
+-- GitHub reviews that were withdrawn, so that editing the closed issue doesn't bring one back. Deleted after a year.
+CREATE TABLE IF NOT EXISTS withdrawn (
+  ref           TEXT PRIMARY KEY,           -- github:#<issue>
+  domain        TEXT,                       -- entry and version reviewed, if the review had been recorded
+  entry_hash    TEXT,
+  reviewer_hash TEXT NOT NULL,              -- HMAC of the GitHub user id
+  by_maintainer INTEGER NOT NULL,           -- 1 if someone other than the author closed the issue
+  withdrawn_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS withdrawn_reviewer ON withdrawn (reviewer_hash, domain, entry_hash);
 
 -- Requests to add an integration. No personal data: a domain and counts.
 CREATE TABLE IF NOT EXISTS requests (

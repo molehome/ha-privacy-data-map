@@ -8,4 +8,5 @@ Privacy Data Map is designed to make no network calls and to store no personal d
 
 The review site is in scope too: the Worker in `site/worker/`, its review and confirmation endpoints, and the GitHub
 review workflow. Report privacy concerns about the site to privacy@privacydatamap.org; report vulnerabilities as above.
-The live medal signing key (an Ed25519 Worker secret) and the request form are in scope too. The site stores no email addresses or network addresses, only keyed fingerprints; any way to recover one from what it stores is a vulnerability.
+The live medal signing key (an Ed25519 Worker secret) and the request form are in scope too. The site stores no email addresses or network addresses, only keyed fingerprints; any way to recover one from what it stores is a vulnerability. So is any way for one person to make a review count twice, to bring back
+a review a maintainer withdrew, or to get round the sending and dispute limits in [site/README.md](site/README.md#limits).

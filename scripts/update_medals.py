@@ -11,12 +11,15 @@ from datetime import UTC, datetime
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "kb" / "medals.json"
 API = "https://privacydatamap.org/api/medals"
+LEVELS = frozenset({"gold", "silver", "bronze", "disputed", "none"})
+DOMAIN_RE = re.compile(r"[a-z0-9_]{1,64}(@(eu|gb|us|ca|au))?")
 
 
 def fetch() -> dict:
@@ -28,8 +31,18 @@ def fetch() -> dict:
         return json.loads(res.read())
 
 
+def check(data: dict) -> None:
+    """Stop if the site sent anything but known medal levels: this gets committed to main."""
+    for domain, value in data.items():
+        if not DOMAIN_RE.fullmatch(domain):
+            raise SystemExit(f"Not an entry: {domain[:80]!r}")
+        if not isinstance(value, dict) or value.get("medal") not in LEVELS:
+            raise SystemExit(f"Not a medal level for {domain}")
+
+
 def main() -> int:
     data = fetch()["entries"]
+    check(data)
     # Only the medal level is kept: a 20th review of a Gold entry changes nothing here,
     # so it doesn't cause an update for every Home Assistant that has the integration.
     entries = {

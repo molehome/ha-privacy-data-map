@@ -28,6 +28,10 @@ and queue; this page has what you need first.
    SECURITY.md, options text and site, and "the only network call" from `kb/privacy_data_map.yaml` and the site. Changing
    that entry resets its medal, which is why it has been left until then.
 
+## Waiting for the next beta
+
+- `privacy_data_map.rescan` is for administrators only (security review, 22 December). Put it in the release notes.
+
 ## Known, and expected
 
 - **First run of 0.2.0b3 on the live system:** 58 rows, of which 41 are certain (31 matched, 10 Home Assistant itself), 6
@@ -54,6 +58,8 @@ and queue; this page has what you need first.
 - **Never send AdGuard Home an `older_than` it didn't give you.** It answers "nothing" instead of an error.
 - **Only `live_medals.py` and `dns_source.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
 - **Changing a `kb/<domain>.yaml` entry resets its medal.** Files in `kb/endpoints/` don't.
+- **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
+- **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
 - `main` deploys the website by itself. A website change needs no release.
 
 ## How to work on it

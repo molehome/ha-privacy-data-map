@@ -39,6 +39,7 @@ A confirmed review is stored with status `held`, and doesn't count, when `held_r
 | `burst` | Several reviews from one connection within the burst window |
 | `quick` | Sent less than 60 seconds after the form opened |
 | `no_sources` | Sent without opening any source link |
+| `disputes` | The reviewer (or, by email, their network) already has 5 disputes counted in the last 24 h. Applies to GitHub reviews too |
 
 `held-reviews.yml` opens a GitHub issue ("Reviews waiting for you", label `held-reviews`) when any exist and closes it
 when none are left. To see them:
@@ -49,6 +50,8 @@ npx wrangler d1 execute privacydatamap-reviews --remote --command \
 ```
 
 Release one with `UPDATE reviews SET status='confirmed', held_reason=NULL WHERE id='…'`, or delete it.
+For a held GitHub review, close its issue as "not planned" instead of deleting the row: a deleted row comes back if the
+author edits the open issue.
 
 ## Limits
 
@@ -56,10 +59,18 @@ Release one with `UPDATE reviews SET status='confirmed', held_reason=NULL WHERE 
 | --- | --- | --- |
 | Unclicked confirmation links per address | 3 per 24 h | `MAX_PER_ADDRESS_PER_DAY` |
 | Confirmation emails, whole site | 150 per 24 h | `MAX_EMAILS_PER_DAY` |
+| Confirmation emails, one network block (IPv4 /24, IPv6 /48) | 20 per 24 h | `MAX_EMAILS_PER_NET_PER_DAY` |
+| Reviews by email, one connection (IPv4 address, IPv6 /64) | 10 per hour | `MAX_PER_IP_PER_HOUR` |
+| Disputes counted, one reviewer or network block | 5 per 24 h, the rest held | `MAX_DISPUTES_PER_DAY` |
 | Minimum time on the form | 60 s | `MIN_REVIEW_MS` |
 | Networks needed for Gold (without GitHub) | 3 | `GOLD_MIN_NETWORKS` |
 | Network fingerprint kept | 90 days | `NET_TTL_MS` |
 | Connection fingerprint kept | 30 days | `IP_TTL_MS` |
+| Withdrawn GitHub reviews remembered | 1 year | `WITHDRAWN_TTL_MS` |
+| Public lists (`/api/medals`, `/api/requests`) cached | 60 s per Cloudflare location | `PUBLIC_LIST_TTL_S` |
+
+The email limits are checked twice: first for a clear message, then inside the `INSERT`, so requests sent at the same
+moment can't all slip under one. The unique index `reviews_once` does the same for one review per person per entry version.
 
 ## GitHub reviews
 
@@ -68,13 +79,18 @@ issue (in Python, never in a shell) and posts it to `POST /api/github-review` wi
 (audience `https://privacydatamap.org`). The Worker verifies the token's signature against GitHub's published keys
 and requires this repository, `refs/heads/main`, the `issues` event and that exact workflow file. It stores the review
 with `source='github'`, `ref='github:#<issue>'` and `reviewer_hash` = HMAC of `github:<user id>`, then the workflow
-comments the result on the issue. Editing the issue updates the review; closing it as "not planned" withdraws it.
+comments the result on the issue. Editing the open issue updates the review; closing it as "not planned" withdraws it.
+
+A withdrawn review stays withdrawn. The workflow ignores edits to a closed issue, and D1 `withdrawn` remembers the issue, so
+only reopening it brings the review back. GitHub doesn't let authors reopen an issue a maintainer closed. If someone other
+than the author closed it, a new issue from the same account for the same entry version is refused too.
 
 ## Medals in the integration
 
 `.github/workflows/refresh-medals.yml` runs every other Monday (even ISO weeks) and on demand: it reads `/api/medals`
 and, only if an entry's medal level changed, rewrites `kb/medals.json`, rebuilds the bundle and commits. Points and
 reviewer counts are not copied, so a 20th review of a Gold entry creates no update.
+If the site sends anything but entry names and the five medal levels, the run stops before it commits.
 
 ## Email
 
@@ -83,8 +99,15 @@ reviewer counts are not copied, so a 20th review of a Gold entry creates no upda
 
 ## Tests
 
-`node --test site/test/*.test.mjs` covers the OIDC checks (forged, wrong repo, branch, workflow, event, audience,
-expiry), email normalisation and medal thresholds.
+`node --test site/test/*.test.mjs` (Node 22.13 or later):
+
+- `worker.test.mjs`: the OIDC checks (forged, wrong repo, branch, workflow, event, audience, expiry), email normalisation,
+  medal thresholds and signing.
+- `api.test.mjs`: the review API against a real SQLite database built from `schema.sql`: limits, requests sent at the same
+  moment, withdrawals, the dispute limit, caching and malformed input.
+
+`schema.sql` can be run again safely. Apply a change to it before pushing Worker code that needs it, because `main` deploys itself:
+`npx wrangler d1 execute privacydatamap-reviews --remote --file schema.sql`.
 
 ## Integration requests
 

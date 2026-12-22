@@ -21,6 +21,7 @@ REASONS = {
     "burst": "several reviews from one connection in a short time",
     "quick": "sent within a minute of opening the form",
     "no_sources": "sent without opening any source",
+    "disputes": "more disputes in a day than one reviewer or network can count",
 }
 
 

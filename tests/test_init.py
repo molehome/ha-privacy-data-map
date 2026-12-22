@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.core import HomeAssistant
+from homeassistant.core import Context, HomeAssistant
+from homeassistant.exceptions import Unauthorized
 from homeassistant.helpers import entity_registry as er, issue_registry as ir
+import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     MockModule,
+    MockUser,
     async_capture_events,
     mock_integration,
 )
@@ -142,6 +145,25 @@ async def test_rescan_service(hass: HomeAssistant, loaded: MockConfigEntry) -> N
     before = loaded.runtime_data.data.scanned_at
     await hass.services.async_call(DOMAIN, "rescan", blocking=True)
     assert loaded.runtime_data.data.scanned_at >= before
+
+
+async def test_rescan_service_is_for_admins(
+    hass: HomeAssistant,
+    loaded: MockConfigEntry,
+    hass_admin_user: MockUser,
+    hass_read_only_user: MockUser,
+) -> None:
+    """Automations and admins can rescan; other users can't."""
+    with pytest.raises(Unauthorized):
+        await hass.services.async_call(
+            DOMAIN,
+            "rescan",
+            blocking=True,
+            context=Context(user_id=hass_read_only_user.id),
+        )
+    await hass.services.async_call(
+        DOMAIN, "rescan", blocking=True, context=Context(user_id=hass_admin_user.id)
+    )
 
 
 async def test_unload_and_remove(hass: HomeAssistant, loaded: MockConfigEntry) -> None:

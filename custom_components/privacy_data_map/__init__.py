@@ -5,6 +5,7 @@ from __future__ import annotations
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers.start import async_at_started
 
 from .const import (
@@ -54,7 +55,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
     async def _rescan(_call: ServiceCall) -> None:
         await coordinator.async_refresh()
 
-    hass.services.async_register(DOMAIN, SERVICE_RESCAN, _rescan)
+    async_register_admin_service(hass, DOMAIN, SERVICE_RESCAN, _rescan)
 
     if entry.options.get(CONF_LIVE_MEDALS, False):
         # Off by default. Only when the user has turned it on: a daily signed

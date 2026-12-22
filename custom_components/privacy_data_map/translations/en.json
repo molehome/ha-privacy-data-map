@@ -65,7 +65,7 @@
   "services": {
     "rescan": {
       "name": "Rescan",
-      "description": "Scans your setup again now."
+      "description": "Scans your setup again now. Administrators only."
     }
   },
   "options": {

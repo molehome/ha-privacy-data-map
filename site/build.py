@@ -892,12 +892,15 @@ Home Assistant. <strong>It is the only internet connection the integration can e
   <li>Only one review of an entry counts from each household or office network. Others wait for a person to look at them.</li>
   <li>Reviews sent within a minute, or without opening any source, also wait for a person.</li>
   <li>Bursts of reviews from one connection are held too.</li>
-  <li>To stop the form being used to spam people, one address can have at most three unclicked confirmation links in a day.</li>
+  <li>Up to five disputes a day count from one reviewer or network. Any more wait for a person.</li>
+  <li>To stop the form being used to spam people, one address can have at most three unclicked confirmation links in a day,
+  and one network can send at most 20 reviews by email in a day.</li>
 </ul>
 <h2>Review on GitHub</h2>
 <p>If you have a GitHub account, <a href="{REPO}/issues/new?template=kb_review.yml">open a review there</a>. It counts double.
 It's recorded automatically within a minute or two, and the result is posted on your issue.
-Accounts need to be at least 30 days old. Closing your issue as "not planned" withdraws the review.</p>
+Accounts need to be at least 30 days old. Closing your issue as "not planned" withdraws the review.
+Editing a closed issue changes nothing: reopen it first.</p>
 """
 
 CREDITS = f"""
@@ -907,7 +910,7 @@ CREDITS = f"""
   <a href="https://www.brailleinstitute.org/freefont/">Atkinson Hyperlegible Next</a> by the Braille Institute,
   both under the SIL Open Font License, served from this site.</li>
   <li>Disposable email domain list: <a href="https://github.com/ivolo/disposable-email-domains">ivolo/disposable-email-domains</a> (MIT).</li>
-  <li>Bot protection: Cloudflare Turnstile, on the review and request forms only.</li>
+  <li>Bot protection: Cloudflare Turnstile, on the review, request and policy link forms only.</li>
   <li>Integration list and install counts: <a href="https://analytics.home-assistant.io/">Home Assistant analytics</a>
   (opt-in installs) and Home Assistant's own integration manifests.</li>
   <li>Knowledge base: contributors to <a href="{REPO}">ha-privacy-data-map</a>, under CC BY 4.0.</li>

@@ -79,3 +79,39 @@ def test_withdrawn_message_needs_no_domain() -> None:
     assert kb_review.message("someone", "", {"status": "withdrawn"}) == (
         "This review no longer counts."
     )
+
+
+def event(action: str, *, sender: int = 7, **issue) -> dict:
+    return {
+        "action": action,
+        "sender": {"id": sender},
+        "issue": {
+            "number": 1,
+            "state": "open",
+            "body": BODY,
+            "user": {"id": 7, "login": "reviewer"},
+            **issue,
+        },
+    }
+
+
+def test_edits_to_a_closed_issue_are_ignored() -> None:
+    """Otherwise its author could bring back a review a maintainer withdrew."""
+    assert kb_review.payload_for(event("edited", state="closed"), None) is None
+    assert kb_review.payload_for(event("edited"), None)["reopened"] is False
+    assert kb_review.payload_for(event("reopened"), None)["reopened"] is True
+
+
+def test_withdrawal_says_who_closed_the_issue() -> None:
+    closed = {"state": "closed", "state_reason": "not_planned"}
+    by_author = kb_review.payload_for(event("closed", **closed), None)
+    by_other = kb_review.payload_for(event("closed", sender=1, **closed), None)
+    assert (by_author["action"], by_author["by_maintainer"]) == ("withdraw", False)
+    assert (by_other["action"], by_other["by_maintainer"]) == ("withdraw", True)
+    done = event("closed", state="closed", state_reason="completed")
+    assert kb_review.payload_for(done, None) is None
+
+
+def test_held_review_is_explained() -> None:
+    text = kb_review.message("reviewer", "hive", {"status": "held"})
+    assert "waits for a maintainer" in text

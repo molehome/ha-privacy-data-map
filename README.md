@@ -37,7 +37,7 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown, counts only) |
 | Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` |
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
-| Action | `privacy_data_map.rescan` |
+| Action | `privacy_data_map.rescan`, for administrators and automations |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
 | Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default). Beta versions add [DNS lookups](#dns-lookups-beta-off-by-default) |

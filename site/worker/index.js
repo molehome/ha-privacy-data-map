@@ -14,12 +14,16 @@ const MIN_REVIEW_MS = 60 * 1000;
 const GOLD_MIN_NETWORKS = 3;
 const MAX_BODY = 32 * 1024;
 const MAX_PER_IP_PER_HOUR = 10;
+const MAX_EMAILS_PER_NET_PER_DAY = 20; // so one network can't use up the site-wide allowance
+const MAX_DISPUTES_PER_DAY = 5; // per reviewer or network; the rest are held for a person
+const WITHDRAWN_TTL_MS = 365 * 24 * 60 * 60 * 1000;
 const BURST_WINDOW_MS = 10 * 60 * 1000;
 const BURST_LIMIT = 3;
 const POINTS = { email: 1, github: 2 };
 const REQUESTS_PER_NET_PER_HOUR = 10;
 const REQUEST_LOG_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const LIVE_MEDALS_TTL_S = 3600;
+const PUBLIC_LIST_TTL_S = 60;
 export const DOMAIN_RE = /^[a-z0-9_]{1,64}$/;
 const ANSWERS = new Set(["yes", "no", "missing"]);
 
@@ -73,6 +77,34 @@ export function networkPrefix(ip) {
   if (p.length !== 4 || p.some((x) => !/^\d{1,3}$/.test(x))) return null;
   return `${p[0]}.${p[1]}.${p[2]}.0/24`;
 }
+
+// What "one connection" means for the hourly limit: an IPv4 address, or an IPv6 /64.
+// A home gets at least a whole /64, so limiting single IPv6 addresses limits nothing.
+export function connectionKey(ip) {
+  const addr = String(ip || "").trim();
+  if (!addr.includes(":")) return addr || null;
+  const [head, tail = ""] = addr.split("::");
+  const h = head ? head.split(":") : [];
+  const t = addr.includes("::") && tail ? tail.split(":") : [];
+  const groups = addr.includes("::") ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t] : h;
+  if (groups.length !== 8) return addr;
+  return `${groups.slice(0, 4).map((g) => parseInt(g || "0", 16).toString(16)).join(":")}::/64`;
+}
+
+// Look up a name someone sent, ignoring what every object inherits ("constructor").
+const own = (map, name) => (typeof name === "string" && Object.hasOwn(map, name) ? map[name] : undefined);
+
+// The JSON object in a request body, or null for anything else.
+function parseObject(raw) {
+  try {
+    const value = JSON.parse(raw);
+    return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const isUniqueError = (err) => /UNIQUE constraint failed/i.test(String(err && err.message));
 
 async function sha256(text) {
   return hex(await crypto.subtle.digest("SHA-256", enc.encode(text)));
@@ -174,15 +206,11 @@ async function submitReview(request, env, ctx) {
     return json(415, { error: "Send the review as JSON." });
   const raw = await request.text();
   if (raw.length > MAX_BODY) return json(413, { error: "That review is too long." });
-  let body;
-  try {
-    body = JSON.parse(raw);
-  } catch {
-    return json(400, { error: "That review couldn't be read." });
-  }
+  const body = parseObject(raw);
+  if (!body) return json(400, { error: "That review couldn't be read." });
 
   const entries = await kb(env, url.origin);
-  const entry = entries[body.domain];
+  const entry = own(entries, body.domain);
   if (!entry) return json(404, { error: "That entry doesn't exist." });
   if (body.hash !== entry.hash)
     return json(409, { error: "This entry has changed since you opened it. Reload the page and review the new version." });
@@ -212,7 +240,8 @@ async function submitReview(request, env, ctx) {
 
   const now = Date.now();
   const reviewer = await hmac(env.PEPPER, `email:${email.normalised}`);
-  const ipHash = ip ? await hmac(env.PEPPER, `ip:${ip}`) : null;
+  const connection = connectionKey(ip);
+  const ipHash = connection ? await hmac(env.PEPPER, `ip:${connection}`) : null;
   const prefix = networkPrefix(ip);
   const netHash = prefix ? await hmac(env.PEPPER, `net:${prefix}`) : null;
 
@@ -232,6 +261,12 @@ async function submitReview(request, env, ctx) {
     if (recent.n >= MAX_PER_IP_PER_HOUR)
       return json(429, { error: "Too many reviews from your network in the last hour. Try again later." });
   }
+  if (netHash) {
+    const fromNet = await env.DB.prepare("SELECT COUNT(*) AS n FROM reviews WHERE net_hash = ? AND source = 'email' AND created_at > ?")
+      .bind(netHash, day).first();
+    if (fromNet.n >= MAX_EMAILS_PER_NET_PER_DAY)
+      return json(429, { error: "Too many reviews from your network today. Please try again tomorrow." });
+  }
   const dup = await env.DB.prepare(
     "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
   ).bind(body.domain, entry.hash, reviewer).first();
@@ -240,10 +275,18 @@ async function submitReview(request, env, ctx) {
   const tokenBytes = crypto.getRandomValues(new Uint8Array(32));
   const token = b64url(tokenBytes);
   const id = crypto.randomUUID();
-  await env.DB.prepare(
+  // The limits again, inside the insert: requests sent at the same moment all pass the
+  // checks above, but the database runs one statement at a time.
+  const saved = await env.DB.prepare(
     `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, ip_hash, net_hash, held_reason, status, token_hash, created_at)
-     VALUES (?, ?, ?, 'email', ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
-  ).bind(id, body.domain, entry.hash, reviewer, JSON.stringify(answers), comment, ipHash, netHash, heldReason, await sha256(token), now).run();
+     SELECT ?1, ?2, ?3, 'email', ?4, ?5, ?6, ?7, ?8, ?9, 'pending', ?10, ?11
+     WHERE (SELECT COUNT(*) FROM reviews WHERE source = 'email' AND created_at > ?12) < ?14
+       AND (SELECT COUNT(*) FROM reviews WHERE reviewer_hash = ?4 AND status = 'pending' AND created_at > ?12) < ?15
+       AND (SELECT COUNT(*) FROM reviews WHERE ip_hash = ?7 AND created_at > ?13) < ?16
+       AND (SELECT COUNT(*) FROM reviews WHERE net_hash = ?8 AND source = 'email' AND created_at > ?12) < ?17`,
+  ).bind(id, body.domain, entry.hash, reviewer, JSON.stringify(answers), comment, ipHash, netHash, heldReason, await sha256(token), now,
+    day, now - 60 * 60 * 1000, MAX_EMAILS_PER_DAY, MAX_PER_ADDRESS_PER_DAY, MAX_PER_IP_PER_HOUR, MAX_EMAILS_PER_NET_PER_DAY).run();
+  if (!saved.meta.changes) return json(429, { error: "Too many reviews at once. Please try again later." });
 
   const link = `${url.origin}/review/confirm?t=${token}`;
   try {
@@ -288,6 +331,10 @@ function confirmPage(token, origin) {
   );
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+// SQL: whether a review says a statement is wrong or missing. Answers are JSON, statement id to answer.
+const isDispute = (table) => `(${table}.answers LIKE '%:"no"%' OR ${table}.answers LIKE '%:"missing"%')`;
+
 async function confirmReview(request, env) {
   const url = new URL(env.SITE_ORIGIN);
   const origin = request.headers.get("origin");
@@ -313,22 +360,33 @@ async function confirmReview(request, env) {
     await env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(row.id).run();
     return Response.redirect(`${url.origin}/review/confirmed/`, 303);
   }
-  let reason = row.held_reason;
-  if (!reason && row.net_hash) {
-    // One counted review per network per entry version; a second (a partner, an office) waits for a person.
-    const sameNet = await env.DB.prepare(
-      "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND net_hash = ? AND status = 'confirmed' AND id != ?",
-    ).bind(row.domain, row.entry_hash, row.net_hash, row.id).first();
-    if (sameNet) reason = "network";
+  // Decide and record in one transaction, so links confirmed at the same moment can't both count.
+  try {
+    await env.DB.batch([
+      // One counted review per network per entry version: a second (a partner, an office) waits for a person.
+      // So do bursts, and more disputes in a day than one person is likely to find.
+      env.DB.prepare(
+        `UPDATE reviews SET held_reason = CASE
+           WHEN net_hash IS NOT NULL AND EXISTS (SELECT 1 FROM reviews r WHERE r.domain = reviews.domain AND r.entry_hash = reviews.entry_hash
+             AND r.net_hash = reviews.net_hash AND r.status = 'confirmed' AND r.id != reviews.id) THEN 'network'
+           WHEN ip_hash IS NOT NULL AND (SELECT COUNT(*) FROM reviews r WHERE r.domain = reviews.domain AND r.ip_hash = reviews.ip_hash
+             AND r.created_at > ?2 AND r.id != reviews.id) >= ?3 THEN 'burst'
+           WHEN ${isDispute("reviews")} AND (SELECT COUNT(*) FROM reviews r WHERE (r.reviewer_hash = reviews.reviewer_hash
+             OR r.net_hash = reviews.net_hash) AND r.status = 'confirmed' AND r.confirmed_at > ?4 AND ${isDispute("r")}
+             AND r.id != reviews.id) >= ?5 THEN 'disputes'
+           END
+         WHERE id = ?1 AND status = 'pending' AND held_reason IS NULL`,
+      ).bind(row.id, now - BURST_WINDOW_MS, BURST_LIMIT - 1, now - DAY_MS, MAX_DISPUTES_PER_DAY),
+      env.DB.prepare(
+        `UPDATE reviews SET status = CASE WHEN held_reason IS NULL THEN 'confirmed' ELSE 'held' END, confirmed_at = ?2, token_hash = NULL
+         WHERE id = ?1 AND status = 'pending'`,
+      ).bind(row.id, now),
+    ]);
+  } catch (err) {
+    if (!isUniqueError(err)) throw err;
+    // The same person's other link for this entry was confirmed first.
+    await env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(row.id).run();
   }
-  if (!reason && row.ip_hash) {
-    const burst = await env.DB.prepare(
-      "SELECT COUNT(*) AS n FROM reviews WHERE domain = ? AND ip_hash = ? AND created_at > ? AND id != ?",
-    ).bind(row.domain, row.ip_hash, now - BURST_WINDOW_MS, row.id).first();
-    if (burst.n >= BURST_LIMIT - 1) reason = "burst";
-  }
-  await env.DB.prepare("UPDATE reviews SET status = ?, held_reason = ?, confirmed_at = ?, token_hash = NULL WHERE id = ?")
-    .bind(reason ? "held" : "confirmed", reason, now, row.id).run();
   return Response.redirect(`${url.origin}/review/confirmed/`, 303);
 }
 
@@ -390,18 +448,33 @@ async function githubReview(request, env) {
     console.warn("github review rejected:", err.message);
     return json(401, { error: "Not a token from this repository's review workflow." });
   }
-  const body = await request.json().catch(() => null);
+  const body = parseObject(await request.text());
   if (!body || !Number.isInteger(body.issue) || !Number.isInteger(body.user_id))
     return json(400, { status: "rejected", reason: "The workflow sent an incomplete review." });
   const ref = `github:#${body.issue}`;
 
+  const reviewer = await hmac(env.PEPPER, `github:${body.user_id}`);
   if (body.action === "withdraw") {
-    await env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref).run();
+    // Remember it, so that editing the closed issue doesn't bring the review back. When a
+    // maintainer withdrew it, a new issue from the same account doesn't either.
+    await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO withdrawn (ref, domain, entry_hash, reviewer_hash, by_maintainer, withdrawn_at)
+         SELECT ?1, (SELECT domain FROM reviews WHERE ref = ?1), (SELECT entry_hash FROM reviews WHERE ref = ?1), ?2, ?3, ?4
+         WHERE true ON CONFLICT(ref) DO UPDATE SET domain = COALESCE(excluded.domain, domain), entry_hash = COALESCE(excluded.entry_hash, entry_hash),
+           by_maintainer = MAX(by_maintainer, excluded.by_maintainer), withdrawn_at = excluded.withdrawn_at`,
+      ).bind(ref, reviewer, body.by_maintainer ? 1 : 0, Date.now()),
+      env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref),
+    ]);
     return json(200, { status: "withdrawn" });
   }
+  // Only reopening the issue brings a withdrawn review back. GitHub doesn't let an author
+  // reopen an issue that a maintainer closed.
+  if (body.reopened) await env.DB.prepare("DELETE FROM withdrawn WHERE ref = ?").bind(ref).run();
+  else if (await env.DB.prepare("SELECT 1 FROM withdrawn WHERE ref = ?").bind(ref).first()) return json(200, { status: "withdrawn" });
 
   const entries = await kb(env, env.SITE_ORIGIN);
-  const entry = entries[String(body.domain || "").trim()];
+  const entry = own(entries, body.domain);
   const reject = async (reason) => {
     await env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref).run();
     return json(200, { status: "rejected", reason });
@@ -413,7 +486,10 @@ async function githubReview(request, env) {
   if (entry.author && entry.author.toLowerCase() === `@${String(body.login).toLowerCase()}`)
     return reject("Authors can't review their own entry.");
 
-  const reviewer = await hmac(env.PEPPER, `github:${body.user_id}`);
+  const blocked = await env.DB.prepare(
+    "SELECT 1 FROM withdrawn WHERE reviewer_hash = ? AND domain = ? AND entry_hash = ? AND by_maintainer = 1",
+  ).bind(reviewer, body.domain, entry.hash).first();
+  if (blocked) return reject("A maintainer withdrew your earlier review of this version of the entry.");
   const other = await env.DB.prepare(
     "SELECT ref FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND (ref IS NULL OR ref != ?)",
   ).bind(body.domain, entry.hash, reviewer, ref).first();
@@ -423,12 +499,23 @@ async function githubReview(request, env) {
     ? Object.fromEntries(entry.statements.map((id) => [id, "yes"]))
     : { github: "no" };
   const now = Date.now();
-  await env.DB.prepare(
-    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, created_at, confirmed_at, ref)
-     VALUES (?, ?, ?, 'github', ?, ?, ?, 'confirmed', ?, ?, ?)
-     ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
-       reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, confirmed_at = excluded.confirmed_at`,
-  ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, 2000), now, now, ref).run();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, held_reason, created_at, confirmed_at, ref)
+       SELECT ?1, ?2, ?3, 'github', ?4, ?5, ?6, CASE WHEN h.over THEN 'held' ELSE 'confirmed' END, CASE WHEN h.over THEN 'disputes' END, ?7, ?7, ?8
+       FROM (SELECT ?9 AND (SELECT COUNT(*) FROM reviews r WHERE r.reviewer_hash = ?4 AND r.status = 'confirmed' AND r.confirmed_at > ?10
+         AND ${isDispute("r")} AND r.ref IS NOT ?8) >= ?11 AS over) h
+       WHERE true ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
+         reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, status = excluded.status,
+         held_reason = excluded.held_reason, confirmed_at = excluded.confirmed_at`,
+    ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, 2000), now, ref,
+      body.all_match ? 0 : 1, now - DAY_MS, MAX_DISPUTES_PER_DAY).run();
+  } catch (err) {
+    if (!isUniqueError(err)) throw err;
+    return reject("You've already reviewed this version of the entry.");
+  }
+  const { status } = await env.DB.prepare("SELECT status FROM reviews WHERE ref = ?").bind(ref).first();
+  if (status === "held") return json(200, { status: "held" });
   const medal = (await medalsData(env))[body.domain];
   return json(200, { status: body.all_match ? "counted" : "disputed", medal: medal.medal, points: medal.points });
 }
@@ -475,13 +562,24 @@ async function medalsData(env) {
   return out;
 }
 
-async function medals(_request, env) {
+// Anyone can read these lists as often as they like, so the database is asked at most
+// once a minute in each Cloudflare location.
+async function cachedList(path, env, ctx, build) {
+  const key = new Request(`${env.SITE_ORIGIN}${path}`);
+  const hit = await caches.default.match(key);
+  if (hit) return hit;
+  const res = json(200, await build(), { "cache-control": `public, max-age=${PUBLIC_LIST_TTL_S}` });
+  ctx.waitUntil(caches.default.put(key, res.clone()));
+  return res;
+}
+
+async function medals(env) {
   const entries = {};
   // Public view: the held count and GitHub flag stay private.
   for (const [domain, o] of Object.entries(await medalsData(env))) {
     entries[domain] = { medal: o.medal, points: o.points, reviewers: o.reviewers, networks: o.networks, disputed: o.disputed };
   }
-  return json(200, { generated: new Date().toISOString(), entries }, { "cache-control": "public, max-age=60" });
+  return { generated: new Date().toISOString(), entries };
 }
 
 // Held reviews waiting for a person. Only the held-reviews workflow on main can ask.
@@ -515,17 +613,13 @@ async function submitRequest(request, env) {
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send the request as JSON." });
   const raw = await request.text();
   if (raw.length > 4096) return json(413, { error: "That request is too long." });
-  let body;
-  try {
-    body = JSON.parse(raw);
-  } catch {
-    return json(400, { error: "That request couldn't be read." });
-  }
+  const body = parseObject(raw);
+  if (!body) return json(400, { error: "That request couldn't be read." });
   const domain = requestDomain(body.domain);
-  const known = domain ? (await integrations(env, url.origin))[domain] : null;
+  const known = own(await integrations(env, url.origin), domain);
   if (!known)
     return json(404, { error: "We don't recognise that integration. Pick it from the list, or ask on GitHub if it's very new." });
-  if ((await kb(env, url.origin))[domain])
+  if (own(await kb(env, url.origin), domain))
     return json(409, { error: `${known[0]} is already in the knowledge base.`, url: `/kb/${domain}/` });
 
   const ip = request.headers.get("cf-connecting-ip") || "";
@@ -575,7 +669,7 @@ async function listRequests(env) {
       first: new Date(r.first_at).toISOString().slice(0, 10),
       last: new Date(r.last_at).toISOString().slice(0, 10),
     }));
-  return json(200, { generated: new Date().toISOString(), requests: list }, { "cache-control": "public, max-age=60" });
+  return { generated: new Date().toISOString(), requests: list };
 }
 
 // ---------------------------------------------------------------- live medals
@@ -652,12 +746,8 @@ async function submitPolicy(request, env) {
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send it as JSON." });
   const raw = await request.text();
   if (raw.length > 4096) return json(413, { error: "That's too long." });
-  let body;
-  try {
-    body = JSON.parse(raw);
-  } catch {
-    return json(400, { error: "That couldn't be read." });
-  }
+  const body = parseObject(raw);
+  if (!body) return json(400, { error: "That couldn't be read." });
   const domain = requestDomain(body.domain);
   if (!domain || !(await noPolicy(env, url.origin)).has(domain)) return json(404, { error: "Choose an integration from the list." });
   const link = policyUrl(body.url);
@@ -702,6 +792,7 @@ async function cleanup(env) {
     env.DB.prepare("DELETE FROM reviews WHERE status = 'pending' AND created_at < ?").bind(now - PENDING_TTL_MS),
     env.DB.prepare("UPDATE reviews SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < ?").bind(now - IP_TTL_MS),
     env.DB.prepare("UPDATE reviews SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - NET_TTL_MS),
+    env.DB.prepare("DELETE FROM withdrawn WHERE withdrawn_at < ?").bind(now - WITHDRAWN_TTL_MS),
     env.DB.prepare("DELETE FROM request_log WHERE created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
     env.DB.prepare("UPDATE policy_submissions SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
     env.DB.prepare("DELETE FROM policy_submissions WHERE created_at < ?").bind(now - POLICY_TTL_MS),
@@ -730,11 +821,11 @@ export default {
       }
       if (url.pathname === "/api/medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
-        return await medals(request, env);
+        return await cachedList(url.pathname, env, ctx, () => medals(env));
       }
       if (url.pathname === "/api/requests") {
         if (request.method === "POST") return await submitRequest(request, env);
-        if (request.method === "GET" || request.method === "HEAD") return await listRequests(env);
+        if (request.method === "GET" || request.method === "HEAD") return await cachedList(url.pathname, env, ctx, () => listRequests(env));
         return json(405, { error: "Use GET or POST." }, { allow: "GET, POST" });
       }
       if (url.pathname === "/api/policy-submissions") {

@@ -82,6 +82,32 @@ MEDALS = {
 SAFE_DOMAIN = re.compile(r"^[a-z0-9_]{1,64}(@(eu|gb|us|ca|au))?$")
 
 
+def payload_for(event: dict, account_created_at: str | None) -> dict | None:
+    """What to tell the site about this issue event, or None for nothing."""
+    action, issue = event["action"], event["issue"]
+    author = issue["user"]
+    if action == "closed":
+        if issue.get("state_reason") != "not_planned":
+            return None  # closed as completed: the review stands
+        return {
+            "action": "withdraw",
+            "issue": issue["number"],
+            "user_id": author["id"],
+            "by_maintainer": event["sender"]["id"] != author["id"],
+        }
+    if issue.get("state") == "closed":
+        return None  # an edit to a closed issue changes nothing
+    return {
+        "action": "upsert",
+        "issue": issue["number"],
+        "user_id": author["id"],
+        "login": author["login"],
+        "account_created_at": account_created_at,
+        "reopened": action == "reopened",
+        **parse(issue.get("body") or ""),
+    }
+
+
 def message(login: str, domain: str, result: dict) -> str:
     if result.get("status") == "withdrawn":
         return "This review no longer counts."
@@ -94,6 +120,11 @@ def message(login: str, domain: str, result: dict) -> str:
         return (
             f"Thanks, @{login}. Your review of [`{domain}`]({page}) counts for 2 points. "
             f"The entry is now **{MEDALS.get(result.get('medal'), result.get('medal'))}**."
+        )
+    if status == "held":
+        return (
+            f"Thanks, @{login}. Your review of [`{domain}`]({page}) is recorded, but it waits for a maintainer "
+            "before it counts, because you have sent several disputes today."
         )
     if status == "disputed":
         return (
@@ -113,24 +144,13 @@ def main() -> None:
     gh = os.environ["GITHUB_TOKEN"]
     repo = os.environ["GITHUB_REPOSITORY"]
 
-    if action == "closed" and issue.get("state_reason") == "not_planned":
-        payload = {
-            "action": "withdraw",
-            "issue": issue["number"],
-            "user_id": issue["user"]["id"],
-        }
-    elif action == "closed":
-        return  # closed as completed: the review stands
-    else:
+    created_at = None
+    if action != "closed":
         _, user = http("GET", f"{API}/users/{login}", gh)
-        payload = {
-            "action": "upsert",
-            "issue": issue["number"],
-            "user_id": issue["user"]["id"],
-            "login": login,
-            "account_created_at": user.get("created_at"),
-            **parse(issue.get("body") or ""),
-        }
+        created_at = user.get("created_at")
+    payload = payload_for(event, created_at)
+    if payload is None:
+        return
 
     status, result = http("POST", f"{SITE}/api/github-review", oidc_token(), payload)
     print(status, json.dumps(result))

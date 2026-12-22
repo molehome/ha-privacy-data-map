@@ -38,7 +38,7 @@ anyone finds a statement the source doesn't support. Editing an entry resets its
 statements promptly.
 
 `kb/medals.json` is a snapshot of each entry's medal level, refreshed every two weeks, and only when an entry's medal changes, and bundled with the entries.
-To refresh it by hand: `python scripts/update_medals.py && python scripts/build_kb.py`.
+To refresh it by hand: `python scripts/update_medals.py && python scripts/build_kb.py`. It stops if the site sends anything but known medal levels.
 
 ## Optional fields
 

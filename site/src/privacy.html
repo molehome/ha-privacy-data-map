@@ -48,7 +48,7 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
       <td>As long as the entry exists. Don't put personal information in the comment.</td>
     </tr>
     <tr>
-      <td>A fingerprint of your network address</td>
+      <td>A fingerprint of your network address (for IPv6, its first four groups, which are the same for your whole home)</td>
       <td>To slow down automated or repeated submissions. Only the fingerprint is kept: a one-way, keyed code.
       <strong>Your network address itself is never stored.</strong></td>
       <td>30 days, then deleted.</td>
@@ -56,7 +56,7 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     <tr>
       <td>A fingerprint of your network block (the first three parts of an IPv4 address, or the first three groups of an IPv6 address)</td>
       <td>So that several reviews of the same entry from one household or office count once, and the rest wait for a person
-      to look at them. Only the fingerprint is kept, never the address or the block.</td>
+      to look at them, and so that one network can't use up the day's confirmation emails or dispute entries in bulk. Only the fingerprint is kept, never the address or the block.</td>
       <td>90 days, then deleted.</td>
     </tr>
     <tr>
@@ -67,14 +67,19 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     </tr>
     <tr>
       <td>Bot check (Cloudflare Turnstile)</td>
-      <td>To make sure a person, not a script, sent the review. Turnstile runs only on the review form.</td>
+      <td>To make sure a person, not a script, sent the review. Turnstile runs only on pages
+      with a form: reviews, requests and privacy policy links.</td>
       <td>Handled by Cloudflare under its <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile privacy addendum</a>.</td>
     </tr>
   </tbody>
 </table>
-<p>Unconfirmed reviews are deleted after 24 hours. We never publish your email address or its fingerprint, and we never
+<p>Unconfirmed reviews are deleted by a daily clean-up once they are 24 hours old, so within two days. The other periods
+on this page end the same way, at the next daily clean-up. We never publish your email address or its fingerprint, and we never
 send you anything except the one confirmation email you asked for.</p>
-<p>If you review on GitHub instead, your GitHub username is shown on the review, as it is for anything you post there.</p>
+<p>If you review on GitHub instead, your GitHub username is shown on the review, as it is for anything you post there. We
+store your answers and a one-way, keyed fingerprint of your GitHub account number, not your username. If the review is
+withdrawn we delete it, and keep the fingerprint, the issue number and which entry it was for up to a year, so that a
+withdrawn review can't be brought back by editing it.</p>
 
 <h2 id="requests">Requesting an integration</h2>
 <table class="data-table">
@@ -129,4 +134,5 @@ tell us the entry you reviewed and the address you used. We'll recompute the fin
 also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 21 December 2026 (Cloudflare Web Analytics added).</p>
+<p>We'll update this page if anything changes. Last updated 22 December 2026 (clearer about where the bot check runs, when
+things are deleted, network fingerprints and withdrawn GitHub reviews).</p>
