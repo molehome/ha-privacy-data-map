@@ -1,13 +1,13 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-22. v0.1.0 is the latest release; 0.2.0b4 is the latest beta. New here? Read
+Last updated: 2026-12-22. v0.1.0 is the latest release; 0.2.0b5 is the latest beta. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b4: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b5: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
 | Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app; `growatt_server`/`yolink`/`ezviz`/`tibber`/`ios` carry gaps) |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 45+ entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live. New: "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
@@ -26,7 +26,7 @@ The maintainer runs Actions → Release → Run workflow. It publishes the versi
 **A normal release while the beta is running** (a knowledge-base update, say):
 
 1. Set the version to `0.1.1`, add its notes, and release. DNS lookups are hidden in it.
-2. Then set the next beta, such as `0.2.0b5`, add its notes, and release that too.
+2. Then set the next beta, such as `0.2.0b6`, add its notes, and release that too.
 
 Don't skip step 2. The Marketplace offers a beta only while it is newer than the latest normal release, so beta users
 would otherwise be offered 0.1.1, which turns DNS lookups off (their settings and what was learned are kept).

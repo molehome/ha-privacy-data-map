@@ -553,6 +553,59 @@ async def test_hidden_names_stop_the_read(
     assert rows(entry) == {}
 
 
+async def test_reading_carries_on_once_names_are_back(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Rows stored with hidden names stay hidden, but must not block the rest."""
+    entry = await setup_dns()
+    observer = entry.runtime_data.dns
+    telltale.look_up("beekeeper.hivehome.com", NOW + timedelta(minutes=10))
+    telltale.look_up("h0123456789abcdef", NOW + timedelta(minutes=60))
+    freezer.tick(timedelta(hours=2))
+    await observer.async_read()
+    assert "privacy level" in observer.status.error
+    assert observer._data["learning"] == {}
+
+    telltale.look_up("version.home-assistant.io", NOW + timedelta(minutes=150))
+    await step(entry, freezer, hours=1)
+    # What was readable before is kept, and the hidden hour isn't learned from.
+    assert set(rows(entry)) == {"hivehome.com", "home-assistant.io"}
+    assert observer._data["learning"] == {"2026-12-21": 120}
+    await step(entry, freezer, minutes=15)
+    assert observer._data["learning"] == {"2026-12-21": 135}
+
+
+async def test_whole_days_of_hidden_names_are_passed_by(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Days with only hidden names are skipped if they are readable now."""
+    entry = await setup_dns()
+    observer = entry.runtime_data.dns
+    for hours in (6, 20, 40):
+        telltale.look_up("h0123456789abcdef", NOW + timedelta(hours=hours))
+    freezer.tick(timedelta(hours=48))
+    await observer.async_read()
+    assert "privacy level" in observer.status.error
+    # Even after midnight, before Home Assistant has looked anything up.
+    freezer.tick(timedelta(hours=13))
+    await observer.async_read()
+    assert "privacy level" in observer.status.error
+    assert observer._data["learning"] == {}
+
+    telltale.look_up("beekeeper.hivehome.com", dt_util.utcnow())
+    await step(entry, freezer, minutes=15)
+    assert set(rows(entry)) == {"hivehome.com"}
+    # The two days of hidden names don't count as days learned.
+    assert observer.view()["learning"]["days"] == 0
+
+
+async def test_check_accepts_names_that_are_back(telltale: FakeTelltale) -> None:
+    """Setup doesn't have to wait a day after the privacy level is put back."""
+    telltale.look_up("h0123456789abcdef", NOW - timedelta(minutes=9))
+    telltale.look_up("beekeeper.hivehome.com", NOW - timedelta(minutes=5))
+    await async_check(TelltaleSource(telltale.url, TOKEN, [HA]), NOW)
+
+
 async def test_address_change_raises_a_repair(
     hass: HomeAssistant, setup_dns, detected, freezer, issue_registry: ir.IssueRegistry
 ) -> None:

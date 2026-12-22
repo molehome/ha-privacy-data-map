@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b4: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b5: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open. Leave it alone: its one failing check, "No labels defined", is on their side. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -39,8 +39,9 @@ and queue; this page has what you need first.
 - **One storage address under `cloudflarestorage.com`** is still unexplained. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
 - **Regions of TelltaleDNS missing** ("part of your cluster didn't answer") are read again next time, not lost.
-- **A hidden name stops TelltaleDNS reads until it is out of the period being read.** If its privacy level is raised and
-  put back, reading stays stuck on those rows. AdGuard Home and Pi-hole check the setting instead. Not fixed yet.
+- **TelltaleDNS privacy level 2 or 3 looks like silence.** Level 1 hides names, which is noticed. Level 2 drops devices'
+  addresses and level 3 keeps no log, so nothing comes back, and a token with only `querylog:read` can't ask why. Setup
+  then says it found no lookups; if it changes later, the quiet time counts as learned.
 
 ## Rules that are easy to break
 

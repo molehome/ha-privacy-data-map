@@ -227,7 +227,19 @@ class ReadResult:
     missing_nodes: bool = False
     # There were more lookups than one read takes.
     truncated: bool = False
-    hidden: bool = False
+    # The latest lookup whose name TelltaleDNS had hidden.
+    hidden_last: datetime | None = None
+
+    @property
+    def hidden(self) -> bool:
+        """Whether names were still hidden at the end of the period.
+
+        TelltaleDNS hides them as it stores them, so those rows stay hidden for
+        good. A later readable name shows that hiding was turned off since.
+        """
+        return self.hidden_last is not None and not any(
+            seen.last > self.hidden_last for seen in self.hosts.values()
+        )
 
     def add(self, name: str, when: datetime, blocked: bool) -> None:
         """Fold one lookup in."""
@@ -413,12 +425,13 @@ class TelltaleSource(DnsSource):
         name, micros = row.get("name"), row.get("tsUnixMicros")
         if not isinstance(name, str) or not isinstance(micros, int):
             return
+        when = datetime.fromtimestamp(micros / 1_000_000, UTC)
         if _HIDDEN_NAME.match(name):
-            result.hidden = True
+            result.hidden_last = max(when, result.hidden_last or when)
             return
         result.add(
             _clean_name(name),
-            datetime.fromtimestamp(micros / 1_000_000, UTC),
+            when,
             str(row.get("status")).startswith("blocked"),
         )
 

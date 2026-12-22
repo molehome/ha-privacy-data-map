@@ -57,7 +57,7 @@ Checked against the TelltaleDNS source on 2026-12-21 (commit `7311705`), and in 
 | Fields used | `name`, `client`, `status`, `tsUnixMicros` |
 | How often | Every 15 minutes, overlapping the previous read by 5 minutes |
 | A node doesn't answer | The reply lists it in `missingNodes`. Read that period again next time rather than treat it as quiet |
-| Privacy level | Needs level 0 for Home Assistant's group. Level 1 and above hide the names, so setup stops and says why |
+| Privacy level | Needs level 0 for Home Assistant's group. Level 1 hides the names, so reading stops and says why. It hides them as it stores them, so those rows stay hidden after the level is put back; reading then passes them by, and that time doesn't count as learned. Levels 2 and 3 return nothing at all |
 | Token storage | In the config entry's `data`, so it is also in backups. Never in its `options`, which Home Assistant hands to connected tools; 0.2.0b1 did that. Setup says so, and asks for a token that can only read |
 
 TelltaleDNS's query log does not include the chain of redirected names (CNAMEs), so matching uses the name that was looked up.

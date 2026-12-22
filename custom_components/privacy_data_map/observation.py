@@ -428,7 +428,7 @@ class DnsObserver:
             result = await source.async_read(start - OVERLAP, end)
             self.status.missing_nodes |= result.missing_nodes
             self.status.truncated |= result.truncated
-            if result.hidden:
+            if result.hidden and not await self._async_names_are_back(source, end, now):
                 raise DnsSourceError(
                     f"{source.name} is hiding names (privacy level 1 or above)"
                 )
@@ -447,14 +447,30 @@ class DnsObserver:
         _LOGGER.debug("DNS baseline holds %s hosts", len(data["hosts"]))
         await _store(self.hass).async_save(data)
 
+    @staticmethod
+    async def _async_names_are_back(
+        source: DnsSource, since: datetime, now: datetime
+    ) -> bool:
+        """Whether a period of hidden names is over, so it can be passed by.
+
+        Lookups come newest first, so one page is enough to tell.
+        """
+        if since >= now:
+            return False
+        later = await source.async_read(since, now, max_pages=1)
+        return bool(later.hosts) and not later.hidden
+
     def _credit(
         self, data: Stored, start: datetime, end: datetime, result: ReadResult
     ) -> None:
         """Count how much of a day has been learned from."""
-        if data["learned_on"] or result.missing_nodes:
+        if data["learned_on"] or result.missing_nodes or result.hidden:
             return
         day = _day(start)
         minutes = data["learning"].get(day, 0)
+        if result.hidden_last is not None:
+            # Nothing was learned while names were hidden.
+            start = min(max(start, result.hidden_last), end)
         if self._history_until is not None and start < self._history_until:
             # Past days: from the first lookup to the last.
             if result.hosts:

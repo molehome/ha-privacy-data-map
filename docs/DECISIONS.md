@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-22 | Hidden names stop reading only while they are the latest thing seen | TelltaleDNS stores them hidden, so waiting for old rows to become readable would never end |
 | 2026-12-22 | AdGuard Home and Pi-hole added during the trial, not after it | Maintainer's choice. They share everything but the reader, so the trial still tests the rest |
 | 2026-12-22 | Each DNS reader lists the only requests it can make, and any other is refused before it is sent | AdGuard Home has no read-only accounts, so the limit has to be on our side. A test pins the list |
 | 2026-12-22 | AdGuard Home's log is read only from times it returned itself, never from one we choose | From any other time it skips its log file and answers "nothing", with no error. Confirmed on 1.0.3 |
