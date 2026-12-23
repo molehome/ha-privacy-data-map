@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 import importlib.util
 import json
 from pathlib import Path
@@ -109,72 +109,105 @@ def test_only_well_formed_leads_are_used() -> None:
 
 @pytest.mark.parametrize(
     ("version", "following"),
-    [
-        ("0.2.0b9", "0.2.0b10"),
-        ("0.2.0b11", "0.2.0b12"),
-        ("0.2.0", "0.2.1"),
-        ("1.0.9", "1.0.10"),
-    ],
+    [("0.2.0", "0.2.1"), ("0.2.9", "0.2.10"), ("1.3.4", "1.3.5"), ("0.2.0b11", None)],
 )
-def test_next_version(version: str, following: str) -> None:
+def test_next_version(version: str, following: str | None) -> None:
+    """Only the last number, and never from a beta."""
     assert answers.next_version(version) == following
 
 
-@pytest.fixture(name="repo")
-def repo_fixture(tmp_path: Path, monkeypatch):
-    """A small copy of the repository, released as 0.2.0b11."""
-    for name in (answers.ENDPOINTS, answers.MANIFEST, "endpoints/observed.json"):
-        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / name, tmp_path / name)
-    (tmp_path / "docs/releases").mkdir(parents=True)
-    (tmp_path / answers.COMPONENT / "code.py").write_text("one\n")
-    (tmp_path / "endpoints/observed.json").write_text("{}\n")
-    manifest = json.loads((tmp_path / answers.MANIFEST).read_text())
-    manifest["version"] = "0.2.0b11"
-    (tmp_path / answers.MANIFEST).write_text(json.dumps(manifest, indent=2))
-    monkeypatch.setattr(answers, "ROOT", tmp_path)
-    monkeypatch.setattr(answers, "OBSERVED", tmp_path / "endpoints/observed.json")
+class Repo:
+    """A small copy of the repository, to release from."""
 
-    def git(*args: str) -> None:
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        for name in (answers.ENDPOINTS, answers.KNOWLEDGE, answers.MANIFEST):
+            (path / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / name, path / name)
+        for folder in ("endpoints", "docs/releases"):
+            (path / folder).mkdir(parents=True)
+        (path / "endpoints/observed.json").write_text("{}\n")
+        (path / answers.COMPONENT / "code.py").write_text("one\n")
+        self.git("init", "-q")
+
+    def git(self, *args: str) -> None:
         subprocess.run(
             ["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
-            cwd=tmp_path,
+            cwd=self.path,
             check=True,
             capture_output=True,
         )
 
-    git("init", "-q")
-    git("add", "-A")
-    git("commit", "-qm", "x")
-    git("tag", "v0.2.0b11")
-    return tmp_path
+    @property
+    def version(self) -> str:
+        return json.loads((self.path / answers.MANIFEST).read_text())["version"]
+
+    def publish(self, version: str) -> None:
+        path = self.path / answers.MANIFEST
+        path.write_text(
+            json.dumps({**json.loads(path.read_text()), "version": version}, indent=2)
+        )
+        self.git("add", "-A")
+        self.git("commit", "-qm", version)
+        self.git("tag", f"v{version}")
+
+    def new_address(self) -> None:
+        path = self.path / answers.ENDPOINTS
+        data = json.loads(path.read_text())
+        path.write_text(json.dumps({**data, "observed": {"new.com": "hue"}}))
+        listed = json.dumps(decide(lead()))
+        (self.path / "endpoints/observed.json").write_text(listed)
+
+    def new_entry(self, domain: str) -> None:
+        path = self.path / answers.KNOWLEDGE
+        data = json.loads(path.read_text())
+        data["entries"][domain] = {"name": f"The {domain}"}
+        path.write_text(json.dumps(data))
+
+    def notes(self) -> str:
+        return (self.path / f"docs/releases/v{self.version}.md").read_text()
 
 
-def change_data(repo: Path) -> None:
-    path = repo / answers.ENDPOINTS
-    data = json.loads(path.read_text())
-    data["observed"] = {"new.com": "hue"}
-    path.write_text(json.dumps(data))
-    (repo / "endpoints/observed.json").write_text(json.dumps(decide(lead())))
+@pytest.fixture(name="repo")
+def repo_fixture(tmp_path: Path, monkeypatch) -> Repo:
+    monkeypatch.setattr(answers, "ROOT", tmp_path)
+    monkeypatch.setattr(answers, "OBSERVED", tmp_path / "endpoints/observed.json")
+    return Repo(tmp_path)
 
 
-def test_release_with_only_data(repo: Path) -> None:
-    assert answers.release() is None  # nothing new
-    change_data(repo)
-    assert answers.release() == "0.2.0b12"
-    assert json.loads((repo / answers.MANIFEST).read_text())["version"] == "0.2.0b12"
-    notes = (repo / "docs/releases/v0.2.0b12.md").read_text()
-    assert notes.startswith("**Beta.**")
-    assert "- `new.com`: `hue`" in notes
-    # Prepared but not released yet: don't skip a version.
+def test_data_releases_raise_the_last_number(repo: Repo) -> None:
+    now = datetime.now(UTC).date()
+    repo.publish("0.2.0")
+    assert answers.release(now) is None  # nothing new
+    repo.new_address()
+    repo.new_entry("first")
+    # The first one after the maintainer's own release needn't wait two weeks.
+    assert answers.release(now) == repo.version == "0.2.1"
+    assert "- The first" in repo.notes()
+    assert "- `new.com`: `hue`" in repo.notes()
+    # Prepared but not published yet: don't skip a version.
+    assert answers.release(now) is None
+    repo.publish("0.2.1")
+    repo.new_entry("second")
+    assert answers.release(now + timedelta(days=7)) is None
+    assert answers.release(now + timedelta(days=14)) == "0.2.2"
+    assert "The second" in repo.notes()
+    assert "The first" not in repo.notes()
+
+
+def test_a_beta_is_left_to_the_maintainer(repo: Repo) -> None:
+    repo.publish("0.2.0b11")
+    repo.new_address()
     assert answers.release() is None
+    assert repo.version == "0.2.0b11"
 
 
-def test_unfinished_code_is_never_released(repo: Path) -> None:
-    change_data(repo)
-    (repo / answers.COMPONENT / "code.py").write_text("two\n")
+def test_unfinished_code_is_never_released(repo: Repo) -> None:
+    repo.publish("0.2.0")
+    repo.new_address()
+    (repo.path / answers.COMPONENT / "code.py").write_text("two\n")
     assert answers.release() is None
-    assert json.loads((repo / answers.MANIFEST).read_text())["version"] == "0.2.0b11"
+    assert repo.version == "0.2.0"
 
 
 def test_the_workflow_opens_no_issue_and_the_tests_cannot_write() -> None:

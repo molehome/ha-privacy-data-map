@@ -1,15 +1,16 @@
-name: Shared answers
+name: Shared answers and data releases
 
-# Every Saturday: adds the addresses that ten or more homes agree on (opt-in sharing) to
-# the data, and, when the address data has changed since the last release, publishes a
-# release with only that. Nobody has to do anything, and it never writes to another
-# project. scripts/shared_answers.py holds the rules; docs/SHARING.md explains them.
+# Every Saturday afternoon, after the fortnightly knowledge-base sweep: adds the addresses
+# that ten or more homes agree on (opt-in sharing) to the data. Then, every two weeks at
+# most, publishes a release if the knowledge base or address data has changed and nothing
+# else has. It only raises the last of the three version numbers, and never makes or
+# follows a beta. scripts/shared_answers.py holds the rules.
 #
 # Three jobs, so that the one that installs packages and runs the tests can't write here.
 # The site accepts a request only from this file on main: renaming it needs a change there.
 on:
   schedule:
-    - cron: "41 6 * * 6"
+    - cron: "41 14 * * 6"
   workflow_dispatch:
 
 permissions: {}
@@ -93,7 +94,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add endpoints/observed.json custom_components/privacy_data_map/endpoints.json \
             custom_components/privacy_data_map/manifest.json docs/releases
-          git commit -m "Addresses worked out by homes${version:+ (${version})}"
+          if [ -n "${version}" ]; then message="Data release ${version}"; else message="Addresses worked out by homes"; fi
+          git commit -m "${message}"
           # Fails if main moved since the tests ran; next week's run picks it up.
           git push
           # A push made with this token starts no other workflow, so start them here.

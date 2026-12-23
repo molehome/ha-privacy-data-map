@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | No normal release while a beta is in play. *Replaces releasing a new beta after each normal one* | Maintainer's decision. Nobody on a beta can be offered an older feature set |
+| 2026-12-23 | Automatic releases raise only the last version number, every two weeks, for data only, and never during a beta. The maintainer sets the first two | Maintainer's decision. 0.2.0 is his, due in the first week of January; 0.2.1 is the first automatic one |
 | 2026-12-23 | Shared answers go into every home's data with nobody in between, data-only releases included | Maintainer's decision: he won't handle issues. So a listed address is only ever Likely, can't raise the "says it's local" repair, waits a week and gives way to disagreement |
 | 2026-12-23 | Developers are no longer asked to document an address. *Replaces the drafts at 50 homes* | It needs someone to answer the replies. Using answers for less needs no new consent |
 | 2026-12-23 | Users can see every message exactly as sent, saved before it leaves, with what the site kept and ways to check independently | Maintainer's direction: users can't be asked to take our word for it |

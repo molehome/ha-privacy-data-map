@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b11 or a later data-only one: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b11: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -29,13 +29,13 @@ and queue; this page has what you need first.
    No more than three evenly spaced rounds, or it takes them for an integration reloading itself.
 4. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
-5. **Then step 3e**, the normal release: remove the beta check (`async_dns_available`), the word "beta" from the README,
+5. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README,
    SECURITY.md, options text and site, and "the only network call" from `kb/privacy_data_map.yaml` and the site. Changing
    that entry resets its medal, which is why it has been left until then.
 
 ## Waiting for the next beta
 
-Nothing. The next normal release's notes must say that `privacy_data_map.rescan` is now for administrators only.
+Nothing. The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
 
 ## Known, and expected
 
@@ -60,8 +60,9 @@ Nothing. The next normal release's notes must say that `privacy_data_map.rescan`
   holds anywhere, and a test on homes unlike his: small and large, other DNS servers, frequent restarts, caching, integrations
   that reload themselves. Never tune one to what his system shows.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
-- **Every normal release needs a new beta straight after it**, or beta users are offered the normal one and lose DNS
-  lookups. See [Releases](NEXT.md#releases).
+- **Only the maintainer changes the first two version numbers or makes a beta.** Automation raises the last number, for data
+  only. Until 0.2.0 is out it releases nothing.
+- **No normal release while a beta is in play.** See [Releases](NEXT.md#releases).
 - **Never put the DNS token, password or user name in the config entry's `options`.** Home Assistant hands
   options to connected tools, including AI assistants. They live in `data`. Don't print them, and don't ask for them in a chat.
 - **Nothing about the maintainer's home goes in this repository**: no addresses, node names or account-specific hostnames.
@@ -82,7 +83,7 @@ Nothing. The next normal release's notes must say that `privacy_data_map.rescan`
 ## How to work on it
 
 Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
-`docs/releases/v<version>.md`, push to `main` (pull first: data-only betas release themselves on Saturdays), wait for the checks, then run Actions → Release. It works out whether the
+`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), wait for the checks, then run Actions → Release. It works out whether the
 version is a beta. Run the tests with a normal version number too, because the DNS option must disappear there.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.

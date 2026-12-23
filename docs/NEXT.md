@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b11 was the last beta made by hand (later ones may be automatic: see Releases). New here? Read
+Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b11 is the latest beta. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
@@ -20,19 +20,24 @@ Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b11 was the last be
 
 ## Releases
 
-The maintainer runs Actions → Release → Run workflow. It publishes the version in `manifest.json`, with notes from
-`docs/releases/v<version>.md`. A version like `0.2.0b1` goes out as a pre-release; `0.1.1` as a normal release.
+Version numbers are `first.second.last`.
 
-**Data-only releases make themselves.** On Saturdays `share-leads.yml` publishes the next version if the address data has
-changed and no other part of the integration has ([rules](SHARING.md#from-answers-to-every-home)). Pull before setting a version.
+| | Who | What |
+| --- | --- | --- |
+| First and second number (`0.2.0`, `0.3.0`), and every beta | **The maintainer only** | Features and code. Set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, then run Actions → Release. A version like `0.2.0b1` goes out as a pre-release |
+| Last number (`0.2.1`, `0.2.2`) | Automatic: `share-leads.yml`, Saturdays 14:41 UTC | Data only: `kb.json` and `endpoints.json` |
 
-**A normal release while the beta is running** (a knowledge-base update, say):
+An automatic release happens when all of these hold (`scripts/shared_answers.py`):
 
-1. Set the version to `0.1.1`, add its notes, and release. DNS lookups are hidden in it.
-2. Then set the next beta, one above the last, such as `0.2.0b12`, add its notes, and release that too.
+- the version in `manifest.json` is a normal one and already released, so never during a beta;
+- nothing in the integration but those two files has changed since. **Code on `main` holds up data releases until it is released**;
+- the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
 
-Don't skip step 2. The Marketplace offers a beta only while it is newer than the latest normal release, so beta users
-would otherwise be offered 0.1.1, which turns DNS lookups off (their settings and what was learned are kept).
+It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
+Expected: 0.2.0 in the first week of January 2027, by the maintainer, then 0.2.1 from 9 January.
+
+**While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
+the next beta or 0.2.0. So there is no 0.1.1.
 
 ## Infrastructure
 
@@ -77,7 +82,7 @@ Nothing critical or high. No way found to reach email addresses, secrets or the 
 | L3 The medal refresh committed whatever the site sent | Entry names and medal levels are checked first |
 | L4 Names such as `constructor`, or a `null` body, caused a 500 | Answered with 400 or 404 |
 | L5 The privacy notice was wrong about where Turnstile runs and how soon unconfirmed reviews go | Corrected, with network fingerprints and withdrawn reviews described |
-| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6. v0.1.0 still allows it, so mention it in the next normal release's notes |
+| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6. v0.1.0 still allows it, so mention it in 0.2.0's notes |
 | L7 No alert when a certificate is issued | Turned on for both domains |
 | L8 Spoofed mail was rejected but never reported | DMARC reports go to `dmarc@privacydatamap.org` |
 

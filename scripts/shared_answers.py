@@ -1,9 +1,12 @@
-"""Turn what homes agree on into data for every home, with nobody in between.
+"""Put new data in every home's hands, with nobody in between.
 
     python scripts/shared_answers.py update leads.json   write endpoints/observed.json
     python scripts/shared_answers.py release             prepare a data-only release, if one is due
 
-share-leads.yml runs both every Saturday. Answers can be faked, so what this can do is
+share-leads.yml runs both every Saturday. Only the last of the three version numbers is
+ever raised here: the maintainer sets the first two, and betas are never made here.
+
+Answers can be faked, so what this can do is
 limited: a name added here is only ever shown as "Likely", never raises the "says it's
 local" repair, and gives way to anything a home finds for itself. See docs/SHARING.md.
 """
@@ -22,8 +25,11 @@ OBSERVED = ROOT / "endpoints" / "observed.json"
 COMPONENT = "custom_components/privacy_data_map"
 ENDPOINTS = f"{COMPONENT}/endpoints.json"
 MANIFEST = f"{COMPONENT}/manifest.json"
+KNOWLEDGE = f"{COMPONENT}/kb.json"
 # Data files. A release made here never carries a change to anything else.
-DATA = {ENDPOINTS, f"{COMPONENT}/kb.json"}
+DATA = {ENDPOINTS, KNOWLEDGE}
+# Two weeks between automatic releases, less a day for a late start.
+BETWEEN = timedelta(days=13)
 
 LISTED_AT = 10  # networks; the consent text says ten, so lowering it needs new consent
 CONFIRMED_AT = 50
@@ -91,68 +97,80 @@ def update(leads: list[dict]) -> bool:
     return text != before
 
 
-def next_version(version: str) -> str:
-    """0.2.0b11 -> 0.2.0b12, and 0.2.0 -> 0.2.1."""
-    match = re.fullmatch(r"(\d+\.\d+\.(?:\d+(?:a|b|rc|\.dev))?)(\d+)", version)
-    if match is None:
-        raise SystemExit(f"Version {version} not understood")
-    return f"{match[1]}{int(match[2]) + 1}"
+def next_version(version: str) -> str | None:
+    """0.2.0 -> 0.2.1. None for a beta: moving on from one is the maintainer's choice."""
+    match = re.fullmatch(r"(\d+\.\d+\.)(\d+)", version)
+    return f"{match[1]}{int(match[2]) + 1}" if match else None
 
 
-def why_not(changed: set[str], tagged: bool) -> str | None:
-    """Why a release can't be made here, or None if one is due."""
-    if not tagged:
-        return "The version in manifest.json isn't released yet; the data goes with it."
-    if ENDPOINTS not in changed:
-        return "No new addresses since the last release."
+def why_not(version: str, changed: set[str], released: date | None, today: date) -> str:
+    """Why a release can't be made here, or "" if one is due."""
+    if next_version(version) is None:
+        return f"{version} is a beta. The maintainer releases until it is over."
+    if released is None:
+        return f"{version} isn't released yet; the data goes with it."
     if other := sorted(changed - DATA):
         return f"Other changes are waiting for their own release: {', '.join(other)}"
-    return None
+    if not changed:
+        return "No new data since the last release."
+    # Straight after one of the maintainer's own (x.y.0), there is nothing to space out.
+    if not version.endswith(".0") and today - released < BETWEEN:
+        return f"{version} is less than two weeks old."
+    return ""
 
 
-def notes(version: str, old: dict, new: dict, integrations: list[str]) -> str:
-    """Release notes. Names are checked before they reach the list."""
-    lines = []
-    if "b" in version:
-        lines += [
-            "**Beta.** Only offered to people who turn on beta versions for Privacy Data Map in the Marketplace.",
-            "",
-        ]
-    lines += [
-        "New address data, so more DNS lookups are shown by name. No change to how anything works. "
-        "This release was made automatically.",
+def differing(old: dict, new: dict) -> list[str]:
+    return sorted(k for k in new if k in old and new[k] != old[k])
+
+
+def names(items: list[str]) -> str:
+    return ", ".join(f"`{i}`" for i in items)
+
+
+def notes(old: dict, new: dict) -> str:
+    """Release notes. Each of old and new holds: entries, endpoints and observed."""
+    lines = [
+        "New data only: nothing about how Privacy Data Map works has changed. This release was made automatically.",
         "",
     ]
-    added = [
-        d for d in new if new[d]["integration"] != old.get(d, {}).get("integration")
-    ]
-    if added:
+    entries = new["entries"]
+    if added := sorted(entries.keys() - old["entries"].keys()):
+        titles = [f"- {entries[d]['name']}" for d in added]
+        lines += ["## New in the knowledge base", "", *titles, ""]
+    if changed := differing(old["entries"], entries):
+        titles = [f"- {entries[d]['name']}" for d in changed]
+        lines += ["## Updated in the knowledge base", "", *titles, ""]
+    if gone := sorted(old["entries"].keys() - entries.keys()):
+        lines += ["## Removed from the knowledge base", "", names(gone), ""]
+    was, now = old["observed"], new["observed"]
+    if found := [
+        d for d in now if now[d]["integration"] != was.get(d, {}).get("integration")
+    ]:
         lines += [
-            "## Worked out by homes that share answers",
+            "## Addresses worked out by homes that share answers",
             "",
             "Shown as Likely, because homes saw it happen and nobody has confirmed it.",
             "",
-            *(f"- `{d}`: `{new[d]['integration']}`" for d in added),
+            *(f"- `{d}`: `{now[d]['integration']}`" for d in found),
             "",
         ]
-    if gone := [d for d in old if d not in new]:
+    if dropped := [d for d in was if d not in now]:
         lines += [
-            "## No longer listed",
+            "## Addresses no longer listed",
             "",
             "Homes disagree about these, or the main data now covers them.",
             "",
-            *(f"- `{d}`" for d in gone),
+            *(f"- `{d}`" for d in dropped),
             "",
         ]
-    if integrations:
-        lines += [
-            "## Updated from their code",
-            "",
-            ", ".join(f"`{i}`" for i in integrations),
-            "",
-        ]
-    lines.append("The knowledge base is also brought up to date.")
-    return "\n".join(lines) + "\n"
+    if hosts := sorted(
+        {*differing(old["endpoints"], new["endpoints"])}
+        | (new["endpoints"].keys() - old["endpoints"].keys())
+    ):
+        lines += ["## Address data updated for", "", names(hosts), ""]
+    if len(lines) == 2:
+        lines += ["Review medals are brought up to date.", ""]
+    return "\n".join(lines[:-1]) + "\n"
 
 
 def git(*args: str) -> str:
@@ -161,18 +179,18 @@ def git(*args: str) -> str:
     ).stdout
 
 
-def release() -> str | None:
+def release(today: date | None = None) -> str | None:
     """Set the next version and write its notes. Returns the version, if one is due."""
+    today = today or datetime.now(UTC).date()
     manifest = (ROOT / MANIFEST).read_text()
     version = json.loads(manifest)["version"]
     tag = f"v{version}"
-    tagged = tag in git("tag", "--list", tag).split()
-    changed = (
-        set(git("diff", "--name-only", tag, "--", COMPONENT).split())
-        if tagged
-        else set()
-    )
-    if reason := why_not(changed, tagged):
+    changed: set[str] = set()
+    released = None
+    if tag in git("tag", "--list", tag).split():
+        changed = set(git("diff", "--name-only", tag, "--", COMPONENT).split())
+        released = date.fromisoformat(git("log", "-1", "--format=%cs", tag).strip())
+    if reason := why_not(version, changed, released, today):
         print(reason, file=sys.stderr)
         return None
 
@@ -180,23 +198,24 @@ def release() -> str | None:
         found = git("ls-tree", "--name-only", tag, path).strip()
         return json.loads(git("show", f"{tag}:{path}")) if found else {}
 
-    before = at_tag(ENDPOINTS)["integrations"]
-    after = json.loads((ROOT / ENDPOINTS).read_text())["integrations"]
-    differ = sorted(
-        d for d in before.keys() | after.keys() if before.get(d) != after.get(d)
+    def here(path: str) -> dict:
+        return json.loads((ROOT / path).read_text())
+
+    old, new = (
+        {
+            "entries": read(KNOWLEDGE)["entries"],
+            "endpoints": read(ENDPOINTS)["integrations"],
+            "observed": read("endpoints/observed.json"),
+        }
+        for read in (at_tag, here)
     )
-    new = next_version(version)
-    text = notes(
-        new,
-        at_tag("endpoints/observed.json"),
-        json.loads(OBSERVED.read_text()),
-        differ,
-    )
-    (ROOT / "docs" / "releases" / f"v{new}.md").write_text(text)
+    following = next_version(version)
+    assert following
+    (ROOT / "docs" / "releases" / f"v{following}.md").write_text(notes(old, new))
     (ROOT / MANIFEST).write_text(
-        manifest.replace(f'"version": "{version}"', f'"version": "{new}"')
+        manifest.replace(f'"version": "{version}"', f'"version": "{following}"')
     )
-    return new
+    return following
 
 
 def main() -> int:
