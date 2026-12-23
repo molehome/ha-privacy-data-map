@@ -8462,7 +8462,7 @@
    },
    "regions": {
     "source": "https://privacydatamap.org/privacy/",
-    "statement": "Cloudflare's network; processing may be in the UK, the EU or the US under Cloudflare's data processing terms."
+    "statement": "What is kept is stored in the EU, in a database Cloudflare restricts to the EU. On the way there, and for page delivery, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location is."
    },
    "retention": [
     {
@@ -12727,9 +12727,18 @@
   }
  },
  "medals": {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-23",
   "entries": {
    "alexa_devices": {
+    "medal": "bronze"
+   },
+   "anthropic": {
+    "medal": "bronze"
+   },
+   "cloud": {
+    "medal": "bronze"
+   },
+   "dnsip": {
     "medal": "bronze"
    }
   },

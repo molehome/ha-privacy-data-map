@@ -1407,6 +1407,7 @@
 },
 "national_grid": {
 "hosts": {
+"83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com": "vendor",
 "api.carbonintensity.org.uk": "vendor",
 "api.neso.energy": "vendor",
 "data.elexon.co.uk": "vendor"

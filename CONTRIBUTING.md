@@ -26,7 +26,7 @@ hostnames that contain an account number. Fixes go in `endpoints/decisions.yaml`
 
 ## Code
 
-- The integration must make **no network calls**, apart from three existing opt-in ones, all off by default: live medal updates in `live_medals.py`, and in beta versions reading the user's own DNS server on the local network in `dns_source.py` and [sharing](docs/SHARING.md) in `sharing.py`. Pull requests that open any other connection, or make either send more, reach further or run without the user turning it on, are declined.
+- The integration must make **no network calls**, apart from three existing opt-in ones, all off by default: live medal updates in `live_medals.py`, and in beta versions reading the user's own DNS server on the local network in `dns_source.py` and [sharing](docs/SHARING.md) in `sharing.py`. Pull requests that open any other connection, or make any of them send more, reach further or run without the user turning it on, are declined.
 - It must stay **read-only** and must not store entity states, locations or history.
 - Keep Home Assistant internal APIs behind the adapter module so release changes are fixed in one place.
 - Update the docs (`README.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`) in the same pull request as the change.

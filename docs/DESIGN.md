@@ -1,6 +1,6 @@
 # Privacy Data Map — design
 
-Last updated: 2026-12-22. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, on trial in beta versions
+Last updated: 2026-12-23. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, on trial in beta versions
 
 Privacy Data Map is a local-only Home Assistant integration that shows every household what personal data leaves the house, through which integration, to which company and country. It produces a home-scale record of processing, modelled on GDPR Article 30, plus an Exposures view covering voice assistants, LLMs, remote access and backups.
 
@@ -103,12 +103,12 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Manifests via `homeassistant.loader.async_get_integration()`: `iot_class`, `integration_type`, custom or core.
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
-- UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups (both off by default).
+- UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).
 - Runs at startup and on registry change events; stores categories and counts only, plus hostnames while DNS lookups are on (beta).
 
 ## Design principles
 
-- No network calls unless the user turns on live medal updates (off by default; the only one); `iot_class: calculated`, which describes the default. Beta versions add one more opt-in call, to the user's own DNS server on the local network.
+- No network calls unless the user turns on live medal updates (off by default; the only one in normal versions); `iot_class: calculated`, which describes the default. Beta versions add two more, also opt-in: the user's own DNS server on the local network, and [sharing](SHARING.md) with privacydatamap.org.
 - Read-only.
 - No new copies of personal data.
 - Facts, not verdicts; no score.

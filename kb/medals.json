@@ -1,7 +1,16 @@
 {
- "as_of": "2026-12-20",
+ "as_of": "2026-12-23",
  "entries": {
   "alexa_devices": {
+   "medal": "bronze"
+  },
+  "anthropic": {
+   "medal": "bronze"
+  },
+  "cloud": {
+   "medal": "bronze"
+  },
+  "dnsip": {
    "medal": "bronze"
   }
  },

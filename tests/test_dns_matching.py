@@ -208,6 +208,15 @@ def test_nabu_casa(matcher: Matcher) -> None:
     assert matcher.is_shared("other.r2.cloudflarestorage.com")
 
 
+def test_national_grid_storage(matcher: Matcher) -> None:
+    """NESO's portal redirects a download to storage that no code names."""
+    host = "83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com"
+    result = known(matcher, host, {"national_grid", "cloud"})
+    assert result.owners == ("national_grid",)
+    assert known(matcher, host, {"cloud"}) is None
+    assert known(matcher, f"other.{host}", {"national_grid"}) is None
+
+
 def test_known_but_not_set_up(matcher: Matcher) -> None:
     """A removed integration's vendor is named, but only when it's clear."""
     result = matcher.not_set_up("api.smartthings.com", {"hue"})

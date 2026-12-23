@@ -1,6 +1,6 @@
 # DNS integration: design (Phase 3)
 
-Status, 2026-12-22: steps 3a to 3c are built, for beta versions only. It has been reading the maintainer's TelltaleDNS
+Status, 2026-12-23: steps 3a to 3c are built, for beta versions only. It has been reading the maintainer's TelltaleDNS
 cluster since 0.2.0b1. 0.2.0b4 added AdGuard Home and Pi-hole, 0.2.0b6 learning from reloads, and 0.2.0b7 the Activity
 entity. Step 3d, the trial, is under way. Normal releases don't offer it.
 
@@ -43,7 +43,7 @@ server blocked still counts as an attempt, and is labelled as blocked.
 - **Nothing in the recorder.** No entity carries a domain name.
 - **Listed in its own map.** While on, the DNS source appears in the record as a local connection.
 
-This is a second optional network call, on the local network. The README, SECURITY.md, the options screen and the panel
+This is a separate optional network call, on the local network. The README, SECURITY.md, the options screen and the panel
 footer say so, and `tests/test_privacy_guarantees.py` enforces it.
 
 ## Reading TelltaleDNS
@@ -231,7 +231,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Home Assistant OS can fall back to its own DNS provider if the local server fails, bypassing TelltaleDNS | Document it, with the setting that turns the fallback off |
 | Home Assistant OS caches lookups | Report presence ("seen in the last 30 days"), never volume. Not seeing a host proves nothing |
 | Add-ons can share Home Assistant's address, and their code can't be searched | Not identified, unless the hostname data covers them. The panel says an add-on is possible |
-| Hostnames built at runtime | Missed by step 4; `suffix` matches cover the known ones, and step 6 can find the rest |
+| Hostnames built at runtime, or reached only through a redirect | Missed by step 4; the hostname data covers the known ones, and step 6 can find the rest |
 | Fixed IP addresses, or an integration using its own encrypted DNS | Invisible to DNS. The documentation says so |
 | Two DNS servers that don't share a log | Only one is read. The setup screen says to choose the first |
 | A server in Docker that sees every device as one address | Home Assistant can't be told apart. The README says so |
@@ -254,13 +254,13 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
 | Later | Reading more than one server | Separate decision |
 
-Only beta versions offer it until the maintainer's trial is complete. The check is on the version in `manifest.json`, so
-normal releases can still be made from `main` meanwhile; see [NEXT.md](NEXT.md#releases).
+Only beta versions offer it until step 3e. The check is on the version in `manifest.json`. There is no normal release while
+a beta is in play; see [NEXT.md](NEXT.md#releases).
 
 **The trial also measures the evidence.** Record how often steps 4, 5 and 6 are right. If "Possibly X" is mostly wrong,
 drop the step behind it. Every unidentified domain becomes a fix to the hostname data before other users see it.
 
-Tests check that only the DNS module and `live_medals.py` may open a connection, that public addresses and redirects are
+Tests check that only `dns_source.py`, `live_medals.py` and `sharing.py` may open a connection, that public addresses and redirects are
 refused, that rows for other clients are never stored, and that stored data holds no times or numbers of lookups.
 
 ## Still open

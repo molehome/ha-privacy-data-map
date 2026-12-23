@@ -33,8 +33,8 @@ recipients:
   statement: Cloudflare hosts the site as processor. Nobody else receives it.
   source: https://privacydatamap.org/privacy/
 regions:
-  statement: Cloudflare's network; processing may be in the UK, the EU or the US under Cloudflare's data processing
-    terms.
+  statement: What is kept is stored in the EU, in a database Cloudflare restricts to the EU. On the way there, and for
+    page delivery, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location is.
   source: https://privacydatamap.org/privacy/
 retention:
 - data: Live medal download requests

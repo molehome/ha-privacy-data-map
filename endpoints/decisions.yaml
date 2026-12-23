@@ -258,7 +258,13 @@ litterrobot: {.iothings.site: vendor, watford.ienso-dev.com: drop}
 mbapi2020: {.corpinter.net: vendor, .corpinter.net.cn: vendor}
 meross_cloud: {"*": drop}
 midea_auto_cloud: {mp-prod.appsmb.com: vendor}
-national_grid: {api.carbonintensity.org.uk: vendor}
+national_grid:
+  api.carbonintensity.org.uk: vendor
+  _add:
+    - host: 83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com
+      match: exact
+      kind: vendor
+      why: File storage behind NESO's data portal; api.neso.energy redirects the demand data download there
 navimow: {navimow-fra.ninebot.com: vendor}
 nest: {"*": drop}
 nina: {"*": drop}

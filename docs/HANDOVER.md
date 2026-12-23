@@ -17,25 +17,28 @@ and queue; this page has what you need first.
 
 1. **Decide about 0.2.0 when learning ends (about 29 December):** the open points in [SHARING.md](SHARING.md#not-decided), and
    how long the DNS trial should run. Everything is meant to go into 0.2.0.
-1. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It had 6 on 21 December, so it
+2. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It had 6 on 21 December, so it
    should end around 29 December, with a summary in the panel and a notification. The trial ends 30 days after that, with
    fewer than 5 unidentified domains.
-2. **Turn every unidentified domain into a data fix.** Read the panel's "Not identified" section, find the cause in the
+3. **Turn every unidentified domain into a data fix.** Read the panel's "Not identified" section, find the cause in the
    integration's code, and add it to `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`. Then run
    `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and publish a new beta.
-3. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
+4. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
    For learning from reloads, read `timing_check` in the diagnostics (0.2.0b8 started it again from zero). To give it something to judge, let Home
    Assistant run for a few hours, then reload integrations one at a time, five minutes apart, three times each.
    No more than three evenly spaced rounds, or it takes them for an integration reloading itself.
-4. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
+5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
-5. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README,
-   SECURITY.md, options text and site, and "the only network call" from `kb/privacy_data_map.yaml` and the site. Changing
-   that entry resets its medal, which is why it has been left until then.
+6. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README,
+   SECURITY.md, options text and site, and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
+   that entry resets any medal it has.
 
 ## Waiting for the next beta
 
-Nothing. The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
+- National Grid's file storage is now recognised (`endpoints/decisions.yaml`). It was the last unexplained address in the trial.
+- The bundled medals and Privacy Data Map's own entry (its database is now in the EU) are up to date.
+
+The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
 
 ## Known, and expected
 
@@ -45,7 +48,9 @@ Nothing. The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for 
   firmware lists. Home Assistant Hardware needs the same library, so the panel says "One of", which never alerts. On a
   system without Home Assistant Hardware it would alert. Decide in the trial whether "One of" should alert when every
   candidate says it is local.
-- **One storage address under `cloudflarestorage.com`** is still unexplained. Shared cloud hosts never raise an alert.
+- **An address reached only through a redirect isn't in any code**, so the scan misses it. The unexplained one under
+  `cloudflarestorage.com` was this: NESO's portal sends National Grid's download there. To find the next one, request the
+  integration's download links and see where they lead. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
 - **The Configure menu, with the System options text, appears only in betas.** A normal release has one option, so it opens
   that directly. The menu returns when DNS lookups do (step 3e).
