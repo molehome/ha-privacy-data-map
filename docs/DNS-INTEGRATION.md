@@ -152,6 +152,9 @@ that build their hostnames while running. The code is `timing.py`.
 - **In simulation** (90 hosts, 40 integrations, two weeks, 120 reloads) it named 26 hosts correctly for every 0.1 wrongly.
   That missed integrations that reload themselves. With one of those added, 0.2.0b6 named about 12 of 80 unrelated hosts
   wrongly; 0.2.0b8 named none, in 14 set-ups run 40 times each.
+- **Across different homes** (108 simulated, 8 to 80 integrations, a week each; some restart every two days, hide 40% of
+  reload lookups by caching, or have up to four integrations reloading themselves): 0.2.0b8 named 573 hosts correctly and none
+  wrongly; 0.2.0b7 named 724 correctly and 221 wrongly. It answers less often, and that is the right trade.
 - **First live check (0.2.0b7):** 3 wrong and none right before any deliberate reload, then 4 right and none wrong from
   24 reloads. 0.2.0b8 starts the count again.
 - **The trial checks it.** Diagnostics hold `timing_check`: of the hosts whose integration is already known for certain,

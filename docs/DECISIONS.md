@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Design and test for the whole Home Assistant install base; the maintainer's home is one test case | Maintainer's direction. Thresholds fitted to one home would fail in others |
 | 2026-12-23 | Step 6 counts misses, ignores lookups that were due, and leaves out integrations that reload themselves. Clues from 0.2.0b6 and b7 are dropped | Live, it got 3 known hosts wrong before any deliberate reload. In simulation a self-reloading integration caused about 12 wrong answers in 80 |
 | 2026-12-22 | CodeQL skips `tests/` and `site/test/` | Its URL check flagged six test assertions that only look for a domain name in a result. Real alerts should stand out. Everything that ships is still scanned |
 | 2026-12-22 | The review form asks about a "Not stated" statement the other way round: does the page really not say? | "I can't find it" counted as a dispute even though it agreed with us, on about 450 statements |

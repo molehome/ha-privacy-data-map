@@ -54,6 +54,9 @@ Nothing. The next normal release's notes must say that `privacy_data_map.rescan`
 
 ## Rules that are easy to break
 
+- **Build for every Home Assistant home, not the maintainer's.** His is one test case. A rule or threshold needs a reason that
+  holds anywhere, and a test on homes unlike his: small and large, other DNS servers, frequent restarts, caching, integrations
+  that reload themselves. Never tune one to what his system shows.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
 - **Every normal release needs a new beta straight after it**, or beta users are offered the normal one and lose DNS
   lookups. See [Releases](NEXT.md#releases).
