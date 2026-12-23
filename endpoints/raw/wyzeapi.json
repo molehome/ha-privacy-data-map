@@ -1,13 +1,13 @@
 {
  "domain": "wyzeapi",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "SecKatie/ha-wyzeapi": "9ac552bfc211e79f7e6db6d07af6382de3658678"
+   "SecKatie/ha-wyzeapi": "495097317a945ca1aa578fdc5312f76872b7076f"
   },
   "libraries": {
-   "wyzeapy": "0.9.3",
+   "wyzeapy": "0.10.0",
    "websockets": "17.4"
   }
  },
@@ -18,7 +18,7 @@
    "url": "https://ai-subscription-service-beta.wyzecam.com/v4/subscription-service/toggle-management",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 588,
    "comment": false
@@ -29,7 +29,7 @@
    "url": "https://api.wyzecam.com/app/v2/plug/usage_record_list",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 999,
    "comment": true
@@ -40,7 +40,7 @@
    "url": "https://app.wyzecam.com",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/const.py",
    "line": 19,
    "comment": false
@@ -51,7 +51,7 @@
    "url": "https://auth-prod.api.wyze.com/api/user/login",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/wyze_auth_lib.py",
    "line": 351,
    "comment": false
@@ -62,7 +62,7 @@
    "url": "https://devicemgmt-service-beta.wyze.com/device-management/api/action/run_action",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 539,
    "comment": false
@@ -73,7 +73,7 @@
    "url": "https://hms.api.wyze.com/api/v1/monitoring/v1/profile/active",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 668,
    "comment": false
@@ -84,7 +84,7 @@
    "url": "https://paste.sr.ht/~joshmulliken/e9f67e05c4a774004b226d2ac1f070b6d341cb39",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/utils.py",
    "line": 43,
    "comment": true
@@ -128,7 +128,7 @@
    "url": "https://wyze-earth-service.wyzecam.com/plugin/earth/get_iot_prop",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/air_purifier_service.py",
    "line": 137,
    "comment": false
@@ -139,7 +139,7 @@
    "url": "https://wyze-earth-service.wyzecam.com/plugin/earth/get_iot_prop",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/thermostat_service.py",
    "line": 133,
    "comment": false
@@ -150,7 +150,7 @@
    "url": "https://wyze-lockwood-service.wyzecam.com/plugin/irrigation/quickrun",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/irrigation_service.py",
    "line": 324,
    "comment": false
@@ -161,7 +161,7 @@
    "url": "https://wyze-membership-service.wyzecam.com/platform/v2/membership/get_plan_binding_list_by_user",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 697,
    "comment": false
@@ -172,7 +172,7 @@
    "url": "https://wyze-platform-service.wyzecam.com/app/v2/platform/get_user_profile",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 223,
    "comment": false
@@ -183,7 +183,7 @@
    "url": "https://wyze-sirius-service.wyzecam.com//plugin/sirius/get_iot_prop",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/wall_switch_service.py",
    "line": 109,
    "comment": false
@@ -194,7 +194,7 @@
    "url": "https://yd-saas-toc.wyzecam.com/openapi/lock/v1/control",
    "source": "library",
    "package": "wyzeapy",
-   "version": "0.9.3",
+   "version": "0.10.0",
    "file": "wyzeapy/services/base_service.py",
    "line": 777,
    "comment": false

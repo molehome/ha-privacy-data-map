@@ -655,6 +655,31 @@ async def test_turning_an_integration_off_identifies_it(
     assert row["confidence"] == "not_set_up"
 
 
+async def test_left_over_addresses_leave_the_list(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """An integration that isn't set up here is dropped after 30 quiet days."""
+    entry = await setup_dns()
+    telltale.look_up("api.smartthings.com", NOW + timedelta(minutes=1))
+    telltale.look_up("odd.unexplained-example.com", NOW + timedelta(minutes=1))
+    await step(entry, freezer, minutes=15)
+    assert rows(entry)["smartthings.com"]["confidence"] == "not_set_up"
+
+    await step(entry, freezer, days=29)
+    assert "smartthings.com" in rows(entry)
+    await step(entry, freezer, days=3)
+    assert "smartthings.com" not in rows(entry)
+    # One we can't explain stays, and the totals still count both.
+    assert "unexplained-example.com" in rows(entry)
+    counts = entry.runtime_data.dns.counts()["confidence"]
+    assert counts == {"not_identified": 1, "not_set_up": 1}
+
+    # It comes back if it is looked up again.
+    telltale.look_up("api.smartthings.com", dt_util.utcnow())
+    await step(entry, freezer, minutes=15)
+    assert "smartthings.com" in rows(entry)
+
+
 async def test_many_names_under_one_domain_are_folded(
     setup_dns, telltale: FakeTelltale, freezer
 ) -> None:

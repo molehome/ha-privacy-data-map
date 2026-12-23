@@ -1,6 +1,6 @@
 {
  "domain": "waste_collection_schedule",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
@@ -9829,6 +9829,18 @@
    "file": "custom_components/waste_collection_schedule/waste_collection_schedule/source/montecospa_it.py",
    "line": 62,
    "comment": false
+  },
+  {
+   "host": "montreal-prod.storage.googleapis.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "mampfes/hacs_waste_collection_schedule",
+   "version": "84a9b937f626",
+   "file": "custom_components/waste_collection_schedule/waste_collection_schedule/source/montreal_ca.py",
+   "line": 38,
+   "comment": false,
+   "redirected_from": "https://donnees.montreal.ca/dataset/2df0fa28-7a7b-46c6-912f-93b215bd201e/resource/5f3fb372-64e8-45f2-a406-f1614930305c/download/collecte-des-ordures-menageres.geojson"
   },
   {
    "host": "montreal.ca",
@@ -26549,6 +26561,18 @@
    "file": "custom_components/waste_collection_schedule/waste_collection_schedule/source/publidata_fr.py",
    "line": 275,
    "comment": false
+  },
+  {
+   "host": "www.mesto-rudna.cz",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "mampfes/hacs_waste_collection_schedule",
+   "version": "84a9b937f626",
+   "file": "custom_components/waste_collection_schedule/waste_collection_schedule/source/mestorudna_cz.py",
+   "line": 22,
+   "comment": false,
+   "redirected_from": "https://mesto-rudna.cz/odpadovy-kalendar/permanent/data_calendar.csv"
   },
   {
    "host": "www.mettersdorf.com",

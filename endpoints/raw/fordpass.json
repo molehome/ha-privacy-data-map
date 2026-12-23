@@ -1,11 +1,11 @@
 {
  "domain": "fordpass",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
    "itchannel/fordpass-ha": "fb62c827b8264802047c0f58c6a00c7cc149a40d",
-   "marq24/ha-fordpass": "f56f44ecd311ab32059a7a17cac81d14af32112e"
+   "marq24/ha-fordpass": "c52de10bc87a7d2b8adfa7c6fb53eae3c7bba15f"
   },
   "libraries": {}
  },
@@ -38,7 +38,7 @@
    "url": "https://accounts.autonomic.ai/v1",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/fordpass_bridge.py",
    "line": 84,
    "comment": false
@@ -71,7 +71,7 @@
    "url": "https://api.autonomic.ai/v1",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/fordpass_bridge.py",
    "line": 81,
    "comment": false
@@ -82,7 +82,7 @@
    "url": "https://api.foundational.ford.com/api",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/fordpass_bridge.py",
    "line": 87,
    "comment": false
@@ -115,7 +115,7 @@
    "url": "https://api.vehicle.ford.com/api",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/fordpass_bridge.py",
    "line": 88,
    "comment": false
@@ -126,7 +126,7 @@
    "url": "https://login.ford.co.uk",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 116,
    "comment": false
@@ -148,7 +148,7 @@
    "url": "https://login.ford.com",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 75,
    "comment": false
@@ -159,7 +159,7 @@
    "url": "https://login.ford.com",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/fordpass_bridge.py",
    "line": 86,
    "comment": true
@@ -181,7 +181,7 @@
    "url": "https://login.ford.de",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 68,
    "comment": false
@@ -203,7 +203,7 @@
    "url": "https://login.ford.nl",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 207,
    "comment": false
@@ -214,7 +214,7 @@
    "url": "https://login.ford.no",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 102,
    "comment": false
@@ -225,7 +225,7 @@
    "url": "https://login.ford.pl",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 122,
    "comment": false
@@ -236,7 +236,7 @@
    "url": "https://login.lincoln.com/4566605f-43a7-400a-946e-89cc9fdb0bd7/B2C_1A_SignInSignUp_Lincoln_en-US/oauth2/v2.0/authorize?redirect_uri=lincolnapp%3A%2F%2Fuserauthorized&response_type=code&scope=09852200-",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/config_flow.py",
    "line": 607,
    "comment": true
@@ -247,7 +247,7 @@
    "url": "https://login.lincoln.com",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/const.py",
    "line": 58,
    "comment": false
@@ -280,7 +280,7 @@
    "url": "https://www.high-mobility.com/car-api/ford-data-api",
    "source": "custom",
    "package": "marq24/ha-fordpass",
-   "version": "f56f44ecd311",
+   "version": "c52de10bc87a",
    "file": "custom_components/fordpass/fordpass_bridge.py",
    "line": 2059,
    "comment": true

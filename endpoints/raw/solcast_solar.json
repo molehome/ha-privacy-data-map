@@ -1,10 +1,10 @@
 {
  "domain": "solcast_solar",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "BJReplay/ha-solcast-solar": "5a15089952f135051cb51f6afac9f5eac04f52d8"
+   "BJReplay/ha-solcast-solar": "26f58cf03a31d4154dba6cffd0f8d815518e5e3c"
   },
   "libraries": {
    "aiofiles": "25.1.0",
@@ -18,7 +18,7 @@
    "url": "https://api.solcast.com.au",
    "source": "custom",
    "package": "BJReplay/ha-solcast-solar",
-   "version": "5a15089952f1",
+   "version": "26f58cf03a31",
    "file": "custom_components/solcast_solar/const.py",
    "line": 150,
    "comment": false
@@ -40,7 +40,7 @@
    "url": "https://toolkit.solcast.com.au/",
    "source": "custom",
    "package": "BJReplay/ha-solcast-solar",
-   "version": "5a15089952f1",
+   "version": "26f58cf03a31",
    "file": "custom_components/solcast_solar/const.py",
    "line": 99,
    "comment": false

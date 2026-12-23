@@ -108,7 +108,13 @@ How a lookup is tied to an integration, including lookups this data doesn't cove
 - Built-in integrations: reads `homeassistant/components/<domain>` at the pinned Home Assistant release.
 - Custom integrations: shallow clone of the integration's GitHub repository (from the Marketplace data).
 - Libraries: each requirement pinned in the integration's manifest, downloaded from PyPI without installing
-  (PyPI's JSON API, wheel or source archive) and unpacked; nothing is installed or run.
+  (PyPI's JSON API, wheel or source archive) and unpacked, or cloned when the manifest points to GitHub; nothing is
+  installed or run.
+- Redirects: a fixed https link to a file (`/download/`, `.csv`, `.json` and so on, with nothing left to fill in) is asked
+  for its headers, up to five redirects deep, and each new host is recorded with `redirected_from`. The redirect's own
+  address is never kept, because it can hold a signature. It never follows one to a private address or off https. If a link
+  doesn't answer, what it gave last time stands. API addresses are never called.
+- A scan that finds nothing because something couldn't be downloaded leaves the old file alone.
 - Extraction: hostnames in string literals and URLs in Python files, plus JSON and YAML data files shipped with
   the code. Records file, line, package and version.
 - Noise filter: documentation and repository links, standards and schema URLs, `example.*` and test fixtures,

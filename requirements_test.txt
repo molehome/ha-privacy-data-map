@@ -2,6 +2,7 @@ pytest-homeassistant-custom-component==0.13.375
 home-assistant-frontend==20261125.6
 ruff==0.17.8
 jsonschema==4.26.0
+tldextract==5.4.0
 # Pinned to what Home Assistant 2026.10 pins; newer releases break its test harness.
 habluetooth==7.1.2
 bluetooth-auto-recovery==1.6.4

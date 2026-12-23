@@ -105,7 +105,7 @@ Checked in this order, stopping at the first match. Only integrations set up on 
 | 6 | Looked up each time X reloads, or no longer once X was turned off, too often to be chance ([below](#learning-from-reloads)) | Likely X |
 | 6b | Ten or more other homes worked it out and shared it ([SHARING.md](SHARING.md#from-answers-to-every-home)) | Likely X |
 | 7 | First seen within 10 minutes of X being added, updated or reloaded | Possibly X |
-| 8 | A known host of an integration that isn't set up here, such as one that was removed or ignored | Not identified, naming it |
+| 8 | A known host of an integration that isn't set up here, such as one that was removed or ignored | Not set up here, naming it (since 0.2.0b12) |
 | 9 | None of these | Not identified |
 
 - The panel gives the reason in plain words: "Likely Ecovacs: this address appears in its code."
@@ -123,6 +123,8 @@ Checked in this order, stopping at the first match. Only integrations set up on 
   can still be found at step 4 by their full hostname, or be Likely when the hostname data lists that exact host for
   one installed integration.
 - **Better data reaches old rows.** After each start, stored hosts with weak evidence are checked again.
+- **Not set up here** has its own section in the panel, apart from Not identified. A row leaves it after 30 days without a
+  lookup, and comes back if there is one. A new one still alerts, as Not identified does. Health reports count both together.
 - **Privacy Data Map itself** is named for live medal downloads, and is never flagged as "says it's local".
 
 ### Learning from reloads
@@ -252,6 +254,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Added (0.2.0b8) | Misses count, and integrations that reload themselves are left out (step 6) | None named wrongly in simulation |
 | Added (0.2.0b7) | Alerts as an event entity, a count of open alerts and a blueprint | No hostname reaches an entity |
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
+| Added (0.2.0b12) | "Not set up here" apart from Not identified; the scan follows redirects | An address left by a removed integration goes by itself |
 | Later | Reading more than one server | Separate decision |
 
 Only beta versions offer it until step 3e. The check is on the version in `manifest.json`. There is no normal release while

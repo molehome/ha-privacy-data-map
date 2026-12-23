@@ -1,10 +1,10 @@
 {
  "domain": "blitzortung",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "mrk-its/homeassistant-blitzortung": "87083d00478d59e0afbb461b69983640bff671d3"
+   "mrk-its/homeassistant-blitzortung": "ffaa27db8e9e0348d146e5d3d00c159ecc3adfcd"
   },
   "libraries": {
    "paho-mqtt": "2.2.0"
@@ -17,7 +17,7 @@
    "url": null,
    "source": "custom",
    "package": "mrk-its/homeassistant-blitzortung",
-   "version": "87083d00478d",
+   "version": "ffaa27db8e9e",
    "file": "custom_components/blitzortung/__init__.py",
    "line": 423,
    "comment": false
@@ -28,7 +28,7 @@
    "url": "https://map.blitzortung.org/#10/{lat}/{lon}",
    "source": "custom",
    "package": "mrk-its/homeassistant-blitzortung",
-   "version": "87083d00478d",
+   "version": "ffaa27db8e9e",
    "file": "custom_components/blitzortung/const.py",
    "line": 86,
    "comment": false

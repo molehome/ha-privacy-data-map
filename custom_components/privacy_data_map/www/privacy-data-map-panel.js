@@ -489,11 +489,11 @@ class PrivacyDataMapPanel extends HTMLElement {
     const by = (a, b) => a.domain.localeCompare(b.domain);
     const attention = rows.filter((r) => r.alert).sort(by);
     const rest = rows.filter((r) => !r.alert);
-    const unknown = rest.filter((r) => DNS_UNKNOWN.has(r.confidence)).sort(by);
+    const unknown = rest.filter((r) => r.confidence === "not_identified").sort(by);
+    const notSetUp = rest.filter((r) => r.confidence === "not_set_up").sort(by);
     const explained = rest
       .filter((r) => !DNS_UNKNOWN.has(r.confidence))
       .sort((a, b) => DNS_ORDER.indexOf(a.confidence) - DNS_ORDER.indexOf(b.confidence) || by(a, b));
-    const showUnknown = this._open.has("dns-unknown");
     return `${summary ? this._renderDnsSummary(summary, learning) : ""}
     ${
       attention.length
@@ -522,17 +522,25 @@ class PrivacyDataMapPanel extends HTMLElement {
           : `<div class="dns-intro muted">Nothing read yet. The first read starts about a minute after Home Assistant does.</div>`
       }
     </section>
-    ${
-      unknown.length
-        ? `<section class="card flush">
-      <div class="section-head"><h2>Not identified (${unknown.length})</h2>
-        <button data-action="toggle" data-value="dns-unknown" aria-expanded="${showUnknown}">${showUnknown ? "Hide" : "Show"}</button></div>
-      <div class="dns-intro small"><p class="muted">Addresses we couldn't tie to an integration that is set up here. Every home has a few.
-        You don't need to do anything, but a report helps identify them for everyone.</p></div>
-      ${showUnknown ? this._dnsTable(unknown) : ""}
-    </section>`
-        : ""
-    }`;
+    ${this._dnsFold("dns-unknown", "Not identified", unknown,
+      `Addresses we couldn't tie to any integration. Every home has a few.
+        You don't need to do anything, but a report helps identify them for everyone.`)}
+    ${this._dnsFold("dns-not-set-up", "Not set up here", notSetUp,
+      `We know which integration uses these addresses, but you don't have it set up. Usually it's one you removed or ignored,
+        and there is nothing to do. Each leaves this list after 30 days without a lookup.
+        If the last one is recent, something may still be using it, such as an add-on.`)}`;
+  }
+
+  /** A section that starts closed. Nothing at all when it has no rows. */
+  _dnsFold(key, title, rows, intro) {
+    if (!rows.length) return "";
+    const open = this._open.has(key);
+    return `<section class="card flush">
+      <div class="section-head"><h2>${title} (${rows.length})</h2>
+        <button data-action="toggle" data-value="${key}" aria-expanded="${open}">${open ? "Hide" : "Show"}</button></div>
+      <div class="dns-intro small"><p class="muted">${intro}</p></div>
+      ${open ? this._dnsTable(rows) : ""}
+    </section>`;
   }
 
   _renderSharing(s) {
@@ -624,11 +632,12 @@ class PrivacyDataMapPanel extends HTMLElement {
     const c = summary.counts || {};
     const known = (c.matched || 0) + (c.home_assistant || 0);
     const guess = (c.likely || 0) + (c.possibly || 0) + (c.one_of || 0);
-    const none = (c.not_identified || 0) + (c.not_set_up || 0);
+    const none = c.not_identified || 0;
+    const gone = c.not_set_up || 0;
     return `<div class="card banner">
       <div class="banner-text"><strong>Learning has finished</strong>
         <p>In ${learning.days_needed} days Home Assistant looked up ${summary.domains} domains: ${known} matched,
-          ${guess} likely, ${none} not identified.${
+          ${guess} likely, ${none} not identified${gone ? `, ${gone} from integrations that aren't set up here` : ""}.${
             summary.says_local ? ` ${summary.says_local} came from integrations that say they are local.` : ""
           } This is now the baseline, so check the list below for anything that shouldn't be normal.</p></div>
       <button data-action="close-summary">Close</button>
@@ -667,7 +676,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         <td>${
           !r.owners.length
             ? `<span class="muted">Unknown</span>`
-            : `${esc(listOr(r.owners))}${r.confidence === "not_set_up" ? ` <span class="muted">(not set up here)</span>` : ""}`
+            : `${esc(listOr(r.owners))}`
         }</td>
         <td><span class="pill ${DNS_TONES[r.confidence] || "neutral"}">${esc(
           DNS_LABELS[r.confidence] || r.confidence
@@ -871,7 +880,7 @@ const DNS_LABELS = {
   one_of: "One of these",
   likely: "Likely",
   possibly: "Possibly",
-  not_set_up: "Not identified",
+  not_set_up: "Not set up here",
   not_identified: "Not identified",
 };
 

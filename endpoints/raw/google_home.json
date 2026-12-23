@@ -1,10 +1,10 @@
 {
  "domain": "google_home",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "leikoilja/ha-google-home": "029aa56a10dc434cb5cef5e94865d460705b0272"
+   "leikoilja/ha-google-home": "ba50cf8bcc1667f4cb18cf54af1416f526c6e331"
   },
   "libraries": {
    "bluetooth-data-tools": "1.29.24",
@@ -30,7 +30,7 @@
    "url": "https://accounts.google.com/EmbeddedSetup",
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/config_flow.py",
    "line": 82,
    "comment": false
@@ -52,7 +52,7 @@
    "url": "https://contributors.home-assistant.io/core/quality-scale/rules/",
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/quality_scale.yaml",
    "line": 2,
    "comment": false
@@ -63,7 +63,7 @@
    "url": null,
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/config_flow.py",
    "line": 77,
    "comment": false
@@ -74,7 +74,7 @@
    "url": null,
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/config_flow.py",
    "line": 77,
    "comment": false
@@ -85,7 +85,7 @@
    "url": "https://ha-google-home.pages.dev/installation/",
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/config_flow.py",
    "line": 80,
    "comment": false
@@ -96,7 +96,7 @@
    "url": "https://ha-google-home.pages.dev/configuration/#turn-off-polling",
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/const.py",
    "line": 68,
    "comment": false
@@ -107,7 +107,7 @@
    "url": "https://ha-google-home.pages.dev/",
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/manifest.json",
    "line": 21,
    "comment": false
@@ -118,7 +118,7 @@
    "url": "https://ha-google-home.pages.dev/troubleshooting/",
    "source": "custom",
    "package": "leikoilja/ha-google-home",
-   "version": "029aa56a10dc",
+   "version": "ba50cf8bcc16",
    "file": "custom_components/google_home/system_health.py",
    "line": 16,
    "comment": false

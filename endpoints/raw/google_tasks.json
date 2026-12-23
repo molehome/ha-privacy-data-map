@@ -1,6 +1,6 @@
 {
  "domain": "google_tasks",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": "2026.12.3",
   "repos": {},
@@ -21084,6 +21084,18 @@
    "file": "googleapiclient/discovery_cache/documents/sqladmin.v1beta4.json",
    "line": 2469,
    "comment": false
+  },
+  {
+   "host": "groups.oasis-open.org",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "google-api-python-client",
+   "version": "2.71.0",
+   "file": "googleapiclient/discovery_cache/documents/iam.v1.json",
+   "line": 2728,
+   "comment": false,
+   "redirected_from": "https://www.oasis-open.org/committees/download.php/56785/sstc-saml-metadata-errata-2.0-wd-05.pdf"
   },
   {
    "host": "groupsmigration.googleapis.com",

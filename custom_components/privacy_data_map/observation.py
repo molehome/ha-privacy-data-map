@@ -116,6 +116,9 @@ SETTLE = timedelta(minutes=5)
 # Beyond this many names under one domain, keep one line for the rest.
 MAX_HOSTS_PER_GROUP = 25
 MAX_HOSTS = 3000
+# An address of an integration that isn't set up here leaves the list once it has been
+# quiet this long: it was left over from one that has been removed.
+QUIET_DAYS = timedelta(days=30)
 
 CONFIDENCE_OWN = "home_assistant"
 CONFIDENCE_MATCHED = "matched"
@@ -1111,6 +1114,8 @@ class DnsObserver:
         """Everything the DNS lookups tab shows."""
         data = self._data
         rows = self._rows(data) if data and self._matcher else []
+        quiet = _day(dt_util.utcnow() - QUIET_DAYS)
+        rows = [r for r in rows if not _left_over(r, quiet)]
         for row in rows:
             row["report_url"] = _report_url(row)
         return {
@@ -1157,8 +1162,10 @@ class DnsObserver:
     def counts(self) -> dict[str, Any]:
         """Totals for diagnostics: no hostnames."""
         view = self.view()
+        # Every row, those the panel no longer lists included.
+        rows = self._rows(self._data) if self._data and self._matcher else []
         return {
-            "confidence": dict(Counter(r["confidence"] for r in view["rows"])),
+            "confidence": dict(Counter(r["confidence"] for r in rows)),
             "evidence": dict(
                 Counter(
                     r["step"] for r in (self._data or {"hosts": {}})["hosts"].values()
@@ -1197,6 +1204,15 @@ def _alert(row: dict[str, Any]) -> str | None:
     ):
         return ALERT_UNKNOWN
     return None
+
+
+def _left_over(row: dict[str, Any], quiet: str) -> bool:
+    """Known, but not set up here, and not looked up since `quiet`."""
+    return (
+        row["confidence"] == CONFIDENCE_NOT_SET_UP
+        and not row["alert"]
+        and row["last"] < quiet
+    )
 
 
 def _report_url(row: dict[str, Any]) -> str:

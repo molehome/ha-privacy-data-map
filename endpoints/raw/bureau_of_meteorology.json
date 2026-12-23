@@ -1,10 +1,10 @@
 {
  "domain": "bureau_of_meteorology",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "bremor/bureau_of_meteorology": "7f849d2f4a8fc1246ec3df48467c5c3c8dd91d8f"
+   "bremor/bureau_of_meteorology": "4049fc97c7284e39d40262eaf2d3287a1ce6cc7a"
   },
   "libraries": {
    "iso8601": "2.1.0"
@@ -17,7 +17,7 @@
    "url": "https://api.bom.gov.au/apikey/v1",
    "source": "custom",
    "package": "bremor/bureau_of_meteorology",
-   "version": "7f849d2f4a8f",
+   "version": "4049fc97c728",
    "file": "custom_components/bureau_of_meteorology/PyBoM/api_client.py",
    "line": 19,
    "comment": false
@@ -61,7 +61,7 @@
    "url": "https://www.bom.gov.au",
    "source": "custom",
    "package": "bremor/bureau_of_meteorology",
-   "version": "7f849d2f4a8f",
+   "version": "4049fc97c728",
    "file": "custom_components/bureau_of_meteorology/PyBoM/api_client.py",
    "line": 184,
    "comment": false
@@ -72,7 +72,7 @@
    "url": "https://www.bom.gov.au/warning/{slug}/{product_id}",
    "source": "custom",
    "package": "bremor/bureau_of_meteorology",
-   "version": "7f849d2f4a8f",
+   "version": "4049fc97c728",
    "file": "custom_components/bureau_of_meteorology/PyBoM/warning_mapper.py",
    "line": 172,
    "comment": false

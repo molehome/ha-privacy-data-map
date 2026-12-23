@@ -1,10 +1,10 @@
 {
  "domain": "helios_forecast",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "ReikanYsora/Helios-Forecast": "76d305ebfced57fe254a6f1553404337d8e2fff1"
+   "ReikanYsora/Helios-Forecast": "0e4131389463318a7559299096de48e168f7ec67"
   },
   "libraries": {}
  },
@@ -15,7 +15,7 @@
    "url": "https://api.open-meteo.com/v1/forecast",
    "source": "custom",
    "package": "ReikanYsora/Helios-Forecast",
-   "version": "76d305ebfced",
+   "version": "0e4131389463",
    "file": "custom_components/helios_forecast/openmeteo.py",
    "line": 41,
    "comment": false
@@ -26,7 +26,7 @@
    "url": "https://helios-ha.org/bench/v1/emissions",
    "source": "custom",
    "package": "ReikanYsora/Helios-Forecast",
-   "version": "76d305ebfced",
+   "version": "0e4131389463",
    "file": "custom_components/helios_forecast/benchmark.py",
    "line": 42,
    "comment": false

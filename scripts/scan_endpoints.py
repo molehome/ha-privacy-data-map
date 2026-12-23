@@ -1,6 +1,6 @@
 """Scan integration code and libraries for the hosts they contact (DNS endpoints).
 
-Data collection for the future DNS feature; see docs/DNS-ENDPOINTS.md. Writes
+Data collection for DNS lookups; see docs/DNS-ENDPOINTS.md. Writes
 endpoints/raw/<domain>.json for every knowledge-base entry. Nothing here is shipped.
 
     python scripts/scan_endpoints.py [--core-version 2026.12.3] [--only spotify,hive] [--changed-only]
@@ -8,6 +8,9 @@ endpoints/raw/<domain>.json for every knowledge-base entry. Nothing here is ship
 Built-in integrations are read from the Home Assistant release, custom integrations
 from their GitHub repositories (endpoints/repos.yaml), and each library pinned in the
 manifest is downloaded from PyPI and unpacked, never installed.
+
+Fixed links to files are then requested, to see where they redirect: that address is in
+nobody's code. Only headers are asked for, and nothing is downloaded.
 """
 
 from __future__ import annotations
@@ -21,6 +24,8 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
+import urllib.error
+from urllib.parse import urljoin, urlsplit
 import urllib.request
 import zipfile
 
@@ -204,6 +209,15 @@ URL_RE = re.compile(
 )
 QUOTED_RE = re.compile(r"""['"]([A-Za-z0-9{}_\-]+(?:\.[A-Za-z0-9{}_\-]+)+)['"]""")
 PLACEHOLDER_RE = re.compile(r"\{[^}]*\}|%s|\$\{[^}]*\}")
+# A link to a file, rather than an API call: safe to ask about, and the kind that is
+# often handed on to storage somewhere else.
+FILE_RE = re.compile(
+    r"/download(/|$)|\.(csv|json|xml|zip|gz|txt|ics|geojson|xlsx?|bin|ota|pdf|png|jpe?g)$",
+    re.IGNORECASE,
+)
+MAX_REDIRECTS = 5
+# Our own bundled data names every other integration's hosts.
+OWN_DATA = {"privacy_data_map": {"kb.json", "endpoints.json"}}
 
 
 def fetch(url: str, timeout: int = 60) -> bytes:
@@ -323,6 +337,27 @@ def library_tree(name: str, version: str | None) -> tuple[Path, str] | None:
     return path, version
 
 
+GIT_RE = re.compile(
+    r"git\+https://github\.com/([\w.\-]+/[\w.\-]+?)(?:\.git)?(?:@([\w.\-/]+))?(?:#.*)?$"
+)
+
+
+def git_library(req: str) -> tuple[str, Path, str] | None:
+    """A library a manifest takes straight from GitHub: name, code and version."""
+    m = GIT_RE.search(req.strip())
+    if not m:
+        return None
+    full_name, ref = m.groups()
+    path = CACHE / "git" / f"{full_name}@{ref or 'HEAD'}".replace("/", "__")
+    if not path.exists():
+        branch = ["--branch", ref] if ref else []
+        url = f"https://github.com/{full_name}.git"
+        command = ["git", "clone", "-q", "--depth", "1", *branch, "--", url, str(path)]
+        if subprocess.run(command, check=False, capture_output=True).returncode:
+            return None
+    return full_name.split("/")[1], path, ref or "HEAD"
+
+
 def is_noise(host: str, domain: str = "") -> bool:
     h = host.lower().strip(".")
     if h in NOISE_EXEMPT.get(domain, set()):
@@ -347,10 +382,91 @@ def is_noise(host: str, domain: str = "") -> bool:
     return reg in NOISE_DOMAINS or ext.domain in ("example", "localhost")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def ask(url: str) -> str | None:
+    """Where a link redirects to, or None if it doesn't. Asks for headers only."""
+    req = urllib.request.Request(
+        url, method="HEAD", headers={"user-agent": "privacydatamap-endpoints"}
+    )
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=20):
+            return None
+    except urllib.error.HTTPError as err:
+        if err.code in (301, 302, 303, 307, 308):
+            return err.headers.get("Location")
+        if err.code in (404, 405, 410, 501):
+            return None
+        raise
+
+
+def is_file_link(url: str) -> bool:
+    """A fixed https link to a file, with nothing left for code to fill in."""
+    parts = urlsplit(url)
+    return (
+        parts.scheme == "https"
+        and not PLACEHOLDER_RE.search(url)
+        and not set("{}%$\\") & set(parts.netloc + parts.path)
+        and bool(FILE_RE.search(parts.path))
+    )
+
+
+def redirect_hosts(url: str, domain: str = "") -> list[str]:
+    """Every other host a link passes through."""
+    hosts: list[str] = []
+    seen = {(urlsplit(url).hostname or "").lower()}
+    for _ in range(MAX_REDIRECTS):
+        try:
+            target = ask(url)
+        except OSError:
+            # Storage often refuses a request for headers only. It has been found by then.
+            if not hosts:
+                raise
+            break
+        if not target:
+            break
+        url = urljoin(url, target)
+        host = (urlsplit(url).hostname or "").lower()
+        # Never follow a redirect to a private address, or off https.
+        if urlsplit(url).scheme != "https" or is_noise(host, domain):
+            break
+        if host not in seen:
+            seen.add(host)
+            hosts.append(host)
+    return hosts
+
+
+def follow_links(hits: list[dict], old: list[dict], domain: str) -> list[dict]:
+    """Hits for the hosts that file links redirect to.
+
+    The redirect's own address is never kept: it can hold a signature. When a link can't
+    be asked, what it gave last time stands.
+    """
+    out = []
+    links: dict[str, dict] = {}
+    for hit in hits:
+        if hit["url"] and not hit["comment"] and is_file_link(hit["url"]):
+            links.setdefault(hit["url"], hit)
+    for url, hit in sorted(links.items()):
+        try:
+            hosts = redirect_hosts(url, domain)
+        except (OSError, ValueError):
+            hosts = [h["host"] for h in old if h.get("redirected_from") == url]
+        out += [
+            {**hit, "host": host, "url": None, "redirected_from": url} for host in hosts
+        ]
+    return out
+
+
 def scan_tree(base: Path, rel_root: Path, source: dict, domain: str = "") -> list[dict]:  # noqa: PLR0912
     hits = []
     for f in sorted(base.rglob("*")):
         if not f.is_file() or f.suffix not in EXTS or f.stat().st_size > MAX_FILE:
+            continue
+        if f.name in OWN_DATA.get(domain, ()):
             continue
         if SKIP_DIRS & {p.lower() for p in f.relative_to(base).parts[:-1]}:
             continue
@@ -424,7 +540,13 @@ def manifest_requirements(integration_dir: Path) -> list[str]:
         return []
 
 
-def scan_domain(domain: str, components: Path, core_version: str, repos: dict) -> dict:
+def scan_domain(  # noqa: PLR0912
+    domain: str,
+    components: Path,
+    core_version: str,
+    repos: dict,
+    old: list[dict] | None = None,
+) -> dict:
     result = {
         "domain": domain,
         "scanned": datetime.now(UTC).date().isoformat(),
@@ -468,6 +590,20 @@ def scan_domain(domain: str, components: Path, core_version: str, repos: dict) -
     for integration_dir, rel_root, source in list(dirs):
         result["hits"] += scan_tree(integration_dir, rel_root, source, domain)
         for req in manifest_requirements(integration_dir):
+            if "git+" in req:
+                if not (git := git_library(req)):
+                    result["errors"].append(f"library {req}: not downloadable")
+                    continue
+                name, lib_path, lib_version = git
+                if name.lower() in seen_libs:
+                    continue
+                seen_libs.add(name.lower())
+                result["stamps"]["libraries"][name] = lib_version
+                lib_source = {"source": "library", "package": name}
+                result["hits"] += scan_tree(
+                    lib_path, lib_path, lib_source | {"version": lib_version}, domain
+                )
+                continue
             parsed = parse_requirement(req)
             if not parsed or parsed[0].lower() in seen_libs:
                 continue
@@ -484,6 +620,7 @@ def scan_domain(domain: str, components: Path, core_version: str, repos: dict) -
                 {"source": "library", "package": parsed[0], "version": lib_version},
                 domain,
             )
+    result["hits"] += follow_links(result["hits"], old or [], domain)
     # One hit per host and file, to keep files readable. A use in code beats a mention
     # in a comment or docstring, then the first line wins.
     best: dict[tuple, dict] = {}
@@ -526,7 +663,12 @@ def main() -> int:
                 and old.get("core") == args.core_version
             ):
                 continue
-        result = scan_domain(domain, components, args.core_version, repos)
+        before = json.loads(out.read_text())["hits"] if out.exists() else []
+        result = scan_domain(domain, components, args.core_version, repos, before)
+        if before and not result["hits"] and result["errors"]:
+            # A repository that moved or didn't answer says nothing about its hosts.
+            print(f"[{i}/{len(domains)}] {domain}: kept as it was, {result['errors']}")
+            continue
         out.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
         hosts = {h["host"] for h in result["hits"]}
         print(

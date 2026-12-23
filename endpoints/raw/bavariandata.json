@@ -1,10 +1,10 @@
 {
  "domain": "bavariandata",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "JustChr/BavarianData": "831b2b506a2832e21866b234ebffbb51bf557f97"
+   "JustChr/BavarianData": "a487a54af6bc59d352bedfb2cbaf9844cefbfb4f"
   },
   "libraries": {
    "paho-mqtt": "2.2.0"
@@ -17,7 +17,7 @@
    "url": "https://api-cardata.bmwgroup.com",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/const.py",
    "line": 7,
    "comment": false
@@ -28,7 +28,7 @@
    "url": "https://api.iternio.com/1/tlm/send",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/abrp.py",
    "line": 54,
    "comment": false
@@ -39,7 +39,7 @@
    "url": "https://api.open-meteo.com/v1/forecast",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/route_weather.py",
    "line": 42,
    "comment": false
@@ -50,7 +50,7 @@
    "url": "https://api.spritmonitor.de/v1/",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/spritmonitor.py",
    "line": 66,
    "comment": false
@@ -61,7 +61,7 @@
    "url": "https://bmw-cardata.bmwgroup.com/customer/public/api-documentation/Id-Technical-registration_Step-1",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/config_flow.py",
    "line": 60,
    "comment": false
@@ -72,7 +72,7 @@
    "url": null,
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/onboarding.py",
    "line": 128,
    "comment": true
@@ -83,9 +83,9 @@
    "url": "https://configure.bmw.de",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/configurator.py",
-   "line": 94,
+   "line": 101,
    "comment": false
   },
   {
@@ -94,9 +94,9 @@
    "url": "https://configure.mini.de",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/configurator.py",
-   "line": 95,
+   "line": 102,
    "comment": false
   },
   {
@@ -105,7 +105,7 @@
    "url": "https://customer.bmwgroup.com/gcdm/oauth/device/code",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/const.py",
    "line": 5,
    "comment": false
@@ -116,7 +116,7 @@
    "url": null,
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/const.py",
    "line": 9,
    "comment": false
@@ -127,7 +127,7 @@
    "url": "https://historical-forecast-api.open-meteo.com/v1/forecast",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/route_weather.py",
    "line": 43,
    "comment": false
@@ -138,7 +138,7 @@
    "url": "https://nominatim.openstreetmap.org/reverse",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/history/geocoding.py",
    "line": 35,
    "comment": false
@@ -160,7 +160,7 @@
    "url": "https://www.bmw.at``",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/flow_activator.py",
    "line": 222,
    "comment": true
@@ -171,7 +171,7 @@
    "url": "https://www.bmw.at",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/services.yaml",
    "line": 432,
    "comment": false
@@ -182,7 +182,7 @@
    "url": "https://www.bmw.at``,",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/stream_activation.py",
    "line": 5,
    "comment": true
@@ -193,7 +193,7 @@
    "url": "https://www.bmw.co.uk/en-gb/mybmw/vehicle-overview",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/config_flow.py",
    "line": 61,
    "comment": false
@@ -204,7 +204,7 @@
    "url": "https://www.bmw.de/de-de/mybmw/vehicle-overview",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/config_flow.py",
    "line": 62,
    "comment": false
@@ -215,7 +215,7 @@
    "url": "https://www.bmw.de``",
    "source": "custom",
    "package": "JustChr/BavarianData",
-   "version": "831b2b506a28",
+   "version": "a487a54af6bc",
    "file": "custom_components/bavariandata/stream_activation.py",
    "line": 5,
    "comment": true

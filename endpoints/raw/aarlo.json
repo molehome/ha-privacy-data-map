@@ -1,14 +1,14 @@
 {
  "domain": "aarlo",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "twrecked/hass-aarlo": "171aaa1a51761edfa61ce95830a4d279d0ddd10d"
+   "twrecked/hass-aarlo": "72770a3b8ffc23b3864d6af59288fa92278ab545"
   },
   "libraries": {
    "unidecode": "1.4.0",
-   "pyaarlo": "0.9.0b10"
+   "pyaarlo": "v0.9.0-beta.11"
   }
  },
  "hits": [
@@ -18,10 +18,21 @@
    "url": "https://aarlo-dot-twrecked-tools.nn.r.appspot.com",
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/constant.py",
-   "line": 85,
+   "line": 91,
    "comment": false
+  },
+  {
+   "host": "flask.pocoo.org",
+   "template": false,
+   "url": "http://flask.pocoo.org/docs/1.0/quickstart/#static-files.",
+   "source": "library",
+   "package": "pyaarlo",
+   "version": "v0.9.0-beta.11",
+   "file": "pyaarlo-log-encrypter/main.py",
+   "line": 426,
+   "comment": true
   },
   {
    "host": "imap.gmail.com",
@@ -29,9 +40,9 @@
    "url": null,
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/cli/main_cmd.py",
-   "line": 356,
+   "line": 359,
    "comment": false
   },
   {
@@ -40,7 +51,7 @@
    "url": null,
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/constant.py",
    "line": 5,
    "comment": false
@@ -51,9 +62,9 @@
    "url": "https://my.arlo.com`.",
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/__init__.py",
-   "line": 151,
+   "line": 122,
    "comment": true
   },
   {
@@ -62,7 +73,7 @@
    "url": "https://my.arlo.com",
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/constant.py",
    "line": 3,
    "comment": false
@@ -73,7 +84,7 @@
    "url": "https://my.arlo.com",
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/ratls.py",
    "line": 146,
    "comment": false
@@ -84,7 +95,7 @@
    "url": "https://myapi.arlo.com",
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/constant.py",
    "line": 1,
    "comment": false
@@ -95,9 +106,9 @@
    "url": "https://ocapi-app.arlo.com",
    "source": "library",
    "package": "pyaarlo",
-   "version": "0.9.0b10",
+   "version": "v0.9.0-beta.11",
    "file": "pyaarlo/constant.py",
-   "line": 44,
+   "line": 50,
    "comment": false
   },
   {
@@ -106,9 +117,9 @@
    "url": null,
    "source": "custom",
    "package": "twrecked/hass-aarlo",
-   "version": "171aaa1a5176",
+   "version": "72770a3b8ffc",
    "file": "custom_components/aarlo/const.py",
-   "line": 100,
+   "line": 101,
    "comment": false
   }
  ],

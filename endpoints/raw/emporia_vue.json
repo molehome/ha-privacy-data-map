@@ -1,6 +1,6 @@
 {
  "domain": "emporia_vue",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
@@ -8,7 +8,7 @@
   },
   "libraries": {
    "pyemvue": "0.19.3",
-   "boto3": "1.45.5"
+   "boto3": "1.45.7"
   }
  },
  "hits": [
@@ -73,7 +73,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/__init__.py",
    "line": 7,
    "comment": true
@@ -84,7 +84,7 @@
    "url": "https://aws.amazon.com/blogs/developer/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/compat.py",
    "line": 71,
    "comment": false
@@ -95,7 +95,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/crt.py",
    "line": 7,
    "comment": true
@@ -106,7 +106,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/dynamodb/__init__.py",
    "line": 7,
    "comment": true
@@ -117,7 +117,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/dynamodb/conditions.py",
    "line": 7,
    "comment": true
@@ -128,7 +128,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/dynamodb/table.py",
    "line": 7,
    "comment": true
@@ -139,7 +139,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/dynamodb/transform.py",
    "line": 7,
    "comment": true
@@ -150,7 +150,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/dynamodb/types.py",
    "line": 7,
    "comment": true
@@ -161,7 +161,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/ec2/__init__.py",
    "line": 7,
    "comment": true
@@ -172,7 +172,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/ec2/createtags.py",
    "line": 7,
    "comment": true
@@ -183,7 +183,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/ec2/deletetags.py",
    "line": 7,
    "comment": true
@@ -194,7 +194,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/exceptions.py",
    "line": 7,
    "comment": true
@@ -205,7 +205,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/action.py",
    "line": 7,
    "comment": true
@@ -216,7 +216,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/base.py",
    "line": 7,
    "comment": true
@@ -227,7 +227,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/collection.py",
    "line": 7,
    "comment": true
@@ -238,7 +238,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/factory.py",
    "line": 7,
    "comment": true
@@ -249,7 +249,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/model.py",
    "line": 7,
    "comment": true
@@ -260,7 +260,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/params.py",
    "line": 7,
    "comment": true
@@ -271,7 +271,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/resources/response.py",
    "line": 7,
    "comment": true
@@ -282,7 +282,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/s3/__init__.py",
    "line": 7,
    "comment": true
@@ -293,7 +293,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/s3/constants.py",
    "line": 7,
    "comment": true
@@ -304,7 +304,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/s3/inject.py",
    "line": 7,
    "comment": true
@@ -315,7 +315,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/s3/transfer.py",
    "line": 7,
    "comment": true
@@ -326,7 +326,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/session.py",
    "line": 7,
    "comment": true
@@ -337,7 +337,7 @@
    "url": "https://aws.amazon.com/apache2.0/",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/utils.py",
    "line": 7,
    "comment": true
@@ -381,7 +381,7 @@
    "url": "https://docs.aws.amazon.com/botocore/latest/reference/config.html",
    "source": "library",
    "package": "boto3",
-   "version": "1.45.5",
+   "version": "1.45.7",
    "file": "boto3/session.py",
    "line": 310,
    "comment": true

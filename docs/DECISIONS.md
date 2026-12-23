@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Known addresses of an integration that isn't set up get their own section, "Not set up here", and leave it after 30 quiet days. *Replaces counting them as Not identified* | They are identified. Mixed in with real unknowns, they looked like work to do |
+| 2026-12-23 | The endpoint scan asks fixed file links where they redirect, headers only | National Grid's download is handed to storage that no code names, so it stayed unexplained |
 | 2026-12-23 | The site's database is restricted to the EU (new D1 database with jurisdiction `eu`, data copied across) | It happened to be in London with nothing holding it there. A privacy project should be able to say where its data is stored |
 | 2026-12-23 | No normal release while a beta is in play. *Replaces releasing a new beta after each normal one* | Maintainer's decision. Nobody on a beta can be offered an older feature set |
 | 2026-12-23 | Automatic releases raise only the last version number, every two weeks, for data only, and never during a beta. The maintainer sets the first two | Maintainer's decision. 0.2.0 is his, due in the first week of January; 0.2.1 is the first automatic one |

@@ -1367,6 +1367,7 @@
 },
 "myenergi": {
 "hosts": {
+"app-api.s18.myenergi.net": "vendor",
 "director.myenergi.net": "vendor",
 "myaccount.myenergi.com": "vendor"
 },
@@ -1722,6 +1723,7 @@
 "all.api.radio-browser.info": "vendor",
 "alphafm.com.br": "selectable",
 "amazingradio.com": "selectable",
+"antenazagreb.hr": "selectable",
 "antennanetwork.net": "selectable",
 "arazfm.az": "selectable",
 "asanradio.az": "selectable",
@@ -3260,6 +3262,7 @@
 "moje-odpady.pl": "selectable",
 "molndal.se": "selectable",
 "montecospa.it": "selectable",
+"montreal-prod.storage.googleapis.com": "selectable",
 "montreal.ca": "selectable",
 "montri.fr": "selectable",
 "moos.muellmann-app.de": "selectable",
@@ -4482,6 +4485,7 @@
 "www.merri-bek.vic.gov.au": "selectable",
 "www.merton.gov.uk": "selectable",
 "www.mesinfosdechets.cud.fr": "selectable",
+"www.mesto-rudna.cz": "selectable",
 "www.mettersdorf.com": "selectable",
 "www.mheg.de": "selectable",
 "www.micheldorf.at": "selectable",

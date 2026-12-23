@@ -1,16 +1,16 @@
 {
  "domain": "petkit",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
    "RobertD502/home-assistant-petkit": "43b0bb6e46ee5471bc20f562bee863d92bb1b978",
-   "Jezza34000/homeassistant_petkit": "8561b11dd82f0d1633475e2d26dfe74a188ec5ad"
+   "Jezza34000/homeassistant_petkit": "0390052a77b4844805a84b664fd5f90f3a56b06c"
   },
   "libraries": {
    "petkitaio": "0.1.12",
    "tzlocal": "5.1",
-   "pypetkitapi": "1.31.2",
+   "pypetkitapi": "1.31.3",
    "aiofiles": "25.1.0",
    "paho-mqtt": "2.2.0",
    "websockets": "17.4",
@@ -24,7 +24,7 @@
    "url": "wss://{edge_ip_dashed}.edge.agora.io:{gateway.port}",
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_websocket.py",
    "line": 160,
    "comment": false
@@ -35,7 +35,7 @@
    "url": "https://api-ru.petkit.cn/latest/",
    "source": "library",
    "package": "pypetkitapi",
-   "version": "1.31.2",
+   "version": "1.31.3",
    "file": "pypetkitapi/const.py",
    "line": 95,
    "comment": false
@@ -46,7 +46,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_rtm.py",
    "line": 22,
    "comment": false
@@ -57,7 +57,7 @@
    "url": "https://api.eu-pet.com/latest/",
    "source": "library",
    "package": "pypetkitapi",
-   "version": "1.31.2",
+   "version": "1.31.3",
    "file": "pypetkitapi/const.py",
    "line": 92,
    "comment": false
@@ -79,7 +79,7 @@
    "url": "https://api.petkit.cn/6/",
    "source": "library",
    "package": "pypetkitapi",
-   "version": "1.31.2",
+   "version": "1.31.3",
    "file": "pypetkitapi/const.py",
    "line": 84,
    "comment": false
@@ -101,7 +101,7 @@
    "url": "https://api.petkt.com/latest/",
    "source": "library",
    "package": "pypetkitapi",
-   "version": "1.31.2",
+   "version": "1.31.3",
    "file": "pypetkitapi/const.py",
    "line": 93,
    "comment": false
@@ -123,7 +123,7 @@
    "url": "https://api.petktasia.com/latest/",
    "source": "library",
    "package": "pypetkitapi",
-   "version": "1.31.2",
+   "version": "1.31.3",
    "file": "pypetkitapi/const.py",
    "line": 94,
    "comment": false
@@ -134,7 +134,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_rtm.py",
    "line": 23,
    "comment": false
@@ -156,7 +156,7 @@
    "url": "https://passport.petkt.com/",
    "source": "library",
    "package": "pypetkitapi",
-   "version": "1.31.2",
+   "version": "1.31.3",
    "file": "pypetkitapi/const.py",
    "line": 83,
    "comment": false
@@ -178,7 +178,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_api.py",
    "line": 282,
    "comment": false
@@ -189,7 +189,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_api.py",
    "line": 283,
    "comment": false
@@ -200,7 +200,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_api.py",
    "line": 284,
    "comment": false
@@ -211,7 +211,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_api.py",
    "line": 285,
    "comment": false
@@ -222,7 +222,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_api.py",
    "line": 288,
    "comment": false
@@ -233,7 +233,7 @@
    "url": null,
    "source": "custom",
    "package": "Jezza34000/homeassistant_petkit",
-   "version": "8561b11dd82f",
+   "version": "0390052a77b4",
    "file": "custom_components/petkit/agora_api.py",
    "line": 289,
    "comment": false

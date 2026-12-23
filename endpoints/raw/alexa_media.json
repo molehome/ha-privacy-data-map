@@ -1,10 +1,10 @@
 {
  "domain": "alexa_media",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "alandtse/alexa_media_player": "26c5dc862ca1740b65de1e8b882f593d6605cfc9"
+   "alandtse/alexa_media_player": "fcffcdf29f6e542672b9a74fad9c90b3976a4071"
   },
   "libraries": {
    "alexapy": "1.40.2",
@@ -74,7 +74,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 311,
    "comment": false
@@ -118,7 +118,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 318,
    "comment": false
@@ -151,7 +151,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 315,
    "comment": false
@@ -184,9 +184,9 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/config_flow.py",
-   "line": 120,
+   "line": 121,
    "comment": false
   },
   {
@@ -195,7 +195,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 320,
    "comment": false
@@ -261,7 +261,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 309,
    "comment": false
@@ -294,7 +294,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 310,
    "comment": false
@@ -338,7 +338,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 319,
    "comment": false
@@ -349,7 +349,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/todo.py",
    "line": 126,
    "comment": false
@@ -393,7 +393,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 312,
    "comment": false
@@ -426,7 +426,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 313,
    "comment": false
@@ -459,7 +459,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 314,
    "comment": false
@@ -492,7 +492,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 316,
    "comment": false
@@ -525,7 +525,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/const.py",
    "line": 317,
    "comment": false
@@ -558,7 +558,7 @@
    "url": null,
    "source": "custom",
    "package": "alandtse/alexa_media_player",
-   "version": "26c5dc862ca1",
+   "version": "fcffcdf29f6e",
    "file": "custom_components/alexa_media/todo.py",
    "line": 126,
    "comment": false

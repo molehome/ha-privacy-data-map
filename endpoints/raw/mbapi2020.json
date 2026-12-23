@@ -1,10 +1,10 @@
 {
  "domain": "mbapi2020",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "ReneNulschDE/mbapi2020": "8387920dcda43485dba8d0d075c9d37f676d7835"
+   "ReneNulschDE/mbapi2020": "f3c29c39a75069178de169b2d879678544dfcb7d"
   },
   "libraries": {
    "protobuf": "7.37.1"
@@ -17,7 +17,7 @@
    "url": "https://bff.amap-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 173,
    "comment": false
@@ -28,7 +28,7 @@
    "url": "https://bff.cn-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 172,
    "comment": false
@@ -39,7 +39,7 @@
    "url": "https://bff.emea-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 171,
    "comment": false
@@ -50,7 +50,7 @@
    "url": "https://c.dun.163.com/api/v2/getconf?...&id=",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 138,
    "comment": true
@@ -61,7 +61,7 @@
    "url": "https://ciam-1.mercedes-benz.com.cn",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 166,
    "comment": false
@@ -501,7 +501,7 @@
    "url": "https://id.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 165,
    "comment": false
@@ -512,7 +512,7 @@
    "url": "https://itunes.apple.com/lookup?{urlencode(params",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/app_version.py",
    "line": 245,
    "comment": false
@@ -523,7 +523,7 @@
    "url": "https://link.{env}-prod.mobilesdk.mercedes-benz.com/device-login?userCode={base64_code}&deviceType=watch",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/helper.py",
    "line": 126,
    "comment": false
@@ -556,7 +556,7 @@
    "url": "https://psag.query.api.dvb.corpinter.net",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 167,
    "comment": false
@@ -567,7 +567,7 @@
    "url": "https://psag.query.api.dvb.corpinter.net.cn",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 168,
    "comment": false
@@ -578,7 +578,7 @@
    "url": "https://rcp-rs.query.api.dvb.corpinter.net",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 169,
    "comment": false
@@ -589,7 +589,7 @@
    "url": "https://rcp-rs.query.api.dvb.corpinter.net.cn",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 170,
    "comment": false
@@ -600,7 +600,7 @@
    "url": "wss://websocket.amap-prod.mobilesdk.mercedes-benz.com/v2/ws",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 177,
    "comment": false
@@ -611,7 +611,7 @@
    "url": "wss://websocket.cn-prod.mobilesdk.mercedes-benz.com/v2/ws",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 179,
    "comment": false
@@ -622,7 +622,7 @@
    "url": "wss://websocket.emea-prod.mobilesdk.mercedes-benz.com/v2/ws",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 176,
    "comment": false
@@ -633,7 +633,7 @@
    "url": "https://widget.{env}-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/helper.py",
    "line": 110,
    "comment": false
@@ -644,7 +644,7 @@
    "url": "https://widget.amap-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 189,
    "comment": false
@@ -655,7 +655,7 @@
    "url": "https://widget.cn-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 191,
    "comment": false
@@ -666,7 +666,7 @@
    "url": "https://widget.emea-prod.mobilesdk.mercedes-benz.com",
    "source": "custom",
    "package": "ReneNulschDE/mbapi2020",
-   "version": "8387920dcda4",
+   "version": "f3c29c39a750",
    "file": "custom_components/mbapi2020/const.py",
    "line": 188,
    "comment": false

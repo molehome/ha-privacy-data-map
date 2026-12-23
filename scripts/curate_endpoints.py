@@ -290,7 +290,10 @@ def summarise_sources(hits: list[dict]) -> list[str]:
             "custom": "integration",
             "library": "library",
         }[h["source"]]
-        out.append(f"{where} {h['package']} {h['version']}, {h['file']}:{h['line']}")
+        seen = f"{where} {h['package']} {h['version']}, {h['file']}:{h['line']}"
+        if link := h.get("redirected_from"):
+            seen += f" (redirected from {link.split('/')[2]})"
+        out.append(seen)
     return out
 
 

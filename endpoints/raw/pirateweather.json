@@ -1,10 +1,10 @@
 {
  "domain": "pirateweather",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "Pirate-Weather/pirate-weather-ha": "0ad4278086b39e8de28bd3b9842847e39e7b9f6e"
+   "Pirate-Weather/pirate-weather-ha": "d991405fede734d2e06268540432f6fa2a82c439"
   },
   "libraries": {}
  },
@@ -15,7 +15,7 @@
    "url": "https://api.pirateweather.net",
    "source": "custom",
    "package": "Pirate-Weather/pirate-weather-ha",
-   "version": "0ad4278086b3",
+   "version": "d991405fede7",
    "file": "custom_components/pirateweather/const.py",
    "line": 35,
    "comment": false
@@ -26,7 +26,7 @@
    "url": "https://pirate-weather.apiable.io/",
    "source": "custom",
    "package": "Pirate-Weather/pirate-weather-ha",
-   "version": "0ad4278086b3",
+   "version": "d991405fede7",
    "file": "custom_components/pirateweather/config_flow.py",
    "line": 307,
    "comment": false

@@ -5,6 +5,14 @@ checked: '2026-12-23'
 coverage: code
 vendor_domains: []
 hosts:
+- host: 83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com
+  match: exact
+  kind: vendor
+  region: EU
+  reason: decided by hand
+  sources:
+  - integration JRascagneres/HA-NationalGrid 3c6f94e01a62, custom_components/national_grid/coordinators/national_grid.py:682
+    (redirected from api.neso.energy)
 - host: api.carbonintensity.org.uk
   match: exact
   kind: vendor
@@ -26,10 +34,3 @@ hosts:
   reason: under the vendor's own domain
   sources:
   - integration JRascagneres/HA-NationalGrid 3c6f94e01a62, custom_components/national_grid/coordinators/national_grid.py:481
-- host: 83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com
-  match: exact
-  kind: vendor
-  region: EU
-  reason: added by hand
-  sources:
-  - File storage behind NESO's data portal; api.neso.energy redirects the demand data download there

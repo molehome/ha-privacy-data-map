@@ -1,13 +1,13 @@
 {
  "domain": "kia_uvo",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "Hyundai-Kia-Connect/kia_uvo": "8610515b980116a452c8f6debcfab63b8802fd58"
+   "Hyundai-Kia-Connect/kia_uvo": "b826b40e4e24ab9c791e97b88b7b190d7bcd18c0"
   },
   "libraries": {
-   "hyundai_kia_connect_api": "5.6.0"
+   "hyundai_kia_connect_api": "5.7.0"
   }
  },
  "hits": [
@@ -17,9 +17,9 @@
    "url": "https://accounts-eu.genesis.com/realms/eugenesisidm/ga-api/redirect2",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 151,
+   "line": 136,
    "comment": false
   },
   {
@@ -28,7 +28,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiUSA.py",
    "line": 220,
    "comment": false
@@ -39,7 +39,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiBlueLinkApiUSA.py",
    "line": 305,
    "comment": false
@@ -50,7 +50,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiBlueLinkApiBR.py",
    "line": 86,
    "comment": false
@@ -61,7 +61,7 @@
    "url": "https://cci-api-eu.genesis.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/GenesisCciApiEU.py",
    "line": 30,
    "comment": false
@@ -72,9 +72,9 @@
    "url": "https://cci-api-eu.genesis.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 173,
+   "line": 158,
    "comment": false
   },
   {
@@ -83,7 +83,7 @@
    "url": "https://cci-api-eu.hyundai.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiCciApiEU.py",
    "line": 47,
    "comment": false
@@ -94,9 +94,9 @@
    "url": "https://cci-api-eu.hyundai.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 161,
+   "line": 146,
    "comment": false
   },
   {
@@ -105,7 +105,7 @@
    "url": "https://cci-api-eu.kia.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaCciApiEU.py",
    "line": 120,
    "comment": false
@@ -116,9 +116,9 @@
    "url": "https://cci-api-eu.kia.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 167,
+   "line": 152,
    "comment": false
   },
   {
@@ -127,7 +127,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/GenesisCciApiEU.py",
    "line": 28,
    "comment": false
@@ -138,9 +138,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 174,
+   "line": 159,
    "comment": false
   },
   {
@@ -149,7 +149,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiCciApiEU.py",
    "line": 48,
    "comment": false
@@ -160,9 +160,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 162,
+   "line": 147,
    "comment": false
   },
   {
@@ -171,7 +171,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaCciApiEU.py",
    "line": 121,
    "comment": false
@@ -182,9 +182,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 168,
+   "line": 153,
    "comment": false
   },
   {
@@ -193,9 +193,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCA.py",
-   "line": 407,
+   "line": 408,
    "comment": false
   },
   {
@@ -204,7 +204,7 @@
    "url": "https://gspa-ccs-eu.genesis.com/",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/GenesisCciApiEU.py",
    "line": 31,
    "comment": false
@@ -215,7 +215,7 @@
    "url": "https://gspa-ccs-eu.hyundai.com/",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiCciApiEU.py",
    "line": 49,
    "comment": false
@@ -226,7 +226,7 @@
    "url": "https://gspa-ccs-eu.kia.com/",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaCciApiEU.py",
    "line": 122,
    "comment": false
@@ -237,7 +237,7 @@
    "url": "https://idpconnect-eu.genesis.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/GenesisCciApiEU.py",
    "line": 32,
    "comment": false
@@ -248,9 +248,9 @@
    "url": "https://idpconnect-eu.genesis.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 133,
+   "line": 111,
    "comment": false
   },
   {
@@ -259,7 +259,7 @@
    "url": "https://idpconnect-eu.hyundai.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiCciApiEU.py",
    "line": 52,
    "comment": false
@@ -270,9 +270,9 @@
    "url": "https://idpconnect-eu.hyundai.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 123,
+   "line": 109,
    "comment": false
   },
   {
@@ -281,7 +281,7 @@
    "url": "https://idpconnect-eu.kia.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaCciApiEU.py",
    "line": 123,
    "comment": false
@@ -292,9 +292,9 @@
    "url": "https://idpconnect-eu.kia.com",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 113,
+   "line": 107,
    "comment": false
   },
   {
@@ -303,7 +303,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/gspa/cipher_keys.py",
    "line": 19,
    "comment": false
@@ -314,7 +314,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/gspa/cipher_keys.py",
    "line": 16,
    "comment": false
@@ -325,7 +325,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/gspa/cipher_keys.py",
    "line": 20,
    "comment": false
@@ -336,7 +336,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/gspa/cipher_keys.py",
    "line": 18,
    "comment": false
@@ -347,9 +347,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCA.py",
-   "line": 403,
+   "line": 404,
    "comment": false
   },
   {
@@ -358,9 +358,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCA.py",
-   "line": 405,
+   "line": 406,
    "comment": false
   },
   {
@@ -369,7 +369,7 @@
    "url": "https://nominatim.openstreetmap.org/reverse",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/ApiImpl.py",
    "line": 630,
    "comment": false
@@ -380,7 +380,7 @@
    "url": "https://oneapp.genesis.com/redirect",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/GenesisCciApiEU.py",
    "line": 29,
    "comment": false
@@ -391,9 +391,9 @@
    "url": "https://oneapp.genesis.com/redirect",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 172,
+   "line": 157,
    "comment": false
   },
   {
@@ -402,7 +402,7 @@
    "url": "https://oneapp.hyundai.com/redirect",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/HyundaiCciApiEU.py",
    "line": 46,
    "comment": false
@@ -413,9 +413,9 @@
    "url": "https://oneapp.hyundai.com/redirect",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 160,
+   "line": 145,
    "comment": false
   },
   {
@@ -424,7 +424,7 @@
    "url": "https://oneapp.kia.com/redirect",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaCciApiEU.py",
    "line": 119,
    "comment": false
@@ -435,9 +435,9 @@
    "url": "https://oneapp.kia.com/redirect",
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 166,
+   "line": 151,
    "comment": false
   },
   {
@@ -446,9 +446,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
-   "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 126,
+   "version": "5.7.0",
+   "file": "hyundai_kia_connect_api/const.py",
+   "line": 42,
    "comment": false
   },
   {
@@ -457,7 +457,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCN.py",
    "line": 181,
    "comment": false
@@ -468,7 +468,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCN.py",
    "line": 176,
    "comment": false
@@ -479,9 +479,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
-   "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 116,
+   "version": "5.7.0",
+   "file": "hyundai_kia_connect_api/const.py",
+   "line": 32,
    "comment": false
   },
   {
@@ -490,9 +490,9 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
-   "file": "hyundai_kia_connect_api/KiaUvoApiEU.py",
-   "line": 106,
+   "version": "5.7.0",
+   "file": "hyundai_kia_connect_api/const.py",
+   "line": 22,
    "comment": false
   },
   {
@@ -501,7 +501,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiIN.py",
    "line": 54,
    "comment": false
@@ -512,7 +512,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiIN.py",
    "line": 65,
    "comment": false
@@ -523,7 +523,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCN.py",
    "line": 182,
    "comment": false
@@ -534,7 +534,7 @@
    "url": null,
    "source": "library",
    "package": "hyundai_kia_connect_api",
-   "version": "5.6.0",
+   "version": "5.7.0",
    "file": "hyundai_kia_connect_api/KiaUvoApiCN.py",
    "line": 177,
    "comment": false

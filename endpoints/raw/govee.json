@@ -1,10 +1,10 @@
 {
  "domain": "govee",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "lasswellt/govee-homeassistant": "1bc6e2faf31da8b8fc8edb40083ee9e881a82919",
+   "lasswellt/govee-homeassistant": "233912f121eed238e9826ad38fda19b325764942",
    "LaggAt/hacs-govee": "db78568b14bf6d2eeeb8aa9df5cab56fc9c4c1a7"
   },
   "libraries": {
@@ -22,9 +22,9 @@
    "url": "https://app2.govee.com/account/rest/account/v2/login",
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/api/auth.py",
-   "line": 213,
+   "line": 226,
    "comment": false
   },
   {
@@ -33,9 +33,9 @@
    "url": null,
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/api/auth.py",
-   "line": 1840,
+   "line": 1890,
    "comment": false
   },
   {
@@ -55,7 +55,7 @@
    "url": "https://developer.govee.com/reference/subscribe-device-event",
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/api/openapi_events.py",
    "line": 4,
    "comment": true
@@ -66,9 +66,9 @@
    "url": "https://developer.govee.com/",
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/config_flow.py",
-   "line": 249,
+   "line": 254,
    "comment": false
   },
   {
@@ -77,9 +77,9 @@
    "url": null,
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/models/state.py",
-   "line": 440,
+   "line": 508,
    "comment": false
   },
   {
@@ -110,7 +110,7 @@
    "url": null,
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/api/openapi_events.py",
    "line": 46,
    "comment": false
@@ -121,7 +121,7 @@
    "url": "https://openapi.api.govee.com/router/api/v1",
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/api/client.py",
    "line": 46,
    "comment": false
@@ -132,7 +132,7 @@
    "url": "https://www.amazontrust.com/repository/AmazonRootCA1.pem",
    "source": "custom",
    "package": "lasswellt/govee-homeassistant",
-   "version": "1bc6e2faf31d",
+   "version": "233912f121ee",
    "file": "custom_components/govee/api/mqtt.py",
    "line": 120,
    "comment": true

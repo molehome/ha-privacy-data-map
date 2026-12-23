@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b11: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b12: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -35,10 +35,7 @@ and queue; this page has what you need first.
 
 ## Waiting for the next beta
 
-- National Grid's file storage is now recognised (`endpoints/decisions.yaml`). It was the last unexplained address in the trial.
-- The bundled medals and Privacy Data Map's own entry (its database is now in the EU) are up to date.
-
-The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
+Nothing. The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
 
 ## Known, and expected
 
@@ -48,9 +45,9 @@ The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administr
   firmware lists. Home Assistant Hardware needs the same library, so the panel says "One of", which never alerts. On a
   system without Home Assistant Hardware it would alert. Decide in the trial whether "One of" should alert when every
   candidate says it is local.
-- **An address reached only through a redirect isn't in any code**, so the scan misses it. The unexplained one under
-  `cloudflarestorage.com` was this: NESO's portal sends National Grid's download there. To find the next one, request the
-  integration's download links and see where they lead. Shared cloud hosts never raise an alert.
+- **An address reached only through a redirect isn't in any code.** The scan now follows fixed links to files, which is how
+  National Grid's storage under `cloudflarestorage.com` was found. A link built while running, or one that needs a sign-in, is
+  still missed. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
 - **The Configure menu, with the System options text, appears only in betas.** A normal release has one option, so it opens
   that directly. The menu returns when DNS lookups do (step 3e).

@@ -1,6 +1,6 @@
 {
  "domain": "national_grid",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
@@ -9,6 +9,18 @@
   "libraries": {}
  },
  "hits": [
+  {
+   "host": "83025b28472d6aa2bf5ae59f3724aa78.eu.r2.cloudflarestorage.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "JRascagneres/HA-NationalGrid",
+   "version": "3c6f94e01a62",
+   "file": "custom_components/national_grid/coordinators/national_grid.py",
+   "line": 682,
+   "comment": false,
+   "redirected_from": "https://api.neso.energy/dataset/7a12172a-939c-404c-b581-a6128b74f588/resource/177f6fa4-ae49-4182-81ea-0c6b35f26ca6/download/demanddataupdate.csv"
+  },
   {
    "host": "api.carbonintensity.org.uk",
    "template": false,

@@ -1,10 +1,10 @@
 {
  "domain": "vag_connect",
- "scanned": "2026-12-21",
+ "scanned": "2026-12-23",
  "stamps": {
   "core": null,
   "repos": {
-   "its-me-prash/vwgroup-connect-ha": "0e6256b6ba974af8cd81d49219cd654a1f437e8a"
+   "its-me-prash/vwgroup-connect-ha": "55e9be726c98cfdffe9513e18b4c1540a2820dc2"
   },
   "libraries": {
    "firebase-messaging": "0.4.5",
@@ -42,7 +42,7 @@
    "url": "https://api.cariad.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_auth0.py",
    "line": 92,
    "comment": false
@@ -53,7 +53,7 @@
    "url": "https://api.iternio.com/1/tlm/send",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/abrp.py",
    "line": 64,
    "comment": false
@@ -64,7 +64,7 @@
    "url": "https://api.porsche.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/porsche.py",
    "line": 157,
    "comment": false
@@ -75,7 +75,7 @@
    "url": "https://api.ppa.porsche.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/_v3_probes.py",
    "line": 313,
    "comment": false
@@ -86,7 +86,7 @@
    "url": "https://api.ppa.porsche.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/porsche.py",
    "line": 31,
    "comment": false
@@ -97,7 +97,7 @@
    "url": "https://api.ppa.porsche.com/v1/mobile/clientId",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/porsche.py",
    "line": 998,
    "comment": false
@@ -108,7 +108,7 @@
    "url": "https://api.ppa.porsche.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 269,
    "comment": false
@@ -119,7 +119,7 @@
    "url": "https://api.spritmonitor.de/v1/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/spritmonitor.py",
    "line": 51,
    "comment": false
@@ -130,7 +130,7 @@
    "url": "https://app-api.live-my.audi.com/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/audi.py",
    "line": 33,
    "comment": false
@@ -141,7 +141,7 @@
    "url": "https://app-api.live-my.audi.com/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 54,
    "comment": false
@@ -152,7 +152,7 @@
    "url": "https://app-api.my.aoa.audi.com/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 55,
    "comment": false
@@ -163,7 +163,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 1030,
    "comment": false
@@ -174,7 +174,7 @@
    "url": "https://audiid.vwgroup.io/account",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 111,
    "comment": true
@@ -185,7 +185,7 @@
    "url": "https://b-h-s.spr.{country}00.p.con-veh.net/oidc/v1/authorize``",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 380,
    "comment": true
@@ -196,7 +196,7 @@
    "url": "https://b-h-s.spr.ca00.p.con-veh.net",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/vw_na.py",
    "line": 113,
    "comment": false
@@ -207,7 +207,7 @@
    "url": "https://b-h-s.spr.us00.p.con-veh.net",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/vw_na.py",
    "line": 112,
    "comment": false
@@ -218,7 +218,7 @@
    "url": "https://b-h-s.spr.us00.p.con-veh.net",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 254,
    "comment": false
@@ -229,7 +229,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_website_authproxy.py",
    "line": 255,
    "comment": false
@@ -240,7 +240,7 @@
    "url": "https://content.app.my.audi.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_audi_market_config.py",
    "line": 112,
    "comment": false
@@ -251,7 +251,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 1027,
    "comment": false
@@ -262,7 +262,7 @@
    "url": "https://data-api.tibber.com/v1",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_tibber_source.py",
    "line": 56,
    "comment": false
@@ -273,7 +273,7 @@
    "url": "https://data-api.tibber.com/clients/manage",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/config_flow.py",
    "line": 4882,
    "comment": false
@@ -284,7 +284,7 @@
    "url": "https://emea.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_home_region.py",
    "line": 58,
    "comment": false
@@ -295,7 +295,7 @@
    "url": "https://emea.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/_v3_probes.py",
    "line": 308,
    "comment": false
@@ -306,7 +306,7 @@
    "url": "https://emea.bff.cariad.digital/login/v1/audi/token",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/audi.py",
    "line": 32,
    "comment": false
@@ -317,7 +317,7 @@
    "url": "https://emea.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/audi_na.py",
    "line": 56,
    "comment": false
@@ -328,7 +328,7 @@
    "url": "https://emea.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/vw_eu.py",
    "line": 65,
    "comment": false
@@ -339,7 +339,7 @@
    "url": "https://emea.bff.cariad.digital/auth/v1/idk/oidc/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_audi_market_config.py",
    "line": 26,
    "comment": true
@@ -350,7 +350,7 @@
    "url": "https://emea.bff.cariad.digital/auth/v1/auth0/authorize",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_auth0.py",
    "line": 356,
    "comment": false
@@ -361,7 +361,7 @@
    "url": "https://emea.bff.cariad.digital/auth/v1/idk/oidc/token",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_auth_config_resolver.py",
    "line": 314,
    "comment": false
@@ -372,7 +372,7 @@
    "url": "https://emea.bff.cariad.digital/auth/v1/idk/oidc/token",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 146,
    "comment": false
@@ -383,7 +383,7 @@
    "url": "https://emea.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 56,
    "comment": false
@@ -394,7 +394,7 @@
    "url": "https://emea.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/config_flow.py",
    "line": 5560,
    "comment": false
@@ -405,7 +405,7 @@
    "url": "https://emea.bff.cariad.digital/auth/v1/idk/oidc/openid-configuration",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/system_health.py",
    "line": 102,
    "comment": false
@@ -416,7 +416,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_data_act_portal.py",
    "line": 114,
    "comment": false
@@ -427,7 +427,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_eu_data_act.py",
    "line": 75,
    "comment": false
@@ -438,7 +438,7 @@
    "url": "https://eu-data-act.vwgroup-datahub.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_data_act_portal.py",
    "line": 112,
    "comment": false
@@ -449,7 +449,7 @@
    "url": "https://eu-data-act.vwgroup-datahub.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_data_act_scraper.py",
    "line": 101,
    "comment": false
@@ -460,7 +460,7 @@
    "url": "https://eu-data-act.vwgroup-datahub.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_eu_data_act.py",
    "line": 72,
    "comment": false
@@ -471,7 +471,7 @@
    "url": "https://eu.mobilepush.cariad.digital``",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/push/audi_vw_fcm.py",
    "line": 9,
    "comment": true
@@ -482,7 +482,7 @@
    "url": "https://fal-3a.prd.eu.dp.vwg-connect.com`",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_mbb.py",
    "line": 20,
    "comment": true
@@ -537,7 +537,7 @@
    "url": "https://group.identity.vwgroup.io/authorize",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_auth0.py",
    "line": 86,
    "comment": false
@@ -548,7 +548,7 @@
    "url": "https://group.identity.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_eu_data_act.py",
    "line": 83,
    "comment": false
@@ -559,7 +559,7 @@
    "url": "https://identity.na.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/audi_na.py",
    "line": 57,
    "comment": false
@@ -570,7 +570,7 @@
    "url": "https://identity.na.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/vw_na.py",
    "line": 162,
    "comment": false
@@ -581,7 +581,7 @@
    "url": "https://identity.na.vwgroup.io/oidc/v1/device_authorization",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_device_grant.py",
    "line": 565,
    "comment": false
@@ -592,7 +592,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/porsche.py",
    "line": 144,
    "comment": false
@@ -603,7 +603,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/config_flow.py",
    "line": 503,
    "comment": false
@@ -614,7 +614,7 @@
    "url": "https://identity.vwgroup.io/oidc/v1/authorize",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_data_act_portal.py",
    "line": 137,
    "comment": false
@@ -625,7 +625,7 @@
    "url": "https://identity.vwgroup.io/oidc/v1/device_authorization",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_device_grant.py",
    "line": 102,
    "comment": false
@@ -636,7 +636,7 @@
    "url": "https://identity.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_eu_data_act.py",
    "line": 76,
    "comment": false
@@ -647,7 +647,7 @@
    "url": "https://identity.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_vweu_twoway_login.py",
    "line": 60,
    "comment": false
@@ -658,7 +658,7 @@
    "url": "https://identity.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_website_authproxy.py",
    "line": 84,
    "comment": false
@@ -669,7 +669,7 @@
    "url": "https://identity.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 134,
    "comment": false
@@ -680,7 +680,7 @@
    "url": "https://iprenders.blob.core.windows.net/...png",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/skoda.py",
    "line": 1701,
    "comment": true
@@ -691,7 +691,7 @@
    "url": "https://mal-1a.prd.ece.vwg-connect.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_home_region.py",
    "line": 54,
    "comment": false
@@ -702,7 +702,7 @@
    "url": "https://mal-1a.prd.ece.vwg-connect.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_mbb.py",
    "line": 79,
    "comment": false
@@ -713,7 +713,7 @@
    "url": "https://mal-3a.prd.eu.dp.vwg-connect.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_mbb.py",
    "line": 89,
    "comment": false
@@ -724,7 +724,7 @@
    "url": "https://mbboauth-1d.prd.ece.vwg-connect.com``",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_audi_market_config.py",
    "line": 33,
    "comment": true
@@ -735,7 +735,7 @@
    "url": "https://mbboauth-1d.prd.ece.vwg-connect.com/mbbcoauth",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_mbboauth.py",
    "line": 88,
    "comment": false
@@ -757,7 +757,7 @@
    "url": "https://mediaservice.audi.com/media/fast/v3_...",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 495,
    "comment": true
@@ -768,7 +768,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/push/skoda_mqtt.py",
    "line": 123,
    "comment": false
@@ -779,7 +779,7 @@
    "url": "https://msg.volkswagen.de",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_mbb.py",
    "line": 93,
    "comment": false
@@ -801,7 +801,7 @@
    "url": "https://my.audi.com/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 217,
    "comment": false
@@ -812,7 +812,7 @@
    "url": "https://my.audi.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/repairs.py",
    "line": 116,
    "comment": false
@@ -823,7 +823,7 @@
    "url": "https://my.porsche.com/?iss=``",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/porsche.py",
    "line": 626,
    "comment": true
@@ -834,7 +834,7 @@
    "url": "https://my.porsche.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/config_flow.py",
    "line": 488,
    "comment": false
@@ -845,7 +845,7 @@
    "url": "https://my.porsche.com/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 223,
    "comment": false
@@ -856,7 +856,7 @@
    "url": "https://my.porsche.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/repairs.py",
    "line": 119,
    "comment": false
@@ -867,7 +867,7 @@
    "url": "https://mysmob.api.connect.skoda-auto.cz",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/_v3_probes.py",
    "line": 307,
    "comment": false
@@ -878,7 +878,7 @@
    "url": "https://mysmob.api.connect.skoda-auto.cz",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/skoda.py",
    "line": 251,
    "comment": false
@@ -889,7 +889,7 @@
    "url": "https://mysmob.api.connect.skoda-auto.cz",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 1627,
    "comment": false
@@ -900,7 +900,7 @@
    "url": "https://mysmob.api.connect.skoda-auto.cz",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 211,
    "comment": false
@@ -911,7 +911,7 @@
    "url": "https://myvw.volkswagen.de/userinfo-emea/v2/myvw/proxy/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 47,
    "comment": false
@@ -922,7 +922,7 @@
    "url": "https://na.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/audi_na.py",
    "line": 55,
    "comment": false
@@ -933,7 +933,7 @@
    "url": "https://na.bff.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 198,
    "comment": false
@@ -944,9 +944,9 @@
    "url": "https://nominatim.openstreetmap.org/reverse",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/coordinator.py",
-   "line": 9836,
+   "line": 9872,
    "comment": false
   },
   {
@@ -955,7 +955,7 @@
    "url": "https://ola.prod.code.seat.cloud.vwgroup.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/_v3_probes.py",
    "line": 305,
    "comment": false
@@ -966,7 +966,7 @@
    "url": "https://ola.prod.code.seat.cloud.vwgroup.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/seat_cupra.py",
    "line": 37,
    "comment": false
@@ -977,7 +977,7 @@
    "url": "https://ola.prod.code.seat.cloud.vwgroup.com/authorization/api/v1/token",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 1493,
    "comment": false
@@ -988,7 +988,7 @@
    "url": "https://ola.prod.code.seat.cloud.vwgroup.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 227,
    "comment": false
@@ -999,7 +999,7 @@
    "url": "https://ola.prod.code.seat.cloud.vwgroup.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/push/audi_vw_fcm.py",
    "line": 200,
    "comment": false
@@ -1010,7 +1010,7 @@
    "url": "https://ola.prod.code.seat.cloud.vwgroup.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/push/cupra_seat_fcm.py",
    "line": 101,
    "comment": false
@@ -1021,7 +1021,7 @@
    "url": "https://PLACEHOLDER-cupra-api.vwgroup.io",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 370,
    "comment": false
@@ -1032,7 +1032,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/config_flow.py",
    "line": 504,
    "comment": false
@@ -1043,7 +1043,7 @@
    "url": "https://prod.acpp.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/plugandplay.py",
    "line": 324,
    "comment": false
@@ -1054,7 +1054,7 @@
    "url": "https://prod.acpp.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 110,
    "comment": false
@@ -1065,7 +1065,7 @@
    "url": "https://prod.emea.mobile.charging.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/seat_cupra.py",
    "line": 43,
    "comment": false
@@ -1076,7 +1076,7 @@
    "url": "https://prod.emea.mobile.charging.cariad.digital/charging_statistics",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/skoda.py",
    "line": 1396,
    "comment": false
@@ -1087,7 +1087,7 @@
    "url": "https://prod.wcg.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/plugandplay.py",
    "line": 1051,
    "comment": false
@@ -1098,7 +1098,7 @@
    "url": "https://prod.wcg.cariad.digital",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 122,
    "comment": false
@@ -1109,7 +1109,7 @@
    "url": "https://public.api.connect.skoda-auto.cz/api/v1",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/skoda_official.py",
    "line": 41,
    "comment": false
@@ -1131,7 +1131,7 @@
    "url": "https://sdp.lamborghini.com/unicav2/mbbcoauth``,",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/lambo.py",
    "line": 9,
    "comment": true
@@ -1142,7 +1142,7 @@
    "url": "https://seat-cupra.cloud.vwgroup.com",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/repairs.py",
    "line": 117,
    "comment": false
@@ -1153,7 +1153,7 @@
    "url": "https://security.porsche.com/auth/en-GB/app/callback",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/porsche.py",
    "line": 156,
    "comment": false
@@ -1164,7 +1164,7 @@
    "url": "https://security.porsche.com/auth/en-GB/app/callback",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/models.py",
    "line": 267,
    "comment": false
@@ -1175,7 +1175,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 1028,
    "comment": false
@@ -1186,7 +1186,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 1029,
    "comment": false
@@ -1197,7 +1197,7 @@
    "url": "https://skodaid.vwgroup.io/landing-page",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/repairs.py",
    "line": 114,
    "comment": false
@@ -1230,7 +1230,7 @@
    "url": "https://thewall.tibber.com/connect/token",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_tibber_source.py",
    "line": 57,
    "comment": false
@@ -1241,7 +1241,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_website_authproxy.py",
    "line": 1400,
    "comment": false
@@ -1252,7 +1252,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_util.py",
    "line": 109,
    "comment": true
@@ -1263,9 +1263,9 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_eu_data_act.py",
-   "line": 7939,
+   "line": 7970,
    "comment": true
   },
   {
@@ -1274,7 +1274,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_website_authproxy.py",
    "line": 2249,
    "comment": false
@@ -1285,7 +1285,7 @@
    "url": null,
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/idk.py",
    "line": 486,
    "comment": false
@@ -1296,7 +1296,7 @@
    "url": "https://vwid.vwgroup.io/account",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/repairs.py",
    "line": 115,
    "comment": false
@@ -1307,7 +1307,7 @@
    "url": "https://www.audi.de/userinfo-emea/v2/myaudi/proxy/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 29,
    "comment": false
@@ -1318,7 +1318,7 @@
    "url": "https://www.cupraofficial.com/mycupra/proxy/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 33,
    "comment": false
@@ -1329,7 +1329,7 @@
    "url": "https://www.cupraofficial.com/services/mycupra.html",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 222,
    "comment": false
@@ -1362,7 +1362,7 @@
    "url": "https://www.seat.com/myway/proxy/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 32,
    "comment": false
@@ -1373,7 +1373,7 @@
    "url": "https://www.seat.com/owners",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 221,
    "comment": false
@@ -1384,7 +1384,7 @@
    "url": "https://www.skoda-auto.com/myskoda/proxy/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 31,
    "comment": false
@@ -1395,7 +1395,7 @@
    "url": "https://www.skoda-auto.com/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 220,
    "comment": false
@@ -1406,7 +1406,7 @@
    "url": "https://www.volkswagen-nutzfahrzeuge.de/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 219,
    "comment": false
@@ -1417,7 +1417,7 @@
    "url": "https://www.volkswagen.de/app/authproxy",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/_authproxy.py",
    "line": 29,
    "comment": false
@@ -1428,7 +1428,7 @@
    "url": "https://www.volkswagen.de/app/proxy/vgql/v1/graphql",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/api/graphql.py",
    "line": 30,
    "comment": false
@@ -1439,7 +1439,7 @@
    "url": "https://www.volkswagen.de",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/cariad/auth/_website_authproxy.py",
    "line": 83,
    "comment": false
@@ -1450,7 +1450,7 @@
    "url": "https://www.volkswagen.de/de/besitzer-und-nutzer.html",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 218,
    "comment": false
@@ -1461,7 +1461,7 @@
    "url": "https://www.vw.com/myvw/",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/entity_base.py",
    "line": 224,
    "comment": false
@@ -1472,7 +1472,7 @@
    "url": "https://www.vw.com/myvw",
    "source": "custom",
    "package": "its-me-prash/vwgroup-connect-ha",
-   "version": "0e6256b6ba97",
+   "version": "55e9be726c98",
    "file": "custom_components/vag_connect/repairs.py",
    "line": 120,
    "comment": false
