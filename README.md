@@ -201,9 +201,11 @@ Only in beta versions. Privacy Data Map can't be tested in every kind of home, s
 | --- | --- | --- |
 | What it sends | Versions, kind of DNS server, whether reading works, and results in bands such as "6-20" | A hash of one address and one integration your home worked out, when nobody else could identify it |
 | What it never sends | Integration names, addresses, country, time zone, any ID | Your list of integrations, full hostnames, anything from your own settings, private integrations |
+| What it's used for | Only to find and fix the DNS servers and Home Assistant versions it fails on, to decide whether learning from reloads is accurate enough to keep, and when a feature can leave beta | Only to add the address to the data every home gets and, if fifty homes agree, to ask the integration's developer to document it |
 | What we keep | Weekly totals. The report itself is never stored | How many networks sent the same hash. Once ten have, your home may be asked for the two names |
 
 - **You see it first.** The options screen shows the report exactly as it would be sent, and the panel's **Sharing** tab lists everything sent.
+- **You can check it yourself.** Each message is saved in that tab before it leaves, as the exact text sent, with the request's headers and what the site said it kept. You can download the list, compare it with your own DNS server's log, and read the code of the version you run.
 - **Your network address isn't stored**, only a coded fingerprint so a home isn't counted twice. Like any web request, it does reach Cloudflare, the site's host.
 - **It can't be undone.** With no ID, we can't find what one home sent. Turning it off stops anything more.
 - **We never write to other projects automatically.** If enough homes agree that an integration contacts an address it doesn't mention, a person decides whether to ask its developer.

@@ -83,15 +83,18 @@ export async function share(kind, request, env, tools, now = Date.now()) {
     const week = weekOf(now);
     const seen = await env.DB.prepare("INSERT OR IGNORE INTO share_seen (home_hash, day) VALUES (?, ?)")
       .bind(await hmac(env.PEPPER, `share-home:${week}:${connectionKey(ip)}`), day(now)).run();
-    if (seen.meta.changes) {
-      const values = [["homes", "all"], ...fields.map((f) => [f, body[f]]),
+    const limit = "A coded fingerprint of your network, for today's limit: up to 2 days";
+    if (!seen.meta.changes) return json(200, { ok: true, kept: ["Nothing from this report: your home already counted this week", limit] });
+    const values = [["homes", "all"], ...fields.map((f) => [f, body[f]]),
         ["dns_reading", `${body.dns}: ${body.reading}`], ["reload_right_wrong", `${body.reload_right} / ${body.reload_wrong}`]];
-      await env.DB.batch(values.map(([field, value]) => env.DB.prepare(
+    await env.DB.batch(values.map(([field, value]) => env.DB.prepare(
         `INSERT INTO share_totals (week, field, value, n) VALUES (?, ?, ?, 1)
          ON CONFLICT (week, field, value) DO UPDATE SET n = n + 1`,
       ).bind(week, field, value)));
-    }
-    return json(200, { ok: true });
+    // Told to the sender, who can see it in Home Assistant next to what was sent.
+    return json(200, { ok: true, kept: [
+      ...values.map(([field, value]) => `Added 1 to this week's total for ${field} = ${value}`),
+      "A coded fingerprint of your connection, so it counts once this week: 8 days", limit] });
   }
 
   if (kind === "answer") {
@@ -103,7 +106,10 @@ export async function share(kind, request, env, tools, now = Date.now()) {
        ON CONFLICT (hash, home_hash) DO UPDATE SET how = excluded.how, day = excluded.day`,
     ).bind(body.hash, await hmac(env.PEPPER, `share-answer:${body.hash}:${net}`), body.how, day(now)).run();
     const named = await env.DB.prepare("SELECT 1 FROM share_names WHERE hash = ?").bind(body.hash).first();
-    return json(200, { ok: true, ask: !named && (await homes(env, body.hash, now)) >= REVEAL_AT });
+    return json(200, { ok: true, ask: !named && (await homes(env, body.hash, now)) >= REVEAL_AT, kept: [
+      `The hash, "${body.how}" and today's date: ${ANSWER_DAYS} days`,
+      `A coded fingerprint of your network, made for this answer only: ${ANSWER_DAYS} days`,
+      "A coded fingerprint of your network, for today's limit: up to 2 days"] });
   }
 
   // A name, from one home, for a hash that enough homes already sent.
@@ -115,7 +121,8 @@ export async function share(kind, request, env, tools, now = Date.now()) {
   if ((await homes(env, hash, now)) < REVEAL_AT) return json(409, { error: "Not enough homes yet." });
   await env.DB.prepare("INSERT OR IGNORE INTO share_names (hash, domain, integration, day) VALUES (?, ?, ?, ?)")
     .bind(hash, body.domain, body.integration, day(now)).run();
-  return json(200, { ok: true });
+  return json(200, { ok: true, kept: ["The domain, the integration and the date of the first home to name them, without saying which home",
+    "A coded fingerprint of your network, for today's limit: up to 2 days"] });
 }
 
 async function homes(env, hash, now) {

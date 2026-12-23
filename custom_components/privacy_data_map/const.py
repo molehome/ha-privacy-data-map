@@ -46,6 +46,11 @@ CONF_SHARE_ANSWERS: Final = "share_answers"
 SHARE_HEALTH_URL: Final = "https://privacydatamap.org/api/share/health"
 SHARE_ANSWER_URL: Final = "https://privacydatamap.org/api/share/answer"
 SHARE_NAME_URL: Final = "https://privacydatamap.org/api/share/name"
+# A link for the user's browser: the code of the version they run. Never opened here.
+SHARE_CODE_LINK: Final = (
+    "https://github.com/molehome/ha-privacy-data-map/blob/v{version}"
+    "/custom_components/privacy_data_map/sharing.py"
+)
 
 # Opt-in DNS observation (off by default): reads Home Assistant's own lookups from
 # the user's DNS server on the local network. See dns_source.py and observation.py.

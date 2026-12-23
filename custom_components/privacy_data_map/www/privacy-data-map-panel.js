@@ -209,6 +209,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     if (action === "rescan") this._fetch("rescan");
     else if (action === "ack") this._fetch("acknowledge");
     else if (action === "download") this._download();
+    else if (action === "download-sent") this._save("privacy-data-map-sent.json", "application/json", JSON.stringify(this._data.sharing.log, null, 2));
     else if (action === "tab") {
       this._tab = el.dataset.value;
       this._render();
@@ -230,11 +231,14 @@ class PrivacyDataMapPanel extends HTMLElement {
   _download() {
     const report = this._data && this._data.report;
     if (!report) return;
-    const blob = new Blob([buildMarkdown(report)], { type: "text/markdown" });
-    const url = URL.createObjectURL(blob);
+    this._save(`privacy-data-map-${report.scanned_at.slice(0, 10)}.md`, "text/markdown", buildMarkdown(report));
+  }
+
+  _save(name, type, text) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `privacy-data-map-${report.scanned_at.slice(0, 10)}.md`;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -537,7 +541,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       return `<code>${esc(domain)}</code> used by <code>${esc(integration)}</code>`;
     };
     const kinds = { health: "Health report", answer: "Answer, as a hash", name: "Answer, by name" };
-    const results = { sent: "Sent", refused: "Not accepted", failed: "Not delivered, will try again" };
+    const results = { sent: "Sent", refused: "Not accepted", failed: "Not delivered, will try again", sending: "Interrupted: it may have been sent" };
     const state = (on) => `<span class="pill ${on ? "cloud" : "neutral"}">${on ? "On" : "Off"}</span>`;
     const waiting = new Map(s.waiting.map((w) => [w.pair, w.due]));
     const found = s.found.length
@@ -545,13 +549,28 @@ class PrivacyDataMapPanel extends HTMLElement {
           .map((p) => `<li>${pair(p)}${waiting.has(p) ? ` <span class="muted">· due ${esc(fmtDate(waiting.get(p)))}</span>` : ""}</li>`)
           .join("")}</ul>`
       : `<p class="muted">Nothing. Your home hasn't worked out any address that we couldn't already identify.</p>`;
+    // The request as it went out: address, headers, then the exact text.
+    const request = (e) =>
+      [`POST ${e.url}`, ...Object.entries(e.headers || {}).map(([k, v]) => `${k}: ${v}`), "", e.text].join("\n");
     const log = s.log
-      .map(
-        (e) => `<tr><td class="small">${esc(fmtDate(e.when))}</td>
+      .map((e, i) => {
+        const key = `sent:${e.when}:${i}`;
+        const open = this._open.has(key);
+        return `<tr><td class="small">${esc(fmtDate(e.when))}</td>
           <td>${esc(kinds[e.kind] || e.kind)}${e.about ? `<div class="small muted">${pair(e.about)}</div>` : ""}</td>
           <td>${esc(results[e.result] || e.result)}</td>
-          <td><code class="sent">${esc(JSON.stringify(e.sent))}</code></td></tr>`
-      )
+          <td><code class="sent">${esc(e.text)}</code>
+            <button class="link" data-action="toggle" data-value="${esc(key)}" aria-expanded="${open}">${open ? "Hide" : "Show"} the full request</button>${
+              open
+                ? `<pre class="sent request">${esc(request(e))}</pre>
+                  <div class="small"><strong>What the site said it kept</strong>${
+                    e.kept && e.kept.length
+                      ? `<ul class="list">${e.kept.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>`
+                      : `<p class="muted">It didn't say.</p>`
+                  }</div>`
+                : ""
+            }</td></tr>`;
+      })
       .join("");
     return `<section class="card">
       <h2>Sharing with the project</h2>
@@ -566,21 +585,38 @@ class PrivacyDataMapPanel extends HTMLElement {
                 : "The first one is being planned, for an hour or more from now."
               : "Whether Privacy Data Map works here, in totals."
           }</div>
+          <div class="small"><strong>Used only</strong> to find and fix the DNS servers and Home Assistant versions it fails on, to decide whether
+            learning from reloads is accurate enough to keep, and to decide when a feature is ready to leave beta.</div>
           <div class="small muted">${s.health_on ? "What it would say now:" : "What it would say:"}</div>
           ${s.health ? `<pre class="sent">${esc(JSON.stringify(s.health, null, 1))}</pre>` : `<p class="muted small">Ready a few minutes after Home Assistant starts.</p>`}</div>
         <div class="ex"><div class="ex-head"><strong>Shared answers</strong>${state(s.answers_on)}</div>
           <div class="small">Which integration uses an address nobody could identify. Sent as a hash, one at a time.</div>
+          <div class="small"><strong>Used only</strong> to add the address to the data every home gets and, if fifty homes agree, to ask the
+            integration's developer to document it. Published once ten agree, never with who sent it.</div>
           <div class="small muted">${s.answers_on ? "Found here:" : "Could be shared:"}</div><div class="small">${found}</div></div>
       </div>
     </section>
     <section class="card flush">
-      <div class="section-head"><h2>Everything sent</h2><span class="muted small">The last 60, kept only here</span></div>
+      <div class="section-head"><h2>Everything sent</h2>${
+          s.log.length ? `<button data-action="download-sent">Download the list</button>` : `<span class="muted small">Kept only on this Home Assistant</span>`
+        }</div>
       ${
         log
           ? `<div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Result</th>
               <th scope="col">Exactly what was sent</th></tr></thead><tbody>${log}</tbody></table></div>`
           : `<div class="dns-intro muted">Nothing has been sent.</div>`
       }
+    </section>
+    <section class="card">
+      <h2>Don't take our word for it</h2>
+      <ul class="check">
+        <li><strong>This list can't miss one.</strong> Each message is saved here before it is sent, and that saved text is what goes out. It keeps the last 500.</li>
+        <li><strong>Ask your DNS server.</strong> Look for <code>privacydatamap.org</code> in its log. Each lookup by Home Assistant should
+          match an entry here, or a daily medal update if you turned those on. With everything off, there should be none.</li>
+        <li><strong>Read the code you are running.</strong> Everything sent goes through
+          <a href="${esc(s.code_url)}" target="_blank" rel="noopener noreferrer">one file</a>, and the project's tests fail if any field is added.</li>
+      </ul>
+      <p class="muted small">What the site keeps is the one thing you can't check from here. It tells you after each message, and its code is public too.</p>
     </section>`;
   }
 
@@ -1044,6 +1080,9 @@ const STYLES = `
   .track { height: 8px; border-radius: 4px; background: var(--divider-color); }
   .track span { display: block; height: 8px; border-radius: 4px; background: var(--primary-color); }
   .sent { font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  .request { margin: 8px 0; padding: 10px; border-radius: 8px; background: var(--secondary-background-color); }
+  .check { margin: 8px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; max-width: 80ch; }
+  .check a { color: var(--primary-color); }
   footer { text-align: center; padding-top: 8px; }
 `;
 

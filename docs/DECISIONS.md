@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Users can see every message exactly as sent, saved before it leaves, with what the site kept and ways to check independently | Maintainer's direction: users can't be asked to take our word for it |
 | 2026-12-23 | Build optional sharing now, both parts, as a beta; decide about 0.2.0 when the maintainer's learning period ends | Maintainer's decision. It replaces the plan to wait for DNS lookups to reach a normal release. Amends "no telemetry": still none unless you turn it on |
 | 2026-12-23 | Two switches, both off; every message sent separately at a random time | The two say different things about a home, and nothing should tie one message to another |
 | 2026-12-23 | A health report is counted and discarded, and its totals are emailed, not published | A stored row would describe a home, and with few homes a total does too |

@@ -130,18 +130,20 @@ in Home Assistant lists everything that was.</p>
       <td><strong>Weekly health report:</strong> versions of Privacy Data Map and Home Assistant, how Home Assistant is
       installed, the kind of DNS server, whether reading it works or which kind of error it gave, whether learning has
       finished, how many lookups were identified, and how often learning from reloads was right or wrong, in bands such as "6-20"</td>
-      <td>To see whether Privacy Data Map works in homes unlike the ones we can test.</td>
+      <td>Only to find and fix the DNS servers and Home Assistant versions it fails on, to decide whether learning from
+      reloads is accurate enough to keep, and to decide when a feature is ready to leave beta.</td>
       <td>The report is <strong>never stored</strong>. It adds one to a weekly total for each line. Totals are kept for 400 days
       and aren't published. While few homes report, a total can still reflect a single one.</td>
     </tr>
     <tr>
       <td><strong>Shared answers:</strong> a code (hash) made from one internet domain and one integration your home tied to it</td>
-      <td>To identify addresses that integrations contact without saying so.</td>
+      <td>Only to count how many homes reached the same answer.</td>
       <td>100 days. The code can't be read, but someone who guessed the pair could check their guess against it.</td>
     </tr>
     <tr>
       <td><strong>The domain and integration by name</strong>, only once ten networks have sent the same code</td>
-      <td>To add it to the knowledge base for everyone. It is then published in a GitHub issue, without saying who sent it.</td>
+      <td>Only to add it to the data every home gets and, if fifty networks agree, to ask the integration's developer to
+      document it. It is published in a GitHub issue, without saying who sent it.</td>
       <td>As long as it is useful. It isn't linked to you.</td>
     </tr>
     <tr>
@@ -154,6 +156,8 @@ in Home Assistant lists everything that was.</p>
 </table>
 <p>We never receive your list of integrations, full hostnames, entity names, country, or any identifier. Domains found in
 the settings of integrations you set up in Home Assistant's interface are left out before anything is sent.</p>
+<p><strong>We use it for nothing else:</strong> no advertising and no profiles, and we never sell it or pass it on. If we
+want to use it for something new, we'll ask you again first.</p>
 <p><strong>We rely on your consent.</strong> Turn either one off at any time and nothing more is sent. Because nothing we
 hold says which home it came from, we can't find and delete what you already sent.</p>
 

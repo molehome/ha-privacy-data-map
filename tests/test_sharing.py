@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Callable
 from datetime import timedelta
 import json
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
+from aiohttp import web
+from aiohttp.test_utils import TestServer
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -113,7 +117,10 @@ async def run(sharing: Sharing, freezer: FrozenDateTimeFactory, days: float) -> 
 
 def sent(site: AiohttpClientMocker) -> list[tuple[str, Any]]:
     """What reached the site."""
-    return [(str(url).rpartition("/")[2], body) for _, url, body, _ in site.mock_calls]
+    return [
+        (str(url).rpartition("/")[2], json.loads(body))
+        for _, url, body, _ in site.mock_calls
+    ]
 
 
 async def test_off_by_default(setup, site, freezer) -> None:
@@ -153,7 +160,7 @@ async def test_health_report_holds_only_the_agreed_fields(
     ]
     assert len(weeks) == len(set(weeks)), "one a week"
     headers = site.mock_calls[0][3]
-    assert set(headers) == {"Accept", "User-Agent"}
+    assert set(headers) == {"Accept", "Content-Type", "User-Agent"}
     assert headers["User-Agent"] == "privacy-data-map"
 
 
@@ -261,6 +268,65 @@ async def test_options_show_it_first(hass: HomeAssistant, setup) -> None:
     assert own.name == "Privacy Data Map (health report)"
     assert own.connection == "cloud"
     assert "once a week" in own.note
+
+
+@pytest.mark.usefixtures("socket_enabled")
+async def test_the_log_is_what_really_went_out(setup, freezer, hass_storage) -> None:
+    """Against a real server: same bytes, same headers, and on disk beforehand."""
+    got = []
+
+    async def _receive(request: web.Request) -> web.Response:
+        log = hass_storage[f"{DOMAIN}.sharing"]["data"]["log"]
+        got.append((await request.read(), dict(request.headers), dict(log[0])))
+        reply = web.StreamResponse(headers={"Content-Type": "application/json"})
+        await reply.prepare(request)
+        # In two pieces, as a network may deliver it.
+        await reply.write(b'{"ok":true,"kept":["One ')
+        for _ in range(100):  # the clock is frozen, so let other tasks run instead
+            await asyncio.sleep(0)
+        await reply.write(b'line","' + b"x" * 500 + b'"]}')
+        return reply
+
+    app = web.Application()
+    app.router.add_post("/health", _receive)
+    server = TestServer(app, host="127.0.0.1")
+    await server.start_server(access_log=None)
+    _entry, sharing = await setup(share_health=True)
+    with patch(f"{BASE}.sharing.SHARE_HEALTH_URL", str(server.make_url("/health"))):
+        await run(sharing, freezer, 2)
+    await server.close()
+    (body, headers, before), entry = got[0], sharing.view()["log"][-1]
+    assert before["result"] == "sending"
+    assert before["text"].encode() == entry["text"].encode() == body
+    assert entry["headers"] == headers
+    assert "Cookie" not in headers
+    assert entry["result"] == "sent"
+    assert entry["kept"] == ["One line", "x" * 200]
+
+
+def test_uses_are_stated_everywhere_the_same() -> None:
+    """Under each switch, in the panel and in the notice: a new use needs new consent."""
+    root = Path(__file__).parents[1]
+    part = root / "custom_components" / "privacy_data_map"
+    strings = json.loads((part / "translations" / "en.json").read_text())
+    under = strings["options"]["step"]["sharing"]["data_description"]
+    places = [
+        " ".join(text.split())
+        for text in (
+            json.dumps(under),
+            (part / "www" / "privacy-data-map-panel.js").read_text(),
+            (root / "site" / "src" / "privacy.html").read_text(),
+        )
+    ]
+    for use in (
+        "find and fix the DNS servers and Home Assistant versions it fails on",
+        "learning from reloads is accurate enough to keep",
+        "when a feature is ready to leave beta",
+        "add the address to the data every home gets|add it to the data every home gets",
+        "to ask the integration's developer to document it",
+    ):
+        for place in places:
+            assert any(option in place for option in use.split("|")), use
 
 
 def test_bands() -> None:

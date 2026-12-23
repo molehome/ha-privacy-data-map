@@ -48,6 +48,9 @@ def test_live_medal_module_calls_one_fixed_address() -> None:
     assert not re.search(r"https?://", source)
     const = (COMPONENT / "const.py").read_text()
     urls = re.findall(r"https?://[^\s\"']+", const)
+    # A link shown to the user, which only their browser opens.
+    assert urls.pop().startswith("https://github.com/molehome/ha-privacy-data-map/")
+    assert source.count("SHARE_CODE_LINK") == 0
     assert urls == [
         "https://privacydatamap.org/api/live-medals",
         "https://privacydatamap.org/api/share/health",
@@ -60,7 +63,8 @@ def test_sharing_module_sends_three_fixed_messages() -> None:
     """One request, to fixed addresses, never redirected; fields are pinned."""
     source = (COMPONENT / SHARING_MODULE).read_text()
     assert source.count("session.post(") == source.count("session.") == 1
-    assert source.count("self._post(") == 3
+    assert source.count("await self._send(") == 3
+    assert source.count("self._post(") == 1
     assert "allow_redirects=False" in source
     assert not re.search(r"https?://", source)
     assert HEALTH_FIELDS == (

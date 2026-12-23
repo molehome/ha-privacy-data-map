@@ -59,6 +59,16 @@ class SignatureError(ValueError):
     """The file was not signed with the project's key."""
 
 
+async def read_up_to(res: aiohttp.ClientResponse, limit: int) -> bytes:
+    """Read a reply that may arrive in pieces, but no more than this of it."""
+    body = b""
+    async for piece in res.content.iter_chunked(limit):
+        body += piece
+        if len(body) >= limit:
+            break
+    return body[:limit]
+
+
 def verify(body: bytes, public_key_b64: str | None = None) -> dict[str, Any]:
     """Check the signature and shape of a downloaded file; return its payload."""
     try:
@@ -148,7 +158,7 @@ class LiveMedals:
                 if res.status != 200:
                     _LOGGER.debug("Live medals: HTTP %s", res.status)
                     return self._result("failed")
-                body = await res.content.read(MAX_BYTES + 1)
+                body = await read_up_to(res, MAX_BYTES + 1)
                 etag = res.headers.get("ETag")
         except (aiohttp.ClientError, TimeoutError) as err:
             _LOGGER.debug("Live medals: download failed: %s", err)

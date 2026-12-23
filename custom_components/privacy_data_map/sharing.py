@@ -15,8 +15,12 @@ country, any ID, or anything that ties one message to another. Left out before
 hashing: any domain found in the user's own settings, names under a shared or
 dynamic DNS service (myhouse.duckdns.org), and integrations that aren't public.
 
+So that nobody has to take our word for it, each message is written to a log on this
+Home Assistant before it leaves, as the exact text sent. Afterwards the log gains the
+request's real headers and what the site said it kept. The Sharing tab shows it all.
+
 Like any web request, each one reaches the site's host, Cloudflare, from the home's
-IP address. Everything sent is listed in the Sharing tab. This module, live_medals.py
+IP address. This module, live_medals.py
 and dns_source.py are the only ones that open a connection; a test checks.
 """
 
@@ -44,11 +48,12 @@ from .const import (
     CONF_DNS_SERVER,
     DOMAIN,
     SHARE_ANSWER_URL,
+    SHARE_CODE_LINK,
     SHARE_HEALTH_URL,
     SHARE_NAME_URL,
 )
 from .dns_source import SERVER_TELLTALE
-from .live_medals import USER_AGENT
+from .live_medals import USER_AGENT, read_up_to
 
 if TYPE_CHECKING:
     from .coordinator import PrivacyDataMapCoordinator
@@ -62,7 +67,10 @@ WEEK = timedelta(days=7)
 RETRY = timedelta(days=1)
 # The site forgets an answer after 100 days, so one that still holds is sent again.
 REPEAT_ANSWER = timedelta(days=90)
-MAX_LOG = 60
+MAX_LOG = 500
+# What the site says it kept: a few short lines.
+MAX_KEPT = 20
+MAX_KEPT_LINE = 200
 
 STORAGE_KEY = f"{DOMAIN}.sharing"
 STORAGE_VERSION = 1
@@ -214,6 +222,7 @@ class Sharing:
         self.answers = answers
         self._data: StoredSharing = {"health_due": None, "answers": {}, "log": []}
         self._preview: dict[str, Any] | None = None
+        self._version = ""
         self._unsubs: list[CALLBACK_TYPE] = []
         self._lock = asyncio.Lock()
         self._stopped = False
@@ -231,6 +240,8 @@ class Sharing:
         """Load the log and what is waiting."""
         if stored := await _store(self.hass).async_load():
             self._data = {**self._data, **stored}  # type: ignore[typeddict-item]
+        integration = await async_get_integration(self.hass, DOMAIN)
+        self._version = str(integration.version or "")
         if not self.health:
             self._data["health_due"] = None
         if not self.answers:
@@ -305,8 +316,7 @@ class Sharing:
                 }
 
     async def _send_health(self, report: dict[str, Any]) -> None:
-        result, _reply = await self._post(SHARE_HEALTH_URL, report)
-        self._log("health", report, result)
+        result, _reply = await self._send("health", SHARE_HEALTH_URL, report)
         self._data["health_due"] = (
             _next_week()
             if result != "failed"
@@ -324,8 +334,7 @@ class Sharing:
                     pair_hash, domain, integration
                 )
                 body: dict[str, Any] = {"v": 1, "hash": digest, "how": answer["how"]}
-                result, reply = await self._post(SHARE_ANSWER_URL, body)
-                self._log("answer", body, result, about=pair)
+                result, reply = await self._send("answer", SHARE_ANSWER_URL, body, pair)
                 if result == "failed":
                     answer["due"] = (dt_util.utcnow() + RETRY).isoformat()
                     return
@@ -336,8 +345,7 @@ class Sharing:
                 return
             if _is_due(answer["name_due"]):
                 body = {"v": 1, "domain": domain, "integration": integration}
-                result, _reply = await self._post(SHARE_NAME_URL, body)
-                self._log("name", body, result, about=pair)
+                result, _reply = await self._send("name", SHARE_NAME_URL, body, pair)
                 if result == "failed":
                     answer["name_due"] = (dt_util.utcnow() + RETRY).isoformat()
                 else:
@@ -345,20 +353,56 @@ class Sharing:
                     answer["name_sent"] = dt_util.utcnow().isoformat()
                 return
 
-    async def _post(self, url: str, body: dict[str, Any]) -> tuple[str, dict[str, Any]]:
-        """Send one message. Returns sent, refused or failed, and the reply."""
+    async def _send(
+        self, kind: str, url: str, body: dict[str, Any], about: str | None = None
+    ) -> tuple[str, dict[str, Any]]:
+        """Write one message to the log, then send exactly that text."""
+        if self._stopped:
+            return "failed", {}
+        text = json.dumps(body, separators=(",", ":"))
+        entry: dict[str, Any] = {
+            "when": dt_util.utcnow().isoformat(),
+            "kind": kind,
+            # Shown to the user, so a hash can be understood. Not sent.
+            "about": about,
+            "url": url,
+            "text": text,
+            "headers": None,
+            "result": "sending",
+            "kept": None,
+        }
+        self._data["log"] = [entry, *self._data["log"]][:MAX_LOG]
+        # On disk first: nothing leaves without a record of it.
+        await _store(self.hass).async_save(self._data)
+        entry["result"], reply = await self._post(url, text, entry)
+        kept = reply.get("kept")
+        if isinstance(kept, list):
+            entry["kept"] = [str(k)[:MAX_KEPT_LINE] for k in kept[:MAX_KEPT]]
+        return entry["result"], reply
+
+    async def _post(
+        self, url: str, text: str, entry: dict[str, Any]
+    ) -> tuple[str, dict[str, Any]]:
+        """Send some text. Returns sent, refused or failed, and the reply."""
         if self._stopped:
             return "failed", {}
         session = async_get_clientsession(self.hass)
         try:
             async with session.post(
                 url,
-                json=body,
-                headers={"Accept": "application/json", "User-Agent": USER_AGENT},
+                data=text.encode(),
+                headers={
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                    "User-Agent": USER_AGENT,
+                },
                 timeout=TIMEOUT,
                 allow_redirects=False,
             ) as res:
-                text = await res.content.read(MAX_REPLY)
+                # As they went out, with those the connection itself added.
+                if (request := getattr(res, "request_info", None)) is not None:
+                    entry["headers"] = {k: str(v) for k, v in request.headers.items()}
+                answer = await read_up_to(res, MAX_REPLY)
                 if res.status in (400, 403, 404, 409, 413, 415):
                     return "refused", {}
                 if res.status != 200:
@@ -367,25 +411,10 @@ class Sharing:
             _LOGGER.debug("Sharing: could not send: %s", err)
             return "failed", {}
         try:
-            reply = json.loads(text)
+            reply = json.loads(answer)
         except ValueError:
             reply = None
         return "sent", reply if isinstance(reply, dict) else {}
-
-    def _log(
-        self, kind: str, body: dict[str, Any], result: str, about: str | None = None
-    ) -> None:
-        self._data["log"] = [
-            {
-                "when": dt_util.utcnow().isoformat(),
-                "kind": kind,
-                "sent": body,
-                "result": result,
-                # Shown to the user, so a hash can be understood. Not sent.
-                "about": about,
-            },
-            *self._data["log"],
-        ][:MAX_LOG]
 
     async def async_preview(self) -> dict[str, Any]:
         """What would be sent now, for the options screen."""
@@ -410,4 +439,5 @@ class Sharing:
                 for pair, answer in sorted(waiting.items())
             ],
             "log": self._data["log"],
+            "code_url": SHARE_CODE_LINK.format(version=self._version),
         }

@@ -39,12 +39,22 @@ const total = (field, value) => db.prepare("SELECT n FROM share_totals WHERE fie
 const all = (table) => db.prepare(`SELECT * FROM ${table}`).all();
 
 test("a health report becomes totals, once a week per home, and no address is stored", async () => {
-  for (const ip of ["198.51.100.1", "198.51.100.1", "203.0.113.5"]) assert.deepEqual((await post("health", REPORT, ip)).body, { ok: true });
+  for (const ip of ["198.51.100.1", "198.51.100.1", "203.0.113.5"]) assert.equal((await post("health", REPORT, ip)).body.ok, true);
   assert.equal(total("homes", "all"), 2);
   assert.equal(total("dns_reading", "adguard: ok"), 2);
   const everything = JSON.stringify(["share_totals", "share_seen", "share_rate"].map(all));
   assert.ok(!/198\.51|203\.0/.test(everything));
   assert.deepEqual(Object.keys(all("share_seen")[0]).sort(), ["day", "home_hash"]);
+});
+
+test("the sender is told exactly what was kept", async () => {
+  const first = (await post("health", REPORT)).body.kept;
+  const rows = all("share_totals").map((r) => `Added 1 to this week's total for ${r.field} = ${r.value}`);
+  assert.deepEqual(first.filter((k) => k.startsWith("Added")).sort(), rows.sort());
+  assert.match((await post("health", REPORT)).body.kept[0], /^Nothing/);
+  const answer = (await post("answer", { v: 1, hash: "a".repeat(64), how: "reload" })).body.kept;
+  assert.equal(answer.length, 3);
+  assert.ok([...first, ...answer].every((k) => k.length <= 200) && JSON.stringify(first).length < 3500, "fits what the integration reads");
 });
 
 test("the same home reporting at the same moment counts once", async () => {

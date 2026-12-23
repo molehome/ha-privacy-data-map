@@ -5,10 +5,13 @@ comes first:** if a change here would trade a home's privacy for better data, pr
 
 | | Health report | Shared answers |
 | --- | --- | --- |
-| Why | Learn whether Privacy Data Map works in real homes | Identify addresses that no data or code explains |
+| Used only to | Find and fix the DNS servers and Home Assistant versions it fails on; decide whether learning from reloads is accurate enough to keep; decide when a feature can leave beta | Add an address to the data every home gets; at 50 homes, ask the integration's developer to document it |
 | When | Once a calendar week, at a random time | Each one once, at its own random time within a week; again after 90 days if it still holds |
 | Sent | The fields below | A hash of one domain and one integration, and whether a reload or turning off showed it |
 | Useful from | One home | Ten homes that agree |
+
+**A new use needs new consent.** These uses are written under each switch, in the Sharing tab and in the privacy notice. Change
+all of them together, and ask people again.
 
 ## Health report
 
@@ -58,6 +61,18 @@ Left out before hashing, because a hash can be guessed:
 - **At least an hour's delay** after turning either on, and turning it off stops everything not yet sent.
 - **The user sees it all:** the options screen shows the report as it would be sent, and the Sharing tab lists every message.
 - **It is in their own record of processing** as a cloud connection.
+
+## How a user can check
+
+Nobody should have to take our word for it.
+
+| Question | How to check |
+| --- | --- |
+| What would be sent? | The options screen, before turning anything on |
+| What was sent? | The Sharing tab. An entry is saved **before** the message leaves, and the saved text is what is sent. It then gains the request's real headers. A test compares both with what a real server received |
+| Was anything sent that isn't listed? | The user's own DNS log: each lookup of `privacydatamap.org` by Home Assistant should match an entry, or a daily medal update |
+| Does the code do that? | The tab links to `sharing.py` at the version installed |
+| What does the site keep? | It replies with each thing it stored and for how long, shown next to the message. This is the one part a user can't verify, and the tab says so. `share.js` is public |
 
 ## Limits to be open about
 
