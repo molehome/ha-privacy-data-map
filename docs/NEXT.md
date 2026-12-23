@@ -1,13 +1,13 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b10 is the latest beta. New here? Read
+Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b11 was the last beta made by hand (later ones may be automatic: see Releases). New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b10: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds a 0.2.0 beta: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
 | Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 of them incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app). Another 32 list something that couldn't be checked, under `gaps` |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 46 entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
@@ -23,10 +23,13 @@ Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b10 is the latest b
 The maintainer runs Actions → Release → Run workflow. It publishes the version in `manifest.json`, with notes from
 `docs/releases/v<version>.md`. A version like `0.2.0b1` goes out as a pre-release; `0.1.1` as a normal release.
 
+**Data-only releases make themselves.** On Saturdays `share-leads.yml` publishes the next version if the address data has
+changed and no other part of the integration has ([rules](SHARING.md#from-answers-to-every-home)). Pull before setting a version.
+
 **A normal release while the beta is running** (a knowledge-base update, say):
 
 1. Set the version to `0.1.1`, add its notes, and release. DNS lookups are hidden in it.
-2. Then set the next beta, such as `0.2.0b11`, add its notes, and release that too.
+2. Then set the next beta, one above the last, such as `0.2.0b12`, add its notes, and release that too.
 
 Don't skip step 2. The Marketplace offers a beta only while it is newer than the latest normal release, so beta users
 would otherwise be offered 0.1.1, which turns DNS lookups off (their settings and what was learned are kept).

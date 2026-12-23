@@ -1,11 +1,11 @@
 # Sharing with the project
 
-Built in 0.2.0b9 (23 December 2026), in beta versions with DNS lookups. Two choices, each off by default. **Privacy
+Built in 0.2.0b9 and fully automatic since 0.2.0b11 (23 December 2026), in beta versions with DNS lookups. Two choices, each off by default. **Privacy
 comes first:** if a change here would trade a home's privacy for better data, privacy wins.
 
 | | Health report | Shared answers |
 | --- | --- | --- |
-| Used only to | Find and fix the DNS servers and Home Assistant versions it fails on; decide whether learning from reloads is accurate enough to keep; decide when a feature can leave beta | Add an address to the data every home gets; at 50 homes, ask the integration's developer to document it |
+| Used only to | Find and fix the DNS servers and Home Assistant versions it fails on; decide whether learning from reloads is accurate enough to keep; decide when a feature can leave beta | Add an address to the data every home gets |
 | When | Once a calendar week, at a random time | Each one once, at its own random time within a week; again after 90 days if it still holds |
 | Sent | The fields below | A hash of one domain and one integration, and whether a reload or turning off showed it |
 | Useful from | One home | Ten homes that agree |
@@ -38,10 +38,35 @@ emails them to the maintainer on Mondays.
 2. It leaves out anything that could be personal (below), then sends `PBKDF2("domain|integration")`.
 3. The site counts networks per hash. At **10** it answers `ask: true`, and that home later sends the two names.
 4. The site checks that the names give that hash and that 10 networks sent it. Otherwise it refuses them.
-5. `share-leads.yml` (Saturdays) opens one issue per name **in this repository**. At **50** it is confirmed and the issue
-   gains a draft for the integration's own project. If homes name different integrations, it is disputed.
-6. **A person decides whether to send that draft.** Reports can be faked, a wrong complaint is public, and GitHub's
-   rules forbid bulk automated activity.
+5. `share-leads.yml` (Saturdays) adds the pair to `endpoints/observed.json`, rebuilds `endpoints.json`, runs the tests and
+   publishes. Nobody reads or approves anything.
+
+### From answers to every home
+
+The rules are in `scripts/shared_answers.py`.
+
+| Situation | What happens |
+| --- | --- |
+| Ten networks agree, and have for a week | Added. The week lets homes that see it differently answer |
+| Homes name different integrations | Not added, and removed if already listed, unless one has five times as many as the next |
+| The normal data already covers it, now or later | Not added, or removed |
+| More than 20 new names in a week | The 20 with the most homes; the rest wait. A flood is more likely an attack |
+
+**What a listed address can do is limited, because ten networks can be faked.** It is shown as Likely, with "At least ten
+other homes worked this out and shared it". Anything a home knows or learns itself comes first. It never raises the
+repair for an integration that says it is local. No knowledge-base entry changes: those come only from a vendor's own policy.
+
+A home that learned a pair itself keeps answering every 90 days, so a wrong listing can be outvoted. No code check is
+needed: homes already search the installed integration's code, and only answer when that finds nothing.
+
+**Releases.** If the address data has changed since the last release, the workflow raises the version (`0.2.0b11` to
+`0.2.0b12`, `0.2.0` to `0.2.1`), writes the notes and runs `release.yml`. It does this only when nothing but
+`endpoints.json` and `kb.json` differs. With other changes waiting, the data is committed and goes out with them.
+
+**We don't contact other projects.** An earlier plan was to ask developers to document an address at 50 homes. Nobody would
+be there to answer them, and GitHub's rules forbid bulk automated activity.
+
+**Health report totals** need no action. They are emailed for information.
 
 Left out before hashing, because a hash can be guessed:
 
@@ -83,7 +108,7 @@ Nobody should have to take our word for it.
 - **Counting is rough.** One network block counts once per answer, so neighbours can be missed and a home that changes
   provider can count twice.
 - **Settings in YAML files aren't checked** for personal domains, only those of integrations set up in the interface.
-- **Reports can be faked.** Ten or fifty networks is evidence, not proof.
+- **Reports can be faked.** Ten networks is evidence, not proof, so a listed address has little power (above).
 
 ## Not decided
 

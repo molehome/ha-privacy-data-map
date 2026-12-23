@@ -103,6 +103,7 @@ Checked in this order, stopping at the first match. Only integrations set up on 
 | 4 | The hostname is in an installed integration's settings, else in its code or the code of a library it requires | Likely X |
 | 5 | Same registrable domain as a host already linked to X | Likely X |
 | 6 | Looked up each time X reloads, or no longer once X was turned off, too often to be chance ([below](#learning-from-reloads)) | Likely X |
+| 6b | Ten or more other homes worked it out and shared it ([SHARING.md](SHARING.md#from-answers-to-every-home)) | Likely X |
 | 7 | First seen within 10 minutes of X being added, updated or reloaded | Possibly X |
 | 8 | A known host of an integration that isn't set up here, such as one that was removed or ignored | Not identified, naming it |
 | 9 | None of these | Not identified |
@@ -247,6 +248,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
 | Added (0.2.0b6) | Learning from reloads (step 6) | The trial shows it is right far more often than wrong |
 | Added (0.2.0b9) | Optional sharing of what homes learn ([SHARING.md](SHARING.md)) | Real homes report, and nothing personal leaves |
+| Added (0.2.0b11) | What ten homes agree on reaches every home by itself (step 6b) | A real name goes from homes to a release unaided |
 | Added (0.2.0b8) | Misses count, and integrations that reload themselves are left out (step 6) | None named wrongly in simulation |
 | Added (0.2.0b7) | Alerts as an event entity, a count of open alerts and a blueprint | No hostname reaches an entity |
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |

@@ -52,6 +52,7 @@ from custom_components.privacy_data_map.dns_source import (
     clean_url,
     is_local,
 )
+from custom_components.privacy_data_map.endpoints import Matcher
 from custom_components.privacy_data_map.observation import is_beta_version
 from custom_components.privacy_data_map.repairs import async_create_fix_flow
 
@@ -593,6 +594,38 @@ async def test_reloads_identify_an_integration(
     assert entry.runtime_data.dns.counts()["timing_check"]["judged"] == 0
     hue.mock_state(hass, ConfigEntryState.NOT_LOADED)
     hass_entry(hass, "hive").mock_state(hass, ConfigEntryState.NOT_LOADED)
+
+
+async def test_what_other_homes_worked_out(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Shown as Likely for an integration set up here, and never as "says it's local"."""
+    real = Matcher.load
+
+    def _load() -> Matcher:
+        matcher = real()
+        matcher.observed = {
+            "seen-elsewhere.com": "hue",
+            "not-here.com": "roomba",
+            "amazonaws.com": "hue",
+        }
+        return matcher
+
+    with patch.object(Matcher, "load", _load):
+        entry = await setup_dns()
+        # Hue says it is local, so its vendor's own host would raise a repair.
+        MockConfigEntry(domain="hue", title="Hue").add_to_hass(hass)
+        for host in ("a.b.seen-elsewhere.com", "x.not-here.com", "y.amazonaws.com"):
+            telltale.look_up(host, NOW + timedelta(minutes=30))
+        await step(entry, freezer, hours=5)
+    row = rows(entry)["seen-elsewhere.com"]
+    assert (row["confidence"], row["owner_ids"]) == ("likely", ["hue"])
+    assert "ten other homes" in row["reason"]
+    assert not row["says_local"]
+    assert rows(entry)["not-here.com"]["confidence"] == "not_identified"
+    assert "hue" not in rows(entry)["y.amazonaws.com"]["owner_ids"]
+    # It didn't work this out itself, so it has nothing to share.
+    assert entry.runtime_data.dns.shareable == {}
 
 
 def hass_entry(hass: HomeAssistant, domain: str) -> MockConfigEntry:

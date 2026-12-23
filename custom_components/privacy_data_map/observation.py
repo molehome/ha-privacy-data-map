@@ -85,6 +85,7 @@ from .endpoints import (
     STEP_MATCHED,
     STEP_NONE,
     STEP_NOT_SET_UP,
+    STEP_OBSERVED,
     STEP_SETTINGS,
     STEP_TIMING,
     Attribution,
@@ -146,6 +147,7 @@ _REASONS = {
         "Looked up when it reloads, or no longer once it was turned off, "
         "too often to be chance"
     ),
+    STEP_OBSERVED: "At least ten other homes worked this out and shared it",
     STEP_TIMING: "First seen just after it was added or reloaded",
     STEP_NOT_SET_UP: "Known to use this address, but not set up here. You may have removed it",
 }
@@ -734,7 +736,7 @@ class DnsObserver:
         A host that isn't looked up any more would otherwise never benefit from
         better data or a newly added integration.
         """
-        weak = (STEP_NONE, STEP_NOT_SET_UP, STEP_TIMING, STEP_LEARNED)
+        weak = (STEP_NONE, STEP_NOT_SET_UP, STEP_TIMING, STEP_LEARNED, STEP_OBSERVED)
         now = dt_util.utcnow()
         hosts = {
             key: HostSeen(now, now, record["blocked"])
@@ -897,7 +899,9 @@ class DnsObserver:
                 found[host] = result
             else:
                 found[host] = (
+                    # What this home saw for itself beats what others saw.
                     self._by_learning(host, installed)
+                    or matcher.by_other_homes(host, installed.domains)
                     or self._by_timing(seen, host in data["hosts"])
                     or matcher.not_set_up(host, installed.domains)
                     or Attribution()

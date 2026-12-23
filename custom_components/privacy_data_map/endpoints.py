@@ -29,6 +29,8 @@ STEP_SETTINGS = "settings"
 STEP_CODE = "code"
 STEP_DOMAIN = "domain"
 STEP_LEARNED = "learned"
+# Learned by at least ten other homes that chose to share it.
+STEP_OBSERVED = "observed"
 STEP_TIMING = "timing"
 # Known for an integration that isn't set up here.
 STEP_NOT_SET_UP = "not_set_up"
@@ -122,6 +124,7 @@ class Matcher:
     integrations: dict[str, dict[str, Any]]
     own: dict[str, dict[str, Any]]
     shared: tuple[str, ...]
+    observed: dict[str, str] = field(default_factory=dict)
     _exact: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     _suffix: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     _domains: dict[str, set[str]] = field(default_factory=dict)
@@ -156,6 +159,7 @@ class Matcher:
             integrations=raw["integrations"],
             own=raw["homeassistant"],
             shared=tuple(raw["shared"]),
+            observed=raw["observed"],
         )
 
     def is_shared(self, host: str) -> bool:
@@ -278,6 +282,13 @@ class Matcher:
             if kind == "web" and domain in installed
         }
         return Attribution(STEP_DOMAIN, tuple(sorted(owners))) if owners else None
+
+    def by_other_homes(self, host: str, installed: set[str]) -> Attribution | None:
+        """What other homes worked out. They can be wrong, so it is weak evidence."""
+        if self.is_shared(host):
+            return None
+        owner = self.observed.get(self.suffixes.registrable(host) or "")
+        return Attribution(STEP_OBSERVED, (owner,)) if owner in installed else None
 
 
 def hosts_in(value: Any, suffixes: PublicSuffixes) -> set[str]:

@@ -80,6 +80,12 @@ integration's unsorted hosts, or for every unlisted host when `_strict: true`. `
 curated file. `_add` lists hosts the scan can't find (host, kind, match and why), such as those built at runtime and
 seen in a real DNS log. `tests/test_endpoints.py` fails if any host is still waiting for a decision.
 
+### What homes work out
+
+`endpoints/observed.json` is written by `share-leads.yml` every Saturday from [shared answers](SHARING.md). It covers any
+integration, with or without a knowledge-base entry, and is built into `endpoints.json` as `observed`. Don't edit it: to
+correct one, add the right host to `decisions.yaml` and the listing goes by itself.
+
 ## Matching rules
 
 How a lookup is tied to an integration, including lookups this data doesn't cover, is in

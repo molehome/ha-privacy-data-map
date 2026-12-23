@@ -1,8 +1,12 @@
-name: DNS leads
+name: Shared answers
 
-# Opens one issue here for each address and integration that ten or more homes agree on
-# (opt-in sharing), with a draft message for the project behind the integration. It never
-# writes to another project: a person decides whether to send the draft.
+# Every Saturday: adds the addresses that ten or more homes agree on (opt-in sharing) to
+# the data, and, when the address data has changed since the last release, publishes a
+# release with only that. Nobody has to do anything, and it never writes to another
+# project. scripts/shared_answers.py holds the rules; docs/SHARING.md explains them.
+#
+# Three jobs, so that the one that installs packages and runs the tests can't write here.
+# The site accepts a request only from this file on main: renaming it needs a change there.
 on:
   schedule:
     - cron: "41 6 * * 6"
@@ -15,18 +19,83 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
+  ask:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
       id-token: write   # proves to privacydatamap.org that this workflow is asking
-      issues: write
+    outputs:
+      leads: ${{ steps.ask.outputs.leads }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Sync lead issues
+      - id: ask
+        run: |
+          leads=$(python3 .github/scripts/share_leads.py)
+          echo "leads=${leads}" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: ask
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.apply.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: pip install --quiet pyyaml==6.0.3
+      - id: apply
+        env:
+          LEADS: ${{ needs.ask.outputs.leads }}
+        run: |
+          bash .github/scripts/apply_answers.sh
+          if [ -n "$(git status --porcelain)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Tests
+        if: steps.apply.outputs.changed == 'true'
+        run: |
+          python -m pip install --quiet -r requirements_test.txt
+          python scripts/build_kb.py --check
+          python -m pytest -q
+
+  publish:
+    needs: [ask, test]
+    if: needs.test.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # commits the data to main
+      actions: write    # starts the release and the checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: pip install --quiet pyyaml==6.0.3
+      - name: Commit, and release if one is due
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/share_leads.py
+          LEADS: ${{ needs.ask.outputs.leads }}
+        run: |
+          bash .github/scripts/apply_answers.sh
+          version=$(cat "${RUNNER_TEMP}/version")
+          git config user.name "privacydatamap-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add endpoints/observed.json custom_components/privacy_data_map/endpoints.json \
+            custom_components/privacy_data_map/manifest.json docs/releases
+          git commit -m "Addresses worked out by homes${version:+ (${version})}"
+          # Fails if main moved since the tests ran; next week's run picks it up.
+          git push
+          # A push made with this token starts no other workflow, so start them here.
+          gh workflow run validate.yml --ref main
+          if [ -n "${version}" ]; then gh workflow run release.yml --ref main; fi

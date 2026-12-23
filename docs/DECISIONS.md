@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Shared answers go into every home's data with nobody in between, data-only releases included | Maintainer's decision: he won't handle issues. So a listed address is only ever Likely, can't raise the "says it's local" repair, waits a week and gives way to disagreement |
+| 2026-12-23 | Developers are no longer asked to document an address. *Replaces the drafts at 50 homes* | It needs someone to answer the replies. Using answers for less needs no new consent |
 | 2026-12-23 | Users can see every message exactly as sent, saved before it leaves, with what the site kept and ways to check independently | Maintainer's direction: users can't be asked to take our word for it |
 | 2026-12-23 | Build optional sharing now, both parts, as a beta; decide about 0.2.0 when the maintainer's learning period ends | Maintainer's decision. It replaces the plan to wait for DNS lookups to reach a normal release. Amends "no telemetry": still none unless you turn it on |
 | 2026-12-23 | Two switches, both off; every message sent separately at a random time | The two say different things about a home, and nothing should tie one message to another |

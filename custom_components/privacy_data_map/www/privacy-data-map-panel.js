@@ -591,8 +591,8 @@ class PrivacyDataMapPanel extends HTMLElement {
           ${s.health ? `<pre class="sent">${esc(JSON.stringify(s.health, null, 1))}</pre>` : `<p class="muted small">Ready a few minutes after Home Assistant starts.</p>`}</div>
         <div class="ex"><div class="ex-head"><strong>Shared answers</strong>${state(s.answers_on)}</div>
           <div class="small">Which integration uses an address nobody could identify. Sent as a hash, one at a time.</div>
-          <div class="small"><strong>Used only</strong> to add the address to the data every home gets and, if fifty homes agree, to ask the
-            integration's developer to document it. Published once ten agree, never with who sent it.</div>
+          <div class="small"><strong>Used only</strong> to add the address to the data every home gets. That happens automatically once ten
+            homes agree, and is public, but never says who sent it.</div>
           <div class="small muted">${s.answers_on ? "Found here:" : "Could be shared:"}</div><div class="small">${found}</div></div>
       </div>
     </section>

@@ -323,10 +323,11 @@ def test_uses_are_stated_everywhere_the_same() -> None:
         "learning from reloads is accurate enough to keep",
         "when a feature is ready to leave beta",
         "add the address to the data every home gets|add it to the data every home gets",
-        "to ask the integration's developer to document it",
     ):
         for place in places:
             assert any(option in place for option in use.split("|")), use
+    # An earlier use that was dropped.
+    assert not any("developer to document" in place for place in places)
 
 
 def test_bands() -> None:

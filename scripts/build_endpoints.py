@@ -3,7 +3,7 @@
     python scripts/build_endpoints.py [--check]
     python scripts/build_endpoints.py --update-suffixes   (needs tldextract)
 
-Reads kb/endpoints/*.yaml and endpoints/homeassistant.yaml. With --check it exits
+Reads kb/endpoints/*.yaml, endpoints/homeassistant.yaml and endpoints/observed.json. With --check it exits
 non-zero if the bundled file is out of date.
 """
 
@@ -20,6 +20,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "kb" / "endpoints"
 OWN = ROOT / "endpoints" / "homeassistant.yaml"
+# Written by scripts/shared_answers.py: what ten or more homes agree on.
+OBSERVED = ROOT / "endpoints" / "observed.json"
 COMPONENT = ROOT / "custom_components" / "privacy_data_map"
 OUT = COMPONENT / "endpoints.json"
 SUFFIXES = COMPONENT / "public_suffixes.txt"
@@ -62,6 +64,10 @@ def render() -> str:
                 "version": 1,
                 "homeassistant": own,
                 "integrations": integrations,
+                "observed": {
+                    domain: item["integration"]
+                    for domain, item in json.loads(OBSERVED.read_text()).items()
+                },
                 "shared": shared_suffixes(),
             },
             indent=0,
