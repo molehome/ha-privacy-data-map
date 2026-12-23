@@ -135,15 +135,25 @@ that build their hostnames while running. The code is `timing.py`.
 | Its last entry is turned off or removed | A host looked up at least six times before goes quiet for an hour, and for three times its longest usual gap, while other lookups carry on |
 
 - **Weighed against chance.** Each reload clue is scored by how likely a lookup was at that moment anyway, from up to a
-  day before it. A host polled every few minutes gives no clue. An hourly one needs three or four reloads, a quiet one two.
+  day before it. A host polled every few minutes gives no clue. An hourly one needs three or four reloads, a quiet one two or three.
+- **Misses count against it** (since 0.2.0b8). A reload with no lookup takes points off, but not for ever, because
+  caching can hide one.
+- **A lookup that was due anyway counts for nothing:** one that came when the usual gap since the last one was up.
+- **Integrations that reload themselves are left out,** and what they seemed to show is dropped: more than six reloads in
+  a day, or four in a row evenly spaced. Their reloads fall into step with other integrations' timers. Diagnostics list
+  them as `reloads_often`.
 - **Enough evidence** is two reloads or more, at least half of those seen, together 1 in 10,000 by chance, and clearly
   ahead of any other integration. Lookups that stop are enough on their own, unless they come back while it is still off.
 - **Left out:** the first five minutes after Home Assistant starts, the two hours after that (nothing to compare with),
   and any two integrations loading at the same time.
 - **Limits.** Caching can hide a lookup after a reload, so one missing proves little. Something else that always runs
-  at the same moment, such as an automation that reloads an integration at 04:00, could be named by mistake.
+  at the same moment could still be named by mistake.
 - **It never says an integration isn't local.** That repair needs data or code.
 - **In simulation** (90 hosts, 40 integrations, two weeks, 120 reloads) it named 26 hosts correctly for every 0.1 wrongly.
+  That missed integrations that reload themselves. With one of those added, 0.2.0b6 named about 12 of 80 unrelated hosts
+  wrongly; 0.2.0b8 named none, in 14 set-ups run 40 times each.
+- **First live check (0.2.0b7):** 3 wrong and none right before any deliberate reload, then 4 right and none wrong from
+  24 reloads. 0.2.0b8 starts the count again.
 - **The trial checks it.** Diagnostics hold `timing_check`: of the hosts whose integration is already known for certain,
   how many it gets `right` and `wrong`, and how many others it has `answered`.
 
@@ -233,6 +243,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | 3d (under way) | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
 | 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
 | Added (0.2.0b6) | Learning from reloads (step 6) | The trial shows it is right far more often than wrong |
+| Added (0.2.0b8) | Misses count, and integrations that reload themselves are left out (step 6) | None named wrongly in simulation |
 | Added (0.2.0b7) | Alerts as an event entity, a count of open alerts and a blueprint | No hostname reaches an entity |
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
 | Later | Reading more than one server | Separate decision |

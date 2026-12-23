@@ -201,7 +201,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         """How many alerts are still open, by kind."""
         counts = {"new_data_flows": len(self.baseline["pending"])}
         if self.dns is not None:
-            counts["dns_lookups"] = self.dns.open_alerts()
+            counts["dns_lookups"] = self.dns.open_alerts
         return counts
 
     def connections(self) -> dict[str, str]:

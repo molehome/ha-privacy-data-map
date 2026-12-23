@@ -377,6 +377,7 @@ async def test_attributes_and_stores_little(
         "summary",
         "clues",
         "judged",
+        "scoring",
     }
     assert stored["hosts"]["beekeeper.hivehome.com"] == {
         "host": "beekeeper.hivehome.com",
@@ -550,7 +551,7 @@ async def test_reloads_identify_an_integration(
     await step(entry, freezer, hours=5)
     assert rows(entry)["unexplained-example.com"]["confidence"] == "not_identified"
 
-    for _reload in range(2):
+    for _reload in range(3):
         for integration, name in ((hue, host), (hass_entry(hass, "hive"), known)):
             integration.mock_state(hass, ConfigEntryState.SETUP_IN_PROGRESS)
             report(hass, integration, "updated")
@@ -567,11 +568,12 @@ async def test_reloads_identify_an_integration(
     assert rows(entry)["hivehome.com"]["confidence"] == "matched"
     counts = entry.runtime_data.dns.counts()
     assert counts["timing_check"] == {
-        "judged": 4,
+        "judged": 6,
         "right": 1,
         "wrong": 0,
         "answered": 1,
     }
+    assert counts["reloads_often"] == []
     assert "example" not in json.dumps(counts)
 
     # It is still known after a restart.
@@ -579,6 +581,16 @@ async def test_reloads_identify_an_integration(
     await hass.async_block_till_done()
     await step(entry, freezer, minutes=15)
     assert rows(entry)["unexplained-example.com"]["owner_ids"] == ["hue"]
+
+    # Clues stored by a version that scored them differently are dropped.
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    hass_storage["privacy_data_map.dns"]["data"].pop("scoring")
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    await step(entry, freezer, minutes=15)
+    row = rows(entry)["unexplained-example.com"]
+    assert row["confidence"] == "not_identified"
+    assert entry.runtime_data.dns.counts()["timing_check"]["judged"] == 0
     hue.mock_state(hass, ConfigEntryState.NOT_LOADED)
     hass_entry(hass, "hive").mock_state(hass, ConfigEntryState.NOT_LOADED)
 

@@ -90,7 +90,7 @@ from .endpoints import (
     Matcher,
     hosts_in,
 )
-from .timing import Clues, TimingLearner
+from .timing import SCORING, Clues, TimingLearner
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -190,6 +190,8 @@ class Stored(TypedDict):
     clues: Clues
     # Reloads and stops judged so far.
     judged: int
+    # Which way of scoring those clues came from.
+    scoring: int
 
 
 @dataclass(slots=True)
@@ -277,6 +279,7 @@ def _empty(today: str) -> Stored:
         "summary": None,
         "clues": {},
         "judged": 0,
+        "scoring": SCORING,
     }
 
 
@@ -307,6 +310,8 @@ class DnsObserver:
     # Integration domain -> connection label, from the latest scan.
     connections: Callable[[], dict[str, str]]
     status: _Status = field(default_factory=_Status)
+    # How many lookups are waiting for the user.
+    open_alerts: int = 0
     _data: Stored | None = None
     _source: DnsSource | None = None
     _matcher: Matcher | None = None
@@ -335,6 +340,9 @@ class DnsObserver:
         if stored := await _store(self.hass).async_load():
             # Earlier betas stored fewer fields.
             self._data = {**_empty(stored["started"]), **stored}  # type: ignore[typeddict-item]
+            if stored.get("scoring") != SCORING:
+                # 0.2.0b6 and b7 never counted a miss, so start again.
+                self._data.update(clues={}, judged=0, scoring=SCORING)
         self._source = SOURCES[self.config.get(CONF_DNS_SERVER, SERVER_TELLTALE)](
             self.config[CONF_DNS_URL],
             self.config[CONF_DNS_TOKEN],
@@ -372,6 +380,7 @@ class DnsObserver:
         )
         # Repairs aren't kept across a restart; put back any still open.
         self._update_alerts(self._data, raise_new=False)
+        self.on_update()
         self._states = {
             entry.entry_id: entry.state
             for entry in self.hass.config_entries.async_entries()
@@ -613,6 +622,7 @@ class DnsObserver:
                 data["unknown_day"] = today
             data["alerted"] = sorted(alerted)
         shown = [r for r in rows if r["key"] in alerted]
+        self.open_alerts = len(shown)
         self._announce([r for r in shown if r["key"] not in before])
         self._set_issue(
             ISSUE_DNS_LOCAL, [r for r in shown if r["alert"] == ALERT_LOCAL]
@@ -638,16 +648,6 @@ class DnsObserver:
             found.setdefault(kind, []).append(label)
         for kind, labels in found.items():
             async_dispatcher_send(self.hass, SIGNAL_ACTIVITY, kind, labels)
-
-    def open_alerts(self) -> int:
-        """How many lookups are waiting for the user."""
-        if self._data is None or self._matcher is None:
-            return 0
-        alerted = set(self._data["alerted"])
-        return sum(
-            bool(row["alert"]) and row["key"] in alerted
-            for row in self._rows(self._data)
-        )
 
     def _set_issue(self, issue: str, rows: list[dict[str, Any]]) -> None:
         if not rows:
@@ -1113,6 +1113,7 @@ class DnsObserver:
                 )
             ),
             "timing_check": self._timing_check(),
+            "reloads_often": self._learner.reloads_often() if self._learner else [],
             "learning": view["learning"],
             "status": view["status"],
         }

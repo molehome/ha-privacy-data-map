@@ -79,7 +79,7 @@ def test_an_hourly_host_needs_more_evidence() -> None:
     home = Home()
     home.every("hourly.example", HOUR, START + 40 * HOUR)
     answers = []
-    for hour in (8, 11, 14, 17):
+    for hour in (8, 11, 15, 18):
         when = START + hour * HOUR + timedelta(minutes=30)
         home.reload("hue", when)
         home.look_up("hourly.example", when + timedelta(seconds=4))
@@ -117,14 +117,14 @@ def test_too_soon_after_starting() -> None:
 def test_reloads_without_a_lookup_count_against() -> None:
     """Twice out of six isn't a pattern."""
     home = Home()
-    for n, hour in enumerate((4, 6, 8, 10, 12, 14)):
+    for n, hour in enumerate((4, 6, 9, 10, 12, 15)):
         when = START + hour * HOUR
         home.reload("hue", when)
         if n < 2:
             home.look_up("quiet.example", when + timedelta(seconds=4))
-    home.run_to(START + 9 * HOUR)
+    home.run_to(START + 8 * HOUR)
     assert home.learner.owner("quiet.example") == "hue"
-    assert home.run_to(START + 16 * HOUR) == {"quiet.example"}
+    assert home.run_to(START + 17 * HOUR) == {"quiet.example"}
     assert home.learner.owner("quiet.example") is None
 
 
@@ -183,3 +183,58 @@ def test_what_was_learned_survives_a_restart() -> None:
     assert home.learner.owner("quiet.example") == "hue"
     home.learner.judge(home.now, HOSTS - {"quiet.example"})
     assert clues == {}
+
+
+@pytest.mark.parametrize("minutes", [15, 60, 240])
+def test_an_integration_that_reloads_itself(minutes: int) -> None:
+    """Its reloads fall into step with other timers, so they prove nothing."""
+    home = Home()
+    home.every("hourly.example", timedelta(minutes=minutes), START + 47 * HOUR)
+    when = START + 3 * HOUR
+    while when < START + 46 * HOUR:
+        # Always just before the lookup, which has its own reason.
+        home.reload("noisy", when + timedelta(seconds=12), seconds=1)
+        when += timedelta(minutes=minutes)
+    home.run_to(START + 48 * HOUR)
+    assert home.learner.owner("hourly.example") is None
+    assert home.learner.reloads_often() == ["noisy"]
+
+
+def test_what_a_noisy_integration_seemed_to_show_is_dropped() -> None:
+    """Evidence from before it was noticed goes too."""
+    home = Home()
+    hours = (4, 6, 9, 10, 12, 15, 17)
+    for hour in hours:
+        when = START + hour * HOUR
+        home.reload("noisy", when)
+        home.look_up("quiet.example", when + timedelta(seconds=4))
+        home.run_to(when + HOUR)
+        expected = "noisy" if 4 < hour < hours[-1] else None
+        assert home.learner.owner("quiet.example") == expected
+    assert home.learner.clues == {}
+
+
+def test_a_lookup_that_was_due_is_not_a_clue() -> None:
+    """Neither for nor against."""
+    home = Home()
+    home.every("hourly.example", HOUR, START + 20 * HOUR)
+    for hour in (6, 9, 11):
+        home.reload("hue", START + hour * HOUR)
+    home.run_to(START + 13 * HOUR)
+    assert home.learner.judged == 3
+    assert home.learner.clues == {}
+
+
+def test_misses_are_forgiven_in_time() -> None:
+    """A long run of them can't sink an integration for good."""
+    clues: Clues = {
+        "quiet.example": {
+            "hue": {"hits": 1, "tries": 1, "score": 0.0, "stopped": False}
+        }
+    }
+    home = Home(clues)
+    for hour in (4, 6, 9, 10, 13):
+        home.reload("hue", START + hour * HOUR)
+    home.run_to(START + 15 * HOUR)
+    assert clues["quiet.example"]["hue"]["tries"] == 6
+    assert clues["quiet.example"]["hue"]["score"] == -2.0
