@@ -102,7 +102,8 @@ Nobody should have to take our word for it.
 
 - **A hash is not a lock.** Whoever holds it can test guesses, so a well-known pair can be worked out before ten homes send it.
 - **The threshold is the site's promise.** The home trusts the site when it says that ten agree.
-- **Cloudflare sees the IP address** in transit, as with any request. We don't log it.
+- **Cloudflare sees the IP address** in transit, as with any request. We don't log it. What is kept is stored in the EU, but the
+  request may pass through a Cloudflare location elsewhere.
 - **It can't be undone.** With no ID, one home's share can't be found and deleted. The options screen says so first.
 - **Counting is rough.** One network block counts once per answer, so neighbours can be missed and a home that changes
   provider can count twice.

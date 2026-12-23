@@ -1,4 +1,4 @@
--- privacydatamap-reviews (D1). No email addresses are ever stored.
+-- privacydatamap-reviews-eu (D1, restricted to the EU). No email addresses are ever stored.
 CREATE TABLE IF NOT EXISTS reviews (
   id            TEXT PRIMARY KEY,
   domain        TEXT NOT NULL,              -- integration domain reviewed

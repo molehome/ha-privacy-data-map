@@ -206,7 +206,7 @@ Only in beta versions. Privacy Data Map can't be tested in every kind of home, s
 
 - **You see it first.** The options screen shows the report exactly as it would be sent, and the panel's **Sharing** tab lists everything sent.
 - **You can check it yourself.** Each message is saved in that tab before it leaves, as the exact text sent, with the request's headers and what the site said it kept. You can download the list, compare it with your own DNS server's log, and read the code of the version you run.
-- **Your network address isn't stored**, only a coded fingerprint so a home isn't counted twice. Like any web request, it does reach Cloudflare, the site's host.
+- **Your network address isn't stored**, only a coded fingerprint so a home isn't counted twice. Like any web request, it does reach Cloudflare, the site's host. What we keep is stored in the EU.
 - **It can't be undone.** With no ID, we can't find what one home sent. Turning it off stops anything more.
 - **Other homes can be wrong**, so what they work out is shown as Likely, and never on its own says that an integration isn't local. If homes disagree, it isn't used.
 

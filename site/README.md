@@ -10,7 +10,7 @@ a Cloudflare Worker serves them and runs the review API.
 | `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
 | `worker/index.js` | The API: reviews, medals, live medals, integration requests, policy links; daily clean-up |
 | `worker/share.js` | Opt-in sharing from Home Assistant: weekly totals, answers, names, the Monday summary ([design](../docs/SHARING.md)) |
-| `schema.sql` | D1 schema (`privacydatamap-reviews`) |
+| `schema.sql` | D1 schema (`privacydatamap-reviews-eu`) |
 | `data/integrations.json` | Integrations that can be requested |
 | `data/disposable-domains.txt` | Disposable email domains (ivolo/disposable-email-domains, MIT) |
 
@@ -21,7 +21,7 @@ cd site
 npm ci
 pip install pyyaml
 printf 'TURNSTILE_SECRET=1x0000000000000000000000000000000AA\nPEPPER=local\nTURNSTILE_HOSTNAME=\nSITE_ORIGIN=http://privacydatamap.org\n' > .dev.vars   # wrangler dev rewrites Origin to the route host
-npx wrangler d1 execute privacydatamap-reviews --local --file schema.sql
+npx wrangler d1 execute privacydatamap-reviews-eu --local --file schema.sql
 TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 ```
 
@@ -30,6 +30,10 @@ TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 - Deployed by Cloudflare Workers Builds from `main` (root `site`, build `pip install --quiet pyyaml==6.0.3 && python3 build.py`, deploy `npx wrangler deploy`).
 - Secrets on the Worker: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY`. `PEPPER` keys every fingerprint; rotating it resets duplicate detection.
 - No email address is ever stored. See `src/privacy.html`.
+- The database, `privacydatamap-reviews-eu`, was created with `--jurisdiction eu`, so Cloudflare only runs it and stores its data in the EU. This
+  can't be added later: create any replacement with it too. It covers the database only. The Worker answers from whichever
+  Cloudflare location is nearest the visitor, and email, Turnstile and Web Analytics are separate, so the notice says
+  "stored in the EU", never "doesn't leave the EU".
 
 ## Review form
 
@@ -53,7 +57,7 @@ A confirmed review is stored with status `held`, and doesn't count, when `held_r
 when none are left. To see them:
 
 ```sh
-npx wrangler d1 execute privacydatamap-reviews --remote --command \
+npx wrangler d1 execute privacydatamap-reviews-eu --remote --command \
   "SELECT id, domain, held_reason, answers, comment, datetime(created_at/1000,'unixepoch') FROM reviews WHERE status='held'"
 ```
 
@@ -119,7 +123,7 @@ If the site sends anything but entry names and the five medal levels, the run st
   moment, withdrawals, the dispute limit, caching and malformed input.
 
 `schema.sql` can be run again safely. Apply a change to it before pushing Worker code that needs it, because `main` deploys itself:
-`npx wrangler d1 execute privacydatamap-reviews --remote --file schema.sql`.
+`npx wrangler d1 execute privacydatamap-reviews-eu --remote --file schema.sql`.
 
 ## Integration requests
 

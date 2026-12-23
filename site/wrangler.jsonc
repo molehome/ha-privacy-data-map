@@ -14,7 +14,9 @@
     "run_worker_first": ["/api/*", "/review/confirm"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "privacydatamap-reviews", "database_id": "16f46853-00b4-47c6-b04b-e64a6eff5779" }
+    // Created with jurisdiction "eu": it only runs and stores data in the EU. That can't be added to an existing
+    // database, so any replacement must be created with it too. The privacy notice relies on this.
+    { "binding": "DB", "database_name": "privacydatamap-reviews-eu", "database_id": "6472216e-9263-4416-bb65-7607f15e882c" }
   ],
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["review@privacydatamap.org"] }],
   "vars": {

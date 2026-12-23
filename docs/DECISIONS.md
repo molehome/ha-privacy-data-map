@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | The site's database is restricted to the EU (new D1 database with jurisdiction `eu`, data copied across) | It happened to be in London with nothing holding it there. A privacy project should be able to say where its data is stored |
 | 2026-12-23 | No normal release while a beta is in play. *Replaces releasing a new beta after each normal one* | Maintainer's decision. Nobody on a beta can be offered an older feature set |
 | 2026-12-23 | Automatic releases raise only the last version number, every two weeks, for data only, and never during a beta. The maintainer sets the first two | Maintainer's decision. 0.2.0 is his, due in the first week of January; 0.2.1 is the first automatic one |
 | 2026-12-23 | Shared answers go into every home's data with nobody in between, data-only releases included | Maintainer's decision: he won't handle issues. So a listed address is only ever Likely, can't raise the "says it's local" repair, waits a week and gives way to disagreement |
