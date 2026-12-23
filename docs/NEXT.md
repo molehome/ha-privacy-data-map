@@ -1,13 +1,13 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b8 is the latest beta. New here? Read
+Last updated: 2026-12-23. v0.1.0 is the latest release; 0.2.0b9 is the latest beta. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b8: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds 0.2.0b9: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
 | Knowledge base (`kb/`) | 202 entries, all drafts ("Needs review"); 9 of them incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `blitzortung`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `ecovacs`, `ariston`: policy only in the app). Another 32 list something that couldn't be checked, under `gaps` |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 46 entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
@@ -26,7 +26,7 @@ The maintainer runs Actions → Release → Run workflow. It publishes the versi
 **A normal release while the beta is running** (a knowledge-base update, say):
 
 1. Set the version to `0.1.1`, add its notes, and release. DNS lookups are hidden in it.
-2. Then set the next beta, such as `0.2.0b9`, add its notes, and release that too.
+2. Then set the next beta, such as `0.2.0b10`, add its notes, and release that too.
 
 Don't skip step 2. The Marketplace offers a beta only while it is newer than the latest normal release, so beta users
 would otherwise be offered 0.1.1, which turns DNS lookups off (their settings and what was learned are kept).
@@ -40,7 +40,7 @@ would otherwise be offered 0.1.1, which turns DNS lookups off (their settings an
 | Certificate alerts | On for both domains: Cloudflare emails the maintainer when a certificate is issued |
 | TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
 | Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY` (Ed25519 `secret_key`, sign only, generated inside Cloudflare, never exported). Invocation logs off |
-| Database | D1 `privacydatamap-reviews`: tables `reviews`, `withdrawn`, `requests`, `request_log`, `policy_submissions`. Apply `site/schema.sql` changes before pushing the Worker code that needs them |
+| Database | D1 `privacydatamap-reviews`: tables `reviews`, `withdrawn`, `requests`, `request_log`, `policy_submissions`, and for sharing `share_totals`, `share_seen`, `share_answers`, `share_names`, `share_rate`. Apply `site/schema.sql` changes before pushing the Worker code that needs them |
 | Analytics | Cloudflare Web Analytics, no cookies, script tag added by `site/build.py` (since 2026-12-21). Automatic insertion stays off |
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
 | Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk. Quota 200 a day (checked 2026-12-20 via `GET /accounts/{id}/email/sending/limits`); it rises automatically with reputation, or on request. Workers Paid includes 3,000 a month, then $0.35 per 1,000. Reputation healthy; suspension risk at 2% complaints, 70% bounces or 40% spam rejections (after 100 sends) sustained for 168 h. If the quota rises, raise `MAX_EMAILS_PER_DAY` to about 75% of it |
@@ -51,7 +51,7 @@ would otherwise be offered 0.1.1, which turns DNS lookups off (their settings an
 ## Decided, so don't reopen
 
 - One branch: `main`.
-- The integration makes no network calls unless the user turns on live medal updates (off by default, the only internet call) or, in betas, adds their own DNS server; bundled medals ship as a snapshot.
+- The integration makes no network calls unless the user turns on live medal updates (off by default, in normal versions the only internet call) or, in betas, adds their own DNS server or turns on sharing; bundled medals ship as a snapshot.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
 - Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.

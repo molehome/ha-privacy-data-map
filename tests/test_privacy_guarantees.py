@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.privacy_data_map.dns_source import SOURCES
+from custom_components.privacy_data_map.sharing import HEALTH_FIELDS
 
 COMPONENT = Path(__file__).parents[1] / "custom_components" / "privacy_data_map"
 
@@ -23,16 +24,18 @@ FORBIDDEN_JS = re.compile(
 )
 
 
-# The two exceptions, both off unless the user turns them on: live medal updates
-# from the internet, and the user's own DNS server on the local network.
+# The three exceptions, all off unless the user turns them on: live medal updates and
+# sharing with the project, both with one site on the internet, and the user's own DNS
+# server on the local network.
 NETWORK_MODULE = "live_medals.py"
+SHARING_MODULE = "sharing.py"
 LOCAL_NETWORK_MODULE = "dns_source.py"
 
 
 def test_python_makes_no_network_calls() -> None:
-    """No module but the two opt-in ones opens a network connection."""
+    """No module but the three opt-in ones opens a network connection."""
     for path in COMPONENT.rglob("*.py"):
-        if path.name in (NETWORK_MODULE, LOCAL_NETWORK_MODULE):
+        if path.name in (NETWORK_MODULE, LOCAL_NETWORK_MODULE, SHARING_MODULE):
             continue
         assert not FORBIDDEN_PYTHON.search(path.read_text()), path.name
 
@@ -45,7 +48,35 @@ def test_live_medal_module_calls_one_fixed_address() -> None:
     assert not re.search(r"https?://", source)
     const = (COMPONENT / "const.py").read_text()
     urls = re.findall(r"https?://[^\s\"']+", const)
-    assert urls == ["https://privacydatamap.org/api/live-medals"]
+    assert urls == [
+        "https://privacydatamap.org/api/live-medals",
+        "https://privacydatamap.org/api/share/health",
+        "https://privacydatamap.org/api/share/answer",
+        "https://privacydatamap.org/api/share/name",
+    ]
+
+
+def test_sharing_module_sends_three_fixed_messages() -> None:
+    """One request, to fixed addresses, never redirected; fields are pinned."""
+    source = (COMPONENT / SHARING_MODULE).read_text()
+    assert source.count("session.post(") == source.count("session.") == 1
+    assert source.count("self._post(") == 3
+    assert "allow_redirects=False" in source
+    assert not re.search(r"https?://", source)
+    assert HEALTH_FIELDS == (
+        "v",
+        "pdm",
+        "ha",
+        "install",
+        "dns",
+        "reading",
+        "learning",
+        "matched",
+        "likely",
+        "unidentified",
+        "reload_right",
+        "reload_wrong",
+    )
 
 
 def test_dns_module_stays_on_the_local_network() -> None:

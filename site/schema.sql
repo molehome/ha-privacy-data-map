@@ -64,3 +64,41 @@ CREATE TABLE IF NOT EXISTS policy_submissions (
 );
 CREATE INDEX IF NOT EXISTS policy_submissions_net ON policy_submissions (net_hash, created_at);
 CREATE INDEX IF NOT EXISTS policy_submissions_domain ON policy_submissions (domain, url);
+
+-- Sharing from Home Assistant (opt-in, off by default). See worker/share.js.
+-- WITHOUT ROWID: rows are kept in key order, so the order they arrived in isn't recorded.
+
+-- Weekly totals of health reports. The reports themselves are never stored. Deleted after 400 days.
+CREATE TABLE IF NOT EXISTS share_totals (
+  week  TEXT NOT NULL,                      -- Monday, UTC
+  field TEXT NOT NULL,
+  value TEXT NOT NULL,
+  n     INTEGER NOT NULL,
+  PRIMARY KEY (week, field, value)
+) WITHOUT ROWID;
+-- Which connections already reported this week. A new fingerprint each week; deleted after 8 days.
+CREATE TABLE IF NOT EXISTS share_seen (
+  home_hash TEXT PRIMARY KEY,               -- HMAC of the week and the connection (IPv4 address, IPv6 /64)
+  day       TEXT NOT NULL
+) WITHOUT ROWID;
+-- Answers: which integration uses an address, as a hash of the pair. Deleted after 100 days.
+CREATE TABLE IF NOT EXISTS share_answers (
+  hash      TEXT NOT NULL,                  -- PBKDF2 of "domain|integration"
+  home_hash TEXT NOT NULL,                  -- HMAC of this answer and the network block, so one home's answers don't match
+  how       TEXT NOT NULL CHECK (how IN ('reload', 'off')),
+  day       TEXT NOT NULL,
+  PRIMARY KEY (hash, home_hash)
+) WITHOUT ROWID;
+-- The names behind a hash, accepted only once 10 networks sent it.
+CREATE TABLE IF NOT EXISTS share_names (
+  hash        TEXT PRIMARY KEY,
+  domain      TEXT NOT NULL,
+  integration TEXT NOT NULL,
+  day         TEXT NOT NULL
+) WITHOUT ROWID;
+-- How much one network sent today, of any kind. A new fingerprint each day; deleted after a day or two.
+CREATE TABLE IF NOT EXISTS share_rate (
+  net_hash TEXT PRIMARY KEY,                -- HMAC of the day and the network block
+  day      TEXT NOT NULL,
+  n        INTEGER NOT NULL
+) WITHOUT ROWID;

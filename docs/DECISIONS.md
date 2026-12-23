@@ -4,6 +4,11 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-23 | Build optional sharing now, both parts, as a beta; decide about 0.2.0 when the maintainer's learning period ends | Maintainer's decision. It replaces the plan to wait for DNS lookups to reach a normal release. Amends "no telemetry": still none unless you turn it on |
+| 2026-12-23 | Two switches, both off; every message sent separately at a random time | The two say different things about a home, and nothing should tie one message to another |
+| 2026-12-23 | A health report is counted and discarded, and its totals are emailed, not published | A stored row would describe a home, and with few homes a total does too |
+| 2026-12-23 | Names only after 10 networks, confirmed at 50. Drafts for other projects stay in this repository until a person sends them | Raising the number later is easy; lowering it would need consent again. A wrong complaint is public |
+| 2026-12-23 | Diagnostics are no longer called safe to post in public | They list every integration in the home |
 | 2026-12-23 | Design and test for the whole Home Assistant install base; the maintainer's home is one test case | Maintainer's direction. Thresholds fitted to one home would fail in others |
 | 2026-12-23 | Step 6 counts misses, ignores lookups that were due, and leaves out integrations that reload themselves. Clues from 0.2.0b6 and b7 are dropped | Live, it got 3 known hosts wrong before any deliberate reload. In simulation a self-reloading integration caused about 12 wrong answers in 80 |
 | 2026-12-22 | CodeQL skips `tests/` and `site/test/` | Its URL check flagged six test assertions that only look for a domain name in a result. Real alerts should stand out. Everything that ships is still scanned |

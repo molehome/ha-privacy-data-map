@@ -37,6 +37,7 @@ STEP_NONE = "none"
 # Kinds that say an integration is expected to call the host.
 _CALLED = frozenset({"vendor", "auth", "telemetry", "optional"})
 
+_NAME_RE = re.compile(r"[a-z0-9_-]+(?:\.[a-z0-9_-]+)+")
 _HOST_RE = re.compile(r"^(?=.{4,253}$)[a-z0-9_-]{1,63}(\.[a-z0-9_-]{1,63})+$")
 
 
@@ -66,6 +67,7 @@ class PublicSuffixes:
         # Names a company runs for its customers, such as s3.amazonaws.com. They
         # are looked up in their own right, unlike co.uk.
         self._private: set[str] = set()
+        self._private_wild: set[str] = set()
         private = False
         for rule in rules:
             private = private or rule == "// PRIVATE"
@@ -76,6 +78,8 @@ class PublicSuffixes:
                 self._except.add(name[1:])
             elif name.startswith("*."):
                 self._wild.add(name[2:])
+                if private:
+                    self._private_wild.add(name[2:])
             else:
                 self._plain.add(name)
                 if private:
@@ -95,6 +99,15 @@ class PublicSuffixes:
             if name in self._plain or ".".join(labels[i + 1 :]) in self._wild:
                 return ".".join(labels[i - 1 :]) if i else None
         return None
+
+    def under_private(self, domain: str) -> bool:
+        """Whether customers of one company get names here, as with duckdns.org."""
+        parent = domain.partition(".")[2]
+        return (
+            domain in self._private
+            or parent in self._private
+            or parent.partition(".")[2] in self._private_wild
+        )
 
 
 def _under(host: str, parent: str) -> bool:
@@ -289,3 +302,28 @@ def hosts_in(value: Any, suffixes: PublicSuffixes) -> set[str]:
         if suffixes.registrable(host):
             found.add(host)
     return found
+
+
+def personal_in(value: Any, suffixes: PublicSuffixes) -> set[str]:
+    """Every public domain in some settings, however it is written.
+
+    Unlike hosts_in, this looks inside longer text and at email addresses.
+    """
+    found: set[str] = set()
+    if isinstance(value, Mapping):
+        for key, item in value.items():
+            found |= personal_in(key, suffixes) | personal_in(item, suffixes)
+    elif isinstance(value, (list, tuple, set)):
+        for item in value:
+            found |= personal_in(item, suffixes)
+    elif isinstance(value, str) and "." in value:
+        for name in _NAME_RE.findall(value[:100_000].lower()):
+            if suffixes.registrable(host := normalise(name)):
+                found.add(host)
+    return found
+
+
+def public_integrations() -> frozenset[str]:
+    """Integrations anyone can install: built in, or seen in many homes."""
+    path = Path(__file__).parent / "public_integrations.txt"
+    return frozenset(path.read_text(encoding="utf-8").split())

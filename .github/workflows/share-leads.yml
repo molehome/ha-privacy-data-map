@@ -1,0 +1,32 @@
+name: DNS leads
+
+# Opens one issue here for each address and integration that ten or more homes agree on
+# (opt-in sharing), with a draft message for the project behind the integration. It never
+# writes to another project: a person decides whether to send the draft.
+on:
+  schedule:
+    - cron: "41 6 * * 6"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: share-leads
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write   # proves to privacydatamap.org that this workflow is asking
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sync lead issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/share_leads.py

@@ -13,6 +13,8 @@ from .const import (
     CONF_DNS_TOKEN,
     CONF_DNS_USERNAME,
     CONF_LIVE_MEDALS,
+    CONF_SHARE_ANSWERS,
+    CONF_SHARE_HEALTH,
     DATA_DNS_TOKEN,
     DATA_DNS_USERNAME,
     DOMAIN,
@@ -23,6 +25,7 @@ from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
 from .live_medals import LiveMedals
 from .observation import DnsObserver, async_dns_available, async_remove_store
 from .panel import async_register_panel, async_unregister_panel
+from .sharing import Sharing, async_remove_sharing_store
 from .websocket import async_register_websocket
 
 PLATFORMS: list[Platform] = [Platform.EVENT, Platform.SENSOR]
@@ -87,6 +90,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
         # Turned off, or never on: keep nothing that was learned.
         await async_remove_store(hass)
 
+    if await async_dns_available(hass):
+        # On trial with DNS lookups, in beta versions only. Sends nothing unless the
+        # user turned on one of the two; the panel shows what it would send.
+        coordinator.sharing = Sharing(
+            hass,
+            coordinator,
+            health=bool(entry.options.get(CONF_SHARE_HEALTH, False)),
+            answers=bool(entry.options.get(CONF_SHARE_ANSWERS, False)),
+        )
+        await coordinator.sharing.async_load()
+        entry.async_on_unload(coordinator.sharing.async_stop)
+
     async def _first_scan(_hass: HomeAssistant) -> None:
         # Runs once Home Assistant has started, so the first scan (the
         # baseline) sees every integration, not just those loaded so far.
@@ -96,6 +111,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
             coordinator.live_medals.async_start()
         if coordinator.dns is not None:
             coordinator.dns.async_start()
+        if coordinator.sharing is not None:
+            coordinator.sharing.async_start()
 
     # Entities first, so the activity entity hears what the first scan finds.
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
@@ -118,4 +135,5 @@ async def async_remove_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> 
     coordinator = PrivacyDataMapCoordinator(hass, entry)
     await coordinator.async_remove_store()
     await async_remove_store(hass)
+    await async_remove_sharing_store(hass)
     ir.async_delete_issue(hass, DOMAIN, ISSUE_NEW_FLOWS)

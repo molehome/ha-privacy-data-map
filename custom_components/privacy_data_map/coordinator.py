@@ -28,6 +28,7 @@ from .const import (
 from .live_medals import LiveMedals
 from .observation import DnsObserver
 from .scanner import Report, async_scan
+from .sharing import Sharing
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -80,6 +81,8 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         self.live_medals: LiveMedals | None = None
         # Set only when the user added a DNS server.
         self.dns: DnsObserver | None = None
+        # Set in beta versions; sends only what the user turned on.
+        self.sharing: Sharing | None = None
 
     async def async_load_baseline(self) -> None:
         """Load the stored baseline."""
@@ -130,6 +133,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             self.hass,
             live_medals=self.live_medals.status if self.live_medals else None,
             dns=self.dns is not None,
+            sharing=self.sharing.on if self.sharing else [],
         )
         await self._async_compare(report.flows)
         return report

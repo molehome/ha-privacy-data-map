@@ -8,6 +8,7 @@ written to disk, by the coordinator, for change detection.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import logging
@@ -79,6 +80,8 @@ class Report:
     live_medals: dict[str, Any] | None = None
     # Whether lookups are read from the user's DNS server.
     dns: bool = False
+    # Which kinds of sharing the user turned on: "health", "answers".
+    sharing: list[str] = field(default_factory=list)
 
     @property
     def cloud_integrations(self) -> list[IntegrationRecord]:
@@ -153,17 +156,27 @@ LIVE_MEDALS_NOTE = (
     "(hosted by Cloudflare) for review medals. It sends your IP address and nothing "
     "else. Turn it off in Privacy Data Map's options."
 )
+SHARE_HEALTH_NOTE = (
+    "You turned on the health report: once a week, whether Privacy Data Map works "
+    "here, in totals. See the Sharing tab for each one."
+)
+SHARE_ANSWERS_NOTE = (
+    "You turned on shared answers: which integration looks up an address nothing else "
+    "explains, sent as a hash. See the Sharing tab for each one."
+)
 
 
 async def async_scan(
     hass: HomeAssistant,
     live_medals: dict[str, Any] | None = None,
     dns: bool = False,
+    sharing: Sequence[str] = (),
 ) -> Report:
     """Scan the instance and return a report.
 
     live_medals is the status of the opt-in medal download, or None when off.
     dns says whether the user added a DNS server to read lookups from.
+    sharing lists what the user agreed to share with the project.
     """
     # An ignored discovery isn't set up: Home Assistant only remembers to stay quiet.
     entries = [
@@ -270,9 +283,11 @@ async def async_scan(
             )
         )
 
-    # The integration's own internet call, listed like any other flow while on.
+    # The integration's own internet calls, listed like any other flow while on.
     records.extend(
-        [_own_record(knowledge.get(DOMAIN), live)] if live_medals is not None else []
+        [_own_record(knowledge.get(DOMAIN), live, live_medals is not None, sharing)]
+        if live_medals is not None or sharing
+        else []
     )
 
     _apply_opt_ins(hass, records, dns, config_entries_by_domain)
@@ -295,18 +310,31 @@ async def async_scan(
         recorder_keep_days=adapters.recorder_keep_days(hass),
         live_medals=dict(live_medals) if live_medals is not None else None,
         dns=dns,
+        sharing=list(sharing),
     )
     report.flows = flow_keys(report)
     return report
 
 
 def _own_record(
-    own_kb: dict[str, Any] | None, live: dict[str, Any] | None
+    own_kb: dict[str, Any] | None,
+    live: dict[str, Any] | None,
+    medals: bool,
+    sharing: Sequence[str],
 ) -> IntegrationRecord:
-    """Privacy Data Map itself, while live medal updates are on."""
+    """Privacy Data Map itself, while anything that uses the internet is on."""
+    on = [
+        (name, note)
+        for used, name, note in (
+            (medals, "live medal updates", LIVE_MEDALS_NOTE),
+            ("health" in sharing, "health report", SHARE_HEALTH_NOTE),
+            ("answers" in sharing, "shared answers", SHARE_ANSWERS_NOTE),
+        )
+        if used
+    ]
     return IntegrationRecord(
         domain=DOMAIN,
-        name="Privacy Data Map (live medal updates)",
+        name=f"Privacy Data Map ({', '.join(name for name, _ in on)})",
         iot_class="cloud_polling",
         connection=CONNECTION_CLOUD,
         custom=True,
@@ -315,7 +343,7 @@ def _own_record(
         categories=[],
         evidence=EVIDENCE_SETUP,
         leaves_home=True,
-        note=LIVE_MEDALS_NOTE,
+        note=" ".join(note for _, note in on),
         kb=kb_module.summarise(own_kb, live=live) if own_kb else None,
     )
 

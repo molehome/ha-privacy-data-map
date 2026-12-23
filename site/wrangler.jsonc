@@ -19,6 +19,8 @@
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["review@privacydatamap.org"] }],
   "vars": {
     "FROM_ADDRESS": "review@privacydatamap.org",
+    // Forwards to the maintainer. Gets the weekly summary of shared health reports.
+    "SUMMARY_ADDRESS": "privacy@privacydatamap.org",
     "SITE_ORIGIN": "https://privacydatamap.org",
     "TURNSTILE_HOSTNAME": "privacydatamap.org"
   },

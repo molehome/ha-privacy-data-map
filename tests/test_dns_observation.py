@@ -1051,7 +1051,7 @@ async def test_off_by_default(hass: HomeAssistant, loaded: MockConfigEntry) -> N
     assert loaded.runtime_data.dns is None
     assert loaded.runtime_data.data.dns is False
     result = await hass.config_entries.options.async_init(loaded.entry_id)
-    assert result["menu_options"] == ["medals", "dns"]
+    assert result["menu_options"] == ["medals", "dns", "sharing"]
 
 
 async def test_options_add_change_and_turn_off(

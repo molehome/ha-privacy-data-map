@@ -4,7 +4,7 @@
 
 > **Status:** the latest release is v0.1.0; DNS lookups are on trial in beta versions. It has been submitted to the Marketplace (HACS) default list. Until it's accepted, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
-> **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on. Beta versions can also read your own DNS server on your local network, if you add it: [DNS lookups](#dns-lookups-beta-off-by-default).
+> **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. Normal versions have one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on. Beta versions add two more, also off by default: reading [your own DNS server](#dns-lookups-beta-off-by-default) on your local network, and [sharing with the project](#sharing-with-the-project-beta-off-by-default).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-record-dark.webp">
@@ -38,9 +38,9 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants`. Beta versions add `..._items_to_review` |
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description`. Beta versions add an Activity entity and a blueprint for easy [automations](#alerts-and-automations) |
 | Action | `privacy_data_map.rescan`, for administrators and automations (in v0.1.0, any signed-in user can run it) |
-| Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
+| Diagnostics | Counts and settings, with no entity names, addresses or passwords. The file does list your integrations, and Home Assistant adds your time zone and custom integrations, so look through it before posting it in public |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
-| Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default). Beta versions add [DNS lookups](#dns-lookups-beta-off-by-default) |
+| Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default). Beta versions add [DNS lookups](#dns-lookups-beta-off-by-default) and [sharing](#sharing-with-the-project-beta-off-by-default) |
 
 ### Alerts and automations
 
@@ -148,7 +148,7 @@ More reviews that keep an entry at the same medal don't create an update.
 
 ### Live medal updates (optional, off by default)
 
-**This is the only internet connection Privacy Data Map can make, and it happens only if you turn it on.** It is off when you
+**It happens only if you turn it on, and in normal versions it is the only internet connection Privacy Data Map can make.** It is off when you
 install, and it stays off unless you open **Settings → Devices & services → Privacy Data Map → Configure** and switch it on.
 
 | | |
@@ -159,7 +159,7 @@ install, and it stays off unless you open **Settings → Devices & services → 
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a cloud connection, Home Assistant shows the usual "New data leaving your home" repair when you turn it on, and the panel footer says the call is on |
 | Turning it off | Switch it off in the same place. Downloads stop immediately and the bundled medals apply again |
 
-The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py); a test checks that no other module opens a connection, apart from the DNS reader below.
+The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py); a test checks that no other module opens a connection, apart from the DNS reader and the sharing module below.
 
 ### DNS lookups (beta, off by default)
 
@@ -193,9 +193,26 @@ Some set-ups need a little more:
 The code is in [`dns_source.py`](custom_components/privacy_data_map/dns_source.py) (the connection) and
 [`observation.py`](custom_components/privacy_data_map/observation.py); the design is in [docs/DNS-INTEGRATION.md](docs/DNS-INTEGRATION.md).
 
+### Sharing with the project (beta, off by default)
+
+Only in beta versions. Privacy Data Map can't be tested in every kind of home, so you can choose to tell us how it does in yours. There are two separate choices, both off, in **Settings → Devices & services → Privacy Data Map → Configure → Share with the project**.
+
+| | Weekly health report | Shared answers |
+| --- | --- | --- |
+| What it sends | Versions, kind of DNS server, whether reading works, and results in bands such as "6-20" | A hash of one address and one integration your home worked out, when nobody else could identify it |
+| What it never sends | Integration names, addresses, country, time zone, any ID | Your list of integrations, full hostnames, anything from your own settings, private integrations |
+| What we keep | Weekly totals. The report itself is never stored | How many networks sent the same hash. Once ten have, your home may be asked for the two names |
+
+- **You see it first.** The options screen shows the report exactly as it would be sent, and the panel's **Sharing** tab lists everything sent.
+- **Your network address isn't stored**, only a coded fingerprint so a home isn't counted twice. Like any web request, it does reach Cloudflare, the site's host.
+- **It can't be undone.** With no ID, we can't find what one home sent. Turning it off stops anything more.
+- **We never write to other projects automatically.** If enough homes agree that an integration contacts an address it doesn't mention, a person decides whether to ask its developer.
+
+The code is in [`sharing.py`](custom_components/privacy_data_map/sharing.py) and [`site/worker/share.js`](site/worker/share.js). The design and its limits are in [docs/SHARING.md](docs/SHARING.md), and the [privacy notice](https://privacydatamap.org/privacy/#sharing) covers it.
+
 ## Design principles
 
-- **No network calls unless you ask.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. The single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Beta versions add one more on the same terms, to your own DNS server on your local network. Links in the panel only open in your browser when you click them.
+- **No network calls unless you ask.** No telemetry and no update checks unless you turn them on. The knowledge base and medal snapshot ship inside each release. In normal versions the single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Beta versions add two more on the same terms: your own DNS server on your local network, and [sharing with the project](#sharing-with-the-project-beta-off-by-default). Links in the panel only open in your browser when you click them.
 - **Read-only.** It never changes your configuration or blocks traffic.
 - **Stores labels and counts, never your data.** No entity states, locations or history are copied. With DNS lookups on (beta), it also stores the hostnames Home Assistant looked up.
 - **Facts, not verdicts.** No privacy score.
@@ -203,7 +220,7 @@ The code is in [`dns_source.py`](custom_components/privacy_data_map/dns_source.p
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline` (and `.storage/privacy_data_map.dns` while [DNS lookups](#dns-lookups-beta-off-by-default) are on), in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes both. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline` (and, in beta versions, `.storage/privacy_data_map.dns` while [DNS lookups](#dns-lookups-beta-off-by-default) are on and `.storage/privacy_data_map.sharing` for the log of anything you share), in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes them all. It sends nothing anywhere, unless you turn on live medal updates or sharing (see above); live medals are kept in memory only.
 
 ## How it works
 

@@ -26,6 +26,8 @@ from homeassistant import components
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "data" / "integrations.json"
+# The same names, for sharing.py: an integration that isn't here is never shared.
+BUNDLED = ROOT / "custom_components" / "privacy_data_map" / "public_integrations.txt"
 ANALYTICS = "https://analytics.home-assistant.io/data.json"
 CUSTOM = "https://analytics.home-assistant.io/custom_integrations.json"
 SKIP_TYPES = {"virtual", "system", "entity", "helper", "hardware"}
@@ -63,6 +65,7 @@ def main() -> int:
         out[domain] = [domain, total, "custom"]
     ordered = dict(sorted(out.items(), key=lambda kv: (-kv[1][1], kv[0])))
     OUT.write_text(json.dumps(ordered, separators=(",", ":"), ensure_ascii=False))
+    BUNDLED.write_text("\n".join(sorted(ordered)) + "\n")
     core = sum(1 for v in ordered.values() if v[2] == "core")
     print(
         f"Wrote {OUT.relative_to(ROOT)}: {core} built-in, {len(ordered) - core} custom"

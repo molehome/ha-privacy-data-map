@@ -263,6 +263,8 @@ class PrivacyDataMapPanel extends HTMLElement {
           ? this._renderRecord(report)
           : this._tab === "dns" && data.dns
           ? this._renderDns(data.dns)
+          : this._tab === "sharing" && data.sharing
+          ? this._renderSharing(data.sharing)
           : this._renderExposures(report),
       ].join("");
     }
@@ -361,7 +363,9 @@ class PrivacyDataMapPanel extends HTMLElement {
     return `<nav class="tabs">${tab("record", "Record of processing")}${tab(
       "exposures",
       "Exposures"
-    )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}</nav>`;
+    )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}${
+      this._data && this._data.sharing ? tab("sharing", "Sharing") : ""
+    }</nav>`;
   }
 
   _renderRecord(report) {
@@ -525,6 +529,59 @@ class PrivacyDataMapPanel extends HTMLElement {
     </section>`
         : ""
     }`;
+  }
+
+  _renderSharing(s) {
+    const pair = (p) => {
+      const [domain, integration] = String(p).split("|");
+      return `<code>${esc(domain)}</code> used by <code>${esc(integration)}</code>`;
+    };
+    const kinds = { health: "Health report", answer: "Answer, as a hash", name: "Answer, by name" };
+    const results = { sent: "Sent", refused: "Not accepted", failed: "Not delivered, will try again" };
+    const state = (on) => `<span class="pill ${on ? "cloud" : "neutral"}">${on ? "On" : "Off"}</span>`;
+    const waiting = new Map(s.waiting.map((w) => [w.pair, w.due]));
+    const found = s.found.length
+      ? `<ul class="list">${s.found
+          .map((p) => `<li>${pair(p)}${waiting.has(p) ? ` <span class="muted">· due ${esc(fmtDate(waiting.get(p)))}</span>` : ""}</li>`)
+          .join("")}</ul>`
+      : `<p class="muted">Nothing. Your home hasn't worked out any address that we couldn't already identify.</p>`;
+    const log = s.log
+      .map(
+        (e) => `<tr><td class="small">${esc(fmtDate(e.when))}</td>
+          <td>${esc(kinds[e.kind] || e.kind)}${e.about ? `<div class="small muted">${pair(e.about)}</div>` : ""}</td>
+          <td>${esc(results[e.result] || e.result)}</td>
+          <td><code class="sent">${esc(JSON.stringify(e.sent))}</code></td></tr>`
+      )
+      .join("");
+    return `<section class="card">
+      <h2>Sharing with the project</h2>
+      <p class="muted small">Optional, and off unless you turn it on in Settings → Devices &amp; services → Privacy Data Map → Configure.
+        Nothing here is sent while a switch is off.</p>
+      <div class="grid">
+        <div class="ex"><div class="ex-head"><strong>Weekly health report</strong>${state(s.health_on)}</div>
+          <div class="small">${
+            s.health_on
+              ? s.health_due
+                ? `Next one: ${esc(fmtDate(s.health_due))}`
+                : "The first one is being planned, for an hour or more from now."
+              : "Whether Privacy Data Map works here, in totals."
+          }</div>
+          <div class="small muted">${s.health_on ? "What it would say now:" : "What it would say:"}</div>
+          ${s.health ? `<pre class="sent">${esc(JSON.stringify(s.health, null, 1))}</pre>` : `<p class="muted small">Ready a few minutes after Home Assistant starts.</p>`}</div>
+        <div class="ex"><div class="ex-head"><strong>Shared answers</strong>${state(s.answers_on)}</div>
+          <div class="small">Which integration uses an address nobody could identify. Sent as a hash, one at a time.</div>
+          <div class="small muted">${s.answers_on ? "Found here:" : "Could be shared:"}</div><div class="small">${found}</div></div>
+      </div>
+    </section>
+    <section class="card flush">
+      <div class="section-head"><h2>Everything sent</h2><span class="muted small">The last 60, kept only here</span></div>
+      ${
+        log
+          ? `<div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Result</th>
+              <th scope="col">Exactly what was sent</th></tr></thead><tbody>${log}</tbody></table></div>`
+          : `<div class="dns-intro muted">Nothing has been sent.</div>`
+      }
+    </section>`;
   }
 
   _renderDnsSummary(summary, learning) {
@@ -812,6 +869,7 @@ function fmtDay(day) {
 function networkNote(report) {
   const on = [];
   if (report && report.live_medals) on.push("daily live medal updates from the internet");
+  if (report && report.sharing && report.sharing.length) on.push("sharing with the project (see the Sharing tab)");
   if (report && report.dns) on.push("reading your DNS server on your local network");
   return on.length
     ? `Read-only · network calls you turned on: ${on.join(", and ")} (turn off in the integration's options)`
@@ -985,6 +1043,7 @@ const STYLES = `
   .cat-head { display: flex; justify-content: space-between; gap: 8px; }
   .track { height: 8px; border-radius: 4px; background: var(--divider-color); }
   .track span { display: block; height: 8px; border-radius: 4px; background: var(--primary-color); }
+  .sent { font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
   footer { text-align: center; padding-top: 8px; }
 `;
 

@@ -8,13 +8,15 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b8: DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b9: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
 
 ## What to do next
 
+1. **Decide about 0.2.0 when learning ends (about 29 December):** the open points in [SHARING.md](SHARING.md#not-decided), and
+   how long the DNS trial should run. Everything is meant to go into 0.2.0.
 1. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It had 6 on 21 December, so it
    should end around 29 December, with a summary in the panel and a notification. The trial ends 30 days after that, with
    fewer than 5 unidentified domains.
@@ -65,7 +67,10 @@ Nothing. The next normal release's notes must say that `privacy_data_map.rescan`
 - **Nothing about the maintainer's home goes in this repository**: no addresses, node names or account-specific hostnames.
 - **A DNS reader makes only the requests in its `calls`.** Adding one means changing a test, the README and the design.
 - **Never send AdGuard Home an `older_than` it didn't give you.** It answers "nothing" instead of an error.
-- **Only `live_medals.py` and `dns_source.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
+- **Changing what sharing sends means changing the consent.** Fields are pinned in `sharing.py`, `site/worker/share.js`, tests,
+  the options screen, `docs/SHARING.md` and the privacy notice. Lowering the ten-home mark needs fresh consent too.
+- **Never publish the weekly totals.** With few homes, they describe single ones.
+- **Only `live_medals.py`, `dns_source.py` and `sharing.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
 - **Changing a `kb/<domain>.yaml` entry resets its medal.** Files in `kb/endpoints/` don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
@@ -88,6 +93,7 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | DNS design, alert rules, evidence steps | [DNS-INTEGRATION.md](DNS-INTEGRATION.md) |
 | Hostname data and how it is made | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md) |
 | Learning, storage, alerts, choices | `custom_components/privacy_data_map/observation.py` |
+| Sharing: what is sent and why it is safe | [SHARING.md](SHARING.md), `sharing.py`, `site/worker/share.js` |
 | Which integration was it | `endpoints.py`, `code_search.py` |
 | The panel | `www/privacy-data-map-panel.js` |
 | Why something is the way it is | [DECISIONS.md](DECISIONS.md) |

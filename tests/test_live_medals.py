@@ -227,8 +227,8 @@ async def test_turning_off_stops_and_forgets(
     assert aioclient_mock.call_count == calls
 
 
-async def test_options_text_says_only_internet_call(hass: HomeAssistant) -> None:
-    """The options screen states plainly that this is the only internet call."""
+async def test_options_text_says_when_it_connects(hass: HomeAssistant) -> None:
+    """The options screen states plainly when anything goes to the internet."""
     strings = json.loads(
         (
             Path(__file__).parents[1]
@@ -236,7 +236,7 @@ async def test_options_text_says_only_internet_call(hass: HomeAssistant) -> None
         ).read_text()
     )
     text = strings["options"]["step"]["medals"]["description"]
-    assert "only internet connection" in text
+    assert "no internet connection unless you turn on this" in text
     assert "http" not in text  # links go in placeholders (hassfest)
     assert "Off by default" in text
     assert "only if you choose it" in text

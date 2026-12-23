@@ -489,7 +489,8 @@ def home(entries: list[dict]) -> str:
   <ul>
     <li><strong>Change your setup.</strong> It only reads.</li>
     <li><strong>Make network calls you didn't ask for.</strong> The knowledge base ships inside the integration.
-    The only exception is optional and off by default: <a href="/reviews/#live-medals">live medal updates</a>.</li>
+    The exceptions are optional and off by default: <a href="/reviews/#live-medals">live medal updates</a> and, in beta
+    versions, <a href="/privacy/#sharing">sharing with the project</a> and reading your own DNS server.</li>
     <li><strong>Store your data.</strong> It keeps labels and counts, never values, names or locations.</li>
   </ul>
 </section>
@@ -908,7 +909,7 @@ an entry's medal has changed. They appear after you update Privacy Data Map in M
 box, the integration never contacts this site.</p>
 <h2 id="live-medals">Live medal updates (optional, off by default)</h2>
 <p>If you want medals sooner, you can turn on <strong>live medal updates</strong> in Privacy Data Map's options in
-Home Assistant. <strong>It is the only internet connection the integration can ever make, and only if you choose it.</strong></p>
+Home Assistant. <strong>It happens only if you choose it.</strong></p>
 <ul>
   <li><strong>What it does:</strong> once a day, at a random minute, it downloads one file of medal levels from this site.</li>
   <li><strong>What it sends:</strong> a plain request for that file. No identifier, no version, and nothing about your

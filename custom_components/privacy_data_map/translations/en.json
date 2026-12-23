@@ -89,21 +89,22 @@
     "step": {
       "init": {
         "title": "Privacy Data Map options",
-        "description": "The options below are optional and off by default.\n\n**Looking for System options?** Home Assistant adds two switches there for every integration. Leave both on.\n\n**Enable newly added entities** decides whether sensors added in a future version start working straight away. If it's off, they are added but stay disabled until you enable them. Your existing sensors don't change.\n\n**Enable polling for changes** lets Privacy Data Map rescan your setup every six hours. The scan happens inside Home Assistant and sends nothing out. If it's off, it still rescans when your integrations or entities change. This switch does not turn off DNS lookups or live medal updates: use the options below for those.",
+        "description": "The options below are optional and off by default.\n\n**Looking for System options?** Home Assistant adds two switches there for every integration. Leave both on.\n\n**Enable newly added entities** decides whether sensors added in a future version start working straight away. If it's off, they are added but stay disabled until you enable them. Your existing sensors don't change.\n\n**Enable polling for changes** lets Privacy Data Map rescan your setup every six hours. The scan happens inside Home Assistant and sends nothing out. If it's off, it still rescans when your integrations or entities change. This switch does not turn off DNS lookups, live medal updates or sharing: use the options below for those.",
         "menu_options": {
           "medals": "Live medal updates",
           "dns": "DNS lookups (beta)",
+          "sharing": "Share with the project (beta)",
           "dns_off": "Turn off DNS lookups and delete what was learned"
         }
       },
       "medals": {
         "title": "Live medal updates (optional)",
-        "description": "Off by default. Leave this off and Privacy Data Map never connects to the internet: medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from {site}. **This is the only internet connection Privacy Data Map can ever make, and it happens only if you choose it.**\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
+        "description": "Off by default. Leave this off and medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from {site}. **This happens only if you choose it.** Privacy Data Map makes no internet connection unless you turn on this or, in beta versions, sharing.\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
         "data": {
           "live_medals": "Download review medals once a day"
         },
         "data_description": {
-          "live_medals": "Off unless you turn it on. The only internet connection Privacy Data Map can make."
+          "live_medals": "Off unless you turn it on."
         }
       },
       "dns": {
@@ -174,6 +175,18 @@
       "dns_off": {
         "title": "Turn off DNS lookups",
         "description": "Privacy Data Map will stop reading your DNS server and delete everything it learned from it, including the saved token."
+      },
+      "sharing": {
+        "title": "Share with the project (beta, optional)",
+        "description": "Both are off by default, and you can choose one without the other. They help make Privacy Data Map work in every home, not only the ones we can test.\n\n**1. Health report, once a week**\n\nTells us whether Privacy Data Map works here. No integration names, addresses, country or ID. We add one to a total for each line and don't keep the report. Sent today, it would be exactly this:\n\n```\n{health}\n```\n\n**2. Shared answers**\n\nSometimes your home works out which integration uses an address nobody could identify. This sends that one pair, such as `example.com` and `hue`, as a hash: a code that can't be read, though someone could test a guess against it. Each is sent on its own at a random time. Once ten homes have sent the same code, your home may be asked for that address and integration by name, so it can be added for everyone. Left out: anything in your own settings, personal addresses and private integrations.\n\nReady to share now: {answers}\n\n**Good to know**\n\n- **Where it goes:** {site}, hosted by Cloudflare. Like any web request, it arrives from your IP address. We don't log or store that, only a coded fingerprint of your network, so that a home isn't counted twice: 8 days for reports, 100 days for answers.\n- **Nothing is sent for at least an hour** after you turn one on. The Sharing tab in the Privacy panel lists everything sent.\n- **It can't be undone.** With no ID, we can't find and delete what one home sent. Turning it off stops anything more.\n- While on, it appears in your record of processing as a cloud connection.\n\n[Privacy notice]({privacy_url})",
+        "data": {
+          "share_health": "Send a health report once a week",
+          "share_answers": "Share answers my home works out"
+        },
+        "data_description": {
+          "share_health": "Works with or without DNS lookups. More useful with them.",
+          "share_answers": "Needs DNS lookups. Without them there is nothing to share."
+        }
       }
     },
     "error": {

@@ -9,6 +9,7 @@ a Cloudflare Worker serves them and runs the review API.
 | `src/` | Styles, page script, headers, redirects, privacy notice, panel screenshots, self-hosted fonts (OFL) |
 | `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
 | `worker/index.js` | The API: reviews, medals, live medals, integration requests, policy links; daily clean-up |
+| `worker/share.js` | Opt-in sharing from Home Assistant: weekly totals, answers, names, the Monday summary ([design](../docs/SHARING.md)) |
 | `schema.sql` | D1 schema (`privacydatamap-reviews`) |
 | `data/integrations.json` | Integrations that can be requested |
 | `data/disposable-domains.txt` | Disposable email domains (ivolo/disposable-email-domains, MIT) |
@@ -74,6 +75,9 @@ author edits the open issue.
 | Network fingerprint kept | 90 days | `NET_TTL_MS` |
 | Connection fingerprint kept | 30 days | `IP_TTL_MS` |
 | Withdrawn GitHub reviews remembered | 1 year | `WITHDRAWN_TTL_MS` |
+| Sharing: messages from one network block | 40 a day | `MAX_PER_NET_PER_DAY` in `share.js` |
+| Sharing: networks before a name is accepted, and to confirm it | 10, 50 | `REVEAL_AT`, `CONFIRM_AT` |
+| Sharing: reports, answers and totals kept | 8, 100 and 400 days | `share.js` |
 | Public lists (`/api/medals`, `/api/requests`) cached | 60 s per Cloudflare location | `PUBLIC_LIST_TTL_S` |
 
 The email limits are checked twice: first for a clear message, then inside the `INSERT`, so requests sent at the same

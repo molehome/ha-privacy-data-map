@@ -8443,17 +8443,17 @@
     }
    ],
    "domain": "privacy_data_map",
-   "last_checked": "2026-12-21",
-   "name": "Privacy Data Map (live medal updates)",
+   "last_checked": "2026-12-23",
+   "name": "Privacy Data Map (optional updates and sharing)",
    "notes": [
-    "This is the only network call Privacy Data Map can make, and only when you turn it on.",
+    "In normal versions, live medal updates are the only internet connection Privacy Data Map can make.",
     "The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels."
    ],
    "policies": [
     {
      "title": "privacydatamap.org Privacy notice",
      "url": "https://privacydatamap.org/privacy/",
-     "version": "Last updated 21 December 2026"
+     "version": "Last updated 23 December 2026"
     }
    ],
    "recipients": {
@@ -8469,6 +8469,16 @@
      "data": "Live medal download requests",
      "period": "Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file.",
      "source": "https://privacydatamap.org/privacy/#live-medals"
+    },
+    {
+     "data": "Health reports (beta versions, if turned on)",
+     "period": "Never stored. Weekly totals are kept for 400 days, and a keyed network fingerprint for 8 days.",
+     "source": "https://privacydatamap.org/privacy/#sharing"
+    },
+    {
+     "data": "Shared answers (beta versions, if turned on)",
+     "period": "100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful.",
+     "source": "https://privacydatamap.org/privacy/#sharing"
     }
    ],
    "reviewed_by": null,
@@ -8476,14 +8486,18 @@
     "global"
    ],
    "stated_data": {
-    "source": "https://privacydatamap.org/privacy/#live-medals",
-    "statement": "Only if you turn on live medal updates, Home Assistant asks privacydatamap.org for one file of medal levels once a day. The request carries no identifier, no version and nothing about your home or integrations."
+    "source": "https://privacydatamap.org/privacy/#sharing",
+    "statement": "Only what you turn on. Live medal updates ask privacydatamap.org for one file a day and say nothing about your home. In beta versions, a weekly health report says whether it works, in totals, and shared answers send a hash of one address and one integration, or their names once ten networks agree. No identifier, country or list of integrations."
    },
    "status": "draft",
    "user_controls": [
     {
      "source": "https://privacydatamap.org/privacy/#live-medals",
      "statement": "Off by default; turn live medal updates off in the integration's options and the requests stop."
+    },
+    {
+     "source": "https://privacydatamap.org/privacy/#sharing",
+     "statement": "Both kinds of sharing are off by default. Turning one off stops anything more, but what was sent can't be deleted, because nothing says which home it came from."
     }
    ],
    "vendor": "Privacy Data Map project (privacydatamap.org)"

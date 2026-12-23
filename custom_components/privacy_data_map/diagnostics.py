@@ -12,7 +12,10 @@ from .coordinator import PrivacyConfigEntry
 async def async_get_config_entry_diagnostics(
     hass: HomeAssistant, entry: PrivacyConfigEntry
 ) -> dict[str, Any]:
-    """Return diagnostics that are safe to paste into a public issue."""
+    """Return diagnostics: no names of entities, hosts or people.
+
+    They do list the integrations set up here, so sharing them is the user's choice.
+    """
     coordinator = entry.runtime_data
     report = coordinator.data
     if report is None:
@@ -50,4 +53,5 @@ async def async_get_config_entry_diagnostics(
         "live_medals": report.live_medals,
         # Counts only: hostnames can say a lot about a home.
         "dns": coordinator.dns.counts() if coordinator.dns else None,
+        "sharing": coordinator.sharing.on if coordinator.sharing else None,
     }

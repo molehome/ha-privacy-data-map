@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from homeassistant.config_entries import (
@@ -32,6 +33,8 @@ from .const import (
     CONF_DNS_USERNAME,
     CONF_DNS_VERIFY_SSL,
     CONF_LIVE_MEDALS,
+    CONF_SHARE_ANSWERS,
+    CONF_SHARE_HEALTH,
     DATA_DNS_TOKEN,
     DATA_DNS_USERNAME,
     DNS_LEARNING_DAYS,
@@ -82,7 +85,7 @@ class PrivacyDataMapConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
-    """Two options, both off unless the user turns them on."""
+    """Every option is off unless the user turns it on."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
@@ -90,7 +93,7 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         """Choose what to change."""
         options = ["medals"]
         if await async_dns_available(self.hass):
-            options.append("dns")
+            options += ["dns", "sharing"]
         if self.config_entry.options.get(CONF_DNS):
             options.append("dns_off")
         if options == ["medals"]:
@@ -114,6 +117,42 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
             },
             data_schema=probatio.Schema(
                 {probatio.Optional(CONF_LIVE_MEDALS, default=current): bool}
+            ),
+        )
+
+    async def async_step_sharing(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Two choices about sharing, with exactly what each would send."""
+        if user_input is not None:
+            return self._save(
+                {
+                    key: bool(user_input.get(key))
+                    for key in (CONF_SHARE_HEALTH, CONF_SHARE_ANSWERS)
+                }
+            )
+        options = self.config_entry.options
+        health, answers = "", []
+        coordinator = getattr(self.config_entry, "runtime_data", None)
+        if coordinator is not None and coordinator.sharing is not None:
+            preview = await coordinator.sharing.async_preview()
+            health, answers = (
+                json.dumps(preview["health"], indent=1),
+                preview["answers"],
+            )
+        return self.async_show_form(
+            step_id="sharing",
+            description_placeholders={
+                "site": "privacydatamap.org",
+                "privacy_url": "https://privacydatamap.org/privacy/#sharing",
+                "health": health or "-",
+                "answers": ", ".join(a.replace("|", " → ") for a in answers) or "-",
+            },
+            data_schema=probatio.Schema(
+                {
+                    probatio.Optional(key, default=bool(options.get(key, False))): bool
+                    for key in (CONF_SHARE_HEALTH, CONF_SHARE_ANSWERS)
+                }
             ),
         )
 

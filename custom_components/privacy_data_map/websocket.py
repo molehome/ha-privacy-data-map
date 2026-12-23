@@ -42,6 +42,8 @@ def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
         "baseline": coordinator.baseline_view(),
         # None unless the user added a DNS server.
         "dns": coordinator.dns.view() if coordinator.dns else None,
+        # None in normal versions.
+        "sharing": coordinator.sharing.view() if coordinator.sharing else None,
     }
 
 

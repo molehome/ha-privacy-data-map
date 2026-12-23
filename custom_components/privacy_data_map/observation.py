@@ -72,6 +72,7 @@ from .dns_source import (
     SOURCES,
     DnsSource,
     DnsSourceError,
+    HiddenNamesError,
     HostSeen,
     ReadResult,
 )
@@ -89,6 +90,8 @@ from .endpoints import (
     Attribution,
     Matcher,
     hosts_in,
+    personal_in,
+    public_integrations,
 )
 from .timing import SCORING, Clues, TimingLearner
 
@@ -203,12 +206,16 @@ class _Installed:
     code: dict[str, CodeLocation]
     settings: dict[str, set[str]]
     own_hosts: dict[str, str]
+    # Domains in the user's own settings, which may name them. Never shared.
+    personal: set[str]
 
 
 @dataclass(slots=True)
 class _Status:
     last_read: str | None = None
     error: str | None = None
+    # Which kind of error, for the health report.
+    error_key: str | None = None
     missing_nodes: bool = False
     truncated: bool = False
     reading: bool = False
@@ -312,6 +319,9 @@ class DnsObserver:
     status: _Status = field(default_factory=_Status)
     # How many lookups are waiting for the user.
     open_alerts: int = 0
+    # "domain|integration" to how it was found: what sharing.py may send, if on.
+    shareable: dict[str, str] = field(default_factory=dict)
+    _public: frozenset[str] = frozenset()
     _data: Stored | None = None
     _source: DnsSource | None = None
     _matcher: Matcher | None = None
@@ -337,6 +347,7 @@ class DnsObserver:
     async def async_load(self) -> None:
         """Load what was learned before, and open the reader."""
         self._matcher = await self.hass.async_add_executor_job(Matcher.load)
+        self._public = await self.hass.async_add_executor_job(public_integrations)
         if stored := await _store(self.hass).async_load():
             # Earlier betas stored fewer fields.
             self._data = {**_empty(stored["started"]), **stored}  # type: ignore[typeddict-item]
@@ -468,11 +479,12 @@ class DnsObserver:
             try:
                 await self._async_check_addresses()
                 await self._async_read_new(self._source, self._data)
-                self.status.error = None
+                self.status.error = self.status.error_key = None
                 self.status.last_read = dt_util.utcnow().isoformat()
             except DnsSourceError as err:
                 _LOGGER.debug("DNS lookups could not be read: %s", err)
                 self.status.error = str(err) or err.key
+                self.status.error_key = err.key
             finally:
                 await self._source.async_finish()
                 self.status.reading = False
@@ -490,7 +502,7 @@ class DnsObserver:
             self.status.missing_nodes |= result.missing_nodes
             self.status.truncated |= result.truncated
             if result.hidden and not await self._async_names_are_back(source, end, now):
-                raise DnsSourceError(
+                raise HiddenNamesError(
                     f"{source.name} is hiding names (privacy level 1 or above)"
                 )
             await self._async_observe(result.hosts, data)
@@ -509,6 +521,10 @@ class DnsObserver:
             self._fresh -= self._learner.judge(self._from, data["hosts"].keys())
             data["judged"] = self._learner.judged
         await self._async_recheck(data)
+        if any(r["step"] == STEP_LEARNED for r in data["hosts"].values()):
+            self._find_shareable(await self._async_installed(), data)
+        else:
+            self.shareable = {}
         self._finish_learning(data, now)
         self._update_alerts(data)
         _LOGGER.debug("DNS baseline holds %s hosts", len(data["hosts"]))
@@ -894,6 +910,32 @@ class DnsObserver:
             return Attribution(STEP_LEARNED, (owner,), result.optional)
         return result
 
+    def _find_shareable(self, installed: _Installed, data: Stored) -> None:
+        """Answers only this home could find, with anything personal left out."""
+        assert self._matcher is not None
+        suffixes = self._matcher.suffixes
+        personal = {suffixes.registrable(h) or h for h in installed.personal}
+        found: dict[str, str] = {}
+        for host, record in data["hosts"].items():
+            if record["step"] != STEP_LEARNED or len(record["owners"]) != 1:
+                continue
+            owner = record["owners"][0]
+            domain = suffixes.registrable(host)
+            if (
+                domain is None
+                or domain in personal
+                # A name under a shared or dynamic DNS service can be a person's own.
+                or self._matcher.is_shared(host)
+                or suffixes.under_private(domain)
+                or owner not in self._public
+                or owner not in installed.domains
+            ):
+                continue
+            clue = data["clues"].get(host, {}).get(owner)
+            how = "off" if clue and clue["stopped"] else "reload"
+            found[f"{domain}|{owner}"] = how
+        self.shareable = found
+
     def _learned(self, host: str) -> str:
         return (self._learner.owner(host) if self._learner else None) or ""
 
@@ -943,8 +985,11 @@ class DnsObserver:
         assert self._matcher is not None
         suffixes = self._matcher.suffixes
         settings: dict[str, set[str]] = {}
+        personal: set[str] = set()
         domains = {c for c in self.hass.config.components if "." not in c}
         for entry in self.hass.config_entries.async_entries():
+            # Even if turned off: it is still the user's own.
+            personal |= personal_in([entry.data, entry.options, entry.title], suffixes)
             if entry.disabled_by is not None or entry.source == SOURCE_IGNORE:
                 continue
             domains.add(entry.domain)
@@ -971,7 +1016,8 @@ class DnsObserver:
             )
             if url and (host := urlsplit(url).hostname)
         }
-        # Live medal updates: it must not leave its own lookups out.
+        personal |= own_hosts.keys()
+        # Live medals and sharing: it must not leave its own lookups out.
         own_hosts[str(urlsplit(LIVE_MEDALS_URL).hostname)] = DOMAIN
         if self._names.keys() != names.keys():
             # The setup changed (or this is the first read): look at hosts afresh.
@@ -979,7 +1025,9 @@ class DnsObserver:
             self._folded.clear()
             self._searched.clear()
         self._names = names
-        self._installed = _Installed(domains, names, code, settings, own_hosts)
+        self._installed = _Installed(
+            domains, names, code, settings, own_hosts, personal
+        )
         return self._installed
 
     # For the panel

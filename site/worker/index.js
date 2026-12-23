@@ -4,6 +4,8 @@
 // message and is never written anywhere. Only a keyed one-way fingerprint
 // (HMAC-SHA-256) is stored, to stop duplicate reviews.
 
+import { cleanupStatements, leads, share, summary } from "./share.js";
+
 const CONFIRM_WINDOW_MS = 30 * 60 * 1000;
 const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
 const IP_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -414,6 +416,7 @@ async function githubKeys(force = false) {
 const b64urlDecode = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 
 export const POLICY_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/policy-submissions.yml@refs/heads/main` };
+export const LEADS_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/share-leads.yml@refs/heads/main` };
 export const HELD_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/held-reviews.yml@refs/heads/main` };
 
 export async function verifyGithubToken(token, audience, now = Date.now(), expect = { events: ["issues"], workflow: GH_WORKFLOW }) {
@@ -786,6 +789,33 @@ async function pendingPolicies(request, env) {
   return json(200, { submissions: results.map((r) => ({ domain: r.domain, url: r.url, first: new Date(r.first).toISOString().slice(0, 10) })) });
 }
 
+// ---------------------------------------------------------------- sharing (opt-in)
+// Names that ten or more homes agree on. Only the share-leads workflow on main can ask.
+async function shareLeads(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  try {
+    await verifyGithubToken(auth.replace(/^Bearer\s+/i, ""), env.SITE_ORIGIN, Date.now(), LEADS_TOKEN);
+  } catch (err) {
+    console.warn("leads: token rejected", err.message);
+    return json(401, { error: "Not allowed." });
+  }
+  return json(200, { leads: await leads(env) });
+}
+
+// On Mondays, last week's totals to the maintainer. Not to GitHub: with few homes, a
+// total can describe a single one.
+async function sendSummary(env, now) {
+  if (new Date(now).getUTCDay() !== 1) return;
+  const report = await summary(env, now);
+  if (!report) return;
+  await env.EMAIL.send({
+    to: env.SUMMARY_ADDRESS,
+    from: { email: env.FROM_ADDRESS, name: "Privacy Data Map" },
+    subject: `Weekly summary: ${report.count} ${report.count === 1 ? "home" : "homes"}, week of ${report.week}`,
+    text: report.text,
+  });
+}
+
 async function cleanup(env) {
   const now = Date.now();
   await env.DB.batch([
@@ -796,6 +826,7 @@ async function cleanup(env) {
     env.DB.prepare("DELETE FROM request_log WHERE created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
     env.DB.prepare("UPDATE policy_submissions SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
     env.DB.prepare("DELETE FROM policy_submissions WHERE created_at < ?").bind(now - POLICY_TTL_MS),
+    ...cleanupStatements(env, now),
   ]);
 }
 
@@ -836,6 +867,16 @@ export default {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
         return await pendingPolicies(request, env);
       }
+      const kind = { "/api/share/health": "health", "/api/share/answer": "answer", "/api/share/name": "name" }[url.pathname];
+      if (kind) {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        const tools = { json, hmac, parseObject, networkPrefix, connectionKey, integrations: () => integrations(env, env.SITE_ORIGIN) };
+        return await share(kind, request, env, tools);
+      }
+      if (url.pathname === "/api/share/leads") {
+        if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
+        return await shareLeads(request, env);
+      }
       if (url.pathname === "/api/live-medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
         return await liveMedals(request, env, ctx);
@@ -850,7 +891,8 @@ export default {
     }
     return env.ASSETS.fetch(request);
   },
-  async scheduled(_event, env, ctx) {
+  async scheduled(event, env, ctx) {
     ctx.waitUntil(cleanup(env));
+    ctx.waitUntil(sendSummary(env, event.scheduledTime).catch((err) => console.error("summary failed", err && err.message)));
   },
 };
