@@ -121,6 +121,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Manifests via `homeassistant.loader.async_get_integration()`: `iot_class`, `integration_type`, custom or core.
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
+- Self-hosted services: for a checked list of integrations that declare a cloud (`self_hosted.py`), an address that can only be on the home network makes them Local. All of an integration's servers must be at home. Others with a local address stay Cloud with a note, because calling a cloud local is the worse mistake. DNS lookups go on using what the integration itself declares.
 - Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run; only running ones that connect to something are listed.
 - Ways in: integrations that serve MCP to outside AI tools, and a count of long-lived access tokens.
 - UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).

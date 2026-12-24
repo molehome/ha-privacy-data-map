@@ -927,15 +927,16 @@ class PrivacyDataMapPanel extends HTMLElement {
         .entity_ids?.length || 0;
     if (report.llm_agents.length) {
       for (const agent of report.llm_agents) {
+        const athome = staysHome(report, agent.domain);
         cards.push(
           card(
             `LLM agent: ${agent.title}`,
             agent.can_control ? "Can control" : "No control",
-            "cloud",
+            athome ? "local" : "cloud",
             agent.can_control
               ? `<span class="big">${conversationCount}</span> <span class="muted">entities it can see</span>`
               : `<span class="muted">Sees only what you send it</span>`,
-            `${esc(agent.domain)} · ${agent.agent_entities.length} agent ${
+            `${athome ? "Runs on your own network · " : ""}${esc(agent.domain)} · ${agent.agent_entities.length} agent ${
               agent.agent_entities.length === 1 ? "entity" : "entities"
             }`
           )
@@ -1151,12 +1152,16 @@ function card(title, badge, tone, main, note, extra = "") {
   </div>`;
 }
 
+function staysHome(report, domain) {
+  return report.integrations.some((i) => i.domain === domain && i.leaves_home === false);
+}
+
 function countExposures(report) {
   let n = 0;
   for (const a of report.assistants) {
     if (a.enabled && a.entity_ids.length && a.assistant !== "conversation") n += 1;
   }
-  n += report.llm_agents.length;
+  n += report.llm_agents.filter((a) => !staysHome(report, a.domain)).length;
   n += (report.incoming || []).length;
   if (report.remote_access && report.remote_access.nabu_casa_remote_ui) n += 1;
   n += (report.backups || []).filter((b) => b.off_site).length;

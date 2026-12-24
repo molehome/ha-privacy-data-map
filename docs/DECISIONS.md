@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | A checked list of self-hosted integrations counts as local when set up with a home address ([#5](https://github.com/molehome/ha-privacy-data-map/issues/5)) | Uptime Kuma at home was shown as sending data out. A rule for every integration would call Telegram, Dexcom and Namecheap local: they keep a local webhook address or a short code there. Mail servers are left out because they pass messages on |
+| 2026-12-24 | An AI agent that runs at home isn't a data flow | Same mistake: Ollama raised "New data leaving your home" |
+| 2026-12-24 | 0.2.0 waits for the DNS learning period (about 29 December) and a few days of real alerts; planned for shortly after New Year | Alerts after learning have never run in a real home |
 | 2026-12-24 | The page is called "What you send" and covers template helpers, dashboards, `alert`, `intent_script` and AI instructions. *Replaces "Automations"* | Maintainer asked whether automations were everything a user could make. They aren't: a template button can do all an automation can |
 | 2026-12-24 | Text helpers are named, not interpreted | We can't tell what is in one without reading meaning into words. The user can |
 | 2026-12-24 | Each new kind we read gets a silent baseline of its own | Nothing changed in the home; we got better at looking |

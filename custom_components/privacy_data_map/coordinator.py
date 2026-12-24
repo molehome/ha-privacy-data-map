@@ -29,6 +29,7 @@ from homeassistant.util import dt as dt_util
 from .automations import AutomationWatch
 from .const import (
     ACTIVITY_NEW_FLOW,
+    CONNECTION_CLOUD,
     DOMAIN,
     EVENT_NEW_FLOW,
     ISSUE_NEW_FLOWS,
@@ -308,7 +309,12 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         """Each integration's connection label, from the latest scan."""
         if self.data is None:
             return {}
-        return {i.domain: i.connection for i in self.data.integrations}
+        # What each says about itself. One we call local because of its address still
+        # says cloud, so a lookup by it is no broken promise.
+        return {
+            i.domain: CONNECTION_CLOUD if i.own_server else i.connection
+            for i in self.data.integrations
+        }
 
     def baseline_view(self) -> dict[str, Any]:
         """Return the baseline for the panel."""

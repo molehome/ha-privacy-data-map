@@ -38,6 +38,7 @@ from .const import (
     EVIDENCE_SETUP,
     EVIDENCE_UNKNOWN,
 )
+from .self_hosted import judge
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -63,6 +64,8 @@ class IntegrationRecord:
     receives: bool = False
     # What its entities hold comes in and doesn't go out through it (Companion app).
     entities_stay: bool = False
+    # Declares a cloud, but is set up with a server on the user's own network.
+    own_server: bool = False
     # Set up in configuration.yaml, with no entry in the interface.
     yaml: bool = False
 
@@ -293,7 +296,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             if domain in _ANYWHERE:
                 connection, note = CONNECTION_UNKNOWN, ANYWHERE_NOTE
         entry_kb = knowledge.get(domain)
-        from_setup = False
+        from_setup = own_server = False
         if entry_kb and connection != CONNECTION_CLOUD:
             override = kb_module.connection_override(
                 entry_kb, config_entries_by_domain.get(domain, [])
@@ -301,6 +304,12 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             if override:
                 connection, note = CONNECTION_CLOUD, override
                 from_setup = True
+        elif connection == CONNECTION_CLOUD and domain not in only_yaml:
+            own_server, note = judge(
+                domain, config_entries_by_domain[domain], known_vendor=bool(entry_kb)
+            )
+            if own_server:
+                connection, from_setup = CONNECTION_LOCAL, True
         records.append(
             IntegrationRecord(
                 domain=domain,
@@ -325,8 +334,11 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                 ),
                 note=note,
                 receives=domain in receiving,
+                own_server=own_server,
                 yaml=domain in only_yaml,
-                entities_stay=from_setup and kb_module.entities_stay(entry_kb),
+                entities_stay=bool(
+                    from_setup and entry_kb and kb_module.entities_stay(entry_kb)
+                ),
                 kb=kb_module.summarise(
                     entry_kb,
                     live=live,
@@ -546,7 +558,10 @@ def flow_keys(report: Report) -> dict[str, str]:
             flows[f"assistant:{assistant.assistant}"] = (
                 f"Entities exposed to {assistant.label}"
             )
+    home = {r.domain for r in report.integrations if r.leaves_home is False}
     for agent in report.llm_agents:
+        if agent.domain in home:
+            continue  # A model at home.
         flows[f"llm:{agent.domain}"] = f"{agent.title} (LLM agent)"
     for tool in report.incoming:
         flows[f"incoming:{tool['domain']}"] = (
