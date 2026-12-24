@@ -50,6 +50,11 @@ def e(value: object) -> str:
     return escape(str(value if value is not None else ""), quote=True)
 
 
+# Our own notes about an entry, not something a reviewer checks. A recheck that finds
+# nothing new changes only these, and must not cost an entry its medal.
+BOOKKEEPING = frozenset({"last_checked", "checked_by", "reviewed_by", "status"})
+
+
 def entry_hash(entry: dict) -> str:
     """Identity of the entry's content. Reviews count only for the content they checked."""
     canonical = json.dumps(entry, sort_keys=True, ensure_ascii=False)
@@ -163,13 +168,14 @@ def views(entry: dict) -> list[dict]:
     for i, v in enumerate(out):
         v["label"] = ", ".join(REGION_NAMES.get(r, r) for r in v["regions"])
         if i == 0:
-            # The main block keeps the hash it had before regions existed, so reviews already
-            # given still count. Any change to its own content still changes it.
+            # What a reviewer checks: not our bookkeeping, nor other regions' policies.
+            # Any change to the rest makes it a new version, without the old reviews.
             v["hash"] = entry_hash(
                 {
                     k: val
                     for k, val in entry.items()
-                    if k not in ("scope", "by_region") and not k.startswith("_")
+                    if k not in {"scope", "by_region", *BOOKKEEPING}
+                    and not k.startswith("_")
                 }
             )
         else:

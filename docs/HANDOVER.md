@@ -80,7 +80,7 @@ Nothing.
 - **The Sharing tab must show what really went out.** Save first, then send that text. Don't rebuild it for display.
 - **Never publish the weekly totals.** With few homes, they describe single ones.
 - **Only `live_medals.py`, `dns_source.py` and `sharing.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
-- **Changing a `kb/<domain>.yaml` entry resets its medal.** Files in `kb/endpoints/` don't.
+- **Changing what a `kb/<domain>.yaml` entry says resets its medal.** A new check date, or files in `kb/endpoints/`, don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
 - `main` deploys the website by itself. A website change needs no release.

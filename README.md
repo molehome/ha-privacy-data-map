@@ -68,7 +68,7 @@ The knowledge base was drafted from vendors' policies, with AI help, and people 
 | ★ Gold | 5 or more | Well established. Needs reviews from at least three different networks, or one from GitHub |
 | Disputed | – | A reviewer found a statement the source doesn't support |
 
-A review confirmed by email is worth 1 point and one from GitHub 2. Medals reset when an entry changes, and reach you with each release. Is an integration missing? [Request it](https://privacydatamap.org/request/), or [contribute an entry](kb/README.md).
+A review confirmed by email is worth 1 point and one from GitHub 2. Medals reset when what an entry says changes, and reach you with each release. Is an integration missing? [Request it](https://privacydatamap.org/request/), or [contribute an entry](kb/README.md).
 
 ## Live medal updates (optional, off by default)
 

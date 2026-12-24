@@ -73,3 +73,49 @@ def test_comment_limit_matches_the_worker() -> None:
     )
     assert page and worker
     assert page[1] == worker[1]
+
+
+ENTRY = {
+    "domain": "thing",
+    "name": "Thing",
+    "vendor": "Vendor",
+    "status": "draft",
+    "last_checked": "2026-12-20",
+    "checked_by": "Someone",
+    "reviewed_by": None,
+    "scope": ["global"],
+    "policies": [{"title": "Policy", "url": "https://vendor.example/privacy"}],
+    "regions": {"statement": "In the EU.", "source": "https://vendor.example/privacy"},
+    "by_region": {"US": {"regions": {"statement": "In the US.", "source": "x"}}},
+}
+
+
+def hashes(**changes) -> list[str]:
+    """The version of the entry, and of its US policy, that reviews count for."""
+    return [view["hash"] for view in build.views({**ENTRY, **changes})]
+
+
+def test_a_recheck_that_finds_nothing_keeps_reviews() -> None:
+    """Rechecking 152 entries on 24 December 2026 cost four of them their medals."""
+    assert ENTRY.keys() >= build.BOOKKEEPING
+    assert hashes() == hashes(
+        last_checked="2027-12-20",
+        checked_by="Someone else",
+        reviewed_by="A person",
+        status="reviewed",
+    )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"regions": {**ENTRY["regions"], "statement": "In the US."}},
+        {"regions": {**ENTRY["regions"], "source": "https://vendor.example/other"}},
+        {"policies": []},
+        {"vendor": "Another vendor"},
+        {"training": {"statement": "Trains on your data.", "source": "x"}},
+    ],
+)
+def test_a_changed_fact_needs_new_reviews(changes) -> None:
+    """Nobody has checked what it says now."""
+    assert hashes(**changes)[0] != hashes()[0]
