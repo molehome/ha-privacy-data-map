@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | The release workflow runs every check itself and publishes nothing if one fails, for automatic releases too | 0.2.0b15 was published while a test was failing. The test was wrong, not the code, but a reminder to look is no safeguard |
 | 2026-12-24 | A checked list of self-hosted integrations counts as local when set up with a home address ([#5](https://github.com/molehome/ha-privacy-data-map/issues/5)) | Uptime Kuma at home was shown as sending data out. A rule for every integration would call Telegram, Dexcom and Namecheap local: they keep a local webhook address or a short code there. Mail servers are left out because they pass messages on |
 | 2026-12-24 | An AI agent that runs at home isn't a data flow | Same mistake: Ollama raised "New data leaving your home" |
 | 2026-12-24 | 0.2.0 waits for the DNS learning period (about 29 December) and a few days of real alerts; planned for shortly after New Year | Alerts after learning have never run in a real home |
