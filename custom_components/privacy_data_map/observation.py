@@ -37,10 +37,10 @@ from homeassistant.helpers.storage import Store
 from homeassistant.loader import (
     Integration,
     async_get_integration,
-    async_get_integrations,
 )
 from homeassistant.util import dt as dt_util
 
+from . import adapters
 from .code_search import CodeLocation, search
 from .const import (
     ACTIVITY_LOCAL_LOOKUP,
@@ -1005,7 +1005,7 @@ class DnsObserver:
             )
         # Never itself (its data names every host), nor the shell around it.
         domains -= {DOMAIN, HOME_ASSISTANT, "frontend"}
-        integrations = await async_get_integrations(self.hass, domains)
+        integrations = await adapters.integrations(self.hass, domains)
         names: dict[str, str] = {}
         code: dict[str, CodeLocation] = {}
         for domain, integration in integrations.items():

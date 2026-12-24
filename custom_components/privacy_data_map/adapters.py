@@ -8,6 +8,7 @@ report with a gap is better than no report.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, time as dt_time, timedelta
@@ -26,6 +27,7 @@ from homeassistant.helpers.template import Template
 from homeassistant.loader import (
     Integration,
     IntegrationNotLoaded,
+    async_get_integrations,
     async_get_loaded_integration,
 )
 
@@ -41,6 +43,24 @@ ASSISTANT_LABELS: dict[str, str] = {
 }
 
 LOCAL_BACKUP_AGENT_PREFIXES = ("backup.", "hassio.")
+
+
+async def integrations(
+    hass: HomeAssistant, domains: Iterable[str]
+) -> dict[str, Integration | Exception]:
+    """Look integrations up, finishing even if whoever asked is cancelled.
+
+    Home Assistant marks a lookup as in progress and clears that only at its end. A
+    reload cancels a running scan; cancelled in the middle, the mark would stay, and
+    everything in Home Assistant that asks for the same integration would wait until
+    the next restart.
+    """
+    return await asyncio.shield(
+        hass.async_create_task(
+            async_get_integrations(hass, set(domains)),
+            f"{__package__} integration lookup",
+        )
+    )
 
 
 @dataclass(slots=True)

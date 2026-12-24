@@ -27,7 +27,7 @@ from typing import Any, Final
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
-from homeassistant.loader import Integration, async_get_integrations
+from homeassistant.loader import Integration
 
 from . import adapters
 from .categories import (
@@ -791,7 +791,7 @@ async def async_scan_automations(
     senders = Scan(hass, templates).run([*items, *others])
     records = {r.domain: r for r in report.integrations}
     wanted = {to for s in senders for to in s.sends if to != UNKNOWN}
-    integrations = await async_get_integrations(hass, wanted) if wanted else {}
+    integrations = await adapters.integrations(hass, wanted) if wanted else {}
 
     def leaves(send: Send) -> bool | None:  # noqa: PLR0911
         if send.to in _INSIDE:

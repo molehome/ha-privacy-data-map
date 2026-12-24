@@ -35,7 +35,8 @@ and queue; this page has what you need first.
 
 ## Waiting for the next beta
 
-Nothing.
+- **Reloading during a scan could stop all later scans until a restart.** Fixed on `main`, not yet in a beta. Rare: it needs a
+  scan to be looking up an integration Home Assistant hasn't loaded, such as one that was removed but left its entry behind.
 
 ## Known, and expected
 

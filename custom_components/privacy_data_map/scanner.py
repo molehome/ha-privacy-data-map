@@ -18,7 +18,7 @@ from homeassistant.config_entries import SOURCE_IGNORE, ConfigEntry
 from homeassistant.const import SERVICE_RELOAD
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from homeassistant.loader import Integration, async_get_integrations
+from homeassistant.loader import Integration
 from homeassistant.util import dt as dt_util
 
 from . import adapters, kb as kb_module
@@ -302,9 +302,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
     only_yaml = (
         (in_yaml.domains if in_yaml else set()) - set(entries_by_domain) - {DOMAIN}
     )
-    integrations = await async_get_integrations(
-        hass, set(entries_by_domain) | only_yaml
-    )
+    integrations = await adapters.integrations(hass, set(entries_by_domain) | only_yaml)
     only_yaml = {d for d in only_yaml if _worth_listing(integrations.get(d))}
     domains = set(entries_by_domain) | only_yaml
 
