@@ -92,7 +92,7 @@ release workflow only uses the file named after the version in `manifest.json`.
 ## How to work on it
 
 Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
-`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), wait for the checks, then run Actions → Release. It works out whether the
+`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), wait until every check on that commit is green (`gh run watch` piped into anything hides a failure; 0.2.0b15 went out with a broken test that way), then run Actions → Release. It works out whether the
 version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. Run the tests with a normal version number too, because the DNS option must disappear there.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.

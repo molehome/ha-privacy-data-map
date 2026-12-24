@@ -12,7 +12,7 @@ from pytest_homeassistant_custom_component.common import (
     mock_integration,
 )
 
-from custom_components.privacy_data_map.observation import _says_local
+from custom_components.privacy_data_map.observation import STEP_MATCHED, _says_local
 from custom_components.privacy_data_map.scanner import async_scan
 from custom_components.privacy_data_map.self_hosted import (
     CHOSEN_NOTE,
@@ -151,8 +151,10 @@ async def test_no_broken_promise(hass: HomeAssistant, loaded: MockConfigEntry) -
     connections = loaded.runtime_data.connections()
     assert connections["uptime_kuma"] == "cloud"
     assert connections["zha"] == "local"
-    row = {"confidence": "matched", "owners": ["uptime_kuma"]}
+    row = {"step": STEP_MATCHED, "owners": ["uptime_kuma"], "optional": False}
     assert not _says_local(row, connections)
+    # The same lookup by one that does say it is local still counts.
+    assert _says_local({**row, "owners": ["zha"]}, connections)
 
 
 async def test_moving_it_out_alerts(
