@@ -94,7 +94,8 @@ def main() -> None:
             "| --- | --- | --- | --- |",
             *rows,
             "",
-            "To release or reject them, see `site/README.md` → *Held reviews*.",
+            "Maintainer: release or reject them on the PDM Management page. "
+            "This issue closes at the next check after the last one is dealt with (07:23, 12:23, 17:23 and 22:23 UTC).",
         ]
     )
     if existing:
