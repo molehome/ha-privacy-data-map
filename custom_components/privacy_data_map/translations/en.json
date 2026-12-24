@@ -116,7 +116,7 @@
           "live_medals": "Download review medals once a day"
         },
         "data_description": {
-          "live_medals": "Off unless you turn it on."
+          "live_medals": "Used for one thing only: to show new medals within a day. Nothing about your home is sent."
         }
       },
       "dns": {

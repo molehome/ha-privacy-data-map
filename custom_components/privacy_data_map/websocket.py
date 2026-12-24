@@ -36,6 +36,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_automations_clear)
     websocket_api.async_register_command(hass, ws_sharing_preview)
     websocket_api.async_register_command(hass, ws_sharing_set)
+    websocket_api.async_register_command(hass, ws_live_medals_set)
     websocket_api.async_register_command(hass, ws_dns_choice)
     websocket_api.async_register_command(hass, ws_dns_close_summary)
     hass.data[_REGISTERED] = True
@@ -244,6 +245,26 @@ async def ws_sharing_set(
     if coordinator is None or not await coordinator.async_share(msg["key"], msg["on"]):
         connection.send_error(msg["id"], "not_loaded", "Sharing isn't available")
         return
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {
+        probatio.Required("type"): f"{DOMAIN}/live_medals_set",
+        probatio.Required("on"): bool,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_live_medals_set(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Turn the daily medal download on or off."""
+    coordinator = _coordinator(hass)
+    if coordinator is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map isn't loaded")
+        return
+    await coordinator.async_set_live_medals(msg["on"])
     connection.send_result(msg["id"], _payload(coordinator))
 
 

@@ -84,6 +84,7 @@ Left out before hashing, because a hash can be guessed:
 - **The hash is slow** (100,000 rounds), so guessing costs something.
 - **At least an hour's delay** after turning either on, and turning it off stops everything not yet sent.
 - **Two places, one setting.** The Sharing tab's switches change the same option as the options screen, and ask in the same words: the panel reads them from the same translation, and turns nothing on if it can't show them. Green with a tick is on, grey is off; never red, because off is a fine choice.
+- **The daily medal download is on the tab too, but isn't sharing.** It has its own heading and switch (`live_medals_set`), changes the same option as **Live medal updates** under Configure, and asks in that screen's words.
 - **The user sees it all:** both places show the report as it would be sent, and the Sharing tab lists every message.
 - **It is in their own record of processing** as a cloud connection.
 

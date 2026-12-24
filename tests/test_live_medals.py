@@ -227,6 +227,76 @@ async def test_turning_off_stops_and_forgets(
     assert aioclient_mock.call_count == calls
 
 
+async def test_switch_on_the_sharing_tab(
+    hass: HomeAssistant, home, aioclient_mock, hass_ws_client, hass_admin_user
+) -> None:
+    """The same option as under Configure, applied at once and without a reload."""
+    aioclient_mock.get(LIVE_MEDALS_URL, content=signed(payload("gold")))
+    assert await async_setup_component(hass, "http", {})
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+    client = await hass_ws_client(hass)
+
+    async def switch(on):
+        await client.send_json_auto_id({"type": f"{DOMAIN}/live_medals_set", "on": on})
+        return await client.receive_json()
+
+    def fire(**later):
+        async_fire_time_changed(hass, dt_util.utcnow() + timedelta(**later))
+        return hass.async_block_till_done()
+
+    with patch(
+        "custom_components.privacy_data_map.live_medals.LIVE_MEDALS_PUBLIC_KEY", PUB
+    ):
+        report = (await switch(True))["result"]["report"]
+        assert entry.options == {CONF_LIVE_MEDALS: True}
+        assert entry.runtime_data is coordinator
+        assert report["live_medals"]["last_attempt"] is None
+        assert DOMAIN in {i["domain"] for i in report["integrations"]}
+        assert aioclient_mock.call_count == 0
+        await fire(minutes=11)
+        await hass.async_block_till_done()
+        assert aioclient_mock.call_count == 1
+        assert hass.data[DATA_LIVE_MEDALS]["entries"]["hive"] == {"medal": "gold"}
+
+        # Turning it on twice doesn't leave two timers.
+        await switch(True)
+        first = coordinator.live_medals
+        report = (await switch(False))["result"]["report"]
+        assert entry.options == {CONF_LIVE_MEDALS: False}
+        assert report["live_medals"] is None
+        assert DOMAIN not in {i["domain"] for i in report["integrations"]}
+        assert DATA_LIVE_MEDALS not in hass.data
+        # One already on its way when it was turned off changes nothing.
+        await first.async_fetch()
+        assert DATA_LIVE_MEDALS not in hass.data
+        calls = aioclient_mock.call_count
+        await fire(days=2)
+        assert aioclient_mock.call_count == calls
+
+    hass_admin_user.groups = []
+    assert (await switch(True))["error"]["code"] == "unauthorized"
+    assert entry.options == {CONF_LIVE_MEDALS: False}
+    # Switched on from the panel, it stops with the integration too.
+    await coordinator.async_set_live_medals(True)
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert coordinator.live_medals is None
+
+
+def test_the_tab_asks_in_the_words_of_the_options_screen() -> None:
+    """The panel reads the wording from the options screen's own translation."""
+    part = Path(__file__).parents[1] / "custom_components" / "privacy_data_map"
+    strings = json.loads((part / "translations" / "en.json").read_text())
+    step = strings["options"]["step"]["medals"]
+    panel = (part / "www" / "privacy-data-map-panel.js").read_text()
+    assert '"component.privacy_data_map.options.step.medals"' in panel
+    assert set(step["data"]) == set(step["data_description"]) == {CONF_LIVE_MEDALS}
+    assert "Daily medal download" in panel
+
+
 async def test_options_text_says_when_it_connects(hass: HomeAssistant) -> None:
     """The options screen states plainly when anything goes to the internet."""
     strings = json.loads(

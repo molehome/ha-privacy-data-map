@@ -109,6 +109,7 @@ class LiveMedals:
         self._on_update = on_update
         self._etag: str | None = None
         self._unsubs: list[CALLBACK_TYPE] = []
+        self._stopped = False
         self.status: dict[str, Any] = {
             "last_attempt": None,
             "last_result": None,
@@ -132,6 +133,7 @@ class LiveMedals:
     @callback
     def async_stop(self) -> None:
         """Cancel downloads and forget live medals; bundled ones apply again."""
+        self._stopped = True
         while self._unsubs:
             self._unsubs.pop()()
         self.hass.data.pop(DATA_LIVE, None)
@@ -170,10 +172,11 @@ class LiveMedals:
         except ValueError as err:
             _LOGGER.warning("Live medals ignored: %s", err)
             return self._result("rejected")
-        self._etag = etag
-        self.hass.data[DATA_LIVE] = data
-        self.status["as_of"] = data["as_of"]
-        self._on_update()
+        if not self._stopped:  # not turned off while the file was on its way
+            self._etag = etag
+            self.hass.data[DATA_LIVE] = data
+            self.status["as_of"] = data["as_of"]
+            self._on_update()
         return self._result("updated")
 
     def _result(self, result: str) -> str:

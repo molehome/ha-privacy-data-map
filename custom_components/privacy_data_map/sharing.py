@@ -47,6 +47,7 @@ from homeassistant.util import dt as dt_util
 from .const import (
     CONF_DNS_SERVER,
     DOMAIN,
+    LIVE_MEDALS_PRIVACY_LINK,
     SHARE_ANSWER_URL,
     SHARE_CODE_LINK,
     SHARE_HEALTH_URL,
@@ -460,5 +461,6 @@ class Sharing:
             "log": self._data["log"],
             "site": SHARE_SITE,
             "privacy_url": SHARE_PRIVACY_LINK,
+            "medals_url": LIVE_MEDALS_PRIVACY_LINK,
             "code_url": SHARE_CODE_LINK.format(version=self._version),
         }

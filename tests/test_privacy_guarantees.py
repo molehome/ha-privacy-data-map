@@ -51,6 +51,8 @@ def test_live_medal_module_calls_one_fixed_address() -> None:
     # Links shown to the user, which only their browser opens.
     assert urls.pop().startswith("https://github.com/molehome/ha-privacy-data-map/")
     assert urls.pop() == "https://privacydatamap.org/privacy/#sharing"
+    assert urls.pop() == "https://privacydatamap.org/privacy/#live-medals"
+    assert "LIVE_MEDALS_PRIVACY_LINK" not in source
     assert source.count("SHARE_CODE_LINK") == source.count("SHARE_PRIVACY_LINK") == 0
     assert urls == [
         "https://privacydatamap.org/api/live-medals",

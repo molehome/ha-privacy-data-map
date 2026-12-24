@@ -54,6 +54,7 @@ SHARE_NAME_URL: Final = "https://privacydatamap.org/api/share/name"
 # Links for the user's browser, never opened here: the privacy notice, and the code of
 # the version they run.
 SHARE_SITE: Final = "privacydatamap.org"
+LIVE_MEDALS_PRIVACY_LINK: Final = "https://privacydatamap.org/privacy/#live-medals"
 SHARE_PRIVACY_LINK: Final = "https://privacydatamap.org/privacy/#sharing"
 SHARE_CODE_LINK: Final = (
     "https://github.com/molehome/ha-privacy-data-map/blob/v{version}"

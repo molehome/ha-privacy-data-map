@@ -32,6 +32,7 @@ from .automations import AutomationWatch
 from .const import (
     ACTIVITY_NEW_FLOW,
     ANSWER_CLEAR,
+    CONF_LIVE_MEDALS,
     CONF_SHARE_ANSWERS,
     CONF_SHARE_HEALTH,
     CONNECTION_CLOUD,
@@ -441,6 +442,32 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         # It is in the user's own record of processing while on.
         await self.async_refresh()
         return True
+
+    @callback
+    def async_create_live_medals(self) -> LiveMedals:
+        """Prepare the daily medal download. Nothing is fetched until it starts."""
+        self.live_medals = LiveMedals(
+            self.hass,
+            lambda: self.hass.async_create_task(self.async_request_refresh()),
+        )
+        return self.live_medals
+
+    @callback
+    def async_stop_live_medals(self) -> None:
+        """Stop the medal download, if it is on; the bundled medals apply again."""
+        if self.live_medals is not None:
+            self.live_medals.async_stop()
+            self.live_medals = None
+
+    async def async_set_live_medals(self, on: bool) -> None:
+        """Turn the medal download on or off: the same option as under Configure."""
+        options = {**self.config_entry.options, CONF_LIVE_MEDALS: on}
+        self.hass.config_entries.async_update_entry(self.config_entry, options=options)
+        self.async_stop_live_medals()
+        if on:
+            self.async_create_live_medals().async_start()
+        # It is in the user's own record of processing while on.
+        await self.async_refresh()
 
     def exposures(self) -> list[dict[str, Any]]:
         """The active exposures for the panel."""

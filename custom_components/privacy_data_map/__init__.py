@@ -23,7 +23,6 @@ from .const import (
     SERVICE_RESCAN,
 )
 from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
-from .live_medals import LiveMedals
 from .observation import DnsObserver, async_dns_available, async_remove_store
 from .panel import async_register_panel, async_unregister_panel
 from .sharing import Sharing, async_remove_sharing_store
@@ -64,10 +63,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
     if entry.options.get(CONF_LIVE_MEDALS, False):
         # Off by default. Only when the user has turned it on: a daily signed
         # download of medal levels, the integration's one internet call.
-        coordinator.live_medals = LiveMedals(
-            hass, lambda: hass.async_create_task(coordinator.async_request_refresh())
-        )
-        entry.async_on_unload(coordinator.live_medals.async_stop)
+        coordinator.async_create_live_medals()
+    # The panel can turn it on or off later, so look for it when unloading.
+    entry.async_on_unload(coordinator.async_stop_live_medals)
 
     _move_token(hass, entry)
     dns = entry.options.get(CONF_DNS)

@@ -39,6 +39,7 @@ from .const import (
     DATA_DNS_USERNAME,
     DNS_LEARNING_DAYS,
     DOMAIN,
+    LIVE_MEDALS_PRIVACY_LINK,
     NAME,
     SHARE_PRIVACY_LINK,
     SHARE_SITE,
@@ -115,7 +116,7 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
             step_id="medals",
             description_placeholders={
                 "site": "privacydatamap.org",
-                "privacy_url": "https://privacydatamap.org/privacy/#live-medals",
+                "privacy_url": LIVE_MEDALS_PRIVACY_LINK,
             },
             data_schema=probatio.Schema(
                 {probatio.Optional(CONF_LIVE_MEDALS, default=current): bool}

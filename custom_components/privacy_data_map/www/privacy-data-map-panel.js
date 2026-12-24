@@ -278,7 +278,9 @@ class PrivacyDataMapPanel extends HTMLElement {
       this._askToShare(el.dataset.value);
     } else if (action === "share-on" || action === "share-off") {
       this._consent = null;
-      this._fetch("sharing_set", false, { key: el.dataset.value, on: action === "share-on" });
+      const on = action === "share-on";
+      if (el.dataset.value === "live_medals") this._fetch("live_medals_set", false, { on });
+      else this._fetch("sharing_set", false, { key: el.dataset.value, on });
     } else if (action === "share-cancel") {
       this._consent = null;
       this._render();
@@ -335,7 +337,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           : this._tab === "automations"
           ? this._renderAutomations(data.automations)
           : this._tab === "sharing" && data.sharing
-          ? this._renderSharing(data.sharing)
+          ? this._renderSharing(data.sharing, report.live_medals)
           : this._renderExposures(report),
       ].join("");
     }
@@ -805,8 +807,9 @@ class PrivacyDataMapPanel extends HTMLElement {
   // Asks before turning sharing on, in the very words of the options screen: they come
   // from the same translation. Without them, nothing can be turned on here.
   async _askToShare(key) {
-    await this._fetch("sharing_preview");
-    const base = "component.privacy_data_map.options.step.sharing";
+    const medals = key === "live_medals";
+    if (!medals) await this._fetch("sharing_preview");
+    const base = medals ? "component.privacy_data_map.options.step.medals" : "component.privacy_data_map.options.step.sharing";
     let localize;
     try {
       localize = await this._hass.loadBackendTranslation("options", "privacy_data_map");
@@ -821,12 +824,12 @@ class PrivacyDataMapPanel extends HTMLElement {
       use: text(`data_description.${key}`),
       all: text("description", {
         site: s.site,
-        privacy_url: s.privacy_url,
+        privacy_url: medals ? s.medals_url : s.privacy_url,
         health: JSON.stringify(s.health, null, 1),
         answers: s.found.map((a) => a.replace("|", " → ")).join(", ") || "-",
       }),
     };
-    this._consent = asked && s.health && asked.title && asked.use && asked.all ? asked : { failed: true };
+    this._consent = asked && (medals || s.health) && asked.title && asked.use && asked.all ? asked : { key, failed: true };
     this._render();
     const card = this.shadowRoot.querySelector(".consent");
     if (card) card.scrollIntoView({ block: "start" });
@@ -849,7 +852,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     </div>`;
   }
 
-  _renderSharing(s) {
+  _renderSharing(s, medals) {
     const pair = (p) => {
       const [domain, integration] = String(p).split("|");
       return `<code>${esc(domain)}</code> used by <code>${esc(integration)}</code>`;
@@ -892,7 +895,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       <h2>Sharing with the project</h2>
       <p class="muted small">Optional, and off unless you turn it on, here or under Configure in the integration's settings.
         Nothing is sent while a switch is off. Before one goes on, you see exactly what it would send.</p>
-      ${this._renderConsent(s)}
+      ${this._consent && this._consent.key === "live_medals" ? "" : this._renderConsent(s)}
       <div class="grid">
         <div class="ex ${s.health_on ? "is-on" : ""}"><div class="ex-head"><strong>Weekly health report</strong>${state("share_health", "Weekly health report", s.health_on)}</div>
           <div class="small helps">${s.health_on ? "Thank you. This helps us fix it for homes like yours." : "Helps us find what fails in homes we can't test in."}</div>
@@ -915,6 +918,19 @@ class PrivacyDataMapPanel extends HTMLElement {
           <div class="small muted">${s.answers_on ? "Found here:" : "Could be shared:"}</div><div class="small">${found}</div></div>
       </div>
     </section>
+    <section class="card">
+      <h2>Downloaded from the project</h2>
+      <p class="muted small">This only brings a file in. It is separate from sharing, and also off unless you turn it on, here or under Configure, where it is called Live medal updates.</p>
+      ${this._consent && this._consent.key === "live_medals" ? this._renderConsent(s) : ""}
+      <div class="grid">
+        <div class="ex ${medals ? "is-on" : ""}"><div class="ex-head"><strong>Daily medal download</strong>${state("live_medals", "Daily medal download", !!medals)}</div>
+          <div class="small helps">${medals ? "New medals reach you within about a day." : "Get new review medals within a day, instead of with the next update."}</div>
+          ${medals ? `<div class="small">${esc(medalStatus(medals))}</div>` : ""}
+          <div class="small">Once a day, fetches the review medals (Bronze, Silver, Gold) shown beside each integration. It can change nothing else.</div>
+          <div class="small"><strong>Nothing about your home is sent.</strong> It asks for one file, the same one for everybody. As with any web
+            request, the site's host sees your IP address. These requests aren't in the list below, which is for what you share.</div></div>
+      </div>
+    </section>
     <section class="card flush">
       <div class="section-head"><h2>Everything sent</h2>${
           s.log.length ? `<button data-action="download-sent">Download the list</button>` : `<span class="muted small">Kept only on this Home Assistant</span>`
@@ -931,7 +947,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       <ul class="check">
         <li><strong>This list can't miss one.</strong> Each message is saved here before it is sent, and that saved text is what goes out. It keeps the last 500.</li>
         <li><strong>Ask your DNS server.</strong> Look for <code>privacydatamap.org</code> in its log. Each lookup by Home Assistant should
-          match an entry here, or a daily medal update if you turned those on. With everything off, there should be none.</li>
+          match an entry here, or the daily medal download if you turned it on. With everything off, there should be none.</li>
         <li><strong>Read the code you are running.</strong> Everything sent goes through
           <a href="${esc(s.code_url)}" target="_blank" rel="noopener noreferrer">one file</a>, and the project's tests fail if any field is added.</li>
       </ul>
@@ -1372,9 +1388,21 @@ function fmtDay(day) {
     : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
+function medalStatus(m) {
+  if (!m.last_attempt) return "The first download is within ten minutes.";
+  const when = fmtDate(m.last_attempt);
+  const results = {
+    updated: `Last download: ${when}. New medals arrived.`,
+    unchanged: `Last download: ${when}. Nothing had changed.`,
+    failed: `Last tried: ${when}. The site couldn't be reached. It tries again within a day.`,
+    rejected: `Last tried: ${when}. The file didn't pass its signature check, so it was ignored.`,
+  };
+  return results[m.last_result] || `Last tried: ${when}.`;
+}
+
 function networkNote(report) {
   const on = [];
-  if (report && report.live_medals) on.push("daily live medal updates from the internet");
+  if (report && report.live_medals) on.push("the daily medal download from the internet");
   if (report && report.sharing && report.sharing.length) on.push("sharing with the project (see the Sharing tab)");
   if (report && report.dns) on.push("reading your DNS server on your local network");
   return on.length
