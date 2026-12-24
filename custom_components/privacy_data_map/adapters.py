@@ -13,6 +13,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, time as dt_time, timedelta
 from enum import Enum
+import hashlib
 import inspect
 import logging
 from typing import Any
@@ -86,9 +87,15 @@ class LlmAgent:
 
 @dataclass(slots=True)
 class BackupLocation:
-    """One place automatic backups are sent."""
+    """One place automatic backups are sent.
 
-    agent_id: str
+    Never Home Assistant's own id for it: Google Drive's holds the account's email
+    address, and others an account number.
+    """
+
+    # The integration and a fingerprint, to tell two accounts apart. See backup_key.
+    key: str
+    name: str
     off_site: bool
     encrypted: bool | None
 
@@ -317,8 +324,36 @@ def voice_pipelines(hass: HomeAssistant) -> list[VoicePipeline]:
 # --- Backups ----------------------------------------------------------------
 
 
-def backup_locations(hass: HomeAssistant) -> list[BackupLocation] | None:
-    """Return where automatic backups go, or None if unknown."""
+def backup_key(agent_id: str, salt: str) -> str:
+    """A name for a backup location that doesn't say whose account it is.
+
+    salt is random for each home, so the fingerprint can't be guessed from outside.
+    """
+    digest = hashlib.sha256(f"{salt}\n{agent_id}".encode()).hexdigest()
+    return f"{agent_id.partition('.')[0]}:{digest[:12]}"
+
+
+def is_raw_backup_id(value: str) -> bool:
+    """Whether this is Home Assistant's own id, which 0.1.0 stored, not a key."""
+    return "." in value.partition(":")[0]
+
+
+def _backup_name(agent_id: str) -> str:
+    domain, _, rest = agent_id.partition(".")
+    if domain in ("backup", "hassio"):
+        return "This machine" if rest == "local" else "Network storage"
+    if domain == "cloud":
+        return "Home Assistant Cloud"
+    return domain.replace("_", " ").title()
+
+
+def backup_locations(
+    hass: HomeAssistant, salt: str = "", names: Mapping[str, str] | None = None
+) -> list[BackupLocation] | None:
+    """Return where automatic backups go, or None if unknown.
+
+    names are those of the integrations set up here.
+    """
     if "backup" not in hass.config.components:
         return []
     try:
@@ -335,15 +370,19 @@ def backup_locations(hass: HomeAssistant) -> list[BackupLocation] | None:
         return None
 
     locations: list[BackupLocation] = []
-    for agent_id in agent_ids:
+    count: dict[str, int] = {}
+    for agent_id in sorted(agent_ids):
         off_site = agent_id not in local_ids and not agent_id.startswith(
             LOCAL_BACKUP_AGENT_PREFIXES
         )
         agent_config = agent_configs.get(agent_id)
         protected = getattr(agent_config, "protected", True)
+        name = (names or {}).get(agent_id.partition(".")[0]) or _backup_name(agent_id)
+        count[name] = count.get(name, 0) + 1
         locations.append(
             BackupLocation(
-                agent_id=agent_id,
+                key=backup_key(agent_id, salt),
+                name=name if count[name] == 1 else f"{name} ({count[name]})",
                 off_site=off_site,
                 encrypted=password_set and bool(protected),
             )

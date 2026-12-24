@@ -46,7 +46,7 @@ def active_exposures(report: Report) -> dict[str, set[str]]:
         found["voice"] = parts
     for backup in report.backups or []:
         if backup.off_site:
-            found[f"backup:{backup.agent_id}"] = (
+            found[f"backup:{backup.key}"] = (
                 set() if backup.encrypted else {"not_encrypted"}
             )
 

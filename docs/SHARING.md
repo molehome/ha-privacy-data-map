@@ -90,6 +90,7 @@ Left out before hashing, because a hash can be guessed:
 
 - **No ID, and nothing links messages.** Each goes separately. The site's fingerprint for an answer is keyed with the
   answer itself, so two answers from one home have unrelated fingerprints. Days are stored, not times or arrival order.
+- **No cookies.** Each request has a session of its own (`fresh_session`). Home Assistant's shared one keeps cookies, which could tie messages together.
 - **Network addresses aren't stored.** Keyed fingerprints only: a day or two for the daily limit (40 messages a network), 8
   days for reports, 100 days for answers.
 - **The hash is slow** (100,000 rounds), so guessing costs something.

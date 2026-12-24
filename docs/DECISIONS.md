@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | A backup location is known by its integration and a fingerprint salted for each home, never by Home Assistant's own id | Google Drive's id holds the account's email address, and it reached alerts, history, phones and the downloaded report. The fingerprint still tells a second account from the first |
+| 2026-12-24 | Repair cards name integrations, never automations or addresses looked up. AI agents go by their integration, not their title | Home Assistant lets any signed-in user read repairs and entities. Only the panel's own data is for administrators |
+| 2026-12-24 | Requests to the project's site use a session of their own that keeps no cookies | The shared session sent a cookie back in a test. The site sets none, but the promise shouldn't depend on that |
 | 2026-12-24 | **Everything built so far goes out in 0.2.0, and nothing is labelled beta.** DNS lookups and sharing stay optional and off by default. *Replaces "beta versions only until the trial is complete" from 21 December* | Maintainer: people should see and use the work. The guide and release notes say plainly that AdGuard Home and Pi-hole haven't been used in a real home |
 | 2026-12-24 | The DNS trial ends about a week after learning, not 30 days | 30 was a cautious guess. It is one home with one kind of server, every home has its own 14 quiet days, and it is off by default |
 | 2026-12-24 | `unidentified` stays in the shared report, with a new stated use: to see how many addresses homes still can't identify. *Replaces "to decide when DNS lookups are ready to leave beta"* | With no beta to leave, the old use was gone. The total is what decides whether comparing homes is worth building. Nobody but the maintainer could have agreed to the old wording |

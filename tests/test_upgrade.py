@@ -30,7 +30,8 @@ from custom_components.privacy_data_map.const import (
     ISSUE_NEW_FLOWS,
 )
 
-from .test_automations import PORCH, ask, phone, rooms  # noqa: F401
+from .test_automations import PORCH, ask, rooms  # noqa: F401
+from .test_no_personal_data import ACCOUNT, backups_fixture  # noqa: F401
 
 COMPONENT = Path(__file__).parents[1] / "custom_components" / "privacy_data_map"
 
@@ -42,6 +43,9 @@ BASELINE = {
         "acknowledged": {
             "integration:anthropic": "Anthropic (cloud integration)",
             "integration:telegram_bot": "Telegram bot (cloud integration)",
+            # As 0.1.0 stored it: Google Drive's holds the account's address.
+            "backup:google_drive.jane_smith_gmail_com": "Off-site backups to "
+            "google_drive.jane_smith_gmail_com",
             "integration:uptime_kuma": "Uptime Kuma (cloud integration)",
             "llm:anthropic": "Claude (LLM agent)",
             "llm:ollama": "Ollama (LLM agent)",
@@ -156,6 +160,24 @@ async def test_update_says_nothing_new(
     # And not later either.
     await coordinator.async_refresh()
     assert events == []
+
+
+async def test_update_replaces_a_backup_account(
+    hass: HomeAssistant,
+    backups: list[str],
+    old_home: MockConfigEntry,
+    hass_storage,
+) -> None:
+    """The same backup under a name without its email address, so no alert."""
+    backups.append(ACCOUNT)
+    events = async_capture_events(hass, EVENT_NEW_FLOW)
+    await _update(hass, old_home)
+    assert events == []
+    baseline = old_home.runtime_data.baseline
+    assert any(
+        key.startswith("backup:google_drive:") for key in baseline["acknowledged"]
+    )
+    assert "jane" not in json.dumps(hass_storage[BASELINE["key"]])
 
 
 async def test_update_still_alerts_afterwards(

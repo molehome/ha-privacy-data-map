@@ -1265,9 +1265,9 @@ function describeExposure(report, key) {
     };
   }
   if (kind === "backup") {
-    const b = report.backups.find((x) => x.agent_id === id);
+    const b = report.backups.find((x) => x.key === id);
     return {
-      title: `Backups to ${id}`,
+      title: `Backups to ${b.name}`,
       badge: b.encrypted ? "Encrypted" : b.encrypted === false ? "Not encrypted" : "Encryption unknown",
       tone: b.encrypted ? "local" : "cloud",
       what: small(
@@ -1376,7 +1376,7 @@ function quietExposures(report, active) {
     add("backups", "Backups", "Unknown", "Couldn't read backup settings.", { tone: "neutral" });
   } else {
     const home = report.backups.filter((b) => !b.off_site);
-    add("backups", "Backups at home", home.length ? "At home" : "None", home.map((b) => `${esc(b.agent_id)}: ${b.encrypted ? "encrypted" : b.encrypted === false ? "not encrypted" : "encryption unknown"}`).join("<br>") || "No automatic backups at home.");
+    add("backups", "Backups at home", home.length ? "At home" : "None", home.map((b) => `${esc(b.name)}: ${b.encrypted ? "encrypted" : b.encrypted === false ? "not encrypted" : "encryption unknown"}`).join("<br>") || "No automatic backups at home.");
   }
   if (!(report.incoming || []).length) add("incoming", "Outside AI tools", "None", "Nothing lets outside AI tools connect.");
   if (report.access_tokens === null || report.access_tokens === undefined) {
@@ -1526,11 +1526,13 @@ function buildMarkdown(report) {
     );
   }
   for (const agent of report.llm_agents) {
-    lines.push(`- LLM agent ${agent.title} (${agent.domain}): ${agent.can_control ? "can control the home" : "no control"}`);
+    // The integration's name: people write their own titles, and this file gets passed on.
+    const known = report.integrations.find((i) => i.domain === agent.domain);
+    lines.push(`- LLM agent ${known ? known.name : agent.domain}: ${agent.can_control ? "can control the home" : "no control"}`);
   }
-  for (const p of report.voice_pipelines) {
+  for (const [n, p] of report.voice_pipelines.entries()) {
     lines.push(
-      `- Voice pipeline ${p.name}: speech to text ${p.stt_connection || "unknown"}, text to speech ${
+      `- Voice pipeline ${n + 1}: speech to text ${p.stt_connection || "unknown"}, text to speech ${
         p.tts_connection || "unknown"
       }`
     );
@@ -1543,7 +1545,7 @@ function buildMarkdown(report) {
   lines.push(`- Home Assistant Cloud remote UI: ${r.nabu_casa_remote_ui ? "on" : "off"}`);
   if (report.backups) {
     for (const b of report.backups) {
-      lines.push(`- Backup to ${b.agent_id}: ${b.off_site ? "off-site" : "local"}, ${b.encrypted ? "encrypted" : "not encrypted"}`);
+      lines.push(`- Backup to ${b.name}: ${b.off_site ? "off-site" : "local"}, ${b.encrypted ? "encrypted" : "not encrypted"}`);
     }
   }
   lines.push(

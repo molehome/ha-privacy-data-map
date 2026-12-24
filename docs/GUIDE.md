@@ -74,7 +74,7 @@ Know where a vendor's policy for your region is? [Tell us](https://github.com/mo
 | `new_lookup` | An integration looked up somewhere new, or nothing explains the address. Not during the 14 days of learning |
 | `local_looked_up_vendor` | An integration that says it is local looked up an internet address |
 
-The last two exist only while [DNS lookups](#dns-lookups-off-by-default) are on. Each event has a `count` and a `description` that names integrations, never the address looked up, because Home Assistant's history keeps what entities say.
+The last two exist only while [DNS lookups](#dns-lookups-off-by-default) are on. Each event has a `count` and a `description` that names integrations, never the address looked up, because Home Assistant's history keeps what entities say and anyone with an account can read them. The same goes for repair cards: which address or automation it was is only in the panel.
 
 ```yaml
 alias: Privacy alert
@@ -195,7 +195,7 @@ It needs [DNS lookups](#dns-lookups-off-by-default): without them there is nothi
 | | How well DNS lookups work, once a week | What your home has learned |
 | --- | --- | --- |
 | What it sends | The version of Privacy Data Map, the kind of DNS server, whether reading works, how many addresses nothing explains, and how often learning was right, in bands such as "6-20" | A hash of one address and one integration your home worked out, when nobody else could identify it. It says that your home uses that integration |
-| What it never sends | Integration names, addresses, country, time zone, any ID | Your list of integrations, full hostnames, anything from your own settings, private integrations |
+| What it never sends | Integration names, addresses, country, time zone, cookies, any ID | Your list of integrations, full hostnames, anything from your own settings, private integrations |
 | What we keep | Four weekly totals. The report itself is never stored | How many networks sent the same hash. Once ten have, your home may be asked for the two names, which then become public |
 
 It is used only to find and fix the DNS servers it can't read, to check that what homes learn is right, to see how many addresses homes still can't identify, and to add addresses that ten homes agree on to the data every home gets.

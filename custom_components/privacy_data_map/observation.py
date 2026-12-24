@@ -474,6 +474,11 @@ class DnsObserver:
                 _LOGGER.debug("DNS lookups could not be read: %s", err)
                 self.status.error = str(err) or err.key
                 self.status.error_key = err.key
+            except (ArithmeticError, LookupError, TypeError, ValueError) as err:
+                # A gap in the readers' own checks: say so, rather than look fine.
+                _LOGGER.warning("DNS lookups held something unexpected: %r", err)
+                self.status.error = "the answer held something unexpected"
+                self.status.error_key = DnsSourceError.key
             finally:
                 await self._source.async_finish()
                 self.status.reading = False
@@ -658,16 +663,18 @@ class DnsObserver:
         if not rows:
             ir.async_delete_issue(self.hass, DOMAIN, issue)
             return
+        # Anyone with an account can read a repair, so it names integrations and never
+        # the addresses.
+        named = Counter(" or ".join(row["owners"]) or "Not identified" for row in rows)
         lines = [
-            f"- {', '.join(row['owners']) or 'Not identified'}: {row['domain']}"
-            for row in rows
+            f"- {name}" + (f" ({n} addresses)" if n > 1 else "")
+            for name, n in sorted(named.items())
         ]
         ir.async_create_issue(
             self.hass,
             DOMAIN,
             issue,
             is_fixable=True,
-            # Not written to disk, so hostnames stay in this integration's file.
             is_persistent=False,
             severity=ir.IssueSeverity.WARNING,
             translation_key=issue,

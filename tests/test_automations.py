@@ -588,7 +588,8 @@ async def test_addition_alerts_once(
     )
     assert "Secret" not in json.dumps(dict(state.attributes))
     issue = issue_registry.async_get_issue("privacy_data_map", "automation_sends")
-    assert "Secret door" in issue.translation_placeholders["sends"]
+    assert "An automation now sends" in issue.translation_placeholders["sends"]
+    assert "Secret door" not in str(issue.translation_placeholders)
 
     assert len(await house.scan()) == 1
     assert hass.states.get(ACTIVITY).state == state.state

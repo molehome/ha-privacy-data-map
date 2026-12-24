@@ -45,7 +45,7 @@ Requires Home Assistant 2026.10 or later.
 | **[Exposures](docs/GUIDE.md#exposures-you-can-act-on)** | Settings that send data out or let others in: voice assistants, AI agents and tools, remote access, backups, Companion apps and how long history is kept. How to change each one, or mark it as fine with you |
 | **[Alerts](docs/GUIDE.md#alerts-and-automations)** | A repair card when something new starts sending data out. A ready-made blueprint sends it to your phone, and an Activity entity and the event `privacy_data_map_new_flow` are there for your own automations |
 | **[DNS lookups](docs/GUIDE.md#dns-lookups-off-by-default)** | Optional, off by default. Checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network |
-| **Report** | A dated Markdown export of the whole map, with counts but no entity names |
+| **Report** | A dated Markdown export of the whole map, with counts but no names of entities, accounts, or anything you named yourself. It does list your integrations |
 | **Sensors** | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` and `..._items_to_review` |
 | **Action** | `privacy_data_map.rescan` scans now. It also scans every six hours and when your setup changes |
 | **Diagnostics** | Counts and settings, with no entity names, addresses or passwords. The file does list your integrations, and Home Assistant adds your time zone, so look through it before posting it in public |
@@ -82,7 +82,7 @@ A review confirmed by email is worth 1 point and one from GitHub 2. Medals reset
 | | |
 | --- | --- |
 | What it does | Once a day, or as often as you choose up to every 30 days, downloads one file of review medal levels from `https://privacydatamap.org/api/live-medals` |
-| What it sends | A plain request for that file: no identifier, no version, no query string, nothing about your home or which integrations you use. Everyone downloads the same file. Like any web request it reaches Cloudflare (the site's host) from your IP address; the site doesn't log these requests |
+| What it sends | A plain request for that file: no identifier, no version, no cookie, no query string, nothing about your home or which integrations you use. Everyone downloads the same file. Like any web request it reaches Cloudflare (the site's host) from your IP address; the site doesn't log these requests |
 | What it can change | Medal levels only. The file is signed (Ed25519) and checked against a public key shipped in the integration; anything else is ignored. What the map says about data flows still changes only with releases |
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a cloud connection, Home Assistant shows the usual "New data leaving your home" repair when you turn it on, and the panel footer says the call is on |
 | Turning it off | Switch it off in the same place. Downloads stop immediately and the bundled medals apply again |
@@ -120,7 +120,9 @@ A test checks that no other module opens a connection. Links in the panel open i
 
 **Never stored:** entity states, locations, messages or history.
 
-**Who can see it:** administrators only. The full map is built in memory.
+**Who can see it:** only administrators can open the panel, and the full map is built in memory. Anyone with an account on your Home
+Assistant can read its sensors, Activity entity and repair cards. Those name integrations, never your automations, the addresses looked
+up or your accounts.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 

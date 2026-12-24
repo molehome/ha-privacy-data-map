@@ -26,7 +26,7 @@ def report(loaded: MockConfigEntry):
     found.llm_agents = []
     found.voice_pipelines = []
     found.remote_access = {"nabu_casa_remote_ui": False, "external_url_set": False}
-    found.backups = [adapters.BackupLocation("hassio.local", False, False)]
+    found.backups = [adapters.BackupLocation("hassio:1", "This machine", False, False)]
     found.incoming = []
     found.access_tokens = 0
     return found
@@ -59,7 +59,7 @@ def test_everything_active(report) -> None:
     assert zha.leaves_home is False
     report.voice_pipelines = [_pipeline(stt="cloud", conversation="local")]
     report.remote_access["external_url_set"] = True
-    report.backups.append(adapters.BackupLocation("cloud.cloud", True, True))
+    report.backups.append(adapters.BackupLocation("cloud:1", "Cloud", True, True))
     report.incoming = [{"domain": "mcp_server", "name": "MCP", "assist_only": None}]
     report.access_tokens = 2
     assert active_exposures(report) == {
@@ -67,7 +67,7 @@ def test_everything_active(report) -> None:
         "manual:homekit": set(),
         "llm:e1": {"light", "control"},
         "voice": {"stt"},
-        "backup:cloud.cloud": set(),
+        "backup:cloud:1": set(),
         "remote": {"external_url_set"},
         "incoming:mcp_server": {"everything"},
         "tokens": {"1", "2"},
@@ -91,8 +91,8 @@ def test_accepting_holds_until_it_reaches_further(report) -> None:
     assert exposures_view(report, {})[0]["accepted"] is False
 
     alexa.entity_ids = []
-    report.backups = [adapters.BackupLocation("cloud.cloud", True, False)]
-    assert exposures_view(report, {"backup:cloud.cloud": []})[0]["accepted"] is False
+    report.backups = [adapters.BackupLocation("cloud:1", "Cloud", True, False)]
+    assert exposures_view(report, {"backup:cloud:1": []})[0]["accepted"] is False
 
 
 async def test_accept_over_websocket(

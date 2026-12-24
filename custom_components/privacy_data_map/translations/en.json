@@ -59,7 +59,7 @@
         "step": {
           "confirm": {
             "title": "Something you set up sends data somewhere new",
-            "description": "These automations, scripts, helpers, dashboards or voice commands were added or changed, and now send data out of your home:\n\n{sends}\n\nOpen **Privacy → What you send** for details. Select Submit to mark them as reviewed."
+            "description": "Something was added or changed, and now sends data out of your home:\n\n{sends}\n\nOpen **Privacy → What you send** to see which ones. Only administrators can. Select Submit to mark them as reviewed."
           }
         }
       }
@@ -74,7 +74,7 @@
         "step": {
           "confirm": {
             "title": "An integration that says it is local looked up its vendor",
-            "description": "These integrations say they only work locally, but Home Assistant looked up an address that seems to belong to them:\n\n{lookups}\n\nThat is often harmless, such as a check for firmware updates. A lookup shows that the address was asked for, not that anything was sent.\n\nOpen **Privacy → DNS lookups** to see why each one is listed. Select Submit to mark them all as expected."
+            "description": "These integrations say they only work locally, but Home Assistant looked up an address that seems to belong to them:\n\n{lookups}\n\nThe addresses are in the panel, which only administrators can open. That is often harmless, such as a check for firmware updates. A lookup shows that the address was asked for, not that anything was sent.\n\nOpen **Privacy → DNS lookups** to see why each one is listed. Select Submit to mark them all as expected."
           }
         }
       }
@@ -85,7 +85,7 @@
         "step": {
           "confirm": {
             "title": "Home Assistant looked up somewhere new",
-            "description": "Since learning ended, Home Assistant has looked up these for the first time:\n\n{lookups}\n\nA lookup shows that the address was asked for, not that anything was sent.\n\nOpen **Privacy → DNS lookups** to see why each one is listed or to deal with them one by one. Select Submit to mark them all as expected."
+            "description": "Since learning ended, Home Assistant has looked up new addresses, probably for:\n\n{lookups}\n\nThe addresses are in the panel, which only administrators can open. A lookup shows that the address was asked for, not that anything was sent.\n\nOpen **Privacy → DNS lookups** to see why each one is listed or to deal with them one by one. Select Submit to mark them all as expected."
           }
         }
       }

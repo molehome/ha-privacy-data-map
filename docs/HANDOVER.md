@@ -55,6 +55,7 @@ and queue; this page has what you need first.
 - **Build for every Home Assistant home, not the maintainer's.** His is one test case. A rule or threshold needs a reason that
   holds anywhere, and a test on homes unlike his: small and large, other DNS servers, frequent restarts, caching, integrations
   that reload themselves. Never tune one to what his system shows.
+- **Any signed-in user can read entities, repairs and history.** They may name integrations. Never a hostname, automation, account, or a title someone wrote.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
 - **Only the maintainer changes the first two version numbers or makes a beta.** Automation raises the last number, for data
   only. Until 0.2.0 is out it releases nothing.

@@ -292,10 +292,9 @@ class AutomationWatch:
         if not alerts:
             ir.async_delete_issue(self.hass, DOMAIN, ISSUE_AUTOMATIONS)
             return
+        # Anyone with an account can read a repair, so it doesn't name what sends it.
         lines = [
-            f"- {_plain(entry['name'])}: {_describe(change)}"
-            for entry in alerts
-            for change in entry["changes"]
+            f"- {_plain(text)}" for entry in alerts for text in _without_name(entry)
         ]
         ir.async_create_issue(
             self.hass,

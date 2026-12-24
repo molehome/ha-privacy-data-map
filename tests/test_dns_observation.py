@@ -850,20 +850,19 @@ async def test_new_domains_alert_once(
     telltale.look_up("sso.hivehome.com", now)
     telltale.look_up("abc.s3.amazonaws.com", now)
     await step(learned, freezer, minutes=15)
-    assert issue_text(issue_registry, "dns_new_lookups") == (
-        "- Not identified: first-unknown-example.com"
-    )
+    assert issue_text(issue_registry, "dns_new_lookups") == ("- Not identified")
     # A second unknown the same day waits until tomorrow...
     telltale.look_up("second-unknown-example.com", dt_util.utcnow())
     await step(learned, freezer, minutes=15)
-    assert "second" not in issue_text(issue_registry, "dns_new_lookups")
+    assert issue_text(issue_registry, "dns_new_lookups") == "- Not identified"
     # ...and a restart brings back what is still open, no more.
     assert await hass.config_entries.async_reload(learned.entry_id)
     await hass.async_block_till_done()
-    assert "first" in issue_text(issue_registry, "dns_new_lookups")
-    assert "second" not in issue_text(issue_registry, "dns_new_lookups")
+    assert issue_text(issue_registry, "dns_new_lookups") == "- Not identified"
     await step(learned, freezer, days=1)
-    assert "second" in issue_text(issue_registry, "dns_new_lookups")
+    assert issue_text(issue_registry, "dns_new_lookups") == (
+        "- Not identified (2 addresses)"
+    )
 
     # Confirming the repair marks both as expected, for good.
     flow = await async_create_fix_flow(hass, "dns_new_lookups", None)
@@ -886,9 +885,23 @@ async def test_somewhere_new_alerts_straight_away(
         return_value={"elsewhere-example.com": {"hive"}},
     ):
         await step(learned, freezer, minutes=15)
-    assert issue_text(issue_registry, "dns_new_lookups") == (
-        "- Hive: elsewhere-example.com"
-    )
+    assert issue_text(issue_registry, "dns_new_lookups") == ("- Hive")
+
+
+async def test_unexpected_answer_is_shown(
+    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """Whatever a server sends, the panel says that reading failed."""
+    entry = await setup_dns()
+    with patch.object(TelltaleSource, "_add_row", side_effect=OverflowError):
+        telltale.look_up("example.com", dt_util.utcnow())
+        freezer.tick(timedelta(minutes=1))
+        await entry.runtime_data.dns.async_read()
+    status = entry.runtime_data.dns.view()["status"]
+    assert status["error"] == "the answer held something unexpected"
+    assert status["reading"] is False
+    await entry.runtime_data.dns.async_read()
+    assert entry.runtime_data.dns.view()["status"]["error"] is None
 
 
 async def test_activity_names_integrations_never_addresses(
@@ -963,7 +976,7 @@ async def test_says_local_alerts_while_learning(  # noqa: PLR0917 - fixtures
         return_value={"ota.zigbee-vendor.com": {"zha"}},
     ):
         await step(entry, freezer, minutes=15)
-    assert "zigbee-vendor.com" in issue_text(issue_registry, "dns_says_local")
+    assert issue_text(issue_registry, "dns_says_local") == "- Zigbee Home Automation"
     client = await hass_ws_client(hass)
 
     async def choose(choice: str, key: str = "zigbee-vendor.com|zha") -> dict:

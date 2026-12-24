@@ -40,7 +40,6 @@ from typing import TYPE_CHECKING, Any, TypedDict
 
 import aiohttp
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
 from homeassistant.loader import async_get_integration
@@ -59,7 +58,7 @@ from .const import (
     SHARE_SITE,
 )
 from .dns_source import SERVER_TELLTALE
-from .live_medals import USER_AGENT, read_up_to
+from .live_medals import USER_AGENT, fresh_session, read_up_to
 
 if TYPE_CHECKING:
     from .coordinator import PrivacyDataMapCoordinator
@@ -376,27 +375,29 @@ class Sharing:
         """Send some text. Returns sent, refused or failed, and the reply."""
         if not self._may_send():
             return "failed", {}
-        session = async_get_clientsession(self.hass)
         try:
-            async with session.post(
-                url,
-                data=text.encode(),
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json",
-                    "User-Agent": USER_AGENT,
-                },
-                timeout=TIMEOUT,
-                allow_redirects=False,
-            ) as res:
-                # As they went out, with those the connection itself added.
-                if (request := getattr(res, "request_info", None)) is not None:
-                    entry["headers"] = {k: str(v) for k, v in request.headers.items()}
-                answer = await read_up_to(res, MAX_REPLY)
-                if res.status in (400, 403, 404, 409, 413, 415):
-                    return "refused", {}
-                if res.status != 200:
-                    return "failed", {}
+            with fresh_session(self.hass) as session:
+                async with session.post(
+                    url,
+                    data=text.encode(),
+                    headers={
+                        "Accept": "application/json",
+                        "Content-Type": "application/json",
+                        "User-Agent": USER_AGENT,
+                    },
+                    timeout=TIMEOUT,
+                    allow_redirects=False,
+                ) as res:
+                    # As they went out, with those the connection itself added.
+                    if (request := getattr(res, "request_info", None)) is not None:
+                        entry["headers"] = {
+                            k: str(v) for k, v in request.headers.items()
+                        }
+                    answer = await read_up_to(res, MAX_REPLY)
+                    if res.status in (400, 403, 404, 409, 413, 415):
+                        return "refused", {}
+                    if res.status != 200:
+                        return "failed", {}
         except (aiohttp.ClientError, TimeoutError) as err:
             _LOGGER.debug("Sharing: could not send: %s", err)
             return "failed", {}

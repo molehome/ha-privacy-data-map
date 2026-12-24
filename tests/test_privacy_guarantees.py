@@ -43,7 +43,7 @@ def test_python_makes_no_network_calls() -> None:
 def test_live_medal_module_calls_one_fixed_address() -> None:
     """The opt-in module fetches one constant URL and builds no other."""
     source = (COMPONENT / NETWORK_MODULE).read_text()
-    assert "session.get(\n                LIVE_MEDALS_URL," in source
+    assert "session.get(\n                    LIVE_MEDALS_URL," in source
     assert source.count("session.") == 1
     assert not re.search(r"https?://", source)
     const = (COMPONENT / "const.py").read_text()
@@ -81,6 +81,41 @@ def test_sharing_module_sends_three_fixed_messages() -> None:
         "reload_right",
         "reload_wrong",
     )
+
+
+def test_requests_to_the_site_carry_no_cookies() -> None:
+    """Both go through a session of their own that keeps none."""
+    for module in (NETWORK_MODULE, SHARING_MODULE):
+        source = (COMPONENT / module).read_text()
+        assert "async_get_clientsession" not in source, module
+        assert source.count("with fresh_session(self.hass) as session:") == 1, module
+    assert (
+        "cookie_jar=aiohttp.DummyCookieJar()"
+        in (COMPONENT / NETWORK_MODULE).read_text()
+    )
+
+
+def test_everything_stored_is_private() -> None:
+    """Readable only by the account Home Assistant runs as."""
+    stores = [
+        call
+        for path in COMPONENT.glob("*.py")
+        for call in re.findall(
+            r"\bStore\(\s*(?:self\.)?hass,.*?\)", path.read_text(), re.S
+        )
+    ]
+    assert len(stores) == 5
+    assert all("private=True" in call for call in stores)
+
+
+def test_download_leaves_out_names_people_wrote() -> None:
+    """The report gets passed on."""
+    panel = (COMPONENT / "www" / "privacy-data-map-panel.js").read_text()
+    download = panel[
+        panel.index("function buildMarkdown") : panel.index("const STYLES")
+    ]
+    for name in ("agent.title", "p.name", "d.title", "entity_ids.map"):
+        assert name not in download, name
 
 
 def test_dns_module_stays_on_the_local_network() -> None:

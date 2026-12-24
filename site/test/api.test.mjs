@@ -87,6 +87,16 @@ const withdraw = (issue, user, byMaintainer) => github(issue, user, "", false, {
 const medal = async (domain) => { cached.clear(); return (await call("/api/medals")).body.entries[domain].medal; };
 const rows = (where) => db.prepare(`SELECT COUNT(*) AS n FROM reviews WHERE ${where}`).get().n;
 
+test("a body over the limit is refused without being read to its end", async () => {
+  for (const [path, limit] of [["/api/reviews", 32768], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
+    let pulled = 0;
+    const body = new ReadableStream({ pull(c) { pulled += 1024; c.enqueue(new Uint8Array(1024).fill(97)); if (pulled > 5e6) c.close(); } });
+    const res = await worker.fetch(new Request(SITE + path, { method: "POST", body, duplex: "half", headers: { origin: SITE, "content-type": "application/json" } }), env, { waitUntil() {} });
+    assert.equal(res.status, 413, path);
+    assert.ok(pulled < limit + 8192, `${path} read ${pulled} bytes`);
+  }
+});
+
 test("an email review counts once confirmed, and stores no address", async () => {
   assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
   assert.equal(await medal("entry0"), "none");

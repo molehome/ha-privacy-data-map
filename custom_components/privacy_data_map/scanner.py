@@ -432,7 +432,9 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             for pipeline in adapters.voice_pipelines(hass)
         ],
         remote_access=adapters.remote_access(hass),
-        backups=adapters.backup_locations(hass),
+        backups=adapters.backup_locations(
+            hass, home_salt(hass), {r.domain: r.name for r in records}
+        ),
         companion_devices=adapters.companion_devices(hass, entities_by_entry),
         recorder_keep_days=adapters.recorder_keep_days(hass),
         live_medals=dict(live_medals) if live_medals is not None else None,
@@ -600,11 +602,17 @@ def _describe_pipeline(
     }
 
 
+def home_salt(hass: HomeAssistant) -> str:
+    """Something random that belongs to this home, for fingerprints."""
+    entries = hass.config_entries.async_entries(DOMAIN)
+    return entries[0].entry_id if entries else ""
+
+
 def flow_keys(report: Report) -> dict[str, str]:
     """Return a key per outbound data flow, with a human label.
 
-    Keys contain no personal data: integration domains, assistant ids,
-    backup agent ids and fixed words only.
+    They are stored, sent as events and shown on phones, so neither holds personal data:
+    integration domains and names, assistant ids, fingerprints and fixed words only.
     """
     flows: dict[str, str] = {}
     for record in report.cloud_integrations:
@@ -620,10 +628,13 @@ def flow_keys(report: Report) -> dict[str, str]:
                 f"Entities exposed to {assistant.label}"
             )
     home = {r.domain for r in report.integrations if r.leaves_home is False}
+    names = {r.domain: r.name for r in report.integrations}
     for agent in report.llm_agents:
         if agent.domain in home:
             continue  # A model at home.
-        flows[f"llm:{agent.domain}"] = f"{agent.title} (LLM agent)"
+        # Not its title: people write their own.
+        name = names.get(agent.domain, agent.domain)
+        flows[f"llm:{agent.domain}"] = f"{name} (LLM agent)"
     for tool in report.incoming:
         flows[f"incoming:{tool['domain']}"] = (
             f"AI tools can connect through {tool['name']}"
@@ -632,9 +643,7 @@ def flow_keys(report: Report) -> dict[str, str]:
         flows["remote:nabu_casa"] = "Home Assistant Cloud remote access"
     for backup in report.backups or []:
         if backup.off_site:
-            flows[f"backup:{backup.agent_id}"] = (
-                f"Off-site backups to {backup.agent_id}"
-            )
+            flows[f"backup:{backup.key}"] = f"Off-site backups to {backup.name}"
     return flows
 
 

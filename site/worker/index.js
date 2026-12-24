@@ -97,6 +97,26 @@ export function connectionKey(ip) {
 // Look up a name someone sent, ignoring what every object inherits ("constructor").
 const own = (map, name) => (typeof name === "string" && Object.hasOwn(map, name) ? map[name] : undefined);
 
+// A request body as text, or null once it is over max bytes. Stops reading there, so a huge
+// one is never held in memory, whatever length it claims to have.
+export async function readText(request, max) {
+  if (Number(request.headers.get("content-length")) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let [text, size] = ["", 0];
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 // The JSON object in a request body, or null for anything else.
 function parseObject(raw) {
   try {
@@ -207,8 +227,8 @@ async function submitReview(request, env, ctx) {
   if (origin !== url.origin) return json(403, { error: "Reviews can only be sent from privacydatamap.org." });
   if (!(request.headers.get("content-type") || "").startsWith("application/json"))
     return json(415, { error: "Send the review as JSON." });
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return json(413, { error: "That review is too long." });
+  const raw = await readText(request, MAX_BODY);
+  if (raw === null) return json(413, { error: "That review is too long." });
   const body = parseObject(raw);
   if (!body) return json(400, { error: "That review couldn't be read." });
 
@@ -345,8 +365,7 @@ async function confirmReview(request, env) {
     console.warn("confirm rejected: origin", origin);
     return Response.redirect(`${url.origin}/review/expired/`, 303);
   }
-  const form = await request.formData().catch(() => null);
-  const token = form ? String(form.get("t") || "") : "";
+  const token = new URLSearchParams((await readText(request, 1024)) || "").get("t") || "";
   if (!/^[A-Za-z0-9_-]{40,50}$/.test(token)) return Response.redirect(`${url.origin}/review/expired/`, 303);
   const row = await env.DB.prepare("SELECT * FROM reviews WHERE token_hash = ? AND status = 'pending'")
     .bind(await sha256(token)).first();
@@ -452,7 +471,7 @@ async function githubReview(request, env) {
     console.warn("github review rejected:", err.message);
     return json(401, { error: "Not a token from this repository's review workflow." });
   }
-  const body = parseObject(await request.text());
+  const body = parseObject(await readText(request, MAX_BODY));
   if (!body || !Number.isInteger(body.issue) || !Number.isInteger(body.user_id))
     return json(400, { status: "rejected", reason: "The workflow sent an incomplete review." });
   const ref = `github:#${body.issue}`;
@@ -615,8 +634,8 @@ async function submitRequest(request, env) {
   const url = new URL(env.SITE_ORIGIN);
   if (request.headers.get("origin") !== url.origin) return json(403, { error: "Requests can only be sent from privacydatamap.org." });
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send the request as JSON." });
-  const raw = await request.text();
-  if (raw.length > 4096) return json(413, { error: "That request is too long." });
+  const raw = await readText(request, 4096);
+  if (raw === null) return json(413, { error: "That request is too long." });
   const body = parseObject(raw);
   if (!body) return json(400, { error: "That request couldn't be read." });
   const domain = requestDomain(body.domain);
@@ -748,8 +767,8 @@ async function submitPolicy(request, env) {
   const url = new URL(env.SITE_ORIGIN);
   if (request.headers.get("origin") !== url.origin) return json(403, { error: "Links can only be sent from privacydatamap.org." });
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send it as JSON." });
-  const raw = await request.text();
-  if (raw.length > 4096) return json(413, { error: "That's too long." });
+  const raw = await readText(request, 4096);
+  if (raw === null) return json(413, { error: "That's too long." });
   const body = parseObject(raw);
   if (!body) return json(400, { error: "That couldn't be read." });
   const domain = requestDomain(body.domain);
@@ -871,7 +890,7 @@ export default {
       const kind = { "/api/share/health": "health", "/api/share/answer": "answer", "/api/share/name": "name" }[url.pathname];
       if (kind) {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
-        const tools = { json, hmac, parseObject, networkPrefix, connectionKey, integrations: () => integrations(env, env.SITE_ORIGIN) };
+        const tools = { json, hmac, parseObject, readText, networkPrefix, connectionKey, integrations: () => integrations(env, env.SITE_ORIGIN) };
         return await share(kind, request, env, tools);
       }
       if (url.pathname === "/api/share/leads") {

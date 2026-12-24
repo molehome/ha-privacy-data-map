@@ -69,6 +69,25 @@ the next beta or 0.2.0. So there is no 0.1.1.
 - At most 5 disputes a day count from one reviewer or network; the rest are held.
 - Bot Fight Mode is off on purpose: it could block Home Assistant's medal downloads and the GitHub workflows.
 
+## Security and privacy review, 2026-12-24 (all of 0.2.0, before release; all fixed)
+
+By Claude, which also wrote most of the code, so not an independent review. Nothing critical or high.
+
+| Finding | Fix |
+| --- | --- |
+| M1 The id of a Google Drive backup holds the account's email address. It was in alerts, the event, history, phone notifications, storage and the downloaded report. Mostly in v0.1.0 too | `backup_key`; stored ids are replaced on update |
+| M2 Any signed-in user can read repair cards, which named automations and addresses looked up | They name integrations only |
+| M3 Requests to the site used Home Assistant's shared session, which keeps cookies, so a cookie could have linked two messages. The site sets none | `fresh_session` |
+| L1 The README said only administrators see anything, and the download held titles people wrote | Text corrected, titles left out |
+| L2 An impossible time from a Pi-hole or TelltaleDNS stopped a read without saying so | Left out, or shown as an error |
+| L3 `privacy_data_map.baseline` was readable by other accounts on the machine | `private=True`, as for the others |
+| L4 An address such as `134744072` skipped the local-network check. aiohttp refused it | Refused by `clean_url` |
+| L5 The medal refresh installed packages in a job that can write here. So did publishing shared answers | The first installs none; the second one package, by its hash |
+| L6 The Worker read a whole request before checking its size | `readText` stops at the limit |
+
+Tests: `tests/test_no_personal_data.py`, `tests/test_upgrade.py`, `tests/test_privacy_guarantees.py`. Held up: hostile names in the panel, access by
+non-administrators, sharing's fields, signed medals, SQL, OIDC endpoints, no secrets in the history. Accepted: ten networks can be faked, so shared answers stay weak evidence.
+
 ## Security review, 2026-12-22 (code, Worker, live site and Cloudflare settings)
 
 Nothing critical or high. No way found to reach email addresses, secrets or the signing key.

@@ -17,6 +17,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "kb" / "medals.json"
+BUNDLE = ROOT / "custom_components" / "privacy_data_map" / "kb.json"
 API = "https://privacydatamap.org/api/medals"
 LEVELS = frozenset({"gold", "silver", "bronze", "disputed", "none"})
 DOMAIN_RE = re.compile(r"[a-z0-9_]{1,64}(@(eu|gb|us|ca|au))?")
@@ -40,6 +41,23 @@ def check(data: dict) -> None:
             raise SystemExit(f"Not a medal level for {domain}")
 
 
+def bundle(text: str, snapshot: dict) -> str:
+    """The integration's kb.json with these medals, and nothing else changed.
+
+    The same bytes that build_kb.py would write, but with no packages to install: this
+    runs where it can write to the repository.
+    """
+    return (
+        json.dumps(
+            {**json.loads(text), "medals": snapshot},
+            indent=1,
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+        + "\n"
+    )
+
+
 def main() -> int:
     data = fetch()["entries"]
     check(data)
@@ -60,6 +78,7 @@ def main() -> int:
         "entries": entries,
     }
     OUT.write_text(json.dumps(snapshot, indent=1, sort_keys=True) + "\n")
+    BUNDLE.write_text(bundle(BUNDLE.read_text(), snapshot))
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(entries)} entries with a medal")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:

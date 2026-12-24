@@ -74,11 +74,11 @@ async def test_backups(hass: HomeAssistant) -> None:
         ),
         local_backup_agents={"backup.local": object()},
     )
-    locations = {b.agent_id: b for b in adapters.backup_locations(hass)}
-    assert locations["backup.local"].off_site is False
-    assert locations["backup.local"].encrypted is False
-    assert locations["cloud.cloud"].off_site is True
-    assert locations["cloud.cloud"].encrypted is True
+    locations = {b.name: b for b in adapters.backup_locations(hass)}
+    assert locations["This machine"].off_site is False
+    assert locations["This machine"].encrypted is False
+    assert locations["Home Assistant Cloud"].off_site is True
+    assert locations["Home Assistant Cloud"].encrypted is True
 
 
 async def test_backups_unreadable(hass: HomeAssistant) -> None:

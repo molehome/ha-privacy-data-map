@@ -12,7 +12,7 @@ user adds a server in the integration's options. When on:
   anything else is refused before it is sent. The one POST and one DELETE are
   Pi-hole's sign-in and sign-out.
 
-This and live_medals.py are the only modules that open a connection; a test checks.
+Besides this, only live_medals.py and sharing.py open a connection; a test checks.
 """
 
 from __future__ import annotations
@@ -57,6 +57,10 @@ _LOCAL_NETWORKS = tuple(
         "fc00::/7",
         "fe80::/10",
     )
+)
+# Every part a number, in decimal or hexadecimal.
+_ODD_ADDRESS = re.compile(
+    r"(?:0x[0-9a-f]*|\d+)(?:\.(?:0x[0-9a-f]*|\d+))*\.?", re.IGNORECASE
 )
 # TelltaleDNS privacy level 1 and above replaces a name with one hashed label.
 _HIDDEN_NAME = re.compile(r"^h[0-9a-f]{16}\.?$")
@@ -181,7 +185,12 @@ def clean_url(value: str) -> str:
         or url.path.rstrip("/") not in ("", "/admin")
     ):
         raise InvalidUrlError
-    if parse_ip(url.host) is not None and not is_local(url.host):
+    if parse_ip(url.host) is None:
+        # Another way to write an IPv4 address, such as 134744072 for 8.8.8.8. The
+        # connection wouldn't ask LocalResolver about it.
+        if _ODD_ADDRESS.fullmatch(url.host):
+            raise InvalidUrlError
+    elif not is_local(url.host):
         raise NotLocalError
     return str(URL.build(scheme=url.scheme, host=url.host, port=port))
 
@@ -430,9 +439,9 @@ class TelltaleSource(DnsSource):
         if parse_ip(str(row.get("client"))) != address:
             return
         name, micros = row.get("name"), row.get("tsUnixMicros")
-        if not isinstance(name, str) or not isinstance(micros, int):
+        when = _from_timestamp(micros, 1_000_000)
+        if not isinstance(name, str) or when is None:
             return
-        when = datetime.fromtimestamp(micros / 1_000_000, UTC)
         if _HIDDEN_NAME.match(name):
             result.hidden_last = max(when, result.hidden_last or when)
             return
@@ -660,7 +669,10 @@ class PiholeSource(DnsSource):
         for _page in range(max_pages):
             page = await self._async_get("api/queries", query)
             # 0 when it holds nothing.
-            in_memory_from = float(page.get("earliest_timestamp") or "inf")
+            earliest = page.get("earliest_timestamp") or float("inf")
+            if not isinstance(earliest, int | float):
+                raise self._wrong_answer()
+            in_memory_from = float(earliest)
             rows = self._rows(page, "queries")
             for row in rows:
                 self._add_row(result, row, address)
@@ -682,12 +694,12 @@ class PiholeSource(DnsSource):
         ip = client.get("ip") if isinstance(client, dict) else None
         if parse_ip(str(ip)) != address:
             return
-        name, when = row.get("domain"), row.get("time")
-        if not isinstance(name, str) or not isinstance(when, int | float):
+        name, when = row.get("domain"), _from_timestamp(row.get("time"))
+        if not isinstance(name, str) or when is None:
             return
         result.add(
             _clean_name(name),
-            datetime.fromtimestamp(when, UTC),
+            when,
             str(row.get("status")).startswith(_PIHOLE_BLOCKED),
         )
 
@@ -777,6 +789,16 @@ def _parse_time(value: Any) -> datetime | None:
     except ValueError:
         return None
     return when if when.tzinfo else None
+
+
+def _from_timestamp(value: Any, per_second: int = 1) -> datetime | None:
+    """A Unix time, or None if it isn't one."""
+    if not isinstance(value, int | float):
+        return None
+    try:
+        return datetime.fromtimestamp(value / per_second, UTC)
+    except (OSError, OverflowError, ValueError):
+        return None
 
 
 def _rfc3339(when: datetime) -> str:

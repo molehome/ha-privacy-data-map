@@ -54,7 +54,7 @@ from .const import (
 from .exposures import active_exposures, exposures_view
 from .live_medals import LiveMedals, async_remove_medals_store
 from .observation import DnsObserver
-from .scanner import IntegrationRecord, Report, async_scan
+from .scanner import IntegrationRecord, Report, async_scan, home_salt
 from .sharing import Sharing
 
 _LOGGER = logging.getLogger(__name__)
@@ -103,6 +103,17 @@ def _relabelled_flows(name: str, report: Report) -> list[str] | None:
             return None
         return [f"integration:{domain}" for domain in report.found]
     return [key for key in report.flows if key.startswith("incoming:")]
+
+
+def _without_accounts[T](stored: dict[str, T], salt: str) -> dict[str, T]:
+    """Replace backup ids stored by 0.1.0, which can hold an email address."""
+    kind = "backup:"
+    return {
+        f"{kind}{adapters.backup_key(key.removeprefix(kind), salt)}"
+        if key.startswith(kind) and adapters.is_raw_backup_id(key.removeprefix(kind))
+        else key: value
+        for key, value in stored.items()
+    }
 
 
 @callback
@@ -164,7 +175,9 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                 immediate=False,
             ),
         )
-        self._store: Store[Baseline] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self._store: Store[Baseline] = Store(
+            hass, STORAGE_VERSION, STORAGE_KEY, private=True
+        )
         self.baseline: Baseline = {
             "acknowledged": {},
             "pending": {},
@@ -187,9 +200,10 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         """Load the stored baselines."""
         await self.automations.async_load()
         if stored := await self._store.async_load():
+            salt = home_salt(self.hass)
             self.baseline = {
-                "acknowledged": dict(stored.get("acknowledged", {})),
-                "pending": dict(stored.get("pending", {})),
+                "acknowledged": _without_accounts(stored.get("acknowledged", {}), salt),
+                "pending": _without_accounts(stored.get("pending", {}), salt),
                 "first_scan": stored.get("first_scan"),
                 "relabelled": list(stored.get("relabelled", [])),
                 # 0.2.0b16 kept one fingerprint of another kind: ask those again.
@@ -198,7 +212,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                     for domain, answer in stored.get("answers", {}).items()
                     if isinstance(answer["basis"], list)
                 },
-                "accepted": dict(stored.get("accepted", {})),
+                "accepted": _without_accounts(stored.get("accepted", {}), salt),
                 "setups": dict(stored.get("setups", {})),
             }
 
@@ -334,6 +348,9 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             )
             _LOGGER.info("New outbound data flows: %s", ", ".join(new.values()))
 
+        # The words may have changed since: 0.1.0 put account names in some.
+        for stored in (baseline["acknowledged"], baseline["pending"]):
+            stored.update({key: flows[key] for key in stored})
         self._async_update_issue()
         await self._store.async_save(baseline)
 

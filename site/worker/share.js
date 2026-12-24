@@ -61,12 +61,12 @@ const exactly = (body, fields) => {
   return keys.length === fields.length && fields.every((f) => Object.hasOwn(body, f)) && body.v === 2;
 };
 
-// tools: { json, hmac, parseObject, networkPrefix, connectionKey, integrations } from index.js
+// tools: { json, hmac, parseObject, readText, networkPrefix, connectionKey, integrations } from index.js
 export async function share(kind, request, env, tools, now = Date.now()) {
-  const { json, hmac, parseObject, networkPrefix, connectionKey } = tools;
+  const { json, hmac, parseObject, readText, networkPrefix, connectionKey } = tools;
   if (!(request.headers.get("content-type") || "").startsWith("application/json")) return json(415, { error: "Send JSON." });
-  const raw = await request.text();
-  if (raw.length > MAX_BODY) return json(413, { error: "Too long." });
+  const raw = await readText(request, MAX_BODY);
+  if (raw === null) return json(413, { error: "Too long." });
   const body = parseObject(raw);
   if (!body) return json(400, { error: "Not readable." });
   const ip = request.headers.get("cf-connecting-ip") || "";

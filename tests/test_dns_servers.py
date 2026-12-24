@@ -38,9 +38,11 @@ from custom_components.privacy_data_map.dns_source import (
     LogOffError,
     PiholeHiddenError,
     PiholeSource,
+    ReadResult,
     RedirectedError,
     TooManySessionsError,
     clean_url,
+    parse_ip,
 )
 
 pytestmark = pytest.mark.usefixtures("socket_enabled")
@@ -522,6 +524,46 @@ async def test_not_the_right_kind_of_server(
     async with PiholeSource(adguard.url, SECRET, [HA]) as source:
         with pytest.raises(DnsSourceError):
             await source.async_read(NOW - HOUR, NOW)
+
+
+@pytest.mark.parametrize("when", [1e30, float("inf"), float("nan"), -1e30, "x", None])
+async def test_impossible_times_are_left_out(when) -> None:
+    """From a server that is broken, or not what it says it is."""
+    result = ReadResult()
+    PiholeSource._add_row(
+        result,
+        {"client": {"ip": HA}, "domain": "example.com", "time": when},
+        parse_ip(HA),
+    )
+    assert result.hosts == {}
+
+
+async def test_pihole_with_a_wrong_earliest_time(pihole: FakePihole) -> None:
+    """Said as not a Pi-hole answer, rather than an error nobody sees."""
+    async with open_pihole(pihole) as source:
+        page = {"queries": [], "earliest_timestamp": "abc"}
+        with (
+            patch.object(source, "_async_get", return_value=page),
+            patch.object(source, "_async_check_level"),
+            pytest.raises(DnsSourceError),
+        ):
+            await source.async_read(NOW - HOUR, NOW)
+
+
+@pytest.mark.parametrize(
+    "host",
+    ["134744072", "2130706433", "0x08080808", "010.8.8.8", "8.8.2056", "0x8.8.8.8"],
+)
+def test_addresses_written_oddly_are_refused(host: str) -> None:
+    """They can mean a public address, and the connection doesn't check them."""
+    with pytest.raises(InvalidUrlError):
+        clean_url(f"http://{host}")
+
+
+def test_names_that_only_look_odd_are_not() -> None:
+    """A name may start with a number."""
+    for host in ("0x.lan", "1host", "3.dns.lan", "pi-hole"):
+        assert clean_url(f"http://{host}") == f"http://{host}"
 
 
 def test_pihole_address_as_people_copy_it() -> None:
