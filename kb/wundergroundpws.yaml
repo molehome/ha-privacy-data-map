@@ -2,13 +2,16 @@
 domain: wundergroundpws
 name: Weather Underground PWS
 vendor: Weather Underground (The Weather Company)
-status: incomplete
-last_checked: '2026-12-21'
+status: draft
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: The Weather Company Privacy Policy (Weather Underground)
   url: https://trust.weather.com/en-GB/privacy/privacy-policy
+  version: Effective 18 December 2026
+- title: The Weather Company Privacy Policy (US English, the version that applies if translations differ)
+  url: https://trust.weather.com/en-US/privacy/privacy-policy
   version: Effective 18 December 2026
 scope:
 - global
@@ -24,18 +27,21 @@ stated_data:
     atmospheric data in its services, as part of its forecast system.
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
 recipients:
-  statement: Not stated in the policy.
-  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+  statement: 'Advertising, analytics and technology vendors; marketing partners and affiliates; authorities and
+    others for legal or safety reasons; and parties to a sale or merger. Says it has sold or shared online
+    identifiers and other data with advertising vendors, as California law defines it.'
+  source: https://trust.weather.com/en-US/privacy/privacy-policy
 regions:
   statement: Its services are supported by servers and people inside and outside the United States; using them means
     consenting to processing in the US and other jurisdictions.
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
 transfers:
-  statement: Not stated in the policy.
-  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+  statement: 'To the United States and other countries that may not have an adequacy decision; for the EU, EEA and UK
+    it uses the EU Standard Contractual Clauses.'
+  source: https://trust.weather.com/en-US/privacy/privacy-policy
 training:
-  statement: Not stated in the policy.
-  source: https://trust.weather.com/en-GB/privacy/privacy-policy
+  statement: 'Uses your data to improve the performance and accuracy of its AI, including training its AI models.'
+  source: https://trust.weather.com/en-US/privacy/privacy-policy
 retention:
 - data: Personal data
   period: As long as needed to provide and improve the services, or longer if law requires; de-identified data may
@@ -44,5 +50,3 @@ retention:
 notes:
 - The integration reads your station's data, or nearby stations', from the Weather Underground API with your API
   key.
-gaps:
-- The Weather Company's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed.

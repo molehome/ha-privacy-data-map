@@ -12908,10 +12908,7 @@
     }
    ],
    "domain": "wundergroundpws",
-   "gaps": [
-    "The Weather Company's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed."
-   ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Weather Underground PWS",
    "notes": [
     "The integration reads your station's data, or nearby stations', from the Weather Underground API with your API key."
@@ -12921,11 +12918,16 @@
      "title": "The Weather Company Privacy Policy (Weather Underground)",
      "url": "https://trust.weather.com/en-GB/privacy/privacy-policy",
      "version": "Effective 18 December 2026"
+    },
+    {
+     "title": "The Weather Company Privacy Policy (US English, the version that applies if translations differ)",
+     "url": "https://trust.weather.com/en-US/privacy/privacy-policy",
+     "version": "Effective 18 December 2026"
     }
    ],
    "recipients": {
-    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://trust.weather.com/en-US/privacy/privacy-policy",
+    "statement": "Advertising, analytics and technology vendors; marketing partners and affiliates; authorities and others for legal or safety reasons; and parties to a sale or merger. Says it has sold or shared online identifiers and other data with advertising vendors, as California law defines it."
    },
    "regions": {
     "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
@@ -12946,14 +12948,14 @@
     "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
     "statement": "Connecting a personal weather station to Weather Underground lets The Weather Company use its local atmospheric data in its services, as part of its forecast system."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
-    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://trust.weather.com/en-US/privacy/privacy-policy",
+    "statement": "Uses your data to improve the performance and accuracy of its AI, including training its AI models."
    },
    "transfers": {
-    "source": "https://trust.weather.com/en-GB/privacy/privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://trust.weather.com/en-US/privacy/privacy-policy",
+    "statement": "To the United States and other countries that may not have an adequacy decision; for the EU, EEA and UK it uses the EU Standard Contractual Clauses."
    },
    "vendor": "Weather Underground (The Weather Company)"
   },
