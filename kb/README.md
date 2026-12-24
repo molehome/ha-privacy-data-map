@@ -46,7 +46,7 @@ To refresh it by hand: `python scripts/update_medals.py && python scripts/build_
 | --- | --- |
 | `training` | Whether inputs are used to train models (AI services). |
 | `user_controls` | Settings the user can change, such as auto-delete. |
-| `connection_override` | When the manifest's `iot_class` is wrong for some setups. `cloud_when_entry_data` lists config entry keys and values that mean data goes to the vendor's cloud (example: Overkiz with `api_type: cloud`). |
+| `connection_override` | When the manifest's `iot_class` is wrong for some setups. `cloud_when_entry_data` lists config entry keys and values that mean data goes to the vendor's cloud (example: Overkiz with `api_type: cloud`). `cloud_when_entry_has` is a dotted path that has to hold a value (example: the Companion app's `app_data.push_url`). `entities_stay: true` says the vendor's cloud never gets what the integration's entities hold. |
 | `notes` | Context a reader needs, such as "custom integration" or "uses an unofficial API". |
 | `gaps` | What could not be checked, and why. |
 

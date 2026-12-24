@@ -58,6 +58,15 @@ class IntegrationRecord:
     leaves_home: bool | None
     note: str | None = None
     kb: dict[str, Any] | None = None
+    # Takes content: an AI agent, a notification service or speech. What it is given
+    # depends on the home, so its entities can't show it.
+    receives: bool = False
+    # What its entities hold comes in and doesn't go out through it (Companion app).
+    entities_stay: bool = False
+
+
+# Entity domains that are handed something to say, read or answer.
+_RECEIVING = frozenset({"ai_task", "conversation", "notify", "stt", "tts"})
 
 
 @dataclass(slots=True)
@@ -111,7 +120,8 @@ class Report:
         """Data categories held by at least one cloud integration."""
         found: set[str] = set()
         for record in self.cloud_integrations:
-            found.update(record.categories)
+            if not record.entities_stay:
+                found.update(record.categories)
         return sort_categories(found)
 
     def as_dict(self) -> dict[str, Any]:
@@ -166,7 +176,16 @@ SHARE_ANSWERS_NOTE = (
 )
 
 
-async def async_scan(
+def _receiving(hass: HomeAssistant, registry: er.EntityRegistry) -> set[str]:
+    """Integrations that are handed content, by what they provide, not by name."""
+    return adapters.notify_integrations(hass) | {
+        entity.platform
+        for entity in registry.entities.values()
+        if entity.disabled_by is None and entity.domain in _RECEIVING
+    }
+
+
+async def async_scan(  # noqa: PLR0915
     hass: HomeAssistant,
     live_medals: dict[str, Any] | None = None,
     dns: bool = False,
@@ -214,6 +233,7 @@ async def async_scan(
         if category:
             categories_by_domain[entity.platform].add(category)
 
+    receiving = _receiving(hass, entity_reg)
     domains = set(entries_by_domain)
     integrations = await async_get_integrations(hass, domains)
 
@@ -272,6 +292,8 @@ async def async_scan(
                     else connection == CONNECTION_CLOUD
                 ),
                 note=note,
+                receives=domain in receiving,
+                entities_stay=from_setup and kb_module.entities_stay(entry_kb),
                 kb=kb_module.summarise(
                     entry_kb,
                     live=live,

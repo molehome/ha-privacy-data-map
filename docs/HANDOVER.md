@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2026-12-23, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2026-12-24, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b12: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b13: the Automations page ([design](DESIGN.md#automations-and-scripts)), optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -30,7 +30,7 @@ and queue; this page has what you need first.
 5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
 6. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README,
-   SECURITY.md, options text and site, and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
+   SECURITY.md, options text and site, add the Automations page to the website, and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
    that entry resets any medal it has.
 
 ## Waiting for the next beta
@@ -74,6 +74,7 @@ Nothing. The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for 
   the options screen, `docs/SHARING.md` and the privacy notice. Lowering the ten-home mark needs fresh consent too.
 - **Nobody handles shared answers.** `share-leads.yml` adds them and releases by itself, so a listed address must stay weak
   evidence: never Matched, never a "says it's local" repair. Keep that file's name: the site trusts only it.
+- **Nothing about automations may be shared, or enter the report.** `automations.py` stands beside the report. A test checks sharing, diagnostics and the download.
 - **The Sharing tab must show what really went out.** Save first, then send that text. Don't rebuild it for display.
 - **Never publish the weekly totals.** With few homes, they describe single ones.
 - **Only `live_medals.py`, `dns_source.py` and `sharing.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.

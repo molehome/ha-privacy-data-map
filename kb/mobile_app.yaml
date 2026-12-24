@@ -1,0 +1,52 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: mobile_app
+name: Mobile App (Companion app notifications)
+vendor: Home Assistant, through Google (and Apple for iPhones)
+status: incomplete
+last_checked: '2026-12-24'
+checked_by: Claude (AI draft)
+reviewed_by: null
+policies:
+- title: How the app handles your data (Home Assistant Companion)
+  url: https://companion.home-assistant.io/docs/data-handling/
+  version: Not dated
+scope:
+- global
+controllers:
+- name: Not stated on the page
+  country: Not stated
+  role: Not stated
+  source: https://companion.home-assistant.io/docs/data-handling/
+categories: []
+stated_data:
+  statement: Notifications are the only feature that sends message content outside Home Assistant. Google's Firebase
+    Cloud Messaging delivers them, and could read them because the content isn't encrypted there.
+  source: https://companion.home-assistant.io/docs/data-handling/
+recipients:
+  statement: Google (Firebase Cloud Messaging). For Apple devices, Firebase hands messages to the Apple Push Notification
+    service.
+  source: https://firebase.google.com/docs/cloud-messaging/fcm-architecture
+regions:
+  statement: Not stated on the page.
+  source: https://companion.home-assistant.io/docs/data-handling/
+transfers:
+  statement: Not stated on the page.
+  source: https://companion.home-assistant.io/docs/data-handling/
+retention:
+- data: Notification content on the project's own servers
+  period: Not stored
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+- data: Push registration and a daily count per device
+  period: The count restarts each day at midnight UTC; no period is stated for the registration
+  source: https://companion.home-assistant.io/docs/notifications/notification-details
+user_controls:
+- statement: The minimal Android app never uses Firebase. With Local Push set up, the full Android app uses it only
+    as a fallback. On iPhone you can opt out, but notifications then stop.
+  source: https://companion.home-assistant.io/docs/data-handling/
+connection_override:
+  cloud_when_entry_has: app_data.push_url
+  entities_stay: true
+  note: Notifications to at least one phone can go through Google's push service, and on to Apple's for an iPhone. Location
+    and sensor readings come straight to your Home Assistant, or through Home Assistant Cloud if you use it.
+gaps:
+- Google's and Apple's own retention and regions for push messages haven't been checked.

@@ -33,7 +33,8 @@
             "state": {
               "new_data_flow": "New data leaving home",
               "new_lookup": "New DNS lookup",
-              "local_looked_up_vendor": "Local integration looked up its vendor"
+              "local_looked_up_vendor": "Local integration looked up its vendor",
+              "automation_sends": "Automation or script sends something new"
             }
           }
         }
@@ -48,6 +49,17 @@
           "confirm": {
             "title": "New data leaving your home",
             "description": "Privacy Data Map found {count} new way(s) that data leaves your home since you last reviewed:\n\n{flows}\n\nOpen the Privacy panel for details. Select Submit to mark these as reviewed."
+          }
+        }
+      }
+    },
+    "automation_sends": {
+      "title": "Automations or scripts send data somewhere new ({count})",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Automations or scripts send data somewhere new",
+            "description": "These were added or changed, and now send data out of your home:\n\n{sends}\n\nOpen **Privacy → Automations** for details. Select Submit to mark them as reviewed."
           }
         }
       }

@@ -546,7 +546,7 @@ def kb_index(entries: list[dict], no_policy: dict[str, dict] | None = None) -> s
         regions = (x.get("regions") or {}).get("statement", "Not stated in the policy.")
         cats = (
             ", ".join(CATEGORY_LABELS.get(c, c) for c in x.get("categories") or [])
-            or "None detected"
+            or "Depends on your setup"
         )
         rows.append(f"""<tr data-search="{e((x["name"] + " " + x["vendor"] + " " + x["domain"]).lower())}">
   <th scope="row"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a><span class="dom">{e(x["domain"])}</span></th>

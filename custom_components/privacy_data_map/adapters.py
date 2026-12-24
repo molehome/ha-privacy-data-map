@@ -365,3 +365,139 @@ def recorder_keep_days(hass: HomeAssistant) -> int | None:
         return int(get_instance(hass).keep_days)
     except (ImportError, KeyError, AttributeError, TypeError, ValueError):
         return None
+
+
+# --- Automations and scripts --------------------------------------------------
+
+
+@dataclass(slots=True)
+class ConfiguredItem:
+    """One automation or script as Home Assistant has loaded it."""
+
+    key: str
+    kind: str
+    entity_id: str
+    name: str
+    is_on: bool
+    # None when Home Assistant couldn't read it.
+    config: dict[str, Any] | None
+
+
+def automations_and_scripts(hass: HomeAssistant) -> list[ConfiguredItem] | None:
+    """Every automation and script, wherever it is defined, or None if unknown.
+
+    Home Assistant's own loaded copy covers the editor, YAML, packages and
+    blueprints (with their inputs filled in).
+    """
+    items: list[ConfiguredItem] = []
+    try:
+        for kind in ("automation", "script"):
+            if kind not in hass.config.components:
+                continue
+            for entity in list(hass.data[kind].entities):
+                unique = entity.unique_id
+                config = entity.raw_config
+                state = hass.states.get(entity.entity_id)
+                items.append(
+                    ConfiguredItem(
+                        key=f"{kind}:{unique or entity.entity_id}",
+                        kind=kind,
+                        entity_id=entity.entity_id,
+                        name=state.name if state else str(entity.name),
+                        # A script has no off switch: "off" means not running now.
+                        is_on=kind == "script" or bool(state and state.state == "on"),
+                        config=dict(config) if config else None,
+                    )
+                )
+    except (KeyError, AttributeError, TypeError) as err:
+        _LOGGER.debug("Could not read automations: %s", err)
+        return None
+    return items
+
+
+def notify_service_owners(
+    hass: HomeAssistant, service: str
+) -> list[tuple[str, str | None]]:
+    """Who gets a `notify.<service>` message: (integration, its target) pairs."""
+    try:
+        from homeassistant.components.notify.legacy import NOTIFY_SERVICES
+
+        registered = hass.data.get(NOTIFY_SERVICES) or {}
+        found: list[tuple[str, str | None]] = []
+        seen: set[str] = set()
+        queue = [service]
+        while queue:
+            name = queue.pop()
+            if name in seen:
+                continue
+            seen.add(name)
+            for owner, services in registered.items():
+                for item in services:
+                    if name in item.registered_targets:
+                        found.append((owner, str(item.registered_targets[name])))
+                    elif name == item._service_name:
+                        if owner == "group":
+                            queue.extend(
+                                str(m.get("action") or m.get("service")).split(".")[-1]
+                                for m in item.entities
+                            )
+                        else:
+                            found.append((owner, None))
+    except (ImportError, AttributeError, TypeError) as err:
+        _LOGGER.debug("Could not read notification services: %s", err)
+        return []
+    return found
+
+
+def notify_integrations(hass: HomeAssistant) -> set[str]:
+    """Integrations that provide a `notify.<name>` action."""
+    try:
+        from homeassistant.components.notify.legacy import NOTIFY_SERVICES
+
+        return set(hass.data.get(NOTIFY_SERVICES) or {})
+    except ImportError:
+        return set()
+
+
+def preferred_ai_task_entity(hass: HomeAssistant) -> str | None:
+    """The AI Task entity used when an action doesn't name one."""
+    try:
+        from homeassistant.components.ai_task.const import DATA_PREFERENCES
+
+        return hass.data[DATA_PREFERENCES].gen_data_entity_id
+    except (ImportError, KeyError, AttributeError):
+        return None
+
+
+def uses_cloud_push(entry: ConfigEntry) -> bool:
+    """Whether this Companion app can be sent notifications through a push service."""
+    app_data = entry.data.get("app_data")
+    return isinstance(app_data, dict) and bool(app_data.get("push_url"))
+
+
+def cloud_push_phones(
+    hass: HomeAssistant, entry_ids: set[str] | None = None
+) -> list[ConfigEntry]:
+    """Companion apps, or those named, that use a push service."""
+    return [
+        entry
+        for entry in hass.config_entries.async_entries("mobile_app")
+        if entry.disabled_by is None
+        and uses_cloud_push(entry)
+        and (not entry_ids or entry.entry_id in entry_ids)
+    ]
+
+
+def target_entities(hass: HomeAssistant, target: dict[str, Any]) -> set[str]:
+    """Entities an action's target means, through devices, areas, floors and labels."""
+    try:
+        from homeassistant.helpers.target import (
+            TargetSelection,
+            async_extract_referenced_entity_ids,
+        )
+
+        found = async_extract_referenced_entity_ids(hass, TargetSelection(target))
+        return found.referenced | found.indirectly_referenced
+    except Exception as err:
+        _LOGGER.debug("Could not read a target: %s", err)
+        return set()

@@ -23,9 +23,14 @@ PANEL_ICON: Final = "mdi:shield-home-outline"
 EVENT_NEW_FLOW: Final = f"{DOMAIN}_new_flow"
 ISSUE_NEW_FLOWS: Final = "new_data_flows"
 
+# What automations and scripts send. See automation_scan.py and automations.py.
+AUTOMATIONS_STORAGE_KEY: Final = f"{DOMAIN}.automations"
+ISSUE_AUTOMATIONS: Final = "automation_sends"
+
 # What the activity event entity reports. Sent inside Home Assistant only.
 SIGNAL_ACTIVITY: Final = f"{DOMAIN}_activity"
 ACTIVITY_NEW_FLOW: Final = "new_data_flow"
+ACTIVITY_AUTOMATION: Final = "automation_sends"
 # These two only while DNS lookups are on.
 ACTIVITY_NEW_LOOKUP: Final = "new_lookup"
 ACTIVITY_LOCAL_LOOKUP: Final = "local_looked_up_vendor"

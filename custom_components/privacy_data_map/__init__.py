@@ -18,6 +18,7 @@ from .const import (
     DATA_DNS_TOKEN,
     DATA_DNS_USERNAME,
     DOMAIN,
+    ISSUE_AUTOMATIONS,
     ISSUE_NEW_FLOWS,
     SERVICE_RESCAN,
 )
@@ -137,3 +138,4 @@ async def async_remove_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> 
     await async_remove_store(hass)
     await async_remove_sharing_store(hass)
     ir.async_delete_issue(hass, DOMAIN, ISSUE_NEW_FLOWS)
+    ir.async_delete_issue(hass, DOMAIN, ISSUE_AUTOMATIONS)

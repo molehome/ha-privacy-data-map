@@ -6,6 +6,11 @@ import logging
 from typing import Any, TypedDict
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import (
+    ATTR_DOMAIN,
+    ATTR_SERVICE,
+    EVENT_CALL_SERVICE,
+)
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.debounce import Debouncer
@@ -14,6 +19,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
+from .automations import AutomationWatch
 from .const import (
     ACTIVITY_NEW_FLOW,
     DOMAIN,
@@ -36,7 +42,22 @@ _LOGGER = logging.getLogger(__name__)
 _RESCAN_EVENTS = (
     "component_loaded",
     "entity_registry_updated",
+    # Saving in the editor, or reloading YAML.
+    "automation_reloaded",
 )
+# Actions that change what automations and scripts do, and fire no event of their own.
+_RESCAN_ACTIONS = frozenset(
+    {("script", "reload"), ("automation", "turn_on"), ("automation", "toggle")}
+)
+
+# Corrections of ours that turn something already in the home into a flow. Nothing
+# changed there, so the first scan with one adds it to the baseline without an alert.
+_RELABELLED = {"mobile_app_push": "integration:mobile_app"}
+
+
+@callback
+def _changes_automations(data: Any) -> bool:
+    return (data.get(ATTR_DOMAIN), data.get(ATTR_SERVICE)) in _RESCAN_ACTIONS
 
 
 class Baseline(TypedDict):
@@ -45,6 +66,8 @@ class Baseline(TypedDict):
     acknowledged: dict[str, str]
     pending: dict[str, str]
     first_scan: str | None
+    # Which of _RELABELLED have been dealt with.
+    relabelled: list[str]
 
 
 type PrivacyConfigEntry = ConfigEntry[PrivacyDataMapCoordinator]
@@ -75,8 +98,10 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             "acknowledged": {},
             "pending": {},
             "first_scan": None,
+            "relabelled": [],
         }
         self._unsubs: list[CALLBACK_TYPE] = []
+        self.automations = AutomationWatch(hass)
         # Set only when the user turned on live medal updates.
         self.live_medals: LiveMedals | None = None
         # Set only when the user added a DNS server.
@@ -85,12 +110,14 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         self.sharing: Sharing | None = None
 
     async def async_load_baseline(self) -> None:
-        """Load the stored baseline."""
+        """Load the stored baselines."""
+        await self.automations.async_load()
         if stored := await self._store.async_load():
             self.baseline = {
                 "acknowledged": dict(stored.get("acknowledged", {})),
                 "pending": dict(stored.get("pending", {})),
                 "first_scan": stored.get("first_scan"),
+                "relabelled": list(stored.get("relabelled", [])),
             }
 
     @callback
@@ -103,6 +130,11 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
 
         for event_type in _RESCAN_EVENTS:
             self._unsubs.append(self.hass.bus.async_listen(event_type, _changed))
+        self._unsubs.append(
+            self.hass.bus.async_listen(
+                EVENT_CALL_SERVICE, _changed, event_filter=_changes_automations
+            )
+        )
 
         try:
             from homeassistant.components.homeassistant.exposed_entities import (
@@ -136,6 +168,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             sharing=self.sharing.on if self.sharing else [],
         )
         await self._async_compare(report.flows)
+        await self.automations.async_update(report)
         return report
 
     async def _async_compare(self, flows: dict[str, str]) -> None:
@@ -145,8 +178,15 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             baseline["first_scan"] = dt_util.utcnow().isoformat()
             baseline["acknowledged"] = dict(flows)
             baseline["pending"] = {}
+            baseline["relabelled"] = list(_RELABELLED)
             await self._store.async_save(baseline)
             return
+
+        for name, key in _RELABELLED.items():
+            if name not in baseline["relabelled"]:
+                baseline["relabelled"].append(name)
+                if key in flows and key not in baseline["pending"]:
+                    baseline["acknowledged"][key] = flows[key]
 
         # Forget flows that have gone, so they alert again if they return.
         for store_key in ("acknowledged", "pending"):
@@ -203,7 +243,10 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
 
     def to_review(self) -> dict[str, int]:
         """How many alerts are still open, by kind."""
-        counts = {"new_data_flows": len(self.baseline["pending"])}
+        counts = {
+            "new_data_flows": len(self.baseline["pending"]),
+            "automations": self.automations.open_alerts,
+        }
         if self.dns is not None:
             counts["dns_lookups"] = self.dns.open_alerts
         return counts
@@ -223,4 +266,5 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
 
     async def async_remove_store(self) -> None:
         """Delete stored data when the integration is removed."""
+        await self.automations.async_remove()
         await self._store.async_remove()

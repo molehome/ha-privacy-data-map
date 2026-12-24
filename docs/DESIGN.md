@@ -33,12 +33,13 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 
 1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, which links to the entry's review page, and a link to the policy.
 2. **Exposures view** (below).
-3. **Report**: dated export of the record and exposures.
-4. **Change alerts**: a repair issue and an event when a new cloud integration, voice assistant, LLM agent, remote access or off-site backup location adds a flow.
+3. **Automations page** (beta): what this home's automations and scripts send, to which integration, with a baseline and a log of changes. [Below](#automations-and-scripts).
+4. **Report**: dated export of the record and exposures.
+5. **Change alerts**: a repair issue and an event when a new cloud integration, voice assistant, LLM agent, remote access or off-site backup location adds a flow.
 
 Sensors: `sensor.privacy_data_map_cloud_integrations`, `sensor.privacy_data_map_integrations_with_unknown_connection`, `sensor.privacy_data_map_entities_exposed_to_assistants`, `sensor.privacy_data_map_items_to_review` (open alerts, counts only).
 
-Event entity: `event.privacy_data_map_activity`, one event for each kind of alert in a scan or DNS read (`new_data_flow`, and `new_lookup` and `local_looked_up_vendor` while DNS lookups are on). It names integrations, never hostnames, because the recorder keeps it. The blueprint in `blueprints/automation/privacy_data_map/` uses it.
+Event entity: `event.privacy_data_map_activity`, one event for each kind of alert in a scan or DNS read (`new_data_flow`, `automation_sends`, and `new_lookup` and `local_looked_up_vendor` while DNS lookups are on). It names integrations, never hostnames, automations or scripts, because the recorder keeps it. The blueprint in `blueprints/automation/privacy_data_map/` uses it.
 
 ## Evidence model
 
@@ -96,6 +97,19 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **Privacy policy guide:** `/policy-guide/` explains how to write a privacy policy for an integration, with a template (`site/src/policy-guide.html`). Advice, not legal advice.
 - **Requests:** `/request/` lets anyone ask for an integration (Turnstile, no email, no free text). Only domains in `site/data/integrations.json` (built-in device and service integrations, plus custom integrations with 25+ analytics installs; `scripts/build_integration_list.py`) are accepted. D1 `requests` keeps a count per domain; `request_log` keeps a keyed network-block fingerprint for 30 days so each network counts once. `kb-requests.yml` (hourly) opens one `kb-request` issue per requested domain, keeps its count current and closes it when the entry is published.
 
+## Automations and scripts
+
+`automation_scan.py` reads them; `automations.py` keeps the baseline and alerts.
+
+- **Two questions, two pages.** The record describes an integration and can be reviewed by anyone. This page describes one home and can't. An integration that is handed content (AI, notifications, speech) says "Depends on what you send it" in the record. That is decided by the entities or notify actions it provides, never by its name.
+- **What counts as sending:** actions that carry content: `notify`, `ai_task`, `conversation`, `tts`, `todo`, `calendar`, `assist_satellite`, and an integration's own actions when they hold text, a picture or a state. Commands to devices don't.
+- **Recipient:** entity, device, area, floor, label, group, notify action or agent, resolved to the integration behind it. Whether it leaves the home comes from the record, so the knowledge base's corrections apply. The Companion app is decided phone by phone.
+- **Unknown is never "none".** Shell and REST commands, Python scripts, and recipients in templates are listed as "Can't tell".
+- **Certain or likely.** Certain: carried by the action (text, attachment, entities in its templates, through variables and scripts). Likely: what triggers and conditions give away. Only certain kinds are compared for alerts.
+- **No meaning is read into words**, so it works in every language. The exception is `plate` and similar as names in a template, which only ever count as likely.
+- **Alerts:** baseline on the first scan; then one alert when an *edited* or new item sends something new. If the configuration is unchanged but the result differs (our update, or an integration set up later), it is logged as "Newly recognised" without an alert.
+- **Never shared.** Kept beside the report, not in it, because the report feeds the download, diagnostics and sensors. Tests check that no module with a connection, nor diagnostics, can reach it.
+
 ## Architecture
 
 Inputs (config entries and manifests, entity registry, exposure settings, optional DNS logs) and the bundled knowledge base feed a classifier that applies the data-category rules, labels each field with its evidence, and detects changes. Outputs: the record, the Exposures view, sensors and alerts, and the report.
@@ -104,7 +118,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
 - UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).
-- Runs at startup and on registry change events; stores categories and counts only, plus hostnames while DNS lookups are on (beta).
+- Runs at startup and on registry change events; stores categories and counts, the names of automations and scripts that send data out (beta), plus hostnames while DNS lookups are on (beta).
 
 ## Design principles
 

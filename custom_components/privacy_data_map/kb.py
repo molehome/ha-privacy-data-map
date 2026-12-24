@@ -7,6 +7,7 @@ opt-in live medal updates (live_medals.py); entries themselves never are.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import contextlib
 from datetime import date
 import json
@@ -292,10 +293,30 @@ def connection_override(
     if not isinstance(override, dict):
         return None
     match = override.get("cloud_when_entry_data") or {}
-    if not match:
+    has = override.get("cloud_when_entry_has")
+    if not match and not has:
         return None
     for config_entry in config_entries:
+        if config_entry.disabled_by is not None:
+            continue
         data = {**config_entry.data, **config_entry.options}
-        if all(data.get(key) == value for key, value in match.items()):
+        if all(data.get(key) == value for key, value in match.items()) and (
+            not has or _holds(data, str(has))
+        ):
             return str(override.get("note") or "Set up to use the vendor's cloud")
     return None
+
+
+def _holds(data: Any, path: str) -> bool:
+    """Whether a dotted path leads to a value that isn't empty."""
+    for key in path.split("."):
+        if not isinstance(data, Mapping):
+            return False
+        data = data.get(key)
+    return bool(data)
+
+
+def entities_stay(entry: dict[str, Any]) -> bool:
+    """Whether the vendor's cloud never gets what the integration's entities hold."""
+    override = entry.get("connection_override")
+    return isinstance(override, dict) and override.get("entities_stay") is True

@@ -4,6 +4,13 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | What automations and scripts send gets its own page, before Sharing. *Not extra columns in the record* | Maintainer's question. The record describes an integration and holds for everyone; this describes one home |
+| 2026-12-24 | The project never receives it, whatever is turned on. It stays out of the report, diagnostics and sensors, and tests check | Maintainer's decision: the project has no interest in this data |
+| 2026-12-24 | Baseline at install, shown on the page; then one alert for each addition or change, logged there | Maintainer's decision |
+| 2026-12-24 | An edit alerts only if it changes what is sent or where | One on every save would soon be ignored |
+| 2026-12-24 | The Activity entity doesn't name the automation | It is kept in history and often sent to a phone through Google |
+| 2026-12-24 | The Companion app counts as cloud when a phone has a push address. Its label change raises no alert | It declares `local_push`, but notifications go through Google. Nothing changed in anyone's home |
+| 2026-12-24 | "None detected" is replaced by "Depends on what you send it" or "None found in its entities" | It read as an all-clear for AI agents that were being sent camera pictures |
 | 2026-12-23 | Known addresses of an integration that isn't set up get their own section, "Not set up here", and leave it after 30 quiet days. *Replaces counting them as Not identified* | They are identified. Mixed in with real unknowns, they looked like work to do |
 | 2026-12-23 | The endpoint scan asks fixed file links where they redirect, headers only | National Grid's download is handed to storage that no code names, so it stayed unexplained |
 | 2026-12-23 | The site's database is restricted to the EU (new D1 database with jurisdiction `eu`, data copied across) | It happened to be in London with nothing holding it there. A privacy project should be able to say where its data is stored |

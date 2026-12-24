@@ -194,7 +194,6 @@
     "connection_override": {
       "type": "object",
       "required": [
-        "cloud_when_entry_data",
         "note"
       ],
       "additionalProperties": false,
@@ -211,8 +210,27 @@
         },
         "note": {
           "type": "string"
+        },
+        "cloud_when_entry_has": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$"
+        },
+        "entities_stay": {
+          "type": "boolean"
         }
-      }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "cloud_when_entry_data"
+          ]
+        },
+        {
+          "required": [
+            "cloud_when_entry_has"
+          ]
+        }
+      ]
     },
     "notes": {
       "type": "array",

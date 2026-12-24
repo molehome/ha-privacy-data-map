@@ -15,6 +15,7 @@
 #   drop        not an endpoint: documentation, examples, standards, test values
 #
 # "_add" lists hosts the code scan can't find: host, kind, match (exact unless given) and why.
+# "_vendor_domains" replaces the domains taken from the entry's source links.
 # A "shared" host listed exactly for an integration makes it Likely, never Matched.
 #
 # Decided 21 Dec 2026 from the first deep scan (core 2026.12.3).
@@ -150,6 +151,8 @@ radio_browser: {"*": selectable, _strict: true, .radio-browser.info: vendor, _ap
 feedparser: {"*": selectable}
 teamtracker: {"*": selectable, _strict: true, site.api.espn.com: vendor, .espncdn.com: vendor}
 smtp: {"*": selectable, _note: "Sends to the mail server the user configures."}
+# Its sources include google.com, but a lookup there says nothing about a phone.
+mobile_app: {"*": selectable, _vendor_domains: [], _note: "Each phone's app gives Home Assistant the address of its push service."}
 
 # Our own integration: only privacydatamap.org, and only when live medals are on.
 privacy_data_map: {"*": drop, privacydatamap.org: vendor}

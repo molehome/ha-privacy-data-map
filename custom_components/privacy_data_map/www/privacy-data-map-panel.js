@@ -208,7 +208,13 @@ class PrivacyDataMapPanel extends HTMLElement {
     const action = el.dataset.action;
     if (action === "rescan") this._fetch("rescan");
     else if (action === "ack") this._fetch("acknowledge");
-    else if (action === "download") this._download();
+    else if (action === "automations-review") this._fetch("automations_review");
+    else if (action === "automations-clear") this._fetch("automations_clear");
+    else if (action === "more-info") {
+      this.dispatchEvent(
+        new CustomEvent("hass-more-info", { bubbles: true, composed: true, detail: { entityId: el.dataset.value } })
+      );
+    } else if (action === "download") this._download();
     else if (action === "download-sent") this._save("privacy-data-map-sent.json", "application/json", JSON.stringify(this._data.sharing.log, null, 2));
     else if (action === "tab") {
       this._tab = el.dataset.value;
@@ -261,12 +267,15 @@ class PrivacyDataMapPanel extends HTMLElement {
     } else {
       body = [
         this._renderPending(data.baseline),
+        this._renderAutomationAlerts(data.automations),
         this._renderSummary(report),
         this._renderTabs(),
         this._tab === "record"
           ? this._renderRecord(report)
           : this._tab === "dns" && data.dns
           ? this._renderDns(data.dns)
+          : this._tab === "automations"
+          ? this._renderAutomations(data.automations)
           : this._tab === "sharing" && data.sharing
           ? this._renderSharing(data.sharing)
           : this._renderExposures(report),
@@ -297,7 +306,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         ${body}
         <footer class="muted small">${
           networkNote(report)
-        } · stores labels and counts, never your data · not legal advice</footer>
+        } · stores labels, counts and automation names on this Home Assistant only · not legal advice</footer>
       </div>`;
 
     const menuSlot = this.shadowRoot.querySelector(".menu");
@@ -367,7 +376,10 @@ class PrivacyDataMapPanel extends HTMLElement {
     return `<nav class="tabs">${tab("record", "Record of processing")}${tab(
       "exposures",
       "Exposures"
-    )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}${
+    )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}${tab(
+      "automations",
+      `Automations${automationsOpen(this._data && this._data.automations)}`
+    )}${
       this._data && this._data.sharing ? tab("sharing", "Sharing") : ""
     }</nav>`;
   }
@@ -391,7 +403,19 @@ class PrivacyDataMapPanel extends HTMLElement {
         <td>${
           i.categories.length
             ? i.categories.map((c) => `<span class="tag">${esc(labels[c] || c)}</span>`).join(" ")
-            : `<span class="muted">None detected</span>`
+            : i.receives
+            ? ""
+            : `<span class="muted">None found in its entities</span>`
+        }${
+          i.receives
+            ? `<div class="${i.categories.length ? "small " : ""}muted">${
+                i.categories.length ? "Also depends" : "Depends"
+              } on what you send it.${
+                this._sendsTo(i.domain)
+                  ? ` <button class="link inline" data-action="tab" data-value="automations">See Automations</button>`
+                  : ""
+              }</div>`
+            : ""
         }</td>
         <td class="muted recipient">${
           i.connection === "cloud" && i.leaves_home === false
@@ -449,7 +473,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     for (const i of report.integrations) {
       for (const c of i.categories) {
         if (!counts[c]) continue;
-        if (i.connection === "cloud" && i.leaves_home !== false) counts[c].cloud += 1;
+        if (i.connection === "cloud" && i.leaves_home !== false && !i.entities_stay) counts[c].cloud += 1;
         else counts[c].local += 1;
       }
     }
@@ -540,6 +564,138 @@ class PrivacyDataMapPanel extends HTMLElement {
         <button data-action="toggle" data-value="${key}" aria-expanded="${open}">${open ? "Hide" : "Show"}</button></div>
       <div class="dns-intro small"><p class="muted">${intro}</p></div>
       ${open ? this._dnsTable(rows) : ""}
+    </section>`;
+  }
+
+  /** Whether any automation or script here sends to this integration. */
+  _sendsTo(domain) {
+    const a = this._data && this._data.automations;
+    return Boolean(a && a.rows.some((r) => r.sends.some((s) => s.to === domain)));
+  }
+
+  _renderAutomationAlerts(a) {
+    const open = ((a && a.log) || []).filter((e) => e.open);
+    if (!open.length) return "";
+    return `<div class="card banner">
+      <div class="banner-text">
+        <strong>Automations or scripts send data somewhere new (${open.length})</strong>
+        <ul>${open
+          .map((e) => `<li>${esc(e.name)}: ${e.changes.map((c) => sentLine(c, a.labels)).join("; ")}</li>`)
+          .join("")}</ul>
+      </div>
+      <button data-action="automations-review">Mark as reviewed</button>
+    </div>`;
+  }
+
+  _renderAutomations(a) {
+    if (!a) {
+      return `<section class="card"><h2>Automations and scripts</h2>
+        <p class="muted">Home Assistant's automations couldn't be read, or haven't been yet. Try Rescan.</p></section>`;
+    }
+    const tags = (list, cls = "") => list.map((c) => `<span class="tag ${cls}">${esc(a.labels[c] || c)}</span>`).join(" ");
+    const day = (iso) => esc(fmtDay(String(iso).slice(0, 10)));
+    const how = {
+      baseline: () => `In place at the start`,
+      added: (r) => `Added ${day(r.since)}`,
+      changed: (r) => `Changed ${day(r.since)}`,
+      recognised: (r) => `Recognised ${day(r.since)}`,
+    };
+    const rows = a.rows
+      .map((r) =>
+        r.sends
+          .map((s, n) => {
+            const span = r.sends.length > 1 ? ` rowspan="${r.sends.length}"` : "";
+            return `<tr>${
+              n
+                ? ""
+                : `<th scope="row"${span}><button class="link name-link" data-action="more-info" data-value="${esc(r.entity_id)}">${esc(r.name)}</button>
+                    <div class="muted small">${r.kind === "script" ? "Script" : "Automation"}${r.on ? "" : " · turned off"}</div></th>`
+            }
+            <td>${s.certain.length ? tags(s.certain) : `<span class="muted">Can't be seen</span>`}${
+              s.likely.length
+                ? `<div class="small muted likely">Could also give away: ${tags(s.likely, "maybe")}</div>`
+                : ""
+            }</td>
+            <td>${
+              s.to === "unknown"
+                ? `<span class="pill unknown">Can't tell where</span>`
+                : `<div class="name">${esc(s.name)}</div>${
+                    s.to === "mobile_app"
+                      ? `<div class="small">Through Google's push service, and Apple's for an iPhone</div>`
+                      : ""
+                  }${
+                    s.sure ? "" : `<span class="pill unknown">May leave your home</span>`
+                  }`
+            }<div class="muted small"><code>${s.actions.map(esc).join("</code>, <code>")}</code></div></td>
+            ${n ? "" : `<td class="muted small"${span}>${(how[r.how] || how.added)(r)}</td>`}</tr>`;
+          })
+          .join("")
+      )
+      .join("");
+    const what = { added: "Added", changed: "Changed", removed: "Removed", recognised: "Newly recognised" };
+    const log = a.log
+      .map(
+        (e) => `<tr><td class="small">${esc(fmtDate(e.when))}</td>
+          <th scope="row"><div class="name">${esc(e.name)}</div>
+            <div class="muted small">${e.kind === "script" ? "Script" : "Automation"}</div></th>
+          <td>${esc(what[e.what] || e.what)}${
+            e.what === "recognised"
+              ? `<div class="muted small">Not edited. We got better at reading it, or its recipient was set up later.</div>`
+              : ""
+          }</td>
+          <td>${
+            e.changes
+              .map(
+                (c) => `<div class="change"><strong>${esc(c.to === "unknown" ? "Can't tell where" : c.name)}</strong>: ${
+                  c.before.length ? `${tags(c.before)} <span aria-label="became">→</span> ` : ""
+                }${c.after.length ? tags(c.after) : `<span class="muted">can't be seen</span>`}</div>`
+              )
+              .join("") || `<span class="muted">Sends nothing any more</span>`
+          }</td>
+          <td>${
+            e.open
+              ? `<span class="pill cloud">To review</span>`
+              : e.what === "added" || e.what === "changed"
+              ? `<span class="muted small">Reviewed</span>`
+              : `<span class="muted small">No alert</span>`
+          }</td></tr>`
+      )
+      .join("");
+    const rest = a.total - a.rows.length;
+    return `<section class="card flush">
+      <div class="section-head"><h2>Automations and scripts that send data out (${a.rows.length})</h2>
+        <span class="muted small">Baseline taken ${esc(fmtDate(a.first))}</span></div>
+      <div class="dns-intro small">
+        <p>What <strong>you</strong> have set up to send, and which integration receives it. The Record of processing describes the integrations themselves.</p>
+        <p class="muted"><strong>Never shared.</strong> This is worked out and kept on your Home Assistant. It is never sent to the project, even with
+          Sharing on, and is left out of the downloaded report and the diagnostics file.</p>
+      </div>
+      ${
+        rows
+          ? `<div class="scroll"><table><thead><tr><th scope="col">Automation or script</th><th scope="col">What it sends</th>
+              <th scope="col">To</th><th scope="col">Since</th></tr></thead><tbody>${rows}</tbody></table></div>`
+          : `<div class="dns-intro muted">None of your automations or scripts send data out, as far as we can see.</div>`
+      }
+      <div class="dns-intro foot small muted">${
+        rest > 0
+          ? `<p>We found nothing leaving your home in the other ${rest}.${
+              a.stay ? ` ${a.stay} of them ${a.stay === 1 ? "sends" : "send"} something, but only inside it.` : ""
+            }</p>`
+          : ""
+      }${a.unread.length ? `<p class="warn">Couldn't be read: ${esc(a.unread.join(", "))}.</p>` : ""}
+        <p>We read how each one is set up, not what it sent. Turning a cloud device on or off isn't listed. Things we can miss: templates that
+          work out names as they run, custom integrations with unusual actions, and tools that act from outside, such as Node-RED or an AI assistant.</p></div>
+    </section>
+    <section class="card flush">
+      <div class="section-head"><h2>Changes since then</h2>${
+        a.log.length ? `<button data-action="automations-clear">Clear the list</button>` : ""
+      }</div>
+      ${
+        log
+          ? `<div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">Automation or script</th><th scope="col">What happened</th>
+              <th scope="col">What it sends now</th><th scope="col">Alert</th></tr></thead><tbody>${log}</tbody></table></div>`
+          : `<div class="dns-intro muted">Nothing yet. You are told once when an automation or script is added or edited so that it sends something new, or sends it somewhere new.</div>`
+      }
     </section>`;
   }
 
@@ -898,6 +1054,21 @@ function dnsOpen(dns) {
   return n ? ` (${n})` : "";
 }
 
+// How many automation alerts are waiting for the user, for the tab's label.
+function automationsOpen(a) {
+  const n = ((a && a.log) || []).filter((e) => e.open).length;
+  return n ? ` (${n})` : "";
+}
+
+function sentLine(change, labels) {
+  const what = change.after.length
+    ? listOr(change.after.map((c) => (labels[c] || c).toLowerCase()), "and")
+    : "something we can't see";
+  return change.to === "unknown"
+    ? `${esc(what)}, but we can't tell where`
+    : `${esc(what)} to ${esc(change.name)}`;
+}
+
 function listOr(names, word = "or") {
   const shown = names.slice(0, 3);
   if (names.length > 3) return `${shown.join(", ")} ${word} ${names.length - 3} more`;
@@ -964,7 +1135,9 @@ function buildMarkdown(report) {
     lines.push(
       `| ${i.name} (\`${i.domain}\`${i.custom ? ", custom" : ""}) | ${
         CONNECTION_LABELS[i.connection] || i.connection
-      }${i.note ? ` (${i.note})` : ""} | ${i.categories.map((c) => labels[c] || c).join(", ") || "-"} | ${
+      }${i.note ? ` (${i.note})` : ""} | ${
+        [...i.categories.map((c) => labels[c] || c), ...(i.receives ? ["depends on what you send it"] : [])].join(", ") || "-"
+      } | ${
         i.connection === "cloud" && i.leaves_home !== false ? kbText(i.kb) : "-"
       } | ${EVIDENCE_LABELS[i.evidence] || i.evidence} |`
     );
@@ -1050,6 +1223,12 @@ const STYLES = `
   .attention { border-color: var(--warning-color, #ffa000); }
   .dns-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   button.small-btn { min-height: 32px; padding: 0 12px; font-size: 13px; }
+  button.inline { display: inline; min-height: 0; font-size: inherit; }
+  button.name-link { text-align: left; font-weight: 500; min-height: 0; }
+  .likely { margin-top: 6px; }
+  .tag.maybe { background: none; border: 1px dashed var(--divider-color); }
+  .change + .change { margin-top: 6px; }
+  .foot { padding-top: 12px; border-top: 1px solid var(--divider-color); }
   .report { margin-top: 8px; max-width: 60ch; }
   .report a { color: var(--primary-color); }
   table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 14px; }

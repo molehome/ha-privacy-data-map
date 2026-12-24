@@ -34,7 +34,7 @@ async def test_quiet_at_first(hass: HomeAssistant, loaded: MockConfigEntry) -> N
     """The baseline is no news, and DNS kinds aren't offered without DNS."""
     state = hass.states.get(ACTIVITY)
     assert state.state == "unknown"
-    assert state.attributes["event_types"] == ["new_data_flow"]
+    assert state.attributes["event_types"] == ["new_data_flow", "automation_sends"]
     assert hass.states.get(TO_REVIEW).state == "0"
     assert "dns_lookups" not in hass.states.get(TO_REVIEW).attributes
 

@@ -1365,6 +1365,10 @@
 "miele.com"
 ]
 },
+"mobile_app": {
+"hosts": {},
+"vendor_domains": []
+},
 "myenergi": {
 "hosts": {
 "app-api.s18.myenergi.net": "vendor",

@@ -23,6 +23,8 @@ def async_register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_report)
     websocket_api.async_register_command(hass, ws_rescan)
     websocket_api.async_register_command(hass, ws_acknowledge)
+    websocket_api.async_register_command(hass, ws_automations_review)
+    websocket_api.async_register_command(hass, ws_automations_clear)
     websocket_api.async_register_command(hass, ws_dns_choice)
     websocket_api.async_register_command(hass, ws_dns_close_summary)
     hass.data[_REGISTERED] = True
@@ -40,6 +42,9 @@ def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
     return {
         "report": report,
         "baseline": coordinator.baseline_view(),
+        # Beside the report, never in it: the report goes into the download and the
+        # diagnostics, and this describes what one home does.
+        "automations": coordinator.automations.view(),
         # None unless the user added a DNS server.
         "dns": coordinator.dns.view() if coordinator.dns else None,
         # None in normal versions.
@@ -85,6 +90,40 @@ async def ws_acknowledge(
         connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
         return
     await coordinator.async_acknowledge()
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {probatio.Required("type"): f"{DOMAIN}/automations_review"}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_automations_review(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Mark what automations and scripts send as reviewed."""
+    if (coordinator := _coordinator(hass)) is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
+        return
+    await coordinator.automations.async_review()
+    coordinator.async_update_listeners()
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {probatio.Required("type"): f"{DOMAIN}/automations_clear"}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_automations_clear(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Empty the list of changes. The baseline stays, so nothing alerts twice."""
+    if (coordinator := _coordinator(hass)) is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
+        return
+    await coordinator.automations.async_clear()
+    coordinator.async_update_listeners()
     connection.send_result(msg["id"], _payload(coordinator))
 
 

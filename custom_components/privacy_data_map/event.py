@@ -9,6 +9,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import (
+    ACTIVITY_AUTOMATION,
     ACTIVITY_LOCAL_LOOKUP,
     ACTIVITY_NEW_FLOW,
     ACTIVITY_NEW_LOOKUP,
@@ -33,7 +34,7 @@ class PrivacyActivity(EventEntity):
     """Fires once for each kind of alert in a scan or DNS read.
 
     Its attributes are kept in Home Assistant's history, so they name integrations
-    but never the addresses looked up.
+    but never the addresses looked up, nor any automation or script.
     """
 
     _attr_has_entity_name = True
@@ -45,7 +46,7 @@ class PrivacyActivity(EventEntity):
         """Initialise the entity."""
         self._attr_unique_id = f"{entry.entry_id}_activity"
         self._attr_device_info = device_info(entry.entry_id)
-        self._attr_event_types = [ACTIVITY_NEW_FLOW]
+        self._attr_event_types = [ACTIVITY_NEW_FLOW, ACTIVITY_AUTOMATION]
         if entry.runtime_data.dns is not None:
             self._attr_event_types += [ACTIVITY_NEW_LOOKUP, ACTIVITY_LOCAL_LOOKUP]
 

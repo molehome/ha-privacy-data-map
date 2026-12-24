@@ -297,7 +297,7 @@ def summarise_sources(hits: list[dict]) -> list[str]:
     return out
 
 
-def curate(domain: str, decisions: dict) -> dict | None:
+def curate(domain: str, decisions: dict) -> dict | None:  # noqa: PLR0912
     raw_path = RAW / f"{domain}.json"
     entry_path = KB / f"{domain}.yaml"
     if not raw_path.exists() or not entry_path.exists():
@@ -310,6 +310,8 @@ def curate(domain: str, decisions: dict) -> dict | None:
         by_host.setdefault(h["host"], []).append(h)
     hosts = []
     own = decisions.get(domain, {})
+    if "_vendor_domains" in own:
+        vdoms = set(own["_vendor_domains"])
     default = own.get("*")  # a per-integration default kind, e.g. "selectable"
     for host, all_hits in sorted(by_host.items()):
         decided = lookup(own, host) or lookup(decisions.get("*", {}), host)
