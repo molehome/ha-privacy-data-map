@@ -106,7 +106,9 @@ async def capture(base: str, tok: dict) -> None:
             for view in ("automations", "exposures"):
                 await panel.locator(f'button[data-value="{view}"]').first.click()
                 await page.wait_for_timeout(800)
-                card = panel.locator("section.card").first
+                # What you send opens with its recent changes: the picture is of the list.
+                only = "section.sent-now" if view == "automations" else "section.card"
+                card = panel.locator(only).first
                 save(await card.screenshot(), f"panel-{view}-{theme}")
             await ctx.close()
         await browser.close()

@@ -137,6 +137,7 @@ Data is followed through helpers. A message with a template sensor made from a p
 | Added or edited while turned off | The alert waits until it is turned on |
 | One is removed | It is noted in the list, without an alert |
 
+- **Recent changes** are at the top of the page, newest first, with the full list below them. **Clear the list** empties it.
 - **It reads how each one is set up, not what it sent.** Message text, prompts and pictures are never stored, and no template is run.
 - **"Could also give away"** is what can be told from the trigger or conditions: a fixed message sent when the last person leaves still says that nobody is home.
 - **It works in any language**, because it looks at entities, triggers and attachments, never at the words you wrote.

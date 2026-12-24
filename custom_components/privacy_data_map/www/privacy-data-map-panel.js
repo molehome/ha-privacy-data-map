@@ -774,8 +774,22 @@ class PrivacyDataMapPanel extends HTMLElement {
           }</td></tr>`
       )
       .join("");
+    // First on the page: what's new is what you came to see.
+    const changes = `<section class="card flush sent-changes">
+      <div class="section-head"><h2>Recent changes${a.log.length ? ` (${a.log.length})` : ""}</h2>${
+        a.log.length ? `<button data-action="automations-clear">Clear the list</button>` : ""
+      }</div>
+      ${
+        log
+          ? `<div class="dns-intro small"><p class="muted">Changes to what you send, newest first. The full list is below.</p></div>
+            <div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">Set up by you</th><th scope="col">What happened</th>
+              <th scope="col">What it sends now</th><th scope="col">Alert</th></tr></thead><tbody>${log}</tbody></table></div>`
+          : `<div class="dns-intro small"><p class="muted">Nothing to show. When you add or edit something so that it sends something new, or sends it somewhere new, you are told once and it's listed here.</p></div>`
+      }
+    </section>`;
     const rest = a.total - a.rows.length;
-    return `<section class="card flush">
+    return `${changes}
+    <section class="card flush sent-now">
       <div class="section-head"><h2>What you have set up to send (${a.rows.length})</h2>
         <span class="muted small">Baseline taken ${esc(fmtDate(a.first))}</span></div>
       <div class="dns-intro small">
@@ -799,17 +813,6 @@ class PrivacyDataMapPanel extends HTMLElement {
       }${a.unread.length ? `<p class="warn">Couldn't be read: ${esc(a.unread.join(", "))}.</p>` : ""}
         <p>We read how each one is set up, not what it sent. Turning a cloud device on or off isn't listed. Things we can miss: templates that
           work out names as they run, custom integrations with unusual actions, and tools that act from outside, such as Node-RED or an AI assistant.</p></div>
-    </section>
-    <section class="card flush">
-      <div class="section-head"><h2>Changes since then</h2>${
-        a.log.length ? `<button data-action="automations-clear">Clear the list</button>` : ""
-      }</div>
-      ${
-        log
-          ? `<div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">Set up by you</th><th scope="col">What happened</th>
-              <th scope="col">What it sends now</th><th scope="col">Alert</th></tr></thead><tbody>${log}</tbody></table></div>`
-          : `<div class="dns-intro muted">Nothing yet. You are told once when something is added or edited so that it sends something new, or sends it somewhere new.</div>`
-      }
     </section>`;
   }
 

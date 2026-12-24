@@ -744,3 +744,13 @@ def test_download_leaves_it_out() -> None:
     panel = (COMPONENT / "www" / "privacy-data-map-panel.js").read_text()
     markdown = panel.split("function buildMarkdown(report)")[1].split("const STYLES")[0]
     assert "utomation" not in markdown
+
+
+def test_recent_changes_come_first() -> None:
+    """What's new is at the top of the page, above the full list."""
+    panel = (COMPONENT / "www" / "privacy-data-map-panel.js").read_text()
+    page = panel.split("  _renderAutomations(a) {")[1].split("\n  }\n")[0]
+    assert "<h2>Recent changes" in page
+    returned = page.rsplit("return `", 1)[1]
+    assert returned.startswith("${changes}")
+    assert "What you have set up to send" in returned
