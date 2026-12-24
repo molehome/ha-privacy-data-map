@@ -182,8 +182,8 @@ def connection_for(iot_class: str | None) -> str:
 
 
 LIVE_MEDALS_NOTE = (
-    "You turned on live medal updates: once a day, a request to privacydatamap.org "
-    "(hosted by Cloudflare) for review medals. It sends your IP address and nothing "
+    "You turned on live medal updates: once a day, or as often as you chose, a "
+    "request to privacydatamap.org (hosted by Cloudflare) for review medals. It sends your IP address and nothing "
     "else. Turn it off in Privacy Data Map's options."
 )
 SHARE_HEALTH_NOTE = (

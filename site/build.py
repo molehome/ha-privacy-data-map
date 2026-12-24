@@ -923,7 +923,8 @@ box, the integration never contacts this site.</p>
 <p>If you want medals sooner, you can turn on <strong>live medal updates</strong> in Privacy Data Map's options in
 Home Assistant. <strong>It happens only if you choose it.</strong></p>
 <ul>
-  <li><strong>What it does:</strong> once a day, at a random minute, it downloads one file of medal levels from this site.</li>
+  <li><strong>What it does:</strong> once a day, at a random time, it downloads one file of medal levels from this site. From
+  version 0.2.0 you can choose how often, from daily to every 30 days.</li>
   <li><strong>What it sends:</strong> a plain request for that file. No identifier, no version, and nothing about your
   home or which integrations you use: everyone downloads the same file. Like any web request, it reaches our host,
   Cloudflare, from your IP address. We don't log these requests. See the <a href="/privacy/#live-medals">privacy notice</a>.</li>

@@ -9179,7 +9179,7 @@
    ],
    "stated_data": {
     "source": "https://privacydatamap.org/privacy/#sharing",
-    "statement": "Only what you turn on. Live medal updates ask privacydatamap.org for one file a day and say nothing about your home. In beta versions, a weekly health report says whether it works, in totals, and shared answers send a hash of one address and one integration, or their names once ten networks agree. No identifier, country or list of integrations."
+    "statement": "Only what you turn on. Live medal updates ask privacydatamap.org for one file, once a day or as often as you choose, and say nothing about your home. In beta versions, a weekly health report says whether it works, in totals, and shared answers send a hash of one address and one integration, or their names once ten networks agree. No identifier, country or list of integrations."
    },
    "status": "draft",
    "user_controls": [

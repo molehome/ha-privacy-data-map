@@ -14,6 +14,9 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers.hassio import is_hassio
 from homeassistant.helpers.selector import (
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
     TextSelector,
     TextSelectorConfig,
     TextSelectorType,
@@ -33,12 +36,16 @@ from .const import (
     CONF_DNS_USERNAME,
     CONF_DNS_VERIFY_SSL,
     CONF_LIVE_MEDALS,
+    CONF_LIVE_MEDALS_DAYS,
     CONF_SHARE_ANSWERS,
     CONF_SHARE_HEALTH,
     DATA_DNS_TOKEN,
     DATA_DNS_USERNAME,
     DNS_LEARNING_DAYS,
     DOMAIN,
+    KB_LINK,
+    LIVE_MEDALS_DAYS,
+    LIVE_MEDALS_MAX_DAYS,
     LIVE_MEDALS_PRIVACY_LINK,
     NAME,
     SHARE_PRIVACY_LINK,
@@ -109,17 +116,38 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         """Show live medal updates and what turning them on means."""
         if user_input is not None:
             return self._save(
-                {CONF_LIVE_MEDALS: bool(user_input.get(CONF_LIVE_MEDALS))}
+                {
+                    CONF_LIVE_MEDALS: bool(user_input.get(CONF_LIVE_MEDALS)),
+                    CONF_LIVE_MEDALS_DAYS: int(
+                        user_input.get(CONF_LIVE_MEDALS_DAYS, LIVE_MEDALS_DAYS)
+                    ),
+                }
             )
-        current = bool(self.config_entry.options.get(CONF_LIVE_MEDALS, False))
+        options = self.config_entry.options
+        current = bool(options.get(CONF_LIVE_MEDALS, False))
+        days = options.get(CONF_LIVE_MEDALS_DAYS, LIVE_MEDALS_DAYS)
         return self.async_show_form(
             step_id="medals",
             description_placeholders={
                 "site": "privacydatamap.org",
                 "privacy_url": LIVE_MEDALS_PRIVACY_LINK,
+                "kb_url": KB_LINK,
             },
             data_schema=probatio.Schema(
-                {probatio.Optional(CONF_LIVE_MEDALS, default=current): bool}
+                {
+                    probatio.Optional(CONF_LIVE_MEDALS, default=current): bool,
+                    probatio.Optional(
+                        CONF_LIVE_MEDALS_DAYS, default=days
+                    ): NumberSelector(
+                        NumberSelectorConfig(
+                            min=1,
+                            max=LIVE_MEDALS_MAX_DAYS,
+                            step=1,
+                            mode=NumberSelectorMode.BOX,
+                            unit_of_measurement="days",
+                        )
+                    ),
+                }
             ),
         )
 

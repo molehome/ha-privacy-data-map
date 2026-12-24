@@ -170,6 +170,8 @@ class PrivacyDataMapPanel extends HTMLElement {
     super();
     this.attachShadow({ mode: "open" });
     this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
+    this.shadowRoot.addEventListener("input", (ev) => this._onField(ev));
+    this.shadowRoot.addEventListener("change", (ev) => this._onField(ev));
     this._data = null;
     this._error = null;
     this._busy = false;
@@ -277,10 +279,17 @@ class PrivacyDataMapPanel extends HTMLElement {
     } else if (action === "share-ask") {
       this._askToShare(el.dataset.value);
     } else if (action === "share-on" || action === "share-off") {
-      this._consent = null;
       const on = action === "share-on";
-      if (el.dataset.value === "live_medals") this._fetch("live_medals_set", false, { on });
+      if (on && el.dataset.value === "live_medals" && !this._checkedDays()) return;
+      this._consent = null;
+      if (el.dataset.value === "live_medals") {
+        const days = on ? this._checkedDays() : Number(this._data.report.live_medals.days);
+        if (days) this._saveMedals(on, days);
+      }
       else this._fetch("sharing_set", false, { key: el.dataset.value, on });
+    } else if (action === "medal-days") {
+      const days = this._checkedDays();
+      if (days) this._saveMedals(true, days);
     } else if (action === "share-cancel") {
       this._consent = null;
       this._render();
@@ -825,6 +834,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       all: text("description", {
         site: s.site,
         privacy_url: medals ? s.medals_url : s.privacy_url,
+        kb_url: s.kb_url,
         health: JSON.stringify(s.health, null, 1),
         answers: s.found.map((a) => a.replace("|", " → ")).join(", ") || "-",
       }),
@@ -850,6 +860,61 @@ class PrivacyDataMapPanel extends HTMLElement {
       }>Turn on</button><button data-action="share-cancel">Cancel</button></div>
       <div class="consent-all small">${simpleMarkdown(c.all)}</div>
     </div>`;
+  }
+
+  // How often to fetch medals: what the user is choosing, or else the saved setting.
+  _medalChoice(medals) {
+    const saved = String((medals && medals.days) || (this._data && this._data.medal_days) || 1);
+    const days = this._medalDays || saved;
+    return { days, custom: this._medalCustom || !["1", "7"].includes(days) };
+  }
+
+  _renderMedalDays(medals) {
+    const { days, custom } = this._medalChoice(medals);
+    const option = (value, label, on) => `<option value="${value}" ${on ? "selected" : ""}>${label}</option>`;
+    return `<select data-field="medal-every" aria-label="How often to download medals" ${this._busy ? "disabled" : ""}>${
+      option("1", "Daily", !custom && days === "1")}${option("7", "Weekly", !custom && days === "7")}${option("custom", "Custom", custom)}</select>`;
+  }
+
+  _renderCustomDays(medals) {
+    const { days, custom } = this._medalChoice(medals);
+    if (!custom) return "";
+    return `<div class="small days">Every <input type="number" inputmode="numeric" min="1" max="30" step="1" value="${esc(days)}"
+      data-field="medal-days" aria-label="Days between downloads"> days${
+      medals ? ` <button class="small-btn" data-action="medal-days" ${this._busy ? "disabled" : ""}>Save</button>` : ""
+    } <span class="muted">1 to 30</span></div>`;
+  }
+
+  // A whole number of days from 1 to 30, or null after showing what is wrong.
+  _checkedDays() {
+    const field = this.shadowRoot.querySelector('[data-field="medal-days"]');
+    if (field && (!field.value || !field.reportValidity())) {
+      field.focus();
+      return null;
+    }
+    return Number(this._medalChoice(this._data.report.live_medals).days);
+  }
+
+  _onField(ev) {
+    const field = ev.target.dataset && ev.target.dataset.field;
+    if (field === "medal-days") this._medalDays = ev.target.value;
+    if (field !== "medal-every" || ev.type !== "change") return;
+    const { value } = ev.target;
+    this._medalCustom = value === "custom";
+    if (!this._medalCustom) this._medalDays = value;
+    if (!this._medalCustom && this._data.report.live_medals) this._saveMedals(true, Number(value));
+    else {
+      this._render();
+      const input = this.shadowRoot.querySelector('[data-field="medal-days"]');
+      if (input) input.focus();
+    }
+  }
+
+  // Sends the choice, then goes back to showing what was saved.
+  _saveMedals(on, days) {
+    this._medalDays = null;
+    this._medalCustom = false;
+    this._fetch("live_medals_set", false, { on, days });
   }
 
   _renderSharing(s, medals) {
@@ -920,13 +985,19 @@ class PrivacyDataMapPanel extends HTMLElement {
     </section>
     <section class="card">
       <h2>Downloaded from the project</h2>
-      <p class="muted small">This only brings a file in. It is separate from sharing, and also off unless you turn it on, here or under Configure, where it is called Live medal updates.</p>
+      <p class="muted small">This only brings a file in. It is separate from sharing, and also off unless you turn it on, here or under Configure,
+        where it is called Live medal updates.</p>
       ${this._consent && this._consent.key === "live_medals" ? this._renderConsent(s) : ""}
       <div class="grid">
-        <div class="ex ${medals ? "is-on" : ""}"><div class="ex-head"><strong>Daily medal download</strong>${state("live_medals", "Daily medal download", !!medals)}</div>
-          <div class="small helps">${medals ? "New medals reach you within about a day." : "Get new review medals within a day, instead of with the next update."}</div>
+        <div class="ex ${medals ? "is-on" : ""}"><div class="ex-head wraps"><strong>Medal download</strong><div class="ex-controls">${this._renderMedalDays(
+          medals
+        )}${state("live_medals", "Medal download", !!medals)}</div></div>
+          ${this._renderCustomDays(medals)}
+          <div class="small helps">${medals ? `On. Fetched ${esc(everyDays(medals.days))}.` : "Off. New medals come with the next release."}</div>
           ${medals ? `<div class="small">${esc(medalStatus(medals))}</div>` : ""}
-          <div class="small">Once a day, fetches the review medals (Bronze, Silver, Gold) shown beside each integration. It can change nothing else.</div>
+          <div class="small">Fetches the review medals (Bronze, Silver, Gold) shown beside each integration. It can change nothing else.${
+            medals ? " Turn it off and new medals come with the next release instead." : ""
+          } You can see the latest at any time <a href="${esc(s.kb_url)}" target="_blank" rel="noopener noreferrer">on the website</a>.</div>
           <div class="small"><strong>Nothing about your home is sent.</strong> It asks for one file, the same one for everybody. As with any web
             request, the site's host sees your IP address. These requests aren't in the list below, which is for what you share.</div></div>
       </div>
@@ -947,7 +1018,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       <ul class="check">
         <li><strong>This list can't miss one.</strong> Each message is saved here before it is sent, and that saved text is what goes out. It keeps the last 500.</li>
         <li><strong>Ask your DNS server.</strong> Look for <code>privacydatamap.org</code> in its log. Each lookup by Home Assistant should
-          match an entry here, or the daily medal download if you turned it on. With everything off, there should be none.</li>
+          match an entry here, or the medal download if you turned it on. With everything off, there should be none.</li>
         <li><strong>Read the code you are running.</strong> Everything sent goes through
           <a href="${esc(s.code_url)}" target="_blank" rel="noopener noreferrer">one file</a>, and the project's tests fail if any field is added.</li>
       </ul>
@@ -1388,21 +1459,26 @@ function fmtDay(day) {
     : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
+function everyDays(days) {
+  return days === 1 ? "once a day" : days === 7 ? "once a week" : `every ${days} days`;
+}
+
 function medalStatus(m) {
   if (!m.last_attempt) return "The first download is within ten minutes.";
+  const next = m.next ? ` Next: ${fmtDate(m.next)}.` : "";
   const when = fmtDate(m.last_attempt);
   const results = {
-    updated: `Last download: ${when}. New medals arrived.`,
-    unchanged: `Last download: ${when}. Nothing had changed.`,
-    failed: `Last tried: ${when}. The site couldn't be reached. It tries again within a day.`,
-    rejected: `Last tried: ${when}. The file didn't pass its signature check, so it was ignored.`,
+    updated: `Last download: ${when}. New medals arrived.${next}`,
+    unchanged: `Last download: ${when}. Nothing had changed.${next}`,
+    failed: `Last tried: ${when}. The site couldn't be reached. It tries again the next day.${next}`,
+    rejected: `Last tried: ${when}. The file didn't pass its signature check, so it was ignored.${next}`,
   };
   return results[m.last_result] || `Last tried: ${when}.`;
 }
 
 function networkNote(report) {
   const on = [];
-  if (report && report.live_medals) on.push("the daily medal download from the internet");
+  if (report && report.live_medals) on.push("the medal download from the internet");
   if (report && report.sharing && report.sharing.length) on.push("sharing with the project (see the Sharing tab)");
   if (report && report.dns) on.push("reading your DNS server on your local network");
   return on.length
@@ -1590,6 +1666,13 @@ const STYLES = `
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
   .ex { border: 1px solid var(--divider-color); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
   .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ex-head.wraps { flex-wrap: wrap; }
+  .ex-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .ex select, .ex input[type=number] { min-height: 36px; box-sizing: border-box; padding: 4px 8px; border-radius: 8px; font: inherit; font-size: 16px;
+    border: 1px solid var(--divider-color); background: var(--card-background-color); color: var(--primary-text-color); }
+  .ex input[type=number] { width: 72px; margin: 0 4px; }
+  .ex select:focus-visible, .ex input:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  .ex a { color: var(--primary-color); }
   .ex .big { font-size: 22px; }
   .list { margin: 4px 0 0; padding-left: 18px; max-height: 220px; overflow: auto; font-size: 12px; overflow-wrap: anywhere; }
   .cat { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; }

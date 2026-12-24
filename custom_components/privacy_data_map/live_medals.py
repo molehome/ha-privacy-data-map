@@ -1,8 +1,8 @@
 """Opt-in live medal updates: the only internet call in normal versions.
 
 Off by default. It runs only if you turn on "Live medal updates" in the
-integration's options. When on, once a day at a random minute, it downloads one
-file of review medal levels from privacydatamap.org:
+integration's options. When on, once a day at a random time, or as often as
+you choose, it downloads one file of review medal levels from privacydatamap.org:
 
 - a plain GET of one fixed address, with no identifier, version, query string
   or cookie, so the request says nothing about your home or which integrations
@@ -14,7 +14,8 @@ file of review medal levels from privacydatamap.org:
 
 Nothing is sent but the request itself, which, like any web request, carries
 your IP address to the site's host, Cloudflare. If a download fails, the
-medals bundled with the release are used. Turning the option off stops it.
+medals bundled with the release are used. Turning the option off stops it and
+deletes the file.
 The only other module that opens a connection is dns_source.py, which reads a DNS
 server on the local network if the user adds one; a test checks.
 """
@@ -24,7 +25,7 @@ from __future__ import annotations
 import base64
 import binascii
 from collections.abc import Callable
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import logging
 import random
@@ -35,11 +36,13 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.event import async_call_later, async_track_time_change
+from homeassistant.helpers.event import async_track_point_in_utc_time
+from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
     DATA_LIVE_MEDALS as DATA_LIVE,
+    DOMAIN,
     LIVE_MEDALS_PUBLIC_KEY,
     LIVE_MEDALS_URL,
 )
@@ -53,6 +56,8 @@ USER_AGENT = "privacy-data-map"
 LEVELS = frozenset({"gold", "silver", "bronze", "disputed", "none"})
 # A signed file older than this is not trusted to be current.
 MAX_AGE_DAYS = 45
+STORAGE_VERSION = 1
+STORAGE_KEY = f"{DOMAIN}.live_medals"
 
 
 class SignatureError(ValueError):
@@ -100,46 +105,135 @@ def verify(body: bytes, public_key_b64: str | None = None) -> dict[str, Any]:
     return {"as_of": as_of.isoformat(), "entries": medals}
 
 
-class LiveMedals:
-    """Daily download of signed medal levels, only while the option is on."""
+def _store(hass: HomeAssistant) -> Store[dict[str, Any]]:
+    return Store(hass, STORAGE_VERSION, STORAGE_KEY, private=True)
 
-    def __init__(self, hass: HomeAssistant, on_update: Callable[[], None]) -> None:
+
+async def async_remove_medals_store(hass: HomeAssistant) -> None:
+    """Delete the downloaded file and when it was fetched."""
+    await _store(hass).async_remove()
+
+
+class LiveMedals:
+    """Regular download of signed medal levels, only while the option is on.
+
+    The file and the time of the next download are kept on this Home Assistant, so
+    a restart never means an extra download: "weekly" is once a week.
+    """
+
+    def __init__(
+        self, hass: HomeAssistant, on_update: Callable[[], None], days: int
+    ) -> None:
         """Initialise; nothing is fetched until async_start."""
         self.hass = hass
+        self.days = days
         self._on_update = on_update
+        self._store = _store(hass)
         self._etag: str | None = None
-        self._unsubs: list[CALLBACK_TYPE] = []
+        self._body: str | None = None
+        # The day of the last download that worked.
+        self._last_good: str | None = None
+        self._unsub: CALLBACK_TYPE | None = None
         self._stopped = False
         self.status: dict[str, Any] = {
             "last_attempt": None,
             "last_result": None,
             "as_of": None,
+            "next": None,
+            "days": days,
         }
+
+    async def async_load(self) -> None:
+        """Pick up the last download, checking its signature again."""
+        if not (saved := await self._store.async_load()):
+            return
+        for key in ("last_attempt", "last_result", "next"):
+            self.status[key] = saved.get(key)
+        self._last_good = saved.get("last_good")
+        if saved.get("days") != self.days:
+            self.status["next"] = self._plan()
+        if body := saved.get("body"):
+            try:
+                data = verify(body.encode())
+            except ValueError:
+                # Too old by now, or changed on disk: fetch it whole, soon.
+                self.status["next"] = None
+                return
+            self._body, self._etag = body, saved.get("etag")
+            self.hass.data[DATA_LIVE] = data
+            self.status["as_of"] = data["as_of"]
 
     @callback
     def async_start(self) -> None:
-        """Schedule the first download a few minutes from now, then daily."""
-        rng = random.SystemRandom()
-        hour, minute, second = rng.randrange(24), rng.randrange(60), rng.randrange(60)
-        self._unsubs.append(
-            async_call_later(self.hass, rng.randint(60, 600), self._scheduled)
-        )
-        self._unsubs.append(
-            async_track_time_change(
-                self.hass, self._scheduled, hour=hour, minute=minute, second=second
-            )
-        )
+        """Wait for the next download; the first is a few minutes from now."""
+        self._schedule()
+
+    async def async_set_days(self, days: int) -> None:
+        """Change how often, counted from the last download."""
+        self.days = self.status["days"] = days
+        self.status["next"] = self._plan()
+        self._schedule()
+        await self._save()
 
     @callback
     def async_stop(self) -> None:
-        """Cancel downloads and forget live medals; bundled ones apply again."""
+        """Cancel downloads; the bundled medals apply again."""
         self._stopped = True
-        while self._unsubs:
-            self._unsubs.pop()()
+        self._cancel()
         self.hass.data.pop(DATA_LIVE, None)
 
+    @callback
+    def _cancel(self) -> None:
+        if self._unsub is not None:
+            self._unsub()
+            self._unsub = None
+
+    def _plan(self) -> str | None:
+        """A random time on the day the next one is due, or None for soon."""
+        failed = self.status["last_result"] in {"failed", "rejected"}
+        since = self.status["last_attempt"] if failed else self._last_good
+        if (start := dt_util.parse_datetime(since or "")) is None:
+            return None
+        day = dt_util.start_of_local_day(dt_util.as_local(start)) + timedelta(
+            days=1 if failed else self.days
+        )
+        when = day + timedelta(seconds=random.SystemRandom().randrange(86400))
+        return dt_util.as_utc(when).isoformat()
+
+    @callback
+    def _schedule(self) -> None:
+        self._cancel()
+        if self._stopped:
+            return
+        now = dt_util.utcnow()
+        due = dt_util.parse_datetime(self.status["next"] or "")
+        if due is None or due <= now:
+            due = now + timedelta(seconds=random.SystemRandom().randint(60, 600))
+            self.status["next"] = due.isoformat()
+        self._unsub = async_track_point_in_utc_time(self.hass, self._scheduled, due)
+
     async def _scheduled(self, _now: datetime | None = None) -> None:
+        self._unsub = None
         await self.async_fetch()
+        if self._stopped:
+            return
+        self.status["next"] = self._plan()
+        self._schedule()
+        await self._save()
+        self._on_update()
+
+    async def _save(self) -> None:
+        if self._stopped:
+            return
+        await self._store.async_save(
+            {
+                **{k: self.status[k] for k in ("last_attempt", "last_result", "next")},
+                "days": self.days,
+                "last_good": self._last_good,
+                "etag": self._etag,
+                "body": self._body,
+            }
+        )
 
     async def async_fetch(self) -> str:
         """Download once. Returns updated, unchanged, failed or rejected."""
@@ -173,12 +267,13 @@ class LiveMedals:
             _LOGGER.warning("Live medals ignored: %s", err)
             return self._result("rejected")
         if not self._stopped:  # not turned off while the file was on its way
-            self._etag = etag
+            self._etag, self._body = etag, body.decode()
             self.hass.data[DATA_LIVE] = data
             self.status["as_of"] = data["as_of"]
-            self._on_update()
         return self._result("updated")
 
     def _result(self, result: str) -> str:
         self.status["last_result"] = result
+        if result in {"updated", "unchanged"}:
+            self._last_good = self.status["last_attempt"]
         return result

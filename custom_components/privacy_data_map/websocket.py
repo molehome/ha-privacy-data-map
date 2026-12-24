@@ -15,6 +15,7 @@ from .const import (
     CONF_SHARE_ANSWERS,
     CONF_SHARE_HEALTH,
     DOMAIN,
+    LIVE_MEDALS_MAX_DAYS,
 )
 from .coordinator import PrivacyDataMapCoordinator
 from .observation import CHOICES
@@ -64,6 +65,8 @@ def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
         "dns": coordinator.dns.view() if coordinator.dns else None,
         # None in normal versions.
         "sharing": coordinator.sharing.view() if coordinator.sharing else None,
+        # Kept while the download is off, for when it goes on.
+        "medal_days": coordinator.medal_days(),
     }
 
 
@@ -252,6 +255,9 @@ async def ws_sharing_set(
     {
         probatio.Required("type"): f"{DOMAIN}/live_medals_set",
         probatio.Required("on"): bool,
+        probatio.Optional("days"): probatio.All(
+            int, probatio.Range(min=1, max=LIVE_MEDALS_MAX_DAYS)
+        ),
     }
 )
 @websocket_api.require_admin
@@ -259,12 +265,12 @@ async def ws_sharing_set(
 async def ws_live_medals_set(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """Turn the daily medal download on or off."""
+    """Turn the medal download on or off, and choose how often."""
     coordinator = _coordinator(hass)
     if coordinator is None:
         connection.send_error(msg["id"], "not_loaded", "Privacy Data Map isn't loaded")
         return
-    await coordinator.async_set_live_medals(msg["on"])
+    await coordinator.async_set_live_medals(msg["on"], msg.get("days"))
     connection.send_result(msg["id"], _payload(coordinator))
 
 

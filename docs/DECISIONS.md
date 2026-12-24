@@ -4,7 +4,10 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
-| 2026-12-24 | The daily medal download has its own card and switch on the Sharing tab, under a separate heading, "Downloaded from the project". A clarity fix, allowed during the freeze | Maintainer: with two similar cards there, it wasn't clear whether either was the download. It brings a file in and shares nothing, so it isn't listed with the two that send |
+| 2026-12-24 | Medals can be downloaded daily, weekly or every 1 to 30 days, chosen beside the switch. An exception to the feature freeze, in 0.2.0b19 | Maintainer asked for it. 30 is the limit because a signed file is ignored after 45 days |
+| 2026-12-24 | The signed medals file and the next download time are kept on disk while the option is on. *Amends "in memory" from 21 December* | They were lost at every restart, so each restart downloaded again and "weekly" wouldn't have been true. It holds nothing about the home, and is deleted when the option goes off |
+| 2026-12-24 | The health report and shared answers keep separate switches | One switch would bundle two consents: the report says how well the software works, an answer says something about the home. Maintainer agreed |
+| 2026-12-24 | The medal download has its own card and switch on the Sharing tab, under a separate heading, "Downloaded from the project". A clarity fix, allowed during the freeze | Maintainer: with two similar cards there, it wasn't clear whether either was the download. It brings a file in and shares nothing, so it isn't listed with the two that send |
 | 2026-12-24 | A medal belongs to what an entry says, not to when we last checked it. The four reviews affected were moved to the new hash after comparing the reviewed version with today's | A recheck that found nothing wiped every medal on the site. Reviews of facts that changed stay reset |
 | 2026-12-24 | **Feature freeze** from 0.2.0b18 until 0.2.0: fixes, data and documentation only. New ideas wait for 0.3.0 | Maintainer: stop adding while DNS learning finishes and 0.2.0 is prepared |
 | 2026-12-24 | Sharing has switches on its tab too: green with a tick for on, grey for off, never red | Maintainer: it must be very evident, and encourage without alarming anyone |

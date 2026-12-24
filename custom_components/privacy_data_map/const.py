@@ -40,6 +40,10 @@ SERVICE_RESCAN: Final = "rescan"
 # Opt-in live medal updates (off by default): the integration's only internet
 # call. See live_medals.py.
 CONF_LIVE_MEDALS: Final = "live_medals"
+# How often, in days. A signed file is ignored after 45, so never less often than 30.
+CONF_LIVE_MEDALS_DAYS: Final = "live_medals_days"
+LIVE_MEDALS_DAYS: Final = 1
+LIVE_MEDALS_MAX_DAYS: Final = 30
 DATA_LIVE_MEDALS: Final = f"{DOMAIN}_live_medals"
 LIVE_MEDALS_URL: Final = "https://privacydatamap.org/api/live-medals"
 # Ed25519 public key; the private key exists only as a Cloudflare Worker secret.
@@ -54,6 +58,7 @@ SHARE_NAME_URL: Final = "https://privacydatamap.org/api/share/name"
 # Links for the user's browser, never opened here: the privacy notice, and the code of
 # the version they run.
 SHARE_SITE: Final = "privacydatamap.org"
+KB_LINK: Final = "https://privacydatamap.org/kb/"
 LIVE_MEDALS_PRIVACY_LINK: Final = "https://privacydatamap.org/privacy/#live-medals"
 SHARE_PRIVACY_LINK: Final = "https://privacydatamap.org/privacy/#sharing"
 SHARE_CODE_LINK: Final = (

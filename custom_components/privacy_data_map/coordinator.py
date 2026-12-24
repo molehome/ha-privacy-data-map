@@ -33,6 +33,7 @@ from .const import (
     ACTIVITY_NEW_FLOW,
     ANSWER_CLEAR,
     CONF_LIVE_MEDALS,
+    CONF_LIVE_MEDALS_DAYS,
     CONF_SHARE_ANSWERS,
     CONF_SHARE_HEALTH,
     CONNECTION_CLOUD,
@@ -44,6 +45,7 @@ from .const import (
     EVIDENCE_TOLD,
     EVIDENCE_UNKNOWN,
     ISSUE_NEW_FLOWS,
+    LIVE_MEDALS_DAYS,
     RESCAN_DEBOUNCE_SECONDS,
     SCAN_INTERVAL,
     SIGNAL_ACTIVITY,
@@ -51,7 +53,7 @@ from .const import (
     STORAGE_VERSION,
 )
 from .exposures import active_exposures, exposures_view
-from .live_medals import LiveMedals
+from .live_medals import LiveMedals, async_remove_medals_store
 from .observation import DnsObserver
 from .scanner import IntegrationRecord, Report, async_scan
 from .sharing import Sharing
@@ -443,12 +445,19 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         await self.async_refresh()
         return True
 
+    def medal_days(self) -> int:
+        """How many days between medal downloads."""
+        return int(
+            self.config_entry.options.get(CONF_LIVE_MEDALS_DAYS, LIVE_MEDALS_DAYS)
+        )
+
     @callback
     def async_create_live_medals(self) -> LiveMedals:
-        """Prepare the daily medal download. Nothing is fetched until it starts."""
+        """Prepare the medal download. Nothing is fetched until it starts."""
         self.live_medals = LiveMedals(
             self.hass,
             lambda: self.hass.async_create_task(self.async_request_refresh()),
+            self.medal_days(),
         )
         return self.live_medals
 
@@ -459,13 +468,22 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             self.live_medals.async_stop()
             self.live_medals = None
 
-    async def async_set_live_medals(self, on: bool) -> None:
-        """Turn the medal download on or off: the same option as under Configure."""
+    async def async_set_live_medals(self, on: bool, days: int | None = None) -> None:
+        """Turn the medal download on or off, or change how often.
+
+        The same options as under Configure.
+        """
         options = {**self.config_entry.options, CONF_LIVE_MEDALS: on}
+        if days is not None:
+            options[CONF_LIVE_MEDALS_DAYS] = days
         self.hass.config_entries.async_update_entry(self.config_entry, options=options)
-        self.async_stop_live_medals()
-        if on:
+        if not on:
+            self.async_stop_live_medals()
+            await async_remove_medals_store(self.hass)
+        elif self.live_medals is None:
             self.async_create_live_medals().async_start()
+        elif self.live_medals.days != self.medal_days():
+            await self.live_medals.async_set_days(self.medal_days())
         # It is in the user's own record of processing while on.
         await self.async_refresh()
 

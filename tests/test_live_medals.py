@@ -27,6 +27,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import (
 from custom_components.privacy_data_map import kb as kb_module
 from custom_components.privacy_data_map.const import (
     CONF_LIVE_MEDALS,
+    CONF_LIVE_MEDALS_DAYS,
     DATA_LIVE_MEDALS,
     DOMAIN,
     LIVE_MEDALS_URL,
@@ -116,7 +117,7 @@ async def test_options_flow_defaults_off(hass: HomeAssistant, loaded) -> None:
         result["flow_id"], {CONF_LIVE_MEDALS: True}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert loaded.options == {CONF_LIVE_MEDALS: True}
+    assert loaded.options == {CONF_LIVE_MEDALS: True, CONF_LIVE_MEDALS_DAYS: 1}
     # Saving reloads the integration; let that finish, then stop its timers.
     await hass.async_block_till_done()
     assert await hass.config_entries.async_unload(loaded.entry_id)
@@ -286,6 +287,136 @@ async def test_switch_on_the_sharing_tab(
     assert coordinator.live_medals is None
 
 
+async def _run_days(hass, freezer, days: int) -> None:
+    """Let this many days pass, half an hour at a time."""
+    for _ in range(days * 48):
+        freezer.tick(timedelta(minutes=30))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done()
+
+
+@pytest.mark.parametrize(("days", "expected"), [(1, 28), (7, 4), (10, 3), (30, 1)])
+async def test_as_often_as_chosen_even_across_restarts(  # noqa: PLR0917
+    hass: HomeAssistant, home, aioclient_mock, freezer, days, expected
+) -> None:
+    """Weekly is once a week, however often Home Assistant restarts."""
+    aioclient_mock.get(LIVE_MEDALS_URL, content=signed(payload("gold")))
+    assert await async_setup_component(hass, "http", {})
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        options={CONF_LIVE_MEDALS: True, CONF_LIVE_MEDALS_DAYS: days},
+    )
+    entry.add_to_hass(hass)
+    with patch(
+        "custom_components.privacy_data_map.live_medals.LIVE_MEDALS_PUBLIC_KEY", PUB
+    ):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert aioclient_mock.call_count == 0
+        coordinator = entry.runtime_data
+        for _ in range(28):
+            await _run_days(hass, freezer, 1)
+            # As a restart does: everything in memory goes.
+            coordinator.async_stop_live_medals()
+            assert DATA_LIVE_MEDALS not in hass.data
+            medals = coordinator.async_create_live_medals()
+            await medals.async_load()
+            medals.async_start()
+            # The medals are there straight after a restart, without asking again.
+            assert hass.data[DATA_LIVE_MEDALS]["entries"]["hive"] == {"medal": "gold"}
+        # Never more. A step that crosses midnight can make it a little less.
+        assert expected * 0.8 - 1 <= aioclient_mock.call_count <= expected + 1
+        assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_failed_download_waits_for_the_next_day(
+    hass: HomeAssistant, home, aioclient_mock, freezer
+) -> None:
+    """Even the first one, and even when set to weekly."""
+    aioclient_mock.get(LIVE_MEDALS_URL, status=503)
+    assert await async_setup_component(hass, "http", {})
+    entry = MockConfigEntry(
+        domain=DOMAIN, options={CONF_LIVE_MEDALS: True, CONF_LIVE_MEDALS_DAYS: 7}
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    await _run_days(hass, freezer, 5)
+    assert 4 <= aioclient_mock.call_count <= 6
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_changing_how_often(  # noqa: PLR0917
+    hass: HomeAssistant, home, aioclient_mock, freezer, hass_ws_client, hass_storage
+) -> None:
+    """Counted from the last download; off deletes the file; limits are kept."""
+    aioclient_mock.get(LIVE_MEDALS_URL, content=signed(payload("gold")))
+    assert await async_setup_component(hass, "http", {})
+    entry = MockConfigEntry(domain=DOMAIN)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+
+    client = await hass_ws_client(hass)
+
+    async def switch(**extra):
+        await client.send_json_auto_id({"type": f"{DOMAIN}/live_medals_set", **extra})
+        return await client.receive_json()
+
+    for days in (0, 31, 1.5, "7"):
+        assert (await switch(on=True, days=days))["error"]["code"] == "invalid_format"
+    assert entry.options == {}
+    with patch(
+        "custom_components.privacy_data_map.live_medals.LIVE_MEDALS_PUBLIC_KEY", PUB
+    ):
+        result = (await switch(on=True, days=30))["result"]
+        assert result["medal_days"] == result["report"]["live_medals"]["days"] == 30
+        await _run_days(hass, freezer, 3)
+        assert aioclient_mock.call_count == 1
+        due = dt_util.parse_datetime(coordinator.live_medals.status["next"])
+        assert 25 <= (due - dt_util.utcnow()).days <= 28
+        # Now overdue, so within ten minutes.
+        await coordinator.async_set_live_medals(True, 2)
+        due = dt_util.parse_datetime(coordinator.live_medals.status["next"])
+        assert due - dt_util.utcnow() <= timedelta(minutes=10)
+        await _run_days(hass, freezer, 1)
+        assert aioclient_mock.call_count == 2
+        assert f"{DOMAIN}.live_medals" in hass_storage
+        await coordinator.async_set_live_medals(False)
+        assert f"{DOMAIN}.live_medals" not in hass_storage
+        # How often is remembered for next time.
+        assert coordinator.medal_days() == 2
+    await client.close()
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_a_changed_file_on_disk_is_not_used(
+    hass: HomeAssistant, home, aioclient_mock, hass_storage
+) -> None:
+    """The signature is checked again on every start."""
+    hass_storage[f"{DOMAIN}.live_medals"] = {
+        "version": 1,
+        "key": f"{DOMAIN}.live_medals",
+        "data": {
+            "last_attempt": dt_util.utcnow().isoformat(),
+            "last_result": "updated",
+            "last_good": dt_util.utcnow().isoformat(),
+            "next": (dt_util.utcnow() + timedelta(days=5)).isoformat(),
+            "days": 1,
+            "etag": "x",
+            "body": signed(payload("gold"), Ed25519PrivateKey.generate()).decode(),
+        },
+    }
+    assert await async_setup_component(hass, "http", {})
+    entry = MockConfigEntry(domain=DOMAIN, options={CONF_LIVE_MEDALS: True})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert DATA_LIVE_MEDALS not in hass.data
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
 def test_the_tab_asks_in_the_words_of_the_options_screen() -> None:
     """The panel reads the wording from the options screen's own translation."""
     part = Path(__file__).parents[1] / "custom_components" / "privacy_data_map"
@@ -293,8 +424,12 @@ def test_the_tab_asks_in_the_words_of_the_options_screen() -> None:
     step = strings["options"]["step"]["medals"]
     panel = (part / "www" / "privacy-data-map-panel.js").read_text()
     assert '"component.privacy_data_map.options.step.medals"' in panel
-    assert set(step["data"]) == set(step["data_description"]) == {CONF_LIVE_MEDALS}
-    assert "Daily medal download" in panel
+    assert set(step["data"]) == set(step["data_description"])
+    assert set(step["data"]) == {CONF_LIVE_MEDALS, CONF_LIVE_MEDALS_DAYS}
+    assert "with the next release" in step["description"]
+    assert "{kb_url}" in step["description"]
+    assert "kb_url: s.kb_url" in panel
+    assert "<strong>Medal download</strong>" in panel
 
 
 async def test_options_text_says_when_it_connects(hass: HomeAssistant) -> None:

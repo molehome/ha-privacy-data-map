@@ -111,12 +111,14 @@
       },
       "medals": {
         "title": "Live medal updates (optional)",
-        "description": "Off by default. Leave this off and medals arrive with each release, about every two weeks.\n\nTurn it on and, once a day, Privacy Data Map downloads the latest review medals from {site}. **This happens only if you choose it.** Privacy Data Map makes no internet connection unless you turn on this or, in beta versions, sharing.\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
+        "description": "Off by default. Turn it on and Privacy Data Map downloads the latest review medals from {site}, once a day or as often as you choose.\n\n**If it's off, or you turn it off later, you still get them:** new medals come with the next release instead. You can see the latest at any time [on the website]({kb_url}).\n\n**This happens only if you choose it.** Privacy Data Map makes no internet connection unless you turn on this or, in beta versions, sharing.\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
         "data": {
-          "live_medals": "Download review medals once a day"
+          "live_medals": "Download review medals",
+          "live_medals_days": "How often"
         },
         "data_description": {
-          "live_medals": "Used for one thing only: to show new medals within a day. Nothing about your home is sent."
+          "live_medals": "Used for one thing only: to show new medals sooner than the next release. Nothing about your home is sent.",
+          "live_medals_days": "Days between downloads: 1 for daily, 7 for weekly, up to 30."
         }
       },
       "dns": {

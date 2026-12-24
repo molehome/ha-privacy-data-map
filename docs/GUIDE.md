@@ -108,7 +108,7 @@ Home Assistant adds two switches to every integration, under **System options**.
 | Enable newly added entities | Sensors added in a future version start working straight away | They are added but stay disabled until you enable them. Your existing sensors don't change |
 | Enable polling for changes | Your setup is rescanned every six hours, inside Home Assistant. Nothing is sent out | It still rescans when your integrations or entities change |
 
-Turning polling off doesn't turn off DNS lookups or live medal updates. Those are under **Configure**; in beta versions, live medal updates are on the Sharing tab too, as **Daily medal download**.
+Turning polling off doesn't turn off DNS lookups or live medal updates. Those are under **Configure**; in beta versions, live medal updates are on the Sharing tab too, as **Medal download**, where you choose daily, weekly or a number of days up to 30.
 
 ## What you send
 

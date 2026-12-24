@@ -84,7 +84,7 @@ Left out before hashing, because a hash can be guessed:
 - **The hash is slow** (100,000 rounds), so guessing costs something.
 - **At least an hour's delay** after turning either on, and turning it off stops everything not yet sent.
 - **Two places, one setting.** The Sharing tab's switches change the same option as the options screen, and ask in the same words: the panel reads them from the same translation, and turns nothing on if it can't show them. Green with a tick is on, grey is off; never red, because off is a fine choice.
-- **The daily medal download is on the tab too, but isn't sharing.** It has its own heading and switch (`live_medals_set`), changes the same option as **Live medal updates** under Configure, and asks in that screen's words.
+- **The medal download is on the tab too, but isn't sharing.** It has its own heading and switch (`live_medals_set`), changes the same option as **Live medal updates** under Configure, and asks in that screen's words.
 - **The user sees it all:** both places show the report as it would be sent, and the Sharing tab lists every message.
 - **It is in their own record of processing** as a cloud connection.
 
@@ -96,7 +96,7 @@ Nobody should have to take our word for it.
 | --- | --- |
 | What would be sent? | The Sharing tab or the options screen, before turning anything on |
 | What was sent? | The Sharing tab. An entry is saved **before** the message leaves, and the saved text is what is sent. It then gains the request's real headers. A test compares both with what a real server received |
-| Was anything sent that isn't listed? | The user's own DNS log: each lookup of `privacydatamap.org` by Home Assistant should match an entry, or a daily medal update |
+| Was anything sent that isn't listed? | The user's own DNS log: each lookup of `privacydatamap.org` by Home Assistant should match an entry, or a medal download |
 | Does the code do that? | The tab links to `sharing.py` at the version installed |
 | What does the site keep? | It replies with each thing it stored and for how long, shown next to the message. This is the one part a user can't verify, and the tab says so. `share.js` is public |
 

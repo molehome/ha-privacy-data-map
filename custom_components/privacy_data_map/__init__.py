@@ -23,6 +23,7 @@ from .const import (
     SERVICE_RESCAN,
 )
 from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
+from .live_medals import async_remove_medals_store
 from .observation import DnsObserver, async_dns_available, async_remove_store
 from .panel import async_register_panel, async_unregister_panel
 from .sharing import Sharing, async_remove_sharing_store
@@ -61,9 +62,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
     async_register_admin_service(hass, DOMAIN, SERVICE_RESCAN, _rescan)
 
     if entry.options.get(CONF_LIVE_MEDALS, False):
-        # Off by default. Only when the user has turned it on: a daily signed
+        # Off by default. Only when the user has turned it on: a regular signed
         # download of medal levels, the integration's one internet call.
-        coordinator.async_create_live_medals()
+        await coordinator.async_create_live_medals().async_load()
+    else:
+        await async_remove_medals_store(hass)
     # The panel can turn it on or off later, so look for it when unloading.
     entry.async_on_unload(coordinator.async_stop_live_medals)
 
@@ -135,5 +138,6 @@ async def async_remove_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> 
     await coordinator.async_remove_store()
     await async_remove_store(hass)
     await async_remove_sharing_store(hass)
+    await async_remove_medals_store(hass)
     ir.async_delete_issue(hass, DOMAIN, ISSUE_NEW_FLOWS)
     ir.async_delete_issue(hass, DOMAIN, ISSUE_AUTOMATIONS)
