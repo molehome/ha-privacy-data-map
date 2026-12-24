@@ -117,6 +117,7 @@ They also store, on your Home Assistant only:
 | `privacy_data_map.automations` | For each automation, script or other item it reads: its id and a fingerprint. For those that send data out, also the name, recipients, kinds of data and dates |
 | `privacy_data_map.dns` | Only with DNS lookups on: the hostnames Home Assistant looked up, the first and last day, the likely integration and your choices |
 | `privacy_data_map.sharing` | A log of everything shared, exactly as it was sent |
+| `privacy_data_map.live_medals` | Only with live medal updates on: the last signed medals file and when the next download is due. Nothing about your home |
 
 ## Documentation
 
