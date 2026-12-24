@@ -16,7 +16,7 @@ Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b15 is the latest b
 | Entries sent in | The GitHub form opens a `knowledge-base` issue. The fortnightly sweep checks every statement, rewrites, credits the sender, replies and closes it ([rules](../kb/README.md#entries-sent-through-github-issues)). First five, from jabone, published 2026-12-24 |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
-| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 897 vendor and sign-in hosts for 203 of 207 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for the DNS beta; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
+| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for the DNS beta; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them). CodeQL scans everything except `tests/` and `site/test/` |
 
 ## Releases

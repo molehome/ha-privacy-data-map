@@ -1,0 +1,69 @@
+{
+ "domain": "skoda",
+ "scanned": "2026-12-24",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "skoda-public-api": "1.4.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "developer.connect.skoda-auto.cz",
+   "template": false,
+   "url": "https://developer.connect.skoda-auto.cz",
+   "source": "library",
+   "package": "skoda-public-api",
+   "version": "1.4.0",
+   "file": "skoda_public_api/api_layer/const.py",
+   "line": 4,
+   "comment": false
+  },
+  {
+   "host": "developer.sandbox.connect.skoda-auto.cz",
+   "template": false,
+   "url": "https://developer.sandbox.connect.skoda-auto.cz",
+   "source": "library",
+   "package": "skoda-public-api",
+   "version": "1.4.0",
+   "file": "skoda_public_api/api_layer/const.py",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "go.skoda.eu",
+   "template": false,
+   "url": "https://go.skoda.eu/api-keys",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "skoda/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "public.api.connect.skoda-auto.cz",
+   "template": false,
+   "url": "https://public.api.connect.skoda-auto.cz",
+   "source": "library",
+   "package": "skoda-public-api",
+   "version": "1.4.0",
+   "file": "skoda_public_api/api_layer/const.py",
+   "line": 6,
+   "comment": false
+  },
+  {
+   "host": "public.test-api.connect.skoda-auto.cz",
+   "template": false,
+   "url": "https://public.test-api.connect.skoda-auto.cz",
+   "source": "library",
+   "package": "skoda-public-api",
+   "version": "1.4.0",
+   "file": "skoda_public_api/api_layer/const.py",
+   "line": 5,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

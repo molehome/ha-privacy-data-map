@@ -2105,6 +2105,18 @@
 "sensibo.com"
 ]
 },
+"skoda": {
+"hosts": {
+"developer.connect.skoda-auto.cz": "web",
+"developer.sandbox.connect.skoda-auto.cz": "web",
+"go.skoda.eu": "web",
+"public.api.connect.skoda-auto.cz": "vendor",
+"public.test-api.connect.skoda-auto.cz": "vendor"
+},
+"vendor_domains": [
+"vwgroup.io"
+]
+},
 "sleepiq": {
 "hosts": {
 "ecim.sleepnumber.com": "vendor",

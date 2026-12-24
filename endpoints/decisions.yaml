@@ -200,6 +200,7 @@ alexa_media: {.a2z.com: vendor}
 ring: {.a2z.com: vendor}
 audiconnect: {.cariad.digital: vendor, api.cariad.com: vendor, .vwgroup.io: auth, .vwg-connect.com: vendor, msg.volkswagen.de: vendor}
 myskoda: {mqtt.messagehub.de: vendor, .cariad.digital: vendor}
+skoda: {go.skoda.eu: web}
 vag_connect:
   "*": vendor
   data-api.tibber.com: optional
