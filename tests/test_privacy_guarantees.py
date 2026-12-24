@@ -48,9 +48,10 @@ def test_live_medal_module_calls_one_fixed_address() -> None:
     assert not re.search(r"https?://", source)
     const = (COMPONENT / "const.py").read_text()
     urls = re.findall(r"https?://[^\s\"']+", const)
-    # A link shown to the user, which only their browser opens.
+    # Links shown to the user, which only their browser opens.
     assert urls.pop().startswith("https://github.com/molehome/ha-privacy-data-map/")
-    assert source.count("SHARE_CODE_LINK") == 0
+    assert urls.pop() == "https://privacydatamap.org/privacy/#sharing"
+    assert source.count("SHARE_CODE_LINK") == source.count("SHARE_PRIVACY_LINK") == 0
     assert urls == [
         "https://privacydatamap.org/api/live-medals",
         "https://privacydatamap.org/api/share/health",

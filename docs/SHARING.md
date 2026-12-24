@@ -10,7 +10,7 @@ comes first:** if a change here would trade a home's privacy for better data, pr
 | Sent | The fields below | A hash of one domain and one integration, and whether a reload or turning off showed it |
 | Useful from | One home | Ten homes that agree |
 
-**A new use needs new consent.** These uses are written under each switch, in the Sharing tab and in the privacy notice. Change
+**A new use needs new consent.** These uses are written under each switch on the options screen, in the Sharing tab and in the privacy notice. Change
 all of them together, and ask people again.
 
 ## Health report
@@ -83,7 +83,8 @@ Left out before hashing, because a hash can be guessed:
   days for reports, 100 days for answers.
 - **The hash is slow** (100,000 rounds), so guessing costs something.
 - **At least an hour's delay** after turning either on, and turning it off stops everything not yet sent.
-- **The user sees it all:** the options screen shows the report as it would be sent, and the Sharing tab lists every message.
+- **Two places, one setting.** The Sharing tab's switches change the same option as the options screen, and ask in the same words: the panel reads them from the same translation, and turns nothing on if it can't show them. Green with a tick is on, grey is off; never red, because off is a fine choice.
+- **The user sees it all:** both places show the report as it would be sent, and the Sharing tab lists every message.
 - **It is in their own record of processing** as a cloud connection.
 
 ## How a user can check
@@ -92,7 +93,7 @@ Nobody should have to take our word for it.
 
 | Question | How to check |
 | --- | --- |
-| What would be sent? | The options screen, before turning anything on |
+| What would be sent? | The Sharing tab or the options screen, before turning anything on |
 | What was sent? | The Sharing tab. An entry is saved **before** the message leaves, and the saved text is what is sent. It then gains the request's real headers. A test compares both with what a real server received |
 | Was anything sent that isn't listed? | The user's own DNS log: each lookup of `privacydatamap.org` by Home Assistant should match an entry, or a daily medal update |
 | Does the code do that? | The tab links to `sharing.py` at the version installed |
@@ -104,7 +105,7 @@ Nobody should have to take our word for it.
 - **The threshold is the site's promise.** The home trusts the site when it says that ten agree.
 - **Cloudflare sees the IP address** in transit, as with any request. We don't log it. What is kept is stored in the EU, but the
   request may pass through a Cloudflare location elsewhere.
-- **It can't be undone.** With no ID, one home's share can't be found and deleted. The options screen says so first.
+- **It can't be undone.** With no ID, one home's share can't be found and deleted. Both places that ask say so first.
 - **Counting is rough.** One network block counts once per answer, so neighbours can be missed and a home that changes
   provider can count twice.
 - **Settings in YAML files aren't checked** for personal domains, only those of integrations set up in the interface.

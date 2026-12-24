@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | **Feature freeze** from 0.2.0b18 until 0.2.0: fixes, data and documentation only. New ideas wait for 0.3.0 | Maintainer: stop adding while DNS learning finishes and 0.2.0 is prepared |
+| 2026-12-24 | Sharing has switches on its tab too: green with a tick for on, grey for off, never red | Maintainer: it must be very evident, and encourage without alarming anyone |
+| 2026-12-24 | The README describes the release and is short. Detail and betas are in `docs/GUIDE.md` | Marketplace reviewers and new users read it first, and it was 4,300 words, mostly about betas |
 | 2026-12-24 | Where an integration goes is worked out by rules that name none. *Replaces the list of REST and command integrations from the same day* | Maintainer: "how would anybody else resolve this? We need to solve it mechanistically." A list only helps those on it, and local-by-manifest integrations pointed at the internet showed as Local |
 | 2026-12-24 | An address makes it Likely, never certain, and the user can correct it | A server at home can have a public name, and nothing is looked up |
 | 2026-12-24 | Learning more about an unchanged integration never alerts | It would be news about us, not the home |

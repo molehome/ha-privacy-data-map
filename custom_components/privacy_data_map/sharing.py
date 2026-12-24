@@ -51,6 +51,8 @@ from .const import (
     SHARE_CODE_LINK,
     SHARE_HEALTH_URL,
     SHARE_NAME_URL,
+    SHARE_PRIVACY_LINK,
+    SHARE_SITE,
 )
 from .dns_source import SERVER_TELLTALE
 from .live_medals import USER_AGENT, read_up_to
@@ -242,6 +244,19 @@ class Sharing:
             self._data = {**self._data, **stored}  # type: ignore[typeddict-item]
         integration = await async_get_integration(self.hass, DOMAIN)
         self._version = str(integration.version or "")
+        self._drop_declined()
+
+    async def async_agree(self, *, health: bool, answers: bool) -> None:
+        """Apply the user's choice at once. Off stops everything not yet sent."""
+        self.health = health
+        self.answers = answers
+        async with self._lock:
+            self._drop_declined()
+            self._plan()
+            await _store(self.hass).async_save(self._data)
+
+    def _drop_declined(self) -> None:
+        """Forget what was waiting to be sent for a choice that is off."""
         if not self.health:
             self._data["health_due"] = None
         if not self.answers:
@@ -353,11 +368,15 @@ class Sharing:
                     answer["name_sent"] = dt_util.utcnow().isoformat()
                 return
 
+    def _may_send(self, kind: str) -> bool:
+        """Asked again right before sending: the user may just have turned it off."""
+        return not self._stopped and (self.health if kind == "health" else self.answers)
+
     async def _send(
         self, kind: str, url: str, body: dict[str, Any], about: str | None = None
     ) -> tuple[str, dict[str, Any]]:
         """Write one message to the log, then send exactly that text."""
-        if self._stopped:
+        if not self._may_send(kind):
             return "failed", {}
         text = json.dumps(body, separators=(",", ":"))
         entry: dict[str, Any] = {
@@ -384,7 +403,7 @@ class Sharing:
         self, url: str, text: str, entry: dict[str, Any]
     ) -> tuple[str, dict[str, Any]]:
         """Send some text. Returns sent, refused or failed, and the reply."""
-        if self._stopped:
+        if not self._may_send(entry["kind"]):
             return "failed", {}
         session = async_get_clientsession(self.hass)
         try:
@@ -417,7 +436,7 @@ class Sharing:
         return "sent", reply if isinstance(reply, dict) else {}
 
     async def async_preview(self) -> dict[str, Any]:
-        """What would be sent now, for the options screen."""
+        """What would be sent now, to show before anything is turned on."""
         self._preview = await async_health_report(self.hass, self.coordinator)
         return {"health": self._preview, "answers": sorted(self._found())}
 
@@ -439,5 +458,7 @@ class Sharing:
                 for pair, answer in sorted(waiting.items())
             ],
             "log": self._data["log"],
+            "site": SHARE_SITE,
+            "privacy_url": SHARE_PRIVACY_LINK,
             "code_url": SHARE_CODE_LINK.format(version=self._version),
         }

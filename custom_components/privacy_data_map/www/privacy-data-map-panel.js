@@ -48,6 +48,31 @@ function clip(text, max) {
   return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
 }
 
+// Just what our own translated texts use: paragraphs, lists, code, bold and links.
+function simpleMarkdown(text) {
+  const inline = (t) =>
+    esc(t)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return text
+    .split("```")
+    .map((part, i) =>
+      i % 2
+        ? `<pre class="sent">${esc(part.trim())}</pre>`
+        : part
+            .split(/\n{2,}/)
+            .filter((block) => block.trim())
+            .map((block) =>
+              block.startsWith("- ")
+                ? `<ul>${block.split(/\n?^- /m).filter(Boolean).map((item) => `<li>${inline(item)}</li>`).join("")}</ul>`
+                : `<p>${inline(block)}</p>`
+            )
+            .join("")
+    )
+    .join("");
+}
+
 const MEDAL_LABELS = { gold: "★ Gold", silver: "★ Silver", bronze: "★ Bronze", disputed: "Disputed" };
 
 function medalLabel(kb) {
@@ -249,6 +274,14 @@ class PrivacyDataMapPanel extends HTMLElement {
       this._render();
       const record = this.shadowRoot.querySelector(".record");
       if (record) record.scrollIntoView({ block: "start" });
+    } else if (action === "share-ask") {
+      this._askToShare(el.dataset.value);
+    } else if (action === "share-on" || action === "share-off") {
+      this._consent = null;
+      this._fetch("sharing_set", false, { key: el.dataset.value, on: action === "share-on" });
+    } else if (action === "share-cancel") {
+      this._consent = null;
+      this._render();
     } else if (action === "close-summary") {
       this._fetch("dns_close_summary");
     } else if (action === "toggle") {
@@ -318,7 +351,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           <div>
             <h1>What leaves your house</h1>
             <p class="muted">Which personal data leaves your home, through which integration.
-              Read-only: nothing here changes your setup.</p>
+              Nothing here changes your integrations or devices.</p>
           </div>
           <div class="actions">
             <span class="muted small">Last scan ${esc(fmtDate(report && report.scanned_at))}</span>
@@ -769,6 +802,53 @@ class PrivacyDataMapPanel extends HTMLElement {
     </section>`;
   }
 
+  // Asks before turning sharing on, in the very words of the options screen: they come
+  // from the same translation. Without them, nothing can be turned on here.
+  async _askToShare(key) {
+    await this._fetch("sharing_preview");
+    const base = "component.privacy_data_map.options.step.sharing";
+    let localize;
+    try {
+      localize = await this._hass.loadBackendTranslation("options", "privacy_data_map");
+    } catch (err) {
+      localize = null;
+    }
+    const s = this._data && this._data.sharing;
+    const text = (path, values) => (localize && localize(`${base}.${path}`, values)) || "";
+    const asked = s && {
+      key,
+      title: text(`data.${key}`),
+      use: text(`data_description.${key}`),
+      all: text("description", {
+        site: s.site,
+        privacy_url: s.privacy_url,
+        health: JSON.stringify(s.health, null, 1),
+        answers: s.found.map((a) => a.replace("|", " → ")).join(", ") || "-",
+      }),
+    };
+    this._consent = asked && s.health && asked.title && asked.use && asked.all ? asked : { failed: true };
+    this._render();
+    const card = this.shadowRoot.querySelector(".consent");
+    if (card) card.scrollIntoView({ block: "start" });
+  }
+
+  _renderConsent(s) {
+    const c = this._consent;
+    if (!c) return "";
+    if (c.failed) {
+      return `<div class="consent"><p>Couldn't show what would be sent, so nothing was turned on. Try again, or use Configure in the
+        integration's settings.</p><div class="dns-actions"><button data-action="share-cancel">Close</button></div></div>`;
+    }
+    return `<div class="consent" role="group" aria-label="${esc(c.title)}">
+      <h3>${esc(c.title)}?</h3>
+      <p>${esc(c.use)}</p>
+      <div class="dns-actions"><button class="primary" data-action="share-on" data-value="${esc(c.key)}" ${
+        this._busy ? "disabled" : ""
+      }>Turn on</button><button data-action="share-cancel">Cancel</button></div>
+      <div class="consent-all small">${simpleMarkdown(c.all)}</div>
+    </div>`;
+  }
+
   _renderSharing(s) {
     const pair = (p) => {
       const [domain, integration] = String(p).split("|");
@@ -776,7 +856,9 @@ class PrivacyDataMapPanel extends HTMLElement {
     };
     const kinds = { health: "Health report", answer: "Answer, as a hash", name: "Answer, by name" };
     const results = { sent: "Sent", refused: "Not accepted", failed: "Not delivered, will try again", sending: "Interrupted: it may have been sent" };
-    const state = (on) => `<span class="pill ${on ? "cloud" : "neutral"}">${on ? "On" : "Off"}</span>`;
+    const state = (key, label, on) => `<button class="switch" role="switch" aria-checked="${on}" aria-label="${label}"
+      data-action="${on ? "share-off" : "share-ask"}" data-value="${key}" ${this._busy ? "disabled" : ""}><span class="switch-word">${on ? "On" : "Off"}</span><span
+      class="track-sw"><span class="thumb">${on ? "✓" : ""}</span></span></button>`;
     const waiting = new Map(s.waiting.map((w) => [w.pair, w.due]));
     const found = s.found.length
       ? `<ul class="list">${s.found
@@ -808,10 +890,12 @@ class PrivacyDataMapPanel extends HTMLElement {
       .join("");
     return `<section class="card">
       <h2>Sharing with the project</h2>
-      <p class="muted small">Optional, and off unless you turn it on in Settings → Devices &amp; services → Privacy Data Map → Configure.
-        Nothing here is sent while a switch is off.</p>
+      <p class="muted small">Optional, and off unless you turn it on, here or under Configure in the integration's settings.
+        Nothing is sent while a switch is off. Before one goes on, you see exactly what it would send.</p>
+      ${this._renderConsent(s)}
       <div class="grid">
-        <div class="ex"><div class="ex-head"><strong>Weekly health report</strong>${state(s.health_on)}</div>
+        <div class="ex ${s.health_on ? "is-on" : ""}"><div class="ex-head"><strong>Weekly health report</strong>${state("share_health", "Weekly health report", s.health_on)}</div>
+          <div class="small helps">${s.health_on ? "Thank you. This helps us fix it for homes like yours." : "Helps us find what fails in homes we can't test in."}</div>
           <div class="small">${
             s.health_on
               ? s.health_due
@@ -823,7 +907,8 @@ class PrivacyDataMapPanel extends HTMLElement {
             learning from reloads is accurate enough to keep, and to decide when a feature is ready to leave beta.</div>
           <div class="small muted">${s.health_on ? "What it would say now:" : "What it would say:"}</div>
           ${s.health ? `<pre class="sent">${esc(JSON.stringify(s.health, null, 1))}</pre>` : `<p class="muted small">Ready a few minutes after Home Assistant starts.</p>`}</div>
-        <div class="ex"><div class="ex-head"><strong>Shared answers</strong>${state(s.answers_on)}</div>
+        <div class="ex ${s.answers_on ? "is-on" : ""}"><div class="ex-head"><strong>Shared answers</strong>${state("share_answers", "Shared answers", s.answers_on)}</div>
+          <div class="small helps">${s.answers_on ? "Thank you. What your home works out can help every home." : "Helps every home put a name to addresses nobody could identify."}</div>
           <div class="small">Which integration uses an address nobody could identify. Sent as a hash, one at a time.</div>
           <div class="small"><strong>Used only</strong> to add the address to the data every home gets. That happens automatically once ten
             homes agree, and is public, but never says who sent it.</div>
@@ -1447,6 +1532,25 @@ const STYLES = `
   .pill.kb-warn { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 12px;
     background: var(--secondary-background-color); }
+  button.switch { display: inline-flex; align-items: center; gap: 8px; border: none; background: none; padding: 0 4px; min-height: 36px;
+    color: var(--primary-text-color); font-size: 13px; }
+  .switch-word { font-size: 14px; color: var(--secondary-text-color); }
+  .track-sw { box-sizing: border-box; width: 48px; height: 28px; border-radius: 14px; border: 2px solid var(--secondary-text-color); position: relative; }
+  .thumb { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--secondary-text-color);
+    transition: left .15s; font-size: 13px; font-weight: 700; line-height: 20px; text-align: center; }
+  .switch[aria-checked=true] .switch-word { color: var(--primary-text-color); font-weight: 700; }
+  .switch[aria-checked=true] .track-sw { background: #2e7d32; border-color: #2e7d32; }
+  .switch[aria-checked=true] .thumb { top: 2px; left: 22px; width: 20px; height: 20px; background: #fff; color: #2e7d32; }
+  .ex.is-on { border-color: #2e7d32; box-shadow: inset 4px 0 0 #2e7d32; background: rgba(46, 125, 50, .07); }
+  .helps { font-weight: 500; }
+  .switch:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 10px; }
+  .consent { border: 1px solid var(--primary-color); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  .consent h3 { margin-top: 0; }
+  .consent-all { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--divider-color); }
+  .consent-all p { margin: 10px 0; }
+  .consent-all ul { margin: 0; padding-left: 20px; }
+  .consent-all .sent { padding: 10px; border-radius: 8px; background: var(--secondary-background-color); }
+  .consent-all a { color: var(--primary-color); }
   .rows { display: flex; flex-direction: column; margin-top: 10px; }
   .exposure { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 2fr) minmax(260px, 2fr); gap: 8px 24px;
     padding: 14px 0; border-top: 1px solid var(--divider-color); }

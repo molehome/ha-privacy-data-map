@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b17: where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b18, the last with new features before 0.2.0 (feature freeze: fixes, data and documentation only): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -29,7 +29,7 @@ and queue; this page has what you need first.
    No more than three evenly spaced rounds, or it takes them for an integration reloading itself.
 5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
-6. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README,
+6. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README (move its Beta section into What you get and Your data), `docs/GUIDE.md`,
    SECURITY.md, options text and site, add the What you send page to the website, retake the panel screenshots (the Exposures page changed in 0.2.0b16), and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
    that entry resets any medal it has.
 

@@ -2,7 +2,19 @@
 
 Please report vulnerabilities privately through GitHub's **Report a vulnerability** button on the Security tab of this repository, not in a public issue.
 
-Privacy Data Map is designed to make no network calls and to store no personal data beyond the names of the automations, scripts and other items that send data out (beta), kept on that Home Assistant. The one exception in normal releases is optional live medal updates, off by default: when turned on, one daily request to `https://privacydatamap.org/api/live-medals`, carrying nothing about the home, whose signed response can change only medal levels. Beta versions add a second, also off by default: if the user adds their own DNS server, Home Assistant's own lookups are read from it, on the local network only, and the hostnames are stored on that Home Assistant. Reaching an address outside the local network, reading or storing another device's lookups, changing anything on that server, or exposing the token, password or hostnames is a security issue. A third, in beta versions and off by default too: [sharing](docs/SHARING.md) sends fixed messages to `https://privacydatamap.org/api/share/`. Sending any of them without the user turning it on, a field beyond those listed there, a domain from the user's own settings, or anything that links two messages to one home is a security issue. So is any other network call, any live medal request that carries more than that, any way for its response to change more than medal levels, and anything else that stores personal data.
+Only the latest release and the latest beta get security fixes.
+
+## What it promises
+
+Privacy Data Map makes no network calls and stores no personal data, apart from what is listed here and in the [README](README.md#your-data). Anything that breaks one of these promises is a security issue.
+
+| | What it may do | A security issue if |
+| --- | --- | --- |
+| **Any version** | Read Home Assistant's own configuration, and show the map to administrators | It makes any other network call, stores other personal data, or shows any of it to someone who isn't an administrator |
+| **Live medal updates** (off by default) | One request a day to `https://privacydatamap.org/api/live-medals`, carrying nothing about the home. The signed reply changes medal levels only | It carries more, runs without being turned on, or its reply can change anything else |
+| **What you send, and addresses** (beta) | Store the names of what the user set up that sends data out, and fingerprints of settings, on that Home Assistant | Any of it, or a host from the user's settings, leaves that Home Assistant or reaches an entity, the download or diagnostics |
+| **DNS lookups** (beta, off by default) | Read Home Assistant's own lookups from the user's DNS server, on the local network, and store the hostnames on that Home Assistant | It reaches outside the local network, reads or stores another device's lookups, changes anything on that server, or exposes the token, password or hostnames |
+| **[Sharing](docs/SHARING.md)** (beta, off by default) | Send fixed messages to `https://privacydatamap.org/api/share/` | It sends one without being turned on, a field that isn't listed, a domain from the user's own settings, or anything that links two messages to one home |
 
 ## privacydatamap.org
 

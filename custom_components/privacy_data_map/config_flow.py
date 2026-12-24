@@ -40,6 +40,8 @@ from .const import (
     DNS_LEARNING_DAYS,
     DOMAIN,
     NAME,
+    SHARE_PRIVACY_LINK,
+    SHARE_SITE,
 )
 from .dns_source import (
     SERVER_ADGUARD,
@@ -143,8 +145,8 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         return self.async_show_form(
             step_id="sharing",
             description_placeholders={
-                "site": "privacydatamap.org",
-                "privacy_url": "https://privacydatamap.org/privacy/#sharing",
+                "site": SHARE_SITE,
+                "privacy_url": SHARE_PRIVACY_LINK,
                 "health": health or "-",
                 "answers": ", ".join(a.replace("|", " → ") for a in answers) or "-",
             },

@@ -51,7 +51,10 @@ CONF_SHARE_ANSWERS: Final = "share_answers"
 SHARE_HEALTH_URL: Final = "https://privacydatamap.org/api/share/health"
 SHARE_ANSWER_URL: Final = "https://privacydatamap.org/api/share/answer"
 SHARE_NAME_URL: Final = "https://privacydatamap.org/api/share/name"
-# A link for the user's browser: the code of the version they run. Never opened here.
+# Links for the user's browser, never opened here: the privacy notice, and the code of
+# the version they run.
+SHARE_SITE: Final = "privacydatamap.org"
+SHARE_PRIVACY_LINK: Final = "https://privacydatamap.org/privacy/#sharing"
 SHARE_CODE_LINK: Final = (
     "https://github.com/molehome/ha-privacy-data-map/blob/v{version}"
     "/custom_components/privacy_data_map/sharing.py"

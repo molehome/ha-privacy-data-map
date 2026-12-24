@@ -32,6 +32,8 @@ from .automations import AutomationWatch
 from .const import (
     ACTIVITY_NEW_FLOW,
     ANSWER_CLEAR,
+    CONF_SHARE_ANSWERS,
+    CONF_SHARE_HEALTH,
     CONNECTION_CLOUD,
     CONNECTION_UNKNOWN,
     DOMAIN,
@@ -424,6 +426,20 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         else:
             self.baseline["accepted"].pop(key, None)
         await self._store.async_save(self.baseline)
+        return True
+
+    async def async_share(self, key: str, on: bool) -> bool:
+        """Turn one kind of sharing on or off: the same option as under Configure."""
+        if self.sharing is None:
+            return False
+        options = {**self.config_entry.options, key: on}
+        self.hass.config_entries.async_update_entry(self.config_entry, options=options)
+        await self.sharing.async_agree(
+            health=bool(options.get(CONF_SHARE_HEALTH)),
+            answers=bool(options.get(CONF_SHARE_ANSWERS)),
+        )
+        # It is in the user's own record of processing while on.
+        await self.async_refresh()
         return True
 
     def exposures(self) -> list[dict[str, Any]]:

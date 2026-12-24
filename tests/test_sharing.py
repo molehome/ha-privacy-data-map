@@ -7,6 +7,7 @@ from collections.abc import Callable
 from datetime import timedelta
 import json
 from pathlib import Path
+import re
 from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
@@ -16,6 +17,7 @@ from aiohttp.test_utils import TestServer
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.storage import Store
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 import pytest
@@ -268,6 +270,84 @@ async def test_options_show_it_first(hass: HomeAssistant, setup) -> None:
     assert own.name == "Privacy Data Map (health report)"
     assert own.connection == "cloud"
     assert "once a week" in own.note
+
+
+async def test_switches_on_the_tab(  # noqa: PLR0917
+    hass: HomeAssistant, setup, site, freezer, hass_ws_client, hass_admin_user
+) -> None:
+    """The same option as under Configure, applied at once and without a reload."""
+    entry, sharing = await setup()
+    client = await hass_ws_client(hass)
+
+    async def send(command, **extra):
+        await client.send_json_auto_id({"type": f"{DOMAIN}/{command}", **extra})
+        return await client.receive_json()
+
+    shown = (await send("sharing_preview"))["result"]["sharing"]
+    assert tuple(shown["health"]) == HEALTH_FIELDS
+    assert not shown["health_on"]
+    assert entry.options == {}
+
+    result = (await send("sharing_set", key="share_health", on=True))["result"]
+    assert result["sharing"]["health_on"]
+    assert not result["sharing"]["answers_on"]
+    assert entry.options == {"share_health": True}
+    assert entry.runtime_data.sharing is sharing
+    own = next(i for i in entry.runtime_data.data.integrations if i.domain == DOMAIN)
+    assert own.connection == "cloud"
+    # An hour's grace here too.
+    await run(sharing, freezer, 1 / 24)
+    assert sent(site) == []
+    await run(sharing, freezer, 2)
+    assert [kind for kind, _ in sent(site)] == ["health"]
+
+    result = (await send("sharing_set", key="share_health", on=False))["result"]
+    assert result["sharing"]["health_due"] is None
+    assert not any(i["domain"] == DOMAIN for i in result["report"]["integrations"])
+    await run(sharing, freezer, 15)
+    assert len(sent(site)) == 1
+
+    msg = await send("sharing_set", key="live_medals", on=True)
+    assert msg["error"]["code"] == "invalid_format"
+    hass_admin_user.groups = []
+    for command in (
+        ("sharing_preview", {}),
+        ("sharing_set", {"key": "share_health", "on": True}),
+    ):
+        assert (await send(command[0], **command[1]))["error"]["code"] == "unauthorized"
+    assert entry.options["share_health"] is False
+
+
+async def test_turning_off_stops_one_about_to_go(setup, site, freezer) -> None:
+    """Turned off between writing it to the log and sending it."""
+    _entry, sharing = await setup(share_health=True)
+    await sharing.async_check()
+    freezer.tick(timedelta(days=2))
+    save = Store.async_save
+
+    async def _save(store, data):
+        sharing.health = False
+        await save(store, data)
+
+    with patch.object(Store, "async_save", _save):
+        await sharing.async_check()
+    assert sent(site) == []
+    assert sharing.view()["log"][0]["result"] == "failed"
+
+
+def test_the_tab_asks_in_the_words_of_the_options_screen() -> None:
+    """Read from the same translation, not copied, and nothing goes on without them."""
+    part = Path(__file__).parents[1] / "custom_components" / "privacy_data_map"
+    strings = json.loads((part / "translations" / "en.json").read_text())
+    step = strings["options"]["step"]["sharing"]
+    panel = (part / "www" / "privacy-data-map-panel.js").read_text()
+    assert '"component.privacy_data_map.options.step.sharing"' in panel
+    for path in ("`data.${key}`", "`data_description.${key}`", '"description"'):
+        assert f"text({path}" in panel
+    assert set(step["data"]) == set(step["data_description"]) == set(BOTH)
+    for name in re.findall(r"{(\w+)}", step["description"]):
+        assert re.search(rf"\b{name}: ", panel), name
+    assert "asked.title && asked.use && asked.all" in panel
 
 
 @pytest.mark.usefixtures("socket_enabled")

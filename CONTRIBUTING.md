@@ -25,6 +25,10 @@ If the DNS lookups tab can't identify an address, or gets it wrong, use **Report
 [DNS lookup form](https://github.com/molehome/ha-privacy-data-map/issues/new?template=dns_lookup.yml). Leave out full
 hostnames that contain an account number. Fixes go in `endpoints/decisions.yaml` or `endpoints/homeassistant.yaml`.
 
+## Reporting a bug
+
+Use the [bug report](https://github.com/molehome/ha-privacy-data-map/issues/new?template=bug_report.yml). Say which version you run, and remove anything personal from logs and screenshots. Security problems go through [SECURITY.md](SECURITY.md) instead.
+
 ## The site
 
 `site/` holds privacydatamap.org. See [site/README.md](site/README.md). It deploys from `main` automatically.
@@ -34,7 +38,7 @@ hostnames that contain an account number. Fixes go in `endpoints/decisions.yaml`
 - The integration must make **no network calls**, apart from three existing opt-in ones, all off by default: live medal updates in `live_medals.py`, and in beta versions reading the user's own DNS server on the local network in `dns_source.py` and [sharing](docs/SHARING.md) in `sharing.py`. Pull requests that open any other connection, or make any of them send more, reach further or run without the user turning it on, are declined.
 - It must stay **read-only** and must not store entity states, locations or history.
 - Keep Home Assistant internal APIs behind the adapter module so release changes are fixed in one place.
-- Update the docs (`README.md`, `docs/DESIGN.md`, `docs/DECISIONS.md`) in the same pull request as the change.
+- Update the docs (`README.md` for what is released, `docs/GUIDE.md` for the detail and betas, `docs/DESIGN.md`, `docs/DECISIONS.md`) in the same pull request as the change.
 
 ## Development
 

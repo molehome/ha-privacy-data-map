@@ -8,7 +8,14 @@ from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 import probatio
 
-from .const import ANSWER_CLEAR, ANSWER_HOME, ANSWER_INTERNET, DOMAIN
+from .const import (
+    ANSWER_CLEAR,
+    ANSWER_HOME,
+    ANSWER_INTERNET,
+    CONF_SHARE_ANSWERS,
+    CONF_SHARE_HEALTH,
+    DOMAIN,
+)
 from .coordinator import PrivacyDataMapCoordinator
 from .observation import CHOICES
 
@@ -27,6 +34,8 @@ def async_register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_exposure_accept)
     websocket_api.async_register_command(hass, ws_automations_review)
     websocket_api.async_register_command(hass, ws_automations_clear)
+    websocket_api.async_register_command(hass, ws_sharing_preview)
+    websocket_api.async_register_command(hass, ws_sharing_set)
     websocket_api.async_register_command(hass, ws_dns_choice)
     websocket_api.async_register_command(hass, ws_dns_close_summary)
     hass.data[_REGISTERED] = True
@@ -197,6 +206,43 @@ async def ws_dns_choice(
         return
     if not await coordinator.dns.async_choose([msg["key"]], msg["choice"]):
         connection.send_error(msg["id"], "not_found", "That lookup is no longer listed")
+        return
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {probatio.Required("type"): f"{DOMAIN}/sharing_preview"}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_sharing_preview(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Work out what would be sent now, to show before asking for consent."""
+    coordinator = _coordinator(hass)
+    if coordinator is None or coordinator.sharing is None:
+        connection.send_error(msg["id"], "not_loaded", "Sharing isn't available")
+        return
+    await coordinator.sharing.async_preview()
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {
+        probatio.Required("type"): f"{DOMAIN}/sharing_set",
+        probatio.Required("key"): probatio.In((CONF_SHARE_HEALTH, CONF_SHARE_ANSWERS)),
+        probatio.Required("on"): bool,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_sharing_set(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Turn one kind of sharing on or off."""
+    coordinator = _coordinator(hass)
+    if coordinator is None or not await coordinator.async_share(msg["key"], msg["on"]):
+        connection.send_error(msg["id"], "not_loaded", "Sharing isn't available")
         return
     connection.send_result(msg["id"], _payload(coordinator))
 
