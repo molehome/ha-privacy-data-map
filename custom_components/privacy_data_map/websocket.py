@@ -37,7 +37,7 @@ def _coordinator(hass: HomeAssistant) -> PrivacyDataMapCoordinator | None:
     return entries[0].runtime_data if entries else None
 
 
-async def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
+def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
     report = coordinator.data.as_dict() if coordinator.data else None
     if report and coordinator.dns:
         coordinator.dns.apply_to(report)
@@ -49,7 +49,7 @@ async def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
         "automations": coordinator.automations.view(),
         "exposures": coordinator.exposures(),
         # Also beside it: hosts can say a lot about a home.
-        "addresses": await coordinator.async_addresses(),
+        "addresses": coordinator.addresses(),
         # None unless the user added a DNS server.
         "dns": coordinator.dns.view() if coordinator.dns else None,
         # None in normal versions.
@@ -59,15 +59,15 @@ async def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
 
 @websocket_api.websocket_command({probatio.Required("type"): f"{DOMAIN}/report"})
 @websocket_api.require_admin
-@websocket_api.async_response
-async def ws_report(
+@callback
+def ws_report(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
     """Return the latest report."""
     if (coordinator := _coordinator(hass)) is None:
         connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
         return
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command({probatio.Required("type"): f"{DOMAIN}/rescan"})
@@ -81,7 +81,7 @@ async def ws_rescan(
         connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
         return
     await coordinator.async_refresh()
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command({probatio.Required("type"): f"{DOMAIN}/acknowledge"})
@@ -95,7 +95,7 @@ async def ws_acknowledge(
         connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
         return
     await coordinator.async_acknowledge()
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command(
@@ -119,7 +119,7 @@ async def ws_connection_answer(
     if not await coordinator.async_answer(msg["domain"], msg["choice"]):
         connection.send_error(msg["id"], "not_found", "Its connection is known now")
         return
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command(
@@ -141,7 +141,7 @@ async def ws_exposure_accept(
     if not await coordinator.async_accept_exposure(msg["key"], msg["accepted"]):
         connection.send_error(msg["id"], "not_found", "That exposure is off now")
         return
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command(
@@ -158,7 +158,7 @@ async def ws_automations_review(
         return
     await coordinator.automations.async_review()
     coordinator.async_update_listeners()
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command(
@@ -175,7 +175,7 @@ async def ws_automations_clear(
         return
     await coordinator.automations.async_clear()
     coordinator.async_update_listeners()
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command(
@@ -198,7 +198,7 @@ async def ws_dns_choice(
     if not await coordinator.dns.async_choose([msg["key"]], msg["choice"]):
         connection.send_error(msg["id"], "not_found", "That lookup is no longer listed")
         return
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))
 
 
 @websocket_api.websocket_command(
@@ -215,4 +215,4 @@ async def ws_dns_close_summary(
         connection.send_error(msg["id"], "not_loaded", "DNS lookups are off")
         return
     await coordinator.dns.async_close_summary()
-    connection.send_result(msg["id"], await _payload(coordinator))
+    connection.send_result(msg["id"], _payload(coordinator))

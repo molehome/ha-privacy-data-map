@@ -14,6 +14,7 @@ from homeassistant.const import (
     ATTR_DOMAIN,
     ATTR_SERVICE,
     EVENT_CALL_SERVICE,
+    SERVICE_RELOAD,
 )
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
@@ -35,7 +36,10 @@ from .const import (
     CONNECTION_UNKNOWN,
     DOMAIN,
     EVENT_NEW_FLOW,
+    EVIDENCE_DECLARED,
+    EVIDENCE_LIKELY,
     EVIDENCE_TOLD,
+    EVIDENCE_UNKNOWN,
     ISSUE_NEW_FLOWS,
     RESCAN_DEBOUNCE_SECONDS,
     SCAN_INTERVAL,
@@ -46,9 +50,8 @@ from .const import (
 from .exposures import active_exposures, exposures_view
 from .live_medals import LiveMedals
 from .observation import DnsObserver
-from .scanner import IntegrationRecord, Report, answer_basis, async_scan
+from .scanner import IntegrationRecord, Report, async_scan
 from .sharing import Sharing
-from .yaml_setup import ANYWHERE
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -73,18 +76,13 @@ _RESCAN_ACTIONS = frozenset(
         ("template", "reload"),
     }
 )
-# Actions that load configuration.yaml again for integrations whose addresses we read.
-_YAML_ACTIONS = frozenset(
-    {("homeassistant", "reload_all"), *((domain, "reload") for domain in ANYWHERE)}
-)
-
 # Corrections of ours that turn something already in the home into a flow. Nothing
 # changed there, so the first scan with one adds it to the baseline without an alert.
 _RELABELLED = (
     "mobile_app_push",
     "yaml_integrations",
     "incoming_tools",
-    "yaml_addresses",
+    "addresses",
 )
 
 
@@ -96,12 +94,10 @@ def _relabelled_flows(name: str, report: Report) -> list[str] | None:
         if not report.yaml_read:
             return None
         return [f"integration:{i.domain}" for i in report.integrations if i.yaml]
-    if name == "yaml_addresses":
-        return (
-            [f"integration:{domain}" for domain in ANYWHERE]
-            if report.yaml_read
-            else None
-        )
+    if name == "addresses":
+        if not report.yaml_read:
+            return None
+        return [f"integration:{domain}" for domain in report.found]
     return [key for key in report.flows if key.startswith("incoming:")]
 
 
@@ -112,15 +108,16 @@ def _changes_automations(data: Any) -> bool:
 
 @callback
 def _changes_yaml(data: Any) -> bool:
-    return (data.get(ATTR_DOMAIN), data.get(ATTR_SERVICE)) in _YAML_ACTIONS
+    """Whatever is reloaded, configuration.yaml may say something new about it."""
+    return data.get(ATTR_SERVICE) in (SERVICE_RELOAD, "reload_all")
 
 
 class Answer(TypedDict):
     """Where the user said an integration goes."""
 
     choice: str
-    # A fingerprint of its YAML, or empty. See scanner.answer_basis.
-    basis: str
+    # Fingerprints of its addresses and commands then. See addresses.py.
+    basis: list[str]
 
 
 class Baseline(TypedDict):
@@ -135,6 +132,9 @@ class Baseline(TypedDict):
     answers: dict[str, Answer]
     # Exposure key to its facts when the user said it is fine. See exposures.py.
     accepted: dict[str, list[str]]
+    # The same fingerprints for each integration we read, to tell a change in the home
+    # from us getting better at reading it.
+    setups: dict[str, list[str]]
 
 
 type PrivacyConfigEntry = ConfigEntry[PrivacyDataMapCoordinator]
@@ -168,6 +168,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             "relabelled": [],
             "answers": {},
             "accepted": {},
+            "setups": {},
         }
         self._unsubs: list[CALLBACK_TYPE] = []
         self.automations = AutomationWatch(hass)
@@ -187,8 +188,14 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                 "pending": dict(stored.get("pending", {})),
                 "first_scan": stored.get("first_scan"),
                 "relabelled": list(stored.get("relabelled", [])),
-                "answers": dict(stored.get("answers", {})),
+                # 0.2.0b16 kept one fingerprint of another kind: ask those again.
+                "answers": {
+                    domain: answer
+                    for domain, answer in stored.get("answers", {}).items()
+                    if isinstance(answer["basis"], list)
+                },
                 "accepted": dict(stored.get("accepted", {})),
+                "setups": dict(stored.get("setups", {})),
             }
 
     @callback
@@ -265,6 +272,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             dns=self.dns is not None,
             sharing=self.sharing.on if self.sharing else [],
             answers=self.baseline["answers"],
+            seen=self.dns.probable_owners() if self.dns else (),
         )
         await self._async_compare(report)
         await self.automations.async_update(report)
@@ -283,6 +291,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                 for name in _RELABELLED
                 if _relabelled_flows(name, report) is not None
             ]
+            self._keep_setups(report)
             await self._store.async_save(baseline)
             return
 
@@ -295,6 +304,9 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             for key in keys:
                 if key in flows and key not in baseline["pending"]:
                     baseline["acknowledged"][key] = flows[key]
+
+        self._accept_corrections(report)
+        self._keep_setups(report)
 
         # Forget flows that have gone, so they alert again if they return.
         for store_key in ("acknowledged", "pending"):
@@ -320,6 +332,28 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
 
         self._async_update_issue()
         await self._store.async_save(baseline)
+
+    @callback
+    def _accept_corrections(self, report: Report) -> None:
+        """We found out more about one that hasn't changed: no news about the home."""
+        baseline = self.baseline
+        # Nothing to compare with until configuration.yaml has been read once.
+        first = "addresses" not in baseline["relabelled"]
+        for domain, found in report.found.items():
+            key = f"integration:{domain}"
+            if key not in report.flows or key in baseline["pending"]:
+                continue
+            known = baseline["setups"].get(domain)
+            if first or (known is not None and found.facts <= set(known)):
+                baseline["acknowledged"].setdefault(key, report.flows[key])
+
+    @callback
+    def _keep_setups(self, report: Report) -> None:
+        setups = {domain: sorted(f.facts) for domain, f in report.found.items()}
+        if not report.yaml_read:
+            # Those set up in YAML are missing for now, not gone.
+            setups = {**self.baseline["setups"], **setups}
+        self.baseline["setups"] = setups
 
     @callback
     def _async_update_issue(self) -> None:
@@ -350,11 +384,12 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         self.async_update_listeners()
 
     def _answerable(self, domain: str) -> IntegrationRecord | None:
-        """The record, if only the user can say where it goes."""
+        """The record, if the user may know better than we do."""
         for record in self.data.integrations if self.data else ():
-            if record.domain == domain and (
-                record.connection == CONNECTION_UNKNOWN
-                or record.evidence == EVIDENCE_TOLD
+            if record.domain == domain and record.evidence in (
+                EVIDENCE_LIKELY,
+                EVIDENCE_TOLD,
+                EVIDENCE_UNKNOWN,
             ):
                 return record
         return None
@@ -366,10 +401,10 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         if choice == ANSWER_CLEAR:
             self.baseline["answers"].pop(domain, None)
         else:
-            setup = await adapters.yaml_setup(self.hass)
+            found = self.data.found.get(domain)
             self.baseline["answers"][domain] = {
                 "choice": choice,
-                "basis": answer_basis(record, setup),
+                "basis": sorted(found.facts) if found else [],
             }
         # The user's own words are no news to them. The scan drops what isn't a flow.
         for kind in ("integration", "llm"):
@@ -397,19 +432,25 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             return []
         return exposures_view(self.data, self.baseline["accepted"])
 
-    async def async_addresses(self) -> dict[str, Any]:
-        """Hosts in configuration.yaml, for the panel only. Never stored or shared."""
-        setup = await adapters.yaml_setup(self.hass)
-        if setup is None or self.data is None:
-            return {}
-        return {
-            record.domain: [
-                {"host": host, "home": home}
-                for host, home in sorted(setup.hosts[record.domain].items())
+    def addresses(self) -> dict[str, list[dict[str, str]]]:
+        """Hosts found in setups and code, for the panel only. Never stored or shared.
+
+        Only where they decide something, or were written by the user in YAML.
+        """
+        shown: dict[str, list[dict[str, str]]] = {}
+        for record in self.data.integrations if self.data else ():
+            if (found := self.data.found.get(record.domain)) is None:
+                continue
+            if record.evidence == EVIDENCE_DECLARED and not record.yaml:
+                continue
+            rows = [{"host": h, "where": w} for h, w in sorted(found.hosts.items())]
+            rows += [
+                {"host": host, "where": "code"}
+                for host in sorted(found.code - found.hosts.keys())
             ]
-            for record in self.data.integrations
-            if record.yaml and record.domain in setup.hosts
-        }
+            if rows:
+                shown[record.domain] = rows
+        return shown
 
     def to_review(self) -> dict[str, int]:
         """How many alerts are still open, by kind."""
@@ -432,9 +473,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         def says(record: IntegrationRecord) -> str:
             if record.own_server:
                 return CONNECTION_CLOUD
-            if record.evidence == EVIDENCE_TOLD or (
-                record.yaml and record.domain in ANYWHERE
-            ):
+            if record.evidence in (EVIDENCE_LIKELY, EVIDENCE_TOLD):
                 return CONNECTION_UNKNOWN
             return record.connection
 

@@ -98,6 +98,8 @@ CONNECTION_UNKNOWN: Final = "unknown"
 EVIDENCE_DECLARED: Final = "declared"
 EVIDENCE_SETUP: Final = "setup"
 EVIDENCE_OBSERVED: Final = "observed"
+# likely: addresses in its setup or code point there, and nothing proves it.
+EVIDENCE_LIKELY: Final = "likely"
 # told: the user said where it goes, because nothing else could tell.
 EVIDENCE_TOLD: Final = "told"
 EVIDENCE_UNKNOWN: Final = "unknown"

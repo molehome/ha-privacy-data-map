@@ -9,10 +9,18 @@ const CONNECTION_LABELS = {
   unknown: "Unknown",
 };
 
+const WHERE = {
+  home: "your network",
+  own: "your own domain",
+  internet: "internet",
+  code: "internet, from its code",
+};
+
 const EVIDENCE_LABELS = {
   declared: "Declared",
   setup: "From your setup",
   observed: "Observed",
+  likely: "Likely",
   told: "You said",
   unknown: "Unknown",
 };
@@ -21,7 +29,8 @@ const EVIDENCE_HELP = {
   declared: "The integration's own manifest says how it connects. Nothing has watched your network.",
   setup: "Your configuration decides this, for example the cloud API is selected or sharing is turned on.",
   observed: "Your DNS server saw Home Assistant look up an address this integration is known to use. It shows the address was asked for, not what was sent.",
-  told: "Nothing in your setup shows where it goes, so this is your own answer. It is kept until you undo it or change its YAML.",
+  likely: "Worked out from the addresses in its setup or its code. Nothing proves it goes there. If it is wrong, you can say so.",
+  told: "We couldn't be sure where it goes, so this is your own answer. It is kept until you undo it, or it gets a new address.",
   unknown: "The integration does not say how it connects.",
 };
 
@@ -394,23 +403,22 @@ class PrivacyDataMapPanel extends HTMLElement {
   _renderTabs() {
     const tab = (id, label) =>
       `<button class="tab ${this._tab === id ? "active" : ""}" data-action="tab" data-value="${id}">${label}</button>`;
-    return `<nav class="tabs">${tab("record", "Record of processing")}${tab(
-      "exposures",
-      "Exposures"
-    )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}${tab(
-      "automations",
-      `What you send${automationsOpen(this._data && this._data.automations)}`
-    )}${
-      this._data && this._data.sharing ? tab("sharing", "Sharing") : ""
-    }</nav>`;
+    const { automations, dns, sharing } = this._data || {};
+    return `<nav class="tabs">${[
+      tab("record", "Record of processing"),
+      tab("automations", `What you send${automationsOpen(automations)}`),
+      tab("exposures", "Exposures"),
+      dns ? tab("dns", `DNS lookups${dnsOpen(dns)}`) : "",
+      sharing ? tab("sharing", "Sharing") : "",
+    ].join("")}</nav>`;
   }
 
-  // The hosts in the user's own YAML. Beside the report, so never in the download.
+  // Hosts from the user's setup. Beside the report, so never in the download.
   _addresses(domain) {
     const found = ((this._data && this._data.addresses) || {})[domain] || [];
     if (!found.length) return "";
     return `<ul class="list hosts">${found
-      .map((a) => `<li>${esc(a.host)} <span class="muted">${a.home ? "your network" : "internet"}</span></li>`)
+      .map((a) => `<li>${esc(a.host)} <span class="muted">${WHERE[a.where]}</span></li>`)
       .join("")}</ul>`;
   }
 
@@ -421,6 +429,12 @@ class PrivacyDataMapPanel extends HTMLElement {
         `${i.name}: ${label}`
       )}" ${this._busy ? "disabled" : ""}>${label}</button>`;
     if (i.evidence === "told") return `<div class="dns-actions">${button("clear", "Undo")}</div>`;
+    if (i.evidence === "likely") {
+      const out = i.connection === "cloud";
+      return `<div class="small note">This is our best guess. Is it right?</div><div class="dns-actions">${
+        button(out ? "internet" : "home", "Yes")
+      }${button(out ? "home" : "internet", out ? "No, it stays at home" : "No, it goes to the internet")}</div>`;
+    }
     if (i.connection !== "unknown") return "";
     return `<div class="small note">Do you know where it goes?</div><div class="dns-actions">${button(
       "home",
@@ -465,14 +479,14 @@ class PrivacyDataMapPanel extends HTMLElement {
           i.connection === "cloud" && i.leaves_home === false
             ? esc(i.note || "Not sending")
             : i.connection === "cloud"
-            ? `${i.kb ? kbCell(i.kb) : i.yaml && i.evidence === "setup" ? "The addresses below" : "Not in knowledge base yet"}${
+            ? `${["likely", "told"].includes(i.evidence) ? (i.evidence === "likely" ? "Probably leaves your home" : "Leaves your home") : i.kb ? kbCell(i.kb) : "Not in knowledge base yet"}${
                 i.note ? `<div class="small note">${esc(i.note)}</div>` : ""
               }`
             : i.connection === "unknown"
             ? `Unknown${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
             : (report.incoming || []).some((t) => t.domain === i.domain)
             ? "Open to the AI tools you connect. See Exposures"
-            : `Stays in your home${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}${
+            : `${i.evidence === "likely" ? "Probably stays in your home" : "Stays in your home"}${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}${
                 i.kb ? `<div class="small">Vendor: ${esc(i.kb.vendor)}</div>` : ""
               }`
         }${this._addresses(i.domain)}${this._answer(i)}</td>

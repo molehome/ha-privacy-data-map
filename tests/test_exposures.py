@@ -7,11 +7,11 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.privacy_data_map import adapters
+from custom_components.privacy_data_map.addresses import Found, YamlSetup
 from custom_components.privacy_data_map.exposures import (
     active_exposures,
     exposures_view,
 )
-from custom_components.privacy_data_map.yaml_setup import YamlSetup
 
 
 @pytest.fixture
@@ -137,8 +137,8 @@ async def test_assistants_the_user_set_up(hass: HomeAssistant) -> None:
     """Home Assistant Cloud loads Alexa's and Google's itself. That isn't the user."""
     hass.config.components.update({"alexa", "google_assistant", "emulated_hue"})
     found = adapters.manual_assistants
-    assert found(hass, YamlSetup({"rest"})) == []
-    assert found(hass, YamlSetup({"alexa"})) == ["alexa"]
+    assert found(hass, YamlSetup({"rest": Found()})) == []
+    assert found(hass, YamlSetup({"alexa": Found()})) == ["alexa"]
     # The file couldn't be read.
     assert found(hass, None) == ["alexa", "emulated_hue", "google_assistant"]
     hass.config.components.add("cloud")
@@ -146,4 +146,4 @@ async def test_assistants_the_user_set_up(hass: HomeAssistant) -> None:
     # Set up in the interface.
     hass.config.components.add("homekit")
     MockConfigEntry(domain="homekit").add_to_hass(hass)
-    assert found(hass, YamlSetup(set())) == ["homekit"]
+    assert found(hass, YamlSetup()) == ["homekit"]

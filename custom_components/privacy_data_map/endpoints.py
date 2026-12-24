@@ -112,6 +112,11 @@ class PublicSuffixes:
         )
 
 
+def load_suffixes() -> PublicSuffixes:
+    """Read the bundled list. Blocking: run in an executor."""
+    return PublicSuffixes(SUFFIX_FILE.read_text(encoding="utf-8").splitlines())
+
+
 def _under(host: str, parent: str) -> bool:
     return host == parent or host.endswith("." + parent)
 
@@ -153,9 +158,8 @@ class Matcher:
     def load(cls) -> Matcher:
         """Read the bundled files. Blocking: run in an executor."""
         raw = json.loads(ENDPOINTS_FILE.read_text(encoding="utf-8"))
-        rules = SUFFIX_FILE.read_text(encoding="utf-8").splitlines()
         return cls(
-            suffixes=PublicSuffixes(rules),
+            suffixes=load_suffixes(),
             integrations=raw["integrations"],
             own=raw["homeassistant"],
             shared=tuple(raw["shared"]),

@@ -23,9 +23,14 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.template import Template
-from homeassistant.loader import IntegrationNotLoaded, async_get_loaded_integration
+from homeassistant.loader import (
+    Integration,
+    IntegrationNotLoaded,
+    async_get_loaded_integration,
+)
 
-from .yaml_setup import YamlSetup, read_setup
+from .addresses import Found, Places, Reader, YamlSetup, hosts_in_code, read_yaml
+from .endpoints import load_suffixes
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -801,11 +806,53 @@ def helper_sources(hass: HomeAssistant, entry_id: str | None) -> dict[str, Any] 
 _YAML_DOMAINS = "privacy_data_map_yaml_domains"
 
 
+_SUFFIXES = "privacy_data_map_suffixes"
+_CODE_HOSTS = "privacy_data_map_code_hosts"
+
+
+async def places(hass: HomeAssistant) -> Places:
+    """What tells home from internet here."""
+    if (suffixes := hass.data.get(_SUFFIXES)) is None:
+        suffixes = await hass.async_add_executor_job(load_suffixes)
+        hass.data[_SUFFIXES] = suffixes
+    return Places.make(suffixes, (hass.config.external_url, hass.config.internal_url))
+
+
+def entry_addresses(
+    domain: str, entries: Iterable[ConfigEntry], where: Places
+) -> Found:
+    """The addresses an integration was set up with in the interface."""
+    reader = Reader(domain, where)
+    for entry in entries:
+        if entry.disabled_by is None:
+            reader.read(entry.data)
+            reader.read(entry.options)
+            for subentry in getattr(entry, "subentries", {}).values():
+                reader.read(subentry.data)
+    return reader.found
+
+
+async def code_hosts(
+    hass: HomeAssistant, integration: Integration, where: Places
+) -> set[str]:
+    """Internet hosts in an integration's own code. Read once for each version."""
+    cache: dict[tuple[str, str], set[str]] = hass.data.setdefault(_CODE_HOSTS, {})
+    key = (integration.domain, str(integration.version))
+    if key not in cache:
+        cache[key] = await hass.async_add_executor_job(
+            hosts_in_code,
+            integration.file_path,
+            (integration.documentation, integration.issue_tracker),
+            where,
+        )
+    return cache[key]
+
+
 async def yaml_setup(hass: HomeAssistant) -> YamlSetup | None:
     """Integrations named in configuration.yaml that are running, or None if unread.
 
-    Read once for each run of Home Assistant, and again after a reload of one whose
-    addresses we read. Only names, hosts and a fingerprint are kept, in memory.
+    Read once for each run of Home Assistant, and again after a reload. Only names,
+    hosts and fingerprints are kept, in memory.
     """
     if (cached := hass.data.get(_YAML_DOMAINS)) is not None:
         return cached
@@ -818,7 +865,7 @@ async def yaml_setup(hass: HomeAssistant) -> YamlSetup | None:
         return None
     loaded = hass.config.components
     platforms = {name.split(".", 1)[0] for name in loaded if "." in name}
-    found = read_setup(config, set(loaded) | platforms)
+    found = read_yaml(config, set(loaded) | platforms, await places(hass))
     hass.data[_YAML_DOMAINS] = found
     return found
 

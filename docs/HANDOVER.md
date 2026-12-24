@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b16: addresses in YAML, answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b17: where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -74,7 +74,8 @@ Nothing.
   the options screen, `docs/SHARING.md` and the privacy notice. Lowering the ten-home mark needs fresh consent too.
 - **Nobody handles shared answers.** `share-leads.yml` adds them and releases by itself, so a listed address must stay weak
   evidence: never Matched, never a "says it's local" repair. Keep that file's name: the site trusts only it.
-- **Hosts from the user's YAML stay in memory and in the panel.** Beside the report, never in it. A test checks.
+- **Name no integration in `addresses.py`.** If one is judged wrongly, fix the rule for all like it. A test checks.
+- **Hosts from the user's setup stay in memory and in the panel.** Beside the report, never in it. A test checks.
 - **Nothing about automations may be shared, or enter the report.** `automations.py` stands beside the report. A test checks sharing, diagnostics and the download.
 - **The Sharing tab must show what really went out.** Save first, then send that text. Don't rebuild it for display.
 - **Never publish the weekly totals.** With few homes, they describe single ones.

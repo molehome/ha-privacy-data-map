@@ -8,19 +8,21 @@ written to disk, by the coordinator, for change detection.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import logging
 from typing import Any
 
 from homeassistant.config_entries import SOURCE_IGNORE, ConfigEntry
+from homeassistant.const import SERVICE_RELOAD
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.loader import Integration, async_get_integrations
 from homeassistant.util import dt as dt_util
 
 from . import adapters, kb as kb_module
+from .addresses import Found, judge_addresses
 from .categories import (
     CATEGORY_LABELS,
     EntityFacts,
@@ -36,12 +38,12 @@ from .const import (
     DATA_LIVE_MEDALS,
     DOMAIN,
     EVIDENCE_DECLARED,
+    EVIDENCE_LIKELY,
     EVIDENCE_SETUP,
     EVIDENCE_TOLD,
     EVIDENCE_UNKNOWN,
 )
 from .self_hosted import judge
-from .yaml_setup import ANYWHERE, YamlSetup
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -105,6 +107,9 @@ class Report:
     access_tokens: int | None = None
     # Whether configuration.yaml could be read for integrations set up there.
     yaml_read: bool = False
+    # What the setup and code of those that don't say "cloud" show. For the panel and
+    # the alerts; never in the dictionary below, which feeds the download.
+    found: dict[str, Found] = field(default_factory=dict)
 
     @property
     def cloud_integrations(self) -> list[IntegrationRecord]:
@@ -141,6 +146,7 @@ class Report:
     def as_dict(self) -> dict[str, Any]:
         """Return a JSON-safe representation for the panel."""
         data = asdict(self)
+        del data["found"]
         data["scanned_at"] = self.scanned_at.isoformat()
         data["category_labels"] = CATEGORY_LABELS
         data["summary"] = {
@@ -191,42 +197,22 @@ SHARE_ANSWERS_NOTE = (
 
 
 YAML_NOTE = "Set up in configuration.yaml"
-ANYWHERE_NOTE = (
-    "Set up in configuration.yaml. It can go anywhere, and we can't tell where"
-)
-YAML_HOME_NOTE = "Set up in configuration.yaml, with addresses on your own network"
-YAML_OUT_NOTE = "Set up in configuration.yaml. It goes to addresses you chose"
-YAML_MORE_NOTE = " and at least one more that a template decides"
 TOLD_HOME_NOTE = "You said it stays in your home"
 TOLD_OUT_NOTE = "You said it goes to the internet"
-# What these send is whatever the user puts in them.
-_CARRIES = frozenset({"rest_command", "shell_command"})
-
-
-def _from_yaml(domain: str, setup: YamlSetup) -> tuple[str | None, str]:
-    """The connection its addresses show, or None to go by the manifest; and a note."""
-    if domain not in ANYWHERE:
-        return None, YAML_NOTE
-    out = setup.goes_out(domain)
-    if out is None:
-        return CONNECTION_UNKNOWN, ANYWHERE_NOTE
-    if not out:
-        return CONNECTION_LOCAL, YAML_HOME_NOTE
-    more = YAML_MORE_NOTE if domain in setup.templated else ""
-    return CONNECTION_CLOUD, YAML_OUT_NOTE + more
 
 
 def _apply_answers(
     records: list[IntegrationRecord],
-    answers: Mapping[str, Mapping[str, str]],
-    setup: YamlSetup | None,
+    answers: Mapping[str, Mapping[str, Any]],
+    found: Mapping[str, Found],
 ) -> None:
-    """Where nothing else can tell, use what the user said."""
+    """Where we can't tell, or not for certain, use what the user said."""
     for record in records:
-        if record.connection != CONNECTION_UNKNOWN:
-            continue
         answer = answers.get(record.domain)
-        if not answer or answer["basis"] != answer_basis(record, setup):
+        if not answer or record.evidence not in (EVIDENCE_LIKELY, EVIDENCE_UNKNOWN):
+            continue
+        facts = found[record.domain].facts if record.domain in found else set()
+        if not facts <= set(answer["basis"]):
             continue
         home = answer["choice"] == ANSWER_HOME
         record.connection = CONNECTION_LOCAL if home else CONNECTION_CLOUD
@@ -235,9 +221,9 @@ def _apply_answers(
         record.evidence = EVIDENCE_TOLD
 
 
-def answer_basis(record: IntegrationRecord, setup: YamlSetup | None) -> str:
-    """What an answer was about. It lapses when this changes."""
-    return setup.basis.get(record.domain, "") if setup and record.yaml else ""
+def _takes_actions(hass: HomeAssistant, domain: str) -> bool:
+    """Offers actions of its own, which carry what the user puts in them."""
+    return bool(set(hass.services.async_services_for_domain(domain)) - {SERVICE_RELOAD})
 
 
 def _worth_listing(integration: Integration | Exception | None) -> bool:
@@ -260,17 +246,20 @@ def _receiving(hass: HomeAssistant, registry: er.EntityRegistry) -> set[str]:
 
 async def async_scan(  # noqa: PLR0912, PLR0915
     hass: HomeAssistant,
+    *,
     live_medals: dict[str, Any] | None = None,
     dns: bool = False,
     sharing: Sequence[str] = (),
-    answers: Mapping[str, Mapping[str, str]] | None = None,
+    answers: Mapping[str, Mapping[str, Any]] | None = None,
+    seen: Collection[str] = (),
 ) -> Report:
     """Scan the instance and return a report.
 
     live_medals is the status of the opt-in medal download, or None when off.
     dns says whether the user added a DNS server to read lookups from.
     sharing lists what the user agreed to share with the project.
-    answers is what the user said about connections nothing else can tell.
+    answers is what the user said about connections we can't be sure of.
+    seen are integrations that a DNS lookup probably belongs to.
     """
     # An ignored discovery isn't set up: Home Assistant only remembers to stay quiet.
     entries = [
@@ -319,6 +308,8 @@ async def async_scan(  # noqa: PLR0912, PLR0915
     only_yaml = {d for d in only_yaml if _worth_listing(integrations.get(d))}
     domains = set(entries_by_domain) | only_yaml
 
+    where = await adapters.places(hass)
+    found: dict[str, Found] = {}
     records: list[IntegrationRecord] = []
     for domain in sorted(domains):
         integration = integrations.get(domain)
@@ -342,21 +333,40 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             # they check online for firmware, which carries no personal data.
             connection = CONNECTION_LOCAL
             note = HARDWARE_NOTE
-        from_addresses = False
-        if in_yaml and domain in only_yaml:
-            shown, note = _from_yaml(domain, in_yaml)
-            connection = shown or connection
-            from_addresses = shown not in (None, CONNECTION_UNKNOWN)
+        evidence = EVIDENCE_DECLARED
+        says_cloud = connection == CONNECTION_CLOUD
+        if domain in only_yaml:
+            note = YAML_NOTE
+        if connection in (CONNECTION_LOCAL, CONNECTION_UNKNOWN):
+            shown = (
+                in_yaml.found[domain]
+                if in_yaml and domain in only_yaml
+                else adapters.entry_addresses(
+                    domain, config_entries_by_domain[domain], where
+                )
+            )
+            if connection == CONNECTION_UNKNOWN and isinstance(
+                integration, Integration
+            ):
+                shown.code = await adapters.code_hosts(hass, integration, where)
+                for host in shown.code:
+                    shown.note_fact(domain, host)
+            found[domain] = shown
+            verdict = judge_addresses(connection, shown, seen=domain in seen)
+            connection, evidence = verdict.connection, verdict.evidence
+            note = verdict.note or note
         entry_kb = knowledge.get(domain)
         from_setup = own_server = False
-        if entry_kb and connection != CONNECTION_CLOUD:
+        if entry_kb and not says_cloud:
             override = kb_module.connection_override(
                 entry_kb, config_entries_by_domain.get(domain, [])
             )
             if override:
                 connection, note = CONNECTION_CLOUD, override
                 from_setup = True
-        elif connection == CONNECTION_CLOUD and domain not in only_yaml:
+                # Settled by what we know of the vendor, not by addresses.
+                found.pop(domain, None)
+        elif says_cloud and domain not in only_yaml:
             own_server, note = judge(
                 domain, config_entries_by_domain[domain], known_vendor=bool(entry_kb)
             )
@@ -372,13 +382,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                 entry_count=entries_by_domain.get(domain, 0),
                 entity_count=entity_count_by_domain.get(domain, 0),
                 categories=sort_categories(categories_by_domain.get(domain, set())),
-                evidence=(
-                    EVIDENCE_UNKNOWN
-                    if connection == CONNECTION_UNKNOWN
-                    else EVIDENCE_SETUP
-                    if from_setup or from_addresses
-                    else EVIDENCE_DECLARED
-                ),
+                evidence=EVIDENCE_SETUP if from_setup else evidence,
                 leaves_home=(
                     None
                     if connection == CONNECTION_UNKNOWN
@@ -386,14 +390,17 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                 ),
                 note=note,
                 receives=domain in receiving
-                or (domain in only_yaml and domain in _CARRIES),
+                or (domain in only_yaml and _takes_actions(hass, domain)),
                 own_server=own_server,
                 yaml=domain in only_yaml,
                 entities_stay=bool(
                     from_setup and entry_kb and kb_module.entities_stay(entry_kb)
                 )
                 or bool(
-                    in_yaml and domain in only_yaml and domain in in_yaml.read_only
+                    in_yaml
+                    and not says_cloud
+                    and domain in only_yaml
+                    and domain in in_yaml.read_only
                 ),
                 kb=kb_module.summarise(
                     entry_kb,
@@ -406,7 +413,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             )
         )
 
-    _apply_answers(records, answers or {}, in_yaml)
+    _apply_answers(records, answers or {}, found)
 
     # The integration's own internet calls, listed like any other flow while on.
     records.extend(
@@ -446,6 +453,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
         ],
         access_tokens=await adapters.long_lived_tokens(hass),
         yaml_read=in_yaml is not None,
+        found=found,
     )
     report.flows = flow_keys(report)
     return report
@@ -606,7 +614,8 @@ def flow_keys(report: Report) -> dict[str, str]:
     """
     flows: dict[str, str] = {}
     for record in report.cloud_integrations:
-        flows[f"integration:{record.domain}"] = f"{record.name} (cloud integration)"
+        kind = "likely" if record.evidence == EVIDENCE_LIKELY else "cloud integration"
+        flows[f"integration:{record.domain}"] = f"{record.name} ({kind})"
     for assistant in report.assistants:
         if (
             assistant.enabled

@@ -22,6 +22,7 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Privacy Data Map"
     assert result["data"] == {}
+    await hass.async_block_till_done()
 
 
 async def test_single_instance(hass: HomeAssistant) -> None:

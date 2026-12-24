@@ -482,9 +482,8 @@ async def test_yaml_integrations_are_listed(hass: HomeAssistant) -> None:
     assert rows["google_pubsub"].connection == "cloud"
     assert "integration:google_pubsub" in report.flows
     assert rows["rest_command"].connection == "cloud"
-    for domain in ("rest", "command_line"):
-        assert rows[domain].connection == "unknown"
-        assert "can go anywhere" in rows[domain].note
+    assert rows["rest"].connection == "local", "no address, so what it says"
+    assert rows["command_line"].connection == "unknown"
     assert reads == 1, "read once for each run"
 
 

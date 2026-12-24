@@ -1159,6 +1159,20 @@ class DnsObserver:
             elif domain in doubts and domain != DOMAIN:
                 record["dns_doubt"] = doubts[domain]
 
+    def probable_owners(self) -> set[str]:
+        """Integrations that a lookup of an internet address probably belongs to.
+
+        Not on the strength of an address in their settings: that may lead home. Nor on
+        what other homes said, or on timing alone.
+        """
+        return {
+            record["owners"][0]
+            for record in (self._data or {"hosts": {}})["hosts"].values()
+            if len(record["owners"]) == 1
+            and not record["optional"]
+            and record["step"] in (STEP_MATCHED, STEP_CODE, STEP_DOMAIN, STEP_LEARNED)
+        }
+
     def counts(self) -> dict[str, Any]:
         """Totals for diagnostics: no hostnames."""
         view = self.view()

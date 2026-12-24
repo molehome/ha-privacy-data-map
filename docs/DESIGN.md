@@ -66,6 +66,26 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 
 **Mismatch flag (Phase 3, beta versions):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
+## Where an integration goes
+
+`addresses.py`. One set of rules for every integration, and **no integration is named in them** (a test checks). An integration that says it is a cloud one is a cloud one, apart from the self-hosted list below, and what the knowledge base knows about a vendor's settings comes first. For the rest, in order:
+
+| | Shown | Evidence |
+| --- | --- | --- |
+| An internet address in its setup (YAML, config entries, options, subentries) | Cloud | Likely |
+| It says it is local, and holds no command or templated address | Local | Declared |
+| Internet addresses in its own code | Cloud | Likely |
+| A DNS lookup is probably its (matched, in its code, same domain, or learned) | Cloud | Likely |
+| A command, or an address only a template can tell | Unknown | Unknown |
+| An address at home in its setup | Local | Likely |
+| Nothing | Unknown | Unknown |
+
+- **What is an address:** any whole URL, or a host in a setting whose name says so (`host`, `broker`, `server` and the like). Not one others use to come in (webhooks), one the browser opens (icons, links) or text.
+- **Home:** private addresses, local names, names that embed a private address, names routers answer to, and the domain in Home Assistant's own network settings. Nothing is looked up, so another public name for a server at home can't be recognised. That is why these are Likely, and can be corrected.
+- **Code** is read only if an integration says nothing, and only its own files. Its manifest's links, documentation sites and home pages don't count. Checked against Home Assistant 2026.12's built-in ones, this finds an address in 38% of the cloud integrations and 4% of the local ones: a good sign when present, and no proof when absent, so absence alone never means Local. The others keep their addresses in libraries, which hold too many links to be a sign.
+- **The user's answer** wins over Likely and Unknown, never over a declaration of cloud. It is stored with fingerprints of what we saw and lapses when there is a new one.
+- **Alerts** compare those fingerprints too. A flow that appears while an integration's setup is the same is us learning, not news. This replaces a new entry in `_RELABELLED` for each such correction.
+
 ## Exposures
 
 | Exposure | Reported | Why it matters |
@@ -124,8 +144,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
 - Self-hosted services: for a checked list of integrations that declare a cloud (`self_hosted.py`), an address that can only be on the home network makes them Local. All of an integration's servers must be at home. Others with a local address stay Cloud with a note, because calling a cloud local is the worse mistake. DNS lookups go on using what the integration itself declares.
-- Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run and again after a reload; only running ones that connect to something are listed. `yaml_setup.py` reads the hosts of `rest` and `rest_command`: all at home is Local, any on the internet is Cloud, and one that only a template knows stays Unknown. Hosts stay in memory and go only to the panel, beside the report.
-- What stays Unknown can be answered by the user (evidence `told`). An answer is stored with a fingerprint of that integration's YAML and lapses when it changes. What an integration declares always wins over an answer.
+- Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run and again after a reload; only running ones that connect to something are listed. Where each goes is worked out as [below](#where-an-integration-goes).
 - Ways in: integrations that serve MCP to outside AI tools, and a count of long-lived access tokens.
 - UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).
 - Runs at startup and on registry change events; stores categories and counts, the names of what the user set up that sends data out (beta), plus hostnames while DNS lookups are on (beta).

@@ -153,6 +153,16 @@ def search(names: set[str], code: Mapping[str, CodeLocation]) -> dict[str, set[s
     return found
 
 
+def source_files(path: Path, suffix: str) -> Iterator[bytes]:
+    """The files of one integration that could hold an address. Blocking."""
+    for file in sorted(path.rglob(f"*{suffix}")):
+        try:
+            if _wanted(file) and file.is_file() and file.stat().st_size <= _MAX_BYTES:
+                yield file.read_bytes()
+        except OSError as err:
+            _LOGGER.debug("Could not read %s: %s", file, err)
+
+
 def _search_file(
     file: Path,
     domains: set[str],

@@ -38,7 +38,7 @@ from .categories import (
     EntityFacts,
     categorise,
 )
-from .const import CONNECTION_CLOUD, CONNECTION_UNKNOWN
+from .const import CONNECTION_CLOUD, CONNECTION_UNKNOWN, EVIDENCE_LIKELY
 from .scanner import Report, connection_for
 
 _LOGGER = logging.getLogger(__name__)
@@ -801,7 +801,8 @@ async def async_scan_automations(
         if send.to == "mobile_app":
             return bool(adapters.cloud_push_phones(hass, send.entries))
         if record := records.get(send.to):
-            return record.leaves_home
+            sure = record.evidence != EVIDENCE_LIKELY
+            return record.leaves_home if sure or not record.leaves_home else None
         integration = integrations.get(send.to)
         if not isinstance(integration, Integration):
             return None

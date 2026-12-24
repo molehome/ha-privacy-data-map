@@ -4,6 +4,10 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | Where an integration goes is worked out by rules that name none. *Replaces the list of REST and command integrations from the same day* | Maintainer: "how would anybody else resolve this? We need to solve it mechanistically." A list only helps those on it, and local-by-manifest integrations pointed at the internet showed as Local |
+| 2026-12-24 | An address makes it Likely, never certain, and the user can correct it | A server at home can have a public name, and nothing is looked up |
+| 2026-12-24 | Learning more about an unchanged integration never alerts | It would be news about us, not the home |
+| 2026-12-24 | Tabs: Record of processing, What you send, Exposures, DNS lookups, Sharing | Maintainer's order |
 | 2026-12-24 | The Exposures page lists what is active with a way to change it, or to say "I'm fine with this"; the rest is folded away | Maintainer: it said 5 active, showed 13 boxes, and gave nothing to do |
 | 2026-12-24 | "I'm fine with this" holds for kinds of entity, not each one | Asking again for every new light would teach people to click it away. A first camera or lock is worth asking about |
 | 2026-12-24 | REST addresses are read from YAML, host only, and shown only in the panel | They answer the question, but a path can hold a postcode or key, and hosts describe one home |
