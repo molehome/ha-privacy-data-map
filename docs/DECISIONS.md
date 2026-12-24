@@ -4,6 +4,12 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | The page is called "What you send" and covers template helpers, dashboards, `alert`, `intent_script` and AI instructions. *Replaces "Automations"* | Maintainer asked whether automations were everything a user could make. They aren't: a template button can do all an automation can |
+| 2026-12-24 | Text helpers are named, not interpreted | We can't tell what is in one without reading meaning into words. The user can |
+| 2026-12-24 | Each new kind we read gets a silent baseline of its own | Nothing changed in the home; we got better at looking |
+| 2026-12-24 | Integrations set up only in YAML are in the record | They were missing altogether, some of them cloud services |
+| 2026-12-24 | Outside AI tools that can connect in are an exposure, with a count of long-lived tokens | They can read a home and send it to their company, though no integration "sends" anything. Token names could identify people, so only the number is read |
+| 2026-12-24 | Watching live actions is left for later | It would catch Node-RED, but means observing activity instead of reading settings |
 | 2026-12-24 | What automations and scripts send gets its own page, before Sharing. *Not extra columns in the record* | Maintainer's question. The record describes an integration and holds for everyone; this describes one home |
 | 2026-12-24 | The project never receives it, whatever is turned on. It stays out of the report, diagnostics and sensors, and tests check | Maintainer's decision: the project has no interest in this data |
 | 2026-12-24 | Baseline at install, shown on the page; then one alert for each addition or change, logged there | Maintainer's decision |

@@ -111,7 +111,7 @@ async def scan(hass: HomeAssistant, automations=None, scripts=None) -> dict:
     assert await async_setup_component(hass, "automation", {"automation": items})
     await hass.async_block_till_done()
     report = await async_scan(hass)
-    senders = await async_scan_automations(hass, report)
+    senders, _ = await async_scan_automations(hass, report)
     assert all(s.fingerprint for s in senders)
     return {s.name: s.sends for s in senders}
 
@@ -492,7 +492,7 @@ async def test_large_home_is_quick(hass: HomeAssistant, rooms) -> None:
     await scan(hass, many)
     report = await async_scan(hass)
     start = time.perf_counter()
-    assert len(await async_scan_automations(hass, report)) == 500
+    assert len((await async_scan_automations(hass, report))[0]) == 500
     assert time.perf_counter() - start < 2
 
 

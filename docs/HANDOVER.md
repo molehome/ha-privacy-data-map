@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b13: the Automations page ([design](DESIGN.md#automations-and-scripts)), optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b14: the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -30,14 +30,12 @@ and queue; this page has what you need first.
 5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
 6. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README,
-   SECURITY.md, options text and site, add the Automations page to the website, and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
+   SECURITY.md, options text and site, add the What you send page to the website, and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
    that entry resets any medal it has.
 
 ## Waiting for the next beta
 
-- Reading a phone's device action no longer uses `DeviceEntry.config_entries`, which Home Assistant 2026.12 logs a
-  deprecation warning about (it works until 2027.10). Fixed on `main`.
- The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
+Nothing.
 
 ## Known, and expected
 
@@ -85,11 +83,17 @@ and queue; this page has what you need first.
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
 - `main` deploys the website by itself. A website change needs no release.
 
+## Release notes for 0.2.0
+
+[releases/v0.2.0.md](releases/v0.2.0.md) is a running draft of what everyone will see as "What's new". Most readers come from
+v0.1.0 and never saw a beta, so it describes the whole step. **Update it with every beta.** It can't be published early: the
+release workflow only uses the file named after the version in `manifest.json`.
+
 ## How to work on it
 
 Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
 `docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), wait for the checks, then run Actions → Release. It works out whether the
-version is a beta. Run the tests with a normal version number too, because the DNS option must disappear there.
+version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. Run the tests with a normal version number too, because the DNS option must disappear there.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.
 

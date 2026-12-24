@@ -51,4 +51,4 @@ sh scripts/dns_lab.sh /tmp/dns-lab && . /tmp/dns-lab/env
 pytest -q tests/test_dns_real_servers.py
 ```
 
-The test harness currently pins Home Assistant 2026.10. Changes that touch Home Assistant internals (`adapters.py`) should also be checked on a running instance of the newest release.
+The test harness currently pins Home Assistant 2026.10. Changes that touch Home Assistant internals (`adapters.py`) should also be checked on a running instance of the newest release: `scripts/demo_home.py` prepares one with an invented home.

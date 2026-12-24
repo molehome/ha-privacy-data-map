@@ -63,6 +63,8 @@ class IntegrationRecord:
     receives: bool = False
     # What its entities hold comes in and doesn't go out through it (Companion app).
     entities_stay: bool = False
+    # Set up in configuration.yaml, with no entry in the interface.
+    yaml: bool = False
 
 
 # Entity domains that are handed something to say, read or answer.
@@ -91,6 +93,12 @@ class Report:
     dns: bool = False
     # Which kinds of sharing the user turned on: "health", "answers".
     sharing: list[str] = field(default_factory=list)
+    # Integrations that let outside AI tools in: name and whether only what Assist
+    # may see is open to them.
+    incoming: list[dict[str, Any]] = field(default_factory=list)
+    access_tokens: int | None = None
+    # Whether configuration.yaml could be read for integrations set up there.
+    yaml_read: bool = False
 
     @property
     def cloud_integrations(self) -> list[IntegrationRecord]:
@@ -176,6 +184,21 @@ SHARE_ANSWERS_NOTE = (
 )
 
 
+YAML_NOTE = "Set up in configuration.yaml"
+ANYWHERE_NOTE = "Set up in configuration.yaml. It goes to whatever address you gave it"
+# Their manifests say local, but the address or command is the user's.
+_ANYWHERE = frozenset({"command_line", "rest", "rest_command", "shell_command"})
+
+
+def _worth_listing(integration: Integration | Exception | None) -> bool:
+    """An integration that connects to something, not a part of Home Assistant."""
+    if not isinstance(integration, Integration):
+        return False
+    if integration.integration_type in ("entity", "helper", "system", "virtual"):
+        return False
+    return bool(integration.iot_class) or not integration.is_built_in
+
+
 def _receiving(hass: HomeAssistant, registry: er.EntityRegistry) -> set[str]:
     """Integrations that are handed content, by what they provide, not by name."""
     return adapters.notify_integrations(hass) | {
@@ -185,7 +208,7 @@ def _receiving(hass: HomeAssistant, registry: er.EntityRegistry) -> set[str]:
     }
 
 
-async def async_scan(  # noqa: PLR0915
+async def async_scan(  # noqa: PLR0912, PLR0915
     hass: HomeAssistant,
     live_medals: dict[str, Any] | None = None,
     dns: bool = False,
@@ -234,8 +257,13 @@ async def async_scan(  # noqa: PLR0915
             categories_by_domain[entity.platform].add(category)
 
     receiving = _receiving(hass, entity_reg)
-    domains = set(entries_by_domain)
-    integrations = await async_get_integrations(hass, domains)
+    in_yaml = await adapters.yaml_domains(hass)
+    only_yaml = (in_yaml or set()) - set(entries_by_domain) - {DOMAIN}
+    integrations = await async_get_integrations(
+        hass, set(entries_by_domain) | only_yaml
+    )
+    only_yaml = {d for d in only_yaml if _worth_listing(integrations.get(d))}
+    domains = set(entries_by_domain) | only_yaml
 
     records: list[IntegrationRecord] = []
     for domain in sorted(domains):
@@ -260,11 +288,15 @@ async def async_scan(  # noqa: PLR0915
             # they check online for firmware, which carries no personal data.
             connection = CONNECTION_LOCAL
             note = HARDWARE_NOTE
+        if domain in only_yaml:
+            note = YAML_NOTE
+            if domain in _ANYWHERE:
+                connection, note = CONNECTION_UNKNOWN, ANYWHERE_NOTE
         entry_kb = knowledge.get(domain)
         from_setup = False
         if entry_kb and connection != CONNECTION_CLOUD:
             override = kb_module.connection_override(
-                entry_kb, config_entries_by_domain[domain]
+                entry_kb, config_entries_by_domain.get(domain, [])
             )
             if override:
                 connection, note = CONNECTION_CLOUD, override
@@ -276,7 +308,7 @@ async def async_scan(  # noqa: PLR0915
                 iot_class=iot_class,
                 connection=connection,
                 custom=custom,
-                entry_count=entries_by_domain[domain],
+                entry_count=entries_by_domain.get(domain, 0),
                 entity_count=entity_count_by_domain.get(domain, 0),
                 categories=sort_categories(categories_by_domain.get(domain, set())),
                 evidence=(
@@ -293,6 +325,7 @@ async def async_scan(  # noqa: PLR0915
                 ),
                 note=note,
                 receives=domain in receiving,
+                yaml=domain in only_yaml,
                 entities_stay=from_setup and kb_module.entities_stay(entry_kb),
                 kb=kb_module.summarise(
                     entry_kb,
@@ -333,6 +366,16 @@ async def async_scan(  # noqa: PLR0915
         live_medals=dict(live_medals) if live_medals is not None else None,
         dns=dns,
         sharing=list(sharing),
+        incoming=[
+            {
+                "domain": tool.domain,
+                "name": getattr(integrations.get(tool.domain), "name", tool.domain),
+                "assist_only": tool.assist_only,
+            }
+            for tool in adapters.incoming_tools(hass)
+        ],
+        access_tokens=await adapters.long_lived_tokens(hass),
+        yaml_read=in_yaml is not None,
     )
     report.flows = flow_keys(report)
     return report
@@ -505,6 +548,10 @@ def flow_keys(report: Report) -> dict[str, str]:
             )
     for agent in report.llm_agents:
         flows[f"llm:{agent.domain}"] = f"{agent.title} (LLM agent)"
+    for tool in report.incoming:
+        flows[f"incoming:{tool['domain']}"] = (
+            f"AI tools can connect through {tool['name']}"
+        )
     if report.remote_access.get("nabu_casa_remote_ui"):
         flows["remote:nabu_casa"] = "Home Assistant Cloud remote access"
     for backup in report.backups or []:

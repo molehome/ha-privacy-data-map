@@ -5,7 +5,11 @@ from __future__ import annotations
 import logging
 from typing import Any, TypedDict
 
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import (
+    SIGNAL_CONFIG_ENTRY_CHANGED,
+    ConfigEntry,
+    ConfigEntryChange,
+)
 from homeassistant.const import (
     ATTR_DOMAIN,
     ATTR_SERVICE,
@@ -14,7 +18,10 @@ from homeassistant.const import (
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.debounce import Debouncer
-from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
@@ -44,15 +51,36 @@ _RESCAN_EVENTS = (
     "entity_registry_updated",
     # Saving in the editor, or reloading YAML.
     "automation_reloaded",
+    # Saving a dashboard.
+    "lovelace_updated",
 )
 # Actions that change what automations and scripts do, and fire no event of their own.
 _RESCAN_ACTIONS = frozenset(
-    {("script", "reload"), ("automation", "turn_on"), ("automation", "toggle")}
+    {
+        ("alert", "reload"),
+        ("automation", "toggle"),
+        ("automation", "turn_on"),
+        ("homeassistant", "reload_all"),
+        ("intent_script", "reload"),
+        ("script", "reload"),
+        ("template", "reload"),
+    }
 )
 
 # Corrections of ours that turn something already in the home into a flow. Nothing
 # changed there, so the first scan with one adds it to the baseline without an alert.
-_RELABELLED = {"mobile_app_push": "integration:mobile_app"}
+_RELABELLED = ("mobile_app_push", "yaml_integrations", "incoming_tools")
+
+
+def _relabelled_flows(name: str, report: Report) -> list[str] | None:
+    """The flows one correction added, or None if it can't be told yet."""
+    if name == "mobile_app_push":
+        return ["integration:mobile_app"]
+    if name == "yaml_integrations":
+        if not report.yaml_read:
+            return None
+        return [f"integration:{i.domain}" for i in report.integrations if i.yaml]
+    return [key for key in report.flows if key.startswith("incoming:")]
 
 
 @callback
@@ -136,6 +164,22 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             )
         )
 
+        @callback
+        def _entry_changed(change: ConfigEntryChange, entry: ConfigEntry) -> None:
+            # A helper's formula or an AI agent's instructions were edited.
+            if change is ConfigEntryChange.UPDATED and (
+                entry.domain == "template" or getattr(entry, "subentries", None)
+            ):
+                self.hass.async_create_task(
+                    self.async_request_refresh(), eager_start=True
+                )
+
+        self._unsubs.append(
+            async_dispatcher_connect(
+                self.hass, SIGNAL_CONFIG_ENTRY_CHANGED, _entry_changed
+            )
+        )
+
         try:
             from homeassistant.components.homeassistant.exposed_entities import (
                 KNOWN_ASSISTANTS,
@@ -167,24 +211,33 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             dns=self.dns is not None,
             sharing=self.sharing.on if self.sharing else [],
         )
-        await self._async_compare(report.flows)
+        await self._async_compare(report)
         await self.automations.async_update(report)
         return report
 
-    async def _async_compare(self, flows: dict[str, str]) -> None:
+    async def _async_compare(self, report: Report) -> None:
         baseline = self.baseline
+        flows = report.flows
         if baseline["first_scan"] is None:
             # First run: everything already in place is the starting point.
             baseline["first_scan"] = dt_util.utcnow().isoformat()
             baseline["acknowledged"] = dict(flows)
             baseline["pending"] = {}
-            baseline["relabelled"] = list(_RELABELLED)
+            baseline["relabelled"] = [
+                name
+                for name in _RELABELLED
+                if _relabelled_flows(name, report) is not None
+            ]
             await self._store.async_save(baseline)
             return
 
-        for name, key in _RELABELLED.items():
-            if name not in baseline["relabelled"]:
-                baseline["relabelled"].append(name)
+        for name in _RELABELLED:
+            if name in baseline["relabelled"]:
+                continue
+            if (keys := _relabelled_flows(name, report)) is None:
+                continue
+            baseline["relabelled"].append(name)
+            for key in keys:
                 if key in flows and key not in baseline["pending"]:
                     baseline["acknowledged"][key] = flows[key]
 

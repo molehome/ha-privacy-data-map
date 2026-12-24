@@ -1,0 +1,10 @@
+views:
+  - title: Home
+    cards:
+      - type: button
+        name: Dinner
+        tap_action:
+          action: perform-action
+          perform_action: notify.send_message
+          target: {entity_id: notify.phone_ann}
+          data: {message: Dinner}

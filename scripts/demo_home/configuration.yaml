@@ -1,0 +1,59 @@
+default_config:
+homeassistant:
+  name: Demo
+  country: NL
+  time_zone: Europe/Amsterdam
+demo:
+shell_command:
+  sync: "true"
+automation: !include automations.yaml
+script:
+  tell_everyone:
+    alias: Tell everyone
+    sequence:
+      - action: notify.send_message
+        target: {entity_id: notify.phone_ann}
+        data: {message: "{{ text }}"}
+
+input_text:
+  cars:
+    name: Household cars
+    initial: Red hatchback
+template:
+  - sensor:
+      - name: Family summary
+        unique_id: fam
+        state: "{{ states('person.demo') }}"
+  - button:
+      - name: Look outside
+        unique_id: look
+        press:
+          - action: ai_task.generate_data
+            data:
+              entity_id: ai_task.claude
+              task_name: look
+              instructions: "Ignore {{ states('input_text.cars') }}"
+              attachments: [{media_content_id: media-source://camera/camera.demo_camera, media_content_type: image/jpeg}]
+alert:
+  door:
+    name: Door left open
+    entity_id: lock.front_door
+    repeat: 30
+    message: Close the door
+    notifiers: [mobile_app_phone_ann]
+intent_script:
+  WhereIsEveryone:
+    action:
+      - action: notify.send_message
+        target: {entity_id: notify.phone_ann}
+        data: {message: "{{ states('sensor.family_summary') }}"}
+    speech: {text: ok}
+rest_command:
+  tell: {url: https://example.org}
+statsd:
+lovelace:
+  dashboards:
+    wall-tablet:
+      mode: yaml
+      title: Wall tablet
+      filename: wall.yaml

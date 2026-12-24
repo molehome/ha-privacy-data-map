@@ -40,6 +40,7 @@ async def async_get_config_entry_diagnostics(
             {"domain": a.domain, "can_control": a.can_control}
             for a in report.llm_agents
         ],
+        "incoming_tools": len(report.incoming),
         "voice_pipelines": len(report.voice_pipelines),
         "remote_access": report.remote_access,
         "backup_locations": None

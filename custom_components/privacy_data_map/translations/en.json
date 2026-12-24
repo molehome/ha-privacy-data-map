@@ -34,7 +34,7 @@
               "new_data_flow": "New data leaving home",
               "new_lookup": "New DNS lookup",
               "local_looked_up_vendor": "Local integration looked up its vendor",
-              "automation_sends": "Automation or script sends something new"
+              "automation_sends": "Something you set up sends something new"
             }
           }
         }
@@ -54,12 +54,12 @@
       }
     },
     "automation_sends": {
-      "title": "Automations or scripts send data somewhere new ({count})",
+      "title": "Something you set up sends data somewhere new ({count})",
       "fix_flow": {
         "step": {
           "confirm": {
-            "title": "Automations or scripts send data somewhere new",
-            "description": "These were added or changed, and now send data out of your home:\n\n{sends}\n\nOpen **Privacy → Automations** for details. Select Submit to mark them as reviewed."
+            "title": "Something you set up sends data somewhere new",
+            "description": "These automations, scripts, helpers, dashboards or voice commands were added or changed, and now send data out of your home:\n\n{sends}\n\nOpen **Privacy → What you send** for details. Select Submit to mark them as reviewed."
           }
         }
       }

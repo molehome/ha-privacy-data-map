@@ -8,15 +8,22 @@ report with a gap is better than no report.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+from datetime import datetime, time as dt_time, timedelta
+from enum import Enum
+import inspect
 import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_LLM_HASS_API
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntry
+from homeassistant.helpers.template import Template
+from homeassistant.loader import IntegrationNotLoaded, async_get_loaded_integration
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -382,6 +389,8 @@ class ConfiguredItem:
     is_on: bool
     # None when Home Assistant couldn't read it.
     config: dict[str, Any] | None
+    # For an AI agent's instructions: the integration they go to.
+    to: str | None = None
 
 
 def automations_and_scripts(hass: HomeAssistant) -> list[ConfiguredItem] | None:
@@ -509,3 +518,350 @@ def target_entities(hass: HomeAssistant, target: dict[str, Any]) -> set[str]:
     except Exception as err:
         _LOGGER.debug("Could not read a target: %s", err)
         return set()
+
+
+# --- Other things a user sets up that can send data ----------------------------
+
+
+def plain(node: Any) -> Any:  # noqa: PLR0911
+    """A validated configuration as text, lists and dicts, templates included.
+
+    Gives the same result after every restart, so that it can be compared.
+    """
+    if node is None or isinstance(node, (str, int, float, bool)):
+        return node
+    if isinstance(node, Template):
+        return node.template
+    if isinstance(node, Mapping):
+        return {str(plain(key)): plain(value) for key, value in node.items()}
+    if isinstance(node, (list, tuple)):
+        return [plain(value) for value in node]
+    if isinstance(node, (set, frozenset)):
+        return sorted(str(plain(value)) for value in node)
+    if isinstance(node, Enum):
+        return str(node.value)
+    if isinstance(node, (timedelta, datetime, dt_time)):
+        return str(node)
+    if isinstance(sequence := getattr(node, "sequence", None), list):
+        return plain(sequence)  # A Script.
+    return type(node).__name__
+
+
+def template_entities(hass: HomeAssistant) -> dict[str, dict[str, Any]]:
+    """Every template helper's configuration, from the interface or YAML."""
+    found: dict[str, dict[str, Any]] = {}
+    try:
+        from homeassistant.helpers.entity_platform import async_get_platforms
+
+        for platform in async_get_platforms(hass, "template"):
+            for entity in list(platform.entities.values()):
+                if isinstance(config := getattr(entity, "_config", None), Mapping):
+                    node = plain(config)
+                    # One set off by triggers shares them with others in its block.
+                    shared = getattr(
+                        getattr(entity, "coordinator", None), "config", None
+                    )
+                    if isinstance(shared, Mapping):
+                        node["_shared"] = {
+                            key: plain(shared[key])
+                            for key in ("triggers", "variables", "actions")
+                            if key in shared
+                        }
+                    found[entity.entity_id] = node
+    except (ImportError, AttributeError, KeyError, TypeError) as err:
+        _LOGGER.debug("Could not read template helpers: %s", err)
+    return found
+
+
+def _template_helpers(
+    hass: HomeAssistant, templates: dict[str, dict[str, Any]]
+) -> list[ConfiguredItem]:
+    registry = er.async_get(hass)
+    items: list[ConfiguredItem] = []
+    shared_seen: list[Any] = []
+    for entity_id, config in templates.items():
+        shared = config.get("_shared") or {}
+        actions = [
+            value
+            for key, value in config.items()
+            if key != "_shared" and isinstance(value, list)
+        ]
+        # Several entities can share one block's actions: count them once.
+        if shared.get("actions") and shared["actions"] not in shared_seen:
+            shared_seen.append(shared["actions"])
+            actions.append(shared["actions"])
+        if not any(isinstance(step, dict) for sequence in actions for step in sequence):
+            continue
+        entry = registry.async_get(entity_id)
+        state = hass.states.get(entity_id)
+        items.append(
+            ConfiguredItem(
+                key=f"helper:{(entry and entry.unique_id) or entity_id}",
+                kind="helper",
+                entity_id=entity_id,
+                name=state.name if state else entity_id,
+                is_on=True,
+                config={
+                    "triggers": shared.get("triggers", []),
+                    "variables": {
+                        **_mapping(shared.get("variables")),
+                        **_mapping(config.get("variables")),
+                    },
+                    "actions": actions,
+                },
+            )
+        )
+    return items
+
+
+def _mapping(node: Any) -> dict[str, Any]:
+    return node if isinstance(node, dict) else {}
+
+
+def _alerts(hass: HomeAssistant) -> list[ConfiguredItem]:
+    items = []
+    for entity in list(hass.data["entity_components"]["alert"].entities):
+        said = {
+            "message": plain(entity._message_template) or entity.name,
+            "title": plain(entity._title_template),
+            "done": {"message": plain(entity._done_message_template)},
+            "data": plain(entity._data),
+        }
+        items.append(
+            ConfiguredItem(
+                key=f"alert:{entity.entity_id}",
+                kind="alert",
+                entity_id=entity.entity_id,
+                name=str(entity.name),
+                is_on=True,
+                config={
+                    "triggers": [
+                        {"trigger": "state", "entity_id": entity._watched_entity_id}
+                    ],
+                    "actions": [
+                        {"action": f"notify.{name}", "data": said}
+                        for name in entity._notifiers
+                    ],
+                },
+            )
+        )
+    return items
+
+
+def _intents(hass: HomeAssistant) -> list[ConfiguredItem]:
+    return [
+        ConfiguredItem(
+            key=f"intent:{name}",
+            kind="intent",
+            entity_id="",
+            name=str(name),
+            is_on=True,
+            config={"actions": plain(config.get("action")) or []},
+        )
+        for name, config in hass.data["intent_script"].items()
+    ]
+
+
+def _agents(hass: HomeAssistant) -> list[ConfiguredItem]:
+    """The instructions sent to an AI agent with every question."""
+    registry = er.async_get(hass)
+    items = []
+    for entry in hass.config_entries.async_entries(include_disabled=False):
+        if entry.domain == "conversation" or not any(
+            entity.domain in ("ai_task", "conversation")
+            for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
+        ):
+            continue
+        sources = [("", entry.title, {**entry.data, **entry.options})]
+        for sub_id, sub in (getattr(entry, "subentries", None) or {}).items():
+            sources.append((f":{sub_id}", sub.title, sub.data))
+        for suffix, title, data in sources:
+            prompts = {
+                k: plain(data[k]) for k in ("prompt", "instructions") if k in data
+            }
+            if prompts:
+                items.append(
+                    ConfiguredItem(
+                        key=f"agent:{entry.entry_id}{suffix}",
+                        kind="agent",
+                        entity_id="",
+                        name=title,
+                        is_on=True,
+                        config=prompts,
+                        to=entry.domain,
+                    )
+                )
+    return items
+
+
+async def _dashboards(hass: HomeAssistant) -> list[ConfiguredItem]:
+    """Actions behind taps, on any card, built in or custom."""
+    data = hass.data["lovelace"]
+    items = []
+    seen: set[int] = set()
+    for url_path, dashboard in list(data.dashboards.items()):
+        if id(dashboard) in seen:
+            continue
+        seen.add(id(dashboard))
+        try:
+            config = await dashboard.async_load(False)
+        except HomeAssistantError:
+            continue  # Made by Home Assistant itself; nothing was set up.
+        items.append(
+            ConfiguredItem(
+                key=f"dashboard:{url_path or 'default'}",
+                kind="dashboard",
+                entity_id="",
+                name=str((dashboard.config or {}).get("title") or "Overview"),
+                is_on=True,
+                config={"actions": _taps(config)},
+            )
+        )
+    return items
+
+
+def _taps(node: Any) -> list[dict[str, Any]]:
+    found: list[dict[str, Any]] = []
+    if isinstance(node, dict):
+        if {node.get("action"), node.get("type")} & {
+            "perform-action",
+            "call-service",
+        } and (
+            name := node.get("perform_action")
+            or node.get("service")
+            or (node.get("action") if node.get("type") else None)
+        ):
+            found.append(
+                {
+                    "action": str(name),
+                    "data": node.get("data") or node.get("service_data") or {},
+                    "target": node.get("target") or {},
+                }
+            )
+        for value in node.values():
+            found += _taps(value)
+    elif isinstance(node, list):
+        for value in node:
+            found += _taps(value)
+    return found
+
+
+async def other_senders(
+    hass: HomeAssistant, templates: dict[str, dict[str, Any]]
+) -> tuple[list[ConfiguredItem], set[str]]:
+    """Helpers, dashboards, alerts, voice commands and AI agents, and which were read."""
+    items: list[ConfiguredItem] = []
+    read: set[str] = set()
+    for kind, needs, reader in (
+        ("helper", None, lambda h: _template_helpers(h, templates)),
+        ("alert", "alert", _alerts),
+        ("intent", "intent_script", _intents),
+        ("agent", None, _agents),
+        ("dashboard", "lovelace", _dashboards),
+    ):
+        try:
+            if needs is None or needs in hass.config.components:
+                found = reader(hass)
+                items += await found if inspect.isawaitable(found) else found
+            read.add(kind)
+        except Exception as err:
+            # A gap is better than no report.
+            _LOGGER.debug("Could not read %s: %s", kind, err)
+    return items, read
+
+
+def helper_sources(hass: HomeAssistant, entry_id: str | None) -> dict[str, Any] | None:
+    """What a helper made in the interface is calculated from, or None if no helper."""
+    entry = hass.config_entries.async_get_entry(entry_id) if entry_id else None
+    if entry is None:
+        return None
+    try:
+        integration = async_get_loaded_integration(hass, entry.domain)
+    except IntegrationNotLoaded:
+        return None
+    if integration.integration_type != "helper":
+        return None
+    return {**entry.data, **entry.options}
+
+
+# --- YAML -----------------------------------------------------------------------
+
+_YAML_DOMAINS = "privacy_data_map_yaml_domains"
+
+
+async def yaml_domains(hass: HomeAssistant) -> set[str] | None:
+    """Integrations named in configuration.yaml that are running, or None if unread.
+
+    Read once for each run of Home Assistant, since changing them needs a restart.
+    Only the names are kept.
+    """
+    if (cached := hass.data.get(_YAML_DOMAINS)) is not None:
+        return cached
+    try:
+        from homeassistant.config import async_hass_config_yaml
+
+        config = await async_hass_config_yaml(hass)
+    except Exception as err:
+        _LOGGER.debug("Could not read configuration.yaml: %s", err)
+        return None
+    named: set[str] = set()
+    for key, value in config.items():
+        named.add(str(key).split(" ", 1)[0])
+        for part in value if isinstance(value, list) else [value]:
+            if isinstance(part, dict) and isinstance(part.get("platform"), str):
+                named.add(part["platform"])
+    loaded = hass.config.components
+    platforms = {name.split(".", 1)[0] for name in loaded if "." in name}
+    found = {domain for domain in named if domain in loaded or domain in platforms}
+    hass.data[_YAML_DOMAINS] = found
+    return found
+
+
+# --- Ways in for other tools ------------------------------------------------------
+
+
+@dataclass(slots=True)
+class IncomingTool:
+    """An integration that lets outside AI tools read or control the home."""
+
+    domain: str
+    # Limited to what is exposed to Assist. None: can't tell.
+    assist_only: bool | None
+
+
+def incoming_tools(hass: HomeAssistant) -> list[IncomingTool]:
+    """Integrations that serve the Model Context Protocol (MCP) to outside tools.
+
+    `mcp` itself is the other way round: Home Assistant using a tool elsewhere.
+    """
+    found: dict[str, IncomingTool] = {}
+    for entry in hass.config_entries.async_entries(include_disabled=False):
+        if entry.domain == "mcp" or "mcp" not in entry.domain.split("_"):
+            continue
+        assist_only = None
+        if entry.domain == "mcp_server":
+            data = {**entry.data, **entry.options}
+            apis = data.get(CONF_LLM_HASS_API) or []
+            apis = [apis] if isinstance(apis, str) else list(apis)
+            everything = any(
+                value is True for key, value in data.items() if key.startswith("all_")
+            )
+            assist_only = (apis == ["assist"] and not everything) or None
+        if entry.domain in found and assist_only is None:
+            found[entry.domain].assist_only = None
+        else:
+            found.setdefault(entry.domain, IncomingTool(entry.domain, assist_only))
+    return sorted(found.values(), key=lambda tool: tool.domain)
+
+
+async def long_lived_tokens(hass: HomeAssistant) -> int | None:
+    """How many long-lived access tokens exist. Never whose, or what they are called."""
+    try:
+        return sum(
+            1
+            for user in await hass.auth.async_get_users()
+            for token in user.refresh_tokens.values()
+            if token.token_type == "long_lived_access_token"
+        )
+    except (AttributeError, TypeError):
+        return None

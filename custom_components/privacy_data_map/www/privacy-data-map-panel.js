@@ -306,7 +306,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         ${body}
         <footer class="muted small">${
           networkNote(report)
-        } · stores labels, counts and automation names on this Home Assistant only · not legal advice</footer>
+        } · stores labels, counts and the names of what sends data, on this Home Assistant only · not legal advice</footer>
       </div>`;
 
     const menuSlot = this.shadowRoot.querySelector(".menu");
@@ -360,7 +360,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       <div class="card tile">
         <span class="label">Active exposures</span>
         <span class="big">${exposures}</span>
-        <span class="muted small">Assistants, LLMs, remote access, off-site backups</span>
+        <span class="muted small">Assistants, AI agents and tools, remote access, off-site backups</span>
       </div>
       <div class="card tile">
         <span class="label">Unknown connection</span>
@@ -378,7 +378,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       "Exposures"
     )}${this._data && this._data.dns ? tab("dns", `DNS lookups${dnsOpen(this._data.dns)}`) : ""}${tab(
       "automations",
-      `Automations${automationsOpen(this._data && this._data.automations)}`
+      `What you send${automationsOpen(this._data && this._data.automations)}`
     )}${
       this._data && this._data.sharing ? tab("sharing", "Sharing") : ""
     }</nav>`;
@@ -412,7 +412,7 @@ class PrivacyDataMapPanel extends HTMLElement {
                 i.categories.length ? "Also depends" : "Depends"
               } on what you send it.${
                 this._sendsTo(i.domain)
-                  ? ` <button class="link inline" data-action="tab" data-value="automations">See Automations</button>`
+                  ? ` <button class="link inline" data-action="tab" data-value="automations">See What you send</button>`
                   : ""
               }</div>`
             : ""
@@ -425,7 +425,9 @@ class PrivacyDataMapPanel extends HTMLElement {
                 i.note ? `<div class="small note">${esc(i.note)}</div>` : ""
               }`
             : i.connection === "unknown"
-            ? "Unknown"
+            ? `Unknown${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}`
+            : (report.incoming || []).some((t) => t.domain === i.domain)
+            ? "Open to the AI tools you connect. See Exposures"
             : `Stays in your home${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}${
                 i.kb ? `<div class="small">Vendor: ${esc(i.kb.vendor)}</div>` : ""
               }`
@@ -578,7 +580,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     if (!open.length) return "";
     return `<div class="card banner">
       <div class="banner-text">
-        <strong>Automations or scripts send data somewhere new (${open.length})</strong>
+        <strong>Something you set up sends data somewhere new (${open.length})</strong>
         <ul>${open
           .map((e) => `<li>${esc(e.name)}: ${e.changes.map((c) => sentLine(c, a.labels)).join("; ")}</li>`)
           .join("")}</ul>
@@ -589,11 +591,12 @@ class PrivacyDataMapPanel extends HTMLElement {
 
   _renderAutomations(a) {
     if (!a) {
-      return `<section class="card"><h2>Automations and scripts</h2>
+      return `<section class="card"><h2>What you send</h2>
         <p class="muted">Home Assistant's automations couldn't be read, or haven't been yet. Try Rescan.</p></section>`;
     }
     const tags = (list, cls = "") => list.map((c) => `<span class="tag ${cls}">${esc(a.labels[c] || c)}</span>`).join(" ");
     const day = (iso) => esc(fmtDay(String(iso).slice(0, 10)));
+    const kind = (r) => esc(KIND_LABELS[r.kind] || r.kind);
     const how = {
       baseline: () => `In place at the start`,
       added: (r) => `Added ${day(r.since)}`,
@@ -608,12 +611,20 @@ class PrivacyDataMapPanel extends HTMLElement {
             return `<tr>${
               n
                 ? ""
-                : `<th scope="row"${span}><button class="link name-link" data-action="more-info" data-value="${esc(r.entity_id)}">${esc(r.name)}</button>
-                    <div class="muted small">${r.kind === "script" ? "Script" : "Automation"}${r.on ? "" : " · turned off"}</div></th>`
+                : `<th scope="row"${span}>${
+                    r.entity_id
+                      ? `<button class="link name-link" data-action="more-info" data-value="${esc(r.entity_id)}">${esc(r.name)}</button>`
+                      : `<div class="name">${esc(r.name)}</div>`
+                  }
+                    <div class="muted small">${kind(r)}${r.on ? "" : " · turned off"}</div></th>`
             }
             <td>${s.certain.length ? tags(s.certain) : `<span class="muted">Can't be seen</span>`}${
               s.likely.length
                 ? `<div class="small muted likely">Could also give away: ${tags(s.likely, "maybe")}</div>`
+                : ""
+            }${
+              s.helpers.length
+                ? `<div class="small muted likely">From ${esc(listOr(s.helpers, "and"))}. We can't tell what's in it.</div>`
                 : ""
             }</td>
             <td>${
@@ -637,7 +648,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       .map(
         (e) => `<tr><td class="small">${esc(fmtDate(e.when))}</td>
           <th scope="row"><div class="name">${esc(e.name)}</div>
-            <div class="muted small">${e.kind === "script" ? "Script" : "Automation"}</div></th>
+            <div class="muted small">${kind(e)}</div></th>
           <td>${esc(what[e.what] || e.what)}${
             e.what === "recognised"
               ? `<div class="muted small">Not edited. We got better at reading it, or its recipient was set up later.</div>`
@@ -663,22 +674,23 @@ class PrivacyDataMapPanel extends HTMLElement {
       .join("");
     const rest = a.total - a.rows.length;
     return `<section class="card flush">
-      <div class="section-head"><h2>Automations and scripts that send data out (${a.rows.length})</h2>
+      <div class="section-head"><h2>What you have set up to send (${a.rows.length})</h2>
         <span class="muted small">Baseline taken ${esc(fmtDate(a.first))}</span></div>
       <div class="dns-intro small">
-        <p>What <strong>you</strong> have set up to send, and which integration receives it. The Record of processing describes the integrations themselves.</p>
+        <p>What <strong>your</strong> automations, scripts, helpers, dashboards, voice commands and AI instructions send, and which integration receives it.
+          The Record of processing describes the integrations themselves.</p>
         <p class="muted"><strong>Never shared.</strong> This is worked out and kept on your Home Assistant. It is never sent to the project, even with
           Sharing on, and is left out of the downloaded report and the diagnostics file.</p>
       </div>
       ${
         rows
-          ? `<div class="scroll"><table><thead><tr><th scope="col">Automation or script</th><th scope="col">What it sends</th>
+          ? `<div class="scroll"><table><thead><tr><th scope="col">Set up by you</th><th scope="col">What it sends</th>
               <th scope="col">To</th><th scope="col">Since</th></tr></thead><tbody>${rows}</tbody></table></div>`
-          : `<div class="dns-intro muted">None of your automations or scripts send data out, as far as we can see.</div>`
+          : `<div class="dns-intro muted">Nothing you have set up sends data out, as far as we can see.</div>`
       }
       <div class="dns-intro foot small muted">${
         rest > 0
-          ? `<p>We found nothing leaving your home in the other ${rest}.${
+          ? `<p>We looked at ${a.total}, and found nothing leaving your home in the rest.${
               a.stay ? ` ${a.stay} of them ${a.stay === 1 ? "sends" : "send"} something, but only inside it.` : ""
             }</p>`
           : ""
@@ -692,9 +704,9 @@ class PrivacyDataMapPanel extends HTMLElement {
       }</div>
       ${
         log
-          ? `<div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">Automation or script</th><th scope="col">What happened</th>
+          ? `<div class="scroll"><table><thead><tr><th scope="col">When</th><th scope="col">Set up by you</th><th scope="col">What happened</th>
               <th scope="col">What it sends now</th><th scope="col">Alert</th></tr></thead><tbody>${log}</tbody></table></div>`
-          : `<div class="dns-intro muted">Nothing yet. You are told once when an automation or script is added or edited so that it sends something new, or sends it somewhere new.</div>`
+          : `<div class="dns-intro muted">Nothing yet. You are told once when something is added or edited so that it sends something new, or sends it somewhere new.</div>`
       }
     </section>`;
   }
@@ -922,7 +934,7 @@ class PrivacyDataMapPanel extends HTMLElement {
             "cloud",
             agent.can_control
               ? `<span class="big">${conversationCount}</span> <span class="muted">entities it can see</span>`
-              : `<span class="muted">Sees only what automations send it</span>`,
+              : `<span class="muted">Sees only what you send it</span>`,
             `${esc(agent.domain)} · ${agent.agent_entities.length} agent ${
               agent.agent_entities.length === 1 ? "entity" : "entities"
             }`
@@ -992,6 +1004,34 @@ class PrivacyDataMapPanel extends HTMLElement {
       );
     }
 
+    for (const tool of report.incoming || []) {
+      const exposed = (report.assistants.find((a) => a.assistant === "conversation") || {}).entity_ids?.length || 0;
+      cards.push(
+        card(
+          `Outside AI tools: ${tool.name}`,
+          "Can connect",
+          "cloud",
+          tool.assist_only
+            ? `<span class="big">${exposed}</span> <span class="muted">entities they can see</span>`
+            : `<span class="muted">We can't tell how much they can see. Assume all of it.</span>`,
+          tool.assist_only
+            ? "AI tools you connect can read what is exposed to Assist, and send it to their company."
+            : "AI tools you connect can read your home through this, and send it to their company."
+        )
+      );
+    }
+    if (report.access_tokens) {
+      cards.push(
+        card(
+          "Long-lived access tokens",
+          "Check",
+          "neutral",
+          `<span class="big">${report.access_tokens}</span> <span class="muted">in use or forgotten</span>`,
+          "Anything holding one can read what its user can, from Node-RED to an AI tool. See Security in your profile."
+        )
+      );
+    }
+
     const devices = report.companion_devices;
     cards.push(
       card(
@@ -1024,7 +1064,7 @@ class PrivacyDataMapPanel extends HTMLElement {
 
     return `<section class="card">
       <h2>Exposures</h2>
-      <p class="muted small">Settings that send data out, even though they aren't integrations.</p>
+      <p class="muted small">Settings that send data out or let others in, even though they aren't integrations.</p>
       <div class="grid">${cards.join("")}</div>
     </section>`;
   }
@@ -1053,6 +1093,16 @@ function dnsOpen(dns) {
   const n = dns.rows.filter((r) => r.alert).length;
   return n ? ` (${n})` : "";
 }
+
+const KIND_LABELS = {
+  automation: "Automation",
+  script: "Script",
+  helper: "Helper",
+  dashboard: "Dashboard",
+  alert: "Alert",
+  intent: "Voice command",
+  agent: "AI instructions",
+};
 
 // How many automation alerts are waiting for the user, for the tab's label.
 function automationsOpen(a) {
@@ -1107,6 +1157,7 @@ function countExposures(report) {
     if (a.enabled && a.entity_ids.length && a.assistant !== "conversation") n += 1;
   }
   n += report.llm_agents.length;
+  n += (report.incoming || []).length;
   if (report.remote_access && report.remote_access.nabu_casa_remote_ui) n += 1;
   n += (report.backups || []).filter((b) => b.off_site).length;
   return n;
@@ -1158,6 +1209,10 @@ function buildMarkdown(report) {
       }`
     );
   }
+  for (const tool of report.incoming || []) {
+    lines.push(`- Outside AI tools can connect through ${tool.name}: ${tool.assist_only ? "only what is exposed to Assist" : "how much they see is unknown"}`);
+  }
+  if (report.access_tokens) lines.push(`- Long-lived access tokens: ${report.access_tokens}`);
   const r = report.remote_access || {};
   lines.push(`- Home Assistant Cloud remote UI: ${r.nabu_casa_remote_ui ? "on" : "off"}`);
   if (report.backups) {

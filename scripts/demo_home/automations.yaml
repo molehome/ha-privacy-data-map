@@ -1,0 +1,75 @@
+- id: door
+  alias: Who is at the door
+  triggers:
+  - trigger: state
+    entity_id: camera.demo_camera
+  actions:
+  - action: ai_task.generate_data
+    data:
+      entity_id: ai_task.claude
+      task_name: door
+      instructions: Who is there?
+      attachments:
+      - media_content_id: media-source://camera/camera.demo_camera
+        media_content_type: image/jpeg
+    response_variable: ai
+  - action: notify.send_message
+    target:
+      entity_id: notify.phone_ann
+    data:
+      message: '{{ ai.data }}'
+- id: empty
+  alias: House is empty
+  triggers:
+  - trigger: state
+    entity_id: zone.home
+    to: '0'
+  actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.phone_ann
+    data:
+      message: Nobody home
+- id: sync
+  alias: Nightly copy
+  triggers:
+  - trigger: time
+    at: 03:00:00
+  actions:
+  - action: shell_command.sync
+- id: light
+  alias: Evening lights
+  triggers:
+  - trigger: sun
+    event: sunset
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.bed_light
+  - action: notify.send_message
+    target:
+      entity_id: notify.phone_ann
+    data:
+      message: Door is {{ states('lock.front_door') }}
+- id: new
+  alias: Garden check
+  triggers: []
+  actions:
+  - action: ai_task.generate_data
+    data:
+      entity_id: ai_task.claude
+      task_name: g
+      instructions: Look
+      attachments:
+      - media_content_id: media-source://camera/camera.demo_camera
+        media_content_type: image/jpeg
+- id: devact
+  alias: Good morning
+  triggers:
+  - trigger: sun
+    event: sunrise
+  actions:
+  - device_id: PHONE_DEVICE
+    domain: mobile_app
+    type: notify
+    message: Good morning

@@ -1,4 +1,7 @@
-"""Work out what automations and scripts send, and to which integration.
+"""Work out what a home has been set up to send, and to which integration.
+
+Automations and scripts, template helpers with actions, dashboard buttons, alerts,
+voice commands (intent_script) and the instructions given to AI agents.
 
 Reads the configuration Home Assistant has loaded. Nothing is run, no template is
 rendered and no message text is kept: only which integration is on the receiving
@@ -43,12 +46,16 @@ _LOGGER = logging.getLogger(__name__)
 TEXT: Final = "text"
 AI_TEXT: Final = "ai_text"
 VEHICLE: Final = "vehicle"
+HELPER: Final = "helper"
+EVERYTHING: Final = "everything"
 
 # In display order. Kept apart from the record's categories: those describe what an
 # integration holds, these what one home sends.
 SENT_LABELS: Final[dict[str, str]] = {
     TEXT: "Message text",
     AI_TEXT: "AI-written text",
+    HELPER: "Text kept in a helper",
+    EVERYTHING: "Every entity's state",
     **CATEGORY_LABELS,
     IMAGES: "Images or video",
     VEHICLE: "Vehicles and number plates",
@@ -151,6 +158,8 @@ _NESTED: Final = (
     "actions",
 )
 
+# {% for state in states %}, with no domain named.
+_ALL_STATES = re.compile(r"\bin\s+states\b(?!\s*[.(\[])")
 _CHAIN = re.compile(r"[A-Za-z_]\w*(?:\.\w+)+")
 _NAME = re.compile(r"[A-Za-z_]\w*")
 _PICTURE = re.compile(
@@ -169,6 +178,8 @@ class Send:
     certain: set[str] = field(default_factory=set)
     likely: set[str] = field(default_factory=set)
     actions: set[str] = field(default_factory=set)
+    # Names of text helpers whose content goes with it. Shown, never compared.
+    helpers: set[str] = field(default_factory=set)
     # For the Companion app: which phones.
     entries: set[str] = field(default_factory=set)
     name: str = ""
@@ -178,7 +189,7 @@ class Send:
 
 @dataclass(slots=True)
 class Sender:
-    """An automation or script, and everything it sends out of the home."""
+    """One thing the user set up, and everything it sends out of the home."""
 
     key: str
     kind: str
@@ -199,7 +210,8 @@ def fingerprint(config: dict[str, Any]) -> str:
 
 
 def _is_template(value: str) -> bool:
-    return "{{" in value or "{%" in value
+    # The last is how some custom cards write one.
+    return "{{" in value or "{%" in value or "[[[" in value
 
 
 def _strings(node: Any) -> Iterator[str]:
@@ -297,7 +309,8 @@ class _Item:
             ):
                 found.add(LOCATION)
         # A camera that sets something off doesn't put its picture in the message.
-        return found - {IMAGES}
+        # Nor is what a helper holds sent because a condition looked at it.
+        return found - {IMAGES, HELPER}
 
     def read(self, text: str, seen: frozenset[str] = frozenset()) -> tuple[set, set]:
         """Categories in one string: certain, likely."""
@@ -306,6 +319,8 @@ class _Item:
         if not _is_template(text):
             return certain, likely
         certain |= self.scan.categories_in(text)
+        if _ALL_STATES.search(text):
+            certain.add(EVERYTHING)
         names = set(_NAME.findall(text))
         if names & self.answers:
             certain.add(AI_TEXT)
@@ -334,8 +349,14 @@ def _dicts(node: Any) -> Iterator[dict[str, Any]]:
 class Scan:
     """One pass over every automation and script."""
 
-    def __init__(self, hass: HomeAssistant) -> None:
+    def __init__(
+        self, hass: HomeAssistant, templates: dict[str, dict[str, Any]] | None = None
+    ) -> None:
         """Look things up once per pass."""
+        self._templates = templates or {}
+        self._derived: dict[str, set[str]] = {}
+        # Text helpers met while reading one step.
+        self._named: set[str] = set()
         self.hass = hass
         self.entities = er.async_get(hass)
         self.devices = dr.async_get(hass)
@@ -395,8 +416,32 @@ class Scan:
             and entry.unique_id.endswith("geocoded_location")
         ):
             return {LOCATION}
+        if domain == "input_text":
+            self._named.add(state.name if state else entity_id)
+            return {HELPER}
         category = categorise(EntityFacts(entity_id, device_class))
-        return {category} if category else set()
+        return ({category} if category else set()) | self._from_sources(
+            entity_id, entry
+        )
+
+    def _from_sources(self, entity_id: str, entry: er.RegistryEntry | None) -> set[str]:
+        """What a helper gives away because of what it is calculated from."""
+        source = self._templates.get(entity_id)
+        if source is None and entry is not None:
+            source = adapters.helper_sources(self.hass, entry.config_entry_id)
+        if source is None:
+            return set()
+        if entity_id not in self._derived:
+            self._derived[entity_id] = set()  # So that a circle of helpers ends.
+            found: set[str] = set()
+            for text in _strings(source):
+                found |= self.categories_in(text)
+            # A camera's state in a calculation isn't its picture.
+            self._derived[entity_id] = found - {IMAGES}
+        if HELPER in self._derived[entity_id]:
+            state = self.hass.states.get(entity_id)
+            self._named.add(state.name if state else entity_id)
+        return self._derived[entity_id]
 
     # --- Who receives it ---
 
@@ -528,21 +573,50 @@ class Scan:
         return (certain, likely) if certain else None
 
     def sends(self, configured: adapters.ConfiguredItem) -> dict[str, Send]:
-        """Everything one automation or script hands to an integration."""
+        """Everything one item hands to an integration."""
+        if configured.to:
+            return self._instructions(configured)
         item = _Item(self, configured)
+        outer = self._named
         found: dict[str, Send] = {}
         about = item.likely()
         for step in item.steps:
+            self._named = set()
             for to, entry_id, certain, likely, action in self._step(item, step):
                 send = found.setdefault(to, Send(to))
                 send.certain |= certain
                 send.likely |= likely | about
                 send.actions.add(action)
+                if HELPER in certain:
+                    send.helpers |= self._named
                 if entry_id:
                     send.entries.add(entry_id)
+        self._named = outer
         for send in found.values():
             send.likely -= send.certain
         return found
+
+    def _instructions(self, configured: adapters.ConfiguredItem) -> dict[str, Send]:
+        """What an AI agent is told with every question, beyond fixed words."""
+        item = _Item(self, configured)
+        self._named = set()
+        certain: set[str] = set()
+        likely: set[str] = set()
+        for text in _strings(configured.config):
+            more, maybe = item.read(text)
+            certain |= more
+            likely |= maybe
+        if not certain or configured.to is None:
+            return {}
+        return {
+            configured.to: Send(
+                configured.to,
+                {TEXT, *certain},
+                likely - certain,
+                {"prompt"},
+                helpers=set(self._named),
+            )
+        }
 
     def _step(  # noqa: PLR0911, PLR0912
         self, item: _Item, step: dict[str, Any]
@@ -689,6 +763,7 @@ class Scan:
                         set(s.certain),
                         set(s.likely),
                         set(s.actions),
+                        set(s.helpers),
                         set(s.entries),
                     )
                     for to, s in (
@@ -706,12 +781,14 @@ class Scan:
 
 async def async_scan_automations(
     hass: HomeAssistant, report: Report
-) -> list[Sender] | None:
-    """Every automation and script, with only the sends that leave the home."""
+) -> tuple[list[Sender], set[str]] | None:
+    """Everything the user set up, with only the sends that leave the home."""
     items = adapters.automations_and_scripts(hass)
     if items is None:
         return None
-    senders = Scan(hass).run(items)
+    templates = adapters.template_entities(hass)
+    others, read = await adapters.other_senders(hass, templates)
+    senders = Scan(hass, templates).run([*items, *others])
     records = {r.domain: r for r in report.integrations}
     wanted = {to for s in senders for to in s.sends if to != UNKNOWN}
     integrations = await async_get_integrations(hass, wanted) if wanted else {}
@@ -746,7 +823,7 @@ async def async_scan_automations(
             kept[to] = send
         sender.stays = bool(sender.sends) and not kept
         sender.sends = kept
-    return senders
+    return senders, read | {"automation", "script"}
 
 
 def sort_sent(categories: set[str]) -> list[str]:

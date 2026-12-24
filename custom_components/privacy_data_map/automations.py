@@ -1,7 +1,7 @@
-"""Keep a baseline of what automations and scripts send, and tell of additions.
+"""Keep a baseline of what a home is set up to send, and tell of additions.
 
-The baseline is taken on the first scan and shown on the Automations page. After that,
-one alert when an automation or script is added or edited so that it sends something
+The baseline is taken on the first scan and shown on the What you send page. After that,
+one alert when an automation, script or anything else we read is added or edited so that it sends something
 new, or sends it somewhere new. An edit that changes neither says nothing.
 
 Stored in this Home Assistant only: each one's id, name, recipients, kinds of data,
@@ -48,6 +48,20 @@ REMOVED = "removed"
 RECOGNISED = "recognised"
 
 
+# How each kind is named where the item's own name must not be.
+_SOMETHING = {
+    "automation": "An automation",
+    "script": "A script",
+    "helper": "A helper",
+    "dashboard": "A dashboard button",
+    "alert": "An alert",
+    "intent": "A voice command",
+    "agent": "An AI agent",
+}
+# Kinds covered by the first version. Others get their own silent baseline.
+_FIRST_KINDS = ["automation", "script"]
+
+
 class Change(TypedDict):
     """One recipient in a log entry."""
 
@@ -90,6 +104,8 @@ class Stored(TypedDict):
     first: str | None
     known: dict[str, Known]
     log: list[LogEntry]
+    # Kinds that have had their baseline taken.
+    kinds: list[str]
 
 
 def _joined(categories: list[str]) -> str:
@@ -106,7 +122,7 @@ class AutomationWatch:
         self._store: Store[Stored] = Store(
             hass, STORAGE_VERSION, AUTOMATIONS_STORAGE_KEY, private=True
         )
-        self._data: Stored = {"first": None, "known": {}, "log": []}
+        self._data: Stored = {"first": None, "known": {}, "log": [], "kinds": []}
         self._senders: list[Sender] | None = None
 
     async def async_load(self) -> None:
@@ -116,6 +132,7 @@ class AutomationWatch:
                 "first": stored.get("first"),
                 "known": dict(stored.get("known", {})),
                 "log": list(stored.get("log", [])),
+                "kinds": list(stored.get("kinds", _FIRST_KINDS)),
             }
 
     async def async_remove(self) -> None:
@@ -129,13 +146,14 @@ class AutomationWatch:
 
     async def async_update(self, report: Report) -> None:
         """Scan, compare with what is known, and tell of anything new."""
-        senders = await async_scan_automations(self.hass, report)
-        if senders is None:
+        result = await async_scan_automations(self.hass, report)
+        if result is None:
             return
+        senders, read = result
         self._senders = senders
-        first = self._data["first"] is None
+        had = set(self._data["kinds"])
         now = dt_util.utcnow().isoformat()
-        if first:
+        if self._data["first"] is None:
             self._data["first"] = now
         self._carry_over_renamed(senders)
 
@@ -143,10 +161,11 @@ class AutomationWatch:
         for sender in senders:
             if sender.fingerprint is None:
                 continue  # Unreadable now; keep what is known.
-            if entry := self._compare(sender, now, first):
+            if entry := self._compare(sender, now, sender.kind not in had):
                 told.append(entry)
         self._forget_removed(senders, now)
 
+        self._data["kinds"] = sorted(had | read)
         self._data["log"] = self._data["log"][-MAX_LOG:]
         await self._store.async_save(self._data)
         self._update_issue()
@@ -331,6 +350,7 @@ class AutomationWatch:
                             "likely": sort_sent(send.likely),
                             "sure": send.sure,
                             "actions": sorted(send.actions),
+                            "helpers": sorted(send.helpers),
                         }
                         for send in sorted(
                             sender.sends.values(), key=lambda s: s.name.lower()
@@ -363,5 +383,5 @@ def _describe(change: Change) -> str:
 
 
 def _without_name(entry: LogEntry) -> list[str]:
-    who = "A script" if entry["kind"] == "script" else "An automation"
+    who = _SOMETHING.get(entry["kind"], "Something")
     return [f"{who} now sends {_describe(change)}" for change in entry["changes"]]

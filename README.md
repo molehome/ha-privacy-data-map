@@ -2,7 +2,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** the latest release is v0.1.0; DNS lookups and the [Automations page](#what-your-automations-send) are on trial in beta versions. It has been submitted to the Marketplace (HACS) default list. Until it's accepted, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** the latest release is v0.1.0; DNS lookups and the [What you send](#what-you-send) page are on trial in beta versions. It has been submitted to the Marketplace (HACS) default list. Until it's accepted, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
 > **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. Normal versions have one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on. Beta versions add two more, also off by default: reading [your own DNS server](#dns-lookups-beta-off-by-default) on your local network, and [sharing with the project](#sharing-with-the-project-beta-off-by-default).
 
@@ -34,7 +34,7 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 
 | Feature | Details |
 | --- | --- |
-| Privacy panel (admins only) | Record of processing, Exposures, [Automations](#what-your-automations-send), a breakdown by data category, and **Download report** (Markdown, counts only) |
+| Privacy panel (admins only) | Record of processing, Exposures, [What you send](#what-you-send), a breakdown by data category, and **Download report** (Markdown, counts only) |
 | Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants`. Beta versions add `..._items_to_review` |
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description`. Beta versions add an Activity entity and a blueprint for easy [automations](#alerts-and-automations) |
 | Action | `privacy_data_map.rescan`, for administrators and automations (in v0.1.0, any signed-in user can run it) |
@@ -55,7 +55,7 @@ The Activity entity, the "Items to review" sensor and the blueprint need beta 0.
 | Event type | When |
 | --- | --- |
 | `new_data_flow` | A new cloud integration, voice assistant, AI agent, remote access or backup location |
-| `automation_sends` | An automation or script was added or edited, and now sends something new, or sends it somewhere new. Never names the automation. Needs beta 0.2.0b13 |
+| `automation_sends` | An automation, script or anything else you set up was added or edited, and now sends something new, or sends it somewhere new. Never names it. Needs beta 0.2.0b13 |
 | `new_lookup` | An integration looked up somewhere new, or nothing explains the address. Not during the 14 days of learning |
 | `local_looked_up_vendor` | An integration that says it is local looked up an internet address |
 
@@ -98,24 +98,36 @@ Turning polling off doesn't turn off DNS lookups or live medal updates. Those ar
 | View | What you get |
 | --- | --- |
 | Record of processing | One row per integration: cloud, local or internal, the kinds of personal data involved, the company responsible, where it says data is kept, the entry's review medal (select it to review the entry on privacydatamap.org), and a link to the policy |
-| Automations (beta) | What your own automations and scripts send, and to which integration |
-| Exposures | Settings that send data out: entities exposed to voice assistants and LLM agents, remote access, backups, Companion app sensors, recorder retention |
+| What you send (beta) | What your own automations, scripts, helpers, dashboards, voice commands and AI instructions send, and to which integration |
+| Exposures | Settings that send data out: entities exposed to voice assistants and LLM agents, outside AI tools that can connect in and long-lived access tokens (beta), remote access, backups, Companion app sensors, recorder retention |
 | Change alerts | A repair issue and an event when something new starts sending data out |
 | Report | A dated, plain-language export you can keep |
 
-## What your automations send
+## What you send
 
-*Needs beta 0.2.0b13 or later.* The Record of processing describes integrations. The **Automations** page shows what *you* have set up to send: a doorbell picture to an AI service, a message to a phone, an announcement to a speaker's cloud.
+*Needs beta 0.2.0b14 or later. 0.2.0b13 had it for automations and scripts only.* The Record of processing describes integrations. **What you send** shows what *you* have set up to send: a doorbell picture to an AI service, a message to a phone, an announcement to a speaker's cloud.
+
+It reads:
+
+| Set up by you | For example |
+| --- | --- |
+| Automations and scripts | From the editor, YAML, packages or blueprints |
+| Template helpers | A template button, switch or lock that runs actions |
+| Dashboards | A button that sends a message when you tap it, on built-in and most custom cards |
+| Alerts and voice commands | `alert` and `intent_script` in YAML |
+| AI agents' instructions | A prompt that includes who is at home |
+
+Data is followed through helpers. A message with a template sensor made from a person's location counts as location. Text you keep in a text helper is named ("From Household cars"), because we can't tell what's in it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-automations-dark.webp">
-  <img alt="The Automations page of a demo home: each automation or script, what it sends, such as message text and images, which integration receives it, and whether it was in place at the start." src="site/src/img/panel-automations-light.webp">
+  <img alt="The What you send page of a demo home: each automation, script, helper, dashboard, alert, voice command or AI instruction, what it sends, such as message text and images, which integration receives it, and whether it was in place at the start." src="site/src/img/panel-automations-light.webp">
 </picture>
 
 | When | What happens |
 | --- | --- |
-| Install, or updating to 0.2.0b13 | Everything that already sends data out is listed as the baseline. No alerts |
-| An automation or script is added | One alert, if it sends data out |
+| Install, or updating to a version that reads more | Everything that already sends data out is listed as the baseline. No alerts |
+| Something is added | One alert, if it sends data out |
 | One is edited | One alert, if it now sends a new kind of data or sends to somewhere new. Rewording a message says nothing |
 | Added or edited while turned off | The alert waits until it is turned on |
 | One is removed | It is noted in the list, without an alert |
@@ -247,13 +259,13 @@ The code is in [`sharing.py`](custom_components/privacy_data_map/sharing.py) and
 
 - **No network calls unless you ask.** No telemetry and no update checks unless you turn them on. The knowledge base and medal snapshot ship inside each release. In normal versions the single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Beta versions add two more on the same terms: your own DNS server on your local network, and [sharing with the project](#sharing-with-the-project-beta-off-by-default). Links in the panel only open in your browser when you click them.
 - **Read-only.** It never changes your configuration or blocks traffic.
-- **Stores labels and counts, never your data.** No entity states, locations, messages or history are copied. Beta versions also store the names of automations and scripts that send data out, on your Home Assistant only. With DNS lookups on (beta), it also stores the hostnames Home Assistant looked up.
+- **Stores labels and counts, never your data.** No entity states, locations, messages or history are copied. Beta versions also store the names of the automations, scripts and other things you set up that send data out, on your Home Assistant only. With DNS lookups on (beta), it also stores the hostnames Home Assistant looked up.
 - **Facts, not verdicts.** No privacy score.
 - **Not legal advice.**
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline` (and, in beta versions, `.storage/privacy_data_map.dns` while [DNS lookups](#dns-lookups-beta-off-by-default) are on `.storage/privacy_data_map.sharing` for the log of anything you share, and `.storage/privacy_data_map.automations` for the baseline and changes on the Automations page), in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. The automations file holds each automation's or script's id and a fingerprint of its configuration and, for those that send data out, its name, recipients, kinds of data and dates. No states, locations, messages or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes them all. It sends nothing anywhere, unless you turn on live medal updates or sharing (see above); live medals are kept in memory only.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline` (and, in beta versions, `.storage/privacy_data_map.dns` while [DNS lookups](#dns-lookups-beta-off-by-default) are on `.storage/privacy_data_map.sharing` for the log of anything you share, and `.storage/privacy_data_map.automations` for the baseline and changes on the What you send page), in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. The automations file holds the id of each automation, script or other item it reads and a fingerprint of its configuration and, for those that send data out, its name, recipients, kinds of data and dates. No states, locations, messages or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes them all. It sends nothing anywhere, unless you turn on live medal updates or sharing (see above); live medals are kept in memory only.
 
 ## How it works
 
@@ -261,7 +273,9 @@ Privacy Data Map writes one file, `.storage/privacy_data_map.baseline` (and, in 
 | --- | --- |
 | Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local, `calculated` = internal). Built-in hardware integrations (Green, Yellow, Connect ZBT) count as local. A knowledge-base entry can correct the manifest from your settings, for example Overkiz on the cloud API, or a phone that gets notifications through a push service. Custom integrations that declare nothing show as **Unknown** |
 | Data categories | Entity domain and device class: location (`person`, `device_tracker`), images (`camera`), audio (`assist_satellite`), occupancy (`climate`, motion/door/window sensors), energy, security (`lock`, alarm), media, health (weight and health-named sensors) |
-| Automations and scripts | The configuration Home Assistant has loaded, from the editor, YAML, packages or blueprints: actions that carry text, pictures or states, and the integration behind each recipient |
+| Integrations set up in YAML | Their names in `configuration.yaml`, read once after each start (beta). Nothing else in the file is kept |
+| What you send | The configuration Home Assistant has loaded for automations, scripts, template helpers, dashboards, alerts, voice commands and AI agents: actions that carry text, pictures or states, and the integration behind each recipient |
+| Outside AI tools | Integrations that serve the Model Context Protocol (MCP), and the number of long-lived access tokens, never whose they are or what they are called |
 | Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud |
 | LLM agents | Config entries that provide `conversation` or `ai_task` entities, and whether they may control the home (the Assist API) |
 | Remote access, backups, Companion apps, recorder | Home Assistant Cloud preferences, backup settings, `mobile_app` registrations, recorder retention |

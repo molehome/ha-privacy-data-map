@@ -2,7 +2,7 @@ blueprint:
   name: Privacy alert
   description: >-
     Sends a notification when Privacy Data Map notices something new. Notifications
-    name the integration, never the address it looked up or the automation: open the Privacy panel for
+    name the integration, never the address it looked up or what sent it: open the Privacy panel for
     that.
   domain: automation
   author: molehome
@@ -32,7 +32,7 @@ blueprint:
           options:
             - label: New data leaving home
               value: new_data_flow
-            - label: An automation or script sends something new
+            - label: Something you set up sends something new
               value: automation_sends
             - label: New DNS lookup
               value: new_lookup
@@ -61,7 +61,7 @@ actions:
   - variables:
       titles:
         new_data_flow: New data leaving your home
-        automation_sends: An automation sends something new
+        automation_sends: Something you set up sends something new
         new_lookup: Home Assistant looked up somewhere new
         local_looked_up_vendor: A local integration looked up its vendor
   - action: notify.send_message

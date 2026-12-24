@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b13 is the latest beta. New here? Read
+Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b14 is the latest beta. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State

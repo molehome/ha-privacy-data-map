@@ -33,7 +33,7 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 
 1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, which links to the entry's review page, and a link to the policy.
 2. **Exposures view** (below).
-3. **Automations page** (beta): what this home's automations and scripts send, to which integration, with a baseline and a log of changes. [Below](#automations-and-scripts).
+3. **What you send** (beta): what this home's automations, scripts, helpers, dashboards, alerts, voice commands and AI instructions send, to which integration, with a baseline and a log of changes. [Below](#what-you-send).
 4. **Report**: dated export of the record and exposures.
 5. **Change alerts**: a repair issue and an event when a new cloud integration, voice assistant, LLM agent, remote access or off-site backup location adds a flow.
 
@@ -97,17 +97,21 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **Privacy policy guide:** `/policy-guide/` explains how to write a privacy policy for an integration, with a template (`site/src/policy-guide.html`). Advice, not legal advice.
 - **Requests:** `/request/` lets anyone ask for an integration (Turnstile, no email, no free text). Only domains in `site/data/integrations.json` (built-in device and service integrations, plus custom integrations with 25+ analytics installs; `scripts/build_integration_list.py`) are accepted. D1 `requests` keeps a count per domain; `request_log` keeps a keyed network-block fingerprint for 30 days so each network counts once. `kb-requests.yml` (hourly) opens one `kb-request` issue per requested domain, keeps its count current and closes it when the entry is published.
 
-## Automations and scripts
+## What you send
 
 `automation_scan.py` reads them; `automations.py` keeps the baseline and alerts.
 
 - **Two questions, two pages.** The record describes an integration and can be reviewed by anyone. This page describes one home and can't. An integration that is handed content (AI, notifications, speech) says "Depends on what you send it" in the record. That is decided by the entities or notify actions it provides, never by its name.
+- **What is read.** Each kind becomes the same thing, a list of actions, so one scanner reads them all: automations and scripts; template helpers (`helper`); taps on any dashboard card (`dashboard`); `alert`; `intent_script` (`intent`); and the instructions in AI agents' settings (`agent`), listed only when they hold more than fixed words. The names in brackets are the stored kinds.
+- **A kind we start reading later gets its own silent baseline** (`kinds` in the stored file). Otherwise an update would alert everyone about things that were always there.
+- **Followed through helpers.** A template or calculated helper counts as what it is made from, through any number of steps. A text helper is named, never interpreted.
 - **What counts as sending:** actions that carry content: `notify`, `ai_task`, `conversation`, `tts`, `todo`, `calendar`, `assist_satellite`, and an integration's own actions when they hold text, a picture or a state. Commands to devices don't.
 - **Recipient:** entity, device, area, floor, label, group, notify action or agent, resolved to the integration behind it. Whether it leaves the home comes from the record, so the knowledge base's corrections apply. The Companion app is decided phone by phone.
 - **Unknown is never "none".** Shell and REST commands, Python scripts, and recipients in templates are listed as "Can't tell".
 - **Certain or likely.** Certain: carried by the action (text, attachment, entities in its templates, through variables and scripts). Likely: what triggers and conditions give away. Only certain kinds are compared for alerts.
 - **No meaning is read into words**, so it works in every language. The exception is `plate` and similar as names in a template, which only ever count as likely.
 - **Alerts:** baseline on the first scan; then one alert when an *edited* or new item sends something new. If the configuration is unchanged but the result differs (our update, or an integration set up later), it is logged as "Newly recognised" without an alert.
+- **Not read:** Node-RED, AppDaemon and other tools outside Home Assistant. Only watching actions as they happen would catch them, and that is a different promise.
 - **Never shared.** Kept beside the report, not in it, because the report feeds the download, diagnostics and sensors. Tests check that no module with a connection, nor diagnostics, can reach it.
 
 ## Architecture
@@ -117,8 +121,10 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Manifests via `homeassistant.loader.async_get_integration()`: `iot_class`, `integration_type`, custom or core.
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
+- Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run; only running ones that connect to something are listed.
+- Ways in: integrations that serve MCP to outside AI tools, and a count of long-lived access tokens.
 - UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).
-- Runs at startup and on registry change events; stores categories and counts, the names of automations and scripts that send data out (beta), plus hostnames while DNS lookups are on (beta).
+- Runs at startup and on registry change events; stores categories and counts, the names of what the user set up that sends data out (beta), plus hostnames while DNS lookups are on (beta).
 
 ## Design principles
 
