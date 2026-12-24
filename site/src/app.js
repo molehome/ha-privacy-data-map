@@ -69,6 +69,13 @@
       a.addEventListener("auxclick", mark);
     });
 
+    // Say how much room is left, but only once it is getting short.
+    const left = form.querySelector("[data-left]");
+    form.comment.addEventListener("input", () => {
+      const room = form.comment.maxLength - form.comment.value.length;
+      left.textContent = room <= 500 ? `${room} characters left` : "";
+    });
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const answers = {};

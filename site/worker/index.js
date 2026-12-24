@@ -15,6 +15,7 @@ const MAX_EMAILS_PER_DAY = 150; // site-wide, below Cloudflare's 200/day allowan
 const MIN_REVIEW_MS = 60 * 1000;
 const GOLD_MIN_NETWORKS = 3;
 const MAX_BODY = 32 * 1024;
+const MAX_COMMENT = 5000; // Also in site/build.py.
 const MAX_PER_IP_PER_HOUR = 10;
 const MAX_EMAILS_PER_NET_PER_DAY = 20; // so one network can't use up the site-wide allowance
 const MAX_DISPUTES_PER_DAY = 5; // per reviewer or network; the rest are held for a person
@@ -221,7 +222,7 @@ async function submitReview(request, env, ctx) {
   const keys = Object.keys(answers);
   if (keys.length !== entry.statements.length || !entry.statements.every((id) => ANSWERS.has(answers[id])))
     return json(400, { error: "Answer every statement before sending." });
-  const comment = typeof body.comment === "string" ? body.comment.slice(0, 1000) : "";
+  const comment = typeof body.comment === "string" ? body.comment.slice(0, MAX_COMMENT) : "";
   // Effort signals, reported by the page. They only decide whether a review is held for a person to look at.
   const elapsed = Number(body.elapsed_ms);
   const opened = Number(body.opened);

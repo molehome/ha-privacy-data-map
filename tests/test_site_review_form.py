@@ -62,3 +62,14 @@ def test_every_entry() -> None:
                 silent += quiet
                 assert values(block) == ["yes", "no"] + ([] if quiet else ["missing"])
     assert silent > 100
+
+
+def test_comment_limit_matches_the_worker() -> None:
+    """The page must not accept more than the Worker keeps: it would be cut silently."""
+    root = Path(__file__).parents[1] / "site"
+    page = re.search(r"^MAX_COMMENT = (\d+)$", (root / "build.py").read_text(), re.M)
+    worker = re.search(
+        r"^const MAX_COMMENT = (\d+);", (root / "worker/index.js").read_text(), re.M
+    )
+    assert page and worker
+    assert page[1] == worker[1]

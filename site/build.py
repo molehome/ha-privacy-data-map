@@ -669,6 +669,10 @@ def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
     )
 
 
+# The Worker holds the same limit (site/worker/index.js); a test compares them.
+MAX_COMMENT = 5000
+
+
 def review_options(s: dict) -> str:
     """The answers offered for one statement. Anything but "yes" disputes the entry."""
     if s.get("silent"):
@@ -728,7 +732,9 @@ def review_page(x: dict, v: dict | None = None) -> str:
     {"".join(items) if items else "<p>This entry has no statements to check yet.</p>"}
     <fieldset class="check">
       <legend><span class="what">Anything else</span>Optional: what's wrong or missing?</legend>
-      <textarea name="comment" rows="3" maxlength="1000" aria-label="Comment"></textarea>
+      <p class="fine" id="comment-help">Write as much as you need. If something is wrong, tell us what the source says and where to find it.</p>
+      <textarea name="comment" rows="8" maxlength="{MAX_COMMENT}" aria-label="Comment" aria-describedby="comment-help comment-left"></textarea>
+      <p class="fine" id="comment-left" aria-live="polite" data-left></p>
     </fieldset>
     <fieldset class="confirm">
       <legend>Confirm it's you</legend>
