@@ -3,7 +3,7 @@ domain: mbapi2020
 name: Mercedes-Benz (mbapi2020)
 vendor: Mercedes-Benz
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,16 +24,19 @@ stated_data:
     inbox, settings and connected vehicles.
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Mercedes-Benz Group companies; service providers, including cloud and advertising companies; authorised
+    dealers; companies offering related products such as finance and insurance; authorities where the law
+    requires; and a buyer of the business.'
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be transferred to countries outside the EEA, in particular the United States and India.'
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 transfers:
   statement: Information may be transferred outside the European Economic Area, in particular to the USA and India.
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 training:
-  statement: Not stated in the policy.
+  statement: 'Personal data, generally anonymised or pseudonymised, may be processed with AI to improve its products
+    and processes. It doesn''t say whether your data trains AI models.'
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 retention:
 - data: IP address and internet provider name stored for security

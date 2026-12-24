@@ -3,7 +3,7 @@ domain: ecobee
 name: ecobee
 vendor: ecobee (Generac)
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,9 @@ stated_data:
   statement: Sensor readings and usage history; location with consent for location-enabled services.
   source: https://www.ecobee.com/legal/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Subsidiaries and affiliates; contractors, service providers and technicians; energy programme
+    administrators for eco+; analytics and marketing providers; competition sponsors; authorities where the
+    law requires; and a buyer of the business.'
   source: https://www.ecobee.com/legal/
 regions:
   statement: Services may be run from the United States, Canada or other jurisdictions.

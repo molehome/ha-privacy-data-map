@@ -3,7 +3,7 @@ domain: pushover
 name: Pushover
 vendor: Pushover
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,9 @@ stated_data:
     such as manufacturer and model.
   source: https://pushover.net/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers named in the policy, including Apple and Google for notification delivery,
+    Cloudflare, Vultr for servers, and PayPal and Stripe for payments; and authorities where the law
+    requires. Says it uses no third-party tracking or advertising services.'
   source: https://pushover.net/privacy
 regions:
   statement: Pushover is based in the United States and processes data on servers in the United States.

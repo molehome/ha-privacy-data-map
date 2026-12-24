@@ -3,10 +3,13 @@ domain: roborock
 name: Roborock
 vendor: Roborock
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
+- title: Roborock privacy policy
+  url: https://global.roborock.com/pages/privacy-policy
+  version: Not dated
 - title: Roborock privacy page
   url: https://global.roborock.com/pages/privacy-new
   version: Last updated August 2026
@@ -22,14 +25,16 @@ stated_data:
     online models sent to the cloud for intent and deleted after processing.
   source: https://global.roborock.com/pages/privacy-new
 recipients:
-  statement: Not stated in the policy.
-  source: https://global.roborock.com/pages/privacy-new
+  statement: 'Roborock affiliates, including those that make, sell or repair its products; service providers for its
+    website, login and payments; authorities where the law requires; and a buyer of the business.'
+  source: https://global.roborock.com/pages/privacy-policy
 regions:
-  statement: Stored in data centres based on the registered region (Asia, Europe, North America).
-  source: https://global.roborock.com/pages/privacy-new
+  statement: 'Data centres in China, Germany and the United States, based on the region you register in.'
+  source: https://global.roborock.com/pages/privacy-policy
 transfers:
-  statement: Not stated in the policy.
-  source: https://global.roborock.com/pages/privacy-new
+  statement: 'Some group companies and third parties outside your country have limited remote access to data stored
+    in China, Germany and the United States.'
+  source: https://global.roborock.com/pages/privacy-policy
 retention:
 - data: Voice audio (online models)
   period: Deleted immediately after processing

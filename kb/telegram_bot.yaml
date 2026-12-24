@@ -3,7 +3,7 @@ domain: telegram_bot
 name: Telegram bot
 vendor: Telegram
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,9 @@ stated_data:
     also get the public account data (name, username, profile picture) of people who use them.
   source: https://telegram.org/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Other Telegram users; group companies in the British Virgin Islands and Dubai; Google or Microsoft, if
+    you use translation; and authorities, who may get a suspect''s IP address and phone number under a valid
+    order.'
   source: https://telegram.org/privacy
 regions:
   statement: For accounts created in the UK or EEA, data is stored in rented data-centre space in the Netherlands.

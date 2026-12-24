@@ -3,7 +3,7 @@ domain: flightradar24
 name: Flightradar24 (custom)
 vendor: Flightradar24
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,7 +29,7 @@ regions:
   statement: Not stated in the policy.
   source: https://www.flightradar24.com/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Some service providers are in the United States; transfers to them use Standard Contractual Clauses.'
   source: https://www.flightradar24.com/privacy-policy
 training:
   statement: Not stated in the policy.

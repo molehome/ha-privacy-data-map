@@ -3,7 +3,7 @@ domain: hon
 name: hOn
 vendor: Haier Europe (Candy, Hoover, Haier)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,10 +30,12 @@ recipients:
     Kingdom), and other Haier Europe group companies.
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'Haier Europe also uses suppliers in the United States, Canada, Serbia, Albania and the United Kingdom,
+    partly because of where servers are located.'
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'To suppliers in the United States, Canada, Serbia, Albania and the United Kingdom, relying on adequacy
+    decisions where they exist, including the EU-U.S. Data Privacy Framework.'
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 training:
   statement: Not stated in the policy.

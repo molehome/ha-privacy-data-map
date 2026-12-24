@@ -3,7 +3,7 @@ domain: daikin_onecta
 name: Daikin Onecta
 vendor: Daikin Europe
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -37,7 +37,8 @@ transfers:
     the EEA use the safeguards in the policy.
   source: https://www.daikin.eu/en_us/data-protection-policy.html
 training:
-  statement: Not stated in the policy.
+  statement: 'Uses personal data to develop analytical, risk, marketing and other models, including with AI tools,
+    and may use AI to analyse product and usage data and for customer support.'
   source: https://www.daikin.eu/en_us/data-protection-policy.html
 retention:
 - data: Personal data

@@ -3,7 +3,7 @@ domain: fusion_solar
 name: FusionSolar
 vendor: Huawei FusionSolar
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,10 +30,11 @@ regions:
   statement: Personal data is stored in the EEA.
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Stored in the EEA and not transferred outside it.'
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 training:
-  statement: Not stated in the policy.
+  statement: 'Your questions to its Smart PV Assistant and the AI''s answers are anonymised and used to improve the
+    service. It doesn''t say whether your data trains AI models.'
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 retention:
 - data: Historical device data and hourly reports

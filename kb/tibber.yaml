@@ -3,7 +3,7 @@ domain: tibber
 name: Tibber
 vendor: Tibber
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,7 +25,8 @@ stated_data:
     when installing them; the API lets you or a third party you choose read your account data.
   source: https://www.tibber.com/en/terms/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Other Tibber companies; communication tool suppliers; partners and apps you connect; and authorities
+    where the law requires.'
   source: https://www.tibber.com/en/terms/privacy-policy
 regions:
   statement: Tibber aims to process data in the EU/EEA; its central IT system uses only cloud services in the EU/EEA,

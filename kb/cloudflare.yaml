@@ -3,7 +3,7 @@ domain: cloudflare
 name: Cloudflare (DNS updater)
 vendor: Cloudflare
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,7 +27,7 @@ recipients:
     crawlers index the internet.
   source: https://www.cloudflare.com/privacypolicy/
 regions:
-  statement: Not stated in the policy.
+  statement: 'Mainly the United States and the European Economic Area.'
   source: https://www.cloudflare.com/privacypolicy/
 transfers:
   statement: For transfers from the EEA, Switzerland and the UK to the US, Cloudflare relies on its EU-US Data Privacy

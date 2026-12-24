@@ -3,7 +3,7 @@ domain: growatt_server
 name: Growatt
 vendor: Growatt
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,10 +28,12 @@ recipients:
     when needed.
   source: https://en.growatt.com/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be processed in your country, or in other countries where Growatt, its affiliates, service
+    providers or partners operate.'
   source: https://en.growatt.com/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Data from the EU may go to countries without an EU adequacy finding, using safeguards such as Standard
+    Contractual Clauses.'
   source: https://en.growatt.com/privacy-policy
 training:
   statement: Not stated in the policy.

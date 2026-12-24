@@ -3,7 +3,7 @@ domain: sense
 name: Sense
 vendor: Sense
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,11 +28,13 @@ recipients:
   statement: Service providers for research, customer support and their services, and others where the law requires.
   source: https://sense.com/privacy/
 regions:
-  statement: Not stated in the policy.
+  statement: 'Sense''s servers are in the United States; data may also be processed in the UK, the EU, Australia and
+    other countries.'
   source: https://sense.com/privacy/
 transfers:
-  statement: Not stated in the policy.
+  statement: 'To the United States and other countries outside the EEA and UK, using Standard Contractual Clauses.'
   source: https://sense.com/privacy/
 training:
-  statement: Not stated in the policy.
+  statement: 'Uses AI to build a virtual model of your home from your electricity use. It doesn''t say whether your
+    data trains AI models.'
   source: https://sense.com/privacy/

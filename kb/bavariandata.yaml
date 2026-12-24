@@ -3,7 +3,7 @@ domain: bavariandata
 name: BavarianData (custom BMW CarData integration)
 vendor: BMW
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:

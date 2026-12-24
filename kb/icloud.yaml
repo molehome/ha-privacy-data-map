@@ -3,7 +3,7 @@ domain: icloud
 name: Apple iCloud
 vendor: Apple
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,9 @@ stated_data:
   statement: Apple's privacy policy covers how Apple collects, uses and shares personal data.
   source: https://www.apple.com/legal/privacy/en-ww/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Apple affiliates; service providers; partners, developers and publishers; others at your direction; and
+    authorities where the law or public interest requires. Says it doesn''t share personal data with others
+    for their own marketing.'
   source: https://www.apple.com/legal/privacy/en-ww/
 regions:
   statement: Personal data collected worldwide is generally stored by Apple Inc. in the United States.

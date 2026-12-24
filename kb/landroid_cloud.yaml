@@ -3,7 +3,7 @@ domain: landroid_cloud
 name: Landroid Cloud
 vendor: Worx (Positec)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,7 +25,8 @@ stated_data:
     of your garden and surroundings.
   source: https://id.worx.com/documents/en/privacy-notice
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Customer and after-sales service companies; software and product developers; website, app and server
+    operators; and delivery companies.'
   source: https://id.worx.com/documents/en/privacy-notice
 regions:
   statement: Images go first to Positec's servers in Europe (AWS) and are then uploaded to Positec's own servers
@@ -36,7 +37,8 @@ transfers:
     and US affiliates.
   source: https://id.worx.com/documents/en/privacy-notice
 training:
-  statement: Not stated in the policy.
+  statement: 'Photos from mowers with cameras may be used for AI learning after faces, number plates and house
+    numbers are blurred; you can opt out in the app.'
   source: https://id.worx.com/documents/en/privacy-notice
 retention:
 - data: Collected information

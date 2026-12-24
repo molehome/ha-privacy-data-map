@@ -3,7 +3,7 @@ domain: google_assistant_sdk
 name: Google Assistant SDK
 vendor: Google
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,9 @@ stated_data:
     an activation command.
   source: https://policies.google.com/privacy?hl=en-GB
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates and service providers acting for Google; your organisation''s administrator, for managed
+    accounts; others with your consent; and authorities or others for legal reasons. Some partners may
+    collect browser or device information for advertising.'
   source: https://policies.google.com/privacy?hl=en-GB
 regions:
   statement: Google maintains servers around the world; your information may be processed outside the country where

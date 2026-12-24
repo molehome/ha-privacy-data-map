@@ -3,7 +3,7 @@ domain: edge_tts
 name: Edge TTS (custom)
 vendor: Microsoft
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
     data such as device and usage data.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Microsoft affiliates and subsidiaries; vendors working for it; advertising partners, including Yahoo
+    and Facebook, for the ads it shows; others with your consent; and law enforcement where required.'
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 regions:
-  statement: Not stated in the policy.
+  statement: 'Your region, the United States and any other country where Microsoft or its affiliates, subsidiaries or
+    service providers operate facilities.'
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 transfers:
   statement: Microsoft transfers personal data to countries that may not offer the same protection, and complies

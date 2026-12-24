@@ -3,7 +3,7 @@ domain: tomorrowio
 name: Tomorrow.io
 vendor: Tomorrow.io
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,8 @@ stated_data:
   statement: Device information that may include geolocation, IP address and unique identifiers.
   source: https://www.tomorrow.io/legal/app-privacy-policy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Subsidiaries and affiliates; service providers including Google Cloud, Amazon Web Services, HubSpot and
+    Drift; auditors and advisers; authorities where needed; and a buyer of or investor in the company.'
   source: https://www.tomorrow.io/legal/app-privacy-policy/
 regions:
   statement: Not stated in the policy.

@@ -3,7 +3,7 @@ domain: tailscale
 name: Tailscale
 vendor: Tailscale
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,7 +30,7 @@ regions:
     and the United Kingdom, and possibly other jurisdictions.
   source: https://tailscale.com/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'From the EU, EEA, UK and Switzerland to the United States under standard contractual clauses.'
   source: https://tailscale.com/privacy-policy
 training:
   statement: Not stated in the policy.

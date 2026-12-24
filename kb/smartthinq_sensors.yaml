@@ -3,7 +3,7 @@ domain: smartthinq_sensors
 name: SmartThinQ LGE Sensors (custom)
 vendor: LG Electronics
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -36,7 +36,8 @@ transfers:
     others.
   source: https://www.lg.com/uk/privacy/
 training:
-  statement: Not stated, beyond a separate notice for AI-powered cooking features.
+  statement: 'Uses AI and machine learning to analyse data such as device usage, voice commands and surroundings to
+    improve its products and personalise them. It doesn''t say whether your data trains AI models.'
   source: https://www.lg.com/uk/privacy/
 notes:
 - This custom integration uses your LG ThinQ account to read and control LG appliances.

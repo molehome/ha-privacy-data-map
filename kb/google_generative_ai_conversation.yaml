@@ -3,7 +3,7 @@ domain: google_generative_ai_conversation
 name: Google Gemini
 vendor: Google
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,7 +22,8 @@ recipients:
   statement: Not stated in the policy.
   source: https://ai.google.dev/gemini-api/terms
 regions:
-  statement: Not stated in the policy.
+  statement: 'For paid services, safety logs may be stored temporarily or cached in any country where Google or its
+    agents have facilities.'
   source: https://ai.google.dev/gemini-api/terms
 transfers:
   statement: Not stated in the policy.

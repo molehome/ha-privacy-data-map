@@ -3,7 +3,7 @@ domain: ge_home
 name: GE Home (SmartHQ)
 vendor: GE Appliances (Haier)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,10 +26,12 @@ stated_data:
     used, and its installation date, plus location and communication information.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers for delivery, repairs, payments, surveys and marketing analysis; other companies that
+    may send you marketing; platforms you connect, such as Instacart; authorities where the law requires;
+    and a buyer of the business.'
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'Any country where it has facilities or uses service providers, including the United States.'
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 transfers:
   statement: Access to consumers' personal data from countries of concern defined by the U.S. Department of Justice,

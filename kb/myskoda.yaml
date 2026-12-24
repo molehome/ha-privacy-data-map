@@ -3,7 +3,7 @@ domain: myskoda
 name: MySkoda
 vendor: Škoda
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,11 @@ stated_data:
     as VIN and licence plate, and location data from GPS and other technologies.
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Volkswagen Group companies such as CARIAD; dealers and importers; service providers including Cerence,
+    Bosch and MongoDB; third-party services you use with it; and authorities where the law requires.'
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 regions:
-  statement: Not stated in the policy.
+  statement: 'Some data goes to companies with servers in the United States; no other storage location is stated.'
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 transfers:
   statement: Third-party services may move data to countries outside the EU and EEA; US companies certified under

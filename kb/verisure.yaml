@@ -3,7 +3,7 @@ domain: verisure
 name: Verisure
 vendor: Verisure
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,7 +26,8 @@ stated_data:
     access data.
   source: https://www.verisure.co.uk/privacy-notice
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Verisure Group companies; service providers, including Experian for postcode-level analysis; and law
+    enforcement, courts and government bodies where required.'
   source: https://www.verisure.co.uk/privacy-notice
 regions:
   statement: Not stated in the policy.
@@ -35,5 +36,6 @@ transfers:
   statement: Verisure may transfer personal data to other Verisure Group companies under an intra-group agreement.
   source: https://www.verisure.co.uk/privacy-notice
 training:
-  statement: Not stated in the policy.
+  statement: 'AI turns recorded customer calls into transcripts, which are anonymised and analysed to improve its
+    services and support. It doesn''t say whether your data trains AI models.'
   source: https://www.verisure.co.uk/privacy-notice

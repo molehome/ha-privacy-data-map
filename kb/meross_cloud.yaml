@@ -3,7 +3,7 @@ domain: meross_cloud
 name: Meross Cloud (custom)
 vendor: Meross
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,10 +25,12 @@ stated_data:
     Meross collects data from your apps and devices.
   source: https://www.meross.com/en-gc/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Companies and people working for Meross, including message delivery providers; affiliated businesses
+    that sell or provide services through it; authorities where the law requires; and advertisers and
+    partners, who get aggregate information that doesn''t identify you.'
   source: https://www.meross.com/en-gc/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be processed and stored outside your country.'
   source: https://www.meross.com/en-gc/privacy-policy
 transfers:
   statement: For the EEA, Meross says it meets legal requirements for adequate safeguards on transfers to other

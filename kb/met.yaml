@@ -3,7 +3,7 @@ domain: met
 name: Meteorologisk institutt (Met.no)
 vendor: Norwegian Meteorological Institute
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,8 +27,9 @@ stated_data:
     along with coordinates used in requests.
   source: https://docs.api.met.no/doc/TermsOfService
 recipients:
-  statement: Not stated in the policy.
-  source: https://docs.api.met.no/doc/TermsOfService
+  statement: 'Network logs, which can include IP addresses, are shared in anonymised form with certain Norwegian
+    authorities to prevent attacks.'
+  source: https://www.met.no/en/About-us/privacy
 regions:
   statement: api.met.no access logs are stored in MET's own data centre in Oslo, Norway.
   source: https://api.met.no/doc/TermsOfService

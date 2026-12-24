@@ -3,7 +3,7 @@ domain: openai_conversation
 name: OpenAI
 vendor: OpenAI
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,7 +22,8 @@ recipients:
   statement: Not stated in the policy.
   source: https://developers.openai.com/api/docs/guides/your-data
 regions:
-  statement: Not stated in the policy.
+  statement: 'Not stated on the page, which points to a separate guide to regional storage options for eligible
+    customers.'
   source: https://developers.openai.com/api/docs/guides/your-data
 transfers:
   statement: Not stated in the policy.

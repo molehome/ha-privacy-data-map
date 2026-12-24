@@ -3,7 +3,7 @@ domain: tado
 name: tado°
 vendor: tado
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,7 +29,7 @@ recipients:
     section says tado uses ISO 27001-certified Amazon Web Services data centres.
   source: https://tado.com/all-en/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be stored in countries outside the EU; no countries are named.'
   source: https://tado.com/all-en/privacy-policy
 transfers:
   statement: May be transferred to and stored in countries outside the EU.

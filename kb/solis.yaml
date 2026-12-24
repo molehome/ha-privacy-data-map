@@ -3,7 +3,7 @@ domain: solis
 name: Solis (SolisCloud)
 vendor: Solis (Ginlong)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,7 +25,9 @@ stated_data:
     information, access times and IP address.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers, such as push and map services; the installer who looks after your system;
+    authorities where the law requires; others with your consent; and a buyer of the business. Says it
+    doesn''t share data for marketing.'
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 regions:
   statement: Not stated in the policy.
@@ -34,7 +36,7 @@ transfers:
   statement: Data processed outside the EU/EEA is covered by the policy's section on third-country transfers.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 training:
-  statement: Not stated in the policy.
+  statement: 'Says voice recordings for its AI assistant are used only to turn speech into text.'
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 retention:
 - data: Log files

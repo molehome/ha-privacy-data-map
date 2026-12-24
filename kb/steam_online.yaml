@@ -3,7 +3,7 @@ domain: steam_online
 name: Steam
 vendor: Valve
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,9 @@ stated_data:
     fraud and cheating.
   source: https://store.steampowered.com/privacy_agreement/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Valve subsidiaries; customer support, content delivery and game server providers; other players and
+    partners, who can see some account details; and a buyer of the business. Says it doesn''t sell personal
+    data.'
   source: https://store.steampowered.com/privacy_agreement/
 regions:
   statement: Not stated in the policy.

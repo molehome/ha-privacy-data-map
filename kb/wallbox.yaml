@@ -3,7 +3,7 @@ domain: wallbox
 name: Wallbox
 vendor: Wallbox
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
   statement: Personal information Wallbox collects, stores, uses and shares, as described in the policy.
   source: https://wallbox.com/en_uk/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Wallbox group companies; face, fingerprint and voice recognition suppliers for devices that use them;
+    payment, delivery, marketing and IT providers; credit reference agencies for unpaid bills; insurers,
+    banks and auditors; and authorities.'
   source: https://wallbox.com/en_uk/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Says it won''t transfer data outside the EEA unless agreed with you first.'
   source: https://wallbox.com/en_uk/privacy-policy
 transfers:
   statement: Unless agreed with you beforehand, Wallbox says it will not transfer your personal information outside

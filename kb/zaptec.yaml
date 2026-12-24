@@ -3,7 +3,7 @@ domain: zaptec
 name: Zaptec
 vendor: Zaptec
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,7 +30,7 @@ recipients:
     arrangements with appropriate safeguards.
   source: https://www.zaptec.com/policies/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Some service providers and partners are outside the EEA, the UK or Switzerland, or process data there.'
   source: https://www.zaptec.com/policies/privacy-policy
 transfers:
   statement: Some service providers and partners are outside the EEA, UK or Switzerland, or process data from there.

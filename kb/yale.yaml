@@ -3,7 +3,7 @@ domain: yale
 name: Yale
 vendor: Yale (ASSA ABLOY)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,10 +25,12 @@ stated_data:
   statement: Device ID, IP address and activity logging for the smart products and app.
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 recipients:
-  statement: Not stated in the policy.
+  statement: 'ASSA ABLOY group companies; service providers including Amazon Web Services; monitoring partners, if
+    you subscribe; analytics and market research companies; guests you invite; and a buyer of the business.
+    Says it doesn''t sell or rent personal data.'
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 regions:
-  statement: Not stated in the policy.
+  statement: 'Amazon Web Services may store data for Yale; some recipients are outside the UK, EU and EEA.'
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 transfers:
   statement: Some recipients are outside the UK/EU/EEA; Yale uses standard contractual clauses for those transfers.

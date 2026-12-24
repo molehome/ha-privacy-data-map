@@ -3,7 +3,7 @@ domain: home_connect
 name: Home Connect
 vendor: Home Connect (BSH)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,10 +25,13 @@ stated_data:
     such as energy consumption; usage by other people you let use your appliances is stored too.
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Hosting, programming, AI and hotline service providers; companies affiliated with the operator; third-
+    party services where needed for a contract or with your consent; and authorities where the law
+    requires.'
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 regions:
-  statement: Not stated in the policy.
+  statement: 'App usage data collected with your permission is stored on servers in the EU; nothing is said about
+    other data.'
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 transfers:
   statement: Content such as recipes you create may be transferred to other BSH companies, including internationally,

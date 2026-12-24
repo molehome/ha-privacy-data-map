@@ -3,7 +3,7 @@ domain: tankerkoenig
 name: Tankerkönig
 vendor: Tankerkönig
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,7 +30,7 @@ regions:
   statement: Hosted by Hetzner Online GmbH in Germany.
   source: https://www.tankerkoenig.de/datenschutz
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Says data is not transferred outside the EU and EEA.'
   source: https://www.tankerkoenig.de/datenschutz
 training:
   statement: Not stated in the policy.

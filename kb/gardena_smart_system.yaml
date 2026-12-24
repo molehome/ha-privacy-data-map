@@ -3,7 +3,7 @@ domain: gardena_smart_system
 name: Gardena Smart System
 vendor: GARDENA (Husqvarna Group)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,7 +27,7 @@ recipients:
   statement: Mapbox, Inc. displays map data for LONA Intelligence and stores your IP address for 30 days.
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 regions:
-  statement: Not stated in the policy.
+  statement: 'Service providers may be in the United States or other countries outside the EU.'
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 transfers:
   statement: Transfers to the USA rely on standard contractual clauses.

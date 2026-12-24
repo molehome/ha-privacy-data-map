@@ -3,7 +3,7 @@ domain: teamtracker
 name: Team Tracker (custom)
 vendor: ESPN (The Walt Disney Company)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,10 +22,11 @@ stated_data:
   statement: Information provided or collected on Disney's sites and applications where this policy is posted.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Disney group companies; service providers; advertising partners; financial institutions for co-branded
+    cards; National Geographic Partners; and companies you ask it to share with.'
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 regions:
-  statement: Not stated in the policy.
+  statement: 'Locations around the world; no countries are named.'
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 transfers:
   statement: Information may be transferred to and processed in locations around the world, with reasonable steps

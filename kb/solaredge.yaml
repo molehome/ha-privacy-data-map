@@ -3,7 +3,7 @@ domain: solaredge
 name: SolarEdge
 vendor: SolarEdge
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,8 @@ stated_data:
     users of its websites and apps.
   source: https://www.solaredge.com/en/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates; service providers; energy providers, installers and energy partners; developers; social
+    networks and advertisers; professional advisers; authorities; and a buyer of the business.'
   source: https://www.solaredge.com/en/privacy-policy
 regions:
   statement: Stored and processed wherever SolarEdge has facilities or service providers, mainly in the EU or Israel.
@@ -34,7 +35,8 @@ transfers:
     States.
   source: https://www.solaredge.com/en/privacy-policy
 training:
-  statement: Not stated in the policy.
+  statement: 'Processes what you type to its AI features to generate answers and insights, and uses AI to improve its
+    site and app. It doesn''t say whether your data trains AI models.'
   source: https://www.solaredge.com/en/privacy-policy
 retention:
 - data: Personal data

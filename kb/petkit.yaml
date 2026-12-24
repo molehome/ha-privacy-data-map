@@ -3,7 +3,7 @@ domain: petkit
 name: PETKIT (custom)
 vendor: PETKIT
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,11 @@ stated_data:
     PETKIT.
   source: https://www.petkit.com/pages/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers; authorities or others where the law requires or to protect its rights; and a buyer
+    of the business.'
   source: https://www.petkit.com/pages/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be kept on, or accessed from, servers in the United States.'
   source: https://www.petkit.com/pages/privacy-policy
 transfers:
   statement: Data may be kept or accessed on servers in the United States, which the EU and UK have not deemed adequate.

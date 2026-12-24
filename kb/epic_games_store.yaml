@@ -3,7 +3,7 @@ domain: epic_games_store
 name: Epic Games Store
 vendor: Epic Games
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,16 +23,19 @@ stated_data:
     receives, which carry your IP address.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Subsidiaries and affiliates; service providers for hosting, email, payments, anti-cheat, marketing and
+    AI features; publishers of games you buy or play; and a buyer of the business.'
   source: https://legal.epicgames.com/epicgames/privacy-policy
 regions:
   statement: Epic is based in the United States but operates globally.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'May be processed and stored outside your country, using safeguards such as Standard Contractual Clauses
+    and adequacy decisions.'
   source: https://legal.epicgames.com/epicgames/privacy-policy
 training:
-  statement: Not stated in the policy.
+  statement: 'Trains machine learning to detect harmful or fraudulent content and conduct, and to improve its
+    recommendations.'
   source: https://legal.epicgames.com/epicgames/privacy-policy
 notes:
 - The integration reads Epic's public list of free and discounted games; it doesn't sign in to an Epic account.

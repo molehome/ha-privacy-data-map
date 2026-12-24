@@ -3,7 +3,7 @@ domain: tuya
 name: Tuya / Smart Life
 vendor: Tuya
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,7 +27,9 @@ stated_data:
   statement: Device ID, IP address, wireless connection information, smart-device data, usage and log data.
   source: https://protect.console.tuya.com/auth/policies/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Cloud, support and other service providers; the brands and business partners that supply your devices;
+    Tuya subsidiaries and affiliates; others with your consent or for legal reasons; and a buyer of the
+    business.'
   source: https://protect.console.tuya.com/auth/policies/privacy
 regions:
   statement: Seven data centres, including Central Europe (AWS Frankfurt) and Western Europe (Eemshaven, optional;

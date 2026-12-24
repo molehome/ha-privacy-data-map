@@ -3,7 +3,7 @@ domain: github
 name: GitHub
 vendor: GitHub (Microsoft)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,8 @@ stated_data:
     repository activity with your access token.
   source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers for hosting, support, analytics, marketing and advertising; partners and resellers;
+    law enforcement and other authorities; and parties to a sale or merger.'
   source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 regions:
   statement: Stored and processed in your local region, the United States, and other countries where GitHub, its
@@ -34,7 +35,8 @@ transfers:
     relies on the European Commission's standard contractual clauses.
   source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 training:
-  statement: Not stated in the policy.
+  statement: 'Uses personal data to develop and improve its products, including AI and machine learning technologies
+    and training models.'
   source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 retention:
 - data: Personal data

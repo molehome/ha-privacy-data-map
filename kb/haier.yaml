@@ -3,7 +3,7 @@ domain: haier
 name: Haier (海尔智家)
 vendor: Haier Smart Home (China)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,14 +24,16 @@ stated_data:
     as device MAC address, device ID, signal strength (RSSI) and Wi-Fi details.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Haier affiliates; suppliers acting for Haier; advertising and analytics partners; technical, telecoms,
+    support, legal and financial service providers; sellers you buy from; and authorities where the law
+    requires.'
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 regions:
   statement: Personal information collected and generated in the People's Republic of China is stored in China and
     not transferred abroad.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Says data is stored and processed only in mainland China and does not leave it.'
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 training:
   statement: Not stated in the policy.

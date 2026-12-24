@@ -3,7 +3,7 @@ domain: discord
 name: Discord
 vendor: Discord
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,17 +22,19 @@ stated_data:
   statement: Content you add to the services, such as messages and voice messages, and information collected automatically.
   source: https://discord.com/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Vendors, including those that host its systems; related companies; other platforms you use it with; law
+    enforcement and child safety organisations where needed; and a buyer of the business.'
   source: https://discord.com/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Servers in the United States, and possibly in other countries.'
   source: https://discord.com/privacy
 transfers:
   statement: Outside the EEA, Discord uses standard contractual clauses with UK addendums, and adequacy decisions
     where they exist.
   source: https://discord.com/privacy
 training:
-  statement: Not stated in the policy.
+  statement: 'Uses information to develop machine learning models that make Discord safer and better to use; settings
+    let you limit some of this.'
   source: https://discord.com/privacy
 notes:
 - The integration sends notifications from Home Assistant to the Discord channels or users you choose.

@@ -3,7 +3,7 @@ domain: open_router
 name: OpenRouter
 vendor: OpenRouter
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -33,7 +33,8 @@ transfers:
   statement: Data may be transferred to the US or other countries outside the EEA.
   source: https://openrouter.ai/privacy
 training:
-  statement: Not stated in the policy.
+  statement: 'Says it doesn''t control how the AI models you choose use your inputs, including for training; you can
+    pick a provider that commits not to.'
   source: https://openrouter.ai/privacy
 retention:
 - data: Image, audio and video sent for inference

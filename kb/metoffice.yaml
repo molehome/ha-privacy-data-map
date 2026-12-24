@@ -3,7 +3,7 @@ domain: metoffice
 name: Met Office
 vendor: Met Office
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,7 @@ stated_data:
   statement: Personal information the Met Office collects through its services, as described in its privacy policy.
   source: https://www.metoffice.gov.uk/policies/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Outside companies that process data for the Met Office, only on its instructions.'
   source: https://www.metoffice.gov.uk/policies/privacy
 regions:
   statement: Not stated in the policy.

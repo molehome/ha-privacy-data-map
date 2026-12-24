@@ -44,8 +44,8 @@ transfers:
     is certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
   source: https://www.alarm.com/legal/privacy
 training:
-  statement: Not stated for camera video or audio. Face measurements may be used to develop and improve services, and customer
-    service calls may be analysed with artificial intelligence.
+  statement: 'Customer service calls and online chats may be recorded and analysed with AI. It doesn''t say whether
+    your data trains AI models.'
   source: https://www.alarm.com/legal/privacy
 retention:
 - data: Personal information

@@ -3,7 +3,7 @@ domain: fordpass
 name: FordPass
 vendor: Ford
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,10 +25,11 @@ stated_data:
     and battery levels and door locks.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Ford dealers and affiliates; service providers such as hosting companies; professional advisers;
+    police, if you report a theft with Ford Secure; and authorities or others where legally needed.'
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'On your phone, and on servers run by Ford and its service providers; no countries are named.'
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 transfers:
   statement: Data may be transferred within the EEA and to countries outside it, including the UK, USA, India and

@@ -3,7 +3,7 @@ domain: ezviz
 name: EZVIZ
 vendor: EZVIZ
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -32,7 +32,7 @@ regions:
   statement: Stored on EZVIZ's servers, which run on third-party servers; locations are not given.
   source: https://www.ezviz.com/uk/legal/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Servers run by its storage providers may be outside the UK but within the EEA.'
   source: https://www.ezviz.com/uk/legal/privacy-policy
 training:
   statement: Not stated in the policy.

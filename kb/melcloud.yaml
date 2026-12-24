@@ -3,7 +3,7 @@ domain: melcloud
 name: MELCloud
 vendor: Mitsubishi Electric
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,7 +26,8 @@ stated_data:
     IP address and browser details.
   source: https://europe.mitsubishielectric.com/en/privacy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers, contractors, agents and professional advisers; and other Mitsubishi Electric group
+    companies.'
   source: https://europe.mitsubishielectric.com/en/privacy/
 regions:
   statement: Stored on Mitsubishi Electric's own servers or on secure servers run by vetted third-party service

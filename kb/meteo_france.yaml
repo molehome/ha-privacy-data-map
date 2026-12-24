@@ -3,7 +3,7 @@ domain: meteo_france
 name: Météo-France
 vendor: Météo-France
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
     in the policy.
   source: https://meteofrance.com/politique-de-confidentialite
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Hosting companies and other subcontractors working for Météo-France; and advertising agencies that sell
+    space on its forecast websites.'
   source: https://meteofrance.com/politique-de-confidentialite
 regions:
-  statement: Not stated in the policy.
+  statement: 'Some overseas websites are hosted in Canada, the United States or Australia; nothing is said about
+    where the main site is hosted.'
   source: https://meteofrance.com/politique-de-confidentialite
 transfers:
   statement: 'Only for monetising its digital services with targeted advertising, which needs your consent: transfers

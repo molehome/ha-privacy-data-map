@@ -2,7 +2,7 @@
 domain: speedtestdotnet
 name: Speedtest.net
 vendor: Ookla
-status: draft
+status: incomplete
 last_checked: '2026-12-21'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -39,3 +39,5 @@ retention:
 - data: Personal information
   period: As long as necessary for the purposes, per a retention table in the policy
   source: https://www.speedtest.net/about/privacy
+gaps:
+- Speedtest's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed.

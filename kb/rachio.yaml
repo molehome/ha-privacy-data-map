@@ -3,7 +3,7 @@ domain: rachio
 name: Rachio
 vendor: Rain Bird (Rachio)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,10 +26,11 @@ recipients:
   statement: Third parties that support or provide the services on Rain Bird's behalf, or help analyse their use.
   source: https://www.rainbird.com/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: 'With service providers in the United States and worldwide.'
   source: https://www.rainbird.com/privacy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'To countries with adequate protection, or using safeguards such as Standard Contractual Clauses,
+    adjusted for the UK and Switzerland.'
   source: https://www.rainbird.com/privacy
 training:
   statement: Not stated in the policy.

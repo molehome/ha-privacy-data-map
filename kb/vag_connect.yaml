@@ -3,7 +3,7 @@ domain: vag_connect
 name: VAG Connect
 vendor: Volkswagen Group
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,14 +28,16 @@ stated_data:
     location features such as finding your vehicle, if you allow it.
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers including CARIAD, Volkswagen Group Charging and Microsoft; and others only where
+    needed to provide the service.'
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 regions:
   statement: Data CARIAD SE processes to provide the app is stored in a cloud run by Microsoft Ireland Operations
     Limited.
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Service providers in the United States may be able to read some data; transfers use EU Standard
+    Contractual Clauses.'
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 training:
   statement: Not stated in the policy.

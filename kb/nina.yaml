@@ -3,7 +3,7 @@ domain: nina
 name: NINA
 vendor: Federal Office of Civil Protection and Disaster Assistance (BBK)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,7 +29,8 @@ regions:
   statement: Hosted by the federal IT service centre ITZBund.
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Says the BSI, which protects the government network, does not send its log data outside the EU and EEA;
+    nothing is said about other data.'
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 training:
   statement: Not stated in the policy.

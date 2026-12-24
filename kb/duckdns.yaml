@@ -3,7 +3,7 @@ domain: duckdns
 name: Duck DNS
 vendor: Duck DNS
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,7 @@ stated_data:
     your domains point to.
   source: https://www.duckdns.org/faqs.jsp
 recipients:
-  statement: Not stated in the policy.
+  statement: 'The FAQ says the service is hosted on Amazon Web Services; no other recipients are named.'
   source: https://www.duckdns.org/faqs.jsp
 regions:
   statement: The service is hosted on AWS.

@@ -3,7 +3,7 @@ domain: panasonic_cc
 name: Panasonic Comfort Cloud
 vendor: Panasonic
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,17 +24,21 @@ stated_data:
   statement: Profile and usage data such as when and for how long you use the app or services, and login data.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers for IT, customer management and analytics; voice assistant providers, if you use
+    voice control; competition sponsors; others with your consent; and Panasonic group companies or others
+    in a sale or merger.'
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be processed at its headquarters in Japan and by affiliates in other countries, including the
+    United Kingdom.'
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 transfers:
   statement: Transfers outside the EEA go only to countries with an adequacy decision or under appropriate safeguards;
     similar rules apply to Serbia, Switzerland, Turkey and the UK.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 training:
-  statement: Not stated in the policy.
+  statement: 'Lists machine learning only for automating business tasks such as invoicing. It doesn''t say whether
+    your data trains AI models.'
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 retention:
 - data: Personal data

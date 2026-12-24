@@ -3,7 +3,7 @@ domain: garmin_connect
 name: Garmin Connect
 vendor: Garmin
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,13 +25,15 @@ stated_data:
     location, menstrual cycle information and hydration.
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Garmin group companies; apps and services you connect; emergency responders and your contacts, if you
+    use its rescue features; authorities where the law requires; and a buyer of the business.'
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 regions:
   statement: Account data is stored on servers in the U.S., U.K. and/or Australia (mainland China has its own arrangement).
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Account data is stored in the United States, the United Kingdom or Australia. Transfers between Garmin
+    companies use model contractual clauses and the Data Privacy Frameworks.'
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 training:
   statement: Not stated in the policy.

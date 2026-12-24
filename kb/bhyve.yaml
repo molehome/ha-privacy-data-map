@@ -3,7 +3,7 @@ domain: bhyve
 name: Orbit B-hyve (custom)
 vendor: Orbit
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,14 +23,16 @@ stated_data:
   statement: Information collected through Orbit's website, apps and products.
   source: https://www.orbitonline.com/policies/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers; and advertisers, search providers and ad networks. Aggregated, anonymous information
+    may go to other companies.'
   source: https://www.orbitonline.com/policies/privacy-policy
 regions:
   statement: Orbit is headquartered in the US, and the personal information it collects is retained and stored in
     Canada and the United States.
   source: https://www.orbitonline.com/policies/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Transferred to and stored in the United States and other countries; giving your information counts as
+    agreement.'
   source: https://www.orbitonline.com/policies/privacy-policy
 training:
   statement: Not stated in the policy.

@@ -3,7 +3,7 @@ domain: navimow
 name: Navimow
 vendor: Segway Navimow
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
     code) from your phone if you enable it; the robots use location for anti-theft, virtual boundaries and navigation.
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliated companies; service providers for hosting, storage, security, support and analysis;
+    professional advisers; law enforcement and data protection authorities; and a buyer of the business.'
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Servers in China, the United States, Singapore and Germany. Data from the EEA, Switzerland and the UK
+    is stored in Germany.'
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 transfers:
   statement: Transfers outside your jurisdiction, to affiliates or service providers, follow applicable laws.

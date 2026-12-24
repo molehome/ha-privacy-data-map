@@ -3,7 +3,7 @@ domain: dnsip
 name: DNS IP
 vendor: Cisco OpenDNS (default resolver)
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:

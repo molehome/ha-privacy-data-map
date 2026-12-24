@@ -3,7 +3,7 @@ domain: todoist
 name: Todoist
 vendor: Doist
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -32,5 +32,6 @@ transfers:
   statement: Information from the EEA and UK is processed in the US.
   source: https://www.todoist.com/privacy
 training:
-  statement: Not stated in the policy.
+  statement: 'Says information collected from you is not used to develop, improve or train AI or machine learning
+    models.'
   source: https://www.todoist.com/privacy

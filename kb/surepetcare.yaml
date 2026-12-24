@@ -3,7 +3,7 @@ domain: surepetcare
 name: Sure Petcare
 vendor: Sure Petcare (SureFlap)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
     technical data such as IP address and login information.
   source: https://www.surepetcare.com/en-gb/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates; business partners, suppliers and subcontractors for orders, payment, marketing, advertising
+    and hosting; law enforcement, courts and regulators; and others where needed to protect rights or
+    safety.'
   source: https://www.surepetcare.com/en-gb/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be stored and processed outside your country; no countries are named.'
   source: https://www.surepetcare.com/en-gb/privacy
 transfers:
   statement: Transfers use Standard Contractual Clauses, a copy of which is available on request.

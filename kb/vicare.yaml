@@ -3,7 +3,7 @@ domain: vicare
 name: Viessmann ViCare
 vendor: Viessmann
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -32,7 +32,8 @@ regions:
   statement: Heating data is transferred to Viessmann servers in the European Union and stored there.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'To countries including the United States, based on adequacy decisions or suitable guarantees; app
+    analytics and crash reports go to Google under EU Standard Contractual Clauses.'
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 training:
   statement: Not stated in the policy.

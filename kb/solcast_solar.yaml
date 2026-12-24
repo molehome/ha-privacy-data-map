@@ -3,7 +3,7 @@ domain: solcast_solar
 name: Solcast PV Forecast (custom)
 vendor: Solcast
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,7 @@ stated_data:
   statement: Account information and information collected when you use Solcast's services, including the API.
   source: https://solcast.com/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates; Google, through its Maps services; and a buyer of the business.'
   source: https://solcast.com/privacy-policy
 regions:
   statement: Solcast's servers are in Australia; data from users elsewhere is transferred there.

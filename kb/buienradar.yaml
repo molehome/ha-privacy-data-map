@@ -2,7 +2,7 @@
 domain: buienradar
 name: Buienradar
 vendor: Buienradar (DPG Media)
-status: draft
+status: incomplete
 last_checked: '2026-12-21'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -44,3 +44,5 @@ notes:
 - The policy is in Dutch.
 - The integration requests forecasts for your home's coordinates from Buienradar's data feed; the website's pay-or-consent
   screen doesn't apply to it.
+gaps:
+- DPG Media's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed.

@@ -3,7 +3,7 @@ domain: blink
 name: Blink
 vendor: Blink (Amazon)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:

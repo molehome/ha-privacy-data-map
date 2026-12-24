@@ -3,7 +3,7 @@ domain: schlage
 name: Schlage
 vendor: Schlage (Allegion)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,10 +25,12 @@ stated_data:
     devices and connected devices, unless a separate statement covers them.
   source: https://www.schlage.com/en/home/privacy-policy.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Allegion affiliates; service providers; wholesalers, distributors and promotional partners, who may use
+    data for their own marketing; and others for legal reasons or in a sale. Says it does not sell personal
+    information.'
   source: https://www.schlage.com/en/home/privacy-policy.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be stored in the United States and other countries where Allegion does business.'
   source: https://www.schlage.com/en/home/privacy-policy.html
 transfers:
   statement: Information may be used, processed and stored outside the country where it was collected, such as in

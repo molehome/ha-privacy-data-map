@@ -3,7 +3,7 @@ domain: octopus_energy
 name: Octopus Energy (custom integration)
 vendor: Octopus Energy
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,7 +29,7 @@ recipients:
     operators. Data processors for customer data are not named.
   source: https://octopus.energy/privacy/
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be stored outside your home country; no countries are named.'
   source: https://octopus.energy/privacy/
 transfers:
   statement: May store personal information outside the home country, relying on adequacy decisions or specific

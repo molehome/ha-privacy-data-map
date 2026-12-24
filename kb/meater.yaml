@@ -3,7 +3,7 @@ domain: meater
 name: Meater
 vendor: Apption Labs
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,10 +23,11 @@ stated_data:
     how you use the websites and apps.
   source: https://meater.com/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Subsidiaries and affiliates; service providers; business and marketing partners; and others where the
+    law requires. Some advertising sharing counts as a sale under US state laws.'
   source: https://meater.com/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'The United Kingdom, or wherever its affiliates, partners and service providers are.'
   source: https://meater.com/privacy-policy
 transfers:
   statement: Apption Labs is headquartered in the UK; data may be transferred to the UK or to affiliates, partners

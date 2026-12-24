@@ -3,7 +3,7 @@ domain: tile
 name: Tile
 vendor: Life360 (Tile)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,14 +24,17 @@ stated_data:
     information from apps and devices, including Tile trackers.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Other members of your Life360 circle; Life360 companies; service providers; advertising and business
+    partners, unless you opt out; and law enforcement or others for legal reasons. Aggregated data may be
+    sold on, for example to insurers.'
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 regions:
   statement: Information may be transferred, processed and stored anywhere in the world, including the United States,
     the United Kingdom and the European Union.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'May be stored anywhere in the world; for the EEA, UK and Switzerland it relies on the Data Privacy
+    Frameworks.'
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 training:
   statement: Not stated in the policy.

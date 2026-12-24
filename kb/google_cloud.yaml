@@ -3,7 +3,7 @@ domain: google_cloud
 name: Google Cloud
 vendor: Google
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
     and billing.'
   source: https://cloud.google.com/terms/cloud-privacy-notice
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers acting for Google; third-party services you choose through Google Cloud; your
+    administrator and authorised resellers; others with your consent; and others for legal reasons. Says it
+    doesn''t sell Service Data.'
   source: https://cloud.google.com/terms/cloud-privacy-notice
 regions:
-  statement: Not stated in the policy.
+  statement: 'Data centres around the world; Service Data may be processed outside your country.'
   source: https://cloud.google.com/terms/cloud-privacy-notice
 transfers:
   statement: Transfers rely on adequacy decisions or standard contractual clauses, depending on the jurisdiction.

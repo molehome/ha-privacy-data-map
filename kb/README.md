@@ -7,6 +7,9 @@ One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), record
 - **Every statement has a source**: an https link to the vendor's own published policy or documentation. The only exception is a "Sent by the integration" line, which cites the Home Assistant integration docs.
 - **Paraphrase closely, no opinions, no ratings.**
 - **Unknown beats a guess.** If the policy is silent, write `Not stated in the policy.` That is itself useful: it shows the gap.
+- **"Not stated" has to be earned.** Use it only after reading the whole page, collapsed sections included, and searching
+  it for sharing, storage, transfer and AI wording. A long page can be cut off before the policy text starts. If it can't
+  be read in full, set `status: incomplete` and say why in `gaps`.
 - **Status:** `draft` (written, not yet checked by a person) or `incomplete` (the policy could not be read in full; see `gaps`). `reviewed` with `reviewed_by` still exists in the schema, but trust now comes from review medals (below).
 - Entries checked more than 12 months ago show "Check overdue".
 

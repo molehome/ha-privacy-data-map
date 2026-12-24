@@ -3,7 +3,7 @@ domain: meteoalarm
 name: MeteoAlarm
 vendor: MeteoAlarm (EUMETNET)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,10 +23,11 @@ stated_data:
   statement: Personal data from EUMETNET's website, contact form and direct email.
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 recipients:
-  statement: Not stated in the policy.
+  statement: 'EUMETNET staff; representatives of its member weather services; and its web development and hosting
+    companies, Celad and NFRANCE. Says personal data is never sold.'
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 regions:
-  statement: Not stated in the policy.
+  statement: 'The website is hosted on servers in France; emails are kept in EUMETNET''s own email system.'
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 transfers:
   statement: Some EUMETNET members are outside the EEA, so personal data may be shared with their authorised representatives

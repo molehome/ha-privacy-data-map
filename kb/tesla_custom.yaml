@@ -3,7 +3,7 @@ domain: tesla_custom
 name: Tesla Custom Integration
 vendor: Tesla
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,13 +25,16 @@ stated_data:
     experience.
   source: https://www.tesla.com/en_ie/legal/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates and subsidiaries; service providers and payment processors; companies you authorise,
+    including energy companies, installers, repair centres and app developers; and law enforcement and
+    government.'
   source: https://www.tesla.com/en_ie/legal/privacy
 regions:
   statement: Not stated in the policy.
   source: https://www.tesla.com/en_ie/legal/privacy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'To the United States and other countries; for data from the EEA, UK and Switzerland, under Standard
+    Contractual Clauses.'
   source: https://www.tesla.com/en_ie/legal/privacy
 retention:
 - data: General

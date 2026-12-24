@@ -3,7 +3,7 @@ domain: emporia_vue
 name: Emporia Vue
 vendor: Emporia
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,10 +25,11 @@ stated_data:
     from the products you install.
   source: https://emporiaenergy.com/privacy-policy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Third-party integrations; service providers; affiliates, investors and parent companies; a buyer of the
+    business; and authorities where the law allows.'
   source: https://emporiaenergy.com/privacy-policy/
 regions:
-  statement: Not stated in the policy.
+  statement: 'The United States, or other places where Emporia or its sub-processors handle data.'
   source: https://emporiaenergy.com/privacy-policy/
 transfers:
   statement: Data is processed in the United States and in countries where Emporia's subprocessors are; transfers

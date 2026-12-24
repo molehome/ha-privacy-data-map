@@ -3,7 +3,7 @@ domain: stellantis_vehicles
 name: Stellantis Vehicles
 vendor: Stellantis (Peugeot, Citroën, DS, Opel, Fiat, Jeep and others)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,7 +29,8 @@ recipients:
     with selected partners for their own profiling purposes.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be stored and processed outside your country, including in the European Union, the United States
+    and wherever its processors or their servers are.'
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 transfers:
   statement: Transfers outside the EU use adequate safeguards such as EU standard contractual clauses, where EU

@@ -3,7 +3,7 @@ domain: tractive
 name: Tractive
 vendor: Tractive
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,9 @@ stated_data:
     from the GPS and activity tracking of your pet under a Tractive subscription.
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers for hosting, payments, delivery, support, email and surveys, including Amazon Web
+    Services, Hetzner, Google and Zendesk; advertising companies including Meta and Microsoft; Strava, if
+    you connect it; its UK insurance company; and others for legal reasons or in a sale.'
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 regions:
   statement: Not stated in the policy.

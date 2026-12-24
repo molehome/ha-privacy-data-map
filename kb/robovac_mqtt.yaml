@@ -3,7 +3,7 @@ domain: robovac_mqtt
 name: Eufy RoboVac MQTT (custom)
 vendor: Anker (eufy)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,7 +28,8 @@ recipients:
     terms.
   source: https://www.eufy.com/policies/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Depending on your region and the Anker company you deal with: the United States, Germany, Ireland,
+    Singapore and other countries where its service providers operate.'
   source: https://www.eufy.com/policies/privacy-policy
 transfers:
   statement: Transfers go to countries with an adequacy decision or rely on other safeguards in the notice.

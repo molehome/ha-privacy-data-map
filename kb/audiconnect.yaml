@@ -3,7 +3,7 @@ domain: audiconnect
 name: Audi Connect
 vendor: Audi
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,16 +25,19 @@ stated_data:
     and location data.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers such as the Volkswagen Group''s CARIAD, listed in an annex; other companies where
+    needed for the contract, with your consent or for a legitimate interest; and authorities where the law
+    requires.'
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 regions:
-  statement: Not stated in the policy.
+  statement: 'An annex lists the country of processing for each service provider.'
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 transfers:
   statement: Data may be shared with processors in third countries, under the conditions the notice describes.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 training:
-  statement: Not stated in the policy.
+  statement: 'Uses AI to assess your interests for personalised advertising and, with your consent, to evaluate
+    customer service calls. It doesn''t say whether your data trains AI models.'
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 notes:
 - The notice sets different retention periods for different myAudi functions.

@@ -3,7 +3,7 @@ domain: google_translate
 name: Google Translate text-to-speech
 vendor: Google
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,7 +22,9 @@ stated_data:
   statement: 'Sent by the integration: the text of each announcement, for speech synthesis.'
   source: https://www.home-assistant.io/integrations/google_translate/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates and service providers acting for Google; your organisation''s administrator, for managed
+    accounts; others with your consent; and authorities or others for legal reasons. Some partners may
+    collect browser or device information for advertising.'
   source: https://policies.google.com/privacy?hl=en-gb&gl=uk
 regions:
   statement: May be processed on servers outside the user's country.

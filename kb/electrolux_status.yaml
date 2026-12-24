@@ -3,7 +3,7 @@ domain: electrolux_status
 name: Electrolux Status
 vendor: Electrolux (incl. AEG, Frigidaire)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,11 @@ stated_data:
     is used and which cycles, and app data such as login details and information about your phone.
   source: https://www.electroluxgroup.com/privacy/en/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Electrolux group companies; service providers, suppliers and partners; public authorities where the law
+    requires; and a buyer of the business.'
   source: https://www.electroluxgroup.com/privacy/en/
 regions:
-  statement: Not stated in the policy.
+  statement: 'The EU, the EEA or other places where Electrolux or its service providers are located or have servers.'
   source: https://www.electroluxgroup.com/privacy/en/
 transfers:
   statement: With your consent, data may go to a country outside the EU/EEA with lower data protection, where state

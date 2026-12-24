@@ -3,7 +3,7 @@ domain: hydrawise
 name: Hunter Hydrawise
 vendor: Hunter Industries
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,10 +24,12 @@ stated_data:
     include Hydrawise.
   source: https://www.hunterirrigation.com/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Hunter affiliates and subsidiaries; service providers, contractors, suppliers and channel partners;
+    business partners; and government or law enforcement where required.'
   source: https://www.hunterirrigation.com/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Google Analytics data from its website is usually stored in the United States; nothing is said about
+    other data.'
   source: https://www.hunterirrigation.com/privacy-policy
 transfers:
   statement: When personal data leaves the EEA, Hunter uses appropriate safeguards such as the EU standard contractual

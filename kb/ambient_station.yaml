@@ -3,7 +3,7 @@ domain: ambient_station
 name: Ambient Weather Station
 vendor: Ambient Weather (Nielsen-Kellerman)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,10 +23,12 @@ stated_data:
   statement: Personal information you provide when you buy products or visit the website, as listed in the policy.
   source: https://privacy.nkhome.com/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers, including payment, shipping, sales and marketing tools; OpenAI, for business
+    purposes; and a buyer of the business. Weather readings that aren''t personal may be shared or sold for
+    forecasting and research.'
   source: https://privacy.nkhome.com/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'The United States and other countries.'
   source: https://privacy.nkhome.com/privacy-policy
 transfers:
   statement: Data of people in the EEA, UK and Switzerland may go to third countries including the United States,

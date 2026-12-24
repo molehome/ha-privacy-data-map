@@ -3,7 +3,7 @@ domain: wyzeapi
 name: Wyze (custom)
 vendor: Wyze
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,10 +26,11 @@ stated_data:
     to your storage settings.
   source: https://www.wyze.com/policies/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers for hosting, delivery, payments, support, marketing and advertising; Wyze affiliates;
+    services you connect; and authorities or others for legal and safety reasons.'
   source: https://www.wyze.com/policies/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'The United States and other countries.'
   source: https://www.wyze.com/policies/privacy-policy
 transfers:
   statement: Transfers rely on consent, European Commission adequacy decisions or Standard Contractual Clauses,

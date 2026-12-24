@@ -3,7 +3,7 @@ domain: honeywell
 name: Honeywell Total Connect Comfort (US)
 vendor: Resideo
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,7 +28,8 @@ recipients:
     and Coveo, plus group companies, suppliers, distributors and partners.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be collected in, transferred to and accessed from countries outside your own, including the United
+    States, Mexico and India.'
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 transfers:
   statement: Personal information may be collected in, transferred to and accessed by Resideo's group companies,
