@@ -2,6 +2,14 @@ name: Knowledge-base entry
 description: Request or correct an entry for an integration. To check an existing entry, use "Review a knowledge-base entry" instead.
 labels: [knowledge-base]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping. A link to the policy is enough; a full draft in the format of [kb/README.md](https://github.com/molehome/ha-privacy-data-map/blob/main/kb/README.md) is welcome too.
+
+        We check every statement against the vendor's own page, so what we publish may be reworded, corrected or cut. Entries are published as "Needs review" and credit you by GitHub username. We go through these every two weeks.
+
+        Entries are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). By sending text here, you agree that we can publish it under that licence.
   - type: input
     id: domain
     attributes:

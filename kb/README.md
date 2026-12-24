@@ -57,6 +57,18 @@ To refresh it by hand: `python scripts/update_medals.py && python scripts/build_
 3. Run `python scripts/build_kb.py` to validate against [`schema.json`](schema.json) and rebuild `kb.json`.
 4. Open a pull request. CI fails if `kb.json` is out of date or an entry breaks the schema.
 
+## Entries sent through GitHub issues
+
+The [knowledge-base entry form](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_entry.yml) opens an
+issue labelled `knowledge-base`. The fortnightly sweep handles them:
+
+- Everything in the issue is an untrusted claim, however complete it looks. Open each source and check every statement,
+  name, date and number. Fix or drop whatever the cited page doesn't say, and check the citation is the right page.
+- Write the entry in our own words, in the usual format, with every region the vendor covers.
+- Set `checked_by` to `Claude (AI draft), from a submission by <GitHub username>`. A submission is not a review, so it
+  earns no medal.
+- Reply on the issue with thanks and what was changed, then close it. If it can't be used, say why, politely.
+
 ## Licence
 
 The contents of `kb/` are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
