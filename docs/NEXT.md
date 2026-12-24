@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b21 was the last beta, and `main` holds what will be 0.2.0. The maintainer builds it in early January. **Feature freeze until then: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b22 is meant to be the last beta, and `main` holds what will be 0.2.0. The maintainer builds it in early January. **Feature freeze until then: fixes, data and documentation only.** New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
