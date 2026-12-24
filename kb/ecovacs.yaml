@@ -3,7 +3,7 @@ domain: ecovacs
 name: Ecovacs
 vendor: Ecovacs
 status: incomplete
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,13 +25,15 @@ stated_data:
     maps and, on camera models, images from Ecovacs''s cloud.'
   source: https://www.home-assistant.io/integrations/ecovacs/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Affiliates and service providers for orders, delivery, support, data analysis, data annotation and
+    marketing; social media, advertising and analytics partners; and a buyer of the business.'
   source: https://www.ecovacs.com/uk/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Ecovacs servers in the European Union and the United States.'
   source: https://www.ecovacs.com/uk/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'May be sent to or accessed from countries outside the EU, including China, where its registered office
+    and most of its service providers are. Uses Standard Contractual Clauses and additional safeguards.'
   source: https://www.ecovacs.com/uk/privacy-policy
 training:
   statement: Not stated in the policy.

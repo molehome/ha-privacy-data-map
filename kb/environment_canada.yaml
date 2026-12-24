@@ -3,7 +3,7 @@ domain: environment_canada
 name: Environment Canada
 vendor: Environment and Climate Change Canada
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,13 +23,14 @@ stated_data:
     visitors' city, province or country, but are never stored in a form that identifies an individual.
   source: https://www.canada.ca/en/transparency/privacy.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Adobe, for web analytics; and law enforcement if criminal activity is suspected.'
   source: https://www.canada.ca/en/transparency/privacy.html
 regions:
-  statement: Not stated in the policy.
+  statement: 'Web analytics information collected by Adobe is stored in the United States; nothing is said about
+    other data.'
   source: https://www.canada.ca/en/transparency/privacy.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Web analytics information held in the United States could be shared if American law requires it.'
   source: https://www.canada.ca/en/transparency/privacy.html
 training:
   statement: Not stated in the policy.

@@ -3,7 +3,7 @@ domain: hubspace
 name: Hubspace
 vendor: Hubspace (The Home Depot)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,8 @@ stated_data:
     devices.
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Home Depot affiliates; service providers; advertising and marketing companies; analytics providers;
+    financial product, warranty and other business partners; and law enforcement and public authorities.'
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
 regions:
   statement: Not stated in the policy.

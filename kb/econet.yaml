@@ -3,7 +3,7 @@ domain: econet
 name: Rheem EcoNet
 vendor: Rheem
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,13 +26,16 @@ stated_data:
     updates.
   source: https://www.rheem.com/legal/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Rheem affiliates; vendors and service providers; contractors and plumbers; financing and rebate
+    companies you ask about; professional advisers; business partners who may send you promotions; and a
+    buyer of the business.'
   source: https://www.rheem.com/legal/
 regions:
-  statement: Not stated in the policy.
+  statement: 'May be stored and processed in the United States and other countries.'
   source: https://www.rheem.com/legal/
 transfers:
-  statement: Not stated in the policy.
+  statement: 'May be transferred to other countries, including the United States; transfers out of the EEA use
+    Standard Contractual Clauses and additional measures where required.'
   source: https://www.rheem.com/legal/
 training:
   statement: Not stated in the policy.

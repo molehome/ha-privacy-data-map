@@ -3,7 +3,7 @@ domain: waze_travel_time
 name: Waze Travel Time
 vendor: Waze (Google)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,13 +24,16 @@ stated_data:
     and unique identifiers.
   source: https://support.google.com/waze/answer/12075406
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Google companies, including de-identified location and route data; other Waze users, for what you post;
+    hosting providers; law enforcement; and a buyer of the business. Says contact details aren''t shared
+    with advertisers without permission.'
   source: https://support.google.com/waze/answer/12075406
 regions:
-  statement: Not stated in the policy.
+  statement: 'Cloud or hosting services that may be in the European Union, the United States and possibly other
+    countries.'
   source: https://support.google.com/waze/answer/12075406
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Data may be held in countries outside your own; no safeguards are named.'
   source: https://support.google.com/waze/answer/12075406
 training:
   statement: Not stated in the policy.

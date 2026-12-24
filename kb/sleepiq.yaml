@@ -3,13 +3,16 @@ domain: sleepiq
 name: SleepIQ
 vendor: Sleep Number
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Sleep Number Privacy Policy
   url: https://www.sleepnumber.com/pages/legal-privacy-policy
   version: Not dated
+- title: Sleep Number Privacy Policy (printable version)
+  url: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  version: Last updated 1 August 2026
 scope:
 - US
 controllers:
@@ -25,19 +28,25 @@ stated_data:
     and insights about your sleep and biosignals.
   source: https://www.sleepnumber.com/pages/legal-privacy-policy
 recipients:
-  statement: Not stated in the policy.
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+  statement: 'Affiliates; vendors and partners; government, law enforcement, insurers and courts where the law
+    requires; and a buyer of the business. Says Sleep Health Data isn''t sold or used for targeted
+    advertising; other personal information may go to advertising partners.'
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 regions:
   statement: Not stated in the policy.
   source: https://www.sleepnumber.com/pages/legal-privacy-policy
 transfers:
-  statement: Not stated in the policy.
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+  statement: 'Data from EU visitors may be transferred and used outside the EU; no safeguards are named.'
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 training:
   statement: Not stated in the policy.
   source: https://www.sleepnumber.com/pages/legal-privacy-policy
+retention:
+- data: Sleep Health Data
+  period: Until you withdraw consent or send a verified deletion request
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 user_controls:
 - statement: Sleep Number says it does not sell Sleep Health Data or use it for targeted advertising.
   source: https://www.sleepnumber.com/pages/legal-privacy-policy
 gaps:
-- The published page doesn't state where data is stored, transfers, or how long Sleep Health Data is kept.
+- The policy doesn't state where data is stored.

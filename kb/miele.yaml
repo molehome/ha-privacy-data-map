@@ -3,7 +3,7 @@ domain: miele
 name: Miele
 vendor: Miele
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,7 +25,7 @@ stated_data:
     machine numbers and features, and log data: IP address, time of use, client ID, user agent and endpoints called.'
   source: https://developer.miele.com/data-protection
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Log data may be passed to investigating authorities in specific cases; no other recipients are named.'
   source: https://developer.miele.com/data-protection
 regions:
   statement: Not stated in the policy.

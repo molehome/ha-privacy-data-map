@@ -3,7 +3,7 @@ domain: openplantbook
 name: Open Plantbook
 vendor: Open Plantbook
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,7 @@ stated_data:
     log files.
   source: https://plantbook.io/privacy-policy-for-plantbook/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Third-party advertising networks on its website, which automatically receive your IP address.'
   source: https://plantbook.io/privacy-policy-for-plantbook/
 regions:
   statement: Not stated in the policy.

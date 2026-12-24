@@ -3,7 +3,7 @@ domain: bureau_of_meteorology
 name: Bureau of Meteorology
 vendor: Bureau of Meteorology (Australia)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,13 +22,15 @@ stated_data:
   statement: Information the bureau may collect when you use its website, handled under the Privacy Act 1988 (Commonwealth).
   source: https://www.bom.gov.au/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Contractors and service providers, including analytics and social media providers; other government
+    agencies; the responsible minister, department and parliamentary committees; and law enforcement.'
   source: https://www.bom.gov.au/privacy
 regions:
   statement: Not stated in the policy.
   source: https://www.bom.gov.au/privacy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Overseas only in limited circumstances, such as a service provider that stores data abroad, after
+    taking steps to protect it or asking for consent, or where the law allows.'
   source: https://www.bom.gov.au/privacy
 training:
   statement: Not stated in the policy.

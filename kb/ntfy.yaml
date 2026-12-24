@@ -3,7 +3,7 @@ domain: ntfy
 name: ntfy
 vendor: ntfy
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,9 @@ stated_data:
     logs with your IP address, time and requested URL.
   source: https://docs.ntfy.sh/privacy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Service providers used to deliver the service, including Google Firebase for push, Twilio for phone
+    calls and Amazon for email; law enforcement or others with valid legal process; and providers or police
+    when investigating abuse. Says it doesn''t sell information or share it for advertising.'
   source: https://docs.ntfy.sh/privacy/
 regions:
   statement: Not stated in the policy.

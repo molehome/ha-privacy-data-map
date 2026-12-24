@@ -76,7 +76,7 @@
    "gaps": [
     "AEMET publishes no privacy notice we could find for OpenData, the API the integration uses; its register of processing activities covers other services such as paid requests and billing."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "AEMET",
    "policies": [
     {
@@ -182,7 +182,7 @@
     }
    ],
    "domain": "aladdin_connect",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Aladdin Connect",
    "policies": [
     {
@@ -193,7 +193,7 @@
    ],
    "recipients": {
     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
-    "statement": "Not stated in the policy."
+    "statement": "Hosting, payment, delivery, email and customer service providers; advertising services, through cookies; Genie affiliates; third-party services you connect, such as Alexa or Google Assistant; and others where needed to comply with the law or protect Genie or third parties. Says it doesn't sell personal information."
    },
    "regions": {
     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
@@ -221,7 +221,7 @@
    },
    "transfers": {
     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
-    "statement": "Not stated in the policy."
+    "statement": "Information may be transferred outside your home country; for European residents this includes Canada and the United States. No safeguards are named."
    },
    "user_controls": [
     {
@@ -1296,7 +1296,7 @@
    "gaps": [
     "Ariston NET links no privacy policy from its login site or its App Store listing; it may only be shown inside the app."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Ariston",
    "policies": [
     {
@@ -1458,7 +1458,7 @@
     }
    ],
    "domain": "aurora",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Aurora (NOAA)",
    "notes": [
     "This integration requests the aurora forecast from NOAA's Space Weather Prediction Center for your home's coordinates."
@@ -1472,7 +1472,7 @@
    ],
    "recipients": {
     "source": "https://www.weather.gov/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Website information may be shared with other US federal agencies, and with law enforcement and homeland security officials, for example after a security breach."
    },
    "regions": {
     "source": "https://www.weather.gov/privacy",
@@ -1769,20 +1769,20 @@
    ],
    "domain": "blitzortung",
    "gaps": [
-    "Blitzortung.org publishes no privacy policy we could find; the page its privacy link opens is an imprint and contact page."
+    "The privacy policy on Blitzortung.org's contact page is short and covers its website; it doesn't describe the live lightning feed the integration uses."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Blitzortung",
    "policies": [
     {
-     "title": "Blitzortung.org imprint / contact page (no privacy policy found)",
+     "title": "Blitzortung.org privacy policy (on its contact page)",
      "url": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
      "version": "Not dated"
     }
    ],
    "recipients": {
     "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
-    "statement": "Not stated in the policy."
+    "statement": "Its website uses Google AdSense for advertising, Matomo for analytics and MyBB for its forum; these set their own cookies."
    },
    "regions": {
     "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
@@ -1937,7 +1937,7 @@
     }
    ],
    "domain": "bureau_of_meteorology",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Bureau of Meteorology",
    "notes": [
     "The integration fetches public forecasts and observations for your configured location; the bureau's notice covers its website."
@@ -1951,7 +1951,7 @@
    ],
    "recipients": {
     "source": "https://www.bom.gov.au/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Contractors and service providers, including analytics and social media providers; other government agencies; the responsible minister, department and parliamentary committees; and law enforcement."
    },
    "regions": {
     "source": "https://www.bom.gov.au/privacy",
@@ -1972,7 +1972,7 @@
    },
    "transfers": {
     "source": "https://www.bom.gov.au/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Overseas only in limited circumstances, such as a service provider that stores data abroad, after taking steps to protect it or asking for consent, or where the law allows."
    },
    "vendor": "Bureau of Meteorology (Australia)"
   },
@@ -2360,7 +2360,7 @@
     }
    ],
    "domain": "connectlife",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "ConnectLife",
    "notes": [
     "The same account may be used for services run by other Hisense Group companies in some markets."
@@ -2374,11 +2374,11 @@
    ],
    "recipients": {
     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
-    "statement": "Not stated in the policy."
+    "statement": "Hisense Group companies; providers of hosting, software, support, analytics, security, marketing and surveys; professional advisers; and others where needed to protect rights or investigate fraud."
    },
    "regions": {
     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
-    "statement": "Not stated in the policy."
+    "statement": "Servers are currently in the European Union; service providers may be in other countries."
    },
    "retention": [
     {
@@ -2398,11 +2398,11 @@
    "status": "draft",
    "training": {
     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
-    "statement": "Not stated in the policy."
+    "statement": "Says its AI features do not use personal data to train or improve the model."
    },
    "transfers": {
     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
-    "statement": "Not stated in the policy."
+    "statement": "Hisense Group companies and service providers outside the EU and EEA may receive personal data, under Standard Contractual Clauses, transfer impact assessments and technical measures such as encryption."
    },
    "vendor": "ConnectLife (Hisense Group)"
   },
@@ -2485,7 +2485,7 @@
    "gaps": [
     "The policy doesn't describe data from its connected devices or the My Leviton app separately."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Leviton Decora Wi-Fi",
    "policies": [
     {
@@ -2496,7 +2496,7 @@
    ],
    "recipients": {
     "source": "https://leviton.com/company/footer/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Service providers and contractors; law enforcement and regulators where required; and a buyer or merger partner. Aggregated site statistics may go to affiliates and partners. Says it doesn't sell identifiable information to third-party marketing companies."
    },
    "regions": {
     "source": "https://leviton.com/company/footer/privacy-policy",
@@ -2517,7 +2517,7 @@
    },
    "transfers": {
     "source": "https://leviton.com/company/footer/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Says using its website involves sending data internationally, and that browsing it means you agree. No safeguards are named."
    },
    "user_controls": [
     {
@@ -2684,7 +2684,7 @@
     }
    ],
    "domain": "dreo",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Dreo (custom)",
    "policies": [
     {
@@ -2695,11 +2695,11 @@
    ],
    "recipients": {
     "source": "https://www.dreo.com/pages/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Dreo affiliates; service providers; business partners; online advertising services and marketing partners; law enforcement; and a buyer of the business. Some advertising sharing may count as a sale under California law."
    },
    "regions": {
     "source": "https://www.dreo.com/pages/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "At Dreo's operating offices and wherever others involved in the processing are located; no countries are named."
    },
    "reviewed_by": null,
    "scope": [
@@ -2712,11 +2712,11 @@
    "status": "draft",
    "training": {
     "source": "https://www.dreo.com/pages/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Human reviewers, including service providers, read and annotate your interactions with Dreo AI to improve its machine-learning models, after they are disconnected from your account."
    },
    "transfers": {
     "source": "https://www.dreo.com/pages/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "May be transferred to and kept on computers outside your country. Using the services counts as agreement; no transfer safeguards are named."
    },
    "user_controls": [
     {
@@ -2801,7 +2801,7 @@
    "gaps": [
     "The project publishes no privacy policy we could find for its update server."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Dwains Dashboard",
    "policies": [
     {
@@ -2851,7 +2851,7 @@
     }
    ],
    "domain": "dwd",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "DWD (custom)",
    "notes": [
     "This custom integration requests forecasts and warnings from DWD's open data for the place you choose."
@@ -2865,7 +2865,7 @@
    ],
    "recipients": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Website access logs go to third parties only where the law requires it or to prosecute attacks on federal systems. DWD may use service providers, including hosting and cloud providers, who get only what they need."
    },
    "regions": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
@@ -2893,7 +2893,7 @@
    },
    "transfers": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Not transferred outside the EU, except to US recipients certified under the EU-U.S. Data Privacy Framework."
    },
    "vendor": "Deutscher Wetterdienst"
   },
@@ -2909,7 +2909,7 @@
     }
    ],
    "domain": "dwd_pollenflug",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "DWD Pollenflug (custom)",
    "notes": [
     "This custom integration requests pollen forecasts for the region you choose from DWD."
@@ -2923,7 +2923,7 @@
    ],
    "recipients": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Website access logs go to third parties only where the law requires it or to prosecute attacks on federal systems. DWD may use service providers, including hosting and cloud providers, who get only what they need."
    },
    "regions": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
@@ -2951,7 +2951,7 @@
    },
    "transfers": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Not transferred outside the EU, except to US recipients certified under the EU-U.S. Data Privacy Framework."
    },
    "vendor": "Deutscher Wetterdienst"
   },
@@ -2969,7 +2969,7 @@
     }
    ],
    "domain": "dwd_weather",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "DWD Weather (custom)",
    "notes": [
     "This custom integration requests forecasts for the station or coordinates you choose from DWD's open data."
@@ -2983,7 +2983,7 @@
    ],
    "recipients": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Website access logs go to third parties only where the law requires it or to prosecute attacks on federal systems. DWD may use service providers, including hosting and cloud providers, who get only what they need."
    },
    "regions": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
@@ -3011,7 +3011,7 @@
    },
    "transfers": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Not transferred outside the EU, except to US recipients certified under the EU-U.S. Data Privacy Framework."
    },
    "vendor": "Deutscher Wetterdienst"
   },
@@ -3027,7 +3027,7 @@
     }
    ],
    "domain": "dwd_weather_warnings",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "DWD Weather Warnings",
    "notes": [
     "The integration requests warnings for a region you choose; it sends no coordinates."
@@ -3041,7 +3041,7 @@
    ],
    "recipients": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Website access logs go to third parties only where the law requires it or to prosecute attacks on federal systems. DWD may use service providers, including hosting and cloud providers, who get only what they need."
    },
    "regions": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
@@ -3069,7 +3069,7 @@
    },
    "transfers": {
     "source": "https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html",
-    "statement": "Not stated in the policy."
+    "statement": "Not transferred outside the EU, except to US recipients certified under the EU-U.S. Data Privacy Framework."
    },
    "vendor": "Deutscher Wetterdienst"
   },
@@ -3246,7 +3246,7 @@
     }
    ],
    "domain": "econet",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Rheem EcoNet",
    "notes": [
     "Rheem publishes separate privacy pages for other countries on its Privacy by Country page."
@@ -3260,11 +3260,11 @@
    ],
    "recipients": {
     "source": "https://www.rheem.com/legal/",
-    "statement": "Not stated in the policy."
+    "statement": "Rheem affiliates; vendors and service providers; contractors and plumbers; financing and rebate companies you ask about; professional advisers; business partners who may send you promotions; and a buyer of the business."
    },
    "regions": {
     "source": "https://www.rheem.com/legal/",
-    "statement": "Not stated in the policy."
+    "statement": "May be stored and processed in the United States and other countries."
    },
    "reviewed_by": null,
    "scope": [
@@ -3281,7 +3281,7 @@
    },
    "transfers": {
     "source": "https://www.rheem.com/legal/",
-    "statement": "Not stated in the policy."
+    "statement": "May be transferred to other countries, including the United States; transfers out of the EEA use Standard Contractual Clauses and additional measures where required."
    },
    "vendor": "Rheem"
   },
@@ -3303,7 +3303,7 @@
    "gaps": [
     "Ecovacs's website policy says the ECOVACS HOME app and devices are covered by a separate app privacy policy, which we could not find published outside the app."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Ecovacs",
    "policies": [
     {
@@ -3314,11 +3314,11 @@
    ],
    "recipients": {
     "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Affiliates and service providers for orders, delivery, support, data analysis, data annotation and marketing; social media, advertising and analytics partners; and a buyer of the business."
    },
    "regions": {
     "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Ecovacs servers in the European Union and the United States."
    },
    "reviewed_by": null,
    "scope": [
@@ -3335,7 +3335,7 @@
    },
    "transfers": {
     "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "May be sent to or accessed from countries outside the EU, including China, where its registered office and most of its service providers are. Uses Standard Contractual Clauses and additional safeguards."
    },
    "vendor": "Ecovacs"
   },
@@ -3641,7 +3641,7 @@
    "gaps": [
     "EnergyZero's 'privacy statement' link leads back to a disclaimer page; we found no published privacy statement."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "EnergyZero",
    "policies": [
     {
@@ -3692,7 +3692,7 @@
    "gaps": [
     "The notice covers Canada.ca websites; it doesn't describe the weather data servers the integration calls."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Environment Canada",
    "notes": [
     "The integration fetches public weather data for your location from Environment Canada's servers."
@@ -3706,11 +3706,11 @@
    ],
    "recipients": {
     "source": "https://www.canada.ca/en/transparency/privacy.html",
-    "statement": "Not stated in the policy."
+    "statement": "Adobe, for web analytics; and law enforcement if criminal activity is suspected."
    },
    "regions": {
     "source": "https://www.canada.ca/en/transparency/privacy.html",
-    "statement": "Not stated in the policy."
+    "statement": "Web analytics information collected by Adobe is stored in the United States; nothing is said about other data."
    },
    "retention": [
     {
@@ -3734,7 +3734,7 @@
    },
    "transfers": {
     "source": "https://www.canada.ca/en/transparency/privacy.html",
-    "statement": "Not stated in the policy."
+    "statement": "Web analytics information held in the United States could be shared if American law requires it."
    },
    "vendor": "Environment and Climate Change Canada"
   },
@@ -3982,7 +3982,7 @@
     }
    ],
    "domain": "fastdotcom",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Fast.com",
    "notes": [
     "The integration runs a speed test against Netflix's fast.com servers, which see your IP address."
@@ -3996,7 +3996,7 @@
    ],
    "recipients": {
     "source": "https://help.netflix.com/legal/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Netflix group companies; service providers; partners you have a relationship with; marketing providers; advertising companies; and others where needed for legal or safety reasons."
    },
    "regions": {
     "source": "https://help.netflix.com/legal/privacy",
@@ -4017,7 +4017,7 @@
    },
    "transfers": {
     "source": "https://help.netflix.com/legal/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "May be transferred to other countries; transfers from the EEA use Standard Contractual Clauses, and from the UK the International Data Transfer Agreement or Addendum."
    },
    "vendor": "Netflix"
   },
@@ -5304,27 +5304,32 @@
    "controllers": [
     {
      "country": "Not stated",
-     "name": "Govee",
+     "name": "Govee Moments Trading Limited (website)",
      "role": "controller",
-     "source": "https://us.govee.com/pages/privacy-policy"
+     "source": "https://us.govee.com/policies/privacy-policy"
     }
    ],
    "domain": "govee",
    "gaps": [
-    "The US policy says little about device data, where it is stored, transfers or retention; no UK or EU policy was found."
+    "Govee publishes two US policies. Neither describes data from its app or devices separately, and no UK or EU policy was found."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Govee (custom)",
    "policies": [
     {
      "title": "Govee privacy policy (US)",
      "url": "https://us.govee.com/pages/privacy-policy",
      "version": "Not dated"
+    },
+    {
+     "title": "Govee Privacy Policy (website and shop)",
+     "url": "https://us.govee.com/policies/privacy-policy",
+     "version": "Not dated"
     }
    ],
    "recipients": {
-    "source": "https://us.govee.com/pages/privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://us.govee.com/policies/privacy-policy",
+    "statement": "Govee group companies; payment and anti-fraud companies; insurers; and warehousing and delivery companies. Covers its website and shop."
    },
    "regions": {
     "source": "https://us.govee.com/pages/privacy-policy",
@@ -5344,8 +5349,8 @@
     "statement": "Not stated in the policy."
    },
    "transfers": {
-    "source": "https://us.govee.com/pages/privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://us.govee.com/policies/privacy-policy",
+    "statement": "May be transferred to other countries; transfers from the EEA, Switzerland or the UK to US servers use the EU-US Data Privacy Framework or another mechanism, such as Standard Contractual Clauses."
    },
    "user_controls": [
     {
@@ -5786,7 +5791,7 @@
     }
    ],
    "domain": "homematicip_cloud",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Homematic IP Cloud",
    "notes": [
     "The notice says the app sets up an anonymous usage account when installed."
@@ -5963,7 +5968,7 @@
     }
    ],
    "domain": "hubspace",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Hubspace",
    "notes": [
     "The Hubspace app is published by Afero, Inc. and its App Store listing links to this Home Depot statement."
@@ -5977,7 +5982,7 @@
    ],
    "recipients": {
     "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
-    "statement": "Not stated in the policy."
+    "statement": "Home Depot affiliates; service providers; advertising and marketing companies; analytics providers; financial product, warranty and other business partners; and law enforcement and public authorities."
    },
    "regions": {
     "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
@@ -6308,7 +6313,7 @@
    "gaps": [
     "The docs don't name a privacy policy for the push relay or say where it is hosted."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Home Assistant iOS",
    "notes": [
     "The docs say notification contents are not encrypted on the Firebase service, though traffic is sent over SSL.",
@@ -6323,7 +6328,7 @@
    ],
    "recipients": {
     "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
-    "statement": "Not stated in the policy."
+    "statement": "Google, through Firebase Cloud Messaging, which delivers the notifications. You can opt out, but notifications then stop working."
    },
    "regions": {
     "source": "https://companion.home-assistant.io/docs/notifications/notification-details",
@@ -7311,7 +7316,7 @@
     }
    ],
    "domain": "miele",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Miele",
    "notes": [
     "This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer privacy policy."
@@ -7325,7 +7330,7 @@
    ],
    "recipients": {
     "source": "https://developer.miele.com/data-protection",
-    "statement": "Not stated in the policy."
+    "statement": "Log data may be passed to investigating authorities in specific cases; no other recipients are named."
    },
    "regions": {
     "source": "https://developer.miele.com/data-protection",
@@ -8099,7 +8104,7 @@
     }
    ],
    "domain": "ntfy",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "ntfy",
    "notes": [
     "If you self-host an ntfy server, nothing goes to ntfy.sh."
@@ -8113,7 +8118,7 @@
    ],
    "recipients": {
     "source": "https://docs.ntfy.sh/privacy/",
-    "statement": "Not stated in the policy."
+    "statement": "Service providers used to deliver the service, including Google Firebase for push, Twilio for phone calls and Amazon for email; law enforcement or others with valid legal process; and providers or police when investigating abuse. Says it doesn't sell information or share it for advertising."
    },
    "regions": {
     "source": "https://docs.ntfy.sh/privacy/",
@@ -8159,7 +8164,7 @@
     }
    ],
    "domain": "nws",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "National Weather Service (NWS)",
    "notes": [
     "The integration sends your home's coordinates to the NWS API."
@@ -8173,7 +8178,7 @@
    ],
    "recipients": {
     "source": "https://www.weather.gov/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Website information may be shared with other US federal agencies, and with law enforcement and homeland security officials, for example after a security breach."
    },
    "regions": {
     "source": "https://www.weather.gov/privacy",
@@ -8219,7 +8224,7 @@
     }
    ],
    "domain": "nws_alerts",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "NWS Alerts (custom)",
    "notes": [
     "This custom integration requests weather alerts for the zone or coordinates you choose."
@@ -8233,7 +8238,7 @@
    ],
    "recipients": {
     "source": "https://www.weather.gov/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Website information may be shared with other US federal agencies, and with law enforcement and homeland security officials, for example after a security breach."
    },
    "regions": {
     "source": "https://www.weather.gov/privacy",
@@ -8646,7 +8651,7 @@
    "gaps": [
     "The policy is written for website visitors; it doesn't describe API use, data location or retention."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Open Plantbook",
    "notes": [
     "The integration looks up plant care data at open.plantbook.io using your API credentials."
@@ -8660,7 +8665,7 @@
    ],
    "recipients": {
     "source": "https://plantbook.io/privacy-policy-for-plantbook/",
-    "statement": "Not stated in the policy."
+    "statement": "Third-party advertising networks on its website, which automatically receive your IP address."
    },
    "regions": {
     "source": "https://plantbook.io/privacy-policy-for-plantbook/",
@@ -9013,7 +9018,7 @@
    "gaps": [
     "Pirate Weather publishes no privacy policy we could find; its docs only note that the browser demo sends your key straight to the API."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Pirate Weather",
    "policies": [
     {
@@ -10079,25 +10084,37 @@
    ],
    "domain": "sleepiq",
    "gaps": [
-    "The published page doesn't state where data is stored, transfers, or how long Sleep Health Data is kept."
+    "The policy doesn't state where data is stored."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "SleepIQ",
    "policies": [
     {
      "title": "Sleep Number Privacy Policy",
      "url": "https://www.sleepnumber.com/pages/legal-privacy-policy",
      "version": "Not dated"
+    },
+    {
+     "title": "Sleep Number Privacy Policy (printable version)",
+     "url": "https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf",
+     "version": "Last updated 1 August 2026"
     }
    ],
    "recipients": {
-    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf",
+    "statement": "Affiliates; vendors and partners; government, law enforcement, insurers and courts where the law requires; and a buyer of the business. Says Sleep Health Data isn't sold or used for targeted advertising; other personal information may go to advertising partners."
    },
    "regions": {
     "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
     "statement": "Not stated in the policy."
    },
+   "retention": [
+    {
+     "data": "Sleep Health Data",
+     "period": "Until you withdraw consent or send a verified deletion request",
+     "source": "https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf"
+    }
+   ],
    "reviewed_by": null,
    "scope": [
     "US"
@@ -10112,8 +10129,8 @@
     "statement": "Not stated in the policy."
    },
    "transfers": {
-    "source": "https://www.sleepnumber.com/pages/legal-privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf",
+    "statement": "Data from EU visitors may be transferred and used outside the EU; no safeguards are named."
    },
    "user_controls": [
     {
@@ -10451,7 +10468,7 @@
    "gaps": [
     "The statement doesn't describe the open-data API's request logs."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "SMHI",
    "notes": [
     "The integration fetches public forecasts for your configured location from SMHI's open-data API; the statement is published in Swedish."
@@ -10465,11 +10482,11 @@
    ],
    "recipients": {
     "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
-    "statement": "Not stated in the policy."
+    "statement": "Website analytics data is not shared with third parties; embedded video players such as YouTube and Vimeo set their own cookies."
    },
    "regions": {
     "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
-    "statement": "Not stated in the policy."
+    "statement": "Website analytics data is stored on SMHI's own servers; nothing is said about other data."
    },
    "reviewed_by": null,
    "scope": [
@@ -11829,14 +11846,14 @@
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
-     "country": "Not stated",
-     "name": "Tessie",
+     "country": "US",
+     "name": "Tessie Technology LLC",
      "role": "controller",
      "source": "https://www.tessie.com/privacy"
     }
    ],
    "domain": "tessie",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Tessie",
    "notes": [
     "Tessie reads your Tesla's data from Tesla on your behalf; Tesla's own policy also applies."
@@ -11849,12 +11866,12 @@
     }
    ],
    "recipients": {
-    "source": "https://www.tessie.com/privacy",
-    "statement": "Not stated in the policy."
+    "source": "https://www.tessie.com/privacy/subprocessors",
+    "statement": "Says it never sells or shares personal information unless legally forced to. It lists companies that process data on its behalf, including Google, Timescale, Mapbox, PostHog, Stripe and AppsFlyer."
    },
    "regions": {
-    "source": "https://www.tessie.com/privacy",
-    "statement": "Not stated in the policy."
+    "source": "https://www.tessie.com/privacy/dpa",
+    "statement": "The United States and the other countries on its sub-processor list: Switzerland, the Netherlands, the United Kingdom and Israel."
    },
    "retention": [
     {
@@ -11877,8 +11894,8 @@
     "statement": "Not stated in the policy."
    },
    "transfers": {
-    "source": "https://www.tessie.com/privacy",
-    "statement": "Not stated in the policy."
+    "source": "https://www.tessie.com/privacy/dpa",
+    "statement": "From the EEA under Standard Contractual Clauses and from the UK under the UK Addendum; Tessie doesn't take part in the EU-U.S. Data Privacy Framework. These terms are in its data processing agreement, for customers acting as controllers."
    },
    "user_controls": [
     {
@@ -12684,7 +12701,7 @@
     }
    ],
    "domain": "waze_travel_time",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Waze Travel Time",
    "notes": [
     "The integration sends the origin and destination you configure, often your home's coordinates."
@@ -12698,11 +12715,11 @@
    ],
    "recipients": {
     "source": "https://support.google.com/waze/answer/12075406",
-    "statement": "Not stated in the policy."
+    "statement": "Google companies, including de-identified location and route data; other Waze users, for what you post; hosting providers; law enforcement; and a buyer of the business. Says contact details aren't shared with advertisers without permission."
    },
    "regions": {
     "source": "https://support.google.com/waze/answer/12075406",
-    "statement": "Not stated in the policy."
+    "statement": "Cloud or hosting services that may be in the European Union, the United States and possibly other countries."
    },
    "retention": [
     {
@@ -12726,7 +12743,7 @@
    },
    "transfers": {
     "source": "https://support.google.com/waze/answer/12075406",
-    "statement": "Not stated in the policy."
+    "statement": "Data may be held in countries outside your own; no safeguards are named."
    },
    "user_controls": [
     {
@@ -13352,16 +13369,16 @@
    "controllers": [
     {
      "country": "Not stated",
-     "name": "YoSmart",
+     "name": "YoSmart Inc",
      "role": "controller",
      "source": "https://doc.yosmart.com/blog/privacy/privacy/"
     }
    ],
    "domain": "yolink",
    "gaps": [
-    "The published policy is short and says nothing about where device data is stored, transfers or retention."
+    "The published policy is short and says nothing about where device data is stored, transfers abroad or retention."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "YoLink",
    "policies": [
     {
@@ -13372,7 +13389,7 @@
    ],
    "recipients": {
     "source": "https://doc.yosmart.com/blog/privacy/privacy/",
-    "statement": "Not stated in the policy."
+    "statement": "Others where needed to comply with the law, provide or bill for services, protect rights or respond to emergencies; and a buyer of the business. Aggregated information may go to third parties. Says it doesn't disclose personal information for direct marketing without consent."
    },
    "regions": {
     "source": "https://doc.yosmart.com/blog/privacy/privacy/",
@@ -13462,7 +13479,7 @@
     }
    ],
    "domain": "zonneplan_one",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Zonneplan ONE",
    "notes": [
     "Zonneplan serves customers in the Netherlands; its statement is published in Dutch."
@@ -13476,11 +13493,11 @@
    ],
    "recipients": {
     "source": "https://www.zonneplan.nl/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Hosting, payment, post and email providers, including Amazon, Mollie, PostNL and DHL; energieleveren.nl for installations; and a credit-check company. Says data isn't sold."
    },
    "regions": {
     "source": "https://www.zonneplan.nl/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Systems are hosted on Amazon servers in Ireland."
    },
    "retention": [
     {
@@ -13509,7 +13526,7 @@
    },
    "transfers": {
     "source": "https://www.zonneplan.nl/privacy",
-    "statement": "Not stated in the policy."
+    "statement": "Shared with third parties only in countries the European Commission recognises as giving comparable protection; for companies in the United States it uses the EU model clauses."
    },
    "vendor": "Zonneplan"
   }

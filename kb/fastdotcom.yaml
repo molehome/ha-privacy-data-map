@@ -3,7 +3,7 @@ domain: fastdotcom
 name: Fast.com
 vendor: Netflix
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,13 +22,15 @@ stated_data:
   statement: Personal information Netflix collects when you interact with its services, as set out in the statement.
   source: https://help.netflix.com/legal/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Netflix group companies; service providers; partners you have a relationship with; marketing providers;
+    advertising companies; and others where needed for legal or safety reasons.'
   source: https://help.netflix.com/legal/privacy
 regions:
   statement: Not stated in the policy.
   source: https://help.netflix.com/legal/privacy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'May be transferred to other countries; transfers from the EEA use Standard Contractual Clauses, and
+    from the UK the International Data Transfer Agreement or Addendum.'
   source: https://help.netflix.com/legal/privacy
 training:
   statement: Not stated in the policy.

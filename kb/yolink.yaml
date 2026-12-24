@@ -3,7 +3,7 @@ domain: yolink
 name: YoLink
 vendor: YoSmart
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,7 +13,7 @@ policies:
 scope:
 - global
 controllers:
-- name: YoSmart
+- name: YoSmart Inc
   country: Not stated
   role: controller
   source: https://doc.yosmart.com/blog/privacy/privacy/
@@ -25,7 +25,9 @@ stated_data:
     and data from third-party services you integrate.
   source: https://doc.yosmart.com/blog/privacy/privacy/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Others where needed to comply with the law, provide or bill for services, protect rights or respond to
+    emergencies; and a buyer of the business. Aggregated information may go to third parties. Says it
+    doesn''t disclose personal information for direct marketing without consent.'
   source: https://doc.yosmart.com/blog/privacy/privacy/
 regions:
   statement: Not stated in the policy.
@@ -37,4 +39,4 @@ training:
   statement: Not stated in the policy.
   source: https://doc.yosmart.com/blog/privacy/privacy/
 gaps:
-- The published policy is short and says nothing about where device data is stored, transfers or retention.
+- The published policy is short and says nothing about where device data is stored, transfers abroad or retention.

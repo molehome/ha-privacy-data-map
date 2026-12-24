@@ -3,7 +3,7 @@ domain: dwd_weather
 name: DWD Weather (custom)
 vendor: Deutscher Wetterdienst
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,13 +24,16 @@ stated_data:
     in log files.
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Website access logs go to third parties only where the law requires it or to prosecute attacks on
+    federal systems. DWD may use service providers, including hosting and cloud providers, who get only what
+    they need.'
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 regions:
   statement: Not stated in the policy.
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Not transferred outside the EU, except to US recipients certified under the EU-U.S. Data Privacy
+    Framework.'
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 training:
   statement: Not stated in the policy.

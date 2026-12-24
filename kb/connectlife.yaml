@@ -3,7 +3,7 @@ domain: connectlife
 name: ConnectLife
 vendor: ConnectLife (Hisense Group)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,16 +24,18 @@ stated_data:
     brand, model and serial number.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Hisense Group companies; providers of hosting, software, support, analytics, security, marketing and
+    surveys; professional advisers; and others where needed to protect rights or investigate fraud.'
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 regions:
-  statement: Not stated in the policy.
+  statement: 'Servers are currently in the European Union; service providers may be in other countries.'
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Hisense Group companies and service providers outside the EU and EEA may receive personal data, under
+    Standard Contractual Clauses, transfer impact assessments and technical measures such as encryption.'
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 training:
-  statement: Not stated in the policy.
+  statement: 'Says its AI features do not use personal data to train or improve the model.'
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 retention:
 - data: Personal data

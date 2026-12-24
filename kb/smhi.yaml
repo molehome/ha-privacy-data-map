@@ -3,7 +3,7 @@ domain: smhi
 name: SMHI
 vendor: SMHI (Swedish Meteorological and Hydrological Institute)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,10 +23,11 @@ stated_data:
     Väder app may ask for your location to update the forecast.
   source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Website analytics data is not shared with third parties; embedded video players such as YouTube and
+    Vimeo set their own cookies.'
   source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
 regions:
-  statement: Not stated in the policy.
+  statement: 'Website analytics data is stored on SMHI''s own servers; nothing is said about other data.'
   source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
 transfers:
   statement: Not stated in the policy.

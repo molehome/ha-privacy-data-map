@@ -3,7 +3,7 @@ domain: ios
 name: Home Assistant iOS
 vendor: Home Assistant Companion app
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,7 +23,8 @@ stated_data:
     and a simple counter are kept, and no notification content is stored on remote servers.
   source: https://companion.home-assistant.io/docs/notifications/notification-details
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Google, through Firebase Cloud Messaging, which delivers the notifications. You can opt out, but
+    notifications then stop working.'
   source: https://companion.home-assistant.io/docs/notifications/notification-details
 regions:
   statement: Not stated in the policy.

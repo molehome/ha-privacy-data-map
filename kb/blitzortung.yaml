@@ -3,11 +3,11 @@ domain: blitzortung
 name: Blitzortung
 vendor: Blitzortung.org (community network)
 status: incomplete
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Blitzortung.org imprint / contact page (no privacy policy found)
+- title: Blitzortung.org privacy policy (on its contact page)
   url: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
   version: Not dated
 scope:
@@ -23,7 +23,8 @@ stated_data:
     address; lightning near your configured location is filtered on your own Home Assistant.'
   source: https://github.com/mrk-its/homeassistant-blitzortung
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Its website uses Google AdSense for advertising, Matomo for analytics and MyBB for its forum; these set
+    their own cookies.'
   source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
 regions:
   statement: Not stated in the policy.
@@ -35,5 +36,5 @@ training:
   statement: Not stated in the policy.
   source: https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
 gaps:
-- Blitzortung.org publishes no privacy policy we could find; the page its privacy link opens is an imprint and contact
-  page.
+- The privacy policy on Blitzortung.org's contact page is short and covers its website; it doesn't describe the live
+  lightning feed the integration uses.

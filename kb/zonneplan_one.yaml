@@ -3,7 +3,7 @@ domain: zonneplan_one
 name: Zonneplan ONE
 vendor: Zonneplan
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,13 +24,15 @@ stated_data:
     and solar output shown in the Zonneplan app.
   source: https://www.zonneplan.nl/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Hosting, payment, post and email providers, including Amazon, Mollie, PostNL and DHL; energieleveren.nl
+    for installations; and a credit-check company. Says data isn''t sold.'
   source: https://www.zonneplan.nl/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Systems are hosted on Amazon servers in Ireland.'
   source: https://www.zonneplan.nl/privacy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'Shared with third parties only in countries the European Commission recognises as giving comparable
+    protection; for companies in the United States it uses the EU model clauses.'
   source: https://www.zonneplan.nl/privacy
 training:
   statement: Not stated in the policy.

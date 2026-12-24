@@ -3,7 +3,7 @@ domain: homematicip_cloud
 name: Homematic IP Cloud
 vendor: Homematic IP (eQ-3)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:

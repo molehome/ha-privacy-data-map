@@ -3,7 +3,7 @@ domain: tessie
 name: Tessie
 vendor: Tessie
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,8 +13,8 @@ policies:
 scope:
 - global
 controllers:
-- name: Tessie
-  country: Not stated
+- name: Tessie Technology LLC
+  country: US
   role: controller
   source: https://www.tessie.com/privacy
 categories:
@@ -25,14 +25,18 @@ stated_data:
   statement: Data collected through Tessie's apps and services, including your location with your consent.
   source: https://www.tessie.com/privacy
 recipients:
-  statement: Not stated in the policy.
-  source: https://www.tessie.com/privacy
+  statement: 'Says it never sells or shares personal information unless legally forced to. It lists companies that
+    process data on its behalf, including Google, Timescale, Mapbox, PostHog, Stripe and AppsFlyer.'
+  source: https://www.tessie.com/privacy/subprocessors
 regions:
-  statement: Not stated in the policy.
-  source: https://www.tessie.com/privacy
+  statement: 'The United States and the other countries on its sub-processor list: Switzerland, the Netherlands, the
+    United Kingdom and Israel.'
+  source: https://www.tessie.com/privacy/dpa
 transfers:
-  statement: Not stated in the policy.
-  source: https://www.tessie.com/privacy
+  statement: 'From the EEA under Standard Contractual Clauses and from the UK under the UK Addendum; Tessie doesn''t
+    take part in the EU-U.S. Data Privacy Framework. These terms are in its data processing agreement, for
+    customers acting as controllers.'
+  source: https://www.tessie.com/privacy/dpa
 training:
   statement: Not stated in the policy.
   source: https://www.tessie.com/privacy

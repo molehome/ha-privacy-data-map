@@ -3,7 +3,7 @@ domain: nws_alerts
 name: NWS Alerts (custom)
 vendor: US National Weather Service (NOAA)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,8 @@ stated_data:
     you send by email is used only to respond.
   source: https://www.weather.gov/privacy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Website information may be shared with other US federal agencies, and with law enforcement and homeland
+    security officials, for example after a security breach.'
   source: https://www.weather.gov/privacy
 regions:
   statement: Not stated in the policy.

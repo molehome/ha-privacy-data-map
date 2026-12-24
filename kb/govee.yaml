@@ -3,33 +3,38 @@ domain: govee
 name: Govee (custom)
 vendor: Govee
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Govee privacy policy (US)
   url: https://us.govee.com/pages/privacy-policy
   version: Not dated
+- title: Govee Privacy Policy (website and shop)
+  url: https://us.govee.com/policies/privacy-policy
+  version: Not dated
 scope:
 - US
 controllers:
-- name: Govee
+- name: Govee Moments Trading Limited (website)
   country: Not stated
   role: controller
-  source: https://us.govee.com/pages/privacy-policy
+  source: https://us.govee.com/policies/privacy-policy
 categories: []
 stated_data:
   statement: Information collected through Govee's website, products and services.
   source: https://us.govee.com/pages/privacy-policy
 recipients:
-  statement: Not stated in the policy.
-  source: https://us.govee.com/pages/privacy-policy
+  statement: 'Govee group companies; payment and anti-fraud companies; insurers; and warehousing and delivery
+    companies. Covers its website and shop.'
+  source: https://us.govee.com/policies/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://us.govee.com/pages/privacy-policy
 transfers:
-  statement: Not stated in the policy.
-  source: https://us.govee.com/pages/privacy-policy
+  statement: 'May be transferred to other countries; transfers from the EEA, Switzerland or the UK to US servers use
+    the EU-US Data Privacy Framework or another mechanism, such as Standard Contractual Clauses.'
+  source: https://us.govee.com/policies/privacy-policy
 training:
   statement: Not stated in the policy.
   source: https://us.govee.com/pages/privacy-policy
@@ -37,5 +42,5 @@ user_controls:
 - statement: Govee says it will never sell, rent or share your information without your authorisation.
   source: https://us.govee.com/pages/privacy-policy
 gaps:
-- The US policy says little about device data, where it is stored, transfers or retention; no UK or EU policy was
-  found.
+- Govee publishes two US policies. Neither describes data from its app or devices separately, and no UK or EU
+  policy was found.

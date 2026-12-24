@@ -3,7 +3,7 @@ domain: dreo
 name: Dreo (custom)
 vendor: Dreo (Hesung Innovation)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,16 +23,21 @@ stated_data:
     it may be uploaded to Dreo's or a service provider's servers.
   source: https://www.dreo.com/pages/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Dreo affiliates; service providers; business partners; online advertising services and marketing
+    partners; law enforcement; and a buyer of the business. Some advertising sharing may count as a sale
+    under California law.'
   source: https://www.dreo.com/pages/privacy-policy
 regions:
-  statement: Not stated in the policy.
+  statement: 'At Dreo''s operating offices and wherever others involved in the processing are located; no countries
+    are named.'
   source: https://www.dreo.com/pages/privacy-policy
 transfers:
-  statement: Not stated in the policy.
+  statement: 'May be transferred to and kept on computers outside your country. Using the services counts as
+    agreement; no transfer safeguards are named.'
   source: https://www.dreo.com/pages/privacy-policy
 training:
-  statement: Not stated in the policy.
+  statement: 'Human reviewers, including service providers, read and annotate your interactions with Dreo AI to
+    improve its machine-learning models, after they are disconnected from your account.'
   source: https://www.dreo.com/pages/privacy-policy
 user_controls:
 - statement: Dreo says it does not sell personal information for money, but may sell or share it for non-monetary
