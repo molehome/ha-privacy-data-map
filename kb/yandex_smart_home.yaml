@@ -2,14 +2,14 @@
 domain: yandex_smart_home
 name: Yandex Smart Home (custom)
 vendor: Yandex
-status: incomplete
-last_checked: '2026-12-21'
+status: draft
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Yandex Privacy Policy
   url: https://yandex.com/legal/confidential/en/
-  version: Not dated
+  version: Dated 26 August 2025
 scope:
 - global
 controllers:
@@ -24,13 +24,16 @@ stated_data:
   statement: Information about users of Yandex products and services, including activity while using them.
   source: https://yandex.com/legal/confidential/en/
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Yandex group companies; partners such as publishers, advertising networks and taxi companies;
+    advertisers; IT providers and consultants; security and identity-check companies; banks and payment
+    companies; regulators and courts where the law requires; and a buyer of the business.'
   source: https://yandex.com/legal/confidential/en/
 regions:
-  statement: Not stated in the policy.
+  statement: 'Data about users in Russia is held in databases in Russia. Other storage countries aren''t named.'
   source: https://yandex.com/legal/confidential/en/
 transfers:
-  statement: 'For EEA users: Russia is outside the EEA and has no European Commission adequacy decision.'
+  statement: 'From the EEA to Russia, which has no European Commission adequacy decision, under Standard Contractual
+    Clauses. Where consent is needed for a transfer, using the services counts as giving it.'
   source: https://yandex.com/legal/confidential/en/
 training:
   statement: Not stated in the policy.
@@ -38,4 +41,5 @@ training:
 notes:
 - The integration exposes your Home Assistant devices to Yandex's Alice voice assistant.
 gaps:
-- Yandex's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed.
+- The live page would not load on 24 December 2026, so this was checked against a copy of the policy saved on 24 October
+  2026.

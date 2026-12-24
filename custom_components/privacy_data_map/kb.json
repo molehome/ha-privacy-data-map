@@ -13397,9 +13397,9 @@
    ],
    "domain": "yandex_smart_home",
    "gaps": [
-    "Yandex's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed."
+    "The live page would not load on 24 December 2026, so this was checked against a copy of the policy saved on 24 October 2026."
    ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Yandex Smart Home (custom)",
    "notes": [
     "The integration exposes your Home Assistant devices to Yandex's Alice voice assistant."
@@ -13408,16 +13408,16 @@
     {
      "title": "Yandex Privacy Policy",
      "url": "https://yandex.com/legal/confidential/en/",
-     "version": "Not dated"
+     "version": "Dated 26 August 2025"
     }
    ],
    "recipients": {
     "source": "https://yandex.com/legal/confidential/en/",
-    "statement": "Not stated in the policy."
+    "statement": "Yandex group companies; partners such as publishers, advertising networks and taxi companies; advertisers; IT providers and consultants; security and identity-check companies; banks and payment companies; regulators and courts where the law requires; and a buyer of the business."
    },
    "regions": {
     "source": "https://yandex.com/legal/confidential/en/",
-    "statement": "Not stated in the policy."
+    "statement": "Data about users in Russia is held in databases in Russia. Other storage countries aren't named."
    },
    "reviewed_by": null,
    "scope": [
@@ -13427,14 +13427,14 @@
     "source": "https://yandex.com/legal/confidential/en/",
     "statement": "Information about users of Yandex products and services, including activity while using them."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
     "source": "https://yandex.com/legal/confidential/en/",
     "statement": "Not stated in the policy."
    },
    "transfers": {
     "source": "https://yandex.com/legal/confidential/en/",
-    "statement": "For EEA users: Russia is outside the EEA and has no European Commission adequacy decision."
+    "statement": "From the EEA to Russia, which has no European Commission adequacy decision, under Standard Contractual Clauses. Where consent is needed for a transfer, using the services counts as giving it."
    },
    "vendor": "Yandex"
   },
