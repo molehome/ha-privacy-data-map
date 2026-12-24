@@ -24,13 +24,6 @@ pirateweather:
   - https://pirateweather.net/
   - https://pirate-weather.apiable.io/
   - https://pirateweather.readthedocs.io/en/latest/
-blitzortung:
-  name: Blitzortung
-  vendor: Blitzortung.org (community network)
-  checked: '2026-12-21'
-  looked_at:
-  - https://www.blitzortung.org/en/
-  - https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1
 dwains_dashboard:
   name: Dwains Dashboard
   vendor: Dwains Dashboard (Dwain Scheeren)
