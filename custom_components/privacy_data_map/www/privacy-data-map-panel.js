@@ -286,7 +286,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         const days = on ? this._checkedDays() : Number(this._data.report.live_medals.days);
         if (days) this._saveMedals(on, days);
       }
-      else this._fetch("sharing_set", false, { key: el.dataset.value, on });
+      else this._fetch("sharing_set", false, { on });
     } else if (action === "medal-days") {
       const days = this._checkedDays();
       if (days) this._saveMedals(true, days);
@@ -453,7 +453,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       tab("automations", `What you send${automationsOpen(automations)}`),
       tab("exposures", "Exposures"),
       dns ? tab("dns", `DNS lookups${dnsOpen(dns)}`) : "",
-      sharing ? tab("sharing", "Sharing") : "",
+      sharing ? tab("sharing", sharing.available || sharing.log.length ? "Sharing" : "Medals") : "",
     ].join("")}</nav>`;
   }
 
@@ -922,7 +922,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       const [domain, integration] = String(p).split("|");
       return `<code>${esc(domain)}</code> used by <code>${esc(integration)}</code>`;
     };
-    const kinds = { health: "Health report", answer: "Answer, as a hash", name: "Answer, by name" };
+    const kinds = { health: "How DNS lookups work here", answer: "What it learned, as a hash", name: "What it learned, by name" };
     const results = { sent: "Sent", refused: "Not accepted", failed: "Not delivered, will try again", sending: "Interrupted: it may have been sent" };
     const state = (key, label, on) => `<button class="switch" role="switch" aria-checked="${on}" aria-label="${label}"
       data-action="${on ? "share-off" : "share-ask"}" data-value="${key}" ${this._busy ? "disabled" : ""}><span class="switch-word">${on ? "On" : "Off"}</span><span
@@ -956,36 +956,35 @@ class PrivacyDataMapPanel extends HTMLElement {
             }</td></tr>`;
       })
       .join("");
-    return `<section class="card">
-      <h2>Sharing with the project</h2>
+    // What was sent stays listed after DNS lookups are turned off.
+    const listed = s.available || s.log.length > 0;
+    const sharing = `<section class="card">
+      <h2>Shared with the project</h2>
       <p class="muted small">Optional, and off unless you turn it on, here or under Configure in the integration's settings.
-        Nothing is sent while a switch is off. Before one goes on, you see exactly what it would send.</p>
+        Nothing is sent while it is off. Before it goes on, you see exactly what it would send.</p>
       ${this._consent && this._consent.key === "live_medals" ? "" : this._renderConsent(s)}
       <div class="grid">
-        <div class="ex ${s.health_on ? "is-on" : ""}"><div class="ex-head"><strong>Weekly health report</strong>${state("share_health", "Weekly health report", s.health_on)}</div>
-          <div class="small helps">${s.health_on ? "Thank you. This helps us fix it for homes like yours." : "Helps us find what fails in homes we can't test in."}</div>
-          <div class="small">${
-            s.health_on
-              ? s.health_due
-                ? `Next one: ${esc(fmtDate(s.health_due))}`
-                : "The first one is being planned, for an hour or more from now."
-              : "Whether Privacy Data Map works here, in totals."
-          }</div>
-          <div class="small"><strong>Used only</strong> to find and fix the DNS servers and Home Assistant versions it fails on, to decide whether
-            learning from reloads is accurate enough to keep, and to decide when a feature is ready to leave beta.</div>
-          <div class="small muted">${s.health_on ? "What it would say now:" : "What it would say:"}</div>
-          ${s.health ? `<pre class="sent">${esc(JSON.stringify(s.health, null, 1))}</pre>` : `<p class="muted small">Ready a few minutes after Home Assistant starts.</p>`}</div>
-        <div class="ex ${s.answers_on ? "is-on" : ""}"><div class="ex-head"><strong>Shared answers</strong>${state("share_answers", "Shared answers", s.answers_on)}</div>
-          <div class="small helps">${s.answers_on ? "Thank you. What your home works out can help every home." : "Helps every home put a name to addresses nobody could identify."}</div>
-          <div class="small">Which integration uses an address nobody could identify. Sent as a hash, one at a time.</div>
-          <div class="small"><strong>Used only</strong> to add the address to the data every home gets. That happens automatically once ten
-            homes agree, and is public, but never says who sent it.</div>
-          <div class="small muted">${s.answers_on ? "Found here:" : "Could be shared:"}</div><div class="small">${found}</div></div>
+        <div class="ex ${s.on ? "is-on" : ""}"><div class="ex-head"><strong>DNS community sharing</strong>${state("share_dns", "DNS community sharing", s.on)}</div>
+          <div class="small helps">${s.on ? "Thank you. What your home learns helps every home." : "Helps make DNS lookups work better in every home."}</div>
+          <div class="small"><strong>Used only</strong> to find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.</div>
+          <div class="grid parts">
+            <div><h3>How well DNS lookups work here</h3>
+              <div class="small">Once a week, in totals. No integration names.${
+                s.on ? (s.health_due ? ` Next one: ${esc(fmtDate(s.health_due))}.` : " The first one is being planned, for an hour or more from now.") : ""
+              }</div>
+              <div class="small muted">${s.on ? "What it would say now:" : "What it would say:"}</div>
+              ${s.health ? `<pre class="sent">${esc(JSON.stringify(s.health, null, 1))}</pre>` : `<p class="muted small">Ready a few minutes after Home Assistant starts.</p>`}</div>
+            <div><h3>What your home has learned</h3>
+              <div class="small">Which integration here uses an address nobody could identify. Sent as a hash, one at a time, and by name only once
+                ten homes agree. It is then public, but never says who sent it.</div>
+              <div class="small muted">${s.on ? "Found here:" : "Could be shared:"}</div><div class="small">${found}</div></div>
+          </div></div>
       </div>
-    </section>
+    </section>`;
+    return `${s.available ? sharing : ""}
     <section class="card">
       <h2>Downloaded from the project</h2>
-      <p class="muted small">This only brings a file in. It is separate from sharing, and also off unless you turn it on, here or under Configure,
+      <p class="muted small">This only brings a file in.${s.available ? " It is separate from sharing, and also off" : " It is off"} unless you turn it on, here or under Configure,
         where it is called Live medal updates.</p>
       ${this._consent && this._consent.key === "live_medals" ? this._renderConsent(s) : ""}
       <div class="grid">
@@ -999,9 +998,13 @@ class PrivacyDataMapPanel extends HTMLElement {
             medals ? " Turn it off and new medals come with the next release instead." : ""
           } You can see the latest at any time <a href="${esc(s.kb_url)}" target="_blank" rel="noopener noreferrer">on the website</a>.</div>
           <div class="small"><strong>Nothing about your home is sent.</strong> It asks for one file, the same one for everybody. As with any web
-            request, the site's host sees your IP address. These requests aren't in the list below, which is for what you share.</div></div>
+            request, the site's host sees your IP address.${listed ? " These requests aren't in the list below, which is for what you share." : ""}</div></div>
       </div>
-    </section>
+    </section>${listed ? this._renderSent(s, log) : ""}`;
+  }
+
+  _renderSent(s, log) {
+    return `
     <section class="card flush">
       <div class="section-head"><h2>Everything sent</h2>${
           s.log.length ? `<button data-action="download-sent">Download the list</button>` : `<span class="muted small">Kept only on this Home Assistant</span>`
@@ -1479,7 +1482,7 @@ function medalStatus(m) {
 function networkNote(report) {
   const on = [];
   if (report && report.live_medals) on.push("the medal download from the internet");
-  if (report && report.sharing && report.sharing.length) on.push("sharing with the project (see the Sharing tab)");
+  if (report && report.sharing) on.push("DNS community sharing (see the Sharing tab)");
   if (report && report.dns) on.push("reading your DNS server on your local network");
   return on.length
     ? `Read-only · network calls you turned on: ${on.join(", and ")} (turn off in the integration's options)`
@@ -1666,6 +1669,8 @@ const STYLES = `
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
   .ex { border: 1px solid var(--divider-color); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
   .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .parts > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .parts h3 { margin: 6px 0 0; font-size: 14px; }
   .ex-head.wraps { flex-wrap: wrap; }
   .ex-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   .ex select, .ex input[type=number] { min-height: 36px; box-sizing: border-box; padding: 4px 8px; border-radius: 8px; font: inherit; font-size: 16px;

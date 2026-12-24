@@ -85,7 +85,6 @@ CREATE TABLE IF NOT EXISTS share_seen (
 CREATE TABLE IF NOT EXISTS share_answers (
   hash      TEXT NOT NULL,                  -- PBKDF2 of "domain|integration"
   home_hash TEXT NOT NULL,                  -- HMAC of this answer and the network block, so one home's answers don't match
-  how       TEXT NOT NULL CHECK (how IN ('reload', 'off')),
   day       TEXT NOT NULL,
   PRIMARY KEY (hash, home_hash)
 ) WITHOUT ROWID;

@@ -8,7 +8,7 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b20 (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b21 (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded and one switch for sharing, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -72,7 +72,8 @@ Nothing.
 - **Never send AdGuard Home an `older_than` it didn't give you.** It answers "nothing" instead of an error.
 - **Changing what sharing sends means changing the consent.** Fields are pinned in `sharing.py`, `site/worker/share.js`, tests,
   the options screen, `docs/SHARING.md` and the privacy notice. Lowering the ten-home mark needs fresh consent too.
-- **Nobody handles shared answers.** `share-leads.yml` adds them and releases by itself, so a listed address must stay weak
+- **Don't add a field to what is shared unless something is decided from it** (maintainer: "I really don't want any data that isn't highly useful").
+- **Nobody handles learned answers.** `share-leads.yml` adds them and releases by itself, so a listed address must stay weak
   evidence: never Matched, never a "says it's local" repair. Keep that file's name: the site trusts only it.
 - **Name no integration in `addresses.py`.** If one is judged wrongly, fix the rule for all like it. A test checks.
 - **Hosts from the user's setup stay in memory and in the panel.** Beside the report, never in it. A test checks.

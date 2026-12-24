@@ -46,10 +46,50 @@ from custom_components.privacy_data_map.sharing import (
 )
 
 BASE = "custom_components.privacy_data_map"
-BOTH = {"share_health": True, "share_answers": True}
+ON = {"share_dns": True}
+DNS = {"url": "http://192.0.2.1"}
 PAIR = "example.com|hue"
 # site/test/share.test.mjs has the same value.
 PAIR_HASH = "d90682c35384f06c1cd242988540c5787992f12c6b47cd0c2271e11899d5daff"
+
+
+class FakeDns:
+    """DNS lookups that have worked something out, without a server."""
+
+    def __init__(self, *_args: Any) -> None:
+        self.shareable: set[str] = set()
+        self.config = {"server": "adguard"}
+        self.status = SimpleNamespace(error_key=None, last_read="x")
+        self.done_on: str | None = None
+        self.open_alerts = 0
+
+    def counts(self) -> dict[str, Any]:
+        """As the real one counts."""
+        return {
+            "confidence": {"matched": 30, "not_identified": 4},
+            "timing_check": {"right": 4, "wrong": 0},
+            "learning": {"done_on": self.done_on},
+        }
+
+    async def async_load(self) -> None:
+        """Nothing to load."""
+
+    async def async_stop(self) -> None:
+        """Nothing to stop."""
+
+    def async_start(self) -> None:
+        """Nothing to start."""
+
+    def probable_owners(self) -> tuple[str, ...]:
+        """Not what is tested here."""
+        return ()
+
+    def view(self) -> dict[str, Any]:
+        """Not what is tested here."""
+        return {}
+
+    def apply_to(self, report: dict[str, Any]) -> None:
+        """Not what is tested here."""
 
 
 @pytest.fixture(autouse=True)
@@ -62,6 +102,7 @@ def beta_fixture():
     with (
         patch(f"{BASE}.async_dns_available", _yes),
         patch(f"{BASE}.config_flow.async_dns_available", _yes),
+        patch(f"{BASE}.DnsObserver", FakeDns),
     ):
         yield
 
@@ -72,8 +113,8 @@ async def setup_fixture(hass: HomeAssistant, home) -> Callable:
     assert await async_setup_component(hass, "http", {})
     entries = []
 
-    async def _setup(**options: bool) -> tuple[MockConfigEntry, Sharing]:
-        entry = MockConfigEntry(domain=DOMAIN, options=options)
+    async def _setup(**options: Any) -> tuple[MockConfigEntry, Sharing]:
+        entry = MockConfigEntry(domain=DOMAIN, options={"dns": DNS, **options})
         entry.add_to_hass(hass)
         entries.append(entry)
         assert await hass.config_entries.async_setup(entry.entry_id)
@@ -95,19 +136,9 @@ def site_fixture(aioclient_mock: AiohttpClientMocker) -> AiohttpClientMocker:
     return aioclient_mock
 
 
-def found(sharing: Sharing, **pairs: str) -> None:
+def found(sharing: Sharing, *pairs: str) -> None:
     """Pretend that this home worked something out."""
-    sharing.coordinator.dns = SimpleNamespace(
-        shareable={k.replace("__", "|").replace("_", "."): v for k, v in pairs.items()},
-        config={"server": "adguard"},
-        status=SimpleNamespace(error_key=None, last_read="x"),
-        counts=lambda: {
-            "confidence": {"matched": 30, "likely": 7},
-            "timing_check": {"right": 4, "wrong": 0},
-            "learning": {"done_on": None},
-        },
-        open_alerts=0,
-    )
+    sharing.coordinator.dns.shareable = set(pairs)
 
 
 async def run(sharing: Sharing, freezer: FrozenDateTimeFactory, days: float) -> None:
@@ -125,14 +156,19 @@ def sent(site: AiohttpClientMocker) -> list[tuple[str, Any]]:
     ]
 
 
+def answers(site: AiohttpClientMocker) -> int:
+    """How many hashes reached the site."""
+    return sum(kind == "answer" for kind, _ in sent(site))
+
+
 async def test_off_by_default(setup, site, freezer) -> None:
     """Weeks pass and nothing is sent, though the preview works."""
     _entry, sharing = await setup()
-    found(sharing, example_com__hue="reload")
+    found(sharing, PAIR)
     await run(sharing, freezer, 20)
     assert sent(site) == []
     view = sharing.view()
-    assert (view["health_on"], view["answers_on"]) == (False, False)
+    assert (view["available"], view["on"]) == (True, False)
     assert view["health"]["dns"] == "adguard"
     assert view["log"] == []
 
@@ -141,8 +177,7 @@ async def test_health_report_holds_only_the_agreed_fields(
     hass: HomeAssistant, setup, site, freezer
 ) -> None:
     """Exactly these, whatever is set up; once a calendar week; and logged."""
-    _entry, sharing = await setup(share_health=True)
-    found(sharing, example_com__hue="reload")
+    _entry, sharing = await setup(**ON)
     await sharing.async_check()
     assert sent(site) == [], "never at once"
     await run(sharing, freezer, 28)
@@ -151,8 +186,11 @@ async def test_health_report_holds_only_the_agreed_fields(
     assert 4 <= len(reports) <= 6
     body = reports[0][1]
     assert tuple(body) == HEALTH_FIELDS
-    assert body["matched"] == "21-50"
-    assert body["likely"] == "6-20"
+    assert body["reload_right"] == "1-5"
+    # A number that means nothing yet isn't sent.
+    assert body["unidentified"] == "learning"
+    sharing.coordinator.dns.done_on = "2026-12-29"
+    assert (await sharing.async_preview())["health"]["unidentified"] == "1-5"
     text = json.dumps(reports)
     for private in ("hive", "zha", "example", "climate", hass.config.time_zone):
         assert private not in text
@@ -168,22 +206,22 @@ async def test_health_report_holds_only_the_agreed_fields(
 
 async def test_answers_go_one_at_a_time_as_a_hash(setup, site, freezer) -> None:
     """Without anything that ties one to another or to the health report."""
-    _entry, sharing = await setup(share_answers=True)
-    found(sharing, example_com__hue="reload", other_org__tibber="off")
+    _entry, sharing = await setup(**ON)
+    found(sharing, PAIR, "other.org|tibber")
     await sharing.async_check()
     assert sent(site) == []
     await run(sharing, freezer, 8)
     bodies = [body for kind, body in sent(site) if kind == "answer"]
-    assert len(bodies) == len(sent(site)) == 2
-    assert {"v": 1, "hash": PAIR_HASH, "how": "reload"} in bodies
-    assert all(set(b) == {"v", "hash", "how"} for b in bodies)
-    times = {e["when"] for e in sharing.view()["log"]}
-    assert len(times) == 2
+    assert len(bodies) == 2
+    assert {"v": 2, "hash": PAIR_HASH} in bodies
+    assert all(set(b) == {"v", "hash"} for b in bodies)
+    log = sharing.view()["log"]
+    assert len({e["when"] for e in log}) == len(log)
     # Not again for months, and then once.
     await run(sharing, freezer, 70)
-    assert len(sent(site)) == 2
+    assert answers(site) == 2
     await run(sharing, freezer, 25)
-    assert len(sent(site)) == 4
+    assert answers(site) == 4
 
 
 async def test_the_name_goes_only_when_asked(
@@ -192,12 +230,13 @@ async def test_the_name_goes_only_when_asked(
     """Once, some time after the site says that enough homes agree."""
     aioclient_mock.post(SHARE_ANSWER_URL, json={"ok": True, "ask": True})
     aioclient_mock.post(SHARE_NAME_URL, json={"ok": True})
-    _entry, sharing = await setup(share_answers=True)
-    found(sharing, example_com__hue="reload")
+    aioclient_mock.post(SHARE_HEALTH_URL, json={"ok": True})
+    _entry, sharing = await setup(**ON)
+    found(sharing, PAIR)
     await run(sharing, freezer, 30)
-    assert sent(aioclient_mock) == [
-        ("answer", {"v": 1, "hash": PAIR_HASH, "how": "reload"}),
-        ("name", {"v": 1, "domain": "example.com", "integration": "hue"}),
+    assert [m for m in sent(aioclient_mock) if m[0] != "health"] == [
+        ("answer", {"v": 2, "hash": PAIR_HASH}),
+        ("name", {"v": 2, "domain": "example.com", "integration": "hue"}),
     ]
 
 
@@ -205,8 +244,8 @@ async def test_turning_off_and_changing_its_mind(
     hass: HomeAssistant, setup, site, freezer
 ) -> None:
     """Off means nothing more; an answer that no longer holds is dropped."""
-    entry, sharing = await setup(**BOTH)
-    found(sharing, example_com__hue="reload")
+    entry, sharing = await setup(**ON)
+    found(sharing, PAIR)
     await sharing.async_check()
     assert [w["pair"] for w in sharing.view()["waiting"]] == [PAIR]
     found(sharing)
@@ -223,7 +262,7 @@ async def test_failures_are_tried_again_tomorrow(
 ) -> None:
     """Not every ten minutes; and a refusal isn't repeated until next week."""
     aioclient_mock.post(SHARE_HEALTH_URL, status=503)
-    _entry, sharing = await setup(share_health=True)
+    _entry, sharing = await setup(**ON)
     await run(sharing, freezer, 4)
     assert 2 <= len(sent(aioclient_mock)) <= 4
     assert sharing.view()["log"][0]["result"] == "failed"
@@ -238,7 +277,7 @@ async def test_log_survives_and_goes_with_the_integration(
     hass: HomeAssistant, setup, site, freezer, hass_storage
 ) -> None:
     """Kept here only, and deleted when the integration is removed."""
-    entry, sharing = await setup(share_health=True)
+    entry, sharing = await setup(**ON)
     await run(sharing, freezer, 2)
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
@@ -248,10 +287,63 @@ async def test_log_survives_and_goes_with_the_integration(
     assert f"{DOMAIN}.sharing" not in hass_storage
 
 
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ({"dns": DNS, "share_health": True, "share_answers": True}, ON),
+        ({"dns": DNS, "share_health": True, "share_answers": False}, {}),
+        ({"dns": DNS, "share_answers": True}, {}),
+        ({"share_health": True, "share_answers": True}, {}),
+        ({"dns": None, **ON}, {}),
+        ({"dns": DNS, "share_dns": False}, {"share_dns": False}),
+    ],
+)
+async def test_a_yes_is_never_stretched(setup, site, freezer, before, after) -> None:
+    """Two earlier choices become one only if both were yes; none without DNS."""
+    entry, sharing = await setup(**{"dns": None, **before})
+    options = {k: v for k, v in entry.options.items() if k != "dns"}
+    assert options == after
+    await run(sharing, freezer, 3)
+    assert bool(sent(site)) == bool(after.get("share_dns"))
+
+
+async def test_without_dns_lookups_it_is_not_offered(
+    hass: HomeAssistant, setup, site, freezer, hass_ws_client
+) -> None:
+    """Turning them off turns it off, the log stays, and adding them asks again."""
+    entry, sharing = await setup(**ON)
+    client = await hass_ws_client(hass)
+    await run(sharing, freezer, 2)
+    count = len(sent(site))
+    assert count == 1
+    flow = hass.config_entries.options
+    result = await flow.async_init(entry.entry_id)
+    result = await flow.async_configure(result["flow_id"], {"next_step_id": "dns_off"})
+    await flow.async_configure(result["flow_id"], {})
+    await hass.async_block_till_done()
+    assert entry.options == {}
+    sharing = entry.runtime_data.sharing
+    view = sharing.view()
+    assert (view["available"], view["on"], len(view["log"])) == (False, False, 1)
+    result = await flow.async_init(entry.entry_id)
+    assert "sharing" not in result["menu_options"]
+    for command in ({"type": "sharing_set", "on": True}, {"type": "sharing_preview"}):
+        await client.send_json_auto_id(
+            {**command, "type": f"{DOMAIN}/{command['type']}"}
+        )
+        assert (await client.receive_json())["error"]["code"] == "not_loaded"
+    await run(sharing, freezer, 15)
+    assert len(sent(site)) == count
+    hass.config_entries.async_update_entry(entry, options={"dns": DNS})
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert not entry.runtime_data.sharing.on
+
+
 async def test_options_show_it_first(hass: HomeAssistant, setup) -> None:
-    """Both off, with the exact report on the same screen."""
+    """Off, with the exact report on the same screen."""
     entry, sharing = await setup()
-    found(sharing, example_com__hue="reload")
+    found(sharing, PAIR)
     flow = hass.config_entries.options
     result = await flow.async_init(entry.entry_id)
     assert "sharing" in result["menu_options"]
@@ -260,14 +352,14 @@ async def test_options_show_it_first(hass: HomeAssistant, setup) -> None:
     shown = result["description_placeholders"]
     assert tuple(json.loads(shown["health"])) == HEALTH_FIELDS
     assert shown["answers"] == "example.com → hue"
-    assert [k.default() for k in result["data_schema"].schema] == [False, False]
-    result = await flow.async_configure(result["flow_id"], {"share_health": True})
+    assert [k.default() for k in result["data_schema"].schema] == [False]
+    result = await flow.async_configure(result["flow_id"], ON)
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    assert entry.options == {"share_health": True, "share_answers": False}
+    assert entry.options == {"dns": DNS, **ON}
     # It shows up in the user's own map, and says what for.
     own = next(i for i in entry.runtime_data.data.integrations if i.domain == DOMAIN)
-    assert own.name == "Privacy Data Map (health report)"
+    assert own.name == "Privacy Data Map (DNS community sharing)"
     assert own.connection == "cloud"
     assert "once a week" in own.note
 
@@ -285,13 +377,12 @@ async def test_switches_on_the_tab(  # noqa: PLR0917
 
     shown = (await send("sharing_preview"))["result"]["sharing"]
     assert tuple(shown["health"]) == HEALTH_FIELDS
-    assert not shown["health_on"]
-    assert entry.options == {}
+    assert not shown["on"]
+    assert entry.options == {"dns": DNS}
 
-    result = (await send("sharing_set", key="share_health", on=True))["result"]
-    assert result["sharing"]["health_on"]
-    assert not result["sharing"]["answers_on"]
-    assert entry.options == {"share_health": True}
+    result = (await send("sharing_set", on=True))["result"]
+    assert result["sharing"]["on"]
+    assert entry.options == {"dns": DNS, **ON}
     assert entry.runtime_data.sharing is sharing
     own = next(i for i in entry.runtime_data.data.integrations if i.domain == DOMAIN)
     assert own.connection == "cloud"
@@ -301,9 +392,11 @@ async def test_switches_on_the_tab(  # noqa: PLR0917
     await run(sharing, freezer, 2)
     assert [kind for kind, _ in sent(site)] == ["health"]
 
-    result = (await send("sharing_set", key="share_health", on=False))["result"]
+    result = (await send("sharing_set", on=False))["result"]
     assert result["sharing"]["health_due"] is None
-    assert not any(i["domain"] == DOMAIN for i in result["report"]["integrations"])
+    # Only the reading of the DNS server is left, on the local network.
+    own = [i for i in result["report"]["integrations"] if i["domain"] == DOMAIN]
+    assert [i["connection"] for i in own] == ["local"]
     await run(sharing, freezer, 15)
     assert len(sent(site)) == 1
 
@@ -312,21 +405,21 @@ async def test_switches_on_the_tab(  # noqa: PLR0917
     hass_admin_user.groups = []
     for command in (
         ("sharing_preview", {}),
-        ("sharing_set", {"key": "share_health", "on": True}),
+        ("sharing_set", {"on": True}),
     ):
         assert (await send(command[0], **command[1]))["error"]["code"] == "unauthorized"
-    assert entry.options["share_health"] is False
+    assert entry.options["share_dns"] is False
 
 
 async def test_turning_off_stops_one_about_to_go(setup, site, freezer) -> None:
     """Turned off between writing it to the log and sending it."""
-    _entry, sharing = await setup(share_health=True)
+    _entry, sharing = await setup(**ON)
     await sharing.async_check()
     freezer.tick(timedelta(days=2))
     save = Store.async_save
 
     async def _save(store, data):
-        sharing.health = False
+        sharing.agreed = False
         await save(store, data)
 
     with patch.object(Store, "async_save", _save):
@@ -344,7 +437,7 @@ def test_the_tab_asks_in_the_words_of_the_options_screen() -> None:
     assert '"component.privacy_data_map.options.step.sharing"' in panel
     for path in ("`data.${key}`", "`data_description.${key}`", '"description"'):
         assert f"text({path}" in panel
-    assert set(step["data"]) == set(step["data_description"]) == set(BOTH)
+    assert set(step["data"]) == set(step["data_description"]) == set(ON)
     for name in re.findall(r"{(\w+)}", step["description"]):
         assert re.search(rf"\b{name}: ", panel), name
     assert "asked.title && asked.use && asked.all" in panel
@@ -371,7 +464,7 @@ async def test_the_log_is_what_really_went_out(setup, freezer, hass_storage) -> 
     app.router.add_post("/health", _receive)
     server = TestServer(app, host="127.0.0.1")
     await server.start_server(access_log=None)
-    _entry, sharing = await setup(share_health=True)
+    _entry, sharing = await setup(**ON)
     with patch(f"{BASE}.sharing.SHARE_HEALTH_URL", str(server.make_url("/health"))):
         await run(sharing, freezer, 2)
     await server.close()
@@ -385,7 +478,7 @@ async def test_the_log_is_what_really_went_out(setup, freezer, hass_storage) -> 
 
 
 def test_uses_are_stated_everywhere_the_same() -> None:
-    """Under each switch, in the panel and in the notice: a new use needs new consent."""
+    """Under the switch, in the panel and in the notice: a new use needs new consent."""
     root = Path(__file__).parents[1]
     part = root / "custom_components" / "privacy_data_map"
     strings = json.loads((part / "translations" / "en.json").read_text())
@@ -399,13 +492,13 @@ def test_uses_are_stated_everywhere_the_same() -> None:
         )
     ]
     for use in (
-        "find and fix the DNS servers and Home Assistant versions it fails on",
-        "learning from reloads is accurate enough to keep",
-        "when a feature is ready to leave beta",
-        "add the address to the data every home gets|add it to the data every home gets",
+        "find and fix the DNS servers it can't read",
+        "check that what homes learn is right",
+        "decide when DNS lookups are ready to leave beta",
+        "add addresses that ten homes agree on to the data every home gets",
     ):
         for place in places:
-            assert any(option in place for option in use.split("|")), use
+            assert use in place, use
     # An earlier use that was dropped.
     assert not any("developer to document" in place for place in places)
 
@@ -451,7 +544,6 @@ def test_anything_personal_is_left_out() -> None:
         "hosts": {
             h: {"host": h, "step": "learned", "owners": [o]} for h, o in names.items()
         },
-        "clues": {"b.good-vendor.co.uk": {"hive": {"stopped": True}}},
     }
     # Already identified, or not settled: nothing to share.
     data["hosts"]["api.hivehome.com"] = {"step": "matched", "owners": ["hive"]}
@@ -461,7 +553,4 @@ def test_anything_personal_is_left_out() -> None:
         domains={"hue", "hive", "my_private_thing"},
     )
     observer._find_shareable(installed, data)
-    assert observer.shareable == {
-        "good-vendor.com|hue": "reload",
-        "good-vendor.co.uk|hive": "off",
-    }
+    assert observer.shareable == {"good-vendor.com|hue", "good-vendor.co.uk|hive"}

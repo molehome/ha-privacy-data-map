@@ -9135,7 +9135,7 @@
     }
    ],
    "domain": "privacy_data_map",
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "name": "Privacy Data Map (optional updates and sharing)",
    "notes": [
     "In normal versions, live medal updates are the only internet connection Privacy Data Map can make.",
@@ -9145,7 +9145,7 @@
     {
      "title": "privacydatamap.org Privacy notice",
      "url": "https://privacydatamap.org/privacy/",
-     "version": "Last updated 23 December 2026"
+     "version": "Last updated 24 December 2026"
     }
    ],
    "recipients": {
@@ -9163,12 +9163,12 @@
      "source": "https://privacydatamap.org/privacy/#live-medals"
     },
     {
-     "data": "Health reports (beta versions, if turned on)",
+     "data": "Weekly reports on DNS lookups (beta versions, if turned on)",
      "period": "Never stored. Weekly totals are kept for 400 days, and a keyed network fingerprint for 8 days.",
      "source": "https://privacydatamap.org/privacy/#sharing"
     },
     {
-     "data": "Shared answers (beta versions, if turned on)",
+     "data": "What a home has learned (beta versions, if turned on)",
      "period": "100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful.",
      "source": "https://privacydatamap.org/privacy/#sharing"
     }
@@ -9179,7 +9179,7 @@
    ],
    "stated_data": {
     "source": "https://privacydatamap.org/privacy/#sharing",
-    "statement": "Only what you turn on. Live medal updates ask privacydatamap.org for one file, once a day or as often as you choose, and say nothing about your home. In beta versions, a weekly health report says whether it works, in totals, and shared answers send a hash of one address and one integration, or their names once ten networks agree. No identifier, country or list of integrations."
+    "statement": "Only what you turn on. Live medal updates fetch one file and say nothing about your home. In beta versions, DNS community sharing says once a week, in totals, how well DNS lookups work, and sends a hash of one address and one integration you use, or their names once ten networks agree. No identifier, country or list of integrations."
    },
    "status": "draft",
    "user_controls": [
@@ -9189,7 +9189,7 @@
     },
     {
      "source": "https://privacydatamap.org/privacy/#sharing",
-     "statement": "Both kinds of sharing are off by default. Turning one off stops anything more, but what was sent can't be deleted, because nothing says which home it came from."
+     "statement": "DNS community sharing is off by default. Turning it off stops anything more, but what was sent can't be deleted, because nothing says which home it came from."
     }
    ],
    "vendor": "Privacy Data Map project (privacydatamap.org)"

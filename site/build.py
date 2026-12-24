@@ -496,7 +496,7 @@ def home(entries: list[dict]) -> str:
     <li><strong>Change your setup.</strong> It only reads.</li>
     <li><strong>Make network calls you didn't ask for.</strong> The knowledge base ships inside the integration.
     The exceptions are optional and off by default: <a href="/reviews/#live-medals">live medal updates</a> and, in beta
-    versions, <a href="/privacy/#sharing">sharing with the project</a> and reading your own DNS server.</li>
+    versions, reading your own DNS server and <a href="/privacy/#sharing">DNS community sharing</a>.</li>
     <li><strong>Store your data.</strong> It keeps labels and counts, never values, names or locations.</li>
   </ul>
 </section>

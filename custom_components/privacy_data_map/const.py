@@ -49,9 +49,10 @@ LIVE_MEDALS_URL: Final = "https://privacydatamap.org/api/live-medals"
 # Ed25519 public key; the private key exists only as a Cloudflare Worker secret.
 LIVE_MEDALS_PUBLIC_KEY: Final = "57iHZvtHtqegjDeus5F2DBFa5bQOE2tlg+yUwmshmuM="
 
-# Opt-in sharing with the project (each off by default). See sharing.py.
-CONF_SHARE_HEALTH: Final = "share_health"
-CONF_SHARE_ANSWERS: Final = "share_answers"
+# DNS community sharing (opt-in, off by default). See sharing.py.
+CONF_SHARE_DNS: Final = "share_dns"
+# Two separate choices before 0.2.0b21.
+CONF_SHARE_OLD: Final = ("share_health", "share_answers")
 SHARE_HEALTH_URL: Final = "https://privacydatamap.org/api/share/health"
 SHARE_ANSWER_URL: Final = "https://privacydatamap.org/api/share/answer"
 SHARE_NAME_URL: Final = "https://privacydatamap.org/api/share/name"

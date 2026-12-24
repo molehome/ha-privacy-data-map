@@ -34,8 +34,7 @@ from .const import (
     ANSWER_CLEAR,
     CONF_LIVE_MEDALS,
     CONF_LIVE_MEDALS_DAYS,
-    CONF_SHARE_ANSWERS,
-    CONF_SHARE_HEALTH,
+    CONF_SHARE_DNS,
     CONNECTION_CLOUD,
     CONNECTION_UNKNOWN,
     DOMAIN,
@@ -275,7 +274,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             self.hass,
             live_medals=self.live_medals.status if self.live_medals else None,
             dns=self.dns is not None,
-            sharing=self.sharing.on if self.sharing else [],
+            sharing=bool(self.sharing and self.sharing.on),
             answers=self.baseline["answers"],
             seen=self.dns.probable_owners() if self.dns else (),
         )
@@ -431,16 +430,13 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         await self._store.async_save(self.baseline)
         return True
 
-    async def async_share(self, key: str, on: bool) -> bool:
-        """Turn one kind of sharing on or off: the same option as under Configure."""
-        if self.sharing is None:
+    async def async_share(self, on: bool) -> bool:
+        """Turn sharing on or off: the same option as under Configure."""
+        if self.sharing is None or self.dns is None:
             return False
-        options = {**self.config_entry.options, key: on}
+        options = {**self.config_entry.options, CONF_SHARE_DNS: on}
         self.hass.config_entries.async_update_entry(self.config_entry, options=options)
-        await self.sharing.async_agree(
-            health=bool(options.get(CONF_SHARE_HEALTH)),
-            answers=bool(options.get(CONF_SHARE_ANSWERS)),
-        )
+        await self.sharing.async_agree(on)
         # It is in the user's own record of processing while on.
         await self.async_refresh()
         return True

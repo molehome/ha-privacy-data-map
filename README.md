@@ -107,7 +107,7 @@ What is coming in 0.2.0, on trial now. To try it, open Privacy Data Map in the M
 | [Exposures you can act on](docs/GUIDE.md#exposures-you-can-act-on) | How to change each one, or mark it as fine with you |
 | [Alerts without YAML](docs/GUIDE.md#alerts-and-automations) | A blueprint, an Activity entity and an "Items to review" sensor |
 | [DNS lookups](docs/GUIDE.md#dns-lookups-beta-off-by-default) | Off by default. Checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network |
-| [Sharing](docs/GUIDE.md#sharing-with-the-project-beta-off-by-default) | Off by default. Two separate choices that help the project. You see exactly what is sent, before and after |
+| [DNS community sharing](docs/GUIDE.md#dns-community-sharing-beta-off-by-default) | Off by default, and only offered with DNS lookups on. Helps make them work better in every home. You see exactly what is sent, before and after |
 
 They also store, on your Home Assistant only:
 

@@ -1,38 +1,49 @@
-# Sharing with the project
+# DNS community sharing
 
-Built in 0.2.0b9 and fully automatic since 0.2.0b11 (23 December 2026), in beta versions with DNS lookups. Two choices, each off by default. **Privacy
-comes first:** if a change here would trade a home's privacy for better data, privacy wins.
+One choice, off by default, only in beta versions and only offered with DNS lookups on. Built in 0.2.0b9 as two choices, fully automatic since
+0.2.0b11, and one choice since 0.2.0b21 (24 December 2026). **Privacy comes first:** if a change here would trade a home's privacy for better
+data, privacy wins.
 
-| | Health report | Shared answers |
+**Used only to** find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.
+
+| | Report | Learned answers |
 | --- | --- | --- |
-| Used only to | Find and fix the DNS servers and Home Assistant versions it fails on; decide whether learning from reloads is accurate enough to keep; decide when a feature can leave beta | Add an address to the data every home gets |
 | When | Once a calendar week, at a random time | Each one once, at its own random time within a week; again after 90 days if it still holds |
-| Sent | The fields below | A hash of one domain and one integration, and whether a reload or turning off showed it |
+| Sent | The fields below | A hash of one domain and one integration |
 | Useful from | One home | Ten homes that agree |
 
-**A new use needs new consent.** These uses are written under each switch on the options screen, in the Sharing tab and in the privacy notice. Change
-all of them together, and ask people again.
+**A new use needs new consent.** These uses are written under the switch on the options screen, in the Sharing tab and in the privacy notice.
+Change all of them together, and ask people again.
 
-## Health report
+**Why one choice.** Both parts serve DNS lookups alone, and are asked only of people who connected their own server. The cost is that nobody can
+send the report without the answers, so the screen that asks says plainly that an answer reveals an integration in use. A yes to only one of the
+two earlier choices was not carried over: it goes off.
+
+**Why not without DNS lookups.** The report would hold only a version, and there would be no answers.
+
+## Report
 
 `HEALTH_FIELDS` in `sharing.py` and `HEALTH` in `site/worker/share.js`. Tests pin both, and the site refuses anything else.
+**A field stays only if something is decided from it.**
 
-| Field | Values |
-| --- | --- |
-| `v` | 1 |
-| `pdm`, `ha` | Versions; Home Assistant's without the patch number. An unusual version of ours is `other` |
-| `install` | `os`, `container`, `core`, `other` |
-| `dns` | `none`, `telltale`, `adguard`, `pihole` |
-| `reading` | `off`, `waiting`, `ok`, or which kind of error |
-| `learning` | `off`, `running`, `done` |
-| `matched`, `likely`, `unidentified` | How many lookups, in bands: `0`, `1-5`, `6-20`, `21-50`, `51+` |
-| `reload_right`, `reload_wrong` | How learning from reloads does on addresses already known, in the same bands |
+| Field | Values | Decides |
+| --- | --- | --- |
+| `v` | 2 | |
+| `pdm` | Version. An unusual one is `other` | Whether a newer version fixed a server that failed |
+| `dns` | `telltale`, `adguard`, `pihole` | Which server to fix |
+| `reading` | `waiting`, `ok`, or which kind of error | What to fix |
+| `unidentified` | `learning` until learning ends, then how many: `0`, `1-5`, `6-20`, `21-50`, `51+` | Whether DNS lookups are ready to leave beta |
+| `reload_right`, `reload_wrong` | How learning from reloads does on addresses already known, in the same bands | Whether to keep learning from reloads |
 
-The site adds one to a weekly total for each field (and for two pairs: server with reading, right with wrong) and
+Dropped in 0.2.0b21, because nothing could be decided from them: Home Assistant's version and how it is installed (counted alone, they couldn't
+say which one fails), whether learning has finished, how many were matched or likely, and with an answer, whether a reload or turning off
+showed it.
+
+The site adds one to four weekly totals (`TOTALS`: homes; version, server and reading together; unidentified; right with wrong) and
 discards the report. With few homes, totals can still describe a single one, so they are never published: the Worker
 emails them to the maintainer on Mondays.
 
-## Shared answers
+## Learned answers
 
 1. A home learns which integration looks up an address ([how](DNS-INTEGRATION.md#learning-from-reloads)).
 2. It leaves out anything that could be personal (below), then sends `PBKDF2("domain|integration")`.
@@ -65,7 +76,7 @@ beta, the data is committed and waits for the maintainer's next release.
 **We don't contact other projects.** An earlier plan was to ask developers to document an address at 50 homes. Nobody would
 be there to answer them, and GitHub's rules forbid bulk automated activity.
 
-**Health report totals** need no action. They are emailed for information.
+**Report totals** need no action. They are emailed for information.
 
 Left out before hashing, because a hash can be guessed:
 
@@ -82,11 +93,12 @@ Left out before hashing, because a hash can be guessed:
 - **Network addresses aren't stored.** Keyed fingerprints only: a day or two for the daily limit (40 messages a network), 8
   days for reports, 100 days for answers.
 - **The hash is slow** (100,000 rounds), so guessing costs something.
-- **At least an hour's delay** after turning either on, and turning it off stops everything not yet sent.
-- **Two places, one setting.** The Sharing tab's switches change the same option as the options screen, and ask in the same words: the panel reads them from the same translation, and turns nothing on if it can't show them. Green with a tick is on, grey is off; never red, because off is a fine choice.
+- **At least an hour's delay** after turning it on, and turning it off stops everything not yet sent.
+- **Two places, one setting.** The Sharing tab's switch changes the same option as the options screen, and asks in the same words: the panel reads them from the same translation, and turns nothing on if it can't show them. Green with a tick is on, grey is off; never red, because off is a fine choice.
 - **The medal download is on the tab too, but isn't sharing.** It has its own heading and switch (`live_medals_set`), changes the same option as **Live medal updates** under Configure, and asks in that screen's words.
 - **The user sees it all:** both places show the report as it would be sent, and the Sharing tab lists every message.
 - **It is in their own record of processing** as a cloud connection.
+- **It goes when DNS lookups go**, and is asked again if they come back (`_settle_sharing`). The log of what was sent stays.
 
 ## How a user can check
 

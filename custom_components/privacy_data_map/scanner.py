@@ -8,7 +8,7 @@ written to disk, by the coordinator, for change detection.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Collection, Mapping, Sequence
+from collections.abc import Collection, Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import logging
@@ -99,8 +99,8 @@ class Report:
     live_medals: dict[str, Any] | None = None
     # Whether lookups are read from the user's DNS server.
     dns: bool = False
-    # Which kinds of sharing the user turned on: "health", "answers".
-    sharing: list[str] = field(default_factory=list)
+    # Whether DNS community sharing is on.
+    sharing: bool = False
     # Integrations that let outside AI tools in: name and whether only what Assist
     # may see is open to them.
     incoming: list[dict[str, Any]] = field(default_factory=list)
@@ -186,13 +186,10 @@ LIVE_MEDALS_NOTE = (
     "request to privacydatamap.org (hosted by Cloudflare) for review medals. It sends your IP address and nothing "
     "else. Turn it off in Privacy Data Map's options."
 )
-SHARE_HEALTH_NOTE = (
-    "You turned on the health report: once a week, whether Privacy Data Map works "
-    "here, in totals. See the Sharing tab for each one."
-)
-SHARE_ANSWERS_NOTE = (
-    "You turned on shared answers: which integration looks up an address nothing else "
-    "explains, sent as a hash. See the Sharing tab for each one."
+SHARE_NOTE = (
+    "You turned on DNS community sharing: once a week, how well DNS lookups work here, "
+    "and as a hash, which integration looks up an address nothing else explains. See "
+    "the Sharing tab for each message."
 )
 
 
@@ -249,7 +246,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
     *,
     live_medals: dict[str, Any] | None = None,
     dns: bool = False,
-    sharing: Sequence[str] = (),
+    sharing: bool = False,
     answers: Mapping[str, Mapping[str, Any]] | None = None,
     seen: Collection[str] = (),
 ) -> Report:
@@ -257,7 +254,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
 
     live_medals is the status of the opt-in medal download, or None when off.
     dns says whether the user added a DNS server to read lookups from.
-    sharing lists what the user agreed to share with the project.
+    sharing says whether the user turned on DNS community sharing.
     answers is what the user said about connections we can't be sure of.
     seen are integrations that a DNS lookup probably belongs to.
     """
@@ -440,7 +437,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
         recorder_keep_days=adapters.recorder_keep_days(hass),
         live_medals=dict(live_medals) if live_medals is not None else None,
         dns=dns,
-        sharing=list(sharing),
+        sharing=sharing,
         incoming=[
             {
                 "domain": tool.domain,
@@ -461,15 +458,14 @@ def _own_record(
     own_kb: dict[str, Any] | None,
     live: dict[str, Any] | None,
     medals: bool,
-    sharing: Sequence[str],
+    sharing: bool,
 ) -> IntegrationRecord:
     """Privacy Data Map itself, while anything that uses the internet is on."""
     on = [
         (name, note)
         for used, name, note in (
             (medals, "live medal updates", LIVE_MEDALS_NOTE),
-            ("health" in sharing, "health report", SHARE_HEALTH_NOTE),
-            ("answers" in sharing, "shared answers", SHARE_ANSWERS_NOTE),
+            (sharing, "DNS community sharing", SHARE_NOTE),
         )
         if used
     ]

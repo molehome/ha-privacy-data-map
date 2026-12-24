@@ -324,8 +324,8 @@ class DnsObserver:
     status: _Status = field(default_factory=_Status)
     # How many lookups are waiting for the user.
     open_alerts: int = 0
-    # "domain|integration" to how it was found: what sharing.py may send, if on.
-    shareable: dict[str, str] = field(default_factory=dict)
+    # Pairs, as "domain|integration": what sharing.py may send, if on.
+    shareable: set[str] = field(default_factory=set)
     _public: frozenset[str] = frozenset()
     _data: Stored | None = None
     _source: DnsSource | None = None
@@ -529,7 +529,7 @@ class DnsObserver:
         if any(r["step"] == STEP_LEARNED for r in data["hosts"].values()):
             self._find_shareable(await self._async_installed(), data)
         else:
-            self.shareable = {}
+            self.shareable = set()
         self._finish_learning(data, now)
         self._update_alerts(data)
         _LOGGER.debug("DNS baseline holds %s hosts", len(data["hosts"]))
@@ -922,7 +922,7 @@ class DnsObserver:
         assert self._matcher is not None
         suffixes = self._matcher.suffixes
         personal = {suffixes.registrable(h) or h for h in installed.personal}
-        found: dict[str, str] = {}
+        found: set[str] = set()
         for host, record in data["hosts"].items():
             if record["step"] != STEP_LEARNED or len(record["owners"]) != 1:
                 continue
@@ -938,9 +938,7 @@ class DnsObserver:
                 or owner not in installed.domains
             ):
                 continue
-            clue = data["clues"].get(host, {}).get(owner)
-            how = "off" if clue and clue["stopped"] else "reload"
-            found[f"{domain}|{owner}"] = how
+            found.add(f"{domain}|{owner}")
         self.shareable = found
 
     def _learned(self, host: str) -> str:

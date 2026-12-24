@@ -625,7 +625,7 @@ async def test_what_other_homes_worked_out(
     assert rows(entry)["not-here.com"]["confidence"] == "not_identified"
     assert "hue" not in rows(entry)["y.amazonaws.com"]["owner_ids"]
     # It didn't work this out itself, so it has nothing to share.
-    assert entry.runtime_data.dns.shareable == {}
+    assert entry.runtime_data.dns.shareable == set()
 
 
 def hass_entry(hass: HomeAssistant, domain: str) -> MockConfigEntry:
@@ -1109,7 +1109,7 @@ async def test_off_by_default(hass: HomeAssistant, loaded: MockConfigEntry) -> N
     assert loaded.runtime_data.dns is None
     assert loaded.runtime_data.data.dns is False
     result = await hass.config_entries.options.async_init(loaded.entry_id)
-    assert result["menu_options"] == ["medals", "dns", "sharing"]
+    assert result["menu_options"] == ["medals", "dns"]
 
 
 async def test_options_add_change_and_turn_off(

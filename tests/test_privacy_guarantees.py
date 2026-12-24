@@ -75,13 +75,8 @@ def test_sharing_module_sends_three_fixed_messages() -> None:
     assert HEALTH_FIELDS == (
         "v",
         "pdm",
-        "ha",
-        "install",
         "dns",
         "reading",
-        "learning",
-        "matched",
-        "likely",
         "unidentified",
         "reload_right",
         "reload_wrong",

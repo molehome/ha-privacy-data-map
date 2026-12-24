@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, callback
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.helpers.start import async_at_started
@@ -13,8 +13,8 @@ from .const import (
     CONF_DNS_TOKEN,
     CONF_DNS_USERNAME,
     CONF_LIVE_MEDALS,
-    CONF_SHARE_ANSWERS,
-    CONF_SHARE_HEALTH,
+    CONF_SHARE_DNS,
+    CONF_SHARE_OLD,
     DATA_DNS_TOKEN,
     DATA_DNS_USERNAME,
     DOMAIN,
@@ -45,6 +45,22 @@ def _move_token(hass: HomeAssistant, entry: PrivacyConfigEntry) -> None:
         data={DATA_DNS_TOKEN: token, **entry.data},
         options={**entry.options, CONF_DNS: dns},
     )
+
+
+@callback
+def _settle_sharing(hass: HomeAssistant, entry: PrivacyConfigEntry) -> None:
+    """One choice, that goes when DNS lookups do, so that adding them asks again.
+
+    Before 0.2.0b21 there were two. Only a yes to both is a yes to the one.
+    """
+    options = dict(entry.options)
+    old = [options.pop(key, None) for key in CONF_SHARE_OLD]
+    if all(old):
+        options.setdefault(CONF_SHARE_DNS, True)
+    if not options.get(CONF_DNS):
+        options.pop(CONF_SHARE_DNS, None)
+    if options != entry.options:
+        hass.config_entries.async_update_entry(entry, options=options)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> bool:
@@ -94,12 +110,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
 
     if await async_dns_available(hass):
         # On trial with DNS lookups, in beta versions only. Sends nothing unless the
-        # user turned on one of the two; the panel shows what it would send.
+        # user turned it on; the panel shows what it would send.
+        _settle_sharing(hass, entry)
         coordinator.sharing = Sharing(
             hass,
             coordinator,
-            health=bool(entry.options.get(CONF_SHARE_HEALTH, False)),
-            answers=bool(entry.options.get(CONF_SHARE_ANSWERS, False)),
+            agreed=bool(entry.options.get(CONF_SHARE_DNS, False)),
         )
         await coordinator.sharing.async_load()
         entry.async_on_unload(coordinator.sharing.async_stop)

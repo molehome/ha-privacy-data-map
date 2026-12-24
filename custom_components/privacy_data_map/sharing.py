@@ -1,10 +1,13 @@
-"""Opt-in sharing with the Privacy Data Map project: two kinds, each off by default.
+"""DNS community sharing: opt-in, off by default, and only with DNS lookups on.
 
-**Health report.** Once a week, whether Privacy Data Map works here: versions, the
-kind of DNS server, the kind of error if any, and results in bands. The fields are
-fixed in HEALTH_FIELDS. The site adds one to a total for each and keeps no report.
+One choice with one purpose, making DNS lookups work better in every home. It sends:
 
-**Shared answers.** When reloading an integration showed which one looks up an
+**A weekly report.** Which kind of DNS server, whether it can be read, how many
+addresses nothing explains, and how often learning from reloads was right. The fields
+are fixed in HEALTH_FIELDS, and each is there because something is decided from it.
+The site adds one to a few totals and keeps no report.
+
+**What it has learned.** When reloading an integration showed which one looks up an
 address nothing else explains, the hash of that pair. Each is sent on its own, at
 its own random time, so two can't be seen to come from one home. Once ten homes
 have sent the same hash, the site may ask for the names behind it, and one home
@@ -40,7 +43,6 @@ from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
-from homeassistant.helpers.system_info import async_get_system_info
 from homeassistant.loader import async_get_integration
 from homeassistant.util import dt as dt_util
 
@@ -61,6 +63,7 @@ from .live_medals import USER_AGENT, read_up_to
 
 if TYPE_CHECKING:
     from .coordinator import PrivacyDataMapCoordinator
+    from .observation import DnsObserver
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -83,22 +86,12 @@ STORAGE_VERSION = 1
 HEALTH_FIELDS = (
     "v",
     "pdm",
-    "ha",
-    "install",
     "dns",
     "reading",
-    "learning",
-    "matched",
-    "likely",
     "unidentified",
     "reload_right",
     "reload_wrong",
 )
-_INSTALLS = {
-    "Home Assistant OS": "os",
-    "Home Assistant Container": "container",
-    "Home Assistant Core": "core",
-}
 _VERSION = re.compile(r"\d+\.\d+\.\d+((a|b|rc|\.dev)\d+)?")
 
 # Slow on purpose: anyone holding a hash can test guesses, so each should cost them.
@@ -109,9 +102,8 @@ _RANDOM = random.SystemRandom()
 
 
 class SharedAnswer(TypedDict):
-    """One address and integration, and when it was or will be sent."""
+    """When one address and integration was or will be sent."""
 
-    how: str
     due: str
     sent: str | None
     # Set when the site asks for the names.
@@ -162,38 +154,23 @@ def _is_due(when: str | None) -> bool:
     return moment is not None and moment <= dt_util.utcnow()
 
 
-async def async_health_report(
-    hass: HomeAssistant, coordinator: PrivacyDataMapCoordinator
-) -> dict[str, Any]:
+async def async_health_report(hass: HomeAssistant, dns: DnsObserver) -> dict[str, Any]:
     """Build the report as it would be sent now."""
     version = str((await async_get_integration(hass, DOMAIN)).version or "")
-    info = await async_get_system_info(hass)
-    dns = coordinator.dns
-    counts = dns.counts() if dns else {}
-    confidence = counts.get("confidence", {})
-    check = counts.get("timing_check", {})
-    if dns is None:
-        reading = learning = "off"
-    else:
-        reading = dns.status.error_key or ("ok" if dns.status.last_read else "waiting")
-        learning = "done" if counts["learning"]["done_on"] else "running"
+    counts = dns.counts()
+    confidence, check = counts["confidence"], counts["timing_check"]
     return {
-        "v": 1,
+        "v": 2,
         "pdm": version if _VERSION.fullmatch(version) else "other",
-        "ha": ".".join(str(info["version"]).split(".")[:2]),
-        "install": _INSTALLS.get(str(info["installation_type"]), "other"),
-        "dns": str(dns.config.get(CONF_DNS_SERVER, SERVER_TELLTALE)) if dns else "none",
-        "reading": reading,
-        "learning": learning,
-        "matched": band(
-            confidence.get("matched", 0) + confidence.get("home_assistant", 0)
-        ),
-        "likely": band(
-            sum(confidence.get(k, 0) for k in ("likely", "possibly", "one_of"))
-        ),
+        "dns": str(dns.config.get(CONF_DNS_SERVER, SERVER_TELLTALE)),
+        "reading": dns.status.error_key
+        or ("ok" if dns.status.last_read else "waiting"),
+        # Before learning ends the number says nothing yet.
         "unidentified": band(
             sum(confidence.get(k, 0) for k in ("not_identified", "not_set_up"))
-        ),
+        )
+        if counts["learning"]["done_on"]
+        else "learning",
         "reload_right": band(check.get("right", 0)),
         "reload_wrong": band(check.get("wrong", 0)),
     }
@@ -216,14 +193,12 @@ class Sharing:
         hass: HomeAssistant,
         coordinator: PrivacyDataMapCoordinator,
         *,
-        health: bool,
-        answers: bool,
+        agreed: bool,
     ) -> None:
-        """Initialise. Nothing is sent before async_start, or if both are off."""
+        """Initialise. Nothing is sent before async_start, or while off."""
         self.hass = hass
         self.coordinator = coordinator
-        self.health = health
-        self.answers = answers
+        self.agreed = agreed
         self._data: StoredSharing = {"health_due": None, "answers": {}, "log": []}
         self._preview: dict[str, Any] | None = None
         self._version = ""
@@ -232,13 +207,9 @@ class Sharing:
         self._stopped = False
 
     @property
-    def on(self) -> list[str]:
-        """What is being shared."""
-        return [
-            name
-            for name, on in (("health", self.health), ("answers", self.answers))
-            if on
-        ]
+    def on(self) -> bool:
+        """Whether anything may be sent: agreed to, and DNS lookups are on."""
+        return self.agreed and self.coordinator.dns is not None
 
     async def async_load(self) -> None:
         """Load the log and what is waiting."""
@@ -248,20 +219,18 @@ class Sharing:
         self._version = str(integration.version or "")
         self._drop_declined()
 
-    async def async_agree(self, *, health: bool, answers: bool) -> None:
+    async def async_agree(self, agreed: bool) -> None:
         """Apply the user's choice at once. Off stops everything not yet sent."""
-        self.health = health
-        self.answers = answers
+        self.agreed = agreed
         async with self._lock:
             self._drop_declined()
             self._plan()
             await _store(self.hass).async_save(self._data)
 
     def _drop_declined(self) -> None:
-        """Forget what was waiting to be sent for a choice that is off."""
-        if not self.health:
+        """Forget what was waiting to be sent, if off."""
+        if not self.on:
             self._data["health_due"] = None
-        if not self.answers:
             # Agreeing again starts afresh. What was already sent is remembered, so
             # that a home isn't counted twice.
             self._data["answers"] = {
@@ -291,46 +260,46 @@ class Sharing:
     async def async_check(self) -> None:
         """Send at most one thing that is due."""
         async with self._lock:
-            self._preview = await async_health_report(self.hass, self.coordinator)
+            await self._refresh_preview()
             if self._stopped or not self.on:
                 return
             before = json.dumps(self._data)
             self._plan()
-            if self.health and _is_due(self._data["health_due"]):
+            if self._preview and _is_due(self._data["health_due"]):
                 await self._send_health(self._preview)
-            elif self.answers:
+            else:
                 await self._send_one_answer()
             if json.dumps(self._data) != before:
                 await _store(self.hass).async_save(self._data)
 
-    def _found(self) -> dict[str, str]:
-        """What could be shared now: "domain|integration" to how it was found."""
+    async def _refresh_preview(self) -> None:
         dns = self.coordinator.dns
-        return dns.shareable if dns else {}
+        self._preview = await async_health_report(self.hass, dns) if dns else None
+
+    def _found(self) -> set[str]:
+        """What could be shared now, as "domain|integration"."""
+        dns = self.coordinator.dns
+        return dns.shareable if dns else set()
 
     def _plan(self) -> None:
         """Give everything new its own random time, an hour or more from now."""
-        if self.health and self._data["health_due"] is None:
-            self._data["health_due"] = _soon(timedelta(hours=1), timedelta(days=1))
-        if not self.answers:
+        if not self.on:
             return
+        if self._data["health_due"] is None:
+            self._data["health_due"] = _soon(timedelta(hours=1), timedelta(days=1))
         found = self._found()
         answers = self._data["answers"]
         for pair in [p for p, a in answers.items() if p not in found]:
             # No longer what this home thinks.
             if not answers[pair]["sent"]:
                 del answers[pair]
-        for pair, how in found.items():
-            if pair in answers:
-                answers[pair]["how"] = how
-            else:
-                answers[pair] = {
-                    "how": how,
-                    "due": _soon(timedelta(hours=1), WEEK),
-                    "sent": None,
-                    "name_due": None,
-                    "name_sent": None,
-                }
+        for pair in sorted(found - answers.keys()):
+            answers[pair] = {
+                "due": _soon(timedelta(hours=1), WEEK),
+                "sent": None,
+                "name_due": None,
+                "name_sent": None,
+            }
 
     async def _send_health(self, report: dict[str, Any]) -> None:
         result, _reply = await self._send("health", SHARE_HEALTH_URL, report)
@@ -350,7 +319,7 @@ class Sharing:
                 digest = await self.hass.async_add_executor_job(
                     pair_hash, domain, integration
                 )
-                body: dict[str, Any] = {"v": 1, "hash": digest, "how": answer["how"]}
+                body: dict[str, Any] = {"v": 2, "hash": digest}
                 result, reply = await self._send("answer", SHARE_ANSWER_URL, body, pair)
                 if result == "failed":
                     answer["due"] = (dt_util.utcnow() + RETRY).isoformat()
@@ -361,7 +330,7 @@ class Sharing:
                     answer["name_due"] = _soon(timedelta(hours=1), timedelta(days=3))
                 return
             if _is_due(answer["name_due"]):
-                body = {"v": 1, "domain": domain, "integration": integration}
+                body = {"v": 2, "domain": domain, "integration": integration}
                 result, _reply = await self._send("name", SHARE_NAME_URL, body, pair)
                 if result == "failed":
                     answer["name_due"] = (dt_util.utcnow() + RETRY).isoformat()
@@ -370,15 +339,15 @@ class Sharing:
                     answer["name_sent"] = dt_util.utcnow().isoformat()
                 return
 
-    def _may_send(self, kind: str) -> bool:
+    def _may_send(self) -> bool:
         """Asked again right before sending: the user may just have turned it off."""
-        return not self._stopped and (self.health if kind == "health" else self.answers)
+        return self.on and not self._stopped
 
     async def _send(
         self, kind: str, url: str, body: dict[str, Any], about: str | None = None
     ) -> tuple[str, dict[str, Any]]:
         """Write one message to the log, then send exactly that text."""
-        if not self._may_send(kind):
+        if not self._may_send():
             return "failed", {}
         text = json.dumps(body, separators=(",", ":"))
         entry: dict[str, Any] = {
@@ -405,7 +374,7 @@ class Sharing:
         self, url: str, text: str, entry: dict[str, Any]
     ) -> tuple[str, dict[str, Any]]:
         """Send some text. Returns sent, refused or failed, and the reply."""
-        if not self._may_send(entry["kind"]):
+        if not self._may_send():
             return "failed", {}
         session = async_get_clientsession(self.hass)
         try:
@@ -439,7 +408,7 @@ class Sharing:
 
     async def async_preview(self) -> dict[str, Any]:
         """What would be sent now, to show before anything is turned on."""
-        self._preview = await async_health_report(self.hass, self.coordinator)
+        await self._refresh_preview()
         return {"health": self._preview, "answers": sorted(self._found())}
 
     def view(self) -> dict[str, Any]:
@@ -447,11 +416,12 @@ class Sharing:
         waiting = {
             pair: answer
             for pair, answer in self._data["answers"].items()
-            if self.answers and not answer["sent"] and pair in self._found()
+            if self.on and not answer["sent"] and pair in self._found()
         }
         return {
-            "health_on": self.health,
-            "answers_on": self.answers,
+            # Only offered with DNS lookups on. The log stays either way.
+            "available": self.coordinator.dns is not None,
+            "on": self.on,
             "health": self._preview,
             "health_due": self._data["health_due"],
             "found": sorted(self._found()),

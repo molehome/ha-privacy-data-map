@@ -10,7 +10,7 @@ The detail behind the [README](../README.md). Parts marked **beta** need a beta 
 - [What you send](#what-you-send) (beta)
 - [Exposures you can act on](#exposures-you-can-act-on) (beta)
 - [DNS lookups](#dns-lookups-beta-off-by-default) (beta)
-- [Sharing with the project](#sharing-with-the-project-beta-off-by-default) (beta)
+- [DNS community sharing](#dns-community-sharing-beta-off-by-default) (beta)
 
 ## How each fact is known
 
@@ -145,7 +145,7 @@ Data is followed through helpers. A message with a template sensor made from a p
 - **Local stays local.** A message to a model or phone reached only on your own network isn't listed.
 - **"Can't tell where"** is for shell commands, REST commands, scripts in Python, and recipients worked out by a template.
 - **Turning a cloud device on or off isn't listed.** That is part of what the integration does.
-- **It is never shared.** Not with the project, even with [sharing](#sharing-with-the-project-beta-off-by-default) on, and not in the downloaded report or the diagnostics file.
+- **It is never shared.** Not with the project, even with [DNS community sharing](#dns-community-sharing-beta-off-by-default) on, and not in the downloaded report or the diagnostics file.
 
 It can miss templates that work out names as they run, custom integrations with unusual actions, and tools that act from outside, such as Node-RED or an AI assistant.
 
@@ -187,18 +187,20 @@ Some set-ups need a little more:
 The code is in [`dns_source.py`](../custom_components/privacy_data_map/dns_source.py) (the connection) and
 [`observation.py`](../custom_components/privacy_data_map/observation.py); the design is in [docs/DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
-## Sharing with the project (beta, off by default)
+## DNS community sharing (beta, off by default)
 
-Only in beta versions. Privacy Data Map can't be tested in every kind of home, so you can choose to tell us how it does in yours. There are two separate choices, both off. Turn them on or off with the switches on the panel's **Sharing** tab, or in **Settings → Devices & services → Privacy Data Map → Configure → Share with the project**: they are the same setting.
+Only in beta versions, and only with [DNS lookups](#dns-lookups-beta-off-by-default) on: without them there is nothing useful to share, so it isn't offered. It is one choice with one purpose, making DNS lookups work better in every home. Turn it on or off with the switch on the panel's **Sharing** tab, or in **Settings → Devices & services → Privacy Data Map → Configure → DNS community sharing**: they are the same setting.
 
-| | Weekly health report | Shared answers |
+| | How well DNS lookups work, once a week | What your home has learned |
 | --- | --- | --- |
-| What it sends | Versions, kind of DNS server, whether reading works, and results in bands such as "6-20" | A hash of one address and one integration your home worked out, when nobody else could identify it |
+| What it sends | The version of Privacy Data Map, the kind of DNS server, whether reading works, how many addresses nothing explains, and how often learning was right, in bands such as "6-20" | A hash of one address and one integration your home worked out, when nobody else could identify it. It says that your home uses that integration |
 | What it never sends | Integration names, addresses, country, time zone, any ID | Your list of integrations, full hostnames, anything from your own settings, private integrations |
-| What it's used for | Only to find and fix the DNS servers and Home Assistant versions it fails on, to decide whether learning from reloads is accurate enough to keep, and when a feature can leave beta | Only to add the address to the data every home gets, automatically, once ten homes agree |
-| What we keep | Weekly totals. The report itself is never stored | How many networks sent the same hash. Once ten have, your home may be asked for the two names |
+| What we keep | Four weekly totals. The report itself is never stored | How many networks sent the same hash. Once ten have, your home may be asked for the two names, which then become public |
 
-- **You see it first.** Before you turn one on, you see the report exactly as it would be sent, and the panel's **Sharing** tab lists everything sent.
+It is used only to find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.
+
+- **You see it first.** Before you turn it on, you see the report exactly as it would be sent, and the panel's **Sharing** tab lists everything sent.
+- **Turning off DNS lookups turns it off too,** and you are asked again if you add them back. The list of what was sent stays.
 - **You can check it yourself.** Each message is saved in that tab before it leaves, as the exact text sent, with the request's headers and what the site said it kept. You can download the list, compare it with your own DNS server's log, and read the code of the version you run.
 - **Your network address isn't stored**, only a coded fingerprint so a home isn't counted twice. Like any web request, it does reach Cloudflare, the site's host. What we keep is stored in the EU.
 - **It can't be undone.** With no ID, we can't find what one home sent. Turning it off stops anything more.

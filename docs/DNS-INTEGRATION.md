@@ -124,7 +124,7 @@ Checked in this order, stopping at the first match. Only integrations set up on 
   one installed integration.
 - **Better data reaches old rows.** After each start, stored hosts with weak evidence are checked again.
 - **Not set up here** has its own section in the panel, apart from Not identified. A row leaves it after 30 days without a
-  lookup, and comes back if there is one. A new one still alerts, as Not identified does. Health reports count both together.
+  lookup, and comes back if there is one. A new one still alerts, as Not identified does. The weekly report counts both together.
 - **Privacy Data Map itself** is named for live medal downloads, and is never flagged as "says it's local".
 
 ### Learning from reloads

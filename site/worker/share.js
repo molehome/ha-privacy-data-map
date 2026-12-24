@@ -1,8 +1,8 @@
-// What Home Assistant installs send when their owner turned on sharing (off by default;
-// see sharing.py in the integration).
+// What Home Assistant installs send when their owner turned on DNS community sharing (off by
+// default, and only offered with DNS lookups on; see sharing.py in the integration).
 //
 // Privacy design:
-// - A health report is never stored. Each field adds one to a weekly total.
+// - A health report is never stored. It adds one to a few weekly totals.
 // - An answer is a hash of a domain and an integration. The fingerprint that stops a
 //   home counting twice is keyed with the answer itself, so two answers from one home
 //   have unrelated fingerprints and can't be linked. Days are stored, never times.
@@ -26,13 +26,19 @@ const band = (v) => BAND.has(v);
 // Exactly these fields, with these values: nothing else is accepted.
 export const HEALTH = {
   pdm: (v) => v === "other" || (typeof v === "string" && /^\d{1,3}\.\d{1,3}\.\d{1,3}((a|b|rc|\.dev)\d{1,3})?$/.test(v)),
-  ha: (v) => typeof v === "string" && /^20\d\d\.([1-9]|1[0-2])$/.test(v),
-  install: one("os", "container", "core", "other"),
-  dns: one("none", "telltale", "adguard", "pihole"),
-  reading: one("off", "waiting", "ok", "cannot_connect", "invalid_url", "not_local", "invalid_auth", "bad_certificate", "redirected",
+  dns: one("telltale", "adguard", "pihole"),
+  reading: one("waiting", "ok", "cannot_connect", "invalid_url", "not_local", "invalid_auth", "bad_certificate", "redirected",
     "missing_permission", "names_hidden", "log_off", "clients_hidden", "pihole_hidden", "app_password_needed", "too_many_sessions", "no_lookups"),
-  learning: one("off", "running", "done"),
-  matched: band, likely: band, unidentified: band, reload_right: band, reload_wrong: band,
+  unidentified: (v) => v === "learning" || band(v),
+  reload_right: band, reload_wrong: band,
+};
+// The totals a report adds to. Each answers one question, so nothing is counted that doesn't:
+// which servers fail, and in which version; is it ready to leave beta; is learning from reloads right?
+const TOTALS = {
+  homes: () => "all",
+  reading: (r) => `${r.pdm}, ${r.dns}: ${r.reading}`,
+  unidentified: (r) => r.unidentified,
+  reload_right_wrong: (r) => `${r.reload_right} / ${r.reload_wrong}`,
 };
 const HASH_RE = /^[0-9a-f]{64}$/;
 const HOST_RE = /^(?=.{4,253}$)[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})+$/;
@@ -52,7 +58,7 @@ export async function pairHash(domain, integration) {
 
 const exactly = (body, fields) => {
   const keys = Object.keys(body);
-  return keys.length === fields.length && fields.every((f) => Object.hasOwn(body, f)) && body.v === 1;
+  return keys.length === fields.length && fields.every((f) => Object.hasOwn(body, f)) && body.v === 2;
 };
 
 // tools: { json, hmac, parseObject, networkPrefix, connectionKey, integrations } from index.js
@@ -85,8 +91,7 @@ export async function share(kind, request, env, tools, now = Date.now()) {
       .bind(await hmac(env.PEPPER, `share-home:${week}:${connectionKey(ip)}`), day(now)).run();
     const limit = "A coded fingerprint of your network, for today's limit: up to 2 days";
     if (!seen.meta.changes) return json(200, { ok: true, kept: ["Nothing from this report: your home already counted this week", limit] });
-    const values = [["homes", "all"], ...fields.map((f) => [f, body[f]]),
-        ["dns_reading", `${body.dns}: ${body.reading}`], ["reload_right_wrong", `${body.reload_right} / ${body.reload_wrong}`]];
+    const values = Object.entries(TOTALS).map(([field, value]) => [field, value(body)]);
     await env.DB.batch(values.map(([field, value]) => env.DB.prepare(
         `INSERT INTO share_totals (week, field, value, n) VALUES (?, ?, ?, 1)
          ON CONFLICT (week, field, value) DO UPDATE SET n = n + 1`,
@@ -98,16 +103,16 @@ export async function share(kind, request, env, tools, now = Date.now()) {
   }
 
   if (kind === "answer") {
-    if (!exactly(body, ["v", "hash", "how"]) || !HASH_RE.test(body.hash) || !["reload", "off"].includes(body.how))
+    if (!exactly(body, ["v", "hash"]) || !HASH_RE.test(body.hash))
       return json(400, { error: "Not an answer." });
     if (!(await allowed())) return slowDown();
     await env.DB.prepare(
-      `INSERT INTO share_answers (hash, home_hash, how, day) VALUES (?, ?, ?, ?)
-       ON CONFLICT (hash, home_hash) DO UPDATE SET how = excluded.how, day = excluded.day`,
-    ).bind(body.hash, await hmac(env.PEPPER, `share-answer:${body.hash}:${net}`), body.how, day(now)).run();
+      `INSERT INTO share_answers (hash, home_hash, day) VALUES (?, ?, ?)
+       ON CONFLICT (hash, home_hash) DO UPDATE SET day = excluded.day`,
+    ).bind(body.hash, await hmac(env.PEPPER, `share-answer:${body.hash}:${net}`), day(now)).run();
     const named = await env.DB.prepare("SELECT 1 FROM share_names WHERE hash = ?").bind(body.hash).first();
     return json(200, { ok: true, ask: !named && (await homes(env, body.hash, now)) >= REVEAL_AT, kept: [
-      `The hash, "${body.how}" and today's date: ${ANSWER_DAYS} days`,
+      `The hash and today's date: ${ANSWER_DAYS} days`,
       `A coded fingerprint of your network, made for this answer only: ${ANSWER_DAYS} days`,
       "A coded fingerprint of your network, for today's limit: up to 2 days"] });
   }
@@ -150,7 +155,8 @@ export async function summary(env, now = Date.now()) {
   const { results } = await env.DB.prepare("SELECT week, field, value, n FROM share_totals WHERE week IN (?, ?) ORDER BY field, n DESC, value")
     .bind(week, before).all();
   const old = new Map(results.filter((r) => r.week === before).map((r) => [`${r.field}|${r.value}`, r.n]));
-  const rows = results.filter((r) => r.week === week);
+  // Totals that are no longer collected stay out.
+  const rows = results.filter((r) => r.week === week && Object.hasOwn(TOTALS, r.field));
   const waiting = await env.DB.prepare(
     `SELECT COUNT(*) AS hashes, COALESCE(MAX(n), 0) AS most FROM (SELECT COUNT(*) AS n FROM share_answers WHERE day > ? GROUP BY hash)`,
   ).bind(day(now - ANSWER_DAYS * DAY_MS)).first();
@@ -163,7 +169,7 @@ export async function summary(env, now = Date.now()) {
     if (r.field !== field) lines.push(`${(field = r.field)}:`);
     lines.push(`  ${r.value}: ${r.n} (was ${old.get(`${r.field}|${r.value}`) || 0})`);
   }
-  lines.push("", `Shared answers: ${waiting.hashes} different, the most common from ${waiting.most} of the ${REVEAL_AT} homes needed for a name.`);
+  lines.push("", `Learned answers: ${waiting.hashes} different, the most common from ${waiting.most} of the ${REVEAL_AT} homes needed for a name.`);
   for (const l of named) lines.push(`  ${l.domain} used by ${l.integration}: ${l.homes} homes, ${l.status}`);
   if (count > 0 && count < 5) lines.push("", "With this few homes, these totals nearly describe single homes. Don't publish them.");
   return { week, count, text: lines.join("\n") };

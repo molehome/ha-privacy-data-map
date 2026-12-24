@@ -113,44 +113,46 @@ address itself. No email address, name or account is collected.</p>
 
 <h2 id="live-medals">Live medal updates from Home Assistant</h2>
 <p>Privacy Data Map never connects to the internet unless you ask it to. <strong>Live medal updates</strong> are one of
-its options, off by default. In beta versions, <a href="#sharing">sharing with the project</a> is another.</p>
+its options, off by default. In beta versions, <a href="#sharing">DNS community sharing</a> is another.</p>
 <p>If you turn it on, your Home Assistant asks this site for one file of medal levels once a day, or as often as you choose from version 0.2.0. The request carries
 no identifier, no version and nothing about your home or the integrations you use; everyone downloads the same file.
 As with any web request, Cloudflare processes your IP address to deliver it. <strong>We don't log these requests</strong>
 and we keep nothing about them. Turn the setting off and the requests stop.</p>
 
-<h2 id="sharing">Sharing from Home Assistant (beta versions)</h2>
-<p>In beta versions of Privacy Data Map you can choose to send this site two kinds of information. Both are off unless you
-turn them on, and you can choose one without the other. Before you turn one on, Home Assistant shows what would be sent. Its
-Sharing tab lists everything that was, and has the switches to turn either off.</p>
+<h2 id="sharing">DNS community sharing from Home Assistant (beta versions)</h2>
+<p>In beta versions of Privacy Data Map, people who connect their own DNS server can also choose <strong>DNS community
+sharing</strong>. It is one choice, off unless you turn it on, and it isn't offered without DNS lookups. It sends the two kinds of
+information below. Before you turn it on, Home Assistant shows what would be sent. Its Sharing tab lists everything that was, and
+has the switch to turn it off.</p>
+<p><strong>We use it only to</strong> find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.</p>
 <table class="data-table">
   <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
   <tbody>
     <tr>
-      <td><strong>Weekly health report:</strong> versions of Privacy Data Map and Home Assistant, how Home Assistant is
-      installed, the kind of DNS server, whether reading it works or which kind of error it gave, whether learning has
-      finished, how many lookups were identified, and how often learning from reloads was right or wrong, in bands such as "6-20"</td>
-      <td>Only to find and fix the DNS servers and Home Assistant versions it fails on, to decide whether learning from
-      reloads is accurate enough to keep, and to decide when a feature is ready to leave beta.</td>
-      <td>The report is <strong>never stored</strong>. It adds one to a weekly total for each line. Totals are kept for 400 days
+      <td><strong>Once a week, how well DNS lookups work:</strong> the version of Privacy Data Map, the kind of DNS server, whether
+      reading it works or which kind of error it gave, and, in bands such as "6-20", how many addresses nothing explains and how often
+      learning was right or wrong</td>
+      <td>To find what fails and whether a newer version fixed it, and to judge whether it is ready.</td>
+      <td>The report is <strong>never stored</strong>. It adds one to four weekly totals. Totals are kept for 400 days
       and aren't published. While few homes report, a total can still reflect a single one.</td>
     </tr>
     <tr>
-      <td><strong>Shared answers:</strong> a code (hash) made from one internet domain and one integration your home tied to it</td>
-      <td>Only to count how many homes reached the same answer.</td>
+      <td><strong>What your home has learned:</strong> a code (hash) made from one internet domain and one integration your home
+      tied to it. It says that your home uses that integration.</td>
+      <td>To count how many homes reached the same answer.</td>
       <td>100 days. The code can't be read, but someone who guessed the pair could check their guess against it.</td>
     </tr>
     <tr>
       <td><strong>The domain and integration by name</strong>, only once ten networks have sent the same code</td>
-      <td>Only to add it to the data every home gets, which happens automatically. That data is public, and doesn't say who
+      <td>To add it to the data every home gets, which happens automatically. That data is public, and doesn't say who
       sent it.</td>
       <td>As long as it is useful. It isn't linked to you.</td>
     </tr>
     <tr>
       <td>Fingerprints of your network address or block (as above)</td>
-      <td>So a home counts once, and to limit how much one network can send. Each answer gets its own unrelated
+      <td>So a home counts once, and to limit how much one network can send. Each code gets its own unrelated
       fingerprint, so we can't tell that two came from the same home.</td>
-      <td>Up to 2 days for the daily limit, 8 days for reports, 100 days for answers, then deleted.</td>
+      <td>Up to 2 days for the daily limit, 8 days for reports, 100 days for codes, then deleted.</td>
     </tr>
   </tbody>
 </table>
@@ -158,8 +160,8 @@ Sharing tab lists everything that was, and has the switches to turn either off.<
 the settings of integrations you set up in Home Assistant's interface are left out before anything is sent.</p>
 <p><strong>We use it for nothing else:</strong> no advertising and no profiles, and we never sell it or pass it on. If we
 want to use it for something new, we'll ask you again first.</p>
-<p><strong>We rely on your consent.</strong> Turn either one off at any time and nothing more is sent. Because nothing we
-hold says which home it came from, we can't find and delete what you already sent.</p>
+<p><strong>We rely on your consent.</strong> Turn it off at any time and nothing more is sent. Turning off DNS lookups turns it off
+too. Because nothing we hold says which home it came from, we can't find and delete what you already sent.</p>
 
 <h2>Legal basis</h2>
 <p>For sharing from Home Assistant, we rely on your consent. For everything else, under UK and EU data protection law, we rely on legitimate interests: keeping a public, accurate knowledge base and
@@ -179,4 +181,4 @@ tell us the entry you reviewed and the address you used. We'll recompute the fin
 also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 24 December 2026 (sharing from Home Assistant, in beta versions; database now stored in the EU).</p>
+<p>We'll update this page if anything changes. Last updated 24 December 2026 (DNS community sharing from Home Assistant, in beta versions, now sends less; database now stored in the EU).</p>

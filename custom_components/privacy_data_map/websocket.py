@@ -12,8 +12,6 @@ from .const import (
     ANSWER_CLEAR,
     ANSWER_HOME,
     ANSWER_INTERNET,
-    CONF_SHARE_ANSWERS,
-    CONF_SHARE_HEALTH,
     DOMAIN,
     LIVE_MEDALS_MAX_DAYS,
 )
@@ -224,7 +222,7 @@ async def ws_sharing_preview(
 ) -> None:
     """Work out what would be sent now, to show before asking for consent."""
     coordinator = _coordinator(hass)
-    if coordinator is None or coordinator.sharing is None:
+    if coordinator is None or coordinator.sharing is None or coordinator.dns is None:
         connection.send_error(msg["id"], "not_loaded", "Sharing isn't available")
         return
     await coordinator.sharing.async_preview()
@@ -234,7 +232,6 @@ async def ws_sharing_preview(
 @websocket_api.websocket_command(
     {
         probatio.Required("type"): f"{DOMAIN}/sharing_set",
-        probatio.Required("key"): probatio.In((CONF_SHARE_HEALTH, CONF_SHARE_ANSWERS)),
         probatio.Required("on"): bool,
     }
 )
@@ -243,9 +240,9 @@ async def ws_sharing_preview(
 async def ws_sharing_set(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """Turn one kind of sharing on or off."""
+    """Turn DNS community sharing on or off."""
     coordinator = _coordinator(hass)
-    if coordinator is None or not await coordinator.async_share(msg["key"], msg["on"]):
+    if coordinator is None or not await coordinator.async_share(msg["on"]):
         connection.send_error(msg["id"], "not_loaded", "Sharing isn't available")
         return
     connection.send_result(msg["id"], _payload(coordinator))

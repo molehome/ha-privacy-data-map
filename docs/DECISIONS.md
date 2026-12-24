@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | One switch, **DNS community sharing**, instead of a health report and shared answers. *Replaces "keep separate switches" from the same day and "two switches" from 23 December* | Maintainer. Both parts serve DNS lookups alone, so it is one purpose, asked of people who connected their own server. Two yeses carry over as one; a single yes doesn't |
+| 2026-12-24 | It is offered only with DNS lookups on, and goes off with them | Maintainer: without DNS the report held only versions, which is none of its stated uses |
+| 2026-12-24 | The report went from 12 fields to 7 and from 14 weekly totals to 4, and an answer no longer says how it was found | Maintainer: "I really don't want any data that isn't highly useful." The version, server and result are now counted together, so a total can show whether a new version fixed a server |
 | 2026-12-24 | Integrations are looked up through `adapters.integrations`, which finishes even if the scan that asked is cancelled. A test allows nothing else | A reload cancels a running six-hourly scan. Cancelled during a lookup, Home Assistant's loader keeps the lookup marked as in progress, and everything that asks for that integration waits until a restart. Reproduced in `tests/test_reload_during_scan.py` |
 | 2026-12-24 | Medals can be downloaded daily, weekly or every 1 to 30 days, chosen beside the switch. An exception to the feature freeze, in 0.2.0b19 | Maintainer asked for it. 30 is the limit because a signed file is ignored after 45 days |
 | 2026-12-24 | The signed medals file and the next download time are kept on disk while the option is on. *Amends "in memory" from 21 December* | They were lost at every restart, so each restart downloaded again and "weekly" wouldn't have been true. It holds nothing about the home, and is deleted when the option goes off |

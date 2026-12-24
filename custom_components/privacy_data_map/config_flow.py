@@ -37,8 +37,7 @@ from .const import (
     CONF_DNS_VERIFY_SSL,
     CONF_LIVE_MEDALS,
     CONF_LIVE_MEDALS_DAYS,
-    CONF_SHARE_ANSWERS,
-    CONF_SHARE_HEALTH,
+    CONF_SHARE_DNS,
     DATA_DNS_TOKEN,
     DATA_DNS_USERNAME,
     DNS_LEARNING_DAYS,
@@ -103,7 +102,9 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         """Choose what to change."""
         options = ["medals"]
         if await async_dns_available(self.hass):
-            options += ["dns", "sharing"]
+            options.append("dns")
+            if self.config_entry.options.get(CONF_DNS):
+                options.append("sharing")
         if self.config_entry.options.get(CONF_DNS):
             options.append("dns_off")
         if options == ["medals"]:
@@ -154,15 +155,10 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
     async def async_step_sharing(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Two choices about sharing, with exactly what each would send."""
+        """One choice about sharing, with exactly what it would send."""
         if user_input is not None:
-            return self._save(
-                {
-                    key: bool(user_input.get(key))
-                    for key in (CONF_SHARE_HEALTH, CONF_SHARE_ANSWERS)
-                }
-            )
-        options = self.config_entry.options
+            return self._save({CONF_SHARE_DNS: bool(user_input.get(CONF_SHARE_DNS))})
+        current = bool(self.config_entry.options.get(CONF_SHARE_DNS, False))
         health, answers = "", []
         coordinator = getattr(self.config_entry, "runtime_data", None)
         if coordinator is not None and coordinator.sharing is not None:
@@ -180,10 +176,7 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
                 "answers": ", ".join(a.replace("|", " → ") for a in answers) or "-",
             },
             data_schema=probatio.Schema(
-                {
-                    probatio.Optional(key, default=bool(options.get(key, False))): bool
-                    for key in (CONF_SHARE_HEALTH, CONF_SHARE_ANSWERS)
-                }
+                {probatio.Optional(CONF_SHARE_DNS, default=current): bool}
             ),
         )
 
