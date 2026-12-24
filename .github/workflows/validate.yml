@@ -7,6 +7,8 @@ on:
   schedule:
     - cron: "17 4 * * 1"
   workflow_dispatch:
+  # release.yml runs these first, and publishes nothing unless they all pass.
+  workflow_call:
 
 permissions:
   contents: read
