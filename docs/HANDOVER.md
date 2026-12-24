@@ -35,7 +35,9 @@ and queue; this page has what you need first.
 
 ## Waiting for the next beta
 
-Nothing. The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
+- Reading a phone's device action no longer uses `DeviceEntry.config_entries`, which Home Assistant 2026.12 logs a
+  deprecation warning about (it works until 2027.10). Fixed on `main`.
+ The notes for 0.2.0 must say that `privacy_data_map.rescan` is now for administrators only.
 
 ## Known, and expected
 

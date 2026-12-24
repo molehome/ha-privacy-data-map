@@ -16,6 +16,7 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_LLM_HASS_API
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -486,6 +487,13 @@ def cloud_push_phones(
         and uses_cloud_push(entry)
         and (not entry_ids or entry.entry_id in entry_ids)
     ]
+
+
+def device_entry_id(device: DeviceEntry) -> str | None:
+    """The device's config entry. Newer versions keep one; older ones a set."""
+    if hasattr(device, "config_entry_id"):
+        return device.config_entry_id
+    return next(iter(device.config_entries), None)
 
 
 def target_entities(hass: HomeAssistant, target: dict[str, Any]) -> set[str]:

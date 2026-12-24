@@ -608,7 +608,7 @@ class Scan:
         entry_id = None
         if domain == "mobile_app":
             device = self.devices.async_get(str(step["device_id"]))
-            entry_id = next(iter(device.config_entries), None) if device else None
+            entry_id = adapters.device_entry_id(device) if device else None
         elif domain not in _CONTENT_DOMAINS:
             return
         if content := self._content(item, domain, domain, data):
