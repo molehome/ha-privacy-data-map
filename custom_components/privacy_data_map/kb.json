@@ -9,14 +9,14 @@
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
-     "country": "Not stated",
-     "name": "Arlo",
+     "country": "US",
+     "name": "Arlo Technologies, Inc.",
      "role": "controller",
      "source": "https://us.arlo.com/pages/privacy-notice"
     }
    ],
    "domain": "aarlo",
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Arlo (aarlo, custom)",
    "policies": [
     {
@@ -27,11 +27,11 @@
    ],
    "recipients": {
     "source": "https://us.arlo.com/pages/privacy-notice",
-    "statement": "Not stated in the policy."
+    "statement": "Arlo affiliates; service providers, including emergency dispatch; advertising and analytics companies; products you connect; people you share with; law enforcement and government; fraud and security partners; and a buyer of the business."
    },
    "regions": {
     "source": "https://us.arlo.com/pages/privacy-notice",
-    "statement": "Not stated in the policy."
+    "statement": "May be processed and stored in the United States, and possibly in other countries outside your own."
    },
    "retention": [
     {
@@ -46,16 +46,16 @@
    ],
    "stated_data": {
     "source": "https://us.arlo.com/pages/privacy-notice",
-    "statement": "Information from Arlo's website, apps, devices and services, depending on how you use them and what is offered in your region; used to set up devices and provide services, including emergency response."
+    "statement": "Video, audio and photos from your cameras, account and billing details, and device and usage data including advertising IDs. If you turn on the features, also precise location, face images and face prints, driving and crash data, and emergency profiles that can include family members' medical conditions."
    },
    "status": "draft",
    "training": {
     "source": "https://us.arlo.com/pages/privacy-notice",
-    "statement": "Not stated in the policy."
+    "statement": "Videos you choose to donate, picked one by one, may be viewed by Arlo and used to train its AI. Separately, AI may process camera video to provide alerts."
    },
    "transfers": {
     "source": "https://us.arlo.com/pages/privacy-notice",
-    "statement": "Not stated in the policy."
+    "statement": "Says transfers from Europe to the United States are subject to appropriate safeguards, without naming them."
    },
    "vendor": "Arlo"
   },

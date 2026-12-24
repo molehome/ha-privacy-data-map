@@ -3,7 +3,7 @@ domain: aarlo
 name: Arlo (aarlo, custom)
 vendor: Arlo
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,8 +13,8 @@ policies:
 scope:
 - US
 controllers:
-- name: Arlo
-  country: Not stated
+- name: Arlo Technologies, Inc.
+  country: US
   role: controller
   source: https://us.arlo.com/pages/privacy-notice
 categories:
@@ -22,20 +22,24 @@ categories:
 - occupancy
 - audio
 stated_data:
-  statement: Information from Arlo's website, apps, devices and services, depending on how you use them and what
-    is offered in your region; used to set up devices and provide services, including emergency response.
+  statement: Video, audio and photos from your cameras, account and billing details, and device and usage data including
+    advertising IDs. If you turn on the features, also precise location, face images and face prints, driving and
+    crash data, and emergency profiles that can include family members' medical conditions.
   source: https://us.arlo.com/pages/privacy-notice
 recipients:
-  statement: Not stated in the policy.
+  statement: Arlo affiliates; service providers, including emergency dispatch; advertising and analytics companies;
+    products you connect; people you share with; law enforcement and government; fraud and security partners; and
+    a buyer of the business.
   source: https://us.arlo.com/pages/privacy-notice
 regions:
-  statement: Not stated in the policy.
+  statement: May be processed and stored in the United States, and possibly in other countries outside your own.
   source: https://us.arlo.com/pages/privacy-notice
 transfers:
-  statement: Not stated in the policy.
+  statement: Says transfers from Europe to the United States are subject to appropriate safeguards, without naming them.
   source: https://us.arlo.com/pages/privacy-notice
 training:
-  statement: Not stated in the policy.
+  statement: Videos you choose to donate, picked one by one, may be viewed by Arlo and used to train its AI. Separately,
+    AI may process camera video to provide alerts.
   source: https://us.arlo.com/pages/privacy-notice
 retention:
 - data: Account information
