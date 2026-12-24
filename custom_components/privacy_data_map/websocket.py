@@ -61,7 +61,7 @@ def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
         "addresses": coordinator.addresses(),
         # None unless the user added a DNS server.
         "dns": coordinator.dns.view() if coordinator.dns else None,
-        # None in normal versions.
+        # What would be sent, and what was. Nothing goes unless the user turned it on.
         "sharing": coordinator.sharing.view() if coordinator.sharing else None,
         # Kept while the download is off, for when it goes on.
         "medal_days": coordinator.medal_days(),

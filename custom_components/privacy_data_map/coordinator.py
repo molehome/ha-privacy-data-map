@@ -180,7 +180,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         self.live_medals: LiveMedals | None = None
         # Set only when the user added a DNS server.
         self.dns: DnsObserver | None = None
-        # Set in beta versions; sends only what the user turned on.
+        # Sends only what the user turned on.
         self.sharing: Sharing | None = None
 
     async def async_load_baseline(self) -> None:

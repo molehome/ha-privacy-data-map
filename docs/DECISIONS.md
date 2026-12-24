@@ -4,6 +4,10 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | **Everything built so far goes out in 0.2.0, and nothing is labelled beta.** DNS lookups and sharing stay optional and off by default. *Replaces "beta versions only until the trial is complete" from 21 December* | Maintainer: people should see and use the work. The guide and release notes say plainly that AdGuard Home and Pi-hole haven't been used in a real home |
+| 2026-12-24 | The DNS trial ends about a week after learning, not 30 days | 30 was a cautious guess. It is one home with one kind of server, every home has its own 14 quiet days, and it is off by default |
+| 2026-12-24 | `unidentified` stays in the shared report, with a new stated use: to see how many addresses homes still can't identify. *Replaces "to decide when DNS lookups are ready to leave beta"* | With no beta to leave, the old use was gone. The total is what decides whether comparing homes is worth building. Nobody but the maintainer could have agreed to the old wording |
+| 2026-12-24 | `tests/test_upgrade.py` updates a home from what v0.1.0 really stored | Most people never see a beta. Every other test starts from this version's own data |
 | 2026-12-24 | Working out addresses by comparing homes is written up as an idea for after 0.2.0 ([SHARING.md](SHARING.md#idea-for-after-020-addresses-no-home-can-solve-alone)), without ever sending a list of integrations | Maintainer: some addresses can't be solved by one home. Whether it is needed shows in the weekly total of unidentified addresses |
 | 2026-12-24 | One switch, **DNS community sharing**, instead of a health report and shared answers. *Replaces "keep separate switches" from the same day and "two switches" from 23 December* | Maintainer. Both parts serve DNS lookups alone, so it is one purpose, asked of people who connected their own server. Two yeses carry over as one; a single yes doesn't |
 | 2026-12-24 | It is offered only with DNS lookups on, and goes off with them | Maintainer: without DNS the report held only versions, which is none of its stated uses |

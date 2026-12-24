@@ -536,19 +536,14 @@ def test_pihole_address_as_people_copy_it() -> None:
 
 
 @pytest.fixture(autouse=True)
-def beta_fixture():
-    """Run as a beta on a known address, whatever this machine is."""
+def address_fixture():
+    """Run on a known address, whatever this machine is."""
     base = "custom_components.privacy_data_map"
-
-    async def _yes(_hass: HomeAssistant) -> bool:
-        return True
 
     async def _detect(_hass: HomeAssistant) -> list[str]:
         return [HA]
 
     with (
-        patch(f"{base}.async_dns_available", _yes),
-        patch(f"{base}.config_flow.async_dns_available", _yes),
         patch(f"{base}.observation.async_detect_addresses", _detect),
         patch(f"{base}.config_flow.async_detect_addresses", _detect),
     ):

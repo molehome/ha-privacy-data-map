@@ -1,10 +1,10 @@
 # DNS community sharing
 
-One choice, off by default, only in beta versions and only offered with DNS lookups on. Built in 0.2.0b9 as two choices, fully automatic since
+One choice, off by default and only offered with DNS lookups on. First released in 0.2.0. Built in 0.2.0b9 as two choices, fully automatic since
 0.2.0b11, and one choice since 0.2.0b21 (24 December 2026). **Privacy comes first:** if a change here would trade a home's privacy for better
 data, privacy wins.
 
-**Used only to** find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.
+**Used only to** find and fix the DNS servers it can't read, to check that what homes learn is right, to see how many addresses homes still can't identify, and to add addresses that ten homes agree on to the data every home gets.
 
 | | Report | Learned answers |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ two earlier choices was not carried over: it goes off.
 | `pdm` | Version. An unusual one is `other` | Whether a newer version fixed a server that failed |
 | `dns` | `telltale`, `adguard`, `pihole` | Which server to fix |
 | `reading` | `waiting`, `ok`, or which kind of error | What to fix |
-| `unidentified` | `learning` until learning ends, then how many: `0`, `1-5`, `6-20`, `21-50`, `51+` | Whether DNS lookups are ready to leave beta |
+| `unidentified` | `learning` until learning ends, then how many: `0`, `1-5`, `6-20`, `21-50`, `51+` | Whether homes are left with addresses we should help identify, and so whether to build [the idea below](#idea-for-after-020-addresses-no-home-can-solve-alone) |
 | `reload_right`, `reload_wrong` | How learning from reloads does on addresses already known, in the same bands | Whether to keep learning from reloads |
 
 Dropped in 0.2.0b21, because nothing could be decided from them: Home Assistant's version and how it is installed (counted alone, they couldn't
@@ -151,5 +151,5 @@ left with several, it is. If most have none or a few, fix those in the hostname 
 
 ## Not decided
 
-To settle once the maintainer's learning period ends (about 29 December 2026): whether ten is right, whether this goes
-into 0.2.0 as it is, and who checks the consent wording and the controller's duties. This is not legal advice.
+It goes into 0.2.0 as it is (24 December 2026). Still open: whether ten is right, and who checks the consent wording and the
+controller's duties. This is not legal advice.

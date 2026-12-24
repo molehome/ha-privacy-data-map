@@ -1,6 +1,6 @@
 # DNS endpoints: design
 
-Status, 2026-12-23: bundled as `endpoints.json` and used only by DNS lookups, a beta feature. Not published on
+Status, 2026-12-23: bundled as `endpoints.json` and used only by DNS lookups. Not published on
 privacydatamap.org. The data is for matching the DNS queries seen by a local resolver (TelltaleDNS, AdGuard Home or
 Pi-hole) to the Home Assistant integration that caused them. That feature's design is in [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 

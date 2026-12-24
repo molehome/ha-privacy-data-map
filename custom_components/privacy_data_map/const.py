@@ -37,8 +37,8 @@ ACTIVITY_LOCAL_LOOKUP: Final = "local_looked_up_vendor"
 
 SERVICE_RESCAN: Final = "rescan"
 
-# Opt-in live medal updates (off by default): the integration's only internet
-# call. See live_medals.py.
+# Opt-in live medal updates (off by default): a download from the
+# project's site. See live_medals.py.
 CONF_LIVE_MEDALS: Final = "live_medals"
 # How often, in days. A signed file is ignored after 45, so never less often than 30.
 CONF_LIVE_MEDALS_DAYS: Final = "live_medals_days"

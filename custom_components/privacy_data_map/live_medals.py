@@ -1,4 +1,4 @@
-"""Opt-in live medal updates: the only internet call in normal versions.
+"""Opt-in live medal updates: a download of review medals, nothing more.
 
 Off by default. It runs only if you turn on "Live medal updates" in the
 integration's options. When on, once a day at a random time, or as often as
@@ -16,8 +16,9 @@ Nothing is sent but the request itself, which, like any web request, carries
 your IP address to the site's host, Cloudflare. If a download fails, the
 medals bundled with the release are used. Turning the option off stops it and
 deletes the file.
-The only other module that opens a connection is dns_source.py, which reads a DNS
-server on the local network if the user adds one; a test checks.
+Two other modules open a connection, also only if the user turns them on:
+dns_source.py reads a DNS server on the local network, and sharing.py sends what
+the Sharing tab shows. A test checks that no others do.
 """
 
 from __future__ import annotations

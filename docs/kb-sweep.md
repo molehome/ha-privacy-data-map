@@ -7,5 +7,5 @@ last sweep: 2026-12-21
 - 2026-12-21: done by hand in chat (needs-you list, top-500 queue); scheduled sweeps run every other Saturday from 2027-01-09.
 - 2026-12-24: five entries sent by jabone, by hand in chat (Alarm.com, Anova, Base Power, Coinbase, Smart Meter Texas). Not a sweep: only these five were scanned for DNS addresses.
 
-While a beta is in play, nothing is released from a sweep: see "Releases" in [NEXT.md](NEXT.md#releases).
+Until 0.2.0 is released, and later while a beta is in play, nothing is released from a sweep: see "Releases" in [NEXT.md](NEXT.md#releases).
 After changing anything in `kb/endpoints/`, run `python scripts/build_endpoints.py`.

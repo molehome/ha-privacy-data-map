@@ -1,5 +1,5 @@
 # AI-drafted entry. Not reviewed. Each statement links to its source.
-# Applies only while live medal updates or, in beta versions, sharing is turned on in
+# Applies only while live medal updates or DNS community sharing is turned on in
 # Privacy Data Map's options (all off by default). Otherwise it sends nothing anywhere.
 domain: privacy_data_map
 name: Privacy Data Map (optional updates and sharing)
@@ -25,7 +25,7 @@ controllers:
   source: https://privacydatamap.org/privacy/
 categories: []
 stated_data:
-  statement: Only what you turn on. Live medal updates fetch one file and say nothing about your home. In beta versions,
+  statement: Only what you turn on. Live medal updates fetch one file and say nothing about your home.
     DNS community sharing says once a week, in totals, how well DNS lookups work, and sends a hash of one address and one
     integration you use, or their names once ten networks agree. No identifier, country or list of integrations.
   source: https://privacydatamap.org/privacy/#sharing
@@ -40,10 +40,10 @@ retention:
 - data: Live medal download requests
   period: Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file.
   source: https://privacydatamap.org/privacy/#live-medals
-- data: Weekly reports on DNS lookups (beta versions, if turned on)
+- data: Weekly reports on DNS lookups (if turned on)
   period: Never stored. Weekly totals are kept for 400 days, and a keyed network fingerprint for 8 days.
   source: https://privacydatamap.org/privacy/#sharing
-- data: What a home has learned (beta versions, if turned on)
+- data: What a home has learned (if turned on)
   period: 100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful.
   source: https://privacydatamap.org/privacy/#sharing
 user_controls:
@@ -53,6 +53,7 @@ user_controls:
     deleted, because nothing says which home it came from.
   source: https://privacydatamap.org/privacy/#sharing
 notes:
-- In normal versions, live medal updates are the only internet connection Privacy Data Map can make.
+- Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups
+  are read from your own server, on your local network.
 - The downloaded file is signed; the integration ignores anything not signed by the project and can only change
   medal levels.

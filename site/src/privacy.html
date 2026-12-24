@@ -113,18 +113,18 @@ address itself. No email address, name or account is collected.</p>
 
 <h2 id="live-medals">Live medal updates from Home Assistant</h2>
 <p>Privacy Data Map never connects to the internet unless you ask it to. <strong>Live medal updates</strong> are one of
-its options, off by default. In beta versions, <a href="#sharing">DNS community sharing</a> is another.</p>
+its options, off by default. From version 0.2.0, <a href="#sharing">DNS community sharing</a> is another.</p>
 <p>If you turn it on, your Home Assistant asks this site for one file of medal levels once a day, or as often as you choose from version 0.2.0. The request carries
 no identifier, no version and nothing about your home or the integrations you use; everyone downloads the same file.
 As with any web request, Cloudflare processes your IP address to deliver it. <strong>We don't log these requests</strong>
 and we keep nothing about them. Turn the setting off and the requests stop.</p>
 
-<h2 id="sharing">DNS community sharing from Home Assistant (beta versions)</h2>
-<p>In beta versions of Privacy Data Map, people who connect their own DNS server can also choose <strong>DNS community
+<h2 id="sharing">DNS community sharing from Home Assistant</h2>
+<p>From version 0.2.0 of Privacy Data Map, people who connect their own DNS server can also choose <strong>DNS community
 sharing</strong>. It is one choice, off unless you turn it on, and it isn't offered without DNS lookups. It sends the two kinds of
 information below. Before you turn it on, Home Assistant shows what would be sent. Its Sharing tab lists everything that was, and
 has the switch to turn it off.</p>
-<p><strong>We use it only to</strong> find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.</p>
+<p><strong>We use it only to</strong> find and fix the DNS servers it can't read, to check that what homes learn is right, to see how many addresses homes still can't identify, and to add addresses that ten homes agree on to the data every home gets.</p>
 <table class="data-table">
   <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
   <tbody>
@@ -132,7 +132,7 @@ has the switch to turn it off.</p>
       <td><strong>Once a week, how well DNS lookups work:</strong> the version of Privacy Data Map, the kind of DNS server, whether
       reading it works or which kind of error it gave, and, in bands such as "6-20", how many addresses nothing explains and how often
       learning was right or wrong</td>
-      <td>To find what fails and whether a newer version fixed it, and to judge whether it is ready.</td>
+      <td>To find what fails and whether a newer version fixed it, and whether homes are left with addresses we should help identify.</td>
       <td>The report is <strong>never stored</strong>. It adds one to four weekly totals. Totals are kept for 400 days
       and aren't published. While few homes report, a total can still reflect a single one.</td>
     </tr>
@@ -181,4 +181,4 @@ tell us the entry you reviewed and the address you used. We'll recompute the fin
 also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 24 December 2026 (DNS community sharing from Home Assistant, in beta versions, now sends less; database now stored in the EU).</p>
+<p>We'll update this page if anything changes. Last updated 24 December 2026 (DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>

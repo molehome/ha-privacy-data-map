@@ -24,7 +24,7 @@ from .const import (
 )
 from .coordinator import PrivacyConfigEntry, PrivacyDataMapCoordinator
 from .live_medals import async_remove_medals_store
-from .observation import DnsObserver, async_dns_available, async_remove_store
+from .observation import DnsObserver, async_remove_store
 from .panel import async_register_panel, async_unregister_panel
 from .sharing import Sharing, async_remove_sharing_store
 from .websocket import async_register_websocket
@@ -79,7 +79,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
 
     if entry.options.get(CONF_LIVE_MEDALS, False):
         # Off by default. Only when the user has turned it on: a regular signed
-        # download of medal levels, the integration's one internet call.
+        # download of medal levels, from the project's site.
         await coordinator.async_create_live_medals().async_load()
     else:
         await async_remove_medals_store(hass)
@@ -88,10 +88,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
 
     _move_token(hass, entry)
     dns = entry.options.get(CONF_DNS)
-    if dns and await async_dns_available(hass):
-        # Off by default, and only offered in beta versions. Only when the user has
-        # added their own DNS server: reads Home Assistant's lookups from it, on
-        # the local network.
+    if dns:
+        # Off by default. Only when the user has added their own DNS server: reads
+        # Home Assistant's lookups from it, on the local network.
         coordinator.dns = DnsObserver(
             hass,
             {
@@ -104,21 +103,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: PrivacyConfigEntry) -> b
         )
         await coordinator.dns.async_load()
         entry.async_on_unload(coordinator.dns.async_stop)
-    elif not dns:
+    else:
         # Turned off, or never on: keep nothing that was learned.
         await async_remove_store(hass)
 
-    if await async_dns_available(hass):
-        # On trial with DNS lookups, in beta versions only. Sends nothing unless the
-        # user turned it on; the panel shows what it would send.
-        _settle_sharing(hass, entry)
-        coordinator.sharing = Sharing(
-            hass,
-            coordinator,
-            agreed=bool(entry.options.get(CONF_SHARE_DNS, False)),
-        )
-        await coordinator.sharing.async_load()
-        entry.async_on_unload(coordinator.sharing.async_stop)
+    # Sends nothing unless the user turned it on; the panel shows what it would send.
+    _settle_sharing(hass, entry)
+    coordinator.sharing = Sharing(
+        hass,
+        coordinator,
+        agreed=bool(entry.options.get(CONF_SHARE_DNS, False)),
+    )
+    await coordinator.sharing.async_load()
+    entry.async_on_unload(coordinator.sharing.async_stop)
 
     async def _first_scan(_hass: HomeAssistant) -> None:
         # Runs once Home Assistant has started, so the first scan (the

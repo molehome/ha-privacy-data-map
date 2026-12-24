@@ -6,7 +6,7 @@
     "step": {
       "user": {
         "title": "Privacy Data Map",
-        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It stores only labels and counts, and it makes no network calls. The one exception is optional: live medal updates, which stay off unless you turn them on in the integration's options. Beta versions can also read Home Assistant's lookups from your own DNS server, if you add it. A Privacy panel will appear in the sidebar for administrators."
+        "description": "Privacy Data Map reads your Home Assistant setup and shows what personal data leaves your house. It stores labels, counts and the names of what you set up that sends data out, on this Home Assistant only, and it makes no network calls unless you turn one on. Three are optional, under Configure, and all start off: downloading review medals, reading Home Assistant's lookups from your own DNS server, and sharing what helps those lookups work better. A Privacy panel will appear in the sidebar for administrators."
       }
     }
   },
@@ -104,14 +104,14 @@
         "description": "The options below are optional and off by default.\n\n**Looking for System options?** Home Assistant adds two switches there for every integration. Leave both on.\n\n**Enable newly added entities** decides whether sensors added in a future version start working straight away. If it's off, they are added but stay disabled until you enable them. Your existing sensors don't change.\n\n**Enable polling for changes** lets Privacy Data Map rescan your setup every six hours. The scan happens inside Home Assistant and sends nothing out. If it's off, it still rescans when your integrations or entities change. This switch does not turn off DNS lookups, live medal updates or sharing: use the options below for those.",
         "menu_options": {
           "medals": "Live medal updates",
-          "dns": "DNS lookups (beta)",
-          "sharing": "DNS community sharing (beta)",
+          "dns": "DNS lookups",
+          "sharing": "DNS community sharing",
           "dns_off": "Turn off DNS lookups and delete what was learned"
         }
       },
       "medals": {
         "title": "Live medal updates (optional)",
-        "description": "Off by default. Turn it on and Privacy Data Map downloads the latest review medals from {site}, once a day or as often as you choose.\n\n**If it's off, or you turn it off later, you still get them:** new medals come with the next release instead. You can see the latest at any time [on the website]({kb_url}).\n\n**This happens only if you choose it.** Privacy Data Map makes no internet connection unless you turn on this or, in beta versions, sharing.\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
+        "description": "Off by default. Turn it on and Privacy Data Map downloads the latest review medals from {site}, once a day or as often as you choose.\n\n**If it's off, or you turn it off later, you still get them:** new medals come with the next release instead. You can see the latest at any time [on the website]({kb_url}).\n\n**This happens only if you choose it.** Privacy Data Map makes no internet connection unless you turn on this or DNS community sharing.\n\n- **What is sent:** a plain request for one file. No identifier, no version, nothing about your home or which integrations you use. Like any web request, it reaches the site's host, Cloudflare, from your IP address.\n- **What comes back:** medal levels only, signed so a tampered file is ignored. What the map says about data flows still changes only with releases.\n- **Where it shows:** while on, Privacy Data Map lists itself in your record of processing as a cloud connection, so it never hides from its own map.\n\n[Privacy notice for {site}]({privacy_url})",
         "data": {
           "live_medals": "Download review medals",
           "live_medals_days": "How often"
@@ -122,7 +122,7 @@
         }
       },
       "dns": {
-        "title": "DNS lookups (beta, optional)",
+        "title": "DNS lookups (optional)",
         "description": "Which DNS server does Home Assistant use? Privacy Data Map reads Home Assistant's own lookups from it, on your local network.\n\nIt reads one server. If Home Assistant uses two, choose the one listed first in its network settings.",
         "menu_options": {
           "dns_telltale": "TelltaleDNS",
@@ -131,7 +131,7 @@
         }
       },
       "dns_telltale": {
-        "title": "TelltaleDNS (beta, optional)",
+        "title": "TelltaleDNS (optional)",
         "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your TelltaleDNS server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The token:** create one in TelltaleDNS with only the `querylog:read` permission. To be stricter, put Home Assistant in its own TelltaleDNS group and limit the token to that group. The token is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
         "data": {
           "url": "TelltaleDNS address",
@@ -149,7 +149,7 @@
         }
       },
       "dns_adguard": {
-        "title": "AdGuard Home (beta, optional)",
+        "title": "AdGuard Home (optional)",
         "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your AdGuard Home server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The sign-in:** AdGuard Home has no read-only accounts, so this one could also change its settings. Privacy Data Map only ever reads the query log and whether it is on. The sign-in is stored in Home Assistant, so it is also in your backups.\n- **Installed as a Home Assistant app?** Enter `{app_address}` as the address, leave the user name and password empty, and keep `{app_client}` in the list of IP addresses.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
         "data": {
           "url": "AdGuard Home address",
@@ -169,7 +169,7 @@
         }
       },
       "dns_pihole": {
-        "title": "Pi-hole (beta, optional)",
+        "title": "Pi-hole (optional)",
         "description": "Off by default. Privacy Data Map can read which internet addresses Home Assistant looks up from your Pi-hole server, and work out which integration asked.\n\n- **Where it connects:** only to the server you enter here, and only if it is on your local network. Nothing goes to the internet.\n- **What it reads:** lookups made by Home Assistant itself, never by your other devices.\n- **What it keeps:** hostnames, the first and last day seen, and the likely integration. No times or counts.\n- **The password:** use an app password, not your own. In Pi-hole, go to **Settings → Web interface / API**, switch to Expert, and choose **Configure app password**. An app password can read but not change Pi-hole's settings, unless you allowed that with `app_sudo`, and it works with two-factor sign-in. **Pi-hole has only one:** if another app already uses it, enter the same one, because making a new one signs the other app out. It is stored in Home Assistant, so it is also in your backups.\n\nIt learns quietly for {days} days before telling you about anything new. The exception is an integration that says it is local but looks up its vendor, which you hear about straight away.",
         "data": {
           "url": "Pi-hole address",
@@ -191,13 +191,13 @@
         "description": "Privacy Data Map will stop reading your DNS server and delete everything it learned from it, including the saved token."
       },
       "sharing": {
-        "title": "DNS community sharing (beta, optional)",
+        "title": "DNS community sharing (optional)",
         "description": "Off by default. It has one purpose: to make DNS lookups work better in every home. It shares two things.\n\n**1. How well DNS lookups work here, once a week**\n\nThe version of Privacy Data Map, the kind of DNS server you use, whether it can be read, and how well learning is going. No integration names, addresses, country or ID. We add one to a few totals and don't keep the report. Sent today, it would be exactly this:\n\n```\n{health}\n```\n\n**2. What your home has learned**\n\nSometimes your home works out which integration uses an address nobody could identify. **This says that your home uses that integration.** The pair, such as `example.com` and `hue`, is sent as a hash: a code that can't be read, though someone could test a guess against it. Each is sent on its own at a random time. Once ten homes have sent the same code, your home may be asked for that address and integration by name. They then become public, but never who sent them. Left out: anything in your own settings, personal addresses and private integrations.\n\nReady to share now: {answers}\n\n**Good to know**\n\n- **Nothing else:** no advertising, no profiles, and never sold or passed on.\n- **Where it goes:** {site}, hosted by Cloudflare. Like any web request, it arrives from your IP address. We don't log or store that, only a coded fingerprint of your network, so that a home isn't counted twice: 8 days for reports, 100 days for what was learned.\n- **Nothing is sent for at least an hour** after you turn it on. The Sharing tab in the Privacy panel shows every message exactly as it was sent, what the site said it kept, and how to check for yourself.\n- **It can't be undone.** With no ID, we can't find and delete what one home sent. Turning it off stops anything more. So does turning off DNS lookups, and you are asked again if you turn them back on.\n- While on, it appears in your record of processing as a cloud connection.\n\n[Privacy notice]({privacy_url})",
         "data": {
           "share_dns": "Turn on DNS community sharing"
         },
         "data_description": {
-          "share_dns": "Used only to find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets. Only the project's maintainer sees the weekly totals."
+          "share_dns": "Used only to find and fix the DNS servers it can't read, to check that what homes learn is right, to see how many addresses homes still can't identify, and to add addresses that ten homes agree on to the data every home gets. Only the project's maintainer sees the weekly totals."
         }
       }
     },

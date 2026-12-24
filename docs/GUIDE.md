@@ -1,16 +1,16 @@
 # User guide
 
-The detail behind the [README](../README.md). Parts marked **beta** need a beta version: in the Marketplace, open Privacy Data Map and turn on beta versions.
+The detail behind the [README](../README.md). It describes the next version, 0.2.0, which isn't out yet.
 
 - [How each fact is known](#how-each-fact-is-known)
 - [How it works](#how-it-works)
 - [Regions](#regions)
 - [Alerts and automations](#alerts-and-automations)
 - [System options](#system-options)
-- [What you send](#what-you-send) (beta)
-- [Exposures you can act on](#exposures-you-can-act-on) (beta)
-- [DNS lookups](#dns-lookups-beta-off-by-default) (beta)
-- [DNS community sharing](#dns-community-sharing-beta-off-by-default) (beta)
+- [What you send](#what-you-send)
+- [Exposures you can act on](#exposures-you-can-act-on)
+- [DNS lookups](#dns-lookups-off-by-default)
+- [DNS community sharing](#dns-community-sharing-off-by-default)
 
 ## How each fact is known
 
@@ -20,10 +20,10 @@ Each integration's connection carries one of these labels, so you can see what i
 | --- | --- |
 | Declared | The integration's own manifest says how it connects. Nothing has watched your network |
 | From your setup | Your configuration decides it, for example Overkiz set to the cloud API, or analytics sharing turned on |
-| Likely | Worked out from the addresses in its setup or its code, which it shows (beta). Nothing proves it. If it is wrong, say so |
-| You said | We couldn't be sure where it goes, so this is your answer (beta). You can undo it, and you are asked again if it gets a new address |
+| Likely | Worked out from the addresses in its setup or its code, which it shows. Nothing proves it. If it is wrong, say so |
+| You said | We couldn't be sure where it goes, so this is your answer. You can undo it, and you are asked again if it gets a new address |
 | Unknown | The integration does not say how it connects |
-| Observed | Your DNS server saw Home Assistant look up an address the integration is known to use, with the date it was last seen. Beta versions with [DNS lookups](#dns-lookups-beta-off-by-default) on |
+| Observed | Your DNS server saw Home Assistant look up an address the integration is known to use, with the date it was last seen. Only with [DNS lookups](#dns-lookups-off-by-default) on |
 
 Connections are shown as **Cloud** (talks to a company's servers), **Local** (talks to a device on your network), **Internal** (talks to nothing; it only works things out inside Home Assistant, such as Sun or templates; the manifest calls this `calculated`) or **Unknown**.
 
@@ -33,10 +33,10 @@ What a vendor says happens to the data comes from the bundled knowledge base: ea
 
 | Signal | Read from |
 | --- | --- |
-| Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local, `calculated` = internal). Built-in hardware integrations (Green, Yellow, Connect ZBT) count as local. A knowledge-base entry can correct the manifest from your settings, for example Overkiz on the cloud API, or a phone that gets notifications through a push service. Integrations people often host themselves, such as Uptime Kuma, Nextcloud or ntfy, count as local when they are set up with an address on your own network ([the list](../custom_components/privacy_data_map/self_hosted.py), beta). Nothing is looked up, so your own server under a public name still shows as Cloud, with a note. For the rest, see the next row. What still can't be told shows as **Unknown** until you say where it goes (beta) |
-| Addresses (beta) | For every integration that says it is local or says nothing: the hosts in its settings, in YAML or the interface. If it says nothing, also those in its own code. An internet address means it likely sends data out, whatever it says. Nothing is looked up. Hosts stay in memory and appear only in the panel ([the rules](DESIGN.md#where-an-integration-goes)) |
+| Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local, `calculated` = internal). Built-in hardware integrations (Green, Yellow, Connect ZBT) count as local. A knowledge-base entry can correct the manifest from your settings, for example Overkiz on the cloud API, or a phone that gets notifications through a push service. Integrations people often host themselves, such as Uptime Kuma, Nextcloud or ntfy, count as local when they are set up with an address on your own network ([the list](../custom_components/privacy_data_map/self_hosted.py)). Nothing is looked up, so your own server under a public name still shows as Cloud, with a note. For the rest, see the next row. What still can't be told shows as **Unknown** until you say where it goes |
+| Addresses | For every integration that says it is local or says nothing: the hosts in its settings, in YAML or the interface. If it says nothing, also those in its own code. An internet address means it likely sends data out, whatever it says. Nothing is looked up. Hosts stay in memory and appear only in the panel ([the rules](DESIGN.md#where-an-integration-goes)) |
 | Data categories | Entity domain and device class: location (`person`, `device_tracker`), images (`camera`), audio (`assist_satellite`), occupancy (`climate`, motion/door/window sensors), energy, security (`lock`, alarm), media, health (weight and health-named sensors) |
-| Integrations set up in YAML | Their names in `configuration.yaml`, read after each start and after a reload (beta). Nothing else in the file is kept, apart from the addresses below |
+| Integrations set up in YAML | Their names in `configuration.yaml`, read after each start and after a reload. Nothing else in the file is kept, apart from the addresses below |
 | What you send | The configuration Home Assistant has loaded for automations, scripts, template helpers, dashboards, alerts, voice commands and AI agents: actions that carry text, pictures or states, and the integration behind each recipient |
 | Outside AI tools | Integrations that serve the Model Context Protocol (MCP), and the number of long-lived access tokens, never whose they are or what they are called |
 | Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud |
@@ -61,8 +61,6 @@ Know where a vendor's policy for your region is? [Tell us](https://github.com/mo
 
 ## Alerts and automations
 
-The Activity entity, the "Items to review" sensor and the blueprint need beta 0.2.0b7 or later. The event `privacy_data_map_new_flow` and the other sensors are in every version.
-
 **The easy way** is the ready-made blueprint. Choose what to be told about and which phone to tell:
 
 [![Import the blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmolehome%2Fha-privacy-data-map%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fprivacy_data_map%2Fprivacy_alert.yaml)
@@ -72,11 +70,11 @@ The Activity entity, the "Items to review" sensor and the blueprint need beta 0.
 | Event type | When |
 | --- | --- |
 | `new_data_flow` | A new cloud integration, voice assistant, AI agent, remote access or backup location |
-| `automation_sends` | An automation, script or anything else you set up was added or edited, and now sends something new, or sends it somewhere new. Never names it. Needs beta 0.2.0b13 |
+| `automation_sends` | An automation, script or anything else you set up was added or edited, and now sends something new, or sends it somewhere new. Never names it. |
 | `new_lookup` | An integration looked up somewhere new, or nothing explains the address. Not during the 14 days of learning |
 | `local_looked_up_vendor` | An integration that says it is local looked up an internet address |
 
-The last two exist only while [DNS lookups](#dns-lookups-beta-off-by-default) are on. Each event has a `count` and a `description` that names integrations, never the address looked up, because Home Assistant's history keeps what entities say.
+The last two exist only while [DNS lookups](#dns-lookups-off-by-default) are on. Each event has a `count` and a `description` that names integrations, never the address looked up, because Home Assistant's history keeps what entities say.
 
 ```yaml
 alias: Privacy alert
@@ -97,7 +95,7 @@ actions:
 
 `sensor.privacy_data_map_items_to_review` counts the alerts still open. It goes back to 0 once you have dealt with them.
 
-**Imported the blueprint before 0.2.0b13?** Import it again to be offered the new alert: Home Assistant doesn't update blueprints by itself.
+The event `privacy_data_map_new_flow`, with `flow` and `description`, is there too.
 
 ## System options
 
@@ -108,11 +106,11 @@ Home Assistant adds two switches to every integration, under **System options**.
 | Enable newly added entities | Sensors added in a future version start working straight away | They are added but stay disabled until you enable them. Your existing sensors don't change |
 | Enable polling for changes | Your setup is rescanned every six hours, inside Home Assistant. Nothing is sent out | It still rescans when your integrations or entities change |
 
-Turning polling off doesn't turn off DNS lookups or live medal updates. Those are under **Configure**; in beta versions, live medal updates are on the Sharing tab too, as **Medal download**, where you choose daily, weekly or a number of days up to 30.
+Turning polling off doesn't turn off DNS lookups or live medal updates. Those are under **Configure**. Live medal updates are in the panel too, as **Medal download** on the Medals tab (Sharing if you use DNS lookups), where you choose daily, weekly or a number of days up to 30.
 
 ## What you send
 
-*Needs beta 0.2.0b14 or later. 0.2.0b13 had it for automations and scripts only.* The Record of processing describes integrations. **What you send** shows what *you* have set up to send: a doorbell picture to an AI service, a message to a phone, an announcement to a speaker's cloud.
+The Record of processing describes integrations. **What you send** shows what *you* have set up to send: a doorbell picture to an AI service, a message to a phone, an announcement to a speaker's cloud.
 
 It reads:
 
@@ -145,19 +143,19 @@ Data is followed through helpers. A message with a template sensor made from a p
 - **Local stays local.** A message to a model or phone reached only on your own network isn't listed.
 - **"Can't tell where"** is for shell commands, REST commands, scripts in Python, and recipients worked out by a template.
 - **Turning a cloud device on or off isn't listed.** That is part of what the integration does.
-- **It is never shared.** Not with the project, even with [DNS community sharing](#dns-community-sharing-beta-off-by-default) on, and not in the downloaded report or the diagnostics file.
+- **It is never shared.** Not with the project, even with [DNS community sharing](#dns-community-sharing-off-by-default) on, and not in the downloaded report or the diagnostics file.
 
 It can miss templates that work out names as they run, custom integrations with unusual actions, and tools that act from outside, such as Node-RED or an AI assistant.
 
 ## Exposures you can act on
 
-*Beta.* Exposures are settings, not integrations, that send data out or let others in. The page lists the ones that are on, says what each does and how to change it, and has a button to the right page in Home Assistant. What is off, or stays at home, is folded away below.
+Exposures are settings, not integrations, that send data out or let others in. The page lists the ones that are on, says what each does and how to change it, and has a button to the right page in Home Assistant. What is off, or stays at home, is folded away below.
 
 **I'm fine with this** marks one as looked at. It holds while the exposure stays the same or shrinks, and is asked again if it reaches further: a camera exposed to a voice assistant for the first time, or a backup that is no longer encrypted.
 
-## DNS lookups (beta, off by default)
+## DNS lookups (off by default)
 
-Only in beta versions. If you run [TelltaleDNS](https://github.com/paimonsoror/telltaledns), [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome)
+If you run [TelltaleDNS](https://github.com/paimonsoror/telltaledns), [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome)
 or [Pi-hole](https://pi-hole.net) (version 6 or later), Privacy Data Map can read which internet addresses Home Assistant looks up and work out which integration asked. Turn it on in
 **Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**.
 
@@ -174,6 +172,9 @@ or [Pi-hole](https://pi-hole.net) (version 6 or later), Privacy Data Map can rea
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a local connection, and the panel footer says so |
 | Turning it off | Choose **Turn off DNS lookups** in the same place. Everything it learned is deleted, the token or password included |
 
+TelltaleDNS has been used in a real home. AdGuard Home and Pi-hole have been tested against the real servers, but not yet in
+someone's home, so please [report](https://github.com/molehome/ha-privacy-data-map/issues/new?template=bug_report.yml) anything odd.
+
 Some set-ups need a little more:
 
 | If | Then |
@@ -187,9 +188,9 @@ Some set-ups need a little more:
 The code is in [`dns_source.py`](../custom_components/privacy_data_map/dns_source.py) (the connection) and
 [`observation.py`](../custom_components/privacy_data_map/observation.py); the design is in [docs/DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
-## DNS community sharing (beta, off by default)
+## DNS community sharing (off by default)
 
-Only in beta versions, and only with [DNS lookups](#dns-lookups-beta-off-by-default) on: without them there is nothing useful to share, so it isn't offered. It is one choice with one purpose, making DNS lookups work better in every home. Turn it on or off with the switch on the panel's **Sharing** tab, or in **Settings → Devices & services → Privacy Data Map → Configure → DNS community sharing**: they are the same setting.
+It needs [DNS lookups](#dns-lookups-off-by-default): without them there is nothing useful to share, so it isn't offered. It is one choice with one purpose, making DNS lookups work better in every home. Turn it on or off with the switch on the panel's **Sharing** tab, or in **Settings → Devices & services → Privacy Data Map → Configure → DNS community sharing**: they are the same setting.
 
 | | How well DNS lookups work, once a week | What your home has learned |
 | --- | --- | --- |
@@ -197,7 +198,7 @@ Only in beta versions, and only with [DNS lookups](#dns-lookups-beta-off-by-defa
 | What it never sends | Integration names, addresses, country, time zone, any ID | Your list of integrations, full hostnames, anything from your own settings, private integrations |
 | What we keep | Four weekly totals. The report itself is never stored | How many networks sent the same hash. Once ten have, your home may be asked for the two names, which then become public |
 
-It is used only to find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.
+It is used only to find and fix the DNS servers it can't read, to check that what homes learn is right, to see how many addresses homes still can't identify, and to add addresses that ten homes agree on to the data every home gets.
 
 - **You see it first.** Before you turn it on, you see the report exactly as it would be sent, and the panel's **Sharing** tab lists everything sent.
 - **Turning off DNS lookups turns it off too,** and you are asked again if you add them back. The list of what was sent stays.

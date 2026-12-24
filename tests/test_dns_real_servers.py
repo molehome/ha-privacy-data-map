@@ -30,7 +30,7 @@ from custom_components.privacy_data_map.dns_source import (
     PiholeSource,
 )
 
-from .test_dns_servers import beta_fixture, open_form, submit  # noqa: F401
+from .test_dns_servers import address_fixture, open_form, submit  # noqa: F401
 
 ADGUARD = os.environ.get("PDM_REAL_ADGUARD", "")
 PIHOLE = os.environ.get("PDM_REAL_PIHOLE", "")

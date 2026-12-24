@@ -1,8 +1,8 @@
 # DNS integration: design (Phase 3)
 
-Status, 2026-12-23: steps 3a to 3c are built, for beta versions only. It has been reading the maintainer's TelltaleDNS
+Status, 2026-12-24: built, and goes out to everyone in 0.2.0, off by default. It has been reading the maintainer's TelltaleDNS
 cluster since 0.2.0b1. 0.2.0b4 added AdGuard Home and Pi-hole, 0.2.0b6 learning from reloads, and 0.2.0b7 the Activity
-entity. Step 3d, the trial, is under way. Normal releases don't offer it.
+entity. The maintainer's learning period ends about 29 December (step 3d).
 
 Privacy Data Map reads the DNS lookups made by Home Assistant, works out which integration caused each one, and
 raises an alert when something new appears. The hostname data it matches against is described in
@@ -17,7 +17,7 @@ raises an alert when something new appears. The hostname data it matches against
 | How they are read | Directly, through the server's own API. No generic log sensor: it would copy lookups into the recorder |
 | Other integrations | None needed. It does not depend on a TelltaleDNS, Pi-hole or AdGuard Home integration |
 | Alerts | Quiet learning first, then alerts on anomalies |
-| Release | Beta versions only until the maintainer's trial at home is complete. Normal releases hide the option |
+| Release | Every version from 0.2.0, off by default. Before that, beta versions only |
 
 ## What a lookup proves
 
@@ -246,8 +246,8 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | 3a (built) | Build `endpoints.json`; write the list of Home Assistant's own traffic; matching steps 1 to 3 and 5 | Tests pass on made-up lookups |
 | 3b (built, 0.2.0b1) | TelltaleDNS reader, setup screen, baseline, step 4 code search and the timing clue (step 7); a basic "DNS lookups" list in the panel | Reads the maintainer's cluster and finishes learning |
 | 3c (built, 0.2.0b3) | The full panel view: the "Observed" label in the record of processing, the end-of-learning summary and the collapsed "Not identified" section. Alerts, repairs and the three choices | A planted new domain alerts once, and only once |
-| 3d (under way) | Maintainer's trial | 30 days after learning with fewer than 5 unidentified domains |
-| 3e | Normal release, off by default: remove the beta check (`async_dns_available`) | README, options text, `kb/privacy_data_map.yaml` and the site no longer say beta or "only network call" |
+| 3d (under way) | Maintainer's trial. *Was 30 days after learning* | Learning has ended, about a week of alerts has been looked at, and fewer than 5 domains are unidentified |
+| 3e (ready, 0.2.0) | Normal release, off by default. The beta check is gone | Nothing says beta or "only network call" |
 | Added (0.2.0b6) | Learning from reloads (step 6) | The trial shows it is right far more often than wrong |
 | Added (0.2.0b9) | Optional sharing of what homes learn ([SHARING.md](SHARING.md)) | Real homes report, and nothing personal leaves |
 | Added (0.2.0b11) | What ten homes agree on reaches every home by itself (step 6b) | A real name goes from homes to a release unaided |
@@ -257,9 +257,6 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Added (0.2.0b12) | "Not set up here" apart from Not identified; the scan follows redirects | An address left by a removed integration goes by itself |
 | Later | Reading more than one server | Separate decision |
 
-Only beta versions offer it until step 3e. The check is on the version in `manifest.json`. There is no normal release while
-a beta is in play; see [NEXT.md](NEXT.md#releases).
-
 **The trial also measures the evidence.** Record how often steps 4, 5 and 6 are right. If "Possibly X" is mostly wrong,
 drop the step behind it. Every unidentified domain becomes a fix to the hostname data before other users see it.
 
@@ -268,5 +265,5 @@ refused, that rows for other clients are never stored, and that stored data hold
 
 ## Still open
 
-- **Is a user of each needed before 3e?** AdGuard Home and Pi-hole have only been read in tests.
+- **A home with AdGuard Home, and one with Pi-hole.** Both have only been read in tests against the real servers. They go out in 0.2.0, and the guide and release notes say so.
 - **Starting values.** 14 days, 15 minutes, 10 minutes and 5 domains are guesses, to adjust in the trial.

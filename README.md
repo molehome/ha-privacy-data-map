@@ -12,10 +12,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-record-dark.webp">
-  <img alt="The Privacy panel's Record of processing for a demo home: a new-data alert for BavarianData, 15 integrations, 9 sending data to a cloud, one row per integration with the personal data it handles, the company that receives it and a review medal." src="site/src/img/panel-record-light.webp">
+  <img alt="The Privacy panel's Record of processing for a demo home: a new-data alert for BavarianData, 20 integrations, 10 sending data to a cloud, one row per integration with the personal data it handles, the company that receives it and a review medal." src="site/src/img/panel-record-light.webp">
 </picture>
 
 _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._
+
+This page describes the next version, 0.2.0, which isn't out yet. [What's new](docs/releases/v0.2.0.md) lists what 0.1.0 doesn't have.
 
 ## Install
 
@@ -39,10 +41,12 @@ Requires Home Assistant 2026.10 or later.
 | | |
 | --- | --- |
 | **Record of processing** | One row per integration: cloud, local or internal, the kinds of personal data involved, the company responsible, where it says data is kept, and a link to its policy |
-| **Exposures** | Settings that send data out or let others in: voice assistants, AI agents, remote access, backups, Companion apps and how long history is kept |
-| **Alerts** | A repair card, "New data leaving your home", when something new starts sending data out. Also the event `privacy_data_map_new_flow`, with `flow` and `description` |
+| **[What you send](docs/GUIDE.md#what-you-send)** | What your own automations, scripts, helpers, dashboards, voice commands and AI instructions send, and to whom |
+| **[Exposures](docs/GUIDE.md#exposures-you-can-act-on)** | Settings that send data out or let others in: voice assistants, AI agents and tools, remote access, backups, Companion apps and how long history is kept. How to change each one, or mark it as fine with you |
+| **[Alerts](docs/GUIDE.md#alerts-and-automations)** | A repair card when something new starts sending data out. A ready-made blueprint sends it to your phone, and an Activity entity and the event `privacy_data_map_new_flow` are there for your own automations |
+| **[DNS lookups](docs/GUIDE.md#dns-lookups-off-by-default)** | Optional, off by default. Checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network |
 | **Report** | A dated Markdown export of the whole map, with counts but no entity names |
-| **Sensors** | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection` and `..._entities_exposed_to_assistants` |
+| **Sensors** | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` and `..._items_to_review` |
 | **Action** | `privacy_data_map.rescan` scans now. It also scans every six hours and when your setup changes |
 | **Diagnostics** | Counts and settings, with no entity names, addresses or passwords. The file does list your integrations, and Home Assistant adds your time zone, so look through it before posting it in public |
 
@@ -50,7 +54,7 @@ Requires Home Assistant 2026.10 or later.
 
 | Question | Answered from |
 | --- | --- |
-| Does it leave my home? | What the integration declares, and your own settings where they decide it |
+| Does it leave my home? | What the integration declares, and your own settings where they decide it. One that says it is local, or says nothing, is checked against the [addresses in its setup](docs/GUIDE.md#how-it-works). If we can't tell or get it wrong, you can say |
 | What kind of data is it? | The entities it provides: location, images, audio, occupancy, energy, security, media, health |
 | Who gets it, and what do they do with it? | A knowledge base of more than 200 services that ships with each release. Every statement is dated and links to the vendor's own policy, for [your region](docs/GUIDE.md#regions) where they differ |
 
@@ -72,52 +76,53 @@ A review confirmed by email is worth 1 point and one from GitHub 2. Medals reset
 
 ## Live medal updates (optional, off by default)
 
-**It happens only if you turn it on, and in normal versions it is the only internet connection Privacy Data Map can make.** It is off when you
-install, and it stays off unless you open **Settings → Devices & services → Privacy Data Map → Configure** and switch it on.
+**It happens only if you turn it on.** It is off when you install, and it stays off unless you switch it on, on the panel's
+**Medals** tab (**Sharing** if you use DNS lookups) or in **Settings → Devices & services → Privacy Data Map → Configure**.
 
 | | |
 | --- | --- |
-| What it does | Once a day, at a random minute, downloads one file of review medal levels from `https://privacydatamap.org/api/live-medals` |
+| What it does | Once a day, or as often as you choose up to every 30 days, downloads one file of review medal levels from `https://privacydatamap.org/api/live-medals` |
 | What it sends | A plain request for that file: no identifier, no version, no query string, nothing about your home or which integrations you use. Everyone downloads the same file. Like any web request it reaches Cloudflare (the site's host) from your IP address; the site doesn't log these requests |
 | What it can change | Medal levels only. The file is signed (Ed25519) and checked against a public key shipped in the integration; anything else is ignored. What the map says about data flows still changes only with releases |
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a cloud connection, Home Assistant shows the usual "New data leaving your home" repair when you turn it on, and the panel footer says the call is on |
 | Turning it off | Switch it off in the same place. Downloads stop immediately and the bundled medals apply again |
 
-The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py); a test checks that no other module opens a connection, apart from the two beta options below.
+The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals.py).
+
+## DNS community sharing (optional, off by default)
+
+**It happens only if you turn it on,** and it is only offered if you use DNS lookups. It helps DNS lookups work better in every home:
+once a week, how well they work, and what your home learned about addresses nobody could identify. It never sends your list of
+integrations, anything from your own settings, or an ID. You see exactly what is sent, before and after.
+[What it sends and what it's used for](docs/GUIDE.md#dns-community-sharing-off-by-default).
 
 ## Your data
 
-| | |
-| --- | --- |
-| **Network calls** | None, unless you turn on [live medal updates](#live-medal-updates-optional-off-by-default). Links in the panel open in your browser only when you select them |
-| **Stored** | One file on your Home Assistant, `.storage/privacy_data_map.baseline`: the data flows you have seen, as keys such as `integration:hive`, with a label and the date of the first scan |
-| **Never stored** | Entity states, locations, messages or history |
-| **Who can see it** | Administrators only. The full map is built in memory |
+**Network calls.** None, unless you turn one on:
 
-Beta versions store and can do more, as described [below](#beta-versions). To report a vulnerability, see [SECURITY.md](SECURITY.md).
+| You turn on | It connects to | Code |
+| --- | --- | --- |
+| Live medal updates | privacydatamap.org, to download one file | [`live_medals.py`](custom_components/privacy_data_map/live_medals.py) |
+| DNS lookups | Your own DNS server, on your local network only | [`dns_source.py`](custom_components/privacy_data_map/dns_source.py) |
+| DNS community sharing | privacydatamap.org, to send what the Sharing tab shows | [`sharing.py`](custom_components/privacy_data_map/sharing.py) |
 
-## Beta versions
+A test checks that no other module opens a connection. Links in the panel open in your browser only when you select them.
 
-What is coming in 0.2.0, on trial now. To try it, open Privacy Data Map in the Marketplace and turn on beta versions.
-
-| | |
-| --- | --- |
-| [What you send](docs/GUIDE.md#what-you-send) | What your own automations, scripts, helpers, dashboards, voice commands and AI instructions send, and to whom |
-| [Addresses](docs/GUIDE.md#how-it-works) | Integrations that say they are local, or say nothing, are checked against the addresses in their setup. If we can't tell or get it wrong, you can say |
-| [Exposures you can act on](docs/GUIDE.md#exposures-you-can-act-on) | How to change each one, or mark it as fine with you |
-| [Alerts without YAML](docs/GUIDE.md#alerts-and-automations) | A blueprint, an Activity entity and an "Items to review" sensor |
-| [DNS lookups](docs/GUIDE.md#dns-lookups-beta-off-by-default) | Off by default. Checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network |
-| [DNS community sharing](docs/GUIDE.md#dns-community-sharing-beta-off-by-default) | Off by default, and only offered with DNS lookups on. Helps make them work better in every home. You see exactly what is sent, before and after |
-
-They also store, on your Home Assistant only:
+**Stored, on your Home Assistant only:**
 
 | File in `.storage` | Holds |
 | --- | --- |
-| `privacy_data_map.baseline` | As above, plus where you said an integration goes, the exposures you are fine with (as kinds of entity, never which ones), and fingerprints of addresses and commands, to notice a change |
+| `privacy_data_map.baseline` | The data flows you have seen, as keys such as `integration:hive`, with a label and the date of the first scan; where you said an integration goes; the exposures you are fine with (as kinds of entity, never which ones); and fingerprints of addresses and commands, to notice a change |
 | `privacy_data_map.automations` | For each automation, script or other item it reads: its id and a fingerprint. For those that send data out, also the name, recipients, kinds of data and dates |
 | `privacy_data_map.dns` | Only with DNS lookups on: the hostnames Home Assistant looked up, the first and last day, the likely integration and your choices |
-| `privacy_data_map.sharing` | A log of everything shared, exactly as it was sent |
+| `privacy_data_map.sharing` | Only if you have turned on sharing: a log of everything sent, exactly as it was sent. It stays if you turn sharing off |
 | `privacy_data_map.live_medals` | Only with live medal updates on: the last signed medals file and when the next download is due. Nothing about your home |
+
+**Never stored:** entity states, locations, messages or history.
+
+**Who can see it:** administrators only. The full map is built in memory.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## Documentation
 

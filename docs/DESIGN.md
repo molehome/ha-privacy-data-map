@@ -1,6 +1,6 @@
 # Privacy Data Map — design
 
-Last updated: 2026-12-23. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, on trial in beta versions
+Last updated: 2026-12-24. Status: v0.1.0 released (Phases 1 and 2); Phase 3, DNS lookups, in 0.2.0
 
 Privacy Data Map is a local-only Home Assistant integration that shows every household what personal data leaves the house, through which integration, to which company and country. It produces a home-scale record of processing, modelled on GDPR Article 30, plus an Exposures view covering voice assistants, LLMs, remote access and backups.
 
@@ -33,7 +33,7 @@ Adjacent work: [ha-security-monitor](https://github.com/schadom/ha-security-moni
 
 1. **Record of processing**: one row per integration: integration, connection (Cloud, Local, Internal, Unknown) and how it is known, data categories, the company responsible and where it says data is kept, the review medal, which links to the entry's review page, and a link to the policy.
 2. **Exposures view** (below).
-3. **What you send** (beta): what this home's automations, scripts, helpers, dashboards, alerts, voice commands and AI instructions send, to which integration, with a baseline and a log of changes. [Below](#what-you-send).
+3. **What you send**: what this home's automations, scripts, helpers, dashboards, alerts, voice commands and AI instructions send, to which integration, with a baseline and a log of changes. [Below](#what-you-send).
 4. **Report**: dated export of the record and exposures.
 5. **Change alerts**: a repair issue and an event when a new cloud integration, voice assistant, LLM agent, remote access or off-site backup location adds a flow.
 
@@ -47,7 +47,7 @@ Event entity: `event.privacy_data_map_activity`, one event for each kind of aler
 | --- | --- | --- | --- |
 | Introspection | Declared, or From your setup | Integration manifests; config entries and settings that change the answer | Local vs cloud, core vs custom, data categories, exposures |
 | Knowledge base | Needs review, or a review medal (Bronze, Silver, Gold, Disputed) | Bundled YAML per domain, each statement linked to its source and dated; medals from a snapshot refreshed every two weeks | Company responsible, regions, transfers, recipients, retention, AI training |
-| Observation (optional) | Observed | In beta: DNS lookups by the HA host only, read from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
+| Observation (optional) | Observed | DNS lookups by the HA host only, read from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) | Hosts looked up; undeclared flows |
 
 A field with no evidence shows **Unknown**. Connections are shown as Cloud, Local, Internal (manifest `calculated`) or Unknown; built-in hardware integrations count as Local.
 
@@ -64,7 +64,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | `lock`, `alarm_control_panel` | Home security state |
 | Weight sensors, and sensors named for health data such as sleep, steps, heart rate or blood pressure | Health (special category) |
 
-**Mismatch flag (Phase 3, beta versions):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
+**Mismatch flag (Phase 3, only with DNS lookups on):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 
 ## Where an integration goes
 
@@ -113,8 +113,8 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 - **"Not stated" statements:** the form asks whether the page really doesn't say, with only yes and no, because "I can't find it" would agree with the statement but count as a dispute. The entry's hash doesn't change.
 - **Medals:** points from reviews of the entry's current version (a hash of what a reviewer checks, without `last_checked`, `checked_by`, `reviewed_by` and `status`): Bronze 1, Silver 2-4, Gold 5+ from at least 3 networks (or with a GitHub review); any unsupported statement makes it Disputed. A second review from the same network, bursts, and reviews sent too fast or without opening sources are held for a person. So are a reviewer's or network's disputes after the fifth in a day. A withdrawn GitHub review comes back only if its issue is reopened.
 - **In the panel:** `refresh-medals.yml` copies medal levels into `kb/medals.json` every two weeks, and only when an entry's medal changes (more reviews at the same level change nothing); in the panel the medal pill (or "Needs review") is itself the link to the entry's review page. By default the integration never contacts the site.
-- **DNS community sharing (opt-in, off by default, beta versions, only with DNS lookups on):** a weekly report on DNS lookups, and what the home learned. See [SHARING.md](SHARING.md).
-- **Live medal updates (opt-in, off by default):** in normal versions, the integration's only internet call. `live_medals.py` fetches `GET /api/live-medals` once a day at a random time, or every 2 to 30 days (`live_medals_days`): no identifier, version, query string or cookie, fixed `User-Agent: privacy-data-map`, `If-None-Match` so most checks are a 304. The response is `{v, payload, sig}`; the payload (medal levels and `as_of`) is signed with Ed25519 by the Worker (`MEDALS_SIGNING_KEY`, a non-exportable `secret_key` binding) and verified against the public key in `const.py`. Files older than 45 days or not signed by that key are ignored. The signed file and the time of the next download are kept in `.storage/privacy_data_map.live_medals`, so a restart never means an extra request; the signature is checked again on every start, a failed download waits for the next day, and turning it off deletes the file. Live levels win over the bundled snapshot when at least as new; entries themselves only change in releases. While on, the scanner adds Privacy Data Map itself as a cloud flow (with its own knowledge-base entry, `kb/privacy_data_map.yaml`), so turning it on raises the usual new-flow repair. Worker invocation logs are off, so no log of installs' IP addresses builds up. Where the Sharing tab exists (beta versions), it has a switch for this too, applied without a reload.
+- **DNS community sharing (opt-in, off by default, only with DNS lookups on):** a weekly report on DNS lookups, and what the home learned. See [SHARING.md](SHARING.md).
+- **Live medal updates (opt-in, off by default):** `live_medals.py` fetches `GET /api/live-medals` once a day at a random time, or every 2 to 30 days (`live_medals_days`): no identifier, version, query string or cookie, fixed `User-Agent: privacy-data-map`, `If-None-Match` so most checks are a 304. The response is `{v, payload, sig}`; the payload (medal levels and `as_of`) is signed with Ed25519 by the Worker (`MEDALS_SIGNING_KEY`, a non-exportable `secret_key` binding) and verified against the public key in `const.py`. Files older than 45 days or not signed by that key are ignored. The signed file and the time of the next download are kept in `.storage/privacy_data_map.live_medals`, so a restart never means an extra request; the signature is checked again on every start, a failed download waits for the next day, and turning it off deletes the file. Live levels win over the bundled snapshot when at least as new; entries themselves only change in releases. While on, the scanner adds Privacy Data Map itself as a cloud flow (with its own knowledge-base entry, `kb/privacy_data_map.yaml`), so turning it on raises the usual new-flow repair. Worker invocation logs are off, so no log of installs' IP addresses builds up. The panel's Medals tab (Sharing, with DNS lookups on) has a switch for this too, applied without a reload.
 - **No privacy policy found:** `/no-policy/` lists integrations in `kb/_no-policy.yaml` (each must have an `incomplete` entry and the URLs we checked). Anyone can send a policy link (`POST /api/policy-submissions`: Turnstile, https only, 5 per network per day). `policy-submissions.yml` reads them hourly through `/api/policy-submissions/pending` with its OIDC token and keeps one `policy-submission` issue per integration. Links are deleted after 90 days.
 - **Privacy policy guide:** `/policy-guide/` explains how to write a privacy policy for an integration, with a template (`site/src/policy-guide.html`). Advice, not legal advice.
 - **Requests:** `/request/` lets anyone ask for an integration (Turnstile, no email, no free text). Only domains in `site/data/integrations.json` (built-in device and service integrations, plus custom integrations with 25+ analytics installs; `scripts/build_integration_list.py`) are accepted. D1 `requests` keeps a count per domain; `request_log` keeps a keyed network-block fingerprint for 30 days so each network counts once. `kb-requests.yml` (hourly) opens one `kb-request` issue per requested domain, keeps its count current and closes it when the entry is published.
@@ -146,12 +146,12 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Self-hosted services: for a checked list of integrations that declare a cloud (`self_hosted.py`), an address that can only be on the home network makes them Local. All of an integration's servers must be at home. Others with a local address stay Cloud with a note, because calling a cloud local is the worse mistake. DNS lookups go on using what the integration itself declares.
 - Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run and again after a reload; only running ones that connect to something are listed. Where each goes is worked out as [below](#where-an-integration-goes).
 - Ways in: integrations that serve MCP to outside AI tools, and a count of long-lived access tokens.
-- UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).
-- Runs at startup and on registry change events; stores categories and counts, the names of what the user set up that sends data out (beta), plus hostnames while DNS lookups are on (beta).
+- UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates, DNS lookups and, with those on, sharing (all off by default).
+- Runs at startup and on registry change events; stores categories and counts, the names of what the user set up that sends data out, plus hostnames while DNS lookups are on.
 
 ## Design principles
 
-- No network calls unless the user turns on live medal updates (off by default; the only one in normal versions); `iot_class: calculated`, which describes the default. Beta versions add two more, also opt-in: the user's own DNS server on the local network, and [sharing](SHARING.md) with privacydatamap.org.
+- No network calls unless the user turns one on; `iot_class: calculated` describes the default. There are three, all off by default: live medal updates, the user's own DNS server on the local network, and [sharing](SHARING.md) with privacydatamap.org.
 - Read-only.
 - No new copies of personal data.
 - Facts, not verdicts; no score.
@@ -165,7 +165,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | --- | --- | --- |
 | 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
 | 2 — Knowledge base (released, reviews in progress) | 209 entries drafted; review site, medals and GitHub reviews live; next: regional policies | Entries for the most-installed integrations reviewed |
-| 3 — Observation (built, on trial in beta) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS, AdGuard Home and Pi-hole, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: 30 days after learning with fewer than 5 unidentified domains |
+| 3 — Observation (built, in 0.2.0) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS, AdGuard Home and Pi-hole, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: learning over, about a week of alerts looked at, fewer than 5 unidentified domains |
 
 ## Risks
 

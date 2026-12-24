@@ -33,7 +33,7 @@ export const HEALTH = {
   reload_right: band, reload_wrong: band,
 };
 // The totals a report adds to. Each answers one question, so nothing is counted that doesn't:
-// which servers fail, and in which version; is it ready to leave beta; is learning from reloads right?
+// which servers fail, and in which version; are addresses left that nothing identifies; is learning from reloads right?
 const TOTALS = {
   homes: () => "all",
   reading: (r) => `${r.pdm}, ${r.dns}: ${r.reading}`,

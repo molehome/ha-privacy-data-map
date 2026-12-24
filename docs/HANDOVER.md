@@ -8,34 +8,30 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Latest beta | v0.2.0b21 (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded and one switch for sharing, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Next release | **0.2.0, in early January. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at 0.2.0b21 until then, so that nothing can publish it by accident |
+| Latest beta | v0.2.0b21, the last one (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded and one switch for sharing, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
 
 ## What to do next
 
-1. **Decide about 0.2.0 when learning ends (about 29 December):** the open points in [SHARING.md](SHARING.md#not-decided), and
-   how long the DNS trial should run. Everything is meant to go into 0.2.0.
-2. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It had 6 on 21 December, so it
-   should end around 29 December, with a summary in the panel and a notification. The trial ends 30 days after that, with
-   fewer than 5 unidentified domains.
+1. **0.2.0 is the maintainer's to release.** Planned for about 5 January: learning ends about 29 December, then about a week of
+   alerts. Look for false alerts and for 5 or more unidentified domains first. Automatic data releases start after it.
+2. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It ends with a summary in the panel and a
+   notification.
 3. **Turn every unidentified domain into a data fix.** Read the panel's "Not identified" section, find the cause in the
    integration's code, and add it to `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`. Then run
-   `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and publish a new beta.
+   `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and push.
 4. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
    For learning from reloads, read `timing_check` in the diagnostics (0.2.0b8 started it again from zero). To give it something to judge, let Home
    Assistant run for a few hours, then reload integrations one at a time, five minutes apart, three times each.
    No more than three evenly spaced rounds, or it takes them for an integration reloading itself.
 5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
-6. **Then step 3e**, 0.2.0 as a normal release (planned for the first week of January; automatic data releases start after it): remove the beta check (`async_dns_available`), the word "beta" from the README (move its Beta section into What you get and Your data), `docs/GUIDE.md`,
-   SECURITY.md, options text and site, say in the README that medals can be downloaded less often than daily, add the What you send page to the website, retake the panel screenshots (the Exposures page changed in 0.2.0b16), and "the only internet connection" from the notes in `kb/privacy_data_map.yaml` and the site. Changing
-   that entry resets any medal it has.
-
-## Waiting for the next beta
-
-Nothing.
+6. **To build 0.2.0, when the maintainer says so:** set `manifest.json` to 0.2.0; take "the next version, which isn't out yet" out of
+   the README and the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
+   runs Actions → Release. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
 
 ## Known, and expected
 
@@ -49,8 +45,6 @@ Nothing.
   National Grid's storage under `cloudflarestorage.com` was found. A link built while running, or one that needs a sign-in, is
   still missed. Shared cloud hosts never raise an alert.
 - **Hive's sign-in host** is listed from a real lookup: its library is told the region at sign-in, so code can't show it.
-- **The Configure menu, with the System options text, appears only in betas.** A normal release has one option, so it opens
-  that directly. The menu returns when DNS lookups do (step 3e).
 - **Regions of TelltaleDNS missing** ("part of your cluster didn't answer") are read again next time, not lost.
 - **TelltaleDNS privacy level 2 or 3 looks like silence.** Level 1 hides names, which is noticed. Level 2 drops devices'
   addresses and level 3 keeps no log, so nothing comes back, and a token with only `querylog:read` can't ask why. Setup
@@ -88,15 +82,14 @@ Nothing.
 
 ## Release notes for 0.2.0
 
-[releases/v0.2.0.md](releases/v0.2.0.md) is a running draft of what everyone will see as "What's new". Most readers come from
-v0.1.0 and never saw a beta, so it describes the whole step. **Update it with every beta.** It can't be published early: the
-release workflow only uses the file named after the version in `manifest.json`.
+[releases/v0.2.0.md](releases/v0.2.0.md) is ready, and written for people coming from v0.1.0 who never saw a beta. If anything changes
+before the release, change it too. The release workflow uses the file named after the version in `manifest.json`.
 
 ## How to work on it
 
 Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
 `docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release. It runs every check on that commit first and publishes nothing if one fails, so allow about three minutes. It works out whether the
-version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. Run the tests with a normal version number too, because the DNS option must disappear there.
+version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.
 

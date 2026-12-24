@@ -14,7 +14,6 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 import logging
-import re
 from typing import Any, TypedDict
 from urllib.parse import urlencode, urlsplit
 
@@ -36,7 +35,6 @@ from homeassistant.helpers.event import async_call_later, async_track_time_inter
 from homeassistant.helpers.storage import Store
 from homeassistant.loader import (
     Integration,
-    async_get_integration,
 )
 from homeassistant.util import dt as dt_util
 
@@ -239,20 +237,6 @@ def confidence(step: str, owners: list[str] | tuple[str, ...]) -> str:
     if len(owners) > 1:
         return CONFIDENCE_ONE_OF
     return CONFIDENCE_MATCHED if step == STEP_MATCHED else CONFIDENCE_LIKELY
-
-
-_BETA = re.compile(r"\d(a|b|rc|\.?dev)\d")
-
-
-def is_beta_version(version: str) -> bool:
-    """0.2.0b1 is a beta; 0.2.0 isn't."""
-    return bool(_BETA.search(version))
-
-
-async def async_dns_available(hass: HomeAssistant) -> bool:
-    """DNS lookups are on trial, so only beta versions offer them."""
-    integration = await async_get_integration(hass, DOMAIN)
-    return is_beta_version(str(integration.version or ""))
 
 
 async def async_detect_addresses(hass: HomeAssistant) -> list[str]:

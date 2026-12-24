@@ -1,6 +1,6 @@
 """Checks for the DNS endpoint data (kb/endpoints, endpoints/decisions.yaml).
 
-scripts/build_endpoints.py bundles this data as endpoints.json for DNS lookups (beta).
+scripts/build_endpoints.py bundles this data as endpoints.json for DNS lookups.
 """
 
 from pathlib import Path

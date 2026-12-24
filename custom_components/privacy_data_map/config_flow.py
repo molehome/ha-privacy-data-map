@@ -60,7 +60,7 @@ from .dns_source import (
     clean_url,
     parse_ip,
 )
-from .observation import async_detect_addresses, async_dns_available
+from .observation import async_detect_addresses
 
 # An address with the usual port, for each kind of server.
 _EXAMPLES = {
@@ -100,15 +100,9 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose what to change."""
-        options = ["medals"]
-        if await async_dns_available(self.hass):
-            options.append("dns")
-            if self.config_entry.options.get(CONF_DNS):
-                options.append("sharing")
+        options = ["medals", "dns"]
         if self.config_entry.options.get(CONF_DNS):
-            options.append("dns_off")
-        if options == ["medals"]:
-            return await self.async_step_medals()
+            options += ["sharing", "dns_off"]
         return self.async_show_menu(step_id="init", menu_options=options)
 
     async def async_step_medals(

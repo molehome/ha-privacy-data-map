@@ -53,7 +53,6 @@ from custom_components.privacy_data_map.dns_source import (
     is_local,
 )
 from custom_components.privacy_data_map.endpoints import Matcher
-from custom_components.privacy_data_map.observation import is_beta_version
 from custom_components.privacy_data_map.repairs import async_create_fix_flow
 
 pytestmark = pytest.mark.usefixtures("socket_enabled")
@@ -132,21 +131,6 @@ async def telltale_fixture() -> AsyncIterator[FakeTelltale]:
     fake.url = str(server.make_url("")).rstrip("/")
     yield fake
     await server.close()
-
-
-@pytest.fixture(autouse=True)
-def beta_fixture():
-    """These tests run as a beta version, whatever the manifest says."""
-    base = "custom_components.privacy_data_map"
-
-    async def _yes(_hass: HomeAssistant) -> bool:
-        return True
-
-    with (
-        patch(f"{base}.async_dns_available", _yes),
-        patch(f"{base}.config_flow.async_dns_available", _yes),
-    ):
-        yield
 
 
 @pytest.fixture(name="detected", autouse=True)
@@ -1171,56 +1155,6 @@ async def test_options_add_change_and_turn_off(
     assert loaded.data == {}
     assert loaded.runtime_data.dns is None
     assert "privacy_data_map.dns" not in hass_storage
-
-
-@pytest.mark.parametrize(
-    ("version", "beta"),
-    [
-        ("0.1.0", False),
-        ("0.2.0", False),
-        ("1.10.2", False),
-        ("", False),
-        ("0.2.0b1", True),
-        ("0.2.0b12", True),
-        ("0.2.0rc1", True),
-        ("0.2.0.dev1", True),
-    ],
-)
-def test_beta_versions(version: str, beta: bool) -> None:
-    """Only versions marked as betas offer DNS lookups."""
-    assert is_beta_version(version) is beta
-
-
-async def test_normal_release_hides_dns(
-    hass: HomeAssistant, setup_dns, telltale: FakeTelltale, hass_storage, freezer
-) -> None:
-    """A normal release never reads, keeps settings, and still lets you delete them."""
-    entry = await setup_dns()
-    await step(entry, freezer, minutes=15)
-    calls = len(telltale.calls)
-
-    async def _no(_hass: HomeAssistant) -> bool:
-        return False
-
-    base = "custom_components.privacy_data_map"
-    with (
-        patch(f"{base}.async_dns_available", _no),
-        patch(f"{base}.config_flow.async_dns_available", _no),
-    ):
-        assert await hass.config_entries.async_reload(entry.entry_id)
-        await hass.async_block_till_done()
-        assert entry.runtime_data.dns is None
-        assert len(telltale.calls) == calls
-        assert "privacy_data_map.dns" in hass_storage
-        result = await hass.config_entries.options.async_init(entry.entry_id)
-        assert result["menu_options"] == ["medals", "dns_off"]
-        result = await open_dns(hass, entry, "dns_off")
-        await hass.config_entries.options.async_configure(result["flow_id"], {})
-        await hass.async_block_till_done()
-        assert "privacy_data_map.dns" not in hass_storage
-        # With nothing else to offer, Configure goes straight to live medals.
-        result = await hass.config_entries.options.async_init(entry.entry_id)
-        assert result["step_id"] == "medals"
 
 
 async def test_options_do_not_overwrite_each_other(

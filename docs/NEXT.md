@@ -1,13 +1,13 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b18 is the latest beta. **Feature freeze until 0.2.0: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b21 was the last beta, and `main` holds what will be 0.2.0. The maintainer builds it in early January. **Feature freeze until then: fixes, data and documentation only.** New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds a 0.2.0 beta: optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity, beta versions only ([design](DNS-INTEGRATION.md)). Next: the trial |
+| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds what will be 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: the maintainer builds it in early January |
 | Knowledge base (`kb/`) | 209 entries, all drafts ("Needs review"); 10 of them incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `blitzortung`: a short policy that covers its website only; `ecovacs`, `ariston`: policy only in the app; `mobile_app`: see its `gaps`). Another 38 list something that couldn't be checked, under `gaps`. Every "Not stated" answer was rechecked on 2026-12-24 |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
@@ -16,7 +16,7 @@ Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b18 is the latest b
 | Entries sent in | The GitHub form opens a `knowledge-base` issue. The fortnightly sweep checks every statement, rewrites, credits the sender, replies and closes it ([rules](../kb/README.md#entries-sent-through-github-issues)). First five, from jabone, published 2026-12-24 |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
-| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for the DNS beta; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
+| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them). CodeQL scans everything except `tests/` and `site/test/` |
 
 ## Releases
@@ -60,7 +60,7 @@ the next beta or 0.2.0. So there is no 0.1.1.
 ## Decided, so don't reopen
 
 - One branch: `main`.
-- The integration makes no network calls unless the user turns on live medal updates (off by default, in normal versions the only internet call) or, in betas, adds their own DNS server or turns on sharing; bundled medals ship as a snapshot.
+- The integration makes no network calls unless the user turns on live medal updates, adds their own DNS server or turns on sharing, all off by default; bundled medals ship as a snapshot.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
 - Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.
@@ -83,7 +83,7 @@ Nothing critical or high. No way found to reach email addresses, secrets or the 
 | L3 The medal refresh committed whatever the site sent | Entry names and medal levels are checked first |
 | L4 Names such as `constructor`, or a `null` body, caused a 500 | Answered with 400 or 404 |
 | L5 The privacy notice was wrong about where Turnstile runs and how soon unconfirmed reviews go | Corrected, with network fingerprints and withdrawn reviews described |
-| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6. v0.1.0 still allows it, so mention it in 0.2.0's notes |
+| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6. v0.1.0 still allows it. In 0.2.0's notes |
 | L7 No alert when a certificate is issued | Turned on for both domains |
 | L8 Spoofed mail was rejected but never reported | DMARC reports go to `dmarc@privacydatamap.org` |
 
@@ -106,7 +106,7 @@ Accepted, not fixed: HSTS not preloaded; anyone with `PEPPER` plus the database 
    that names and numbers appear in the source, build, deploy. Regenerate the queue with `python scripts/kb_queue.py`.
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
-4. **DNS lookups**: the trial, step 3d in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order), then the normal release (3e).
+4. **DNS lookups**: finish the trial, step 3d in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order).
 5. **Default Marketplace listing**: hacs/default #16920 is in the review queue, oldest first. Don't comment on it or open
    another; reviewers get in touch. Once it's merged, take the custom-repository step out of the README.
 6. Later: Tier 3 generated "stays local" stubs.

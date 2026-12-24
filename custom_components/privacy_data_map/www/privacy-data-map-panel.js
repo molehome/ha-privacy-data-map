@@ -966,7 +966,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       <div class="grid">
         <div class="ex ${s.on ? "is-on" : ""}"><div class="ex-head"><strong>DNS community sharing</strong>${state("share_dns", "DNS community sharing", s.on)}</div>
           <div class="small helps">${s.on ? "Thank you. What your home learns helps every home." : "Helps make DNS lookups work better in every home."}</div>
-          <div class="small"><strong>Used only</strong> to find and fix the DNS servers it can't read, to check that what homes learn is right, to decide when DNS lookups are ready to leave beta, and to add addresses that ten homes agree on to the data every home gets.</div>
+          <div class="small"><strong>Used only</strong> to find and fix the DNS servers it can't read, to check that what homes learn is right, to see how many addresses homes still can't identify, and to add addresses that ten homes agree on to the data every home gets.</div>
           <div class="grid parts">
             <div><h3>How well DNS lookups work here</h3>
               <div class="small">Once a week, in totals. No integration names.${

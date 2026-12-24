@@ -93,17 +93,9 @@ class FakeDns:
 
 
 @pytest.fixture(autouse=True)
-def beta_fixture():
-    """These tests run as a beta version, whatever the manifest says."""
-
-    async def _yes(_hass: HomeAssistant) -> bool:
-        return True
-
-    with (
-        patch(f"{BASE}.async_dns_available", _yes),
-        patch(f"{BASE}.config_flow.async_dns_available", _yes),
-        patch(f"{BASE}.DnsObserver", FakeDns),
-    ):
+def dns_fixture():
+    """DNS lookups themselves aren't what is tested here."""
+    with patch(f"{BASE}.DnsObserver", FakeDns):
         yield
 
 
@@ -494,13 +486,14 @@ def test_uses_are_stated_everywhere_the_same() -> None:
     for use in (
         "find and fix the DNS servers it can't read",
         "check that what homes learn is right",
-        "decide when DNS lookups are ready to leave beta",
+        "see how many addresses homes still can't identify",
         "add addresses that ten homes agree on to the data every home gets",
     ):
         for place in places:
             assert use in place, use
-    # An earlier use that was dropped.
-    assert not any("developer to document" in place for place in places)
+    # Earlier uses that were dropped.
+    for old in ("developer to document", "leave beta"):
+        assert not any(old in place for place in places)
 
 
 def test_bands() -> None:

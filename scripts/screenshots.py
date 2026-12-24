@@ -100,18 +100,14 @@ async def capture(base: str, tok: dict) -> None:
             panel = page.locator("privacy-data-map-panel")
             await panel.get_by_text("Record of processing").first.wait_for()
             await page.wait_for_timeout(1500)
-            wrap = panel.locator(".wrap, .container, main").first
-            target = wrap if await wrap.count() else panel
-            save(await target.screenshot(), f"panel-record-{theme}", 1010)
-            cats = panel.locator(".categories, section:has(.cat-head)").first
-            if await cats.count():
-                save(await cats.screenshot(), f"panel-categories-{theme}")
-            await panel.locator('button[data-value="exposures"]').click()
-            await page.wait_for_timeout(800)
-            exposures = panel.locator(
-                "section.card", has_text="Settings that send data out"
-            )
-            save(await exposures.first.screenshot(), f"panel-exposures-{theme}")
+            save(await panel.screenshot(), f"panel-record-{theme}", 1010)
+            cats = panel.locator("section.card", has_text="What leaves, by category")
+            save(await cats.last.screenshot(), f"panel-categories-{theme}")
+            for view in ("automations", "exposures"):
+                await panel.locator(f'button[data-value="{view}"]').first.click()
+                await page.wait_for_timeout(800)
+                card = panel.locator("section.card").first
+                save(await card.screenshot(), f"panel-{view}-{theme}")
             await ctx.close()
         await browser.close()
 

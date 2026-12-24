@@ -104,10 +104,11 @@ def test_effective_medal_prefers_newer_live() -> None:
 async def test_options_flow_defaults_off(hass: HomeAssistant, loaded) -> None:
     """The option starts off and can be turned on."""
     result = await hass.config_entries.options.async_init(loaded.entry_id)
-    if result["type"] is FlowResultType.MENU:  # beta versions offer more
-        result = await hass.config_entries.options.async_configure(
-            result["flow_id"], {"next_step_id": "medals"}
-        )
+    assert result["type"] is FlowResultType.MENU
+    assert result["menu_options"] == ["medals", "dns"]
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {"next_step_id": "medals"}
+    )
     assert result["type"] is FlowResultType.FORM
     schema_default = next(
         k.default() for k in result["data_schema"].schema if k == CONF_LIVE_MEDALS

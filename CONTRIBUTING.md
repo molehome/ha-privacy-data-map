@@ -19,7 +19,7 @@ sending it doesn't count as a review. By sending text, you agree to publish it u
 
 Does your own integration need a privacy policy? [This guide](https://privacydatamap.org/policy-guide/) has a template.
 
-## DNS hosts (beta)
+## DNS hosts
 
 If the DNS lookups tab can't identify an address, or gets it wrong, use **Report it** in the panel or the
 [DNS lookup form](https://github.com/molehome/ha-privacy-data-map/issues/new?template=dns_lookup.yml). Leave out full
@@ -35,10 +35,10 @@ Use the [bug report](https://github.com/molehome/ha-privacy-data-map/issues/new?
 
 ## Code
 
-- The integration must make **no network calls**, apart from three existing opt-in ones, all off by default: live medal updates in `live_medals.py`, and in beta versions reading the user's own DNS server on the local network in `dns_source.py` and [sharing](docs/SHARING.md) in `sharing.py`. Pull requests that open any other connection, or make any of them send more, reach further or run without the user turning it on, are declined.
+- The integration must make **no network calls**, apart from three existing opt-in ones, all off by default: live medal updates in `live_medals.py`, reading the user's own DNS server on the local network in `dns_source.py` and [sharing](docs/SHARING.md) in `sharing.py`. Pull requests that open any other connection, or make any of them send more, reach further or run without the user turning it on, are declined.
 - It must stay **read-only** and must not store entity states, locations or history.
 - Keep Home Assistant internal APIs behind the adapter module so release changes are fixed in one place.
-- Update the docs (`README.md` for what is released, `docs/GUIDE.md` for the detail and betas, `docs/DESIGN.md`, `docs/DECISIONS.md`) in the same pull request as the change.
+- Update the docs (`README.md` for the short version, `docs/GUIDE.md` for the detail, `docs/DESIGN.md`, `docs/DECISIONS.md`) in the same pull request as the change.
 
 ## Development
 
