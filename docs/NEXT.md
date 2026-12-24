@@ -95,7 +95,7 @@ Nothing critical or high. No way found to reach email addresses, secrets or the 
 | M2 Several email addresses from one person could make Gold | Network fingerprint, one counted review per network per entry; reviews under 60 s or with no source opened are held; Gold needs 3 networks or GitHub |
 | L1 Bot comments echoed the issue's domain as typed | Only echoed if it matches `^[a-z0-9_]{1,64}$` |
 | L2 Unpinned PyYAML in the deploy build | Pinned to 6.0.3 in the Cloudflare build trigger |
-| L3 Held reviews sat unseen | `held-reviews.yml` runs four times a day (07:23, 12:23, 17:23 and 22:23 UTC), asks `POST /api/held` (OIDC, that workflow only) and opens, updates or closes the "Reviews waiting for you" issue |
+| L3 Held reviews sat unseen | `held-reviews.yml` is scheduled four times a day (GitHub often starts it hours late), asks `POST /api/held` (OIDC, that workflow only) and opens, updates or closes the "Reviews waiting for you" issue |
 
 Accepted, not fixed: HSTS not preloaded; anyone with `PEPPER` plus the database could test guessed addresses; the Origin check only stops browser CSRF (Turnstile is the real control). Someone with five addresses on five networks can still make Gold; a single dispute pauses it.
 

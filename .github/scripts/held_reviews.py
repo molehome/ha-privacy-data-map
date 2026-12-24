@@ -95,7 +95,7 @@ def main() -> None:
             *rows,
             "",
             "Maintainer: release or reject them on the PDM Management page. "
-            "This issue closes at the next check after the last one is dealt with (07:23, 12:23, 17:23 and 22:23 UTC).",
+            "This issue closes by itself at the next check after the last one is dealt with.",
         ]
     )
     if existing:
