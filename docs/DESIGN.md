@@ -78,6 +78,8 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | Companion apps | Each device and the sensors it sends | Location history of each phone user |
 | Recorder | `purge_keep_days` | How long local history is kept |
 
+**What counts as active** is decided in `exposures.py`; the panel only describes it, so the number and the list can't differ. Each has facts (kinds of entity, whether an agent has control, encryption off). "I'm fine with this" stores the facts of that moment and holds while the current ones are a subset, so shrinking never asks again and reaching further does. It raises no alerts. Every active exposure must say how to change it.
+
 ## Knowledge base
 
 See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every statement sourced and dated; 202 entries so far, drafted from vendors' own policies. `scripts/build_kb.py` bundles them, with the medal snapshot `kb/medals.json`, into `kb.json` inside the integration; CI fails if the bundle is stale. Entries older than 12 months are flagged.
@@ -122,7 +124,8 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 - Entity and device registries: domain, device class, owning config entry.
 - Exposures: Assist exposed-entities settings; conversation and AI Task config entries; cloud, backup agents and `mobile_app` registrations — all behind one adapter module.
 - Self-hosted services: for a checked list of integrations that declare a cloud (`self_hosted.py`), an address that can only be on the home network makes them Local. All of an integration's servers must be at home. Others with a local address stay Cloud with a note, because calling a cloud local is the worse mistake. DNS lookups go on using what the integration itself declares.
-- Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run; only running ones that connect to something are listed.
+- Integrations set up only in YAML have no config entry. Their names come from `configuration.yaml`, read once for each run and again after a reload; only running ones that connect to something are listed. `yaml_setup.py` reads the hosts of `rest` and `rest_command`: all at home is Local, any on the internet is Cloud, and one that only a template knows stays Unknown. Hosts stay in memory and go only to the panel, beside the report.
+- What stays Unknown can be answered by the user (evidence `told`). An answer is stored with a fingerprint of that integration's YAML and lapses when it changes. What an integration declares always wins over an answer.
 - Ways in: integrations that serve MCP to outside AI tools, and a count of long-lived access tokens.
 - UI: an admin-only sidebar panel. Setup has a single confirmation step; the options are live medal updates and, in beta versions, DNS lookups and sharing (all off by default).
 - Runs at startup and on registry change events; stores categories and counts, the names of what the user set up that sends data out (beta), plus hostnames while DNS lookups are on (beta).

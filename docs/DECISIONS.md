@@ -4,6 +4,10 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | The Exposures page lists what is active with a way to change it, or to say "I'm fine with this"; the rest is folded away | Maintainer: it said 5 active, showed 13 boxes, and gave nothing to do |
+| 2026-12-24 | "I'm fine with this" holds for kinds of entity, not each one | Asking again for every new light would teach people to click it away. A first camera or lock is worth asking about |
+| 2026-12-24 | REST addresses are read from YAML, host only, and shown only in the panel | They answer the question, but a path can hold a postcode or key, and hosts describe one home |
+| 2026-12-24 | The user can say where an unknown integration goes, but not simply hide it | Hiding would make the record less true. An answer makes it more complete, and is labelled as theirs |
 | 2026-12-24 | Held reviews are still checked once a day; the issue now points to the maintainer's PDM Management page | Four times a day was tried and dropped the same day: GitHub starts scheduled runs hours late, and the page is always live |
 | 2026-12-24 | The review comment box is taller, grows as you write, and takes 5,000 characters instead of 1,000 | A reviewer asked for room to answer completely |
 | 2026-12-24 | The release workflow runs every check itself and publishes nothing if one fails, for automatic releases too | 0.2.0b15 was published while a test was failing. The test was wrong, not the code, but a reminder to look is no safeguard |

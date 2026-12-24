@@ -8,7 +8,7 @@ written to disk, by the coordinator, for change detection.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 import logging
@@ -28,6 +28,7 @@ from .categories import (
     sort_categories,
 )
 from .const import (
+    ANSWER_HOME,
     CONNECTION_CLOUD,
     CONNECTION_INTERNAL,
     CONNECTION_LOCAL,
@@ -36,9 +37,11 @@ from .const import (
     DOMAIN,
     EVIDENCE_DECLARED,
     EVIDENCE_SETUP,
+    EVIDENCE_TOLD,
     EVIDENCE_UNKNOWN,
 )
 from .self_hosted import judge
+from .yaml_setup import ANYWHERE, YamlSetup
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -188,9 +191,53 @@ SHARE_ANSWERS_NOTE = (
 
 
 YAML_NOTE = "Set up in configuration.yaml"
-ANYWHERE_NOTE = "Set up in configuration.yaml. It goes to whatever address you gave it"
-# Their manifests say local, but the address or command is the user's.
-_ANYWHERE = frozenset({"command_line", "rest", "rest_command", "shell_command"})
+ANYWHERE_NOTE = (
+    "Set up in configuration.yaml. It can go anywhere, and we can't tell where"
+)
+YAML_HOME_NOTE = "Set up in configuration.yaml, with addresses on your own network"
+YAML_OUT_NOTE = "Set up in configuration.yaml. It goes to addresses you chose"
+YAML_MORE_NOTE = " and at least one more that a template decides"
+TOLD_HOME_NOTE = "You said it stays in your home"
+TOLD_OUT_NOTE = "You said it goes to the internet"
+# What these send is whatever the user puts in them.
+_CARRIES = frozenset({"rest_command", "shell_command"})
+
+
+def _from_yaml(domain: str, setup: YamlSetup) -> tuple[str | None, str]:
+    """The connection its addresses show, or None to go by the manifest; and a note."""
+    if domain not in ANYWHERE:
+        return None, YAML_NOTE
+    out = setup.goes_out(domain)
+    if out is None:
+        return CONNECTION_UNKNOWN, ANYWHERE_NOTE
+    if not out:
+        return CONNECTION_LOCAL, YAML_HOME_NOTE
+    more = YAML_MORE_NOTE if domain in setup.templated else ""
+    return CONNECTION_CLOUD, YAML_OUT_NOTE + more
+
+
+def _apply_answers(
+    records: list[IntegrationRecord],
+    answers: Mapping[str, Mapping[str, str]],
+    setup: YamlSetup | None,
+) -> None:
+    """Where nothing else can tell, use what the user said."""
+    for record in records:
+        if record.connection != CONNECTION_UNKNOWN:
+            continue
+        answer = answers.get(record.domain)
+        if not answer or answer["basis"] != answer_basis(record, setup):
+            continue
+        home = answer["choice"] == ANSWER_HOME
+        record.connection = CONNECTION_LOCAL if home else CONNECTION_CLOUD
+        record.leaves_home = not home
+        record.note = TOLD_HOME_NOTE if home else TOLD_OUT_NOTE
+        record.evidence = EVIDENCE_TOLD
+
+
+def answer_basis(record: IntegrationRecord, setup: YamlSetup | None) -> str:
+    """What an answer was about. It lapses when this changes."""
+    return setup.basis.get(record.domain, "") if setup and record.yaml else ""
 
 
 def _worth_listing(integration: Integration | Exception | None) -> bool:
@@ -216,12 +263,14 @@ async def async_scan(  # noqa: PLR0912, PLR0915
     live_medals: dict[str, Any] | None = None,
     dns: bool = False,
     sharing: Sequence[str] = (),
+    answers: Mapping[str, Mapping[str, str]] | None = None,
 ) -> Report:
     """Scan the instance and return a report.
 
     live_medals is the status of the opt-in medal download, or None when off.
     dns says whether the user added a DNS server to read lookups from.
     sharing lists what the user agreed to share with the project.
+    answers is what the user said about connections nothing else can tell.
     """
     # An ignored discovery isn't set up: Home Assistant only remembers to stay quiet.
     entries = [
@@ -260,8 +309,10 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             categories_by_domain[entity.platform].add(category)
 
     receiving = _receiving(hass, entity_reg)
-    in_yaml = await adapters.yaml_domains(hass)
-    only_yaml = (in_yaml or set()) - set(entries_by_domain) - {DOMAIN}
+    in_yaml = await adapters.yaml_setup(hass)
+    only_yaml = (
+        (in_yaml.domains if in_yaml else set()) - set(entries_by_domain) - {DOMAIN}
+    )
     integrations = await async_get_integrations(
         hass, set(entries_by_domain) | only_yaml
     )
@@ -291,10 +342,11 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             # they check online for firmware, which carries no personal data.
             connection = CONNECTION_LOCAL
             note = HARDWARE_NOTE
-        if domain in only_yaml:
-            note = YAML_NOTE
-            if domain in _ANYWHERE:
-                connection, note = CONNECTION_UNKNOWN, ANYWHERE_NOTE
+        from_addresses = False
+        if in_yaml and domain in only_yaml:
+            shown, note = _from_yaml(domain, in_yaml)
+            connection = shown or connection
+            from_addresses = shown not in (None, CONNECTION_UNKNOWN)
         entry_kb = knowledge.get(domain)
         from_setup = own_server = False
         if entry_kb and connection != CONNECTION_CLOUD:
@@ -324,7 +376,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                     EVIDENCE_UNKNOWN
                     if connection == CONNECTION_UNKNOWN
                     else EVIDENCE_SETUP
-                    if from_setup
+                    if from_setup or from_addresses
                     else EVIDENCE_DECLARED
                 ),
                 leaves_home=(
@@ -333,11 +385,15 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                     else connection == CONNECTION_CLOUD
                 ),
                 note=note,
-                receives=domain in receiving,
+                receives=domain in receiving
+                or (domain in only_yaml and domain in _CARRIES),
                 own_server=own_server,
                 yaml=domain in only_yaml,
                 entities_stay=bool(
                     from_setup and entry_kb and kb_module.entities_stay(entry_kb)
+                )
+                or bool(
+                    in_yaml and domain in only_yaml and domain in in_yaml.read_only
                 ),
                 kb=kb_module.summarise(
                     entry_kb,
@@ -349,6 +405,8 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                 else None,
             )
         )
+
+    _apply_answers(records, answers or {}, in_yaml)
 
     # The integration's own internet calls, listed like any other flow while on.
     records.extend(
@@ -365,7 +423,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
         ha_version=_ha_version(),
         integrations=records,
         assistants=adapters.exposed_entities(hass),
-        manual_assistants=adapters.manual_assistants(hass),
+        manual_assistants=adapters.manual_assistants(hass, in_yaml),
         llm_agents=adapters.llm_agents(hass, entities_by_entry),
         voice_pipelines=[
             _describe_pipeline(pipeline, integrations_iot(records), platform_by_entity)

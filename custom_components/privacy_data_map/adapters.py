@@ -25,6 +25,8 @@ from homeassistant.helpers.device_registry import DeviceEntry
 from homeassistant.helpers.template import Template
 from homeassistant.loader import IntegrationNotLoaded, async_get_loaded_integration
 
+from .yaml_setup import YamlSetup, read_setup
+
 _LOGGER = logging.getLogger(__name__)
 
 ASSISTANT_LABELS: dict[str, str] = {
@@ -126,13 +128,23 @@ def exposed_entities(hass: HomeAssistant) -> list[AssistantExposure]:
     return results
 
 
-def manual_assistants(hass: HomeAssistant) -> list[str]:
-    """Return voice assistant integrations configured outside the cloud."""
-    return sorted(
+def manual_assistants(hass: HomeAssistant, setup: YamlSetup | None) -> list[str]:
+    """Return voice assistant integrations the user set up outside the cloud.
+
+    Being loaded isn't enough: Home Assistant Cloud loads Alexa's and Google's itself.
+    """
+    loaded = {
         domain
         for domain in ("alexa", "google_assistant", "emulated_hue", "homekit")
         if domain in hass.config.components
-    )
+    }
+    if setup is None:
+        # Can't tell who loaded them. Only the cloud's own are in doubt.
+        cloud = "cloud" in hass.config.components
+        named = loaded - ({"alexa", "google_assistant"} if cloud else set())
+    else:
+        named = loaded & setup.domains
+    return sorted(named | {d for d in loaded if hass.config_entries.async_entries(d)})
 
 
 def _cloud_prefs(hass: HomeAssistant) -> Any | None:
@@ -789,11 +801,11 @@ def helper_sources(hass: HomeAssistant, entry_id: str | None) -> dict[str, Any] 
 _YAML_DOMAINS = "privacy_data_map_yaml_domains"
 
 
-async def yaml_domains(hass: HomeAssistant) -> set[str] | None:
+async def yaml_setup(hass: HomeAssistant) -> YamlSetup | None:
     """Integrations named in configuration.yaml that are running, or None if unread.
 
-    Read once for each run of Home Assistant, since changing them needs a restart.
-    Only the names are kept.
+    Read once for each run of Home Assistant, and again after a reload of one whose
+    addresses we read. Only names, hosts and a fingerprint are kept, in memory.
     """
     if (cached := hass.data.get(_YAML_DOMAINS)) is not None:
         return cached
@@ -804,17 +816,16 @@ async def yaml_domains(hass: HomeAssistant) -> set[str] | None:
     except Exception as err:
         _LOGGER.debug("Could not read configuration.yaml: %s", err)
         return None
-    named: set[str] = set()
-    for key, value in config.items():
-        named.add(str(key).split(" ", 1)[0])
-        for part in value if isinstance(value, list) else [value]:
-            if isinstance(part, dict) and isinstance(part.get("platform"), str):
-                named.add(part["platform"])
     loaded = hass.config.components
     platforms = {name.split(".", 1)[0] for name in loaded if "." in name}
-    found = {domain for domain in named if domain in loaded or domain in platforms}
+    found = read_setup(config, set(loaded) | platforms)
     hass.data[_YAML_DOMAINS] = found
     return found
+
+
+def forget_yaml(hass: HomeAssistant) -> None:
+    """Read configuration.yaml again next time."""
+    hass.data.pop(_YAML_DOMAINS, None)
 
 
 # --- Ways in for other tools ------------------------------------------------------

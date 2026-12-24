@@ -13,6 +13,7 @@ const EVIDENCE_LABELS = {
   declared: "Declared",
   setup: "From your setup",
   observed: "Observed",
+  told: "You said",
   unknown: "Unknown",
 };
 
@@ -20,6 +21,7 @@ const EVIDENCE_HELP = {
   declared: "The integration's own manifest says how it connects. Nothing has watched your network.",
   setup: "Your configuration decides this, for example the cloud API is selected or sharing is turned on.",
   observed: "Your DNS server saw Home Assistant look up an address this integration is known to use. It shows the address was asked for, not what was sent.",
+  told: "Nothing in your setup shows where it goes, so this is your own answer. It is kept until you undo it or change its YAML.",
   unknown: "The integration does not say how it connects.",
 };
 
@@ -224,6 +226,20 @@ class PrivacyDataMapPanel extends HTMLElement {
       this._render();
     } else if (action === "choice") {
       this._fetch("dns_choice", false, { key: el.dataset.value, choice: el.dataset.choice });
+    } else if (action === "go") {
+      // Inside Home Assistant, without loading the page again.
+      history.pushState(null, "", el.dataset.value);
+      window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+    } else if (action === "accept" || action === "unaccept") {
+      this._fetch("exposure_accept", false, { key: el.dataset.value, accepted: action === "accept" });
+    } else if (action === "answer") {
+      this._fetch("connection_answer", false, { domain: el.dataset.value, choice: el.dataset.choice });
+    } else if (action === "show-unknown") {
+      this._tab = "record";
+      this._filter = "unknown";
+      this._render();
+      const record = this.shadowRoot.querySelector(".record");
+      if (record) record.scrollIntoView({ block: "start" });
     } else if (action === "close-summary") {
       this._fetch("dns_close_summary");
     } else if (action === "toggle") {
@@ -338,7 +354,8 @@ class PrivacyDataMapPanel extends HTMLElement {
     const cloudPct = Math.round((s.cloud / total) * 100);
     const localPct = Math.round((s.local / total) * 100);
     const cats = s.categories_leaving.map((c) => labels[c] || c);
-    const exposures = countExposures(report);
+    const exposures = (this._data && this._data.exposures) || [];
+    const waiting = exposures.filter((e) => !e.accepted).length;
     return `<div class="tiles">
       <div class="card tile">
         <span class="label">Integrations</span>
@@ -359,13 +376,17 @@ class PrivacyDataMapPanel extends HTMLElement {
       </div>
       <div class="card tile">
         <span class="label">Active exposures</span>
-        <span class="big">${exposures}</span>
-        <span class="muted small">Assistants, AI agents and tools, remote access, off-site backups</span>
+        <span class="big">${exposures.length}</span>
+        <span class="muted small">Settings that send data out or let others in${
+          exposures.length ? ` · ${waiting ? `${waiting} to look at` : "all looked at"}` : ""
+        }</span>
+        ${exposures.length ? `<button class="link" data-action="tab" data-value="exposures">See what you can do</button>` : ""}
       </div>
       <div class="card tile">
         <span class="label">Unknown connection</span>
         <span class="big ${s.unknown ? "warn" : ""}">${s.unknown}</span>
         <span class="muted small">Integrations that don't say how they connect</span>
+        ${s.unknown ? `<button class="link" data-action="show-unknown">See and answer</button>` : ""}
       </div>
     </div>`;
   }
@@ -382,6 +403,29 @@ class PrivacyDataMapPanel extends HTMLElement {
     )}${
       this._data && this._data.sharing ? tab("sharing", "Sharing") : ""
     }</nav>`;
+  }
+
+  // The hosts in the user's own YAML. Beside the report, so never in the download.
+  _addresses(domain) {
+    const found = ((this._data && this._data.addresses) || {})[domain] || [];
+    if (!found.length) return "";
+    return `<ul class="list hosts">${found
+      .map((a) => `<li>${esc(a.host)} <span class="muted">${a.home ? "your network" : "internet"}</span></li>`)
+      .join("")}</ul>`;
+  }
+
+  // Only the user can say where these go.
+  _answer(i) {
+    const button = (choice, label) =>
+      `<button class="small-btn" data-action="answer" data-value="${esc(i.domain)}" data-choice="${choice}" aria-label="${esc(
+        `${i.name}: ${label}`
+      )}" ${this._busy ? "disabled" : ""}>${label}</button>`;
+    if (i.evidence === "told") return `<div class="dns-actions">${button("clear", "Undo")}</div>`;
+    if (i.connection !== "unknown") return "";
+    return `<div class="small note">Do you know where it goes?</div><div class="dns-actions">${button(
+      "home",
+      "Stays at home"
+    )}${button("internet", "Goes to the internet")}</div>`;
   }
 
   _renderRecord(report) {
@@ -421,7 +465,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           i.connection === "cloud" && i.leaves_home === false
             ? esc(i.note || "Not sending")
             : i.connection === "cloud"
-            ? `${i.kb ? kbCell(i.kb) : "Not in knowledge base yet"}${
+            ? `${i.kb ? kbCell(i.kb) : i.yaml && i.evidence === "setup" ? "The addresses below" : "Not in knowledge base yet"}${
                 i.note ? `<div class="small note">${esc(i.note)}</div>` : ""
               }`
             : i.connection === "unknown"
@@ -431,7 +475,7 @@ class PrivacyDataMapPanel extends HTMLElement {
             : `Stays in your home${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}${
                 i.kb ? `<div class="small">Vendor: ${esc(i.kb.vendor)}</div>` : ""
               }`
-        }</td>
+        }${this._addresses(i.domain)}${this._answer(i)}</td>
         <td><span class="pill ev-${esc(i.evidence)}" title="${esc(EVIDENCE_HELP[i.evidence] || "")}">${esc(
           EVIDENCE_LABELS[i.evidence] || i.evidence
         )}</span>${
@@ -445,7 +489,7 @@ class PrivacyDataMapPanel extends HTMLElement {
       </tr>`
       )
       .join("");
-    return `<section class="card flush">
+    return `<section class="card flush record">
       <div class="section-head">
         <h2>Record of processing</h2>
         <div class="chips">${chip("all", `All ${report.integrations.length}`)}${chip(
@@ -879,196 +923,292 @@ class PrivacyDataMapPanel extends HTMLElement {
   }
 
   _renderExposures(report) {
-    const cards = [];
-
-    for (const a of report.assistants) {
-      const key = `assistant:${a.assistant}`;
-      const state =
-        a.enabled === false ? "Off" : a.enabled === null ? "Unknown" : "On";
-      const open = this._open.has(key);
-      cards.push(
-        card(
-          a.label,
-          state,
-          a.enabled === false || a.assistant === "conversation" ? "neutral" : "cloud",
-          `<span class="big">${a.entity_ids.length}</span> <span class="muted">entities exposed</span>`,
-          a.assistant === "conversation"
-            ? "Seen by Assist, and by any LLM agent allowed to control the home."
-            : "Exposed states are sent to the assistant's company.",
-          a.entity_ids.length
-            ? `<button class="link" data-action="toggle" data-value="${esc(key)}">${
-                open ? "Hide" : "Show"
-              } entities</button>${
-                open
-                  ? `<ul class="list">${a.entity_ids
-                      .map((e) => `<li><code>${esc(e)}</code></li>`)
-                      .join("")}</ul>`
-                  : ""
-              }`
-            : ""
-        )
-      );
-    }
-
-    if (report.manual_assistants.length) {
-      cards.push(
-        card(
-          "Assistants set up in YAML",
-          "Check",
-          "cloud",
-          `<span class="muted">${esc(report.manual_assistants.join(", "))}</span>`,
-          "Exposure for these is set in configuration files, which this panel can't read."
-        )
-      );
-    }
-
-    const conversationCount =
-      (report.assistants.find((a) => a.assistant === "conversation") || {})
-        .entity_ids?.length || 0;
-    if (report.llm_agents.length) {
-      for (const agent of report.llm_agents) {
-        const athome = staysHome(report, agent.domain);
-        cards.push(
-          card(
-            `LLM agent: ${agent.title}`,
-            agent.can_control ? "Can control" : "No control",
-            athome ? "local" : "cloud",
-            agent.can_control
-              ? `<span class="big">${conversationCount}</span> <span class="muted">entities it can see</span>`
-              : `<span class="muted">Sees only what you send it</span>`,
-            `${athome ? "Runs on your own network · " : ""}${esc(agent.domain)} · ${agent.agent_entities.length} agent ${
-              agent.agent_entities.length === 1 ? "entity" : "entities"
-            }`
-          )
-        );
-      }
-    } else {
-      cards.push(
-        card("LLM agents", "None", "local", `<span class="muted">No LLM agents found</span>`, "")
-      );
-    }
-
-    for (const p of report.voice_pipelines) {
-      const where = (engine, c) =>
-        !engine ? "not set" : c === "cloud" ? "cloud" : c === "local" ? "local" : "unknown";
-      const anyCloud = [p.stt_connection, p.tts_connection, p.conversation_connection].includes(
-        "cloud"
-      );
-      cards.push(
-        card(
-          `Voice pipeline: ${p.name}`,
-          anyCloud ? "Uses cloud" : "Local",
-          anyCloud ? "cloud" : "local",
-          `<div class="small">Speech to text: <strong>${esc(where(p.stt_engine, p.stt_connection))}</strong></div>
-           <div class="small">Text to speech: <strong>${esc(where(p.tts_engine, p.tts_connection))}</strong></div>
-           <div class="small">Conversation: <strong>${esc(where(p.conversation_engine, p.conversation_connection))}</strong></div>`,
-          "Recorded speech leaves the house when speech-to-text runs in a cloud."
-        )
-      );
-    }
-
-    const remote = report.remote_access || {};
-    const nabu = remote.nabu_casa_remote_ui;
-    cards.push(
-      card(
-        "Remote access",
-        nabu ? "On" : nabu === false ? "Off" : "Unknown",
-        nabu ? "cloud" : "local",
-        `<div class="small">Home Assistant Cloud remote UI: <strong>${
-          nabu ? "on" : nabu === false ? "off" : "unknown"
-        }</strong></div>
-         <div class="small">External URL set: <strong>${remote.external_url_set ? "yes" : "no"}</strong></div>`,
-        "A way into your home from the internet."
-      )
-    );
-
-    if (report.backups === null) {
-      cards.push(card("Backups", "Unknown", "neutral", `<span class="muted">Couldn't read backup settings</span>`, ""));
-    } else {
-      const off = report.backups.filter((b) => b.off_site);
-      const allEnc = report.backups.length && report.backups.every((b) => b.encrypted);
-      cards.push(
-        card(
-          "Backups",
-          report.backups.length ? (allEnc ? "Encrypted" : "Check encryption") : "None",
-          off.length ? (allEnc ? "local" : "cloud") : "local",
-          `<span class="big">${report.backups.length}</span> <span class="muted">locations · ${off.length} off-site</span>`,
-          report.backups
-            .map(
-              (b) =>
-                `${esc(b.agent_id)}: ${b.off_site ? "off-site" : "local"}, ${
-                  b.encrypted ? "encrypted" : b.encrypted === false ? "not encrypted" : "unknown"
-                }`
-            )
-            .join("<br>") || "No automatic backups configured."
-        )
-      );
-    }
-
-    for (const tool of report.incoming || []) {
-      const exposed = (report.assistants.find((a) => a.assistant === "conversation") || {}).entity_ids?.length || 0;
-      cards.push(
-        card(
-          `Outside AI tools: ${tool.name}`,
-          "Can connect",
-          "cloud",
-          tool.assist_only
-            ? `<span class="big">${exposed}</span> <span class="muted">entities they can see</span>`
-            : `<span class="muted">We can't tell how much they can see. Assume all of it.</span>`,
-          tool.assist_only
-            ? "AI tools you connect can read what is exposed to Assist, and send it to their company."
-            : "AI tools you connect can read your home through this, and send it to their company."
-        )
-      );
-    }
-    if (report.access_tokens) {
-      cards.push(
-        card(
-          "Long-lived access tokens",
-          "Check",
-          "neutral",
-          `<span class="big">${report.access_tokens}</span> <span class="muted">in use or forgotten</span>`,
-          "Anything holding one can read what its user can, from Node-RED to an AI tool. See Security in your profile."
-        )
-      );
-    }
-
-    const devices = report.companion_devices;
-    cards.push(
-      card(
-        "Companion apps",
-        devices.some((d) => d.sends_location) ? "Location" : "None",
-        "neutral",
-        `<span class="big">${devices.filter((d) => d.sends_location).length}</span> <span class="muted">devices sending location</span>`,
-        devices.length
-          ? devices
-              .map(
-                (d) =>
-                  `${esc(d.title)}: ${d.sensor_count} sensors${
-                    d.via_cloud_relay ? ", via Home Assistant Cloud relay" : ""
-                  }`
-              )
-              .join("<br>")
-          : "No Companion apps registered."
-      )
-    );
-
-    cards.push(
-      card(
-        "Recorder",
-        "Local",
-        "local",
-        `<span class="big">${report.recorder_keep_days ?? "?"}</span> <span class="muted">days of history kept</span>`,
-        "How long history about the people in your home stays on this machine."
-      )
-    );
-
+    const active = (this._data && this._data.exposures) || [];
+    const rows = active.map((e) => ({ ...e, ...describeExposure(report, e.key) }));
+    // What still needs a look comes first.
+    rows.sort((a, b) => a.accepted - b.accepted);
+    const waiting = rows.filter((r) => !r.accepted).length;
+    const quiet = quietExposures(report, new Set(active.map((e) => e.key)));
+    const open = this._open.has("exposures-quiet");
+    const section = (title, intro, list) =>
+      list.length
+        ? `<h3>${title} (${list.length})</h3><p class="muted small">${intro}</p>
+          <div class="rows">${list.map((r) => this._exposureRow(r)).join("")}</div>`
+        : "";
     return `<section class="card">
       <h2>Exposures</h2>
-      <p class="muted small">Settings that send data out or let others in, even though they aren't integrations.</p>
-      <div class="grid">${cards.join("")}</div>
+      <p class="muted small">Settings, not integrations, that send data out or let others in. None of them is wrong in
+        itself: many are there because you want them. For each, change it, or say you're fine with it.</p>
+      <p><strong>${rows.length} active</strong>${
+        rows.length ? ` · ${waiting ? `${waiting} for you to look at` : "you've looked at all of them"}` : ""
+      }</p>
+      ${section("Sends data out", "Leaves your home while it is on.", rows.filter((r) => !r.wayIn))}
+      ${section("Lets others in", "Something outside can reach your Home Assistant.", rows.filter((r) => r.wayIn))}
+    </section>
+    <section class="card">
+      <div class="section-head bare"><h2>Off, or stays in your home (${quiet.length})</h2>
+        <button data-action="toggle" data-value="exposures-quiet" aria-expanded="${open}">${open ? "Hide" : "Show"}</button></div>
+      <p class="muted small">Nothing to do here. Listed so you can see it was checked.</p>
+      ${open ? `<div class="rows">${quiet.map((r) => this._exposureRow(r)).join("")}</div>` : ""}
     </section>`;
   }
+
+  _exposureRow(r) {
+    const entities = r.entities || [];
+    const key = `entities:${r.key}`;
+    const open = this._open.has(key);
+    const buttons = [
+      ...(r.links || []).map(
+        ([label, path]) => `<button class="small-btn" data-action="go" data-value="${esc(path)}">${esc(label)}</button>`
+      ),
+      r.accepted === undefined
+        ? ""
+        : `<button class="small-btn" data-action="${r.accepted ? "unaccept" : "accept"}" data-value="${esc(r.key)}"
+            aria-label="${esc(`${r.title}: ${r.accepted ? "undo" : "I'm fine with this"}`)}" ${this._busy ? "disabled" : ""}>${
+              r.accepted ? "Undo" : "I'm fine with this"
+            }</button>`,
+    ].join("");
+    return `<div class="exposure ${r.accepted ? "accepted" : ""}">
+      <div><div class="name">${esc(r.title)}</div>
+        <span class="pill ${r.accepted ? "local" : r.tone}">${esc(r.accepted ? "Fine with you" : r.badge)}</span></div>
+      <div>${r.what}${
+        entities.length
+          ? `<div><button class="link" data-action="toggle" data-value="${esc(key)}" aria-expanded="${open}">${
+              open ? "Hide" : "Show"
+            } entities</button></div>${
+              open ? `<ul class="list">${entities.map((e) => `<li><code>${esc(e)}</code></li>`).join("")}</ul>` : ""
+            }`
+          : ""
+      }</div>
+      <div>${r.todo ? `<div class="small"><strong>To change it:</strong> ${r.todo}</div>` : ""}${
+        buttons ? `<div class="dns-actions">${buttons}</div>` : ""
+      }</div>
+    </div>`;
+  }
+}
+
+const CHOOSE_ENTITIES = ["Choose entities", "/config/voice-assistants/expose"];
+const integrationLink = (domain) => ["Open its settings", `/config/integrations/integration/${encodeURIComponent(domain)}`];
+
+// Kinds that say most about the people in a home, or open it.
+const REVEALING = {
+  alarm_control_panel: "alarms",
+  camera: "cameras",
+  cover: "doors, garages and blinds",
+  device_tracker: "device locations",
+  lock: "locks",
+  person: "people",
+};
+
+function assistEntities(report) {
+  const assist = report.assistants.find((a) => a.assistant === "conversation");
+  return (assist && assist.entity_ids) || [];
+}
+
+function lookFirst(entityIds) {
+  const kinds = new Set(entityIds.map((e) => e.split(".", 1)[0]));
+  const found = Object.keys(REVEALING).filter((k) => kinds.has(k)).map((k) => REVEALING[k]);
+  return found.length ? ` Look first at: ${found.join(", ")}.` : "";
+}
+
+const big = (n, text) => `<div><span class="big">${n}</span> <span class="muted">${text}</span></div>`;
+const small = (text) => `<div class="muted small">${text}</div>`;
+
+// One active exposure: what it does and how to change it. Keys come from exposures.py.
+function describeExposure(report, key) {
+  const [kind, ...rest] = key.split(":");
+  const id = rest.join(":");
+  if (kind === "assistant") {
+    const a = report.assistants.find((x) => x.assistant === id);
+    return {
+      title: a.label,
+      badge: a.enabled ? "On" : "Can't tell if it's on",
+      tone: "cloud",
+      entities: a.entity_ids,
+      what: `${big(a.entity_ids.length, a.entity_ids.length === 1 ? "entity exposed" : "entities exposed")}${small(
+        `Their names and states go to ${id === "cloud.alexa" ? "Amazon" : id === "cloud.google_assistant" ? "Google" : "the assistant's company"}.`
+      )}`,
+      todo: `Take away the entities you don't ask it about, or turn it off.${lookFirst(a.entity_ids)}`,
+      links: [CHOOSE_ENTITIES, ["Turn it off", "/config/cloud/account"]],
+    };
+  }
+  if (kind === "manual") {
+    const names = { alexa: "Amazon Alexa", google_assistant: "Google Assistant", emulated_hue: "Emulated Hue", homekit: "HomeKit Bridge" };
+    const ui = report.integrations.some((i) => i.domain === id && !i.yaml && i.entry_count);
+    return {
+      title: `${names[id] || id} (set up by you)`,
+      badge: "On",
+      tone: "cloud",
+      what: small("We can't read which entities it sees. Without a filter, that can be most of your home."),
+      todo: `Check the filter in ${ui ? "its settings" : `<code>${esc(id)}:</code> in configuration.yaml`}.`,
+      links: ui ? [integrationLink(id)] : [],
+    };
+  }
+  if (kind === "llm") {
+    const agent = report.llm_agents.find((x) => x.entry_id === id);
+    const seen = agent.can_control ? assistEntities(report) : [];
+    return {
+      title: `AI agent: ${agent.title}`,
+      badge: agent.can_control ? "Can see and control" : "Sees what you send",
+      tone: "cloud",
+      entities: seen,
+      what: agent.can_control
+        ? `${big(seen.length, "entities it can see")}${small("What it sees goes to the company behind it each time you use it. It can also control your home.")}`
+        : small("It can't see or control your home by itself. Only what you send it goes to the company behind it. See What you send."),
+      todo: agent.can_control
+        ? `Expose fewer entities to Assist, or turn off control of Home Assistant in its settings.${lookFirst(seen)}`
+        : "Change what your automations send it, or remove it.",
+      links: [...(agent.can_control ? [CHOOSE_ENTITIES] : []), integrationLink(agent.domain)],
+    };
+  }
+  if (kind === "voice") {
+    const cloudy = report.voice_pipelines.filter(usesCloud);
+    const speech = cloudy.some((p) => p.stt_connection === "cloud");
+    return {
+      title: "Voice assistants",
+      badge: "Uses cloud",
+      tone: "cloud",
+      what: `${cloudy.map(pipelineLine).join("")}${small(
+        speech ? "When you talk to it, the recording leaves your home." : "What is said back, or what you ask, leaves your home as text."
+      )}`,
+      todo: "Choose engines that run at home, such as Whisper for listening and Piper for speaking, or remove an assistant you don't use.",
+      links: [["Open voice assistants", "/config/voice-assistants/assistants"]],
+    };
+  }
+  if (kind === "backup") {
+    const b = report.backups.find((x) => x.agent_id === id);
+    return {
+      title: `Backups to ${id}`,
+      badge: b.encrypted ? "Encrypted" : b.encrypted === false ? "Not encrypted" : "Encryption unknown",
+      tone: b.encrypted ? "local" : "cloud",
+      what: small(
+        b.encrypted
+          ? "A full copy of your Home Assistant is stored outside your home. It is encrypted, so whoever stores it needs your key to read it."
+          : "A full copy of your Home Assistant, history and passwords included, is stored outside your home. Whoever stores it may be able to read it."
+      ),
+      todo: b.encrypted ? "Remove this location if a copy at home is enough. Keep your encryption key somewhere else." : "Turn on encryption for this location.",
+      links: [["Open backup settings", "/config/backup/settings"]],
+    };
+  }
+  if (kind === "remote") {
+    const r = report.remote_access;
+    const ways = [
+      ...(r.nabu_casa_remote_ui ? ["Home Assistant Cloud remote access is on."] : []),
+      ...(r.external_url_set ? ["An internet address is set for your Home Assistant. We can't tell whether it can be reached."] : []),
+    ];
+    return {
+      wayIn: true,
+      title: "Remote access",
+      badge: "On",
+      tone: "cloud",
+      what: small(`${ways.join(" ")} Anyone with a password can sign in from anywhere.`),
+      todo: "Turn it off if you only use Home Assistant at home. If you keep it, turn on multi-factor sign-in for every user.",
+      links: [
+        ...(r.nabu_casa_remote_ui ? [["Turn it off", "/config/cloud/account"]] : []),
+        ...(r.external_url_set ? [["Open network settings", "/config/network"]] : []),
+        ["Multi-factor sign-in", "/profile/security"],
+      ],
+    };
+  }
+  if (kind === "incoming") {
+    const tool = report.incoming.find((x) => x.domain === id);
+    const seen = tool.assist_only ? assistEntities(report) : [];
+    return {
+      wayIn: true,
+      title: `Outside AI tools: ${tool.name}`,
+      badge: "Can connect",
+      tone: "cloud",
+      entities: seen,
+      what: `${tool.assist_only ? big(seen.length, "entities they can see") : ""}${small(
+        `${tool.assist_only ? "" : "We can't tell how much they can see. Assume all of it. "}AI tools you connect can read your home through this, and send it to their company.`
+      )}`,
+      todo: `Connect only AI tools you trust, and remove this if you no longer use it.${
+        tool.assist_only ? ` Expose fewer entities to Assist to show them less.${lookFirst(seen)}` : ""
+      }`,
+      links: [...(tool.assist_only ? [CHOOSE_ENTITIES] : []), integrationLink(id)],
+    };
+  }
+  return {
+    wayIn: true,
+    title: "Long-lived access tokens",
+    badge: "In use or forgotten",
+    tone: "cloud",
+    what: `${big(report.access_tokens, report.access_tokens === 1 ? "token" : "tokens")}${small(
+      "Whatever holds one can read and do what its user can, for years, without a password."
+    )}`,
+    todo: "Delete any you don't recognise, near the bottom of the page. You see only your own there. Other users see theirs.",
+    links: [["Open your tokens", "/profile/security"]],
+  };
+}
+
+function usesCloud(p) {
+  return [p.stt_connection, p.tts_connection, p.conversation_connection].includes("cloud");
+}
+
+function pipelineLine(p) {
+  const where = (engine, c) => (!engine ? "not set" : ["cloud", "local"].includes(c) ? c : "unknown");
+  return `<div class="small"><strong>${esc(p.name)}</strong>: listening ${where(p.stt_engine, p.stt_connection)}, speaking ${where(
+    p.tts_engine, p.tts_connection
+  )}, answering ${where(p.conversation_engine, p.conversation_connection)}</div>`;
+}
+
+// What was checked and is off, or doesn't leave the home by itself.
+function quietExposures(report, active) {
+  const rows = [];
+  const add = (key, title, badge, what, extra = {}) =>
+    rows.push({ key, title, badge, tone: "local", what: small(what), ...extra });
+
+  for (const a of report.assistants) {
+    if (a.assistant === "conversation") {
+      add(a.assistant, "Assist", "At home", `${a.entity_ids.length} entities exposed. They stay at home, unless an AI agent or a cloud voice above uses them.`, {
+        entities: a.entity_ids,
+        links: [CHOOSE_ENTITIES],
+      });
+    } else if (!active.has(`assistant:${a.assistant}`)) {
+      add(a.assistant, a.label, a.enabled === false ? "Off" : "Nothing exposed", "Sends nothing.");
+    }
+  }
+  if (!report.llm_agents.length) add("llm", "AI agents", "None", "No AI agents found.");
+  for (const agent of report.llm_agents) {
+    if (!active.has(`llm:${agent.entry_id}`)) {
+      add(`llm:${agent.entry_id}`, `AI agent: ${agent.title}`, "At home", "Runs on your own network.", { links: [integrationLink(agent.domain)] });
+    }
+  }
+  const voices = report.voice_pipelines.filter((p) => !usesCloud(p));
+  if (voices.length) {
+    const unsure = voices.some((p) => [["stt_engine", "stt_connection"], ["tts_engine", "tts_connection"], ["conversation_engine", "conversation_connection"]].some(([e, c]) => p[e] && p[c] !== "local"));
+    add("voices", "Voice assistants", unsure ? "No cloud found" : "At home", "", { what: voices.map(pipelineLine).join("") });
+  }
+  if (!active.has("remote")) {
+    const known = (report.remote_access || {}).nabu_casa_remote_ui !== null;
+    add("remote", "Remote access", known ? "Off" : "Unknown", known ? "No way in from the internet is set up in Home Assistant." : "Couldn't read Home Assistant Cloud's settings.", known ? {} : { tone: "neutral" });
+  }
+  if (report.backups === null) {
+    add("backups", "Backups", "Unknown", "Couldn't read backup settings.", { tone: "neutral" });
+  } else {
+    const home = report.backups.filter((b) => !b.off_site);
+    add("backups", "Backups at home", home.length ? "At home" : "None", home.map((b) => `${esc(b.agent_id)}: ${b.encrypted ? "encrypted" : b.encrypted === false ? "not encrypted" : "encryption unknown"}`).join("<br>") || "No automatic backups at home.");
+  }
+  if (!(report.incoming || []).length) add("incoming", "Outside AI tools", "None", "Nothing lets outside AI tools connect.");
+  if (report.access_tokens === null || report.access_tokens === undefined) {
+    add("tokens", "Long-lived access tokens", "Unknown", "Couldn't count them.", { tone: "neutral" });
+  } else if (!report.access_tokens) {
+    add("tokens", "Long-lived access tokens", "None", "No tokens exist.");
+  }
+  const phones = report.companion_devices;
+  add(
+    "phones",
+    "Companion apps",
+    phones.some((d) => d.sends_location) ? "Location" : phones.length ? "No location" : "None",
+    phones.length
+      ? `What these send comes to your own Home Assistant.<br>${phones
+          .map((d) => `${esc(d.title)}: ${d.sensor_count} sensors${d.sends_location ? ", location" : ""}${d.via_cloud_relay ? ", passed on by Home Assistant Cloud" : ""}`)
+          .join("<br>")}`
+      : "No Companion apps registered.",
+    phones.length ? { todo: "Turn sensors off in the app on each phone, under Settings, Companion app, Manage sensors." } : {}
+  );
+  add("recorder", "Recorder", "At home", `${report.recorder_keep_days ?? "An unknown number of"} days of history kept on this machine.`);
+  return rows;
 }
 
 const DNS_LABELS = {
@@ -1141,31 +1281,6 @@ function networkNote(report) {
   return on.length
     ? `Read-only · network calls you turned on: ${on.join(", and ")} (turn off in the integration's options)`
     : "Read-only · makes no network calls";
-}
-
-function card(title, badge, tone, main, note, extra = "") {
-  return `<div class="ex">
-    <div class="ex-head"><strong>${esc(title)}</strong><span class="pill ${tone}">${esc(badge)}</span></div>
-    <div>${main}</div>
-    ${note ? `<div class="muted small">${note}</div>` : ""}
-    ${extra}
-  </div>`;
-}
-
-function staysHome(report, domain) {
-  return report.integrations.some((i) => i.domain === domain && i.leaves_home === false);
-}
-
-function countExposures(report) {
-  let n = 0;
-  for (const a of report.assistants) {
-    if (a.enabled && a.entity_ids.length && a.assistant !== "conversation") n += 1;
-  }
-  n += report.llm_agents.filter((a) => !staysHome(report, a.domain)).length;
-  n += (report.incoming || []).length;
-  if (report.remote_access && report.remote_access.nabu_casa_remote_ui) n += 1;
-  n += (report.backups || []).filter((b) => b.off_site).length;
-  return n;
 }
 
 function buildMarkdown(report) {
@@ -1318,6 +1433,14 @@ const STYLES = `
   .pill.kb-warn { background: rgba(var(--rgb-error-color, 219, 68, 55), 0.15); color: var(--primary-text-color); font-size: 11px; }
   .tag { display: inline-block; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 6px; font-size: 12px;
     background: var(--secondary-background-color); }
+  .rows { display: flex; flex-direction: column; margin-top: 10px; }
+  .exposure { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 2fr) minmax(260px, 2fr); gap: 8px 24px;
+    padding: 14px 0; border-top: 1px solid var(--divider-color); }
+  .exposure .name { margin-bottom: 4px; overflow-wrap: anywhere; }
+  .exposure.accepted .big { font-size: 18px; }
+  .section-head.bare { padding: 0; }
+  h3 { margin: 20px 0 2px; font-size: 16px; }
+  @media (max-width: 870px) { .exposure { grid-template-columns: 1fr; } }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
   .ex { border: 1px solid var(--divider-color); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
   .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }

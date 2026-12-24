@@ -466,6 +466,7 @@ async def test_yaml_integrations_are_listed(hass: HomeAssistant) -> None:
             "google_pubsub": {"project_id": "x"},
             "rest_command": {"x": {"url": "https://example.org"}},
             "splunk": {},
+            "command_line": [{"sensor": {"command": "date"}}],
             "sensor": [{"platform": "rest"}],
             "sensor extra": [{"platform": "statsd_nope"}],
         }
@@ -474,14 +475,16 @@ async def test_yaml_integrations_are_listed(hass: HomeAssistant) -> None:
         hass,
         config,
         {"default_config", "logger", "input_text", "google_pubsub", "rest_command"}
-        | {"rest.sensor"},
+        | {"rest.sensor", "command_line"},
     )
     rows = {i.domain: i for i in report.integrations if i.yaml}
-    assert set(rows) == {"google_pubsub", "rest_command", "rest"}
+    assert set(rows) == {"google_pubsub", "rest_command", "rest", "command_line"}
     assert rows["google_pubsub"].connection == "cloud"
     assert "integration:google_pubsub" in report.flows
-    assert rows["rest_command"].connection == "unknown"
-    assert "whatever address" in rows["rest_command"].note
+    assert rows["rest_command"].connection == "cloud"
+    for domain in ("rest", "command_line"):
+        assert rows[domain].connection == "unknown"
+        assert "can go anywhere" in rows[domain].note
     assert reads == 1, "read once for each run"
 
 

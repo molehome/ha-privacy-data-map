@@ -98,4 +98,11 @@ CONNECTION_UNKNOWN: Final = "unknown"
 EVIDENCE_DECLARED: Final = "declared"
 EVIDENCE_SETUP: Final = "setup"
 EVIDENCE_OBSERVED: Final = "observed"
+# told: the user said where it goes, because nothing else could tell.
+EVIDENCE_TOLD: Final = "told"
 EVIDENCE_UNKNOWN: Final = "unknown"
+
+# What the user can say about an integration whose connection is unknown.
+ANSWER_HOME: Final = "home"
+ANSWER_INTERNET: Final = "internet"
+ANSWER_CLEAR: Final = "clear"
