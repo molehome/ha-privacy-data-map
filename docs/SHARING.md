@@ -119,10 +119,35 @@ Nobody should have to take our word for it.
 - **Cloudflare sees the IP address** in transit, as with any request. We don't log it. What is kept is stored in the EU, but the
   request may pass through a Cloudflare location elsewhere.
 - **It can't be undone.** With no ID, one home's share can't be found and deleted. Both places that ask say so first.
+- **100 days, not longer.** A home that still holds an answer sends it again every 90 days, so it stays counted for as long as it takes part. A longer
+  time would add only homes that have left, and would count one home again each time its network address changes, so ten could be far fewer homes.
 - **Counting is rough.** One network block counts once per answer, so neighbours can be missed and a home that changes
   provider can count twice.
 - **Settings in YAML files aren't checked** for personal domains, only those of integrations set up in the interface.
 - **Reports can be faked.** Ten networks is evidence, not proof, so a listed address has little power (above).
+
+## Idea for after 0.2.0: addresses no home can solve alone
+
+**Not built, and not agreed.** Today a home must work an answer out by itself; others only confirm it. An address that nobody can solve alone stays
+unidentified. Comparing homes could solve it: the right integration is in every home that looks the address up, and others fall away.
+
+**Not by sending a list.** A home's full list of integrations is close to a fingerprint, and a stray address is the kind most likely to be personal.
+The notice promises that we never receive that list.
+
+**Instead, one hash per possible answer:**
+
+1. A home has had an address it can't explain for some weeks, after learning ended.
+2. For each integration that could be responsible, it sends the usual hash of address and integration, marked as possible, not as an answer. Each
+   goes on its own at a random time, and nothing links them. Everything left out of answers today is left out here too.
+3. The site compares how many homes sent each pair. It also needs to know how many homes see the address, or an integration nearly
+   everyone has would look right. How to count that without linking messages is open.
+4. Names are asked for only once ten networks agree, as now.
+
+**Costs.** Dozens of messages for one address instead of one; each says that a home uses an integration, to anyone who can guess the pair; more use of
+the daily limit; and it is a new use, so everyone must be asked again.
+
+**Build it only if it is needed.** The test is `unidentified` in the weekly totals, which counts only once a home's learning has ended. If homes are typically
+left with several, it is. If most have none or a few, fix those in the hostname data instead. It also needs ten homes with the same address.
 
 ## Not decided
 

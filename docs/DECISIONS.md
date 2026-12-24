@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-24 | Working out addresses by comparing homes is written up as an idea for after 0.2.0 ([SHARING.md](SHARING.md#idea-for-after-020-addresses-no-home-can-solve-alone)), without ever sending a list of integrations | Maintainer: some addresses can't be solved by one home. Whether it is needed shows in the weekly total of unidentified addresses |
 | 2026-12-24 | One switch, **DNS community sharing**, instead of a health report and shared answers. *Replaces "keep separate switches" from the same day and "two switches" from 23 December* | Maintainer. Both parts serve DNS lookups alone, so it is one purpose, asked of people who connected their own server. Two yeses carry over as one; a single yes doesn't |
 | 2026-12-24 | It is offered only with DNS lookups on, and goes off with them | Maintainer: without DNS the report held only versions, which is none of its stated uses |
 | 2026-12-24 | The report went from 12 fields to 7 and from 14 weekly totals to 4, and an answer no longer says how it was found | Maintainer: "I really don't want any data that isn't highly useful." The version, server and result are now counted together, so a total can show whether a new version fixed a server |
