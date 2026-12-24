@@ -2,8 +2,8 @@
 domain: buienradar
 name: Buienradar
 vendor: Buienradar (DPG Media)
-status: incomplete
-last_checked: '2026-12-21'
+status: draft
+last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,7 +24,9 @@ stated_data:
     location from your IP address.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 recipients:
-  statement: Not stated in the policy.
+  statement: 'Suppliers working for DPG Media; partners in purchases, prize draws and tools you use; advertising
+    partners, if you allow targeted ads; Google and Meta, for its own advertising, if you allow marketing;
+    authorities where the law requires; and others in a merger or reorganisation.'
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 regions:
   statement: Not stated in the policy.
@@ -44,5 +46,3 @@ notes:
 - The policy is in Dutch.
 - The integration requests forecasts for your home's coordinates from Buienradar's data feed; the website's pay-or-consent
   screen doesn't apply to it.
-gaps:
-- DPG Media's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed.

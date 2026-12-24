@@ -1879,10 +1879,7 @@
     }
    ],
    "domain": "buienradar",
-   "gaps": [
-    "DPG Media's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed."
-   ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Buienradar",
    "notes": [
     "The policy is in Dutch.",
@@ -1897,7 +1894,7 @@
    ],
    "recipients": {
     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
-    "statement": "Not stated in the policy."
+    "statement": "Suppliers working for DPG Media; partners in purchases, prize draws and tools you use; advertising partners, if you allow targeted ads; Google and Meta, for its own advertising, if you allow marketing; authorities where the law requires; and others in a merger or reorganisation."
    },
    "regions": {
     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
@@ -1911,7 +1908,7 @@
     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
     "statement": "Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your location from your IP address."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
     "source": "https://privacy.dpgmedia.nl/nl/document/privacy-policy",
     "statement": "Not stated in the policy."
@@ -10809,10 +10806,7 @@
     }
    ],
    "domain": "speedtestdotnet",
-   "gaps": [
-    "Speedtest's policy could not be reread in full on 24 December 2026, so 'Not stated' here is unconfirmed."
-   ],
-   "last_checked": "2026-12-21",
+   "last_checked": "2026-12-24",
    "name": "Speedtest.net",
    "policies": [
     {
@@ -10823,7 +10817,7 @@
    ],
    "recipients": {
     "source": "https://www.speedtest.net/about/privacy",
-    "statement": "Third-party processors anywhere in the world; for some ISPs and mobile carriers, Ookla provides full IP addresses and device identifiers of their customers on request."
+    "statement": "Service providers anywhere in the world; internet providers, hardware makers and regulators, who get test results with your consent; companies that license its data; advertising partners; law enforcement; and a buyer of the business. Some internet providers and mobile carriers can get their customers' full IP addresses and device identifiers on request."
    },
    "regions": {
     "source": "https://www.speedtest.net/about/privacy",
@@ -10844,14 +10838,14 @@
     "source": "https://www.speedtest.net/about/privacy",
     "statement": "Ookla collects precise location data to complete a speed test, plus IP address and network information."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
     "source": "https://www.speedtest.net/about/privacy",
     "statement": "Not stated in the policy."
    },
    "transfers": {
     "source": "https://www.speedtest.net/about/privacy",
-    "statement": "Ookla participates in the EU-US Data Privacy Framework, its UK extension and the Swiss-US framework."
+    "statement": "To other countries, using the EU-US, UK and Swiss-US Data Privacy Frameworks, and Standard Contractual Clauses where there is no adequacy decision."
    },
    "vendor": "Ookla"
   },
