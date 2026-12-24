@@ -1,0 +1,471 @@
+{
+ "domain": "alarmdotcom",
+ "scanned": "2026-12-24",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "pyalarmdotcom/alarmdotcom": "da82f77c486f18486b8dee3cca1bef6064bda5db"
+  },
+  "libraries": {
+   "beautifulsoup4": "4.15.0",
+   "mashumaro": "3.23",
+   "phonenumbers": "9.0.46",
+   "pyhumps": "3.8.0",
+   "typer": "0.29.5"
+  }
+ },
+ "hits": [
+  {
+   "host": "263.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/carrierdata/data2.py",
+   "line": 4207,
+   "comment": false
+  },
+  {
+   "host": "alarm.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/controllers/auth.py",
+   "line": 123,
+   "comment": false
+  },
+  {
+   "host": "alarm.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/camera.py",
+   "line": 123,
+   "comment": false
+  },
+  {
+   "host": "alarm.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/config_flow.py",
+   "line": 189,
+   "comment": false
+  },
+  {
+   "host": "alarm.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/const.py",
+   "line": 7,
+   "comment": false
+  },
+  {
+   "host": "alarm.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/hub.py",
+   "line": 183,
+   "comment": false
+  },
+  {
+   "host": "alarm.com",
+   "template": false,
+   "url": null,
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/manifest.json",
+   "line": 3,
+   "comment": false
+  },
+  {
+   "host": "answers.alarm.com",
+   "template": false,
+   "url": "https://answers.alarm.com/Customer/Website_and_App/User_Management/Web_App_Users/Do_the_app_and_website_update_in_real_time#To_refresh_the_Customer_Website.",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/websocket/__init__.py",
+   "line": 4,
+   "comment": true
+  },
+  {
+   "host": "auth-gateway.telus.com",
+   "template": false,
+   "url": "https://auth-gateway.telus.com",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/controllers/auth.py",
+   "line": 43,
+   "comment": false
+  },
+  {
+   "host": "bitbucket.org",
+   "template": false,
+   "url": "https://bitbucket.org/pypy/pypy/issue/1803",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/_click/_compat.py",
+   "line": 72,
+   "comment": true
+  },
+  {
+   "host": "bugs.launchpad.net",
+   "template": false,
+   "url": "https://bugs.launchpad.net/lxml/+bug/1846906",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/builder/_lxml.py",
+   "line": 116,
+   "comment": true
+  },
+  {
+   "host": "chile.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/carrierdata/data1.py",
+   "line": 6974,
+   "comment": false
+  },
+  {
+   "host": "click.palletsprojects.com",
+   "template": false,
+   "url": "https://click.palletsprojects.com/en/stable/advanced/#callback-evaluation-order",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/_click/core.py",
+   "line": 94,
+   "comment": true
+  },
+  {
+   "host": "click.palletsprojects.com",
+   "template": false,
+   "url": "https://click.palletsprojects.com/en/stable/api/#context",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/main.py",
+   "line": 238,
+   "comment": true
+  },
+  {
+   "host": "click.palletsprojects.com",
+   "template": false,
+   "url": "https://click.palletsprojects.com/en/stable/api/#click.Context",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/models.py",
+   "line": 23,
+   "comment": true
+  },
+  {
+   "host": "groups.google.com",
+   "template": false,
+   "url": "https://groups.google.com/forum/#!aboutgroup/libphonenumber-discuss.",
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/phonenumberutil.py",
+   "line": 6,
+   "comment": true
+  },
+  {
+   "host": "hapi.dev",
+   "template": false,
+   "url": "https://hapi.dev/module/boom/api/?v=10.0.1",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/models/__init__.py",
+   "line": 35,
+   "comment": true
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/#metadata-content",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/builder/__init__.py",
+   "line": 592,
+   "comment": true
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/dammit.py",
+   "line": 171,
+   "comment": true
+  },
+  {
+   "host": "html.spec.whatwg.org",
+   "template": false,
+   "url": "https://html.spec.whatwg.org/multipage/scripting.html#the-template-element",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/element.py",
+   "line": 1813,
+   "comment": true
+  },
+  {
+   "host": "issuetracker.google.com",
+   "template": false,
+   "url": "https://issuetracker.google.com/issues/335892662",
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/phonenumberutil.py",
+   "line": 2496,
+   "comment": true
+  },
+  {
+   "host": "jay.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/carrierdata/data0.py",
+   "line": 4780,
+   "comment": false
+  },
+  {
+   "host": "lleida.net",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/carrierdata/data0.py",
+   "line": 4426,
+   "comment": false
+  },
+  {
+   "host": "maxtel.dk",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/carrierdata/data0.py",
+   "line": 5292,
+   "comment": false
+  },
+  {
+   "host": "smarthome-security.telus.com",
+   "template": false,
+   "url": "https://smarthome-security.telus.com/",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/const.py",
+   "line": 18,
+   "comment": false
+  },
+  {
+   "host": "spec.openapis.org",
+   "template": false,
+   "url": "https://spec.openapis.org/oas/3.1/dialect/base",
+   "source": "library",
+   "package": "mashumaro",
+   "version": "3.23",
+   "file": "mashumaro/jsonschema/dialects.py",
+   "line": 20,
+   "comment": false
+  },
+  {
+   "host": "typer.tiangolo.com",
+   "template": false,
+   "url": "https://typer.tiangolo.com/",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/cli.py",
+   "line": 181,
+   "comment": true
+  },
+  {
+   "host": "typer.tiangolo.com",
+   "template": false,
+   "url": "https://typer.tiangolo.com/tutorial/typer-app/",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/main.py",
+   "line": 113,
+   "comment": true
+  },
+  {
+   "host": "typer.tiangolo.com",
+   "template": false,
+   "url": "https://typer.tiangolo.com/tutorial/options/callback-and-context/",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/models.py",
+   "line": 24,
+   "comment": true
+  },
+  {
+   "host": "typer.tiangolo.com",
+   "template": false,
+   "url": "https://typer.tiangolo.com/tutorial/options/",
+   "source": "library",
+   "package": "typer",
+   "version": "0.29.5",
+   "file": "typer/params.py",
+   "line": 20,
+   "comment": true
+  },
+  {
+   "host": "www.alarm.com",
+   "template": false,
+   "url": "https://www.alarm.com/web/system/home",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/__init__.py",
+   "line": 1441,
+   "comment": false
+  },
+  {
+   "host": "www.alarm.com",
+   "template": false,
+   "url": "https://www.alarm.com/",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/const.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "www.alarm.com",
+   "template": false,
+   "url": "https://www.alarm.com/web/system/assets/customer-ember/enums/TwoFactorAuthenticationType.js",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/models/auth.py",
+   "line": 17,
+   "comment": true
+  },
+  {
+   "host": "www.alarm.com",
+   "template": false,
+   "url": "https://www.alarm.com/web/system/assets/customer-ember/enums/GarageDoorStatus.js",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/models/garage_door.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "www.alarm.com",
+   "template": false,
+   "url": "https://www.alarm.com/web/system/assets/customer-ember/enums/GateStatus.js",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/models/gate.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "www.alarm.com",
+   "template": false,
+   "url": "https://www.alarm.com/",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/camera_api.py",
+   "line": 17,
+   "comment": false
+  },
+  {
+   "host": "www.crummy.com",
+   "template": false,
+   "url": "http://www.crummy.com/software/BeautifulSoup/",
+   "source": "library",
+   "package": "beautifulsoup4",
+   "version": "4.15.0",
+   "file": "bs4/__init__.py",
+   "line": 3,
+   "comment": true
+  },
+  {
+   "host": "www.iso.org",
+   "template": false,
+   "url": "http://www.iso.org/iso/country_codes/iso_3166_code_lists/country_names_and_code_elements.htm",
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/phonenumberutil.py",
+   "line": 11,
+   "comment": true
+  },
+  {
+   "host": "www.petitfute.com",
+   "template": false,
+   "url": "http://www.petitfute.com/voyage/225-info-pratiques-reunion",
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/phonenumberutil.py",
+   "line": 1431,
+   "comment": true
+  },
+  {
+   "host": "www.telus.com",
+   "template": false,
+   "url": "https://www.telus.com/smarthome-login-v2/login",
+   "source": "custom",
+   "package": "pyalarmdotcom/alarmdotcom",
+   "version": "da82f77c486f",
+   "file": "custom_components/alarmdotcom/_pyalarmdotcomajax/controllers/auth.py",
+   "line": 42,
+   "comment": false
+  },
+  {
+   "host": "www.unicode.org",
+   "template": false,
+   "url": "http://www.unicode.org/reports/tr18/#Categories",
+   "source": "library",
+   "package": "phonenumbers",
+   "version": "9.0.46",
+   "file": "phonenumbers/unicode_util.py",
+   "line": 84,
+   "comment": true
+  }
+ ],
+ "errors": []
+}

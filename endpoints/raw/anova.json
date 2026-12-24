@@ -1,0 +1,47 @@
+{
+ "domain": "anova",
+ "scanned": "2026-12-24",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "anova-wifi": "1.0.1"
+  }
+ },
+ "hits": [
+  {
+   "host": "anovaculinary.io",
+   "template": false,
+   "url": "https://anovaculinary.io/authenticate",
+   "source": "library",
+   "package": "anova-wifi",
+   "version": "1.0.1",
+   "file": "anova_wifi/parser.py",
+   "line": 58,
+   "comment": false
+  },
+  {
+   "host": "devices.anovaculinary.io",
+   "template": false,
+   "url": "https://devices.anovaculinary.io/?token={self._firebase_jwt}&supportedAccessories=APC&platform=android",
+   "source": "library",
+   "package": "anova-wifi",
+   "version": "1.0.1",
+   "file": "anova_wifi/websocket_handler.py",
+   "line": 31,
+   "comment": false
+  },
+  {
+   "host": "www.googleapis.com",
+   "template": false,
+   "url": "https://www.googleapis.com/identitytoolkit/v3/relyingparty/verifyPassword?key={ANOVA_FIREBASE_KEY}",
+   "source": "library",
+   "package": "anova-wifi",
+   "version": "1.0.1",
+   "file": "anova_wifi/parser.py",
+   "line": 43,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

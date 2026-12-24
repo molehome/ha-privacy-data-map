@@ -235,6 +235,340 @@
    ],
    "vendor": "Genie (Overhead Door Corporation)"
   },
+  "alarmdotcom": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Alarm.com Incorporated",
+       "role": "Not stated",
+       "source": "https://alarm.com/legal/privacy?culture=en-au"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Alarm.com's Privacy Policy (Australia)",
+       "url": "https://alarm.com/legal/privacy?culture=en-au",
+       "version": "Last updated 24 February 2021"
+      }
+     ],
+     "recipients": {
+      "source": "https://alarm.com/legal/privacy?culture=en-au",
+      "statement": "Your dealer; the monitoring station the dealer chose; companies working for Alarm.com, limited to what they need; others you opt in to; a company it merges with or that buys part of it; for other business purposes; and where the law requires or allows."
+     },
+     "regions": {
+      "source": "https://alarm.com/legal/privacy?culture=en-au",
+      "statement": "Servers and the central database are in the United States. Cloud services may also store data in other countries, which aren't named."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement",
+       "source": "https://alarm.com/legal/privacy?culture=en-au"
+      },
+      {
+       "data": "Video and audio recordings",
+       "period": "No separate period stated.",
+       "source": "https://alarm.com/legal/privacy?culture=en-au"
+      }
+     ],
+     "stated_data": {
+      "source": "https://alarm.com/legal/privacy?culture=en-au",
+      "statement": "Name, address, phone, email and payment information; system and device settings, schedules and modes; how monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
+     },
+     "transfers": {
+      "source": "https://alarm.com/legal/privacy?culture=en-au",
+      "statement": "Data may go to related companies in the United States. Alarm.com says it takes reasonable steps to make sure overseas recipients don't breach its privacy obligations."
+     },
+     "user_controls": [
+      {
+       "source": "https://alarm.com/legal/privacy?culture=en-au",
+       "statement": "See, update or delete your data on the profile and address book pages of the website."
+      },
+      {
+       "source": "https://alarm.com/legal/privacy?culture=en-au",
+       "statement": "Ask for access or a correction at privacy@alarm.com. Access may carry a reasonable cost."
+      },
+      {
+       "source": "https://alarm.com/legal/privacy?culture=en-au",
+       "statement": "Opt out of direct marketing messages."
+      }
+     ]
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Alarm.com Incorporated",
+       "role": "processes personal information on behalf of the Authorized Service Provider (dealer), which remains responsible",
+       "source": "https://alarm.com/legal/privacy?culture=en-ca"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Alarm.com's Privacy Policy (Canada - English)",
+       "url": "https://alarm.com/legal/privacy?culture=en-ca",
+       "version": "Last updated 8 March 2024"
+      }
+     ],
+     "recipients": {
+      "source": "https://alarm.com/legal/privacy?culture=en-ca",
+      "statement": "Your dealer; the monitoring station the dealer chose; suppliers for hosting, cloud services, call centres, marketing and more, limited to set purposes; affiliates; others you opt in to; a company it merges with or that buys part of it; and where the law requires or allows."
+     },
+     "regions": {
+      "source": "https://alarm.com/legal/privacy?culture=en-ca",
+      "statement": "Servers are in the United States, where data is sent, stored or processed. It may be subject to the laws of other countries and disclosed to their authorities."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "Generally while you have an account, plus any period the law requires. Anonymised data may be kept indefinitely",
+       "source": "https://alarm.com/legal/privacy?culture=en-ca"
+      },
+      {
+       "data": "Video and audio recordings",
+       "period": "No separate period stated.",
+       "source": "https://alarm.com/legal/privacy?culture=en-ca"
+      }
+     ],
+     "stated_data": {
+      "source": "https://alarm.com/legal/privacy?culture=en-ca",
+      "statement": "Name, address, phone, email and payment information; system and device settings, schedules and modes; how monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
+     },
+     "transfers": {
+      "source": "https://alarm.com/legal/privacy?culture=en-ca",
+      "statement": "A written contract covers how anyone receiving the data outside Canada processes and secures it."
+     },
+     "user_controls": [
+      {
+       "source": "https://alarm.com/legal/privacy?culture=en-ca",
+       "statement": "See, update or delete data on the profile and address book pages of the website."
+      },
+      {
+       "source": "https://alarm.com/legal/privacy?culture=en-ca",
+       "statement": "Ask for a copy, a correction, deletion or a portable copy, or withdraw consent, at privacy@alarm.com. Dealers keep their own records, so contact them too."
+      }
+     ]
+    },
+    "EU": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Alarm.com Incorporated",
+       "role": "processor for the Authorized Service Provider (dealer), which remains responsible",
+       "source": "https://m.alarm.com/legal/eea-policy"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Privacy Notice to Data Subjects in the EEA, the UK and Switzerland",
+       "url": "https://m.alarm.com/legal/eea-policy",
+       "version": "Date of issue 1 September 2021"
+      }
+     ],
+     "recipients": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Your dealer; the monitoring station the dealer chose; suppliers and partners working for Alarm.com, limited to what they need; others you opt in to; a company it merges with or that buys part of it; and where the law requires or allows."
+     },
+     "regions": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Servers and offices are in the United States, where data is sent, stored or processed."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement",
+       "source": "https://m.alarm.com/legal/eea-policy"
+      },
+      {
+       "data": "Video and audio recordings",
+       "period": "No separate period stated.",
+       "source": "https://m.alarm.com/legal/eea-policy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Name, address, phone and email; system and device settings, schedules and modes; how monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
+     },
+     "transfers": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Data moves to the United States under legal mechanisms that include the European Commission's Standard Contractual Clauses."
+     },
+     "user_controls": [
+      {
+       "source": "https://m.alarm.com/legal/eea-policy",
+       "statement": "See, update or delete some of your data on the profile and address book pages of the website."
+      },
+      {
+       "source": "https://m.alarm.com/legal/eea-policy",
+       "statement": "Ask your dealer to delete your data, limit or stop its use, or give you a machine-readable copy."
+      },
+      {
+       "source": "https://m.alarm.com/legal/eea-policy",
+       "statement": "Withdraw consent at any time, and complain to your data protection authority."
+      }
+     ]
+    },
+    "GB": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Alarm.com Incorporated",
+       "role": "processor for the Authorized Service Provider (dealer), which remains responsible",
+       "source": "https://m.alarm.com/legal/eea-policy"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Privacy Notice to Data Subjects in the EEA, the UK and Switzerland",
+       "url": "https://m.alarm.com/legal/eea-policy",
+       "version": "Date of issue 1 September 2021"
+      }
+     ],
+     "recipients": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Your dealer; the monitoring station the dealer chose; suppliers and partners working for Alarm.com, limited to what they need; others you opt in to; a company it merges with or that buys part of it; and where the law requires or allows."
+     },
+     "regions": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Servers and offices are in the United States, where data is sent, stored or processed."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement",
+       "source": "https://m.alarm.com/legal/eea-policy"
+      },
+      {
+       "data": "Video and audio recordings",
+       "period": "No separate period stated.",
+       "source": "https://m.alarm.com/legal/eea-policy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Name, address, phone and email; system and device settings, schedules and modes; how monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
+     },
+     "transfers": {
+      "source": "https://m.alarm.com/legal/eea-policy",
+      "statement": "Data moves to the United States under legal mechanisms that include the European Commission's Standard Contractual Clauses."
+     },
+     "user_controls": [
+      {
+       "source": "https://m.alarm.com/legal/eea-policy",
+       "statement": "See, update or delete some of your data on the profile and address book pages of the website."
+      },
+      {
+       "source": "https://m.alarm.com/legal/eea-policy",
+       "statement": "Ask your dealer to delete your data, limit or stop its use, or give you a machine-readable copy."
+      },
+      {
+       "source": "https://m.alarm.com/legal/eea-policy",
+       "statement": "Withdraw consent at any time, and complain to your data protection authority."
+      }
+     ]
+    }
+   },
+   "categories": [
+    "security",
+    "images",
+    "audio",
+    "location",
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft), from a submission by jabone",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Alarm.com Incorporated",
+     "role": "processor for customers of an Authorized Service Provider (dealer); controller for website visitors",
+     "source": "https://www.alarm.com/legal/privacy"
+    }
+   ],
+   "domain": "alarmdotcom",
+   "gaps": [
+    "The Data Privacy Framework notice and the Cookie Policy have not been read.",
+    "Only the English-language versions for these regions were read.",
+    "TELUS SmartHome Security customers can sign in with a TELUS account; the TELUS privacy policy isn't covered here."
+   ],
+   "last_checked": "2026-12-24",
+   "name": "Alarm.com (alarmdotcom, custom)",
+   "notes": [
+    "custom integration",
+    "uses an unofficial API",
+    "Your alarm dealer (Authorized Service Provider) has its own privacy policy, which also applies."
+   ],
+   "policies": [
+    {
+     "title": "Alarm.com's Privacy Policy (United States)",
+     "url": "https://www.alarm.com/legal/privacy",
+     "version": "Last updated 9 July 2024"
+    },
+    {
+     "title": "Alarm.com's California Residents Privacy Rights Notice",
+     "url": "https://alarm.com/legal/california-privacy-policy",
+     "version": "No date shown"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.alarm.com/legal/privacy",
+    "statement": "Your dealer; the monitoring station the dealer chose; services you opt in to; suppliers bound to confidentiality; affiliates and subsidiaries; a company it merges with or that buys part of it; and where the law requires or allows. Advertising cookies may count as a sale or sharing under state law."
+   },
+   "regions": {
+    "source": "https://www.alarm.com/legal/privacy",
+    "statement": "Servers, the central database, offices and data centres are in the United States."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "Not stated in the US policy.",
+     "source": "https://www.alarm.com/legal/privacy"
+    },
+    {
+     "data": "Personal information (California residents)",
+     "period": "To achieve the purposes it was collected for, and in some cases longer for legal, tax, accounting or audit purposes",
+     "source": "https://alarm.com/legal/california-privacy-policy"
+    },
+    {
+     "data": "Video, audio, face and location data",
+     "period": "No separate period stated.",
+     "source": "https://www.alarm.com/legal/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://www.alarm.com/legal/privacy",
+    "statement": "Name, address, phone and email; system setup, IP addresses, device IDs, settings and modes; usage and alert logs, electricity use, heating and cooling data; live and saved video and audio; location if you turn on location features; and face measurements if you turn on facial recognition."
+   },
+   "status": "draft",
+   "training": {
+    "source": "https://www.alarm.com/legal/privacy",
+    "statement": "Not stated for camera video or audio. Face measurements may be used to develop and improve services, and customer service calls may be analysed with artificial intelligence."
+   },
+   "transfers": {
+    "source": "https://www.alarm.com/legal/privacy",
+    "statement": "For data from the EEA, UK and Switzerland, uses the European Commission's Standard Contractual Clauses and is certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.alarm.com/legal/privacy",
+     "statement": "See, update or delete some of your data on the profile and address book pages, and stop notifications in the app or website."
+    },
+    {
+     "source": "https://www.alarm.com/legal/privacy",
+     "statement": "Depending on your state, ask to see, correct, delete or get a copy of your data. Customers of a dealer should ask the dealer; Alarm.com may pass on requests sent to privacy@alarm.com."
+    },
+    {
+     "source": "https://www.alarm.com/legal/privacy",
+     "statement": "Opt out of interest-based advertising with Global Privacy Control or in Cookie Settings. Do Not Track signals are not followed."
+    }
+   ],
+   "vendor": "Alarm.com"
+  },
   "alexa_devices": {
    "by_region": {
     "AU": {
@@ -812,6 +1146,75 @@
    ],
    "vendor": "Anker (eufy)"
   },
+  "anova": {
+   "categories": [],
+   "checked_by": "Claude (AI draft), from a submission by jabone",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Anova Applied Electronics, LLC",
+     "role": "Named as the contact for the policy; role not stated",
+     "source": "https://anovaculinary.com/pages/privacy-policy"
+    }
+   ],
+   "domain": "anova",
+   "gaps": [
+    "The policy sends people outside the United States to the Electrolux Group privacy statement (https://www.electroluxgroup.com/privacy/en/), which doesn't name Anova, so no other region is covered here."
+   ],
+   "last_checked": "2026-12-24",
+   "name": "Anova",
+   "policies": [
+    {
+     "title": "Anova Culinary Privacy Policy",
+     "url": "https://anovaculinary.com/pages/privacy-policy",
+     "version": "Last reviewed and effective 5 November 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://anovaculinary.com/pages/privacy-policy",
+    "statement": "Affiliates and service providers for repairs, delivery, warranties, payments, email and marketing. Unless you opt out, advertising and analytics partners get online activity, rough location and hashed contact details and customer ID, which may count as a sale or sharing."
+   },
+   "regions": {
+    "source": "https://anovaculinary.com/pages/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Customer service call recordings",
+     "period": "14 days",
+     "source": "https://anovaculinary.com/pages/privacy-policy"
+    },
+    {
+     "data": "Everything else",
+     "period": "Not stated in the policy.",
+     "source": "https://anovaculinary.com/pages/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://anovaculinary.com/pages/privacy-policy",
+    "statement": "Name, address, email and phone number given when you register a product, set up a connected appliance or open an account; how purchased products are used and perform, including connected appliances; activity on the website, in apps and with adverts; rough location from your IP address on the website; customer service call recordings."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://anovaculinary.com/pages/privacy-policy",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://anovaculinary.com/pages/privacy-policy",
+     "statement": "Ask to see, delete or correct your data, or appeal a decision, at anova.privacy@electrolux.com; requests can also be made on (855) 421-8282."
+    },
+    {
+     "source": "https://anovaculinary.com/pages/privacy-policy",
+     "statement": "Opt out of sale, sharing and targeted advertising through Your Privacy Choices. A Global Privacy Control signal from your browser is treated as an opt-out."
+    }
+   ],
+   "vendor": "Anova Culinary"
+  },
   "anthropic": {
    "categories": [],
    "checked_by": "Claude (AI draft)",
@@ -1100,6 +1503,80 @@
     "statement": "Not stated in the policy."
    },
    "vendor": "US National Weather Service (NOAA)"
+  },
+  "base_power": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft), from a submission by jabone",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Base Power, Inc. (with its subsidiaries and affiliates)",
+     "role": "responsible for processing personal information",
+     "source": "https://www.basepowercompany.com/privacy-policy"
+    }
+   ],
+   "domain": "base_power",
+   "gaps": [
+    "The policy doesn't say what the home battery itself reports, such as charge level or household energy use.",
+    "The Terms of Service and SMS terms that the policy refers to have not been read."
+   ],
+   "last_checked": "2026-12-24",
+   "name": "Base Power (base_power, custom)",
+   "notes": [
+    "custom integration"
+   ],
+   "policies": [
+    {
+     "title": "Base Online Privacy Policy",
+     "url": "https://www.basepowercompany.com/privacy-policy",
+     "version": "Last updated 9 July 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.basepowercompany.com/privacy-policy",
+    "statement": "Subsidiaries and affiliates; suppliers for installation, billing, payments, identity checks, hosting and support; analytics services such as Google Analytics; advertising partners through cookies; authorities where the law requires; and a buyer in a merger or sale. Mobile information isn't shared for marketing."
+   },
+   "regions": {
+    "source": "https://www.basepowercompany.com/privacy-policy",
+    "statement": "Services are hosted in the United States. Data may also go from there to other countries for storage and processing."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "Not stated in the policy.",
+     "source": "https://www.basepowercompany.com/privacy-policy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://www.basepowercompany.com/privacy-policy",
+    "statement": "Name, email, service address, payment and billing details; photos and videos of your meter, its number, your Electric Service Identifier and your home's electrical system at installation; device and usage information; calls and texts. You also agree to Base Power accessing your Smart Meter Texas data."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.basepowercompany.com/privacy-policy",
+    "statement": "The services are meant for people in the US. Using them from elsewhere means sending your data to the US, which the policy treats as your consent. No other safeguard is named."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.basepowercompany.com/your-privacy-choices",
+     "statement": "Opt out of having your information used to tailor adverts on the Your Privacy Choices page. A Global Privacy Control signal counts as an opt-out."
+    },
+    {
+     "source": "https://www.basepowercompany.com/your-privacy-choices",
+     "statement": "Texas residents can see, correct, delete or get a copy of their data, and appeal a decision, by writing to privacy@basepowercompany.com."
+    },
+    {
+     "source": "https://www.basepowercompany.com/privacy-policy",
+     "statement": "Unsubscribe from promotional email with the link in each message, and reply STOP to end text messages."
+    }
+   ],
+   "vendor": "Base Power"
   },
   "bavariandata": {
    "categories": [
@@ -1728,6 +2205,146 @@
     "statement": "Data may be transferred outside the EU with appropriate safeguards under Article 46 GDPR."
    },
    "vendor": "Electricity Maps"
+  },
+  "coinbase": {
+   "by_region": {
+    "EU": {
+     "controllers": [
+      {
+       "country": "IE",
+       "name": "Coinbase Ireland Limited",
+       "role": "joint controller with primary responsibility",
+       "source": "https://www.coinbase.com/legal/privacy"
+      },
+      {
+       "country": "IE",
+       "name": "Coinbase Europe Limited",
+       "role": "joint controller",
+       "source": "https://www.coinbase.com/legal/privacy"
+      },
+      {
+       "country": "DE",
+       "name": "Coinbase Germany GmbH",
+       "role": "joint controller",
+       "source": "https://www.coinbase.com/legal/privacy"
+      }
+     ],
+     "notes": [
+      "The policy says Coinbase Luxembourg S.A. will soon become a joint controller for EEA customers."
+     ],
+     "policies": [
+      {
+       "title": "Coinbase Global Privacy Policy",
+       "url": "https://www.coinbase.com/legal/privacy",
+       "version": "Last updated 27 May 2026"
+      }
+     ]
+    },
+    "GB": {
+     "controllers": [
+      {
+       "country": "GB",
+       "name": "CB Payments, Ltd",
+       "role": "service provider for UK residents (e-money and digital asset services)",
+       "source": "https://www.coinbase.com/legal/privacy"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Coinbase Global Privacy Policy",
+       "url": "https://www.coinbase.com/legal/privacy",
+       "version": "Last updated 27 May 2026"
+      }
+     ]
+    }
+   },
+   "categories": [],
+   "checked_by": "Claude (AI draft), from a submission by jabone",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "Coinbase, Inc.",
+     "role": "service provider for US residents (digital asset and fiat wallet services)",
+     "source": "https://www.coinbase.com/legal/privacy"
+    },
+    {
+     "country": "CA",
+     "name": "Coinbase Canada, Inc.",
+     "role": "service provider for Canadian residents",
+     "source": "https://www.coinbase.com/legal/privacy"
+    },
+    {
+     "country": "AU",
+     "name": "Coinbase Australia Pty Ltd",
+     "role": "service provider for Australian residents",
+     "source": "https://www.coinbase.com/legal/privacy"
+    }
+   ],
+   "domain": "coinbase",
+   "gaps": [
+    "The separate United States Privacy Notice (https://www.coinbase.com/legal/unitedstates-privacy-notice) has not been read."
+   ],
+   "last_checked": "2026-12-24",
+   "name": "Coinbase",
+   "notes": [
+    "The integration reads account balances and exchange rates with an API key. Home Assistant recommends giving the key View permission only (https://www.home-assistant.io/integrations/coinbase/)."
+   ],
+   "policies": [
+    {
+     "title": "Coinbase Global Privacy Policy",
+     "url": "https://www.coinbase.com/legal/privacy",
+     "version": "Last updated 27 May 2026"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.coinbase.com/legal/privacy",
+    "statement": "Coinbase companies, services you link, other crypto providers under the Travel Rule, advisers, regulators, tax authorities and police, a buyer of the business, and suppliers for identity checks, payments, hosting, analytics and marketing. Conversion data, including IP address, goes to advertisers such as Meta and AppLovin."
+   },
+   "regions": {
+    "source": "https://www.coinbase.com/legal/privacy",
+    "statement": "May be moved, stored and processed anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines."
+   },
+   "retention": [
+    {
+     "data": "Personal information",
+     "period": "As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect interests; varies by country",
+     "source": "https://www.coinbase.com/legal/privacy"
+    },
+    {
+     "data": "Biometric information",
+     "period": "As long as financial regulation or other law requires",
+     "source": "https://www.coinbase.com/legal/privacy"
+    },
+    {
+     "data": "Pseudonymised information and your user ID",
+     "period": "May be kept to study usage and improve services; no period given",
+     "source": "https://www.coinbase.com/legal/privacy"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "global"
+   ],
+   "stated_data": {
+    "source": "https://www.coinbase.com/legal/privacy",
+    "statement": "Contact details, date of birth and nationality; identity documents and biometric data used to verify you; bank account, card and tax numbers; wallet addresses; each transaction's sender, recipient, amount and time; app preferences; device, browser and IP address; and how you use the services."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.coinbase.com/legal/privacy",
+    "statement": "EEA, Swiss and UK data moves mainly under the European Commission's Standard Contractual Clauses. Coinbase is also certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.coinbase.com/legal/privacy",
+     "statement": "Ask for a copy, a correction, deletion, or a limit on use through the Privacy Rights Dashboard, the Support Portal or dpo@coinbase.com. What you can ask for depends on where you live."
+    },
+    {
+     "source": "https://www.coinbase.com/legal/privacy",
+     "statement": "Turn off marketing messages in your account settings."
+    }
+   ],
+   "vendor": "Coinbase"
   },
   "connectlife": {
    "categories": [
@@ -9505,6 +10122,107 @@
     }
    ],
    "vendor": "Sleep Number"
+  },
+  "smart_meter_texas": {
+   "categories": [
+    "energy"
+   ],
+   "checked_by": "Claude (AI draft), from a submission by jabone",
+   "controllers": [
+    {
+     "country": "US",
+     "name": "AEP Texas Inc.",
+     "role": "owner or operator of the website",
+     "source": "https://www.smartmetertexas.com/"
+    },
+    {
+     "country": "US",
+     "name": "CenterPoint Energy Houston Electric, LLC",
+     "role": "owner or operator of the website",
+     "source": "https://www.smartmetertexas.com/"
+    },
+    {
+     "country": "US",
+     "name": "Oncor Electric Delivery Company LLC",
+     "role": "owner or operator of the website",
+     "source": "https://www.smartmetertexas.com/"
+    },
+    {
+     "country": "US",
+     "name": "Texas-New Mexico Power Company",
+     "role": "owner or operator of the website",
+     "source": "https://www.smartmetertexas.com/"
+    }
+   ],
+   "domain": "smart_meter_texas",
+   "gaps": [
+    "The terms have no web address of their own. They open inside the site, and were read from the site's published code."
+   ],
+   "last_checked": "2026-12-24",
+   "name": "Smart Meter Texas",
+   "notes": [
+    "The integration reads your current meter reading once an hour (https://www.home-assistant.io/integrations/smart_meter_texas/)."
+   ],
+   "policies": [
+    {
+     "title": "Smart Meter Texas Website Terms and Conditions (section II, Privacy)",
+     "url": "https://www.smartmetertexas.com/",
+     "version": "Dated 8 September 2023"
+    }
+   ],
+   "recipients": {
+    "source": "https://www.smartmetertexas.com/",
+    "statement": "Contact details go to the utilities' own staff and support affiliates, your representatives, suppliers bound to confidentiality, a merged or acquiring company, and anyone entitled by law; they aren't sold without your consent. Meter data is open to your electricity retailer and to providers you approve."
+   },
+   "regions": {
+    "source": "https://www.smartmetertexas.com/",
+    "statement": "Not stated in the policy."
+   },
+   "retention": [
+    {
+     "data": "Contact details",
+     "period": "May be stored indefinitely",
+     "source": "https://www.smartmetertexas.com/"
+    },
+    {
+     "data": "Your answer to a provider's data sharing request",
+     "period": "May be stored with your registration; no period given",
+     "source": "https://www.smartmetertexas.com/"
+    },
+    {
+     "data": "Meter readings",
+     "period": "Not stated in the policy.",
+     "source": "https://www.smartmetertexas.com/"
+    }
+   ],
+   "reviewed_by": null,
+   "scope": [
+    "US"
+   ],
+   "stated_data": {
+    "source": "https://www.smartmetertexas.com/",
+    "statement": "Contact details such as name, address and email from registration; how you use the website, your IP address and cookies. The site also holds daily, monthly and 15-minute readings from your smart meter."
+   },
+   "status": "draft",
+   "transfers": {
+    "source": "https://www.smartmetertexas.com/",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://www.smartmetertexas.com/",
+     "statement": "Change your contact details by logging in to the website."
+    },
+    {
+     "source": "https://www.smartmetertexas.com/",
+     "statement": "End a data sharing agreement with a provider at any time from your account on the portal."
+    },
+    {
+     "source": "https://www.smartmetertexas.com/",
+     "statement": "Deactivate your account, which ends your agreement with the site."
+    }
+   ],
+   "vendor": "Smart Meter Texas (AEP Texas, CenterPoint Energy, Oncor and TNMP)"
   },
   "smartthings": {
    "by_region": {

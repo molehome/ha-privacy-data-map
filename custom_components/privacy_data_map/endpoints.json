@@ -119,6 +119,18 @@
 "geniecompany.com"
 ]
 },
+"alarmdotcom": {
+"hosts": {
+"alarm.com": "vendor",
+"auth-gateway.telus.com": "optional",
+"smarthome-security.telus.com": "optional",
+"www.alarm.com": "vendor",
+"www.telus.com": "optional"
+},
+"vendor_domains": [
+"alarm.com"
+]
+},
 "alexa_devices": {
 "hosts": {
 "alexa-comms-mobile-service.amazon.com": "vendor",
@@ -208,6 +220,16 @@
 "eufy.com"
 ]
 },
+"anova": {
+"hosts": {
+"anovaculinary.io": "vendor",
+"devices.anovaculinary.io": "vendor",
+"www.googleapis.com": "auth"
+},
+"vendor_domains": [
+"anovaculinary.com"
+]
+},
 "anthropic": {
 "hosts": {
 "aiplatform.eu.rep.googleapis.com": "shared",
@@ -271,6 +293,15 @@
 },
 "vendor_domains": [
 "weather.gov"
+]
+},
+"base_power": {
+"hosts": {
+"clerk.basepowercompany.com": "vendor",
+"dashboard.baseapis.net": "vendor"
+},
+"vendor_domains": [
+"basepowercompany.com"
 ]
 },
 "bavariandata": {
@@ -394,6 +425,18 @@
 },
 "vendor_domains": [
 "electricitymaps.com"
+]
+},
+"coinbase": {
+"hosts": {
+"advanced-trade-ws.coinbase.com": "vendor",
+"api.coinbase.com": "vendor",
+"cloud.coinbase.com": "vendor",
+"coinbase.com": "vendor",
+"www.coinbase.com": "vendor"
+},
+"vendor_domains": [
+"coinbase.com"
 ]
 },
 "connectlife": {
@@ -2069,6 +2112,14 @@
 },
 "vendor_domains": [
 "sleepnumber.com"
+]
+},
+"smart_meter_texas": {
+"hosts": {
+"www.smartmetertexas.com": "vendor"
+},
+"vendor_domains": [
+"smartmetertexas.com"
 ]
 },
 "smartthings": {

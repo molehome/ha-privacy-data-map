@@ -1,0 +1,56 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: base_power
+name: Base Power (base_power, custom)
+vendor: Base Power
+status: draft
+last_checked: '2026-12-24'
+checked_by: Claude (AI draft), from a submission by jabone
+reviewed_by: null
+policies:
+- title: Base Online Privacy Policy
+  url: https://www.basepowercompany.com/privacy-policy
+  version: Last updated 9 July 2026
+scope:
+- US
+controllers:
+- name: Base Power, Inc. (with its subsidiaries and affiliates)
+  country: US
+  role: responsible for processing personal information
+  source: https://www.basepowercompany.com/privacy-policy
+categories:
+- energy
+stated_data:
+  statement: Name, email, service address, payment and billing details; photos and videos of your meter, its number, your
+    Electric Service Identifier and your home's electrical system at installation; device and usage information; calls
+    and texts. You also agree to Base Power accessing your Smart Meter Texas data.
+  source: https://www.basepowercompany.com/privacy-policy
+recipients:
+  statement: Subsidiaries and affiliates; suppliers for installation, billing, payments, identity checks, hosting and
+    support; analytics services such as Google Analytics; advertising partners through cookies; authorities where the law
+    requires; and a buyer in a merger or sale. Mobile information isn't shared for marketing.
+  source: https://www.basepowercompany.com/privacy-policy
+regions:
+  statement: Services are hosted in the United States. Data may also go from there to other countries for storage and processing.
+  source: https://www.basepowercompany.com/privacy-policy
+transfers:
+  statement: The services are meant for people in the US. Using them from elsewhere means sending your data to the US,
+    which the policy treats as your consent. No other safeguard is named.
+  source: https://www.basepowercompany.com/privacy-policy
+retention:
+- data: Personal information
+  period: Not stated in the policy.
+  source: https://www.basepowercompany.com/privacy-policy
+user_controls:
+- statement: Opt out of having your information used to tailor adverts on the Your Privacy Choices page. A Global Privacy
+    Control signal counts as an opt-out.
+  source: https://www.basepowercompany.com/your-privacy-choices
+- statement: Texas residents can see, correct, delete or get a copy of their data, and appeal a decision, by writing to
+    privacy@basepowercompany.com.
+  source: https://www.basepowercompany.com/your-privacy-choices
+- statement: Unsubscribe from promotional email with the link in each message, and reply STOP to end text messages.
+  source: https://www.basepowercompany.com/privacy-policy
+notes:
+- custom integration
+gaps:
+- The policy doesn't say what the home battery itself reports, such as charge level or household energy use.
+- The Terms of Service and SMS terms that the policy refers to have not been read.

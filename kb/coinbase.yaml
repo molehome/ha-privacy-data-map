@@ -1,0 +1,99 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: coinbase
+name: Coinbase
+vendor: Coinbase
+status: draft
+last_checked: '2026-12-24'
+checked_by: Claude (AI draft), from a submission by jabone
+reviewed_by: null
+policies:
+- title: Coinbase Global Privacy Policy
+  url: https://www.coinbase.com/legal/privacy
+  version: Last updated 27 May 2026
+scope:
+- global
+controllers:
+- name: Coinbase, Inc.
+  country: US
+  role: service provider for US residents (digital asset and fiat wallet services)
+  source: https://www.coinbase.com/legal/privacy
+- name: Coinbase Canada, Inc.
+  country: CA
+  role: service provider for Canadian residents
+  source: https://www.coinbase.com/legal/privacy
+- name: Coinbase Australia Pty Ltd
+  country: AU
+  role: service provider for Australian residents
+  source: https://www.coinbase.com/legal/privacy
+categories: []
+stated_data:
+  statement: Contact details, date of birth and nationality; identity documents and biometric data used to verify you;
+    bank account, card and tax numbers; wallet addresses; each transaction's sender, recipient, amount and time; app
+    preferences; device, browser and IP address; and how you use the services.
+  source: https://www.coinbase.com/legal/privacy
+recipients:
+  statement: Coinbase companies, services you link, other crypto providers under the Travel Rule, advisers, regulators,
+    tax authorities and police, a buyer of the business, and suppliers for identity checks, payments, hosting, analytics
+    and marketing. Conversion data, including IP address, goes to advertisers such as Meta and AppLovin.
+  source: https://www.coinbase.com/legal/privacy
+regions:
+  statement: May be moved, stored and processed anywhere in the world, including Ireland, Germany, Singapore, the UK,
+    the US and the Philippines.
+  source: https://www.coinbase.com/legal/privacy
+transfers:
+  statement: EEA, Swiss and UK data moves mainly under the European Commission's Standard Contractual Clauses. Coinbase
+    is also certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
+  source: https://www.coinbase.com/legal/privacy
+retention:
+- data: Personal information
+  period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect interests;
+    varies by country
+  source: https://www.coinbase.com/legal/privacy
+- data: Biometric information
+  period: As long as financial regulation or other law requires
+  source: https://www.coinbase.com/legal/privacy
+- data: Pseudonymised information and your user ID
+  period: May be kept to study usage and improve services; no period given
+  source: https://www.coinbase.com/legal/privacy
+user_controls:
+- statement: Ask for a copy, a correction, deletion, or a limit on use through the Privacy Rights Dashboard, the Support
+    Portal or dpo@coinbase.com. What you can ask for depends on where you live.
+  source: https://www.coinbase.com/legal/privacy
+- statement: Turn off marketing messages in your account settings.
+  source: https://www.coinbase.com/legal/privacy
+by_region:
+  EU:
+    policies:
+    - title: Coinbase Global Privacy Policy
+      url: https://www.coinbase.com/legal/privacy
+      version: Last updated 27 May 2026
+    controllers:
+    - name: Coinbase Ireland Limited
+      country: IE
+      role: joint controller with primary responsibility
+      source: https://www.coinbase.com/legal/privacy
+    - name: Coinbase Europe Limited
+      country: IE
+      role: joint controller
+      source: https://www.coinbase.com/legal/privacy
+    - name: Coinbase Germany GmbH
+      country: DE
+      role: joint controller
+      source: https://www.coinbase.com/legal/privacy
+    notes:
+    - The policy says Coinbase Luxembourg S.A. will soon become a joint controller for EEA customers.
+  GB:
+    policies:
+    - title: Coinbase Global Privacy Policy
+      url: https://www.coinbase.com/legal/privacy
+      version: Last updated 27 May 2026
+    controllers:
+    - name: CB Payments, Ltd
+      country: GB
+      role: service provider for UK residents (e-money and digital asset services)
+      source: https://www.coinbase.com/legal/privacy
+notes:
+- The integration reads account balances and exchange rates with an API key. Home Assistant recommends giving the key
+  View permission only (https://www.home-assistant.io/integrations/coinbase/).
+gaps:
+- The separate United States Privacy Notice (https://www.coinbase.com/legal/unitedstates-privacy-notice) has not been read.

@@ -1,0 +1,377 @@
+{
+ "domain": "coinbase",
+ "scanned": "2026-12-24",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "coinbase-advanced-py": "1.2.2"
+  }
+ },
+ "hits": [
+  {
+   "host": "advanced-trade-ws.coinbase.com",
+   "template": false,
+   "url": "wss://advanced-trade-ws.coinbase.com",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/constants.py",
+   "line": 13,
+   "comment": false
+  },
+  {
+   "host": "advanced-trade-ws.coinbase.com",
+   "template": false,
+   "url": "wss://advanced-trade-ws.coinbase.com",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/websocket/websocket_base.py",
+   "line": 70,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/constants.py",
+   "line": 8,
+   "comment": false
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/accounts",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/accounts.py",
+   "line": 12,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/time",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/common.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/convert/quote",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/convert.py",
+   "line": 19,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/transaction_summary",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/fees.py",
+   "line": 16,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/orders/close_position",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/futures.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/products/{product_id}/candles",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/market_data.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/orders",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/orders.py",
+   "line": 22,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/payment_methods",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/payments.py",
+   "line": 10,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/intx/allocate",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/perpetuals.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/portfolios",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/portfolios.py",
+   "line": 13,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com/api/v3/brokerage/products",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/products.py",
+   "line": 20,
+   "comment": true
+  },
+  {
+   "host": "api.coinbase.com",
+   "template": false,
+   "url": "https://api.coinbase.com",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/rest_base.py",
+   "line": 57,
+   "comment": true
+  },
+  {
+   "host": "cloud.coinbase.com",
+   "template": false,
+   "url": "https://cloud.coinbase.com/access/api",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/jwt_generator.py",
+   "line": 23,
+   "comment": false
+  },
+  {
+   "host": "coinbase.com",
+   "template": false,
+   "url": null,
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "coinbase/sensor.py",
+   "line": 154,
+   "comment": false
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_getaccounts",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/accounts.py",
+   "line": 22,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_getservertime",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/common.py",
+   "line": 20,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_createconvertquote",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/convert.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_createconvertquote",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/fees.py",
+   "line": 26,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_closeposition",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/futures.py",
+   "line": 24,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_getcandles",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/market_data.py",
+   "line": 24,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_postorder",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/orders.py",
+   "line": 33,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_getpaymentmethods",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/payments.py",
+   "line": 20,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_allocateportfolio",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/perpetuals.py",
+   "line": 24,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_getportfolios",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/portfolios.py",
+   "line": 24,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/reference/retailbrokerageapi_getproducts",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/products.py",
+   "line": 31,
+   "comment": true
+  },
+  {
+   "host": "docs.cloud.coinbase.com",
+   "template": false,
+   "url": "https://docs.cloud.coinbase.com/advanced-trade-api/docs/ws-channels#heartbeats-channel",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/websocket/channels.py",
+   "line": 29,
+   "comment": true
+  },
+  {
+   "host": "www.coinbase.com",
+   "template": false,
+   "url": "https://www.coinbase.com/fcm",
+   "source": "library",
+   "package": "coinbase-advanced-py",
+   "version": "1.2.2",
+   "file": "coinbase/rest/futures.py",
+   "line": 43,
+   "comment": true
+  },
+  {
+   "host": "www.coinbase.com",
+   "template": false,
+   "url": "https://www.coinbase.com/developer-platform",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "coinbase/__init__.py",
+   "line": 64,
+   "comment": false
+  },
+  {
+   "host": "www.coinbase.com",
+   "template": false,
+   "url": "https://www.coinbase.com/developer-platform",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "coinbase/config_flow.py",
+   "line": 176,
+   "comment": false
+  },
+  {
+   "host": "www.coinbase.com",
+   "template": false,
+   "url": "https://www.coinbase.com/settings/api",
+   "source": "core",
+   "package": "homeassistant",
+   "version": "2026.12.3",
+   "file": "coinbase/sensor.py",
+   "line": 151,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,36 @@
+{
+ "domain": "base_power",
+ "scanned": "2026-12-24",
+ "stamps": {
+  "core": null,
+  "repos": {
+   "jerrit/ha-base-power": "8fbcccd7c8c4ecca51d63a038cba7acd998c1971"
+  },
+  "libraries": {}
+ },
+ "hits": [
+  {
+   "host": "clerk.basepowercompany.com",
+   "template": false,
+   "url": "https://clerk.basepowercompany.com",
+   "source": "custom",
+   "package": "jerrit/ha-base-power",
+   "version": "8fbcccd7c8c4",
+   "file": "custom_components/base_power/const.py",
+   "line": 11,
+   "comment": false
+  },
+  {
+   "host": "dashboard.baseapis.net",
+   "template": false,
+   "url": "https://dashboard.baseapis.net",
+   "source": "custom",
+   "package": "jerrit/ha-base-power",
+   "version": "8fbcccd7c8c4",
+   "file": "custom_components/base_power/const.py",
+   "line": 6,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

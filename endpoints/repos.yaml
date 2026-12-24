@@ -1,6 +1,8 @@
 # Custom integrations scanned for DNS endpoints: domain -> GitHub repositories (forks sharing a domain are all scanned).
 aarlo:
 - twrecked/hass-aarlo
+alarmdotcom:
+- pyalarmdotcom/alarmdotcom
 alexa_media:
 - alandtse/alexa_media_player
 anker_solix:
@@ -9,6 +11,8 @@ ariston:
 - fustom/ariston-remotethermo-home-assistant-v3
 audiconnect:
 - audiconnect/audi_connect_ha
+base_power:
+- jerrit/ha-base-power
 bavariandata:
 - JustChr/BavarianData
 bhyve:

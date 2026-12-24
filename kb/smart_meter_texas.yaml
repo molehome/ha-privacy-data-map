@@ -1,0 +1,70 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: smart_meter_texas
+name: Smart Meter Texas
+vendor: Smart Meter Texas (AEP Texas, CenterPoint Energy, Oncor and TNMP)
+status: draft
+last_checked: '2026-12-24'
+checked_by: Claude (AI draft), from a submission by jabone
+reviewed_by: null
+policies:
+- title: Smart Meter Texas Website Terms and Conditions (section II, Privacy)
+  url: https://www.smartmetertexas.com/
+  version: Dated 8 September 2023
+scope:
+- US
+controllers:
+- name: AEP Texas Inc.
+  country: US
+  role: owner or operator of the website
+  source: https://www.smartmetertexas.com/
+- name: CenterPoint Energy Houston Electric, LLC
+  country: US
+  role: owner or operator of the website
+  source: https://www.smartmetertexas.com/
+- name: Oncor Electric Delivery Company LLC
+  country: US
+  role: owner or operator of the website
+  source: https://www.smartmetertexas.com/
+- name: Texas-New Mexico Power Company
+  country: US
+  role: owner or operator of the website
+  source: https://www.smartmetertexas.com/
+categories:
+- energy
+stated_data:
+  statement: Contact details such as name, address and email from registration; how you use the website, your IP address
+    and cookies. The site also holds daily, monthly and 15-minute readings from your smart meter.
+  source: https://www.smartmetertexas.com/
+recipients:
+  statement: Contact details go to the utilities' own staff and support affiliates, your representatives, suppliers bound to
+    confidentiality, a merged or acquiring company, and anyone entitled by law; they aren't sold without your consent.
+    Meter data is open to your electricity retailer and to providers you approve.
+  source: https://www.smartmetertexas.com/
+regions:
+  statement: Not stated in the policy.
+  source: https://www.smartmetertexas.com/
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.smartmetertexas.com/
+retention:
+- data: Contact details
+  period: May be stored indefinitely
+  source: https://www.smartmetertexas.com/
+- data: Your answer to a provider's data sharing request
+  period: May be stored with your registration; no period given
+  source: https://www.smartmetertexas.com/
+- data: Meter readings
+  period: Not stated in the policy.
+  source: https://www.smartmetertexas.com/
+user_controls:
+- statement: Change your contact details by logging in to the website.
+  source: https://www.smartmetertexas.com/
+- statement: End a data sharing agreement with a provider at any time from your account on the portal.
+  source: https://www.smartmetertexas.com/
+- statement: Deactivate your account, which ends your agreement with the site.
+  source: https://www.smartmetertexas.com/
+notes:
+- The integration reads your current meter reading once an hour
+  (https://www.home-assistant.io/integrations/smart_meter_texas/).
+gaps:
+- The terms have no web address of their own. They open inside the site, and were read from the site's published code.

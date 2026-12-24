@@ -1,0 +1,242 @@
+# AI-drafted entry. Not reviewed. Each statement links to its source.
+domain: alarmdotcom
+name: Alarm.com (alarmdotcom, custom)
+vendor: Alarm.com
+status: draft
+last_checked: '2026-12-24'
+checked_by: Claude (AI draft), from a submission by jabone
+reviewed_by: null
+policies:
+- title: Alarm.com's Privacy Policy (United States)
+  url: https://www.alarm.com/legal/privacy
+  version: Last updated 9 July 2024
+- title: Alarm.com's California Residents Privacy Rights Notice
+  url: https://alarm.com/legal/california-privacy-policy
+  version: No date shown
+scope:
+- US
+controllers:
+- name: Alarm.com Incorporated
+  country: US
+  role: processor for customers of an Authorized Service Provider (dealer); controller for website visitors
+  source: https://www.alarm.com/legal/privacy
+categories:
+- security
+- images
+- audio
+- location
+- energy
+stated_data:
+  statement: Name, address, phone and email; system setup, IP addresses, device IDs, settings and modes; usage and alert
+    logs, electricity use, heating and cooling data; live and saved video and audio; location if you turn on location features;
+    and face measurements if you turn on facial recognition.
+  source: https://www.alarm.com/legal/privacy
+recipients:
+  statement: Your dealer; the monitoring station the dealer chose; services you opt in to; suppliers bound to confidentiality;
+    affiliates and subsidiaries; a company it merges with or that buys part of it; and where the law requires or allows.
+    Advertising cookies may count as a sale or sharing under state law.
+  source: https://www.alarm.com/legal/privacy
+regions:
+  statement: Servers, the central database, offices and data centres are in the United States.
+  source: https://www.alarm.com/legal/privacy
+transfers:
+  statement: For data from the EEA, UK and Switzerland, uses the European Commission's Standard Contractual Clauses and
+    is certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
+  source: https://www.alarm.com/legal/privacy
+training:
+  statement: Not stated for camera video or audio. Face measurements may be used to develop and improve services, and customer
+    service calls may be analysed with artificial intelligence.
+  source: https://www.alarm.com/legal/privacy
+retention:
+- data: Personal information
+  period: Not stated in the US policy.
+  source: https://www.alarm.com/legal/privacy
+- data: Personal information (California residents)
+  period: To achieve the purposes it was collected for, and in some cases longer for legal, tax, accounting or audit purposes
+  source: https://alarm.com/legal/california-privacy-policy
+- data: Video, audio, face and location data
+  period: No separate period stated.
+  source: https://www.alarm.com/legal/privacy
+user_controls:
+- statement: See, update or delete some of your data on the profile and address book pages, and stop notifications in the
+    app or website.
+  source: https://www.alarm.com/legal/privacy
+- statement: Depending on your state, ask to see, correct, delete or get a copy of your data. Customers of a dealer should
+    ask the dealer; Alarm.com may pass on requests sent to privacy@alarm.com.
+  source: https://www.alarm.com/legal/privacy
+- statement: Opt out of interest-based advertising with Global Privacy Control or in Cookie Settings. Do Not Track signals
+    are not followed.
+  source: https://www.alarm.com/legal/privacy
+by_region:
+  EU:
+    policies:
+    - title: Privacy Notice to Data Subjects in the EEA, the UK and Switzerland
+      url: https://m.alarm.com/legal/eea-policy
+      version: Date of issue 1 September 2021
+    controllers:
+    - name: Alarm.com Incorporated
+      country: US
+      role: processor for the Authorized Service Provider (dealer), which remains responsible
+      source: https://m.alarm.com/legal/eea-policy
+    stated_data:
+      statement: Name, address, phone and email; system and device settings, schedules and modes; how monitored devices
+        perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells;
+        location if you turn on location features.
+      source: https://m.alarm.com/legal/eea-policy
+    recipients:
+      statement: Your dealer; the monitoring station the dealer chose; suppliers and partners working for Alarm.com, limited
+        to what they need; others you opt in to; a company it merges with or that buys part of it; and where the law requires
+        or allows.
+      source: https://m.alarm.com/legal/eea-policy
+    regions:
+      statement: Servers and offices are in the United States, where data is sent, stored or processed.
+      source: https://m.alarm.com/legal/eea-policy
+    transfers:
+      statement: Data moves to the United States under legal mechanisms that include the European Commission's Standard
+        Contractual Clauses.
+      source: https://m.alarm.com/legal/eea-policy
+    retention:
+    - data: Personal information
+      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement
+      source: https://m.alarm.com/legal/eea-policy
+    - data: Video and audio recordings
+      period: No separate period stated.
+      source: https://m.alarm.com/legal/eea-policy
+    user_controls:
+    - statement: See, update or delete some of your data on the profile and address book pages of the website.
+      source: https://m.alarm.com/legal/eea-policy
+    - statement: Ask your dealer to delete your data, limit or stop its use, or give you a machine-readable copy.
+      source: https://m.alarm.com/legal/eea-policy
+    - statement: Withdraw consent at any time, and complain to your data protection authority.
+      source: https://m.alarm.com/legal/eea-policy
+  GB:
+    policies:
+    - title: Privacy Notice to Data Subjects in the EEA, the UK and Switzerland
+      url: https://m.alarm.com/legal/eea-policy
+      version: Date of issue 1 September 2021
+    controllers:
+    - name: Alarm.com Incorporated
+      country: US
+      role: processor for the Authorized Service Provider (dealer), which remains responsible
+      source: https://m.alarm.com/legal/eea-policy
+    stated_data:
+      statement: Name, address, phone and email; system and device settings, schedules and modes; how monitored devices
+        perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells;
+        location if you turn on location features.
+      source: https://m.alarm.com/legal/eea-policy
+    recipients:
+      statement: Your dealer; the monitoring station the dealer chose; suppliers and partners working for Alarm.com, limited
+        to what they need; others you opt in to; a company it merges with or that buys part of it; and where the law requires
+        or allows.
+      source: https://m.alarm.com/legal/eea-policy
+    regions:
+      statement: Servers and offices are in the United States, where data is sent, stored or processed.
+      source: https://m.alarm.com/legal/eea-policy
+    transfers:
+      statement: Data moves to the United States under legal mechanisms that include the European Commission's Standard
+        Contractual Clauses.
+      source: https://m.alarm.com/legal/eea-policy
+    retention:
+    - data: Personal information
+      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement
+      source: https://m.alarm.com/legal/eea-policy
+    - data: Video and audio recordings
+      period: No separate period stated.
+      source: https://m.alarm.com/legal/eea-policy
+    user_controls:
+    - statement: See, update or delete some of your data on the profile and address book pages of the website.
+      source: https://m.alarm.com/legal/eea-policy
+    - statement: Ask your dealer to delete your data, limit or stop its use, or give you a machine-readable copy.
+      source: https://m.alarm.com/legal/eea-policy
+    - statement: Withdraw consent at any time, and complain to your data protection authority.
+      source: https://m.alarm.com/legal/eea-policy
+  CA:
+    policies:
+    - title: Alarm.com's Privacy Policy (Canada - English)
+      url: https://alarm.com/legal/privacy?culture=en-ca
+      version: Last updated 8 March 2024
+    controllers:
+    - name: Alarm.com Incorporated
+      country: US
+      role: processes personal information on behalf of the Authorized Service Provider (dealer), which remains responsible
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    stated_data:
+      statement: Name, address, phone, email and payment information; system and device settings, schedules and modes; how
+        monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from
+        cameras and doorbells; location if you turn on location features.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    recipients:
+      statement: Your dealer; the monitoring station the dealer chose; suppliers for hosting, cloud services, call centres,
+        marketing and more, limited to set purposes; affiliates; others you opt in to; a company it merges with or that
+        buys part of it; and where the law requires or allows.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    regions:
+      statement: Servers are in the United States, where data is sent, stored or processed. It may be subject to the laws
+        of other countries and disclosed to their authorities.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    transfers:
+      statement: A written contract covers how anyone receiving the data outside Canada processes and secures it.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    retention:
+    - data: Personal information
+      period: Generally while you have an account, plus any period the law requires. Anonymised data may be kept indefinitely
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    - data: Video and audio recordings
+      period: No separate period stated.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    user_controls:
+    - statement: See, update or delete data on the profile and address book pages of the website.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+    - statement: Ask for a copy, a correction, deletion or a portable copy, or withdraw consent, at privacy@alarm.com. Dealers
+        keep their own records, so contact them too.
+      source: https://alarm.com/legal/privacy?culture=en-ca
+  AU:
+    policies:
+    - title: Alarm.com's Privacy Policy (Australia)
+      url: https://alarm.com/legal/privacy?culture=en-au
+      version: Last updated 24 February 2021
+    controllers:
+    - name: Alarm.com Incorporated
+      country: US
+      role: Not stated
+      source: https://alarm.com/legal/privacy?culture=en-au
+    stated_data:
+      statement: Name, address, phone, email and payment information; system and device settings, schedules and modes; how
+        monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from
+        cameras and doorbells; location if you turn on location features.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    recipients:
+      statement: Your dealer; the monitoring station the dealer chose; companies working for Alarm.com, limited to what
+        they need; others you opt in to; a company it merges with or that buys part of it; for other business purposes;
+        and where the law requires or allows.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    regions:
+      statement: Servers and the central database are in the United States. Cloud services may also store data in other
+        countries, which aren't named.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    transfers:
+      statement: Data may go to related companies in the United States. Alarm.com says it takes reasonable steps to make
+        sure overseas recipients don't breach its privacy obligations.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    retention:
+    - data: Personal information
+      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement
+      source: https://alarm.com/legal/privacy?culture=en-au
+    - data: Video and audio recordings
+      period: No separate period stated.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    user_controls:
+    - statement: See, update or delete your data on the profile and address book pages of the website.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    - statement: Ask for access or a correction at privacy@alarm.com. Access may carry a reasonable cost.
+      source: https://alarm.com/legal/privacy?culture=en-au
+    - statement: Opt out of direct marketing messages.
+      source: https://alarm.com/legal/privacy?culture=en-au
+notes:
+- custom integration
+- uses an unofficial API
+- Your alarm dealer (Authorized Service Provider) has its own privacy policy, which also applies.
+gaps:
+- The Data Privacy Framework notice and the Cookie Policy have not been read.
+- Only the English-language versions for these regions were read.
+- TELUS SmartHome Security customers can sign in with a TELUS account; the TELUS privacy policy isn't covered here.

@@ -1,0 +1,25 @@
+{
+ "domain": "smart_meter_texas",
+ "scanned": "2026-12-24",
+ "stamps": {
+  "core": "2026.12.3",
+  "repos": {},
+  "libraries": {
+   "smart-meter-texas": "0.6.0"
+  }
+ },
+ "hits": [
+  {
+   "host": "www.smartmetertexas.com",
+   "template": false,
+   "url": null,
+   "source": "library",
+   "package": "smart-meter-texas",
+   "version": "0.6.0",
+   "file": "smart_meter_texas/const.py",
+   "line": 3,
+   "comment": false
+  }
+ ],
+ "errors": []
+}

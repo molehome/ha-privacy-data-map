@@ -291,3 +291,5 @@ eufy_security:
   _note: >-
     Home Assistant talks only to the local eufy-security-ws add-on; the add-on, not
     this integration, reaches Eufy's cloud. Its hosts need a scan of that add-on.
+# Alarm.com: TELUS customers can sign in through TELUS. The rest are example addresses in the phonenumbers library and a standards page.
+alarmdotcom: {auth-gateway.telus.com: optional, smarthome-security.telus.com: optional, www.telus.com: optional, 263.net: drop, chile.com: drop, jay.net: drop, lleida.net: drop, maxtel.dk: drop, spec.openapis.org: drop}
