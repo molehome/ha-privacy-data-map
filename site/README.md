@@ -54,9 +54,8 @@ A confirmed review is stored with status `held`, and doesn't count, when `held_r
 | `disputes` | The reviewer (or, by email, their network) already has 5 disputes counted in the last 24 h. Applies to GitHub reviews too |
 
 `held-reviews.yml` opens a GitHub issue ("Reviews waiting for you", label `held-reviews`) when any exist and closes it
-when none are left. It is scheduled four times a day, but GitHub often
-starts scheduled runs hours late (the 07:23 UTC run started between 14:55 and 16:57 on 21-24 December 2026) and may skip
-some. To check at once, use **Run workflow** on the Actions page.
+when none are left. It is scheduled once a day at 07:23 UTC, but GitHub often
+starts it hours late (between 14:55 and 16:57 on 21-24 December 2026). To check at once, use **Run workflow** on the Actions page.
 
 The maintainer releases or rejects them on the PDM Management page of his private dashboard. By hand, to see them:
 
