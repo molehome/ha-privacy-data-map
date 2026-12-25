@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-25 | A comment on a review that agrees with everything is analysed and put to the maintainer too: Accept or Dismiss comment. The review counts meanwhile, and the entry isn't Disputed | Someone can tick "matches" and describe a problem in the comment. Nobody would have seen it |
 | 2026-12-25 | **Every disputed review gets a written analysis, and the maintainer settles it: Accept, Release or Reject** ([DISPUTES.md](DISPUTES.md)). Accept publishes corrected wording and the review counts for the new version, its disputed answers kept as `fixed`. Disputes that weren't held are settled the same way | Until now nothing dealt with a dispute: the entry stayed Disputed until somebody happened to edit it, and correcting it cost the reviewer their review |
 | 2026-12-25 | Nothing is corrected without the maintainer's Accept. The analysis starts from the policy and the reviewer's words, and must argue against itself | Maintainer: "You are assuming that your review is correct and the user is wrong". Claude wrote the entries, so it can't be the judge of them |
 | 2026-12-25 | The review form asks for the policy's own words under a disputed statement, optional | Maintainer's idea. It shows what the reviewer read. Not required, because some disputes are about something missing |

@@ -144,7 +144,8 @@ def check(analysis: dict) -> None:
     # A GitHub review disputes the entry as a whole; its comment says where.
     if skipped := (disputed & ids) - done:
         raise Refused(f"No view on: {', '.join(sorted(skipped))}")
-    if not analysis["statements"] or not analysis["summary"].strip():
+    # A comment on a review that agrees may need no change at all.
+    if (disputed and not analysis["statements"]) or not analysis["summary"].strip():
         raise Refused("Nothing was analysed")
     for s in analysis["statements"]:
         check_statement(s, view, analysis["review_hash"] != view["hash"])

@@ -199,6 +199,13 @@ def test_an_analysis_has_to_make_its_case() -> None:
             disputes.check(analysis(**bad))
 
 
+def test_a_comment_can_need_no_change() -> None:
+    nothing = {**analysis(), "statements": []}
+    with pytest.raises(disputes.Refused):
+        disputes.check({**nothing, "answers": {"github": "no"}})
+    disputes.check({**nothing, "answers": {"recipients": "yes"}})
+
+
 def test_a_pasted_quote_is_found_despite_copying() -> None:
     page = "We don\u2019t sell data.\n  Resellers may be\nable to view it — sometimes."
     assert disputes.find(page, "we don't sell data... able to view it - sometimes")
