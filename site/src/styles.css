@@ -175,6 +175,10 @@ textarea { min-height: 13rem; max-height: 44rem; line-height: 1.5; resize: verti
 .opts label { display: flex; gap: 0.6rem; align-items: center; cursor: pointer; padding: 0.45rem 0.6rem; border-radius: 6px; border: 1.5px solid var(--rule); background: var(--surface); }
 .opts label:has(input:checked) { border-color: var(--sky); background: var(--sky-wash); }
 .opts input { width: 1.15rem; height: 1.15rem; accent-color: var(--sky); margin: 0; }
+.quote { display: block; margin-top: 0.9rem; font-weight: 600; }
+.quote[hidden] { display: none; }
+.quote span { display: block; margin-bottom: 0.35rem; }
+.quote textarea { min-height: 6rem; }
 .check.missing .opts label { border-color: var(--red); }
 .field { display: grid; gap: 0.35rem; max-width: 26rem; font-weight: 700; margin: 1rem 0; }
 .cf-turnstile { margin: 1rem 0; min-height: 65px; }

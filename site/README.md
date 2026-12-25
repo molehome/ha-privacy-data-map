@@ -41,6 +41,9 @@ Any answer except `yes` disputes the entry. A statement that only says "Not stat
 `yes` (the page doesn't say) and `no` (it does), without "I can't find it". Write a silent finding as exactly "Not stated."
 or "Not stated in the policy." so the form recognises it.
 
+An answer that disputes a statement opens a box asking for the source's own words (optional, up to `MAX_QUOTE` characters), kept in
+`reviews.quotes`. `fixed` in `reviews.answers` means disputed, then corrected: it counts like `yes`, and the form can't send it.
+
 ## Held reviews
 
 A confirmed review is stored with status `held`, and doesn't count, when `held_reason` is:
@@ -57,14 +60,15 @@ A confirmed review is stored with status `held`, and doesn't count, when `held_r
 when none are left. It is scheduled once a day at 07:23 UTC, but GitHub often
 starts it hours late (between 14:55 and 16:57 on 21-24 December 2026). To check at once, use **Run workflow** on the Actions page.
 
-The maintainer releases or rejects them on the PDM Management page of his private dashboard. By hand, to see them:
+The maintainer accepts, releases or rejects them on the PDM Management page of his private dashboard, together with every review
+that disputes something: see [docs/DISPUTES.md](../docs/DISPUTES.md). By hand, to see them:
 
 ```sh
 npx wrangler d1 execute privacydatamap-reviews-eu --remote --command \
   "SELECT id, domain, held_reason, answers, comment, datetime(created_at/1000,'unixepoch') FROM reviews WHERE status='held'"
 ```
 
-Release one with `UPDATE reviews SET status='confirmed', held_reason=NULL WHERE id='…'`, or delete it.
+Release one (a dispute then shows on the entry) with `UPDATE reviews SET status='confirmed', held_reason=NULL WHERE id='…'`, or delete it.
 For a held GitHub review, close its issue as "not planned" instead of deleting the row: a deleted row comes back if the
 author edits the open issue.
 

@@ -69,6 +69,17 @@
       a.addEventListener("auxclick", mark);
     });
 
+    // A dispute asks for the policy's own words. What was typed is kept if the answer changes back.
+    form.querySelectorAll("[data-statement]").forEach((fs) => {
+      const box = fs.querySelector(".quote");
+      fs.addEventListener("change", (event) => {
+        if (event.target.type !== "radio") return;
+        const ask = box.getAttribute(`data-ask-${event.target.value}`);
+        box.hidden = !ask;
+        if (ask) box.querySelector("span").textContent = ask;
+      });
+    });
+
     // Say how much room is left, but only once it is getting short.
     const left = form.querySelector("[data-left]");
     form.comment.addEventListener("input", () => {
@@ -79,10 +90,14 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const answers = {};
+      const quotes = {};
       let firstMissing = null;
       form.querySelectorAll("[data-statement]").forEach((fs) => {
         const picked = fs.querySelector("input:checked");
         fs.classList.toggle("missing", !picked);
+        const box = fs.querySelector(".quote");
+        const text = box.hidden ? "" : box.querySelector("textarea").value.trim();
+        if (text) quotes[fs.dataset.statement] = text;
         if (picked) answers[fs.dataset.statement] = picked.value;
         else if (!firstMissing) firstMissing = fs;
       });
@@ -112,6 +127,7 @@
             domain: form.dataset.domain,
             hash: form.dataset.hash,
             answers,
+            quotes,
             comment: form.comment.value.trim(),
             email,
             turnstile: token.value,

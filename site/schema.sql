@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS reviews (
   entry_hash    TEXT NOT NULL,              -- version of the entry that was checked
   source        TEXT NOT NULL CHECK (source IN ('email', 'github')),
   reviewer_hash TEXT NOT NULL,              -- HMAC of the normalised email, or of the GitHub user id
-  answers       TEXT NOT NULL,              -- JSON: statement id -> yes | no | missing
+  answers       TEXT NOT NULL,              -- JSON: statement id -> yes | no | missing | fixed (disputed, then corrected)
   comment       TEXT NOT NULL DEFAULT '',
   ip_hash       TEXT,                       -- HMAC of the connection (IPv4 address, IPv6 /64), cleared after 30 days
   status        TEXT NOT NULL CHECK (status IN ('pending', 'confirmed', 'held')),
@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS reviews (
   confirmed_at  INTEGER,
   ref           TEXT,                       -- github:#<issue> for GitHub reviews
   net_hash      TEXT,                       -- HMAC of the network block (IPv4 /24, IPv6 /48), cleared after 90 days
-  held_reason   TEXT                        -- network | burst | quick | no_sources | disputes, when held
+  held_reason   TEXT,                       -- network | burst | quick | no_sources | disputes, when held
+  quotes        TEXT NOT NULL DEFAULT ''    -- JSON: disputed statement id -> what the reviewer pasted from the source
 );
 CREATE INDEX IF NOT EXISTS reviews_token ON reviews (token_hash);
 CREATE INDEX IF NOT EXISTS reviews_entry ON reviews (domain, entry_hash, status);
@@ -26,6 +27,18 @@ CREATE INDEX IF NOT EXISTS reviews_time ON reviews (created_at);
 CREATE INDEX IF NOT EXISTS reviews_net_time ON reviews (net_hash, created_at);
 -- One review per person per entry version, even if two arrive at the same moment.
 CREATE UNIQUE INDEX IF NOT EXISTS reviews_once ON reviews (domain, entry_hash, reviewer_hash) WHERE status IN ('confirmed', 'held');
+
+-- What we make of a disputed review, for the maintainer to decide on. See docs/DISPUTES.md. Deleted with the review, or once it is settled.
+CREATE TABLE IF NOT EXISTS dispute_analysis (
+  review_id   TEXT PRIMARY KEY,
+  review_at   INTEGER NOT NULL,             -- the review's confirmed_at when it was read: a later edit makes this stale
+  entry_hash  TEXT NOT NULL,                -- version of the entry it was compared with
+  analysis    TEXT NOT NULL,                -- JSON, checked by scripts/disputes.py
+  written_at  INTEGER NOT NULL,
+  wording     TEXT,                         -- JSON: the wording the maintainer accepted, statement id -> fields
+  accepted_at INTEGER,                      -- when they accepted it; published by the next daily run
+  problem     TEXT                          -- why accepted wording couldn't be published
+);
 
 -- GitHub reviews that were withdrawn, so that editing the closed issue doesn't bring one back. Deleted after a year.
 CREATE TABLE IF NOT EXISTS withdrawn (

@@ -29,7 +29,7 @@ body:
     id: details
     attributes:
       label: Details
-      description: For any statement that doesn't match, say which one and what the source actually says.
+      description: For any statement that doesn't match, say which one, and paste the text from the source that shows it. If something is missing, say where you looked.
   - type: checkboxes
     id: confirm
     attributes:

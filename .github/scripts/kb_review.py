@@ -37,7 +37,7 @@ def parse(body: str) -> dict:
     return {
         "domain": domain,
         "all_match": result.startswith("Every statement matches"),
-        "details": "" if details == "_No response_" else details[:2000],
+        "details": "" if details == "_No response_" else details[:5000],
         "checked_all": any(t.startswith("I opened every source link") for t in ticked),
         "not_author": any(t.startswith("I didn't write this entry") for t in ticked),
     }

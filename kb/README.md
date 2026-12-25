@@ -38,7 +38,8 @@ Anyone can review an entry at [privacydatamap.org](https://privacydatamap.org), 
 [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) (worth double).
 Medals are earned from reviews of the entry's current wording: Bronze 1 point, Silver 2-4, Gold 5+ (from at least three networks, or with a GitHub review); Disputed if
 anyone finds a statement the source doesn't support. Editing what an entry says or its sources resets its medal (a new `last_checked`, `checked_by`, `reviewed_by` or `status` doesn't), so fix disputed
-statements promptly.
+statements promptly. A review that led to a correction the maintainer accepted counts for the new wording: see
+[docs/DISPUTES.md](../docs/DISPUTES.md).
 
 `kb/medals.json` is a snapshot of each entry's medal level, refreshed every two weeks, and only when an entry's medal changes, and bundled with the entries.
 To refresh it by hand: `python scripts/update_medals.py && python scripts/build_kb.py`. It stops if the site sends anything but known medal levels.

@@ -78,6 +78,7 @@ and queue; this page has what you need first.
 - **Only `live_medals.py`, `dns_source.py` and `sharing.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
 - **Changing what a `kb/<domain>.yaml` entry says resets its medal.** A new check date, or files in `kb/endpoints/`, don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
+- **Never settle a dispute, or change wording the maintainer accepted.** Claude analyses, he decides. See [DISPUTES.md](DISPUTES.md).
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
 - `main` deploys the website by itself. A website change needs no release.
 
@@ -106,5 +107,6 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | Sharing: what is sent and why it is safe | [SHARING.md](SHARING.md), `sharing.py`, `site/worker/share.js` |
 | Which integration was it | `endpoints.py`, `code_search.py` |
 | The panel | `www/privacy-data-map-panel.js` |
+| Disputed reviews, and the daily run that publishes corrections | [DISPUTES.md](DISPUTES.md), `scripts/disputes.py` |
 | Why something is the way it is | [DECISIONS.md](DECISIONS.md) |
 | The website, including the [privacy policy guide](https://privacydatamap.org/policy-guide/) | [site/README.md](../site/README.md) |

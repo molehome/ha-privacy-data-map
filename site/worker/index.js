@@ -14,8 +14,9 @@ const MAX_PER_ADDRESS_PER_DAY = 3; // unclicked confirmation links to one addres
 const MAX_EMAILS_PER_DAY = 150; // site-wide, below Cloudflare's 200/day allowance
 const MIN_REVIEW_MS = 60 * 1000;
 const GOLD_MIN_NETWORKS = 3;
-const MAX_BODY = 32 * 1024;
+const MAX_BODY = 64 * 1024;
 const MAX_COMMENT = 5000; // Also in site/build.py.
+const MAX_QUOTE = 2000; // Also in site/build.py.
 const MAX_PER_IP_PER_HOUR = 10;
 const MAX_EMAILS_PER_NET_PER_DAY = 20; // so one network can't use up the site-wide allowance
 const MAX_DISPUTES_PER_DAY = 5; // per reviewer or network; the rest are held for a person
@@ -29,6 +30,8 @@ const LIVE_MEDALS_TTL_S = 3600;
 const PUBLIC_LIST_TTL_S = 60;
 export const DOMAIN_RE = /^[a-z0-9_]{1,64}$/;
 const ANSWERS = new Set(["yes", "no", "missing"]);
+// "fixed": the reviewer disputed the statement, and the entry was corrected because of it. Nobody can send it.
+const AGREES = new Set(["yes", "fixed"]);
 
 const API_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -243,6 +246,13 @@ async function submitReview(request, env, ctx) {
   if (keys.length !== entry.statements.length || !entry.statements.every((id) => ANSWERS.has(answers[id])))
     return json(400, { error: "Answer every statement before sending." });
   const comment = typeof body.comment === "string" ? body.comment.slice(0, MAX_COMMENT) : "";
+  // The policy's own words, pasted under a disputed statement. Optional.
+  const pasted = body.quotes && typeof body.quotes === "object" ? body.quotes : {};
+  const quotes = {};
+  for (const id of keys) {
+    const text = answers[id] !== "yes" && own(pasted, id);
+    if (typeof text === "string" && text.trim()) quotes[id] = text.trim().slice(0, MAX_QUOTE);
+  }
   // Effort signals, reported by the page. They only decide whether a review is held for a person to look at.
   const elapsed = Number(body.elapsed_ms);
   const opened = Number(body.opened);
@@ -301,14 +311,15 @@ async function submitReview(request, env, ctx) {
   // The limits again, inside the insert: requests sent at the same moment all pass the
   // checks above, but the database runs one statement at a time.
   const saved = await env.DB.prepare(
-    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, ip_hash, net_hash, held_reason, status, token_hash, created_at)
-     SELECT ?1, ?2, ?3, 'email', ?4, ?5, ?6, ?7, ?8, ?9, 'pending', ?10, ?11
+    `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, ip_hash, net_hash, held_reason, status, token_hash, created_at, quotes)
+     SELECT ?1, ?2, ?3, 'email', ?4, ?5, ?6, ?7, ?8, ?9, 'pending', ?10, ?11, ?18
      WHERE (SELECT COUNT(*) FROM reviews WHERE source = 'email' AND created_at > ?12) < ?14
        AND (SELECT COUNT(*) FROM reviews WHERE reviewer_hash = ?4 AND status = 'pending' AND created_at > ?12) < ?15
        AND (SELECT COUNT(*) FROM reviews WHERE ip_hash = ?7 AND created_at > ?13) < ?16
        AND (SELECT COUNT(*) FROM reviews WHERE net_hash = ?8 AND source = 'email' AND created_at > ?12) < ?17`,
   ).bind(id, body.domain, entry.hash, reviewer, JSON.stringify(answers), comment, ipHash, netHash, heldReason, await sha256(token), now,
-    day, now - 60 * 60 * 1000, MAX_EMAILS_PER_DAY, MAX_PER_ADDRESS_PER_DAY, MAX_PER_IP_PER_HOUR, MAX_EMAILS_PER_NET_PER_DAY).run();
+    day, now - 60 * 60 * 1000, MAX_EMAILS_PER_DAY, MAX_PER_ADDRESS_PER_DAY, MAX_PER_IP_PER_HOUR, MAX_EMAILS_PER_NET_PER_DAY,
+    Object.keys(quotes).length ? JSON.stringify(quotes) : "").run();
   if (!saved.meta.changes) return json(429, { error: "Too many reviews at once. Please try again later." });
 
   const link = `${url.origin}/review/confirm?t=${token}`;
@@ -531,7 +542,7 @@ async function githubReview(request, env) {
        WHERE true ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
          reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, status = excluded.status,
          held_reason = excluded.held_reason, confirmed_at = excluded.confirmed_at`,
-    ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, 2000), now, ref,
+    ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, MAX_COMMENT), now, ref,
       body.all_match ? 0 : 1, now - DAY_MS, MAX_DISPUTES_PER_DAY).run();
   } catch (err) {
     if (!isUniqueError(err)) throw err;
@@ -569,7 +580,7 @@ async function medalsData(env) {
     const o = out[r.domain];
     if (!e || !o || r.entry_hash !== e.hash) continue;
     const answers = JSON.parse(r.answers);
-    if (Object.values(answers).some((v) => v !== "yes")) {
+    if (Object.values(answers).some((v) => !AGREES.has(v))) {
       o.disputed = true;
       continue;
     }
@@ -615,7 +626,7 @@ async function heldReviews(request, env) {
     return json(401, { error: "Not allowed." });
   }
   const { results } = await env.DB.prepare(
-    "SELECT domain, COALESCE(held_reason, 'burst') AS reason, COUNT(*) AS n, MIN(confirmed_at) AS oldest FROM reviews WHERE status = 'held' GROUP BY domain, reason ORDER BY domain",
+    "SELECT domain, COALESCE(held_reason, 'burst') AS reason, COUNT(*) AS n, MIN(confirmed_at) AS oldest FROM reviews WHERE status = 'held' AND id NOT IN (SELECT review_id FROM dispute_analysis WHERE accepted_at IS NOT NULL) GROUP BY domain, reason ORDER BY domain",
   ).all();
   return json(200, { held: results });
 }
@@ -846,6 +857,7 @@ async function cleanup(env) {
     env.DB.prepare("DELETE FROM request_log WHERE created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
     env.DB.prepare("UPDATE policy_submissions SET net_hash = NULL WHERE net_hash IS NOT NULL AND created_at < ?").bind(now - REQUEST_LOG_TTL_MS),
     env.DB.prepare("DELETE FROM policy_submissions WHERE created_at < ?").bind(now - POLICY_TTL_MS),
+    env.DB.prepare("DELETE FROM dispute_analysis WHERE review_id NOT IN (SELECT id FROM reviews)"),
     ...cleanupStatements(env, now),
   ]);
 }

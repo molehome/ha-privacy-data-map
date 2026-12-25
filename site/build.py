@@ -690,6 +690,23 @@ def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
 
 # The Worker holds the same limit (site/worker/index.js); a test compares them.
 MAX_COMMENT = 5000
+MAX_QUOTE = 2000
+
+
+def quote_box(s: dict) -> str:
+    """Asks for the policy's own words when an answer disputes the statement.
+
+    Hidden until such an answer is picked (app.js). Optional: some disputes are about
+    something that isn't there, so there is nothing to paste.
+    """
+    asks = {"no": "Paste the text that shows this"}
+    if s.get("silent"):
+        asks["no"] = "Paste the text where the page says so"
+    else:
+        asks["missing"] = "Where did you look? (optional)"
+    data = " ".join(f'data-ask-{k}="{e(v)}"' for k, v in asks.items())
+    return f"""<label class="quote" {data} hidden><span></span>
+    <textarea data-quote rows="4" maxlength="{MAX_QUOTE}"></textarea></label>"""
 
 
 def review_options(s: dict) -> str:
@@ -737,6 +754,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
   <legend><span class="what">{e(s["label"])}</span>{e(s["text"])}</legend>
   <a class="src" href="{e(s["source"])}" target="_blank" rel="noopener noreferrer">Open the source on {e(host(s["source"]))}</a>
   {review_options(s)}
+  {quote_box(s)}
 </fieldset>""")
     body = f"""
 <article class="wrap review">
@@ -751,7 +769,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
     {"".join(items) if items else "<p>This entry has no statements to check yet.</p>"}
     <fieldset class="check">
       <legend><span class="what">Anything else</span>Optional: what's wrong or missing?</legend>
-      <p class="fine" id="comment-help">Write as much as you need. If something is wrong, tell us what the source says and where to find it.</p>
+      <p class="fine" id="comment-help">Write as much as you need. Paste the source's own words where you can: it helps us check our reading against yours.</p>
       <textarea name="comment" rows="8" maxlength="{MAX_COMMENT}" aria-label="Comment" aria-describedby="comment-help comment-left"></textarea>
       <p class="fine" id="comment-left" aria-live="polite" data-left></p>
     </fieldset>
@@ -956,6 +974,7 @@ Home Assistant. <strong>It happens only if you choose it.</strong></p>
   <li>Only one review of an entry counts from each household or office network. Others wait for a person to look at them.</li>
   <li>Reviews sent within a minute, or without opening any source, also wait for a person.</li>
   <li>Bursts of reviews from one connection are held too.</li>
+  <li>If you say something is wrong, we compare it with the company's policy and a person decides. If you're right, the entry is corrected and your review counts for the new wording. It helps to paste the text you read.</li>
   <li>Up to five disputes a day count from one reviewer or network. Any more wait for a person.</li>
   <li>To stop the form being used to spam people, one address can have at most three unclicked confirmation links in a day,
   and one network can send at most 20 reviews by email in a day.</li>

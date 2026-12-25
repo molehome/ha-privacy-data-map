@@ -119,3 +119,14 @@ def test_a_recheck_that_finds_nothing_keeps_reviews() -> None:
 def test_a_changed_fact_needs_new_reviews(changes) -> None:
     """Nobody has checked what it says now."""
     assert hashes(**changes)[0] != hashes()[0]
+
+
+def test_a_dispute_asks_for_the_text() -> None:
+    """Our reading may be the wrong one, so the reviewer can show us the words."""
+    silent = build.quote_box({"id": "regions", "silent": True})
+    assert "data-ask-no=" in silent
+    assert "data-ask-missing=" not in silent
+    assert "data-ask-missing=" in build.quote_box({"id": "regions"})
+    assert "data-ask-yes=" not in silent
+    worker = (Path(__file__).parents[1] / "site/worker/index.js").read_text()
+    assert f"const MAX_QUOTE = {build.MAX_QUOTE};" in worker

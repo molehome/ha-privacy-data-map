@@ -16,6 +16,7 @@ Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b22 is meant to be 
 | Entries sent in | The GitHub form opens a `knowledge-base` issue. The fortnightly sweep checks every statement, rewrites, credits the sender, replies and closes it ([rules](../kb/README.md#entries-sent-through-github-issues)). First five, from jabone, published 2026-12-24 |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
+| Disputed reviews | A daily scheduled task analyses each one for the maintainer and publishes the corrections he accepts ([how](DISPUTES.md)), since 2026-12-25 |
 | DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them). CodeQL scans everything except `tests/` and `site/test/` |
 
@@ -49,7 +50,7 @@ the next beta or 0.2.0. So there is no 0.1.1.
 | Certificate alerts | On for both domains: Cloudflare emails the maintainer when a certificate is issued |
 | TLS | Full (strict), min TLS 1.2, HSTS 1 year with subdomains (not preloaded) |
 | Worker | `privacydatamap`, custom domain only (no workers.dev, no previews). Secrets: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY` (Ed25519 `secret_key`, sign only, generated inside Cloudflare, never exported). Invocation logs off |
-| Database | D1 `privacydatamap-reviews-eu`, restricted to the EU (jurisdiction `eu`, set at creation, can't be added later; since 2026-12-23). It replaced `privacydatamap-reviews`, deleted the same day; Cloudflare can restore that one until 2026-12-30. Tables `reviews`, `withdrawn`, `requests`, `request_log`, `policy_submissions`, and for sharing `share_totals`, `share_seen`, `share_answers`, `share_names`, `share_rate`. Apply `site/schema.sql` changes before pushing the Worker code that needs them |
+| Database | D1 `privacydatamap-reviews-eu`, restricted to the EU (jurisdiction `eu`, set at creation, can't be added later; since 2026-12-23). It replaced `privacydatamap-reviews`, deleted the same day; Cloudflare can restore that one until 2026-12-30. Tables `reviews`, `dispute_analysis`, `withdrawn`, `requests`, `request_log`, `policy_submissions`, and for sharing `share_totals`, `share_seen`, `share_answers`, `share_names`, `share_rate`. Apply `site/schema.sql` changes before pushing the Worker code that needs them |
 | Analytics | Cloudflare Web Analytics, no cookies, script tag added by `site/build.py` (since 2026-12-21). Automatic insertion stays off |
 | Bot check | Turnstile widget for `privacydatamap.org` (public site key in `site/build.py`) |
 | Email out | Cloudflare Email Service from `review@privacydatamap.org` (DKIM, return path `cf-bounce`). New domain: Outlook.com sent the first message to Junk. Quota 200 a day (checked 2026-12-20 via `GET /accounts/{id}/email/sending/limits`); it rises automatically with reputation, or on request. Workers Paid includes 3,000 a month, then $0.35 per 1,000. Reputation healthy; suspension risk at 2% complaints, 70% bounces or 40% spam rejections (after 100 sends) sustained for 168 h. If the quota rises, raise `MAX_EMAILS_PER_DAY` to about 75% of it |
@@ -62,7 +63,7 @@ the next beta or 0.2.0. So there is no 0.1.1.
 - One branch: `main`.
 - The integration makes no network calls unless the user turns on live medal updates, adds their own DNS server or turns on sharing, all off by default; bundled medals ship as a snapshot.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
-- Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement. Email 1 point, GitHub 2.
+- Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement, until the maintainer settles it. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.
 - Gold also needs breadth: reviews from at least 3 different networks, or one GitHub review. Otherwise 5+ points shows Silver.
 - Network block fingerprint (IPv4 /24, IPv6 /48) is kept 90 days; only the keyed hash, never the address. One counted review per network per entry version.

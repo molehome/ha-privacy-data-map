@@ -88,7 +88,7 @@ const medal = async (domain) => { cached.clear(); return (await call("/api/medal
 const rows = (where) => db.prepare(`SELECT COUNT(*) AS n FROM reviews WHERE ${where}`).get().n;
 
 test("a body over the limit is refused without being read to its end", async () => {
-  for (const [path, limit] of [["/api/reviews", 32768], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
+  for (const [path, limit] of [["/api/reviews", 65536], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
     let pulled = 0;
     const body = new ReadableStream({ pull(c) { pulled += 1024; c.enqueue(new Uint8Array(1024).fill(97)); if (pulled > 5e6) c.close(); } });
     const res = await worker.fetch(new Request(SITE + path, { method: "POST", body, duplex: "half", headers: { origin: SITE, "content-type": "application/json" } }), env, { waitUntil() {} });
@@ -105,6 +105,27 @@ test("an email review counts once confirmed, and stores no address", async () =>
   assert.ok(!JSON.stringify(db.prepare("SELECT * FROM reviews").all()).includes("example.com"));
   await confirm(sent[0]);
   assert.equal(rows("status = 'confirmed'"), 1, "a link works once");
+});
+
+test("text pasted under a disputed statement is kept, and only there", async () => {
+  await call("/api/reviews", { domain: "entry0", hash: "h0", answers: { stated_data: "yes", regions: "no" }, email: "q@example.com", turnstile: "t", elapsed_ms: 90000, opened: 1,
+    quotes: { regions: "  Stored in Ohio.  ", stated_data: "agrees, so not kept", nonsense: "x" } }, { "cf-connecting-ip": "198.51.100.9" });
+  assert.deepEqual(JSON.parse(db.prepare("SELECT quotes FROM reviews").get().quotes), { regions: "Stored in Ohio." });
+  await review("r@example.com", "203.0.113.9");
+  assert.equal(rows("quotes = ''"), 1, "nothing pasted");
+  assert.equal((await review("s@example.com", "203.0.113.8", "entry1", "fixed")).status, 400, "nobody can send 'fixed'");
+});
+
+test("a review whose dispute was fixed counts, and its notes go with it", async () => {
+  await review("a@example.com", "198.51.100.1", "entry0", "no");
+  await confirm(sent[0]);
+  assert.equal(await medal("entry0"), "disputed");
+  db.exec("UPDATE reviews SET answers = replace(answers, '\"no\"', '\"fixed\"')");
+  assert.equal(await medal("entry0"), "bronze");
+  db.exec("INSERT INTO dispute_analysis (review_id, review_at, entry_hash, analysis, written_at) VALUES ('gone', 1, 'h0', '{}', 1)");
+  await worker.scheduled({ scheduledTime: Date.now() }, env, { waitUntil: (p) => waiting.push(p) });
+  await Promise.all(waiting);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM dispute_analysis").get().n, 0);
 });
 
 test("a connection is an IPv4 address or an IPv6 /64", () => {
