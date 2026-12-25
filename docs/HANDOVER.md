@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2026-12-24, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2026-12-25, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -88,7 +88,7 @@ before the release, change it too. The release workflow uses the file named afte
 
 ## How to work on it
 
-Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
+Standing instructions for Claude are in [CLAUDE.md](../CLAUDE.md). Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
 `docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release. It runs every check on that commit first and publishes nothing if one fails, so allow about three minutes. It works out whether the
 version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
