@@ -3,7 +3,7 @@ domain: airthings
 name: Airthings
 vendor: Airthings
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-25'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,8 +23,9 @@ stated_data:
     improve the service and for other services such as the Radon Map.
   source: https://www.airthings.com/legal/privacy-notice
 recipients:
-  statement: 'Data processors working for Airthings; radon professionals, if you ask to be contacted; and others
-    where the law requires it.'
+  statement: Data processors working for Airthings; the reseller, if you bought the device from one, which may get
+    its sensor data under its own privacy policy; radon professionals, if you ask to be contacted; and others where
+    the law requires it.
   source: https://www.airthings.com/legal/privacy-notice
 regions:
   statement: Not stated in the policy.

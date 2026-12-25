@@ -3,7 +3,7 @@ domain: aladdin_connect
 name: Aladdin Connect
 vendor: Genie (Overhead Door Corporation)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-25'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,7 +13,7 @@ policies:
 scope:
 - US
 controllers:
-- name: The Genie Company
+- name: GMI Holdings, Inc., trading as The Genie Company
   country: US
   role: controller
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
@@ -21,32 +21,38 @@ categories:
 - location
 - security
 stated_data:
-  statement: Information from Genie's US websites, mobile apps and digital-assistant services, including specific
-    location if you enable location services.
+  statement: Information from Genie's US websites, mobile apps and digital-assistant services, including your door's
+    operation history, the commands you send and your connection quality, and specific location if you enable location
+    services.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 recipients:
-  statement: 'Hosting, payment, delivery, email and customer service providers; advertising services, through
-    cookies; Genie affiliates; third-party services you connect, such as Alexa or Google Assistant; and
-    others where needed to comply with the law or protect Genie or third parties. Says it doesn''t sell
-    personal information.'
+  statement: Hosting, payment, delivery, email and customer service providers; advertising services, through cookies;
+    Genie affiliates; third-party services you connect, such as Alexa or Google Assistant; and others where needed
+    to comply with the law or protect Genie or third parties. Says it doesn't sell personal information.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 regions:
-  statement: Not stated in the policy.
+  statement: May be hosted in countries other than yours, including the United States. No definite location is given.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 transfers:
-  statement: 'Information may be transferred outside your home country; for European residents this includes Canada
-    and the United States. No safeguards are named.'
+  statement: Information may be transferred outside your home country; for European residents this includes Canada
+    and the United States. No safeguards are named.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 training:
   statement: Not stated in the policy.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 retention:
 - data: Your information
-  period: May be kept as long as your account is active
+  period: While your account is active, and as needed to provide products or services, for the purposes in the policy,
+    or to meet legal obligations, resolve disputes and enforce agreements
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 user_controls:
 - statement: Genie says it does not sell or rent personal information to unaffiliated parties except as the policy
     describes.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 - statement: You can turn off location services on your device to stop the app accessing your location.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+- statement: You can ask Genie to correct or delete your personal information. California residents can also ask
+    what it has collected about them.
+  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+- statement: You can opt out of marketing emails at any time.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
