@@ -1,4 +1,4 @@
-# Copy to kb/<domain>.yaml. Every statement needs the URL it came from.
+# Copy to kb/<domain>.yaml, and add a paragraph to kb/_about.yaml. Every statement needs the URL it came from.
 # Write "Not stated in the policy." when the vendor publishes nothing; never guess.
 domain: example_integration
 name: Example

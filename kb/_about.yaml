@@ -1,0 +1,1317 @@
+# What each integration does, shown under its name on privacydatamap.org.
+#
+# One paragraph per knowledge-base entry, in plain language, for someone who has never heard of it.
+# Say what it lets you do, not what happens to the data: that belongs in the entry, with its source.
+# `source` is the integration's own documentation. A test checks that every entry has a paragraph.
+#
+# Kept out of the entries on purpose: changing the wording here must not reset an entry's medal.
+
+aarlo:
+  text: >-
+    Connects Arlo cameras, doorbells, lights and base stations to Home Assistant. It reports motion,
+    sound and doorbell presses, shows snapshots, recordings and live video, and lets you arm or
+    disarm the system.
+  source: https://github.com/twrecked/hass-aarlo
+
+aemet:
+  text: >-
+    Shows the weather and forecast for a place in Spain, using open data from AEMET, the Spanish
+    weather agency. It can also show AEMET's weather images.
+  source: https://www.home-assistant.io/integrations/aemet/
+
+airthings:
+  text: >-
+    Brings readings from Airthings air quality monitors into Home Assistant, such as radon and other
+    measures of the air in your home. You can chart them or set off automations when a level gets
+    too high.
+  source: https://www.home-assistant.io/integrations/airthings/
+
+aladdin_connect:
+  text: >-
+    Lets you open, close and check Genie garage doors that use Aladdin Connect. It also shows the
+    charge of the opener's backup battery, so you can be told when the door has been left open or
+    the battery is low.
+  source: https://www.home-assistant.io/integrations/aladdin_connect/
+
+alarmdotcom:
+  text: >-
+    Connects a security system that runs on Alarm.com. You can see and control the alarm panel,
+    locks, lights, garage doors, thermostats and water valves on your account, and see the state of
+    its sensors.
+  source: https://github.com/pyalarmdotcom/alarmdotcom
+
+alexa_devices:
+  text: >-
+    Lets you control the Amazon Echo and other Alexa devices on your Amazon account. Home Assistant
+    can make them speak or play announcements, and can read their sensors, alarms, timers and
+    reminders.
+  source: https://www.home-assistant.io/integrations/alexa_devices/
+
+alexa_media:
+  text: >-
+    Turns Amazon Echo devices into media players in Home Assistant. You can control playback and
+    volume, make them speak, run Alexa routines, and see alarms, timers and what is playing.
+  source: https://github.com/alandtse/alexa_media_player
+
+ambient_network:
+  text: >-
+    Shows readings from public weather stations that other people share on the Ambient Weather
+    Network. You pick a station near you, and don't need one of your own.
+  source: https://www.home-assistant.io/integrations/ambient_network/
+
+ambient_station:
+  text: >-
+    Brings readings from your own Ambient Weather station into Home Assistant, such as temperature,
+    wind, rain and humidity.
+  source: https://www.home-assistant.io/integrations/ambient_station/
+
+analytics:
+  text: >-
+    Shares information about your Home Assistant installation with the Home Assistant project, but
+    only if you opt in. The project publishes the combined results and uses them to decide what to
+    work on.
+  source: https://www.home-assistant.io/integrations/analytics/
+
+anker_solix:
+  text: >-
+    Monitors and controls Anker SOLIX power equipment, such as Solarbank home batteries, solar
+    micro-inverters, smart meters and power stations. It shows solar production, battery charge and
+    energy use.
+  source: https://github.com/thomluther/ha-anker-solix
+
+anova:
+  text: >-
+    Shows what an Anova Wi-Fi sous vide cooker is doing, such as its water temperature, target
+    temperature and cooking time.
+  source: https://www.home-assistant.io/integrations/anova/
+
+anthropic:
+  text: >-
+    Adds Anthropic's Claude AI models to Home Assistant. You can talk to Claude as an assistant, let
+    it control the devices you choose, and use it in automations to write text or describe images.
+  source: https://www.home-assistant.io/integrations/anthropic/
+
+ariston:
+  text: >-
+    Controls Ariston boilers, heat pumps, hybrid systems and water heaters that use the Ariston NET
+    app. You can set room and hot water temperatures, change modes and see the system's status and
+    energy use.
+  source: https://github.com/fustom/ariston-remotethermo-home-assistant-v3
+
+audiconnect:
+  text: >-
+    Connects an Audi car through Audi Connect. It shows things like range, mileage, fuel level and
+    where the car is parked, and can lock the car or start pre-heating where the car supports it.
+  source: https://github.com/audiconnect/audi_connect_ha
+
+august:
+  text: >-
+    Connects August smart locks and video doorbells, and some Yale Access ones. You can lock and
+    unlock doors, see whether they are open or locked, and react when someone rings or moves in
+    front of the doorbell.
+  source: https://www.home-assistant.io/integrations/august/
+
+aurora:
+  text: >-
+    Tells you how likely it is that you could see the northern or southern lights from home in the
+    next 30 minutes. It uses the aurora forecast from NOAA, the US weather and oceans agency.
+  source: https://www.home-assistant.io/integrations/aurora/
+
+base_power:
+  text: >-
+    Monitors a Base Power home battery. It shows the battery level, how long it could run your home,
+    how much power you are using, and whether the grid is on.
+  source: https://github.com/jerrit/ha-base-power
+
+bavariandata:
+  text: >-
+    Brings live data from a BMW or MINI into Home Assistant through BMW CarData. It shows charge,
+    range, doors, tyre pressures and location, and keeps a history of charging and trips. It only
+    reads the car and can't control it.
+  source: https://github.com/JustChr/BavarianData
+
+bhyve:
+  text: >-
+    Controls Orbit B-hyve sprinkler and tap timers. You can open and close watering zones, turn
+    programs and rain delays on or off, and see watering history, battery levels and flood sensors.
+  source: https://github.com/sebr/bhyve-home-assistant
+
+blink:
+  text: >-
+    Shows pictures and motion alerts from Blink cameras, and lets you arm or disarm them. Live video
+    isn't supported.
+  source: https://www.home-assistant.io/integrations/blink/
+
+blitzortung:
+  text: >-
+    Tells you about lightning strikes near your home, almost as they happen. It shows how far away
+    the latest strike was, in which direction, and how many there have been.
+  source: https://github.com/mrk-its/homeassistant-blitzortung
+
+bring:
+  text: >-
+    Keeps your Bring! shopping lists in sync with Home Assistant. You can view, add and tick off
+    items from a dashboard, by voice or in automations.
+  source: https://www.home-assistant.io/integrations/bring/
+
+buienradar:
+  text: >-
+    Shows the weather, the forecast and a rain radar map for the Netherlands and Belgium, using data
+    from Buienradar.
+  source: https://www.home-assistant.io/integrations/buienradar/
+
+bureau_of_meteorology:
+  text: >-
+    Shows current weather, forecasts and warnings for places in Australia, using data from the
+    Bureau of Meteorology.
+  source: https://github.com/bremor/bureau_of_meteorology
+
+carbon_intensity:
+  text: >-
+    Shows how clean the electricity is in your part of Great Britain, and can find the times when it
+    is cleanest. You can use it to run appliances when the grid produces the least carbon.
+  source: https://github.com/BottlecapDave/HomeAssistant-CarbonIntensity
+
+cloud:
+  text: >-
+    Connects Home Assistant to Nabu Casa's subscription service. It gives you secure access from
+    outside your home, links to Amazon Alexa and Google Home, speech features for voice assistants,
+    and a place to store backups.
+  source: https://www.home-assistant.io/integrations/cloud/
+
+cloudflare:
+  text: >-
+    Keeps your Cloudflare DNS records pointing at your home when your internet address changes. This
+    lets you reach your home by name even if your provider changes the address.
+  source: https://www.home-assistant.io/integrations/cloudflare/
+
+co2signal:
+  text: >-
+    Shows how much carbon dioxide is released to make the electricity in your area, and how much of
+    it comes from fossil fuels. You can use it on the Energy dashboard or to run appliances at
+    cleaner times.
+  source: https://www.home-assistant.io/integrations/co2signal/
+
+coinbase:
+  text: >-
+    Shows the balances in your Coinbase account and current exchange rates as sensors in Home
+    Assistant.
+  source: https://www.home-assistant.io/integrations/coinbase/
+
+connectlife:
+  text: >-
+    Monitors and controls appliances that use the ConnectLife app, from brands such as Hisense,
+    Gorenje, ASKO and ATAG. That includes air conditioners, heat pumps, washing machines,
+    dishwashers, ovens and fridges.
+  source: https://github.com/oyvindwe/connectlife-ha
+
+daikin_onecta:
+  text: >-
+    Controls Daikin air conditioners and heat pumps that use the Onecta app. You can set
+    temperatures and modes, control hot water, and see sensor readings and energy use.
+  source: https://github.com/jwillemsen/daikin_onecta
+
+decora_wifi:
+  text: >-
+    Controls Leviton Decora Smart Wi-Fi dimmers and switches through your My Leviton account, so you
+    can turn lights on and off or dim them from Home Assistant.
+  source: https://www.home-assistant.io/integrations/decora_wifi/
+
+discord:
+  text: >-
+    Sends messages from Home Assistant to Discord channels and people through a bot. Messages can
+    include images and other files. It can't read messages sent on Discord.
+  source: https://www.home-assistant.io/integrations/discord/
+
+dnsip:
+  text: >-
+    Shows the internet address your home is using, or the address that any website name points to.
+    You can use it to notice when your address changes.
+  source: https://www.home-assistant.io/integrations/dnsip/
+
+dreame_vacuum:
+  text: >-
+    Controls robot vacuums from Dreame, and related Mijia, MOVA and Trouver models. You can start
+    cleaning by room or zone, change settings, and see a live map, cleaning history and photos of
+    obstacles.
+  source: https://github.com/Tasshack/dreame-vacuum
+
+dreo:
+  text: >-
+    Controls Dreo fans, air conditioners, heaters, humidifiers and other appliances. You can turn
+    them on, change speeds and modes, and see their temperature and status.
+  source: https://github.com/JeffSteinbok/hass-dreo
+
+duckdns:
+  text: >-
+    Keeps your free Duck DNS web address pointing at your home when your internet address changes,
+    so you can still reach it by name.
+  source: https://www.home-assistant.io/integrations/duckdns/
+
+dwains_dashboard:
+  text: >-
+    Builds a dashboard for you automatically, from the rooms and devices already in Home Assistant.
+    It is designed to work on phones, tablets and computers.
+  source: https://github.com/dwainscheeren/dwains-lovelace-dashboard
+
+dwd:
+  text: >-
+    Shows measurements and forecasts from DWD, the German weather service, for the weather station
+    you choose.
+  source: https://github.com/hg1337/homeassistant-dwd
+
+dwd_pollenflug:
+  text: >-
+    Shows the daily pollen forecast from DWD, the German weather service, for a region in Germany.
+    It covers eight types of pollen, including birch, hazel and grass, for today and the next day or
+    two.
+  source: https://github.com/mampfes/hacs_dwd_pollenflug
+
+dwd_weather:
+  text: >-
+    Shows detailed weather forecasts from DWD, the German weather service, hour by hour and day by
+    day. It can also show rain radar, weather charts, satellite images, UV levels, pollen and
+    weather warnings.
+  source: https://github.com/FL550/dwd_weather
+
+dwd_weather_warnings:
+  text: >-
+    Shows current and upcoming weather warnings from DWD, the German weather service, for the area
+    you choose. You can use it to be told before a storm arrives.
+  source: https://www.home-assistant.io/integrations/dwd_weather_warnings/
+
+easee:
+  text: >-
+    Connects Easee electric car chargers and the Easee Equalizer. It shows charging status, power
+    and energy, and lets you control charging and some charger settings.
+  source: https://github.com/nordicopen/easee_hass
+
+ecobee:
+  text: >-
+    Controls ecobee thermostats. You can change temperatures, modes and comfort settings, read
+    temperature and occupancy sensors, and show messages on the thermostat's screen.
+  source: https://www.home-assistant.io/integrations/ecobee/
+
+ecoflow_cloud:
+  text: >-
+    Monitors and controls EcoFlow batteries and power stations. It shows charge level, power in and
+    out and temperature, and lets you change outputs and charging limits.
+  source: https://github.com/snell-evan-itt/hassio-ecoflow-cloud-US
+
+econet:
+  text: >-
+    Controls Rheem water heaters and thermostats that use EcoNet. You can set temperatures and
+    modes, and see alerts and how much hot water is available.
+  source: https://www.home-assistant.io/integrations/econet/
+
+ecovacs:
+  text: >-
+    Controls Ecovacs Deebot robot vacuums and GOAT robot lawn mowers. You can start, stop and send
+    them home, change settings, and see their battery, cleaning statistics, the life left in parts
+    and, for some vacuums, a map.
+  source: https://www.home-assistant.io/integrations/ecovacs/
+
+edge_tts:
+  text: >-
+    Turns text into speech with the voices from Microsoft Edge, so your speakers can read out
+    messages. It doesn't need an account or a key.
+  source: https://github.com/hasscc/hass-edge-tts
+
+electrolux_status:
+  text: >-
+    Monitors and controls connected appliances from Electrolux, AEG and Frigidaire, such as washing
+    machines, ovens and dishwashers. It shows what each one is doing and lets you change some
+    settings.
+  source: https://github.com/albaintor/homeassistant_electrolux_status
+
+elevenlabs:
+  text: >-
+    Adds natural-sounding voices from ElevenLabs, so your speakers can read out messages. It can
+    also turn speech into text for voice assistants.
+  source: https://www.home-assistant.io/integrations/elevenlabs/
+
+emporia_vue:
+  text: >-
+    Brings readings from Emporia Vue energy monitors into Home Assistant, showing how much power
+    each circuit in your home uses. It also works with Emporia's smart plugs and car chargers.
+  source: https://github.com/magico13/ha-emporia-vue
+
+energidataservice:
+  text: >-
+    Shows hourly electricity prices from Energi Data Service, Denmark's public energy data service.
+    It can add grid charges and forecast prices for the coming days, so you can use power when it is
+    cheap.
+  source: https://github.com/MTrab/energidataservice
+
+energyzero:
+  text: >-
+    Shows the changing prices of electricity and gas in the Netherlands from EnergyZero. You can use
+    it to run appliances when energy is cheapest.
+  source: https://www.home-assistant.io/integrations/energyzero/
+
+environment_canada:
+  text: >-
+    Shows the weather for places in Canada from the government's weather service, with forecasts,
+    alerts and a rain and snow radar map.
+  source: https://www.home-assistant.io/integrations/environment_canada/
+
+epic_games_store:
+  text: >-
+    Adds calendars of discounts and free games from the Epic Games Store, so you can be told when a
+    new free game is available.
+  source: https://www.home-assistant.io/integrations/epic_games_store/
+
+eufy_security:
+  text: >-
+    Connects eufy security cameras, doorbells, locks, base stations and sensors. You can watch
+    video, see motion and doorbell events, and arm or disarm the system. It needs a separate helper
+    app to talk to eufy.
+  source: https://github.com/fuatakgun/eufy_security
+
+evohome:
+  text: >-
+    Controls Honeywell evohome heating and hot water systems sold outside the US. You can set the
+    temperature of each room, change the system's mode, and control hot water.
+  source: https://www.home-assistant.io/integrations/evohome/
+
+ezviz:
+  text: >-
+    Connects EZVIZ cameras. You can watch video, see motion alerts and the latest picture, move
+    cameras that can turn, and change settings such as sirens, lights and detection.
+  source: https://www.home-assistant.io/integrations/ezviz/
+
+fastdotcom:
+  text: >-
+    Tests your internet download speed with Fast.com, a service from Netflix, and records the
+    result. It runs once an hour unless you change it.
+  source: https://www.home-assistant.io/integrations/fastdotcom/
+
+feedparser:
+  text: >-
+    Shows headlines and articles from news feeds (RSS) you choose. You can list them on a dashboard
+    or use new items in automations.
+  source: https://github.com/custom-components/feedparser
+
+flightradar24:
+  text: >-
+    Shows aircraft flying near your home, using Flightradar24. You can follow a particular flight,
+    watch arrivals and departures at an airport, and set off automations when a plane comes into
+    your area.
+  source: https://github.com/AlexandrErohin/home-assistant-flightradar24
+
+fordpass:
+  text: >-
+    Connects Ford and Lincoln cars through the FordPass or Lincoln app account. It shows fuel or
+    battery level, range, doors and location, and can lock, unlock or start the car where the car
+    supports it.
+  source: https://github.com/marq24/ha-fordpass
+
+forecast_solar:
+  text: >-
+    Predicts how much energy your solar panels will produce today and tomorrow, based on the weather
+    and where and how they are installed. You can use it to plan when to run appliances or charge a
+    car.
+  source: https://www.home-assistant.io/integrations/forecast_solar/
+
+fusion_solar:
+  text: >-
+    Brings data from Huawei FusionSolar into Home Assistant. It shows how much your solar panels
+    produce, and readings from inverters, batteries and meters.
+  source: https://github.com/tijsverkoyen/HomeAssistant-FusionSolar
+
+gardena_smart_system:
+  text: >-
+    Controls GARDENA smart system garden devices, including robot mowers, watering valves, power
+    sockets and soil sensors. You can start and stop them and see their status and readings.
+  source: https://github.com/py-smart-gardena/hass-gardena-smart-system
+
+garmin_connect:
+  text: >-
+    Shows health and fitness data from your Garmin watch or other wearable, such as steps, heart
+    rate, sleep, stress, weight and training. It can also send some measurements to Garmin Connect.
+  source: https://github.com/cyberjunky/home-assistant-garmin_connect
+
+ge_home:
+  text: >-
+    Monitors and controls GE appliances that use SmartHQ, such as ovens, fridges, dishwashers,
+    washing machines, water heaters and air conditioners.
+  source: https://github.com/simbaja/ha_gehome
+
+github:
+  text: >-
+    Tracks GitHub repositories you choose. It shows the latest releases, commits, issues and pull
+    requests, so you can be told when a project publishes something new.
+  source: https://www.home-assistant.io/integrations/github/
+
+google:
+  text: >-
+    Brings your Google calendars into Home Assistant. You can see events on a dashboard, add new
+    ones, and use them in automations.
+  source: https://www.home-assistant.io/integrations/google/
+
+google_assistant_sdk:
+  text: >-
+    Sends commands from Home Assistant to Google Assistant. You can control devices that only Google
+    supports, and broadcast messages to your Google speakers.
+  source: https://www.home-assistant.io/integrations/google_assistant_sdk/
+
+google_cloud:
+  text: >-
+    Uses Google Cloud's speech services in Home Assistant. It turns text into speech for your
+    speakers, and speech into text for voice assistants.
+  source: https://www.home-assistant.io/integrations/google_cloud/
+
+google_drive:
+  text: >-
+    Stores Home Assistant backups in your Google Drive. It also shows how much space is used, so you
+    can be warned before it fills up.
+  source: https://www.home-assistant.io/integrations/google_drive/
+
+google_generative_ai_conversation:
+  text: >-
+    Adds Google's Gemini AI models to Home Assistant. You can talk to Gemini as an assistant, let it
+    control the devices you choose, use it in automations, and turn speech into text and text into
+    speech.
+  source: https://www.home-assistant.io/integrations/google_generative_ai_conversation/
+
+google_home:
+  text: >-
+    Reads the alarms and timers set on Google Home and Nest speakers and displays, so automations
+    can use them. You can also delete them, restart a speaker, turn on Do Not Disturb, and detect
+    whether a phone is home by Bluetooth.
+  source: https://github.com/leikoilja/ha-google-home
+
+google_mail:
+  text: >-
+    Sends or drafts emails from your Gmail account through Home Assistant. It can also turn your
+    out-of-office reply on and off.
+  source: https://www.home-assistant.io/integrations/google_mail/
+
+google_sheets:
+  text: >-
+    Adds rows of data from Home Assistant to a Google Sheets spreadsheet, for example to keep a log
+    of readings. It can only use the spreadsheet it creates.
+  source: https://www.home-assistant.io/integrations/google_sheets/
+
+google_tasks:
+  text: >-
+    Shows your Google Tasks lists in Home Assistant. You can add, change and tick off tasks from a
+    dashboard, by voice or in automations.
+  source: https://www.home-assistant.io/integrations/google_tasks/
+
+google_translate:
+  text: >-
+    Turns text into speech with Google Translate's voices, so your speakers can read out messages.
+    Despite the name, it doesn't translate anything. Home Assistant sets it up for you when you
+    first install it.
+  source: https://www.home-assistant.io/integrations/google_translate/
+
+google_weather:
+  text: >-
+    Shows current weather and forecasts for the places you choose, using Google's weather service.
+  source: https://www.home-assistant.io/integrations/google_weather/
+
+govee:
+  text: >-
+    Controls Govee lights and, depending on the version you install, plugs, fans, heaters,
+    humidifiers and sensors. You can change colours, brightness and scenes, and see readings from
+    supported devices.
+  source: https://github.com/lasswellt/govee-homeassistant
+
+growatt_server:
+  text: >-
+    Monitors Growatt solar inverters and batteries. It shows how much energy you produce and use,
+    and lets you change some settings, such as battery charging, on certain models.
+  source: https://www.home-assistant.io/integrations/growatt_server/
+
+hacs:
+  text: >-
+    Finds, installs and updates integrations, dashboards and themes made by the Home Assistant
+    community, which aren't part of Home Assistant itself.
+  source: https://github.com/hacs/integration
+
+haier:
+  text: >-
+    Controls Haier appliances that use the Haier Smart Home app in China (海尔智家), such as air
+    conditioners, water heaters, washing machines and curtains.
+  source: https://github.com/banto6/haier
+
+helios_forecast:
+  text: >-
+    Predicts how much energy your solar panels will produce, using Open-Meteo weather forecasts. It
+    compares each prediction with what your panels really made, and learns to be more accurate.
+  source: https://github.com/ReikanYsora/Helios-Forecast
+
+hive:
+  text: >-
+    Connects Hive heating, hot water, lights, plugs and sensors. You can set temperatures, boost the
+    heating, control lights and plugs, and react when a door opens or something moves.
+  source: https://www.home-assistant.io/integrations/hive/
+
+home_connect:
+  text: >-
+    Connects Home Connect appliances from brands such as Bosch and Siemens, including dishwashers,
+    ovens, washing machines and coffee machines. You can start programs, change settings, and be
+    told when they finish.
+  source: https://www.home-assistant.io/integrations/home_connect/
+
+home_connect_alt:
+  text: >-
+    Another way to connect Home Connect appliances from Bosch, Siemens, Neff and Constructa. It lets
+    you choose and start programs, change settings, and see progress and status.
+  source: https://github.com/ekutner/home-connect-hass
+
+homematicip_cloud:
+  text: >-
+    Connects a Homematic IP smart home. You can control heating, lights, blinds, locks and the
+    alarm, and see door, motion, smoke and weather sensors.
+  source: https://www.home-assistant.io/integrations/homematicip_cloud/
+
+hon:
+  text: >-
+    Monitors and controls Haier, Candy and Hoover appliances that use the hOn app, such as washing
+    machines, dishwashers, ovens and air conditioners.
+  source: https://github.com/gvigroux/hon
+
+honeywell:
+  text: >-
+    Controls Honeywell Total Connect Comfort thermostats in the US. You can set temperatures and
+    modes, control a connected humidifier, and see indoor and outdoor readings.
+  source: https://www.home-assistant.io/integrations/honeywell/
+
+hubspace:
+  text: >-
+    Controls Hubspace devices sold by The Home Depot, such as lights, ceiling fans, plugs, switches,
+    locks and portable air conditioners.
+  source: https://github.com/jdeath/Hubspace-Homeassistant
+
+husqvarna_automower:
+  text: >-
+    Controls Husqvarna Automower robot mowers. You can start, pause and park the mower, see its
+    battery, schedule and errors, and follow its position on models with GPS.
+  source: https://www.home-assistant.io/integrations/husqvarna_automower/
+
+hydrawise:
+  text: >-
+    Controls Hunter Hydrawise garden watering systems. You can start and stop zones, pause the
+    schedule, and see when each zone runs and how much water it uses.
+  source: https://www.home-assistant.io/integrations/hydrawise/
+
+icloud:
+  text: >-
+    Shows where your Apple devices are and their battery level, using iCloud and Find My, so
+    automations can tell when you are home. It can also show iCloud calendars, reminders and photos.
+  source: https://www.home-assistant.io/integrations/icloud/
+
+icloud3:
+  text: >-
+    Follows the location of iPhones, iPads and Apple Watches, using iCloud and the Home Assistant
+    app. It works out distance and travel time to home, so automations can run as you leave or
+    arrive.
+  source: https://github.com/gcobb321/icloud3
+
+ifttt:
+  text: >-
+    Connects Home Assistant to IFTTT, a service that links apps and devices together. Home Assistant
+    can start IFTTT applets, and applets can start automations.
+  source: https://www.home-assistant.io/integrations/ifttt/
+
+ios:
+  text: >-
+    Stores settings for the Home Assistant app on iPhone and iPad, such as buttons on notifications
+    and actions you can run from the app.
+  source: https://www.home-assistant.io/integrations/ios/
+
+kia_uvo:
+  text: >-
+    Connects Kia and Hyundai cars through Kia Connect or Bluelink. It shows charge or fuel, range,
+    doors and location, and can lock the car, start charging or turn on the climate control where
+    supported.
+  source: https://github.com/Hyundai-Kia-Connect/kia_uvo
+
+knmi:
+  text: >-
+    Shows current weather, forecasts and weather warnings for the Netherlands from KNMI, the Dutch
+    weather institute. The data comes through the Weerlive service.
+  source: https://github.com/golles/ha-knmi
+
+landroid_cloud:
+  text: >-
+    Controls Worx Landroid, Kress and LandXcape robot mowers. You can start, pause and send the
+    mower home, change its settings, and see its battery, status and errors.
+  source: https://github.com/MTrab/landroid_cloud
+
+lg_thinq:
+  text: >-
+    Connects LG ThinQ appliances, such as air conditioners, fridges, washing machines, dishwashers
+    and robot cleaners. You can control them, see their status, and be told when a cycle finishes.
+  source: https://www.home-assistant.io/integrations/lg_thinq/
+
+litterrobot:
+  text: >-
+    Monitors and controls Litter-Robot litter boxes and Feeder-Robot pet feeders. You can start a
+    cleaning cycle or give a snack, see how full things are, and follow your pet's weight.
+  source: https://www.home-assistant.io/integrations/litterrobot/
+
+marketplace:
+  text: >-
+    Finds, installs and updates integrations, dashboard cards, themes and templates made by the
+    community. It comes with Home Assistant, but what it offers is made by volunteers.
+  source: https://www.home-assistant.io/integrations/marketplace/
+
+mbapi2020:
+  text: >-
+    Connects Mercedes-Benz cars. It shows fuel or charge level, range, doors, windows, tyre
+    pressures and location, and can lock the car or start pre-heating where the car supports it.
+  source: https://github.com/ReneNulschDE/mbapi2020
+
+meater:
+  text: >-
+    Shows readings from MEATER wireless meat thermometers, including the temperature inside the
+    meat, the temperature around it, and how long is left to cook.
+  source: https://www.home-assistant.io/integrations/meater/
+
+melcloud:
+  text: >-
+    Controls Mitsubishi Electric air conditioners and heat pumps that use MELCloud. You can set
+    temperatures, modes, fan speed and hot water, and see energy use.
+  source: https://www.home-assistant.io/integrations/melcloud/
+
+meross_cloud:
+  text: >-
+    Controls Meross smart plugs, switches, lights, garage doors, thermostats and humidifiers. It can
+    also show energy use for plugs that measure it.
+  source: https://github.com/albertogeniola/meross-homeassistant
+
+met:
+  text: >-
+    Shows the weather and forecast for your home, from the Norwegian Meteorological Institute. It
+    covers the whole world, and Home Assistant sets it up for you when you first install it.
+  source: https://www.home-assistant.io/integrations/met/
+
+meteo_france:
+  text: >-
+    Shows weather and forecasts from Météo-France for the places you choose. For France, it can also
+    show whether rain is expected in the next hour and any weather alerts in your department.
+  source: https://www.home-assistant.io/integrations/meteo_france/
+
+meteoalarm:
+  text: >-
+    Tells you when there is an official weather warning for your region in Europe, such as for
+    storms, heavy rain, heat or snow. The warnings come from national weather services.
+  source: https://www.home-assistant.io/integrations/meteoalarm/
+
+metoffice:
+  text: >-
+    Shows the forecast from the Met Office, the UK's national weather service, for the place you
+    choose. It covers the coming hours and days.
+  source: https://www.home-assistant.io/integrations/metoffice/
+
+midea_auto_cloud:
+  text: >-
+    Controls Midea appliances that use the MSmartHome or Meiju apps, such as air conditioners, water
+    heaters, washing machines and ovens.
+  source: https://github.com/sususweet/midea_auto_cloud
+
+miele:
+  text: >-
+    Connects Miele appliances, such as ovens, dishwashers, washing machines, fridges and robot
+    vacuums. You can see what they are doing and how long is left, and start or stop them where
+    supported.
+  source: https://www.home-assistant.io/integrations/miele/
+
+mobile_app:
+  text: >-
+    Links the Home Assistant app on your phone or tablet to your home. It lets Home Assistant send
+    you notifications, and can share your phone's location, battery and other sensors with it.
+  source: https://www.home-assistant.io/integrations/mobile_app/
+
+myenergi:
+  text: >-
+    Connects myenergi devices, including the zappi car charger, eddi hot water diverter, harvi
+    sensor and libbi battery. It shows solar, grid and charging power, and lets you change modes and
+    settings.
+  source: https://github.com/CJNE/ha-myenergi
+
+mypyllant:
+  text: >-
+    Controls Vaillant heat pumps and boilers that use the myVAILLANT app, and related brands such as
+    Saunier Duval. You can set room and hot water temperatures, change schedules, and see energy
+    use.
+  source: https://github.com/signalkraft/mypyllant-component
+
+myskoda:
+  text: >-
+    Connects Škoda cars through the MyŠkoda app account. It shows charge or fuel, range, doors and
+    location, and can lock the car, start charging or turn on the climate control where supported.
+    Its makers say it will stop working soon, in favour of the official Škoda integration.
+  source: https://github.com/skodaconnect/homeassistant-myskoda
+
+myuplink:
+  text: >-
+    Connects heat pumps that use myUplink, such as those from NIBE. It shows temperatures and other
+    readings from the system, and lets you change settings your heat pump allows.
+  source: https://www.home-assistant.io/integrations/myuplink/
+
+national_grid:
+  text: >-
+    Shows live facts about Great Britain's electricity grid, such as how much power comes from wind,
+    gas, nuclear and other sources. It also has forecasts for demand, wind and solar.
+  source: https://github.com/JRascagneres/HA-NationalGrid
+
+navimow:
+  text: >-
+    Controls Segway Navimow robot mowers. You can start, pause and send the mower home, and see its
+    battery, progress, errors and position.
+  source: https://github.com/niddu85/home-assistant-navimow
+
+nest:
+  text: >-
+    Connects Google Nest thermostats, cameras, doorbells and displays. You can set temperatures,
+    watch cameras, and react when a camera sees a person, something moves or someone rings the
+    doorbell.
+  source: https://www.home-assistant.io/integrations/nest/
+
+nest_protect:
+  text: >-
+    Shows the status of Nest Protect smoke and carbon monoxide alarms, including battery health and,
+    for wired models, whether someone is nearby. It also supports Nest x Yale locks.
+  source: https://github.com/iMicknl/ha-nest-protect
+
+netatmo:
+  text: >-
+    Connects Netatmo weather stations, cameras, doorbells, thermostats and air quality monitors, and
+    Legrand switches and blinds. You can see readings and video, and control heating, lights and
+    shutters.
+  source: https://www.home-assistant.io/integrations/netatmo/
+
+nina:
+  text: >-
+    Shows official emergency warnings for places in Germany, such as storms and fires. They come
+    from the government's civil protection office, which runs the NINA warning app.
+  source: https://www.home-assistant.io/integrations/nina/
+
+nordpool:
+  text: >-
+    Shows electricity market prices from Nord Pool, where much of Europe's power is traded. You can
+    see today's and tomorrow's prices, and run appliances when power is cheap.
+  source: https://www.home-assistant.io/integrations/nordpool/
+
+ntfy:
+  text: >-
+    Sends notifications to your phone or computer through ntfy, using the public service or a server
+    you run yourself. It can also receive messages and use them in automations.
+  source: https://www.home-assistant.io/integrations/ntfy/
+
+nws:
+  text: >-
+    Shows current weather and forecasts for places in the United States from the National Weather
+    Service.
+  source: https://www.home-assistant.io/integrations/nws/
+
+nws_alerts:
+  text: >-
+    Shows active weather alerts from the US National Weather Service for your area, such as tornado,
+    flood or winter storm warnings. It can follow a fixed place or a moving device.
+  source: https://github.com/finity69x2/nws_alerts
+
+octopus_energy:
+  text: >-
+    Brings your Octopus Energy account into Home Assistant. It shows gas and electricity use, rates
+    and costs, finds the cheapest times to run things, and supports offers such as Intelligent
+    Octopus and saving sessions.
+  source: https://github.com/BottlecapDave/HomeAssistant-OctopusEnergy
+
+onedrive:
+  text: >-
+    Stores Home Assistant backups in your Microsoft OneDrive. It can also upload other files, and
+    shows how much space is left.
+  source: https://www.home-assistant.io/integrations/onedrive/
+
+open_meteo:
+  text: >-
+    Shows current weather and forecasts for any place you choose, using the free Open-Meteo service.
+    It doesn't need an account or a key.
+  source: https://www.home-assistant.io/integrations/open_meteo/
+
+open_meteo_solar_forecast:
+  text: >-
+    Predicts how much energy your solar panels will produce, using weather forecasts from Open-Meteo
+    and details of how your panels are installed. You can show it on the Energy dashboard.
+  source: https://github.com/rany2/ha-open-meteo-solar-forecast
+
+open_router:
+  text: >-
+    Gives Home Assistant access to AI models from many companies through one service, OpenRouter.
+    You can talk to them as an assistant, let them control the devices you choose, and use them in
+    automations.
+  source: https://www.home-assistant.io/integrations/open_router/
+
+openai_conversation:
+  text: >-
+    Adds OpenAI's models to Home Assistant. You can talk to them as an assistant, let them control
+    the devices you choose, use them in automations to write text or create images, and turn speech
+    into text and text into speech.
+  source: https://www.home-assistant.io/integrations/openai_conversation/
+
+openplantbook:
+  text: >-
+    Looks up how to care for house and garden plants in the Open Plantbook database, such as how
+    much light and water they need. If you choose to, it can also share your plant sensor readings.
+  source: https://github.com/Olen/home-assistant-openplantbook
+
+openuv:
+  text: >-
+    Shows how strong the sun's ultraviolet (UV) light is where you are, how much ozone there is, and
+    when you need sun protection. It also estimates how long different skin types can safely stay in
+    the sun.
+  source: https://www.home-assistant.io/integrations/openuv/
+
+openweathermap:
+  text: >-
+    Shows weather, forecasts and air quality for the place you choose, using OpenWeather. It needs a
+    key from an OpenWeather account.
+  source: https://www.home-assistant.io/integrations/openweathermap/
+
+overkiz:
+  text: >-
+    Connects devices that use the Overkiz platform, including Somfy TaHoma, Atlantic Cozytouch and
+    Hitachi Hi Kumo. You can control blinds, shutters, gates, heating, lights and alarms.
+  source: https://www.home-assistant.io/integrations/overkiz/
+
+panasonic_cc:
+  text: >-
+    Controls Panasonic air conditioners and Aquarea heat pumps that use the Comfort Cloud app. You
+    can set temperatures, modes and hot water, and see energy use.
+  source: https://github.com/sockless-coding/panasonic_cc
+
+petkit:
+  text: >-
+    Connects PETKIT pet feeders, litter boxes, water fountains and air purifiers. You can feed your
+    pet or start a clean, and see eating and litter box activity. One version can also show photos
+    and video.
+  source: https://github.com/Jezza34000/homeassistant_petkit
+
+pirateweather:
+  text: >-
+    Shows weather and forecasts from Pirate Weather, a service made to replace Dark Sky. It gives
+    forecasts for the coming minutes, hours and days.
+  source: https://github.com/Pirate-Weather/pirate-weather-ha
+
+playstation_network:
+  text: >-
+    Shows whether your PlayStation is on and which game you are playing, with its cover art. It also
+    shows your trophies and online status, can follow friends, and can send them messages.
+  source: https://www.home-assistant.io/integrations/playstation_network/
+
+privacy_data_map:
+  text: >-
+    Shows what personal data leaves your home through each integration, which company receives it,
+    and what that company says it does with it. It is the integration this website belongs to.
+  source: https://github.com/molehome/ha-privacy-data-map
+
+pushover:
+  text: >-
+    Sends notifications from Home Assistant to your phone or computer through the Pushover app. You
+    can include images and set how urgent a message is.
+  source: https://www.home-assistant.io/integrations/pushover/
+
+rachio:
+  text: >-
+    Controls Rachio sprinkler systems and smart hose timers. You can start and stop zones and
+    schedules, turn on a rain delay, and see when watering is planned.
+  source: https://www.home-assistant.io/integrations/rachio/
+
+radio_browser:
+  text: >-
+    Lets you browse and play thousands of internet radio stations from around the world on your
+    speakers. It uses a free directory run by volunteers.
+  source: https://www.home-assistant.io/integrations/radio_browser/
+
+renault:
+  text: >-
+    Connects Renault, Dacia and Alpine cars through the My Renault service. It shows charge or fuel,
+    range, mileage and location, and can start charging or pre-heat the cabin where the car supports
+    it.
+  source: https://www.home-assistant.io/integrations/renault/
+
+ring:
+  text: >-
+    Connects Ring doorbells, cameras, chimes and intercoms. You can watch video, react when someone
+    rings or something moves, and control lights, sirens and volume.
+  source: https://www.home-assistant.io/integrations/ring/
+
+roborock:
+  text: >-
+    Controls Roborock robot vacuums and some of its other cleaning appliances. You can start
+    cleaning, choose rooms and settings, and see the map, battery, cleaning history and the life
+    left in parts.
+  source: https://www.home-assistant.io/integrations/roborock/
+
+robovac_mqtt:
+  text: >-
+    Controls eufy Clean robot vacuums. You can start cleaning, choose rooms and scenes, control the
+    dock, and see a live map and, on some models, video from the robot's camera.
+  source: https://github.com/jeppesens/eufy-clean
+
+rtetempo:
+  text: >-
+    Shows the colour of today and tomorrow on France's Tempo electricity tariff, which sets how much
+    power costs. It also counts the days left of each colour, and shows off-peak hours.
+  source: https://github.com/hekmon/rtetempo
+
+samsungtv_smart:
+  text: >-
+    Controls Samsung smart TVs from 2016 onwards. You can turn the TV on and off, change channel,
+    source and volume, and open apps. If you connect SmartThings, it can also show the channel and
+    source in use.
+  source: https://github.com/ollo69/ha-samsungtv-smart
+
+schlage:
+  text: >-
+    Controls Schlage Encode smart locks. You can lock and unlock doors, see battery level and keypad
+    problems, and change settings such as automatic locking and the beeper.
+  source: https://www.home-assistant.io/integrations/schlage/
+
+sense:
+  text: >-
+    Brings readings from a Sense home energy monitor into Home Assistant. It shows how much power
+    your home uses and your solar panels produce, and which appliances Sense thinks are on.
+  source: https://www.home-assistant.io/integrations/sense/
+
+sensibo:
+  text: >-
+    Controls air conditioners through Sensibo devices, and Sensibo air purifiers. You can set
+    temperature, mode and fan speed, and see temperature, humidity and, on some models, motion and
+    air quality.
+  source: https://www.home-assistant.io/integrations/sensibo/
+
+skoda:
+  text: >-
+    Connects Škoda cars through Škoda's official service. It shows charge or fuel, range, mileage
+    and location, and lets you start or stop charging and the climate control where the car supports
+    it.
+  source: https://www.home-assistant.io/integrations/skoda/
+
+sleepiq:
+  text: >-
+    Connects Sleep Number beds. It shows whether each side of the bed is occupied, along with
+    pressure and sleep number, and lets you adjust firmness, position, lights and foot warming on
+    beds that have them.
+  source: https://www.home-assistant.io/integrations/sleepiq/
+
+smart_meter_texas:
+  text: >-
+    Shows the current reading from your electricity meter if you live in an area of Texas covered by
+    Smart Meter Texas. You can use it to work out how much electricity you use.
+  source: https://www.home-assistant.io/integrations/smart_meter_texas/
+
+smartthings:
+  text: >-
+    Connects devices from Samsung's SmartThings platform, including Samsung TVs and appliances and
+    other brands' lights, locks and sensors. You can see their status and control them. It needs a
+    paid SmartThings plan.
+  source: https://www.home-assistant.io/integrations/smartthings/
+
+smartthinq_sensors:
+  text: >-
+    Another way to connect LG ThinQ appliances, such as washing machines, dryers, fridges,
+    dishwashers and air conditioners. You can see what they are doing, be told when they finish, and
+    control some of them.
+  source: https://github.com/ollo69/ha-smartthinq-sensors
+
+smhi:
+  text: >-
+    Shows weather forecasts, rain radar and fire risk from SMHI, the Swedish weather institute. It
+    works for places in and near Sweden, and doesn't need an account.
+  source: https://www.home-assistant.io/integrations/smhi/
+
+smtp:
+  text: >-
+    Sends emails from Home Assistant through your own email provider. You can use it for alerts, and
+    attach pictures such as a camera snapshot.
+  source: https://www.home-assistant.io/integrations/smtp/
+
+solaredge:
+  text: >-
+    Brings data from your SolarEdge solar system into Home Assistant. It shows how much energy you
+    produce now, today and in total, battery charge if you have one, and how each panel performs.
+  source: https://www.home-assistant.io/integrations/solaredge/
+
+solcast_solar:
+  text: >-
+    Predicts how much energy your solar panels will produce, for up to two weeks ahead, using the
+    Solcast service. It can allow for shade from trees and buildings, and shows the forecast on the
+    Energy dashboard.
+  source: https://github.com/BJReplay/ha-solcast-solar
+
+solis:
+  text: >-
+    Brings data from Solis solar inverters into Home Assistant through SolisCloud. It shows energy
+    produced and used and battery charge, and can change some battery settings on supported models.
+  source: https://github.com/hultenvp/solis-sensor
+
+speedtestdotnet:
+  text: >-
+    Tests your internet connection with Speedtest.net and records the download speed, upload speed
+    and response time. It runs once an hour unless you change it.
+  source: https://www.home-assistant.io/integrations/speedtestdotnet/
+
+spotcast:
+  text: >-
+    Starts Spotify on Chromecast speakers and other devices, even when they are idle. Automations
+    can then play a playlist, album or song on the speaker you choose.
+  source: https://github.com/Mincka/spotcast
+
+spotify:
+  text: >-
+    Shows what is playing on your Spotify account and lets you control it. You can play, pause and
+    skip, change volume, move playback to another device, and browse your playlists.
+  source: https://www.home-assistant.io/integrations/spotify/
+
+steam_online:
+  text: >-
+    Shows whether you or friends on Steam are online, and which game is being played, with its
+    artwork. You can use it in automations, such as changing the lights when a game starts.
+  source: https://www.home-assistant.io/integrations/steam_online/
+
+stellantis_vehicles:
+  text: >-
+    Connects cars from Stellantis brands, such as Peugeot, Citroën, DS, Opel and Fiat. It shows
+    charge or fuel, range, mileage and location, and can start charging or pre-heat the cabin where
+    supported.
+  source: https://github.com/andreadegiovine/homeassistant-stellantis-vehicles
+
+surepetcare:
+  text: >-
+    Connects Sure Petcare cat and pet flaps, feeders and Felaqua water dispensers. It shows whether
+    each pet is in or out, how much water is left and battery levels, and can lock the flap.
+  source: https://www.home-assistant.io/integrations/surepetcare/
+
+switchbot_cloud:
+  text: >-
+    Controls SwitchBot devices that are linked to a SwitchBot hub or account, such as curtains,
+    locks, lights, plugs, fans and robot vacuums. It also shows readings from its sensors.
+  source: https://www.home-assistant.io/integrations/switchbot_cloud/
+
+tado:
+  text: >-
+    Controls tado° heating, hot water and air conditioning. You can set the temperature of each room
+    and switch between home and away, and it notices when a window is open. Tado X isn't supported.
+  source: https://www.home-assistant.io/integrations/tado/
+
+tailscale:
+  text: >-
+    Shows the devices on your Tailscale private network. You can see when each was last online, its
+    address, whether it needs an update, and when its key expires.
+  source: https://www.home-assistant.io/integrations/tailscale/
+
+tankerkoenig:
+  text: >-
+    Shows fuel prices at petrol stations in Germany, and whether they are open. You can be told when
+    the price drops at the stations you choose.
+  source: https://www.home-assistant.io/integrations/tankerkoenig/
+
+teamtracker:
+  text: >-
+    Shows live scores and upcoming games for sports teams and athletes, using data from ESPN. It
+    covers football, basketball, baseball, ice hockey, tennis, golf, motor racing and more.
+  source: https://github.com/vasqued2/ha-teamtracker
+
+telegram_bot:
+  text: >-
+    Sends messages, photos and files from Home Assistant through a Telegram bot. It can also receive
+    messages and commands, so you can control your home from a Telegram chat.
+  source: https://www.home-assistant.io/integrations/telegram_bot/
+
+tesla_custom:
+  text: >-
+    Connects Tesla cars, solar panels and Powerwall batteries. It shows charge, range, doors,
+    location and energy, and can lock the car, start charging or turn on the climate control.
+  source: https://github.com/alandtse/tesla
+
+tesla_fleet:
+  text: >-
+    Connects Tesla cars, solar panels, Powerwall batteries and wall chargers through Tesla's
+    official service. It shows charge, location and energy, and lets you control charging, climate,
+    locks and more.
+  source: https://www.home-assistant.io/integrations/tesla_fleet/
+
+tessie:
+  text: >-
+    Connects Tesla cars and energy products through a Tessie subscription. It shows charge, range,
+    location and energy, and lets you control charging, climate, locks, windows and security modes.
+  source: https://www.home-assistant.io/integrations/tessie/
+
+tibber:
+  text: >-
+    Shows electricity prices, use and costs for Tibber customers. With a Tibber Pulse or Watty it
+    shows your power use live, and it can send notifications to the Tibber app.
+  source: https://www.home-assistant.io/integrations/tibber/
+
+tile:
+  text: >-
+    Shows the last known location of your Tile trackers, such as those on keys or bags. The Tile app
+    on your phone does the tracking.
+  source: https://www.home-assistant.io/integrations/tile/
+
+todoist:
+  text: >-
+    Shows your Todoist projects as to-do lists and calendars. You can add, change and complete tasks
+    from a dashboard, by voice or in automations.
+  source: https://www.home-assistant.io/integrations/todoist/
+
+tomorrowio:
+  text: >-
+    Shows weather, air quality, pollen and fire risk for the place you choose, using the Tomorrow.io
+    service.
+  source: https://www.home-assistant.io/integrations/tomorrowio/
+
+tractive:
+  text: >-
+    Shows where your pet is, using a Tractive GPS tracker on its collar. It also shows activity,
+    sleep and battery level, and can turn on live tracking, the tracker's light or its buzzer.
+  source: https://www.home-assistant.io/integrations/tractive/
+
+tuya:
+  text: >-
+    Connects devices from the Smart Life and Tuya Smart apps, which are sold under many brands. You
+    can control lights, plugs, blinds, heating, cameras, vacuums and more, and see readings from
+    sensors.
+  source: https://www.home-assistant.io/integrations/tuya/
+
+vag_connect:
+  text: >-
+    Connects cars from the Volkswagen Group: Volkswagen, Audi, Škoda, SEAT, CUPRA, Porsche and
+    Bentley. It shows charge or fuel, range, doors and location, and can control charging, climate
+    and locks where supported.
+  source: https://github.com/its-me-prash/vwgroup-connect-ha
+
+verisure:
+  text: >-
+    Connects a Verisure home alarm. You can arm and disarm it, control smart locks and plugs, see
+    door, window and temperature sensors, and view pictures from its cameras.
+  source: https://www.home-assistant.io/integrations/verisure/
+
+vesync:
+  text: >-
+    Controls Levoit, Etekcity and Cosori devices that use the VeSync app, such as air purifiers,
+    humidifiers, fans, plugs and lights. It also shows readings from them, and the progress of
+    supported air fryers.
+  source: https://www.home-assistant.io/integrations/vesync/
+
+vicare:
+  text: >-
+    Controls Viessmann heating, hot water and ventilation that use the ViCare app. You can set
+    temperatures and modes, and see readings from the system, such as energy use and temperatures.
+  source: https://www.home-assistant.io/integrations/vicare/
+
+volvo:
+  text: >-
+    Connects Volvo cars. It shows fuel or charge, range, mileage, doors, windows, tyre warnings and
+    location, and can lock the car or turn on the climate control where the car supports it.
+  source: https://www.home-assistant.io/integrations/volvo/
+
+wallbox:
+  text: >-
+    Connects Wallbox electric car chargers. You can see charging status, power and energy, pause or
+    resume charging, lock the charger, and change the charging current.
+  source: https://www.home-assistant.io/integrations/wallbox/
+
+waqi:
+  text: >-
+    Shows the air quality index from monitoring stations near the places you choose, using the World
+    Air Quality Index project. You can be told when the air is bad.
+  source: https://www.home-assistant.io/integrations/waqi/
+
+waste_collection_schedule:
+  text: >-
+    Shows when your bins will be collected, and which ones, on a calendar and as sensors. It gets
+    the dates from your council or waste company, and supports many of them around the world.
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
+
+waze_travel_time:
+  text: >-
+    Shows how long a journey by car will take now, using live traffic from Waze. You can use it to
+    know when to leave for work.
+  source: https://www.home-assistant.io/integrations/waze_travel_time/
+
+withings:
+  text: >-
+    Shows health data from Withings scales, watches, sleep mats and blood pressure monitors, such as
+    weight, heart rate, sleep and activity.
+  source: https://www.home-assistant.io/integrations/withings/
+
+wundergroundpws:
+  text: >-
+    Shows readings from a personal weather station listed on Weather Underground, with a forecast
+    for its location. It can be your own station or one nearby.
+  source: https://github.com/cytech/Home-Assistant-wundergroundpws
+
+wyzeapi:
+  text: >-
+    Controls Wyze devices, such as lights, plugs, switches, locks, thermostats and the home alarm.
+    It can also turn Wyze cameras on and off.
+  source: https://github.com/SecKatie/ha-wyzeapi
+
+xbox:
+  text: >-
+    Controls Xbox consoles. You can turn the console on and off, open games and apps, and use Home
+    Assistant as a remote control. It also shows whether friends are online and what they are
+    playing.
+  source: https://www.home-assistant.io/integrations/xbox/
+
+xiaomi_cloud_map_extractor:
+  text: >-
+    Shows a live map from robot vacuums made by Xiaomi, Roborock, Viomi, Roidmi and Dreame,
+    including where the robot is and the path it has taken.
+  source: https://github.com/PiotrMachowski/Home-Assistant-custom-components-Xiaomi-Cloud-Map-Extractor
+
+xiaomi_home:
+  text: >-
+    Xiaomi's own integration for its smart devices, such as lights, air purifiers, vacuums and
+    sensors. You can control them and see their status.
+  source: https://github.com/XiaoMi/ha_xiaomi_home
+
+xiaomi_miot:
+  text: >-
+    Connects most Xiaomi Mi Home devices, including lights, fans, air purifiers, vacuums, cameras
+    and sensors. It works out what each device can do, and adds the right controls automatically.
+  source: https://github.com/al-one/hass-xiaomi-miot
+
+xtend_tuya:
+  text: >-
+    Adds to the official Tuya integration. It fills in missing controls and sensors for devices from
+    the Smart Life and Tuya Smart apps, including locks and energy readings.
+  source: https://github.com/azerty9971/xtend_tuya
+
+yale:
+  text: >-
+    Connects Yale smart locks and doorbells that use the Yale Home app. You can lock and unlock
+    doors, see whether they are open or locked, and react when someone rings the doorbell.
+  source: https://www.home-assistant.io/integrations/yale/
+
+yandex_smart_home:
+  text: >-
+    Makes your Home Assistant devices available in Yandex's smart home, so you can control them by
+    voice with Alice. It can also link them to VK's assistant, Marusia.
+  source: https://github.com/dext0r/yandex_smart_home
+
+yolink:
+  text: >-
+    Connects YoLink devices, such as door, motion, water leak and temperature sensors, plugs, locks,
+    sirens and water valves. You can see their status and control the ones that allow it.
+  source: https://www.home-assistant.io/integrations/yolink/
+
+zaptec:
+  text: >-
+    Connects Zaptec electric car chargers. It shows charging status, current and energy, and lets
+    you start, stop or limit charging.
+  source: https://github.com/custom-components/zaptec
+
+zonneplan_one:
+  text: >-
+    Shows data from the Dutch energy company Zonneplan, including energy prices, your gas and
+    electricity use and what your solar panels produce. It also supports Zonneplan's home battery
+    and car charger.
+  source: https://github.com/fsaris/home-assistant-zonneplan-one

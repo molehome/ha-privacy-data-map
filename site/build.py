@@ -632,7 +632,31 @@ def view_panel(x: dict, v: dict) -> str:
   </section>"""
 
 
-def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
+def load_about() -> dict[str, dict]:
+    """What each integration does, in a paragraph, with the page it was written from."""
+    return yaml.safe_load((KB / "_about.yaml").read_text()) or {}
+
+
+def about_html(item: dict | None) -> str:
+    """The paragraph under an entry's name. It isn't part of the entry, so it isn't reviewed."""
+    if not item:
+        return ""
+    label = (
+        "Home Assistant documentation"
+        if host(item["source"]) == "home-assistant.io"
+        else "Project page"
+    )
+    return (
+        f'<p class="about">{e(item["text"])} '
+        f'<a class="src" href="{e(item["source"])}" rel="noopener noreferrer">{label}</a></p>'
+    )
+
+
+def entry_page(
+    x: dict,
+    no_policy: dict[str, dict] | None = None,
+    about: dict[str, dict] | None = None,
+) -> str:
     vs = x["_views"]
     cats = "".join(
         f"<li>{e(CATEGORY_LABELS.get(c, c))}</li>" for c in x.get("categories") or []
@@ -665,6 +689,7 @@ def entry_page(x: dict, no_policy: dict[str, dict] | None = None) -> str:
     <div>
       <h1>{e(x["name"])}</h1>
       <p class="lede">{e(x["vendor"])}</p>
+      {about_html((about or {}).get(x["domain"]))}
       <p class="meta"><code>{e(x["domain"])}</code> Checked {e(x["last_checked"])} by {e(x["checked_by"])}</p>
       <p class="meta">Policies in this entry: {e(", ".join(v["label"] for v in vs))}.
       Medals are earned separately for each region's policy. Home Assistant shows the one for the country set in
@@ -1051,10 +1076,11 @@ def main() -> None:
     )
     write(".well-known/security.txt", SECURITY_TXT)
     no_policy = load_no_policy()
+    about = load_about()
     write("index.html", home(entries))
     write("kb/index.html", kb_index(entries, no_policy))
     for x in entries:
-        write(f"kb/{x['domain']}/index.html", entry_page(x, no_policy))
+        write(f"kb/{x['domain']}/index.html", entry_page(x, no_policy, about))
         for v in x["_views"]:
             write(v["review_path"].lstrip("/") + "index.html", review_page(x, v))
     write("request/index.html", request_page())

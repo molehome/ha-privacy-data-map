@@ -141,6 +141,7 @@ textarea { min-height: 13rem; max-height: 44rem; line-height: 1.5; resize: verti
 .crumbs a::before { content: "‹ "; }
 .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; padding-bottom: 1.5rem; border-bottom: 2px solid var(--ink); margin-bottom: 2rem; }
 .entry-head .lede { margin: 0 0 0.6rem; }
+.entry-head .about { margin: 0 0 1.1rem; max-width: 46rem; line-height: 1.6; }
 .entry-head .meta { margin: 0; color: var(--muted); font-size: 0.95rem; display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; }
 .entry-medal { display: flex; flex-direction: column; align-items: flex-end; gap: 0.9rem; }
 .medal-note { margin: -0.4rem 0 0; font-size: 0.85rem; color: var(--muted); max-width: 18rem; text-align: right; }

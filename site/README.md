@@ -6,6 +6,7 @@ a Cloudflare Worker serves them and runs the review API.
 | Path | What |
 | --- | --- |
 | `build.py` | Builds `dist/` from the knowledge base |
+| `../kb/_about.yaml` | What each integration does: the paragraph under its name |
 | `src/` | Styles, page script, headers, redirects, privacy notice, panel screenshots, self-hosted fonts (OFL) |
 | `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
 | `worker/index.js` | The API: reviews, medals, live medals, integration requests, policy links; daily clean-up |
