@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-24. v0.1.0 is the latest release; 0.2.0b22 is meant to be the last beta, and `main` holds what will be 0.2.0. The maintainer builds it in early January. **Feature freeze until then: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-27. v0.1.0 is the latest release; 0.2.0b23 is the latest beta, and `main` holds what will be 0.2.0. The maintainer builds it in early January. **Feature freeze until then: fixes, data and documentation only.** New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
@@ -41,6 +41,9 @@ Expected: 0.2.0 in the first week of January 2027, by the maintainer, then 0.2.1
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or 0.2.0. So there is no 0.1.1.
+
+**Downloads** of `privacy_data_map.zip` are the count of homes, from 0.2.0b23 on. Each home fetches a release once, so one release's
+total is roughly the homes that moved to it. Reinstalls and bots add to it, and homes that skip a version are missing from it.
 
 ## Infrastructure
 

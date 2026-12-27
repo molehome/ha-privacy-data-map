@@ -11,6 +11,7 @@ The detail behind the [README](../README.md). It describes the next version, 0.2
 - [Exposures you can act on](#exposures-you-can-act-on)
 - [DNS lookups](#dns-lookups-off-by-default)
 - [DNS community sharing](#dns-community-sharing-off-by-default)
+- [How we count homes](#how-we-count-homes)
 
 ## How each fact is known
 
@@ -209,3 +210,11 @@ It is used only to find and fix the DNS servers it can't read, to check that wha
 - **Other homes can be wrong**, so what they work out is shown as Likely, and never on its own says that an integration isn't local. If homes disagree, it isn't used.
 
 The code is in [`sharing.py`](../custom_components/privacy_data_map/sharing.py) and [`site/worker/share.js`](../site/worker/share.js). The design and its limits are in [docs/SHARING.md](SHARING.md), and the [privacy notice](https://privacydatamap.org/privacy/#sharing) covers it.
+
+## How we count homes
+
+GitHub counts how many times each release is downloaded. We see only the total, and use it to know roughly how many homes use Privacy Data Map.
+
+- **Your Home Assistant sends nothing extra.** The Marketplace (or HACS) already fetched each release from GitHub, and still does. Privacy Data Map isn't involved.
+- **We never see who.** No addresses, countries or times: one number per release, which [GitHub shows to anyone](https://api.github.com/repos/molehome/ha-privacy-data-map/releases).
+- **It isn't linked to anything else**, such as reviews or DNS community sharing. We don't count medal downloads.

@@ -9,7 +9,7 @@ and queue; this page has what you need first.
 | --- | --- |
 | Latest release | v0.1.0 |
 | Next release | **0.2.0, in early January. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
-| Latest beta | v0.2.0b22, meant to be the last one: 0.2.0 but for its number (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded and one switch for sharing, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b23, 0.2.0 but for its number (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
 | Private repository | `ha-privacy-data-map-dev` is no longer used and can be deleted |
@@ -59,6 +59,9 @@ and queue; this page has what you need first.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
 - **Only the maintainer changes the first two version numbers or makes a beta.** Automation raises the last number, for data
   only. Until 0.2.0 is out it releases nothing.
+- **Every release must carry `privacy_data_map.zip`.** `hacs.json` tells the Marketplace to install it, so a release without it can't be installed.
+  The Release workflow attaches it: never create a release by hand. Never rename the file: the maintainer's dashboard counts it by name.
+- **Never count medal downloads**, not even as a total. The privacy notice says nothing is kept about them.
 - **No normal release while a beta is in play.** See [Releases](NEXT.md#releases).
 - **Never put the DNS token, password or user name in the config entry's `options`.** Home Assistant hands
   options to connected tools, including AI assistants. They live in `data`. Don't print them, and don't ask for them in a chat.
@@ -91,7 +94,7 @@ before the release, change it too. The release workflow uses the file named afte
 ## How to work on it
 
 Standing instructions for Claude are in [CLAUDE.md](../CLAUDE.md). Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
-`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release. It runs every check on that commit first and publishes nothing if one fails, so allow about three minutes. It works out whether the
+`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release. It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
 version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.
