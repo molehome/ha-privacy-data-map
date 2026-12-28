@@ -6,5 +6,5 @@
     "dev": "python3 build.py && wrangler dev",
     "deploy": "python3 build.py && wrangler deploy"
   },
-  "devDependencies": { "wrangler": "4.176.0" }
+  "devDependencies": { "wrangler": "4.177.0" }
 }
