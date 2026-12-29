@@ -173,11 +173,15 @@ that build their hostnames while running. The code is `timing.py`.
   clues (steps 6 and 7) can't work on those.
 - Attribution runs from the first day; only alerts are held back.
 - **A baseline treats what is already happening as normal**, including anything unwanted. So learning ends with a
-  summary in the panel that names every domain, once, under what we know about it (says it's local, unexplained, used by an
-  integration that isn't set up, best guess, matched), and a notification that gives totals only: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
+  summary in the panel that names every domain, once, under what we know about it (says it's local, unexplained, from an
+  integration you no longer have or never had, best guess, matched), and a notification that gives totals only: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
 - The baseline is kept per registrable domain *and* integration. A known domain that a different integration starts
   using counts as new. Shared cloud hosts are kept by full hostname, so one Amazon address doesn't hide the rest.
 - Adding an integration later does not restart learning.
+- **Learning can meet integrations that are already gone**, because past lookups can be older than Privacy Data Map. Lookups are
+  matched against what is installed now, so these came out as "not set up here", with no reason. Home Assistant keeps the
+  entities of a removed integration for 30 days, with the date, so the panel says "You removed it on 19 Dec, and the lookups stopped the same day".
+  Candidates that were never here are dropped. Without such a record (it had no entities, or was never here) it claims nothing.
 
 ### What counts as an anomaly
 

@@ -19,7 +19,7 @@ from homeassistant.config_entries import (
 )
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.data_entry_flow import FlowResultType
-from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
@@ -637,6 +637,50 @@ async def test_turning_an_integration_off_identifies_it(
     row = rows(entry)["unexplained-example.com"]
     assert row["owner_ids"] == ["gadget"]
     assert row["confidence"] == "not_set_up"
+
+
+async def test_lookups_from_a_removed_integration_are_explained(
+    hass: HomeAssistant,
+    setup_dns,
+    telltale: FakeTelltale,
+    freezer,
+    entity_registry: er.EntityRegistry,
+) -> None:
+    """Learning from the past can find an integration that was gone before we came."""
+    start = dt_util.utcnow()
+    freezer.move_to(NOW - timedelta(days=5))
+    mock_integration(hass, MockModule("smartthings"))
+    old = MockConfigEntry(domain="smartthings", title="SmartThings")
+    old.add_to_hass(hass)
+    entity_registry.async_get_or_create(
+        "switch", "smartthings", "washer", config_entry=old
+    )
+    await hass.config_entries.async_remove(old.entry_id)
+    freezer.move_to(start)
+    telltale.look_up("api.smartthings.com", NOW - timedelta(days=5, hours=1))
+    entry = await setup_dns(learn_from_history=True)
+    await step(entry, freezer, minutes=15)
+    row = rows(entry)["smartthings.com"]
+    assert row["confidence"] == "not_set_up"
+    # Others use this address too, but only this one was ever here.
+    assert row["owners"] == ["Smartthings"]
+    assert row["removed_on"] == row["last"]
+    assert row["quiet"]
+    # The public form doesn't say what was removed, or when.
+    assert row["removed_on"] not in row["report_url"]
+
+
+async def test_no_claim_of_a_removal_without_a_record(
+    setup_dns, telltale: FakeTelltale, freezer
+) -> None:
+    """A device that was only removed from an integration, or nothing at all."""
+    entry = await setup_dns()
+    telltale.look_up("api.smartthings.com", NOW + timedelta(minutes=1))
+    await step(entry, freezer, minutes=15)
+    row = rows(entry)["smartthings.com"]
+    assert row["removed_on"] is None
+    assert not row["quiet"]
+    assert len(row["owners"]) > 1
 
 
 async def test_left_over_addresses_leave_the_list(

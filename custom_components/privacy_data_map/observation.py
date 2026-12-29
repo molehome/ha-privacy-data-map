@@ -26,7 +26,7 @@ from homeassistant.config_entries import (
     ConfigEntryState,
 )
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
-from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.helpers.dispatcher import (
     async_dispatcher_connect,
     async_dispatcher_send,
@@ -117,6 +117,8 @@ MAX_HOSTS = 3000
 # An address of an integration that isn't set up here leaves the list once it has been
 # quiet this long: it was left over from one that has been removed.
 QUIET_DAYS = timedelta(days=30)
+# Not looked up for this long: it has probably stopped.
+STOPPED_AFTER = timedelta(days=2)
 
 CONFIDENCE_OWN = "home_assistant"
 CONFIDENCE_MATCHED = "matched"
@@ -150,7 +152,7 @@ _REASONS = {
     ),
     STEP_OBSERVED: "At least ten other homes worked this out and shared it",
     STEP_TIMING: "First seen just after it was added or reloaded",
-    STEP_NOT_SET_UP: "Known to use this address, but not set up here. You may have removed it",
+    STEP_NOT_SET_UP: "Known to use this address, but not installed here",
 }
 _OWN_ADDRESS = "Your Home Assistant's own address"
 _SHARED_NOTE = "A shared cloud host: its name can't say who uses it"
@@ -1105,8 +1107,12 @@ class DnsObserver:
         rows = self._rows(data) if data and self._matcher else []
         quiet = _day(dt_util.utcnow() - QUIET_DAYS)
         rows = [r for r in rows if not _left_over(r, quiet)]
+        removed = _removed_integrations(self.hass)
         for row in rows:
             row["report_url"] = _report_url(row)
+            # After the form's link: when something was removed stays in the panel.
+            if row["confidence"] == CONFIDENCE_NOT_SET_UP:
+                self._explain_not_set_up(row, removed)
         return {
             "status": {
                 "server": SOURCES[
@@ -1126,6 +1132,19 @@ class DnsObserver:
             "summary": data["summary"] if data else None,
             "rows": rows,
         }
+
+    def _explain_not_set_up(self, row: dict[str, Any], removed: dict[str, str]) -> None:
+        """Say why an integration that isn't here was looked up, if we can tell.
+
+        The usual reason is that it was here: learning can start from lookups older
+        than Privacy Data Map itself. Home Assistant remembers what was removed.
+        """
+        was_here = [o for o in row["owner_ids"] if o in removed]
+        if was_here:
+            # The ones that were never here can't have asked.
+            row["owners"] = [self._name(o) for o in was_here]
+        row["removed_on"] = max((removed[o] for o in was_here), default=None)
+        row["quiet"] = row["last"] < _day(dt_util.utcnow() - STOPPED_AFTER)
 
     def apply_to(self, report: dict[str, Any]) -> None:
         """Add what was observed to the record of processing."""
@@ -1207,6 +1226,20 @@ def _alert(row: dict[str, Any]) -> str | None:
     ):
         return ALERT_UNKNOWN
     return None
+
+
+def _removed_integrations(hass: HomeAssistant) -> dict[str, str]:
+    """Integrations removed lately, and the day each was.
+
+    Home Assistant keeps their entities for 30 days in case they come back. One that
+    had no entities leaves no trace, so "not here" doesn't mean "never removed".
+    """
+    removed: dict[str, str] = {}
+    for entity in er.async_get(hass).deleted_entities.values():
+        if entity.orphaned_timestamp is not None:
+            day = _day(dt_util.utc_from_timestamp(entity.orphaned_timestamp))
+            removed[entity.platform] = max(day, removed.get(entity.platform, day))
+    return removed
 
 
 def _left_over(row: dict[str, Any], quiet: str) -> bool:

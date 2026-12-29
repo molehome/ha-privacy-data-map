@@ -653,10 +653,8 @@ class PrivacyDataMapPanel extends HTMLElement {
     ${this._dnsFold("dns-unknown", "Not identified", unknown,
       `Addresses we couldn't tie to any integration. Every home has a few.
         You don't need to do anything, but a report helps identify them for everyone.`)}
-    ${this._dnsFold("dns-not-set-up", "Not set up here", notSetUp,
-      `We know which integration uses these addresses, but you don't have it set up. Usually it's one you removed or ignored,
-        and there is nothing to do. Each leaves this list after 30 days without a lookup.
-        If the last one is recent, something may still be using it, such as an add-on.`)}`;
+    ${this._dnsFold("dns-not-set-up", "No longer installed, or never was", notSetUp,
+      `We know which integration uses these addresses, but it isn't installed now. Each leaves this list after 30 days without a lookup.`)}`;
   }
 
   /** A section that starts closed. Nothing at all when it has no rows. */
@@ -1066,8 +1064,10 @@ class PrivacyDataMapPanel extends HTMLElement {
       ${part("Says it's local, but looked up the internet", "These integrations say they only work inside your home.",
         local.map((r) => `${host(r.domain)}: ${esc(listOr(r.owners))}${r.choice === "expected" ? ` <span class="muted">(you marked this as expected)</span>` : ""}`))}
       ${part("Nothing explains these", "We couldn't tie them to any integration. Every home has a few.", none.map((r) => host(r.domain)))}
-      ${part("Used by an integration you don't have", "We know who uses these addresses, but it isn't set up here. Usually you removed it, or Home Assistant found the device and you never added it.",
-        gone.map((r) => `${host(r.domain)}: used by ${esc(listOr(r.owners))}. Last looked up ${esc(fmtDay(r.last))}`))}
+      ${part("From an integration you no longer have installed", "Removed in the last 30 days.",
+        gone.filter((r) => r.removed_on).map((r) => `<strong>${esc(listOr(r.owners))}</strong>: ${host(r.domain)}. ${esc(whyNotHere(r))}`))}
+      ${part("From an integration that isn't installed", "We know who uses these addresses, but Home Assistant has no record of it being here in the last 30 days.",
+        gone.filter((r) => !r.removed_on).map((r) => `<strong>${esc(listOr(r.owners))}</strong>: ${host(r.domain)}. ${esc(whyNotHere(r))}`))}
       ${part("Our best guess", "Probably right, but not certain. The least certain come first.",
         guess.map((r) => `${host(r.domain)}: ${r.confidence === "possibly" ? "possibly " : ""}${esc(listOr(r.owners))}`))}
       ${
@@ -1130,7 +1130,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         }${r.choice === "expected" ? ` <span class="pill neutral">Expected</span>` : ""}${
           r.blocked ? ` <span class="pill neutral">Blocked</span>` : ""
         }
-          <div class="small muted">${esc(r.reason)}</div>${
+          <div class="small muted">${esc(r.confidence === "not_set_up" ? whyNotHere(r) : r.reason)}</div>${
             buttons.length ? `<div class="dns-actions">${buttons.join("")}</div>` : ""
           }${
             report
@@ -1455,7 +1455,7 @@ const DNS_LABELS = {
   one_of: "One of these",
   likely: "Likely",
   possibly: "Possibly",
-  not_set_up: "Not set up here",
+  not_set_up: "Not installed",
   not_identified: "Not identified",
 };
 
@@ -1468,6 +1468,22 @@ const DNS_ORDER = ["possibly", "likely", "one_of", "matched", "home_assistant"];
 // Least certain first.
 const DNS_GUESS = ["possibly", "one_of", "likely"];
 const DNS_UNKNOWN = new Set(["not_identified", "not_set_up"]);
+
+// Why an address was looked up for an integration that isn't installed. Says only what is known.
+function whyNotHere(r) {
+  const last = fmtDay(r.last);
+  if (r.removed_on) {
+    const gone = `You removed it on ${fmtDay(r.removed_on)}`;
+    if (r.last < r.removed_on) return `${gone}. The last lookup was on ${last}, before that. Nothing to do.`;
+    if (r.last === r.removed_on) return `${gone}, and the lookups stopped the same day. Nothing to do.`;
+    return r.quiet
+      ? `${gone}. The last lookup was on ${last}, and they have stopped since. Nothing to do.`
+      : `${gone}, but it was still looked up on ${last}. Something else may be using it, such as an add-on.`;
+  }
+  return r.quiet
+    ? `The last lookup was on ${last}, and they have stopped since. Nothing to do.`
+    : `Last looked up on ${last}. Something else may be using it, such as an add-on.`;
+}
 
 // How many lookups are waiting for the user, for the tab's label.
 function dnsOpen(dns) {
