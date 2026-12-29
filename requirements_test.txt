@@ -1,5 +1,5 @@
 pytest-homeassistant-custom-component==0.13.375
-home-assistant-frontend==20261125.6
+home-assistant-frontend==20261223.0
 ruff==0.17.8
 jsonschema==4.26.0
 tldextract==5.4.0
