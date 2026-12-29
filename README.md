@@ -6,7 +6,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and what that company says it does with it.
 
-- **Runs on your Home Assistant.** No account, no telemetry, and no network calls unless you turn one on.
+- **Runs on your Home Assistant.** No account. No telemetry and no network calls, unless you turn them on.
 - **Changes nothing.** It reads your setup. It never edits your integrations or blocks traffic.
 - **Shows its evidence.** Every fact says how it is known, and links to the vendor's own policy where there is one.
 
@@ -17,7 +17,42 @@
 
 _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._
 
-This page describes the next version, 0.2.0, which isn't out yet. [What's new](docs/releases/v0.2.0.md) lists what 0.1.0 doesn't have.
+> **This page describes 0.2.0, which isn't out yet.** The Marketplace installs 0.1.1, and [its own page](https://github.com/molehome/ha-privacy-data-map/tree/v0.1.1#readme) describes that.
+
+## Which version has what
+
+**0.1.1, the current version:** the record of processing, exposures, alerts, the report and optional medal updates, with privacy and safety fixes over 0.1.0. [Release notes](docs/releases/v0.1.1.md)
+
+| Fixed in 0.1.1 | Before |
+| --- | --- |
+| Scans only read voice assistant settings. Entities you haven't decided about show as "not decided yet" | A scan could save Home Assistant's default for them, usually "not exposed" for Alexa and Google |
+| Google Drive backups are called "Google Drive" | Alerts, the stored file and the downloaded report held the account's email address |
+| AI agents go by their integration's name in alerts and the downloaded report | They used the name you gave them |
+| Medal downloads, if you turned them on, can't carry cookies | They used Home Assistant's shared session |
+| Only administrators and automations can run `privacy_data_map.rescan` | Any user could |
+| The stored file is private | Other accounts on the same machine could read it |
+| Reloading during a scan is safe | It could stop later scans until a restart |
+
+**0.2.0, the next version,** has those fixes and adds:
+
+- **What you send:** a page listing what your own automations, scripts, dashboards, voice commands and AI instructions send out, and to whom, with an alert when that changes.
+- **DNS lookups (optional, off by default):** checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network.
+- **Exposures you can act on:** how to change each one, or mark it as fine with you.
+- **Alerts on your phone,** with a ready-made blueprint, and an Activity entity for your own automations.
+- **DNS community sharing (optional, off by default):** helps identify addresses nobody could name. You see everything before it is sent.
+- **A more complete map:** integrations set up in YAML, services you host yourself, phone notifications and outside AI tools.
+
+**What changes about your data in 0.2.0:**
+
+| | 0.1.1 | 0.2.0 |
+| --- | --- | --- |
+| Connections you can turn on | Medal downloads | Medal downloads, your own DNS server on your local network, and DNS community sharing with privacydatamap.org |
+| Telemetry | None | None, unless you turn on DNS community sharing. It never sends your list of integrations, your settings or an ID, and shows you each message |
+| Kept on your Home Assistant | The data flows you have reviewed | Also the names of automations and other things you set up that send data out and, if you use them, DNS results and what was shared |
+
+**What stays the same:** every connection is off until you turn it on. Updating turns nothing on, and saying yes to medals isn't a yes to anything else. It never changes your setup.
+
+[Everything new in 0.2.0](docs/releases/v0.2.0.md)
 
 ## Install
 

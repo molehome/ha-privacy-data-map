@@ -7,11 +7,11 @@ and queue; this page has what you need first.
 
 | | |
 | --- | --- |
-| Latest release | v0.1.0 |
+| Latest release | v0.1.1 (29 December): the privacy and safety fixes, on v0.1.0's code. Made from a temporary branch, because `main` holds 0.2.0 |
 | Next release | **0.2.0, possibly within days. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
 | Latest beta | v0.2.0b24 (b23 plus the exposure fix the Marketplace reviewer asked for), 0.2.0 but for its number (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
-| Marketplace listing | hacs/default #16920: **changes requested on 29 December** (scans saved exposure settings). Fixed in b24. The reviewer wants a new full release, so once 0.2.0 is out, the maintainer re-requests the review. Don't comment on it, open another or move the v0.1.0 tag |
+| Marketplace listing | hacs/default #16920: **changes requested on 29 December** (scans saved exposure settings). Fixed in 0.1.1 and b24. The maintainer re-requests the review for 0.1.1. Don't comment on it, open another or move a released tag |
 
 ## What to do next
 
@@ -28,8 +28,8 @@ and queue; this page has what you need first.
    No more than three evenly spaced rounds, or it takes them for an integration reloading itself.
 5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
    (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
-6. **To build 0.2.0, when the maintainer says so:** set `manifest.json` to 0.2.0; take "the next version, which isn't out yet" out of
-   the README and the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
+6. **To build 0.2.0, when the maintainer says so:** set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
+   the README, and "which isn't out yet" out of the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
    runs Actions → Release. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
 
 ## Known, and expected
@@ -88,7 +88,7 @@ and queue; this page has what you need first.
 
 ## Release notes for 0.2.0
 
-[releases/v0.2.0.md](releases/v0.2.0.md) is ready, and written for people coming from v0.1.0 who never saw a beta. If anything changes
+[releases/v0.2.0.md](releases/v0.2.0.md) is ready, and written for people coming from 0.1.1 or 0.1.0 who never saw a beta. If anything changes
 before the release, change it too. The release workflow uses the file named after the version in `manifest.json`.
 
 ## How to work on it

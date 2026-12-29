@@ -1,13 +1,13 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-29. v0.1.0 is the latest release; 0.2.0b24 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. **Feature freeze until then: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-29. v0.1.1 is the latest release; 0.2.0b24 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. **Feature freeze until then: fixes, data and documentation only.** New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.0 released 2026-12-21 and submitted to hacs/default (#16920). `main` holds what will be 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: the maintainer builds it in early January |
+| Integration (`custom_components/privacy_data_map`) | v0.1.1 released 2026-12-29, after v0.1.0 on 2026-12-21; submitted to hacs/default (#16920). `main` holds what will be 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: the maintainer builds it in early January |
 | Knowledge base (`kb/`) | 209 entries, all drafts ("Needs review"); 10 of them incomplete (`radio_browser`, `forecast_solar`, `pirateweather`, `dwains_dashboard`, `energyzero`, `aemet`: no policy found; `blitzortung`: a short policy that covers its website only; `ecovacs`, `ariston`: policy only in the app; `mobile_app`: see its `gaps`). Another 38 list something that couldn't be checked, under `gaps`. Every "Not stated" answer was rechecked on 2026-12-24 |
 | What each integration does | A paragraph under the name of all 209 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
@@ -40,7 +40,7 @@ It writes the notes and runs the tests first. The fortnightly sweep (Saturday mo
 Expected: 0.2.0 in the first week of January 2027, by the maintainer, then 0.2.1 from 9 January.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
-the next beta or 0.2.0. So there is no 0.1.1.
+the next beta or 0.2.0. 0.1.1 was the one exception: fixes only, for the Marketplace review.
 
 **Downloads** of `privacy_data_map.zip` are the count of homes, from 0.2.0b23 on. Each home fetches a release once, so one release's
 total is roughly the homes that moved to it. Reinstalls and bots add to it, and homes that skip a version are missing from it.
@@ -107,7 +107,7 @@ Nothing critical or high. No way found to reach email addresses, secrets or the 
 | L3 The medal refresh committed whatever the site sent | Entry names and medal levels are checked first |
 | L4 Names such as `constructor`, or a `null` body, caused a 500 | Answered with 400 or 404 |
 | L5 The privacy notice was wrong about where Turnstile runs and how soon unconfirmed reviews go | Corrected, with network fingerprints and withdrawn reviews described |
-| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6. v0.1.0 still allows it. In 0.2.0's notes |
+| L6 Any Home Assistant user could call `rescan` | Administrators only, since 0.2.0b6 and 0.1.1 |
 | L7 No alert when a certificate is issued | Turned on for both domains |
 | L8 Spoofed mail was rejected but never reported | DMARC reports go to `dmarc@privacydatamap.org` |
 
@@ -131,8 +131,8 @@ Accepted, not fixed: HSTS not preloaded; anyone with `PEPPER` plus the database 
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
 4. **DNS lookups**: finish the trial, step 3d in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order).
-5. **Default Marketplace listing**: changes requested on hacs/default #16920 on 29 December, fixed in 0.2.0b24. After 0.2.0 is out, the
-   maintainer re-requests the review. Don't comment on it or open another. Once it's merged, take the custom-repository step out of the README.
+5. **Default Marketplace listing**: changes requested on hacs/default #16920 on 29 December, fixed in 0.1.1 and 0.2.0b24. The
+   maintainer re-requests the review for 0.1.1. Don't comment on it or open another. Once it's merged, take the custom-repository step out of the README.
 6. Later: Tier 3 generated "stays local" stubs.
 
 ## Knowledge base: how big it should get

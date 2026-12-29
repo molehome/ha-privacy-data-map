@@ -1,6 +1,6 @@
 # User guide
 
-The detail behind the [README](../README.md). It describes the next version, 0.2.0, which isn't out yet.
+The detail behind the [README](../README.md). It describes the next version, 0.2.0, which isn't out yet. For 0.1.1, the current version, see [its own page](https://github.com/molehome/ha-privacy-data-map/tree/v0.1.1#readme).
 
 - [How each fact is known](#how-each-fact-is-known)
 - [How it works](#how-it-works)
