@@ -72,6 +72,8 @@ class AssistantExposure:
     label: str
     enabled: bool | None
     entity_ids: list[str] = field(default_factory=list)
+    # How many entities have no saved answer for this assistant yet.
+    undecided: int = 0
 
 
 @dataclass(slots=True)
@@ -125,36 +127,44 @@ class CompanionDevice:
 
 
 def exposed_entities(hass: HomeAssistant) -> list[AssistantExposure]:
-    """Return what each known assistant can see."""
+    """Return what each known assistant can see, from the saved settings only.
+
+    Never ask Home Assistant whether an entity should be exposed: without a saved answer
+    it works out the default and saves it. Looking must not decide.
+    """
     try:
         from homeassistant.components.homeassistant.exposed_entities import (
             KNOWN_ASSISTANTS,
-            async_should_expose,
+            async_get_entity_settings,
         )
     except ImportError:
         _LOGGER.debug("Exposed entities API not available")
         return []
 
     cloud_enabled = _cloud_assistant_flags(hass)
-    entity_ids = hass.states.async_entity_ids()
+    settings: dict[str, Mapping[str, Mapping[str, Any]]] = {}
+    try:
+        for entity_id in hass.states.async_entity_ids():
+            try:
+                settings[entity_id] = async_get_entity_settings(hass, entity_id)
+            except HomeAssistantError:
+                settings[entity_id] = {}  # Nothing saved for it.
+    except (KeyError, AttributeError) as err:
+        _LOGGER.debug("Could not read exposures: %s", err)
     results: list[AssistantExposure] = []
     for assistant in KNOWN_ASSISTANTS:
         enabled = True if assistant == "conversation" else cloud_enabled.get(assistant)
-        try:
-            exposed = sorted(
-                entity_id
-                for entity_id in entity_ids
-                if async_should_expose(hass, assistant, entity_id)
-            )
-        except (KeyError, AttributeError) as err:
-            _LOGGER.debug("Could not read exposures for %s: %s", assistant, err)
-            exposed = []
+        saved = {
+            entity_id: found.get(assistant, {}).get("should_expose")
+            for entity_id, found in settings.items()
+        }
         results.append(
             AssistantExposure(
                 assistant=assistant,
                 label=ASSISTANT_LABELS.get(assistant, assistant),
                 enabled=enabled,
-                entity_ids=exposed,
+                entity_ids=sorted(e for e, answer in saved.items() if answer),
+                undecided=sum(answer is None for answer in saved.values()),
             )
         )
     return results
