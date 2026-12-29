@@ -269,7 +269,7 @@ class PrivacyDataMapPanel extends HTMLElement {
         ${body}
         <footer class="muted small">${
           report && report.live_medals
-            ? "Read-only · one network call, which you turned on: daily live medal updates (turn off in the integration's options)"
+            ? "Read-only · one network call, which you turned on: live medal updates (turn off in the integration's options)"
             : "Read-only · makes no network calls"
         } · stores labels and counts, never your data · not legal advice</footer>
       </div>`;

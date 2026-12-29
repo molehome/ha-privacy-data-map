@@ -1,4 +1,4 @@
-"""Opt-in live medal updates: the integration's only network call.
+"""Opt-in live medal updates: the only network call in this version.
 
 Off by default. It runs only if you turn on "Live medal updates" in the
 integration's options. When on, once a day at a random

@@ -4,7 +4,7 @@
 
 > **Status:** v0.1.1. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
-> **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on.
+> **Network calls: none, unless you turn one on.** Out of the box Privacy Data Map never connects to the internet. This version has one you can turn on: [live medal updates](#live-medal-updates-optional-off-by-default). 0.2.0 adds two more, also off by default. [What changes and what doesn't](#coming-in-020)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/src/img/panel-record-dark.webp">
@@ -29,7 +29,7 @@ Privacy and safety fixes only. No new features, and nothing new is sent anywhere
 
 ## Coming in 0.2.0
 
-**Not in this version.** 0.2.0 is being tested as a beta. Everything that connects to anything stays off until you turn it on.
+**Not in this version.** 0.2.0 is being tested as a beta.
 
 - **What you send:** a page listing what your own automations, scripts, dashboards, voice commands and AI instructions send out, and to whom, with an alert when that changes.
 - **DNS lookups (optional, off by default):** checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network.
@@ -37,6 +37,16 @@ Privacy and safety fixes only. No new features, and nothing new is sent anywhere
 - **Alerts on your phone,** with a ready-made blueprint, and an Activity entity for your own automations.
 - **DNS community sharing (optional, off by default):** helps identify addresses nobody could name. You see everything before it is sent.
 - **A more complete map:** integrations set up in YAML, services you host yourself, phone notifications and outside AI tools.
+
+**What changes about your data in 0.2.0:**
+
+| | 0.1.1 | 0.2.0 |
+| --- | --- | --- |
+| Connections you can turn on | Medal downloads | Medal downloads, your own DNS server on your local network, and DNS community sharing with privacydatamap.org |
+| Telemetry | None | None, unless you turn on DNS community sharing. It never sends your list of integrations, your settings or an ID, and shows you each message |
+| Kept on your Home Assistant | The data flows you have reviewed | Also the names of automations and other things you set up that send data out and, if you use them, DNS results and what was shared |
+
+**What stays the same:** every connection is off until you turn it on. Updating turns nothing on, and saying yes to medals isn't a yes to anything else. It never changes your setup.
 
 [The full list](https://github.com/molehome/ha-privacy-data-map/blob/main/docs/releases/v0.2.0.md)
 
@@ -142,7 +152,7 @@ More reviews that keep an entry at the same medal don't create an update.
 
 ### Live medal updates (optional, off by default)
 
-**This is the only network call Privacy Data Map can make, and it happens only if you turn it on.** It is off when you
+**It happens only if you turn it on, and it is the only network call in this version.** It is off when you
 install, and it stays off unless you open **Settings → Devices & services → Privacy Data Map → Configure** and switch it on.
 
 | | |
@@ -157,7 +167,7 @@ The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals
 
 ## Design principles
 
-- **No network calls unless you ask.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. The single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Links in the panel only open in your browser when you click them.
+- **No network calls unless you turn one on.** That stays true in every version. This one has no telemetry and no update checks. The knowledge base and medal snapshot ship inside each release. The one you can turn on in this version is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Links in the panel only open in your browser when you click them.
 - **Read-only.** It never changes your configuration or blocks traffic. Voice assistant settings are read without saving Home Assistant's defaults.
 - **Stores labels and counts, never your data.** No entity states, locations or history are copied.
 - **Facts, not verdicts.** No privacy score.
@@ -165,7 +175,7 @@ The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud:` and a fingerprint, with a label and the date of the first scan. No account names, entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Anyone signed in to your Home Assistant can see the sensors and repair cards, which name integrations and give counts, and Home Assistant keeps their history as it does for any other. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud:` and a fingerprint, with a label and the date of the first scan. No account names, entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Anyone signed in to your Home Assistant can see the sensors and repair cards, which name integrations and give counts, and Home Assistant keeps their history as it does for any other. Removing the integration deletes the file. This version sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
 
 ## How it works
 
