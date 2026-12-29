@@ -33,7 +33,11 @@ async def async_get_config_entry_diagnostics(
             for i in report.integrations
         ],
         "assistants": {
-            a.assistant: {"enabled": a.enabled, "exposed": len(a.entity_ids)}
+            a.assistant: {
+                "enabled": a.enabled,
+                "exposed": len(a.entity_ids),
+                "undecided": a.undecided,
+            }
             for a in report.assistants
         },
         "llm_agents": [

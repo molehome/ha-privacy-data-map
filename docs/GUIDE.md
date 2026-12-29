@@ -40,7 +40,7 @@ What a vendor says happens to the data comes from the bundled knowledge base: ea
 | Integrations set up in YAML | Their names in `configuration.yaml`, read after each start and after a reload. Nothing else in the file is kept, apart from the addresses below |
 | What you send | The configuration Home Assistant has loaded for automations, scripts, template helpers, dashboards, alerts, voice commands and AI agents: actions that carry text, pictures or states, and the integration behind each recipient |
 | Outside AI tools | Integrations that serve the Model Context Protocol (MCP), and the number of long-lived access tokens, never whose they are or what they are called |
-| Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud |
+| Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud. Only saved settings are read, and nothing is saved. An entity without one shows as **not decided yet**: Home Assistant settles it when the assistant first asks |
 | LLM agents | Config entries that provide `conversation` or `ai_task` entities, and whether they may control the home (the Assist API) |
 | Remote access, backups, Companion apps, recorder | Home Assistant Cloud preferences, backup settings, `mobile_app` registrations, recorder retention |
 

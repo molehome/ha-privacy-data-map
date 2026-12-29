@@ -90,7 +90,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 
 | Exposure | Reported | Why it matters |
 | --- | --- | --- |
-| Voice assistants | Entities exposed per assistant, with categories | Exposed states go to Amazon or Google |
+| Voice assistants | Entities exposed per assistant, with categories, and how many are not decided yet | Exposed states go to Amazon or Google |
 | LLM agents and AI Tasks | Agents, whether they can control the home, entities they can see | Entity states go to the model provider |
 | Voice pipeline | STT and TTS local or cloud | Recorded speech may leave the house |
 | Remote access | Home Assistant Link (Nabu Casa) remote access; whether an `external_url` is set | A path in from outside |
@@ -154,7 +154,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 ## Design principles
 
 - No network calls unless the user turns one on; `iot_class: calculated` describes the default. There are three, all off by default: live medal updates, the user's own DNS server on the local network, and [sharing](SHARING.md) with privacydatamap.org.
-- Read-only.
+- Read-only. Reading must not decide anything either: Home Assistant's `async_should_expose` saves its default answer, so exposures come from `async_get_entity_settings`. `tests/test_changes_nothing.py` compares settings before and after a scan.
 - No new copies of personal data.
 - Facts, not verdicts; no score.
 - Every field shows its evidence; unknowns stay visible.

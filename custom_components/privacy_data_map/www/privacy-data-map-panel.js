@@ -1203,6 +1203,12 @@ function lookFirst(entityIds) {
   return found.length ? ` Look first at: ${found.join(", ")}.` : "";
 }
 
+// Entities with no saved answer. We only read, so we can't say which way they will go.
+function undecided(a) {
+  if (a.enabled === false || !a.undecided) return "";
+  return ` ${a.undecided} not decided yet: Home Assistant settles ${a.undecided === 1 ? "it" : "them"} when the assistant first asks.`;
+}
+
 const big = (n, text) => `<div><span class="big">${n}</span> <span class="muted">${text}</span></div>`;
 const small = (text) => `<div class="muted small">${text}</div>`;
 
@@ -1218,7 +1224,7 @@ function describeExposure(report, key) {
       tone: "cloud",
       entities: a.entity_ids,
       what: `${big(a.entity_ids.length, a.entity_ids.length === 1 ? "entity exposed" : "entities exposed")}${small(
-        `Their names and states go to ${id === "cloud.alexa" ? "Amazon" : id === "cloud.google_assistant" ? "Google" : "the assistant's company"}.`
+        `Their names and states go to ${id === "cloud.alexa" ? "Amazon" : id === "cloud.google_assistant" ? "Google" : "the assistant's company"}.${undecided(a)}`
       )}`,
       todo: `Take away the entities you don't ask it about, or turn it off.${lookFirst(a.entity_ids)}`,
       links: [CHOOSE_ENTITIES, ["Turn it off", "/config/cloud/account"]],
@@ -1352,12 +1358,13 @@ function quietExposures(report, active) {
 
   for (const a of report.assistants) {
     if (a.assistant === "conversation") {
-      add(a.assistant, "Assist", "At home", `${a.entity_ids.length} entities exposed. They stay at home, unless an AI agent or a cloud voice above uses them.`, {
+      add(a.assistant, "Assist", "At home", `${a.entity_ids.length} entities exposed. They stay at home, unless an AI agent or a cloud voice above uses them.${undecided(a)}`, {
         entities: a.entity_ids,
         links: [CHOOSE_ENTITIES],
       });
     } else if (!active.has(`assistant:${a.assistant}`)) {
-      add(a.assistant, a.label, a.enabled === false ? "Off" : "Nothing exposed", "Sends nothing.");
+      const open = undecided(a);
+      add(a.assistant, a.label, a.enabled === false ? "Off" : open ? "Not decided yet" : "Nothing exposed", open ? `Nothing exposed so far.${open}` : "Sends nothing.");
     }
   }
   if (!report.llm_agents.length) add("llm", "AI agents", "None", "No AI agents found.");
@@ -1525,7 +1532,7 @@ function buildMarkdown(report) {
   lines.push("", "## Exposures", "");
   for (const a of report.assistants) {
     lines.push(
-      `- ${a.label}: ${a.enabled === false ? "off" : "on"}, ${a.entity_ids.length} entities exposed`
+      `- ${a.label}: ${a.enabled === false ? "off" : "on"}, ${a.entity_ids.length} entities exposed${a.enabled !== false && a.undecided ? `, ${a.undecided} not decided yet` : ""}`
     );
   }
   for (const agent of report.llm_agents) {

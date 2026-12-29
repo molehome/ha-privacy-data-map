@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-29 | **Exposures are read from saved settings only**, and an entity with no saved answer is "not decided yet", neither exposed nor not. Never call `async_should_expose` | Found by the Marketplace reviewer (hacs/default #16920). It saves the default when there is none, so every scan since v0.1.0 wrote settings of other integrations, also for assistants never set up |
+| 2026-12-29 | Settings that earlier scans saved are not undone. The release notes say where to check them | They look the same as a choice the user made |
+| 2026-12-29 | 0.2.0 needn't wait for 5 January. *Amends 24 December* | DNS learning ended on 29 December with nothing unidentified, and the Marketplace reviewer wants a full release |
 | 2026-12-27 | **Releases carry a ZIP of the integration, and the Marketplace installs that** (`zip_release` in `hacs.json`), so GitHub counts downloads per release. Said in the privacy notice, the guide and the 0.2.0 notes. An exception to the feature freeze | Maintainer: the project had no meaningful count of homes. This one needs nothing from anyone's home, and we see only a public total. It had to be in place before 0.2.0, because earlier downloads can't be counted |
 | 2026-12-27 | Medal downloads are not counted to estimate homes, not even as a total | The notice says those requests aren't logged and nothing is kept about them. People turned them on for medals |
 | 2026-12-25 | Each entry on the website starts with a paragraph saying what the integration does. It lives in `kb/_about.yaml`, not in the entry, and isn't sent to Home Assistant | Maintainer's request. Readers may not know an integration by name. Kept apart so that wording changes reset no medal and 0.2.0 stays frozen |

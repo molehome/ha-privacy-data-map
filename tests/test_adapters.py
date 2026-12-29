@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from homeassistant.components.homeassistant.exposed_entities import async_expose_entity
+from homeassistant.components.homeassistant.exposed_entities import (
+    async_expose_entity,
+    async_set_assistant_option,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -22,6 +25,25 @@ async def test_exposed_entities(hass: HomeAssistant, home) -> None:
     assert results["conversation"].enabled is True
     assert results["cloud.alexa"].enabled is False
     assert results["cloud.google_assistant"].enabled is False
+
+
+async def test_exposures_without_a_saved_answer_are_undecided(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry, home
+) -> None:
+    """No saved answer is neither exposed nor "not exposed", with or without an id."""
+    registered = entity_registry.async_get_or_create("light", "zha", "lamp").entity_id
+    for entity_id in (registered, "light.no_id", "light.said_yes", "light.said_no"):
+        hass.states.async_set(entity_id, "on")
+    async_expose_entity(hass, "cloud.alexa", "light.said_yes", True)
+    async_expose_entity(hass, "cloud.alexa", "light.said_no", False)
+    # A setting that isn't about exposure is no answer.
+    async_set_assistant_option(hass, "cloud.alexa", registered, "other", True)
+
+    results = {a.assistant: a for a in adapters.exposed_entities(hass)}
+    assert results["cloud.alexa"].entity_ids == ["light.said_yes"]
+    assert results["cloud.alexa"].undecided == 2
+    assert results["conversation"].entity_ids == []
+    assert results["conversation"].undecided == 4
 
 
 async def test_llm_agents(

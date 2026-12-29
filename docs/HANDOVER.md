@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2026-12-25, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2026-12-29, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -8,15 +8,15 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.0 |
-| Next release | **0.2.0, in early January. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
-| Latest beta | v0.2.0b23, 0.2.0 but for its number (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Next release | **0.2.0, possibly within days. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
+| Latest beta | v0.2.0b24 (b23 plus the exposure fix the Marketplace reviewer asked for), 0.2.0 but for its number (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
-| Marketplace listing | hacs/default #16920, open and in the review queue (22 December). Don't comment on it, open another or move the v0.1.0 tag. Betas don't affect it |
+| Marketplace listing | hacs/default #16920: **changes requested on 29 December** (scans saved exposure settings). Fixed in b24. The reviewer wants a new full release, so once 0.2.0 is out, the maintainer re-requests the review. Don't comment on it, open another or move the v0.1.0 tag |
 
 ## What to do next
 
-1. **0.2.0 is the maintainer's to release.** Planned for about 5 January: learning ends about 29 December, then about a week of
-   alerts. Look for false alerts and for 5 or more unidentified domains first. Automatic data releases start after it.
+1. **0.2.0 is the maintainer's to release.** Learning ended on 29 December with nothing unidentified. The maintainer decides after
+   b24 has run and some alerts have been seen. Look for false alerts and for 5 or more unidentified domains first. Automatic data releases start after it.
 2. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It ends with a summary in the panel and a
    notification.
 3. **Turn every unidentified domain into a data fix.** Read the panel's "Not identified" section, find the cause in the
@@ -55,6 +55,7 @@ and queue; this page has what you need first.
   holds anywhere, and a test on homes unlike his: small and large, other DNS servers, frequent restarts, caching, integrations
   that reload themselves. Never tune one to what his system shows.
 - **Any signed-in user can read entities, repairs and history.** They may name integrations. Never a hostname, automation, account, or a title someone wrote.
+- **Never call `async_should_expose`.** It reads like a question, but saves the answer. A test checks, and another compares settings before and after a scan.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
 - **Only the maintainer changes the first two version numbers or makes a beta.** Automation raises the last number, for data
   only. Until 0.2.0 is out it releases nothing.

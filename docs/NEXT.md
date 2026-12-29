@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-27. v0.1.0 is the latest release; 0.2.0b23 is the latest beta, and `main` holds what will be 0.2.0. The maintainer builds it in early January. **Feature freeze until then: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-29. v0.1.0 is the latest release; 0.2.0b24 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. **Feature freeze until then: fixes, data and documentation only.** New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## State
@@ -131,8 +131,8 @@ Accepted, not fixed: HSTS not preloaded; anyone with `PEPPER` plus the database 
 2. **Regional policies**: add EU/UK/US/Canada/Australia blocks to entries whose `scope` isn't `global`.
 3. DNS endpoints: scan the eufy-security-ws add-on (the one integration with no hosts).
 4. **DNS lookups**: finish the trial, step 3d in [DNS-INTEGRATION.md](DNS-INTEGRATION.md#build-order).
-5. **Default Marketplace listing**: hacs/default #16920 is in the review queue, oldest first. Don't comment on it or open
-   another; reviewers get in touch. Once it's merged, take the custom-repository step out of the README.
+5. **Default Marketplace listing**: changes requested on hacs/default #16920 on 29 December, fixed in 0.2.0b24. After 0.2.0 is out, the
+   maintainer re-requests the review. Don't comment on it or open another. Once it's merged, take the custom-repository step out of the README.
 6. Later: Tier 3 generated "stays local" stubs.
 
 ## Knowledge base: how big it should get
