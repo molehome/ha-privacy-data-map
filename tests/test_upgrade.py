@@ -23,6 +23,7 @@ from pytest_homeassistant_custom_component.common import (
     mock_integration,
 )
 
+from custom_components.privacy_data_map.adapters import backup_key
 from custom_components.privacy_data_map.const import (
     DOMAIN,
     EVENT_NEW_FLOW,
@@ -178,6 +179,27 @@ async def test_update_replaces_a_backup_account(
         key.startswith("backup:google_drive:") for key in baseline["acknowledged"]
     )
     assert "jane" not in json.dumps(hass_storage[BASELINE["key"]])
+
+
+async def test_update_from_0_1_1(
+    hass: HomeAssistant,
+    backups: list[str],
+    old_home: MockConfigEntry,
+    hass_storage,
+) -> None:
+    """0.1.1 already stored backups under a fingerprint: they must be recognised."""
+    backups.append(ACCOUNT)
+    fingerprint = f"backup:{backup_key(ACCOUNT, old_home.entry_id)}"
+    known = hass_storage[BASELINE["key"]]["data"]["acknowledged"]
+    del known[f"backup:{ACCOUNT}"]
+    known[fingerprint] = "Off-site backups to Google Drive"
+    known["llm:anthropic"] = "Anthropic (LLM agent)"
+    events = async_capture_events(hass, EVENT_NEW_FLOW)
+    await _update(hass, old_home)
+    assert events == []
+    baseline = old_home.runtime_data.baseline
+    assert fingerprint in baseline["acknowledged"]
+    assert list(baseline["pending"]) == ["integration:hive"]
 
 
 async def test_update_still_alerts_afterwards(
