@@ -455,7 +455,9 @@ class PrivacyDataMapPanel extends HTMLElement {
           a.label,
           state,
           a.enabled === false || a.assistant === "conversation" ? "neutral" : "cloud",
-          `<span class="big">${a.entity_ids.length}</span> <span class="muted">entities exposed</span>`,
+          `<span class="big">${a.entity_ids.length}</span> <span class="muted">entities exposed${
+            a.enabled !== false && a.undecided ? ` · ${a.undecided} not decided yet` : ""
+          }</span>`,
           a.assistant === "conversation"
             ? "Seen by Assist, and by any LLM agent allowed to control the home."
             : "Exposed states are sent to the assistant's company.",
@@ -559,7 +561,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           report.backups
             .map(
               (b) =>
-                `${esc(b.agent_id)}: ${b.off_site ? "off-site" : "local"}, ${
+                `${esc(b.name)}: ${b.off_site ? "off-site" : "local"}, ${
                   b.encrypted ? "encrypted" : b.encrypted === false ? "not encrypted" : "unknown"
                 }`
             )
@@ -657,15 +659,17 @@ function buildMarkdown(report) {
   lines.push("", "## Exposures", "");
   for (const a of report.assistants) {
     lines.push(
-      `- ${a.label}: ${a.enabled === false ? "off" : "on"}, ${a.entity_ids.length} entities exposed`
+      `- ${a.label}: ${a.enabled === false ? "off" : "on"}, ${a.entity_ids.length} entities exposed${a.enabled !== false && a.undecided ? `, ${a.undecided} not decided yet` : ""}`
     );
   }
   for (const agent of report.llm_agents) {
-    lines.push(`- LLM agent ${agent.title} (${agent.domain}): ${agent.can_control ? "can control the home" : "no control"}`);
+    // The integration's name: people write their own titles, and this file gets passed on.
+    const known = report.integrations.find((i) => i.domain === agent.domain);
+    lines.push(`- LLM agent ${known ? known.name : agent.domain}: ${agent.can_control ? "can control the home" : "no control"}`);
   }
-  for (const p of report.voice_pipelines) {
+  for (const [n, p] of report.voice_pipelines.entries()) {
     lines.push(
-      `- Voice pipeline ${p.name}: speech to text ${p.stt_connection || "unknown"}, text to speech ${
+      `- Voice pipeline ${n + 1}: speech to text ${p.stt_connection || "unknown"}, text to speech ${
         p.tts_connection || "unknown"
       }`
     );
@@ -674,7 +678,7 @@ function buildMarkdown(report) {
   lines.push(`- Home Assistant Cloud remote UI: ${r.nabu_casa_remote_ui ? "on" : "off"}`);
   if (report.backups) {
     for (const b of report.backups) {
-      lines.push(`- Backup to ${b.agent_id}: ${b.off_site ? "off-site" : "local"}, ${b.encrypted ? "encrypted" : "not encrypted"}`);
+      lines.push(`- Backup to ${b.name}: ${b.off_site ? "off-site" : "local"}, ${b.encrypted ? "encrypted" : "not encrypted"}`);
     }
   }
   lines.push(

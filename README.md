@@ -2,7 +2,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** first release, v0.1.0. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** v0.1.1. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
 > **Network calls: none, unless you ask for one.** Out of the box Privacy Data Map never connects to the internet. There is exactly one optional exception, [live medal updates](#live-medal-updates-optional-off-by-default), which is off by default and runs only if you turn it on.
 
@@ -37,7 +37,7 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 | Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown, counts only) |
 | Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` |
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
-| Action | `privacy_data_map.rescan` |
+| Action | `privacy_data_map.rescan`, for administrators and automations |
 | Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
 | Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default) |
@@ -131,14 +131,14 @@ The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals
 ## Design principles
 
 - **No network calls unless you ask.** No telemetry, no update checks. The knowledge base and medal snapshot ship inside each release. The single exception is [live medal updates](#live-medal-updates-optional-off-by-default): optional, off by default, and listed in your own record of processing while on. Links in the panel only open in your browser when you click them.
-- **Read-only.** It never changes your configuration or blocks traffic.
+- **Read-only.** It never changes your configuration or blocks traffic. Voice assistant settings are read without saving Home Assistant's defaults.
 - **Stores labels and counts, never your data.** No entity states, locations or history are copied.
 - **Facts, not verdicts.** No privacy score.
 - **Not legal advice.**
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud.cloud`, with a label and the date of the first scan. No entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud:` and a fingerprint, with a label and the date of the first scan. No account names, entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
 
 ## How it works
 
@@ -146,11 +146,15 @@ Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home 
 | --- | --- |
 | Local or cloud | Each integration's manifest `iot_class` (`cloud_*` = cloud, `local_*` = local, `calculated` = internal). Built-in hardware integrations (Green, Yellow, Connect ZBT) count as local. A knowledge-base entry can correct the manifest from your settings, for example Overkiz on the cloud API. Custom integrations that declare nothing show as **Unknown** |
 | Data categories | Entity domain and device class: location (`person`, `device_tracker`), images (`camera`), audio (`assist_satellite`), occupancy (`climate`, motion/door/window sensors), energy, security (`lock`, alarm), media, health (weight and health-named sensors) |
-| Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud |
+| Voice assistants | Home Assistant's exposed-entities settings for Assist, Alexa and Google Assistant via Home Assistant Cloud. Only saved settings are read. An entity without one shows as **not decided yet**: Home Assistant settles it when the assistant first asks |
 | LLM agents | Config entries that provide `conversation` or `ai_task` entities, and whether they may control the home (the Assist API) |
 | Remote access, backups, Companion apps, recorder | Home Assistant Cloud preferences, backup settings, `mobile_app` registrations, recorder retention |
 
 Analytics only counts as sending data when sharing is switched on.
+
+## Download counts
+
+GitHub counts how many times each release is downloaded. We see only the total, never who, and use it to know roughly how many homes use Privacy Data Map. It sends nothing for this: the Marketplace already fetched releases from GitHub. [More in the privacy notice](https://privacydatamap.org/privacy/#downloads).
 
 ## Documentation
 

@@ -22,7 +22,8 @@ from __future__ import annotations
 
 import base64
 import binascii
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from datetime import datetime
 import json
 import logging
@@ -33,7 +34,7 @@ import aiohttp
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_change
 from homeassistant.util import dt as dt_util
 
@@ -56,6 +57,32 @@ MAX_AGE_DAYS = 45
 
 class SignatureError(ValueError):
     """The file was not signed with the project's key."""
+
+
+@contextmanager
+def fresh_session(hass: HomeAssistant) -> Iterator[aiohttp.ClientSession]:
+    """A session for one request, that takes and sends no cookies.
+
+    Home Assistant's usual one is shared and keeps them, so a cookie could tie one
+    message to the next. This one uses the same connections underneath.
+    """
+    own = async_create_clientsession(
+        hass, auto_cleanup=False, cookie_jar=aiohttp.DummyCookieJar()
+    )
+    try:
+        yield own
+    finally:
+        own.detach()
+
+
+async def read_up_to(res: aiohttp.ClientResponse, limit: int) -> bytes:
+    """Read a reply that may arrive in pieces, but no more than this of it."""
+    body = b""
+    async for piece in res.content.iter_chunked(limit):
+        body += piece
+        if len(body) >= limit:
+            break
+    return body[:limit]
 
 
 def verify(body: bytes, public_key_b64: str | None = None) -> dict[str, Any]:
@@ -134,21 +161,21 @@ class LiveMedals:
         headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
         if self._etag:
             headers["If-None-Match"] = self._etag
-        session = async_get_clientsession(self.hass)
         try:
-            async with session.get(
-                LIVE_MEDALS_URL,
-                headers=headers,
-                timeout=TIMEOUT,
-                allow_redirects=False,
-            ) as res:
-                if res.status == 304:
-                    return self._result("unchanged")
-                if res.status != 200:
-                    _LOGGER.debug("Live medals: HTTP %s", res.status)
-                    return self._result("failed")
-                body = await res.content.read(MAX_BYTES + 1)
-                etag = res.headers.get("ETag")
+            with fresh_session(self.hass) as session:
+                async with session.get(
+                    LIVE_MEDALS_URL,
+                    headers=headers,
+                    timeout=TIMEOUT,
+                    allow_redirects=False,
+                ) as res:
+                    if res.status == 304:
+                        return self._result("unchanged")
+                    if res.status != 200:
+                        _LOGGER.debug("Live medals: HTTP %s", res.status)
+                        return self._result("failed")
+                    body = await read_up_to(res, MAX_BYTES + 1)
+                    etag = res.headers.get("ETag")
         except (aiohttp.ClientError, TimeoutError) as err:
             _LOGGER.debug("Live medals: download failed: %s", err)
             return self._result("failed")

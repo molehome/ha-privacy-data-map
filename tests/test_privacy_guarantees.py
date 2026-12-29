@@ -36,7 +36,7 @@ def test_python_makes_no_network_calls() -> None:
 def test_live_medal_module_calls_one_fixed_address() -> None:
     """The opt-in module fetches one constant URL and builds no other."""
     source = (COMPONENT / NETWORK_MODULE).read_text()
-    assert "session.get(\n                LIVE_MEDALS_URL," in source
+    assert "session.get(\n                    LIVE_MEDALS_URL," in source
     assert source.count("session.") == 1
     assert not re.search(r"https?://", source)
     const = (COMPONENT / "const.py").read_text()

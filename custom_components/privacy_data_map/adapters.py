@@ -8,14 +8,18 @@ report with a gap is better than no report.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+import asyncio
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
+import hashlib
 import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_LLM_HASS_API
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.loader import Integration, async_get_integrations
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -28,6 +32,24 @@ ASSISTANT_LABELS: dict[str, str] = {
 LOCAL_BACKUP_AGENT_PREFIXES = ("backup.", "hassio.")
 
 
+async def integrations(
+    hass: HomeAssistant, domains: Iterable[str]
+) -> dict[str, Integration | Exception]:
+    """Look integrations up, finishing even if whoever asked is cancelled.
+
+    Home Assistant marks a lookup as in progress and clears that only at its end. A
+    reload cancels a running scan; cancelled in the middle, the mark would stay, and
+    everything in Home Assistant that asks for the same integration would wait until
+    the next restart.
+    """
+    return await asyncio.shield(
+        hass.async_create_task(
+            async_get_integrations(hass, set(domains)),
+            f"{__package__} integration lookup",
+        )
+    )
+
+
 @dataclass(slots=True)
 class AssistantExposure:
     """Entities exposed to one voice assistant."""
@@ -36,6 +58,8 @@ class AssistantExposure:
     label: str
     enabled: bool | None
     entity_ids: list[str] = field(default_factory=list)
+    # How many entities have no saved answer for this assistant yet.
+    undecided: int = 0
 
 
 @dataclass(slots=True)
@@ -51,9 +75,15 @@ class LlmAgent:
 
 @dataclass(slots=True)
 class BackupLocation:
-    """One place automatic backups are sent."""
+    """One place automatic backups are sent.
 
-    agent_id: str
+    Never Home Assistant's own id for it: Google Drive's holds the account's email
+    address, and others an account number.
+    """
+
+    # The integration and a fingerprint, to tell two accounts apart. See backup_key.
+    key: str
+    name: str
     off_site: bool
     encrypted: bool | None
 
@@ -83,36 +113,44 @@ class CompanionDevice:
 
 
 def exposed_entities(hass: HomeAssistant) -> list[AssistantExposure]:
-    """Return what each known assistant can see."""
+    """Return what each known assistant can see, from the saved settings only.
+
+    Never ask Home Assistant whether an entity should be exposed: without a saved answer
+    it works out the default and saves it. Looking must not decide.
+    """
     try:
         from homeassistant.components.homeassistant.exposed_entities import (
             KNOWN_ASSISTANTS,
-            async_should_expose,
+            async_get_entity_settings,
         )
     except ImportError:
         _LOGGER.debug("Exposed entities API not available")
         return []
 
     cloud_enabled = _cloud_assistant_flags(hass)
-    entity_ids = hass.states.async_entity_ids()
+    settings: dict[str, Mapping[str, Mapping[str, Any]]] = {}
+    try:
+        for entity_id in hass.states.async_entity_ids():
+            try:
+                settings[entity_id] = async_get_entity_settings(hass, entity_id)
+            except HomeAssistantError:
+                settings[entity_id] = {}  # Nothing saved for it.
+    except (KeyError, AttributeError) as err:
+        _LOGGER.debug("Could not read exposures: %s", err)
     results: list[AssistantExposure] = []
     for assistant in KNOWN_ASSISTANTS:
         enabled = True if assistant == "conversation" else cloud_enabled.get(assistant)
-        try:
-            exposed = sorted(
-                entity_id
-                for entity_id in entity_ids
-                if async_should_expose(hass, assistant, entity_id)
-            )
-        except (KeyError, AttributeError) as err:
-            _LOGGER.debug("Could not read exposures for %s: %s", assistant, err)
-            exposed = []
+        saved = {
+            entity_id: found.get(assistant, {}).get("should_expose")
+            for entity_id, found in settings.items()
+        }
         results.append(
             AssistantExposure(
                 assistant=assistant,
                 label=ASSISTANT_LABELS.get(assistant, assistant),
                 enabled=enabled,
-                entity_ids=exposed,
+                entity_ids=sorted(e for e, answer in saved.items() if answer),
+                undecided=sum(answer is None for answer in saved.values()),
             )
         )
     return results
@@ -272,8 +310,36 @@ def voice_pipelines(hass: HomeAssistant) -> list[VoicePipeline]:
 # --- Backups ----------------------------------------------------------------
 
 
-def backup_locations(hass: HomeAssistant) -> list[BackupLocation] | None:
-    """Return where automatic backups go, or None if unknown."""
+def backup_key(agent_id: str, salt: str) -> str:
+    """A name for a backup location that doesn't say whose account it is.
+
+    salt is random for each home, so the fingerprint can't be guessed from outside.
+    """
+    digest = hashlib.sha256(f"{salt}\n{agent_id}".encode()).hexdigest()
+    return f"{agent_id.partition('.')[0]}:{digest[:12]}"
+
+
+def is_raw_backup_id(value: str) -> bool:
+    """Whether this is Home Assistant's own id, which 0.1.0 stored, not a key."""
+    return "." in value.partition(":")[0]
+
+
+def _backup_name(agent_id: str) -> str:
+    domain, _, rest = agent_id.partition(".")
+    if domain in ("backup", "hassio"):
+        return "This machine" if rest == "local" else "Network storage"
+    if domain == "cloud":
+        return "Home Assistant Cloud"
+    return domain.replace("_", " ").title()
+
+
+def backup_locations(
+    hass: HomeAssistant, salt: str = "", names: Mapping[str, str] | None = None
+) -> list[BackupLocation] | None:
+    """Return where automatic backups go, or None if unknown.
+
+    names are those of the integrations set up here.
+    """
     if "backup" not in hass.config.components:
         return []
     try:
@@ -290,15 +356,19 @@ def backup_locations(hass: HomeAssistant) -> list[BackupLocation] | None:
         return None
 
     locations: list[BackupLocation] = []
-    for agent_id in agent_ids:
+    count: dict[str, int] = {}
+    for agent_id in sorted(agent_ids):
         off_site = agent_id not in local_ids and not agent_id.startswith(
             LOCAL_BACKUP_AGENT_PREFIXES
         )
         agent_config = agent_configs.get(agent_id)
         protected = getattr(agent_config, "protected", True)
+        name = (names or {}).get(agent_id.partition(".")[0]) or _backup_name(agent_id)
+        count[name] = count.get(name, 0) + 1
         locations.append(
             BackupLocation(
-                agent_id=agent_id,
+                key=backup_key(agent_id, salt),
+                name=name if count[name] == 1 else f"{name} ({count[name]})",
                 off_site=off_site,
                 encrypted=password_set and bool(protected),
             )

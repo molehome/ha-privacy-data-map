@@ -2,8 +2,16 @@ name: Release
 
 # Pushing a tag like v0.1.0 creates the GitHub release, with notes from
 # docs/releases/<tag>.md. The tag must match the version in manifest.json.
+#
+# The release carries privacy_data_map.zip, the integration's own folder. hacs.json tells the
+# Marketplace to install that file, so without it nobody can install the version. GitHub
+# counts its downloads: a total per release, and nothing about who.
 # Or run it from the Actions tab ("Run workflow"): it tags the head of main with the
 # manifest version, then creates the release.
+#
+# A version such as 0.2.0b1 (a, b, rc or dev) is published as a pre-release: only people
+# who turned on beta versions are offered it. Worked out from the version, so a beta can't
+# go out as a normal release by mistake.
 on:
   push:
     tags: ["v*.*.*"]
@@ -12,7 +20,15 @@ on:
 permissions: {}
 
 jobs:
+  # Every check, on the exact commit being released. If one fails, the job below is
+  # skipped, whoever or whatever started this.
+  checks:
+    uses: ./.github/workflows/validate.yml
+    permissions:
+      contents: read
+
   release:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -34,8 +50,19 @@ jobs:
           fi
           test -f "docs/releases/${tag}.md"
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          if printf '%s' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "flags=--latest" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(a|b|rc|\.dev)[0-9]+$'; then
+            echo "flags=--prerelease" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version ${version} is neither 1.2.3 nor 1.2.3b1"; exit 1
+          fi
+      - name: Pack the integration
+        run: python3 scripts/pack_release.py privacy_data_map.zip
+      # With the file in the same command, gh publishes only once it is uploaded.
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
-        run: gh release create "${TAG}" --repo "${GITHUB_REPOSITORY}" --title "${TAG}" --notes-file "docs/releases/${TAG}.md" --target "${GITHUB_SHA}"
+          FLAGS: ${{ steps.tag.outputs.flags }}
+        run: gh release create "${TAG}" privacy_data_map.zip --repo "${GITHUB_REPOSITORY}" --title "${TAG}" --notes-file "docs/releases/${TAG}.md" --target "${GITHUB_SHA}" "${FLAGS}"

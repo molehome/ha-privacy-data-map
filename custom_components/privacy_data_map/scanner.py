@@ -15,7 +15,7 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
-from homeassistant.loader import Integration, async_get_integrations
+from homeassistant.loader import Integration
 from homeassistant.util import dt as dt_util
 
 from . import adapters, kb as kb_module
@@ -193,7 +193,7 @@ async def async_scan(
             categories_by_domain[entity.platform].add(category)
 
     domains = set(entries_by_domain)
-    integrations = await async_get_integrations(hass, domains)
+    integrations = await adapters.integrations(hass, domains)
 
     records: list[IntegrationRecord] = []
     for domain in sorted(domains):
@@ -281,7 +281,9 @@ async def async_scan(
             for pipeline in adapters.voice_pipelines(hass)
         ],
         remote_access=adapters.remote_access(hass),
-        backups=adapters.backup_locations(hass),
+        backups=adapters.backup_locations(
+            hass, home_salt(hass), {r.domain: r.name for r in records}
+        ),
         companion_devices=adapters.companion_devices(hass, entities_by_entry),
         recorder_keep_days=adapters.recorder_keep_days(hass),
         live_medals=dict(live_medals) if live_medals is not None else None,
@@ -381,11 +383,17 @@ def _describe_pipeline(
     }
 
 
+def home_salt(hass: HomeAssistant) -> str:
+    """Something random that belongs to this home, for fingerprints."""
+    entries = hass.config_entries.async_entries(DOMAIN)
+    return entries[0].entry_id if entries else ""
+
+
 def flow_keys(report: Report) -> dict[str, str]:
     """Return a key per outbound data flow, with a human label.
 
-    Keys contain no personal data: integration domains, assistant ids,
-    backup agent ids and fixed words only.
+    They are stored, sent as events and shown in repairs, so neither holds personal data:
+    integration domains and names, assistant ids, fingerprints and fixed words only.
     """
     flows: dict[str, str] = {}
     for record in report.cloud_integrations:
@@ -399,15 +407,16 @@ def flow_keys(report: Report) -> dict[str, str]:
             flows[f"assistant:{assistant.assistant}"] = (
                 f"Entities exposed to {assistant.label}"
             )
+    names = {r.domain: r.name for r in report.integrations}
     for agent in report.llm_agents:
-        flows[f"llm:{agent.domain}"] = f"{agent.title} (LLM agent)"
+        # Not its title: people write their own.
+        name = names.get(agent.domain, agent.domain)
+        flows[f"llm:{agent.domain}"] = f"{name} (LLM agent)"
     if report.remote_access.get("nabu_casa_remote_ui"):
         flows["remote:nabu_casa"] = "Home Assistant Cloud remote access"
     for backup in report.backups or []:
         if backup.off_site:
-            flows[f"backup:{backup.agent_id}"] = (
-                f"Off-site backups to {backup.agent_id}"
-            )
+            flows[f"backup:{backup.key}"] = f"Off-site backups to {backup.name}"
     return flows
 
 

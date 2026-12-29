@@ -13,6 +13,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
+from . import adapters
 from .const import (
     DOMAIN,
     EVENT_NEW_FLOW,
@@ -23,7 +24,7 @@ from .const import (
     STORAGE_VERSION,
 )
 from .live_medals import LiveMedals
-from .scanner import Report, async_scan
+from .scanner import Report, async_scan, home_salt
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -40,6 +41,17 @@ class Baseline(TypedDict):
     acknowledged: dict[str, str]
     pending: dict[str, str]
     first_scan: str | None
+
+
+def _without_accounts[T](stored: dict[str, T], salt: str) -> dict[str, T]:
+    """Replace backup ids stored by 0.1.0, which can hold an email address."""
+    kind = "backup:"
+    return {
+        f"{kind}{adapters.backup_key(key.removeprefix(kind), salt)}"
+        if key.startswith(kind) and adapters.is_raw_backup_id(key.removeprefix(kind))
+        else key: value
+        for key, value in stored.items()
+    }
 
 
 type PrivacyConfigEntry = ConfigEntry[PrivacyDataMapCoordinator]
@@ -65,7 +77,9 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                 immediate=False,
             ),
         )
-        self._store: Store[Baseline] = Store(hass, STORAGE_VERSION, STORAGE_KEY)
+        self._store: Store[Baseline] = Store(
+            hass, STORAGE_VERSION, STORAGE_KEY, private=True
+        )
         self.baseline: Baseline = {
             "acknowledged": {},
             "pending": {},
@@ -78,9 +92,10 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
     async def async_load_baseline(self) -> None:
         """Load the stored baseline."""
         if stored := await self._store.async_load():
+            salt = home_salt(self.hass)
             self.baseline = {
-                "acknowledged": dict(stored.get("acknowledged", {})),
-                "pending": dict(stored.get("pending", {})),
+                "acknowledged": _without_accounts(stored.get("acknowledged", {}), salt),
+                "pending": _without_accounts(stored.get("pending", {}), salt),
                 "first_scan": stored.get("first_scan"),
             }
 
@@ -156,6 +171,9 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                 )
             _LOGGER.info("New outbound data flows: %s", ", ".join(new.values()))
 
+        # The words may have changed since: 0.1.0 put account names in some.
+        for stored in (baseline["acknowledged"], baseline["pending"]):
+            stored.update({key: flows[key] for key in stored})
         self._async_update_issue()
         await self._store.async_save(baseline)
 
