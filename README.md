@@ -2,7 +2,7 @@
 
 **Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and where it goes.
 
-> **Status:** v0.1.1. Until it's listed in the Marketplace by default, install it through a custom repository (below). The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
+> **Status:** v0.1.2, in the Marketplace (HACS) by default. The inventory, exposures, change alerts and panel are tested on Home Assistant 2026.10 and 2026.12. The knowledge base is drafted from vendors' own policies and is being checked by people at [privacydatamap.org](https://privacydatamap.org).
 
 > **Network calls: none, unless you turn one on.** Out of the box Privacy Data Map never connects to the internet. This version has one you can turn on: [live medal updates](#live-medal-updates-optional-off-by-default). 0.2.0 adds two more, also off by default. [What changes and what doesn't](#coming-in-020)
 
@@ -13,7 +13,11 @@
 
 _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._
 
-## What's new in 0.1.1
+## What's new
+
+**0.1.2** only updates the install steps on this page, now that Privacy Data Map is in the Marketplace by default. It works exactly like 0.1.1.
+
+### 0.1.1
 
 Privacy and safety fixes only. No new features, and nothing new is sent anywhere. [Release notes](docs/releases/v0.1.1.md), with what to check after updating.
 
@@ -40,7 +44,7 @@ Privacy and safety fixes only. No new features, and nothing new is sent anywhere
 
 **What changes about your data in 0.2.0:**
 
-| | 0.1.1 | 0.2.0 |
+| | 0.1.2 | 0.2.0 |
 | --- | --- | --- |
 | Connections you can turn on | Medal downloads | Medal downloads, your own DNS server on your local network, and DNS community sharing with privacydatamap.org |
 | Telemetry | None | None, unless you turn on DNS community sharing. It never sends your list of integrations, your settings or an ID, and shows you each message |
@@ -56,14 +60,13 @@ Requires Home Assistant 2026.10 or later.
 
 **Marketplace (HACS)**
 
-1. In Home Assistant open **Marketplace** (or HACS), then the menu ⋮ → **Custom repositories**.
-2. Add `https://github.com/molehome/ha-privacy-data-map` with type **Integration**.
-3. Find **Privacy Data Map**, select **Download**, then restart Home Assistant.
-4. Go to **Settings → Devices & services → Add integration → Privacy Data Map**.
+1. In Home Assistant open **Marketplace** (or HACS).
+2. Search for **Privacy Data Map**, select **Download**, then restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration → Privacy Data Map**.
 
 **Manual**
 
-Copy `custom_components/privacy_data_map` into your Home Assistant `config/custom_components/` folder, restart, then add the integration as in step 4.
+Copy `custom_components/privacy_data_map` into your Home Assistant `config/custom_components/` folder, restart, then add the integration as in step 3.
 
 A **Privacy** item appears in the sidebar for administrators. The first scan runs once Home Assistant has finished starting; whatever exists then becomes the baseline, so you are only alerted to *new* data flows after that.
 
