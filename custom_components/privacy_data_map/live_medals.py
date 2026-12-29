@@ -1,7 +1,8 @@
 """Opt-in live medal updates: the integration's only network call.
 
 Off by default. It runs only if you turn on "Live medal updates" in the
-integration's options. When on, once a day at a random minute, it downloads one
+integration's options. When on, once a day at a random
+minute and a few minutes after each start, it downloads one
 file of review medal levels from privacydatamap.org:
 
 - a plain GET of one fixed address, with no identifier, version, query string

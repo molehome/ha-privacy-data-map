@@ -61,11 +61,11 @@ A **Privacy** item appears in the sidebar for administrators. The first scan run
 
 | Feature | Details |
 | --- | --- |
-| Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown, counts only) |
+| Privacy panel (admins only) | Record of processing, Exposures, a breakdown by data category, and **Download report** (Markdown). The report lists your integrations, with counts but no names of entities, accounts or anything you named yourself |
 | Sensors | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` |
 | Change alerts | A repair card ("New data leaving your home") plus the event `privacy_data_map_new_flow` with `flow` and `description` |
 | Action | `privacy_data_map.rescan`, for administrators and automations |
-| Diagnostics | Domains, counts and settings only: safe to attach to a public issue |
+| Diagnostics | Counts and settings, with no entity or account names. The file does list your integrations, and Home Assistant adds details such as your time zone, so look through it before posting it in public |
 | Regional policies | Each vendor's policy for the country set in Home Assistant, where the vendor publishes different ones ([how](#regions)) |
 | Options | One setting, off by default: [live medal updates](#live-medal-updates-optional-off-by-default) |
 
@@ -147,7 +147,7 @@ install, and it stays off unless you open **Settings → Devices & services → 
 
 | | |
 | --- | --- |
-| What it does | Once a day, at a random minute, downloads one file of review medal levels from `https://privacydatamap.org/api/live-medals` |
+| What it does | Once a day, at a random minute, and a few minutes after Home Assistant starts, downloads one file of review medal levels from `https://privacydatamap.org/api/live-medals` |
 | What it sends | A plain request for that file: no identifier, no version, no query string, nothing about your home or which integrations you use. Everyone downloads the same file. Like any web request it reaches Cloudflare (the site's host) from your IP address; the site doesn't log these requests |
 | What it can change | Medal levels only. The file is signed (Ed25519) and checked against a public key shipped in the integration; anything else is ignored. What the map says about data flows still changes only with releases |
 | How you'll see it | While on, Privacy Data Map lists itself in your record of processing as a cloud connection, Home Assistant shows the usual "New data leaving your home" repair when you turn it on, and the panel footer says the call is on |
@@ -165,7 +165,7 @@ The code is in [`live_medals.py`](custom_components/privacy_data_map/live_medals
 
 ## Where data is stored
 
-Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud:` and a fingerprint, with a label and the date of the first scan. No account names, entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
+Privacy Data Map writes one file, `.storage/privacy_data_map.baseline`, in Home Assistant's own config folder. It holds the data flows you have reviewed, as keys such as `integration:hive`, `assistant:cloud.alexa` or `backup:cloud:` and a fingerprint, with a label and the date of the first scan. No account names, entity ids, states, locations or history are stored. The full report is built in memory and shown only to administrators. Anyone signed in to your Home Assistant can see the sensors and repair cards, which name integrations and give counts, and Home Assistant keeps their history as it does for any other. Removing the integration deletes the file. It sends nothing anywhere, unless you turn on live medal updates (see above); live medals are kept in memory only.
 
 ## How it works
 
