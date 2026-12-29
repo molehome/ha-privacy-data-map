@@ -17,11 +17,11 @@
 
 _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._
 
-> **This page describes 0.2.0, which isn't out yet.** The Marketplace installs 0.1.1, and [its own page](https://github.com/molehome/ha-privacy-data-map/tree/v0.1.1#readme) describes that.
+> **This page describes 0.2.0, which isn't out yet.** The Marketplace installs 0.1.2, and [its own page](https://github.com/molehome/ha-privacy-data-map/tree/v0.1.2#readme) describes that.
 
 ## Which version has what
 
-**0.1.1, the current version:** the record of processing, exposures, alerts, the report and optional medal updates, with privacy and safety fixes over 0.1.0. [Release notes](docs/releases/v0.1.1.md)
+**0.1.2, the current version:** the record of processing, exposures, alerts, the report and optional medal updates, with privacy and safety fixes over 0.1.0. It works exactly like 0.1.1: only the install steps changed. [What 0.1.1 fixed](docs/releases/v0.1.1.md)
 
 | Fixed in 0.1.1 | Before |
 | --- | --- |
@@ -44,7 +44,7 @@ _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacyd
 
 **What changes about your data in 0.2.0:**
 
-| | 0.1.1 | 0.2.0 |
+| | 0.1.2 | 0.2.0 |
 | --- | --- | --- |
 | Connections you can turn on | Medal downloads | Medal downloads, your own DNS server on your local network, and DNS community sharing with privacydatamap.org |
 | Telemetry | None | None, unless you turn on DNS community sharing. It never sends your list of integrations, your settings or an ID, and shows you each message |
@@ -60,12 +60,11 @@ Requires Home Assistant 2026.10 or later.
 
 **Marketplace (HACS)**
 
-1. Open **Marketplace** (or HACS), then the menu ⋮ → **Custom repositories**.
-2. Add `https://github.com/molehome/ha-privacy-data-map` with type **Integration**.
-3. Find **Privacy Data Map**, select **Download**, then restart Home Assistant.
-4. Go to **Settings → Devices & services → Add integration → Privacy Data Map**. There is nothing to fill in.
+1. Open **Marketplace** (or HACS).
+2. Search for **Privacy Data Map**, select **Download**, then restart Home Assistant.
+3. Go to **Settings → Devices & services → Add integration → Privacy Data Map**. There is nothing to fill in.
 
-**By hand:** copy `custom_components/privacy_data_map` into `config/custom_components/`, restart, then do step 4.
+**By hand:** copy `custom_components/privacy_data_map` into `config/custom_components/`, restart, then do step 3.
 
 **Privacy** appears in the sidebar for administrators. The first scan runs once Home Assistant has started. What it finds is your starting point, so you are only alerted to *new* data flows after that.
 

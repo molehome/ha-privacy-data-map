@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-29 | **0.1.2: v0.1.1 with new install steps in its README, and nothing else.** A second exception to "one branch" and "no normal release while a beta is in play" | Maintainer. The Marketplace shows the README inside the release, and 0.1.1's told people to add a custom repository, which stopped being right once it was listed |
 | 2026-12-29 | **0.1.1: the privacy and safety fixes on v0.1.0's code, without 0.2.0's features.** An exception to "one branch" and "no normal release while a beta is in play". The temporary branch goes after the release | Maintainer. The Marketplace reviewer can check a small change, homes on 0.1.0 get the fixes now, and 0.2.0 can wait for some days of real alerts |
 | 2026-12-29 | **Exposures are read from saved settings only**, and an entity with no saved answer is "not decided yet", neither exposed nor not. Never call `async_should_expose` | Found by the Marketplace reviewer (hacs/default #16920). It saves the default when there is none, so every scan since v0.1.0 wrote settings of other integrations, also for assistants never set up |
 | 2026-12-29 | Settings that earlier scans saved are not undone. The release notes say where to check them | They look the same as a choice the user made |

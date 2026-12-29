@@ -540,9 +540,8 @@ def home(entries: list[dict]) -> str:
   <div class="wrap">
     <h2>Install</h2>
     <ol class="steps">
-      <li><h3>Add the repository</h3><p>In Home Assistant, open Marketplace, choose Custom repositories, and add
-      <code>{REPO}</code> as an Integration.</p></li>
-      <li><h3>Download and restart</h3><p>Find Privacy Data Map, download it, then restart Home Assistant.</p></li>
+      <li><h3>Find it in the Marketplace</h3><p>In Home Assistant, open Marketplace (or HACS) and search for Privacy Data Map.</p></li>
+      <li><h3>Download and restart</h3><p>Download it, then restart Home Assistant.</p></li>
       <li><h3>Add the integration</h3><p>Settings, Devices &amp; services, Add integration, Privacy Data Map.
       A Privacy page appears in the sidebar for administrators.</p></li>
     </ol>
