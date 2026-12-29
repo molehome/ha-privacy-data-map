@@ -622,7 +622,7 @@ class PrivacyDataMapPanel extends HTMLElement {
     const explained = rest
       .filter((r) => !DNS_UNKNOWN.has(r.confidence))
       .sort((a, b) => DNS_ORDER.indexOf(a.confidence) - DNS_ORDER.indexOf(b.confidence) || by(a, b));
-    return `${summary ? this._renderDnsSummary(summary, learning) : ""}
+    return `${summary ? this._renderDnsSummary(learning, rows) : ""}
     ${
       attention.length
         ? `<section class="card flush attention">
@@ -1032,20 +1032,59 @@ class PrivacyDataMapPanel extends HTMLElement {
     </section>`;
   }
 
-  _renderDnsSummary(summary, learning) {
-    const c = summary.counts || {};
-    const known = (c.matched || 0) + (c.home_assistant || 0);
-    const guess = (c.likely || 0) + (c.possibly || 0) + (c.one_of || 0);
-    const none = c.not_identified || 0;
-    const gone = c.not_set_up || 0;
-    return `<div class="card banner">
-      <div class="banner-text"><strong>Learning has finished</strong>
-        <p>In ${learning.days_needed} days Home Assistant looked up ${summary.domains} domains: ${known} matched,
-          ${guess} likely, ${none} not identified${gone ? `, ${gone} from integrations that aren't set up here` : ""}.${
-            summary.says_local ? ` ${summary.says_local} came from integrations that say they are local.` : ""
-          } This is now the baseline, so check the list below for anything that shouldn't be normal.</p></div>
-      <button data-action="close-summary">Close</button>
-    </div>`;
+  /** What learning found, by name. Each domain is listed once, under the first heading that fits. */
+  _renderDnsSummary(learning, rows) {
+    // Anything first seen later isn't part of what was learned.
+    let left = rows.filter((r) => r.first.slice(0, 10) <= learning.done_on).sort((a, b) => a.domain.localeCompare(b.domain));
+    const total = left.length;
+    const take = (test) => {
+      const found = left.filter(test);
+      left = left.filter((r) => !test(r));
+      return found;
+    };
+    const local = take((r) => r.says_local);
+    const none = take((r) => r.confidence === "not_identified");
+    const gone = take((r) => r.confidence === "not_set_up");
+    const guess = take((r) => DNS_GUESS.includes(r.confidence)).sort(
+      (a, b) => DNS_GUESS.indexOf(a.confidence) - DNS_GUESS.indexOf(b.confidence)
+    );
+    const known = new Map();
+    for (const r of left) {
+      const name = listOr(r.owners);
+      known.set(name, [...(known.get(name) || []), r.domain]);
+    }
+    const host = (d) => `<span class="host">${esc(d)}</span>`;
+    const part = (title, intro, items) =>
+      items.length
+        ? `<h3>${title} (${items.length})</h3><p class="muted small">${intro}</p><ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`
+        : "";
+    const open = this._open.has("dns-learned-known");
+    return `<section class="card learned">
+      <div class="learned-head"><h2>Learning has finished</h2><button data-action="close-summary">Close</button></div>
+      <p>In ${learning.days_needed} days Home Assistant looked up ${total} ${total === 1 ? "domain" : "domains"}. These are now what is normal here,
+        so check for anything that shouldn't be.${none.length ? "" : " None was left unexplained."}</p>
+      ${part("Says it's local, but looked up the internet", "These integrations say they only work inside your home.",
+        local.map((r) => `${host(r.domain)}: ${esc(listOr(r.owners))}${r.choice === "expected" ? ` <span class="muted">(you marked this as expected)</span>` : ""}`))}
+      ${part("Nothing explains these", "We couldn't tie them to any integration. Every home has a few.", none.map((r) => host(r.domain)))}
+      ${part("Used by an integration you don't have", "We know who uses these addresses, but it isn't set up here. Usually you removed it, or Home Assistant found the device and you never added it.",
+        gone.map((r) => `${host(r.domain)}: used by ${esc(listOr(r.owners))}. Last looked up ${esc(fmtDay(r.last))}`))}
+      ${part("Our best guess", "Probably right, but not certain. The least certain come first.",
+        guess.map((r) => `${host(r.domain)}: ${r.confidence === "possibly" ? "possibly " : ""}${esc(listOr(r.owners))}`))}
+      ${
+        known.size
+          ? `<h3>Matched (${left.length})</h3><p class="muted small">Addresses we know each integration uses.
+              <button class="link" data-action="toggle" data-value="dns-learned-known" aria-expanded="${open}">${open ? "Hide" : "Show"}</button></p>${
+                open
+                  ? `<ul>${[...known]
+                      .sort((a, b) => a[0].localeCompare(b[0]))
+                      .map(([name, domains]) => `<li>${esc(name)}: ${domains.map(host).join(", ")}</li>`)
+                      .join("")}</ul>`
+                  : ""
+              }`
+          : ""
+      }
+      <p class="muted small">How we know each one, and what you can do about it, is in the lists below.</p>
+    </section>`;
   }
 
   _dnsTable(rows) {
@@ -1426,6 +1465,8 @@ const DNS_TONES = {
 };
 
 const DNS_ORDER = ["possibly", "likely", "one_of", "matched", "home_assistant"];
+// Least certain first.
+const DNS_GUESS = ["possibly", "one_of", "likely"];
 const DNS_UNKNOWN = new Set(["not_identified", "not_set_up"]);
 
 // How many lookups are waiting for the user, for the tab's label.
@@ -1596,6 +1637,13 @@ const STYLES = `
   .banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
     border-color: var(--warning-color, #ffa000); }
   .banner ul { margin: 6px 0 0; padding-left: 20px; }
+  .learned { border-color: var(--warning-color, #ffa000); }
+  .learned-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .learned h2, .learned h3, .learned p { margin: 0; }
+  .learned p { margin-top: 6px; }
+  .learned h3 { margin-top: 16px; font-size: 15px; }
+  .learned ul { margin: 6px 0 0; padding-left: 20px; }
+  .learned li { overflow-wrap: anywhere; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
   .tile { display: flex; flex-direction: column; gap: 4px; }
   .label { font-size: 13px; color: var(--secondary-text-color); font-weight: 500; }

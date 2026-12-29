@@ -173,7 +173,8 @@ that build their hostnames while running. The code is `timing.py`.
   clues (steps 6 and 7) can't work on those.
 - Attribution runs from the first day; only alerts are held back.
 - **A baseline treats what is already happening as normal**, including anything unwanted. So learning ends with a
-  summary in the panel, and a notification that gives totals only: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
+  summary in the panel that names every domain, once, under what we know about it (says it's local, unexplained, used by an
+  integration that isn't set up, best guess, matched), and a notification that gives totals only: "In 14 days Home Assistant looked up 41 domains: 36 matched, 3 likely, 2 not identified."
 - The baseline is kept per registrable domain *and* integration. A known domain that a different integration starts
   using counts as new. Shared cloud hosts are kept by full hostname, so one Amazon address doesn't hide the rest.
 - Adding an integration later does not restart learning.
