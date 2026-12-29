@@ -45,8 +45,8 @@ jobs:
           if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF_NAME}" != "${tag}" ]; then
             echo "Tag ${GITHUB_REF_NAME} != manifest ${tag}"; exit 1
           fi
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${GITHUB_REF_NAME}" != "main" ]; then
-            echo "Run it from main"; exit 1
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${GITHUB_REF_NAME}" != "release-0.1.1" ]; then
+            echo "Run it from release-0.1.1"; exit 1
           fi
           test -f "docs/releases/${tag}.md"
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
