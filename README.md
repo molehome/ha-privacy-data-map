@@ -13,6 +13,33 @@
 
 _The Privacy panel in a demo home. More on [privacydatamap.org](https://privacydatamap.org)._
 
+## What's new in 0.1.1
+
+Privacy and safety fixes only. No new features, and nothing new is sent anywhere. [Release notes](docs/releases/v0.1.1.md), with what to check after updating.
+
+| Fixed in 0.1.1 | Before |
+| --- | --- |
+| Scans only read voice assistant settings. Entities you haven't decided about show as "not decided yet" | A scan could save Home Assistant's default for them, usually "not exposed" for Alexa and Google |
+| Google Drive backups are called "Google Drive" | Alerts, the stored file and the downloaded report held the account's email address |
+| AI agents go by their integration's name in alerts and the downloaded report | They used the name you gave them |
+| Medal downloads, if you turned them on, can't carry cookies | They used Home Assistant's shared session |
+| Only administrators and automations can run `privacy_data_map.rescan` | Any user could |
+| The stored file is private | Other accounts on the same machine could read it |
+| Reloading during a scan is safe | It could stop later scans until a restart |
+
+## Coming in 0.2.0
+
+**Not in this version.** 0.2.0 is being tested as a beta. Everything that connects to anything stays off until you turn it on.
+
+- **What you send:** a page listing what your own automations, scripts, dashboards, voice commands and AI instructions send out, and to whom, with an alert when that changes.
+- **DNS lookups (optional, off by default):** checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network.
+- **Exposures you can act on:** how to change each one, or mark it as fine with you.
+- **Alerts on your phone,** with a ready-made blueprint, and an Activity entity for your own automations.
+- **DNS community sharing (optional, off by default):** helps identify addresses nobody could name. You see everything before it is sent.
+- **A more complete map:** integrations set up in YAML, services you host yourself, phone notifications and outside AI tools.
+
+[The full list](https://github.com/molehome/ha-privacy-data-map/blob/main/docs/releases/v0.2.0.md)
+
 ## Install
 
 Requires Home Assistant 2026.10 or later.
