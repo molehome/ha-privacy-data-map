@@ -2,38 +2,52 @@
 domain: pirateweather
 name: Pirate Weather
 vendor: Pirate Weather
-status: incomplete
-last_checked: '2026-12-24'
+status: draft
+last_checked: '2026-12-29'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Pirate Weather documentation (no privacy policy found)
-  url: https://pirateweather.readthedocs.io/en/latest/TryItNow/
-  version: Not dated
+- title: "Pirate Weather privacy policy"
+  url: https://pirate-weather.apiable.io/privacy
+  version: "Last updated 23 September 2024"
 scope:
 - global
 controllers:
-- name: Pirate Weather
-  country: Not stated
-  role: not stated
-  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+- name: "Pirate Weather, Ottawa"
+  country: CA
+  role: "Publishes the policy; role not stated"
+  source: https://pirate-weather.apiable.io/privacy
 categories:
 - location
 stated_data:
-  statement: 'Sent by the integration: your configured location and your Pirate Weather API key.'
-  source: https://github.com/Pirate-Weather/pirate-weather-ha
+  statement: "Name, email address and password when you register; payment details if you buy a plan; log, usage and device data, including your IP address; and precise or rough device location. It says it processes no sensitive information."
+  source: https://pirate-weather.apiable.io/privacy
 recipients:
-  statement: Not stated in the policy.
-  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+  statement: "Apiable, for registration; Stripe, which stores payment data; other service providers under contract; and another company in a merger or sale. It says it sold or shared nothing with third parties for a business or commercial purpose in the 12 months before the policy."
+  source: https://pirate-weather.apiable.io/privacy
 regions:
-  statement: Not stated in the policy.
-  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+  statement: "Not stated in the policy."
+  source: https://pirate-weather.apiable.io/privacy
 transfers:
-  statement: Not stated in the policy.
-  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
+  statement: "Not stated in the policy."
+  source: https://pirate-weather.apiable.io/privacy
 training:
-  statement: Not stated in the policy.
-  source: https://pirateweather.readthedocs.io/en/latest/TryItNow/
-gaps:
-- Pirate Weather publishes no privacy policy we could find; its docs only note that the browser demo sends your
-  key straight to the API.
+  statement: "Not stated in the policy."
+  source: https://pirate-weather.apiable.io/privacy
+retention:
+- data: "Personal information in general"
+  period: "As long as needed for the stated purposes, and no longer than you have an account, unless the law requires more"
+  source: https://pirate-weather.apiable.io/privacy
+- data: "Geolocation data (California section, \"Category G\")"
+  period: "6 months"
+  source: https://pirate-weather.apiable.io/privacy
+- data: "After you close your account"
+  period: "Removed from active databases; some may be kept to prevent fraud, solve problems or meet legal duties"
+  source: https://pirate-weather.apiable.io/privacy
+user_controls:
+- statement: "Ask to see, correct or delete your data by emailing mail@pirateweather.net. Rights depend on where you live; the policy has sections for the EEA, UK, Canada, California and Virginia."
+  source: https://pirate-weather.apiable.io/privacy
+- statement: "Change your details or close your account in your account settings."
+  source: https://pirate-weather.apiable.io/privacy
+notes:
+- "The integration sends the location you set up and your Pirate Weather API key (https://github.com/Pirate-Weather/pirate-weather-ha). The policy does not say how it treats locations in forecast requests."

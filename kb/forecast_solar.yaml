@@ -2,35 +2,53 @@
 domain: forecast_solar
 name: Forecast.Solar
 vendor: Forecast.Solar (Knut Kohl Consulting)
-status: incomplete
-last_checked: '2026-12-24'
+status: draft
+last_checked: '2026-12-29'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Forecast.Solar privacy page
-  url: https://forecast.solar/privacy
-  version: Not dated
+- title: "Forecast.Solar privacy policy (on the About page)"
+  url: https://forecast.solar/about.html
+  version: "Not dated"
 scope:
 - global
 controllers:
-- name: Knut Kohl . Consulting (named as publisher)
-  country: Not stated
-  role: not stated
-  source: https://forecast.solar/privacy
+- name: "Knut Kohl . Consulting, Landsberg"
+  country: DE
+  role: "controller"
+  source: https://forecast.solar/about.html
 categories:
 - location
 - energy
 stated_data:
-  statement: 'Sent by the integration: latitude and longitude, panel tilt and direction, and total peak power.'
-  source: https://www.home-assistant.io/integrations/forecast_solar/
+  statement: "Server logs: IP address, browser, operating system, referring site, pages visited, date and time. If you open an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages you send."
+  source: https://forecast.solar/about.html
+recipients:
+  statement: "Log data may go to its server provider. It says account data is not passed to third parties. It mentions third-party components but names none."
+  source: https://forecast.solar/about.html
 regions:
-  statement: Not stated in the policy.
-  source: https://forecast.solar/privacy
+  statement: "Not stated in the policy."
+  source: https://forecast.solar/about.html
 transfers:
-  statement: Not stated in the policy.
-  source: https://forecast.solar/privacy
-retention: []
-gaps:
-- 'No privacy policy exists to check (21 Dec 2026). forecast.solar/privacy and forecast.solar/datenschutz show the
-  homepage, and doc.forecast.solar/privacy says the topic does not exist yet. Nothing is stated about API logging,
-  coordinates, retention or hosting.'
+  statement: "Not stated in the policy."
+  source: https://forecast.solar/about.html
+training:
+  statement: "Not stated in the policy."
+  source: https://forecast.solar/about.html
+retention:
+- data: "Server logs"
+  period: "No more than 7 days, unless needed as evidence"
+  source: https://forecast.solar/about.html
+- data: "Account data"
+  period: "Until no longer needed, subject to tax and commercial law"
+  source: https://forecast.solar/about.html
+- data: "Messages"
+  period: "Until your question is fully answered, unless the law requires longer"
+  source: https://forecast.solar/about.html
+user_controls:
+- statement: "Ask to see, correct, delete, restrict or receive your data, or object to its use, by emailing mail@forecast.solar."
+  source: https://forecast.solar/about.html
+- statement: "Withdraw consent for your account data at any time by telling them."
+  source: https://forecast.solar/about.html
+notes:
+- "The integration sends latitude and longitude, panel tilt and direction, and total peak power (https://www.home-assistant.io/integrations/forecast_solar/). The policy is written for the website and the services offered there; it does not mention forecast requests or the locations in them."

@@ -2,42 +2,191 @@
 domain: ecovacs
 name: Ecovacs
 vendor: Ecovacs
-status: incomplete
-last_checked: '2026-12-24'
+status: draft
+last_checked: '2026-12-29'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Ecovacs UK privacy policy (defers to a separate in-app policy)
-  url: https://www.ecovacs.com/uk/privacy-policy
-  version: Not dated
+- title: "ECOVACS HOME privacy policy (EU, English text)"
+  url: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+  version: "Effective 24 November 2025"
+- title: "ECOVACS HOME privacy policy (UK)"
+  url: https://gl-uk-wap.ecovacs.com/content/agreementNewest/PRIVACY/UK/DEFAULT
+  version: "Effective 24 November 2025"
 scope:
-- global
+- EU
+- GB
 controllers:
-- name: Ecovacs Europe GmbH, Düsseldorf (website)
+- name: "Ecovacs Europe GmbH, Düsseldorf"
   country: DE
-  role: controller
-  source: https://www.ecovacs.com/uk/privacy-policy
+  role: "controller"
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 categories:
 - location
 - images
+- audio
 stated_data:
-  statement: 'Sent by the integration: your Ecovacs account login and commands to your robot, and the robot''s status,
-    maps and, on camera models, images from Ecovacs''s cloud.'
-  source: https://www.home-assistant.io/integrations/ecovacs/
+  statement: "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs also feed advertising profiles."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 recipients:
-  statement: 'Affiliates and service providers for orders, delivery, support, data analysis, data annotation and
-    marketing; social media, advertising and analytics partners; and a buyer of the business.'
-  source: https://www.ecovacs.com/uk/privacy-policy
+  statement: "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Salesforce (support); Apple and Google (notifications); Sensors Data (analytics); advertising partners; authorities; and a buyer of the business."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 regions:
-  statement: 'Ecovacs servers in the European Union and the United States.'
-  source: https://www.ecovacs.com/uk/privacy-policy
+  statement: "Servers in the European Union and the United States. Customer service records are in Japan. Emails to its privacy address go to a server in China."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 transfers:
-  statement: 'May be sent to or accessed from countries outside the EU, including China, where its registered office
-    and most of its service providers are. Uses Standard Contractual Clauses and additional safeguards.'
-  source: https://www.ecovacs.com/uk/privacy-policy
+  statement: "May be sent to or opened from China, where the company running the app and most service providers are, and other countries. Uses Standard Contractual Clauses and additional safeguards."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 training:
-  statement: Not stated in the policy.
-  source: https://www.ecovacs.com/uk/privacy-policy
+  statement: "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+retention:
+- data: "Home maps"
+  period: "Until replaced by a newer map, the robot is used in a new home, or you cancel your account"
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+- data: "Pictures you save with the remote camera"
+  period: "Until you ask for deletion, your storage is full, or you cancel your account"
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+- data: "Everything else"
+  period: "As long as needed for the stated purposes or required by law; no period given"
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+user_controls:
+- statement: "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+- statement: "Turn off personalised adverts in the app's account settings."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+- statement: "Ask to see, correct, delete, restrict or receive your data, or object, by emailing data-privacy@ecovacs.com."
+  source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
+notes:
+- "The app and the robots have this policy of their own, separate from the Ecovacs website policy. The UK and Irish texts are identical."
 gaps:
-- Ecovacs's website policy says the ECOVACS HOME app and devices are covered by a separate app privacy policy, which
-  we could not find published outside the app.
+- "EU countries can get a version in their own language, not compared line by line here. The French, German, Italian and Swedish ones are newer (effective 13 November 2026). The German one names the same storage places and kinds of recipient."
+by_region:
+  US:
+    policies:
+    - title: "ECOVACS HOME privacy policy (US)"
+      url: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+      version: "Effective 13 November 2026"
+    controllers:
+    - name: "Ecovacs Robotics, Inc."
+      country: US
+      role: "controller"
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    stated_data:
+      statement: "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs and home maps also feed advertising profiles."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    recipients:
+      statement: "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Zendesk (support); Apple and Google (notifications); Sensors Data (analytics), 85SIXTY and Klaviyo (marketing); advertising partners; authorities; and a buyer of the business."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    regions:
+      statement: "Servers in the United States. Emails to its privacy address go to a server in China."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    transfers:
+      statement: "May be sent to or opened from China, where its registered office and most service providers are, and other countries. Cloud suppliers must have safeguards the law requires."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    training:
+      statement: "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    retention:
+    - data: "Home maps"
+      period: "Until replaced by a newer map, the robot is used in a new home, or you cancel your account"
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    - data: "Pictures you save with the remote camera"
+      period: "Until you ask for deletion, your storage is full, or you cancel your account"
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    - data: "Everything else"
+      period: "As long as needed for the stated purposes or required by law; no period given"
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    user_controls:
+    - statement: "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    - statement: "Opt out of personalised adverts in the app, and of sharing with third parties by emailing data-privacy@ecovacs.com."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    - statement: "Californians can opt out of the sale of their data at https://www.ecovacs.com/us/ccpa."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+    - statement: "Cancel your account in the app, or ask to see, correct, receive or delete your data by email."
+      source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
+  CA:
+    policies:
+    - title: "ECOVACS HOME privacy policy (Canada)"
+      url: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+      version: "Effective 13 November 2026"
+    controllers:
+    - name: "Ecovacs Robotics, Inc."
+      country: US
+      role: "controller"
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    stated_data:
+      statement: "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs and home maps also feed advertising profiles."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    recipients:
+      statement: "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Zendesk (support); Apple and Google (notifications); Sensors Data (analytics), 85SIXTY and Klaviyo (marketing); advertising partners; authorities; and a buyer of the business."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    regions:
+      statement: "Servers in the United States. Emails to its privacy address go to a server in China."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    transfers:
+      statement: "May be sent to or opened from China, where its registered office and most service providers are, and other countries. Cloud suppliers must have safeguards the law requires."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    training:
+      statement: "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    retention:
+    - data: "Home maps"
+      period: "Until replaced by a newer map, the robot is used in a new home, or you cancel your account"
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    - data: "Pictures you save with the remote camera"
+      period: "Until you ask for deletion, your storage is full, or you cancel your account"
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    - data: "Everything else"
+      period: "As long as needed for the stated purposes or required by law; no period given"
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    user_controls:
+    - statement: "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    - statement: "Opt out of personalised adverts in the app, and of sharing with third parties by emailing data-privacy@ecovacs.com."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+    - statement: "Cancel your account in the app, or ask to see, correct, receive or delete your data by email."
+      source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
+  AU:
+    policies:
+    - title: "ECOVACS HOME privacy policy (Australia)"
+      url: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+      version: "Effective 24 November 2025"
+    controllers:
+    - name: "ECOVACS GLOBAL PTE. LTD."
+      country: Not stated
+      role: "controller"
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    stated_data:
+      statement: "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs and home maps also feed advertising profiles."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    recipients:
+      statement: "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Salesforce (support); Apple and Google (notifications); Sensors Data (analytics); advertising partners; authorities; and a buyer of the business."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    regions:
+      statement: "Servers in Singapore and the United States. Customer service records are in Japan. Emails to its privacy address go to a server in China."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    transfers:
+      statement: "May be sent to or opened from China, where its registered office and most service providers are, and other countries. Cloud suppliers must have safeguards the law requires."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    training:
+      statement: "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    retention:
+    - data: "Home maps"
+      period: "Until replaced by a newer map, the robot is used in a new home, or you cancel your account"
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    - data: "Pictures you save with the remote camera"
+      period: "Until you ask for deletion, your storage is full, or you cancel your account"
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    - data: "Everything else"
+      period: "As long as needed for the stated purposes or required by law; no period given"
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    user_controls:
+    - statement: "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    - statement: "Opt out of personalised adverts in the app, and of sharing with third parties by emailing data-privacy@ecovacs.com."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
+    - statement: "Cancel your account in the app, or ask to see, correct, receive or delete your data by email."
+      source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT

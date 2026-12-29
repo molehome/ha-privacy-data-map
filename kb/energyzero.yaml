@@ -2,38 +2,51 @@
 domain: energyzero
 name: EnergyZero
 vendor: EnergyZero (The Sharing Group)
-status: incomplete
-last_checked: '2026-12-24'
+status: draft
+last_checked: '2026-12-29'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: EnergyZero privacybeleid page (disclaimer; no privacy statement found)
-  url: https://www.energyzero.nl/privacybeleid
-  version: Not dated
+- title: "EnergyZero privacybeleid (PDF, in Dutch)"
+  url: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  version: "01/2026, in force from 1 January 2026"
 scope:
 - EU
 controllers:
-- name: EnergyZero
+- name: "EnergyZero B.V."
   country: NL
-  role: not stated
-  source: https://www.energyzero.nl/privacybeleid
+  role: "Publishes the policy; role not stated"
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 categories:
 - energy
 stated_data:
-  statement: 'Sent by the integration: requests for public Dutch dynamic energy prices; no account is used, but
-    EnergyZero''s API sees your IP address.'
-  source: https://www.home-assistant.io/integrations/energyzero/
+  statement: "For customers: name, email, address and meter code (EAN), quarter-hour meter readings and energy use, and messages. For visitors to its website and customer portal: web requests, IP address, browser, date and time, and cookies."
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 recipients:
-  statement: Not stated in the policy.
-  source: https://www.energyzero.nl/privacybeleid
+  statement: "Not shared unless you agree or your supply contract needs it. Processors under contract; authorities or others where the law requires. Your grid operator may give all market parties an anonymised monthly report."
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 regions:
-  statement: Not stated in the policy.
-  source: https://www.energyzero.nl/privacybeleid
+  statement: "Not stated in the policy."
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 transfers:
-  statement: Not stated in the policy.
-  source: https://www.energyzero.nl/privacybeleid
+  statement: "Not stated in the policy."
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 training:
-  statement: Not stated in the policy.
-  source: https://www.energyzero.nl/privacybeleid
-gaps:
-- EnergyZero's 'privacy statement' link leads back to a disclaimer page; we found no published privacy statement.
+  statement: "Not stated in the policy."
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+retention:
+- data: "Quarter-hour meter readings and energy use"
+  period: "At most 2 months"
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+- data: "Meter readings on the first of each month"
+  period: "At most 5 years"
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+- data: "Other personal data"
+  period: "As the law requires; no period given"
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+user_controls:
+- statement: "Ask to see, correct, delete or receive your data, object, or withdraw consent, by emailing support@energyzero.nl."
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+notes:
+- "The integration only asks for public energy prices and uses no account, so EnergyZero sees your IP address but no meter data (https://www.home-assistant.io/integrations/energyzero/). The policy covers all its products and services but does not mention the price service."
+- "EnergyZero links this PDF from its terms page (https://www.energyzero.nl/algemene-voorwaarden). Its address may change when a new version is published."

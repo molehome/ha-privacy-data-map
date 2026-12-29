@@ -1287,57 +1287,337 @@
    "vendor": "Anthropic"
   },
   "ariston": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "IT",
+       "name": "Ariston S.p.A., Fabriano",
+       "role": "independent controller",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "country": "AU",
+       "name": "Chromagen Australia Pty Ltd, Dingley Village, Victoria",
+       "role": "independent controller",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Ariston NET privacy notice, Australia section",
+       "url": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "version": "Version 03/2025"
+      }
+     ],
+     "recipients": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+     },
+     "regions": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Not stated in the policy."
+     },
+     "retention": [
+      {
+       "data": "Account",
+       "period": "Until you ask to unsubscribe",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Remote control and diagnosis data",
+       "period": "Until the contract ends, then 2 years",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Direct marketing data",
+       "period": "24 months from collection",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Profiling data",
+       "period": "14 months from collection",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+     },
+     "training": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Not stated in the policy."
+     },
+     "transfers": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Processors outside the EU may be in countries found adequate that also give protection like Australia's; otherwise Ariston takes reasonable steps so they follow the Australian Privacy Principles. Recipients may be in Italy and Ireland."
+     },
+     "user_controls": [
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+      },
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+      },
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Ask to see, correct, delete, restrict or receive your data, or object, by writing to Privacy.Ariston@ariston.com."
+      }
+     ]
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "IT",
+       "name": "Ariston S.p.A., Fabriano",
+       "role": "independent controller",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "country": "US",
+       "name": "Ariston USA LLC (HTP), New Bedford, Massachusetts",
+       "role": "independent controller",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Ariston NET privacy notice, Canada section",
+       "url": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "version": "Version 02/2025"
+      }
+     ],
+     "recipients": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+     },
+     "regions": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Not stated in the policy."
+     },
+     "retention": [
+      {
+       "data": "Account",
+       "period": "Until you ask to unsubscribe",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Remote control and diagnosis data",
+       "period": "Until the contract ends, then 2 years",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Direct marketing data",
+       "period": "24 months from collection",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Profiling data",
+       "period": "14 months from collection",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+     },
+     "training": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Not stated in the policy."
+     },
+     "transfers": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Processors for Ariston or HTP may be outside the EU, in countries the European Commission has found adequate, or under Standard Contractual Clauses, where the GDPR applies."
+     },
+     "user_controls": [
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+      },
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+      },
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Ask to see, correct, delete, restrict or receive your data, or object, by writing to info.connectivity@aristonthermo.us."
+      }
+     ]
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "IT",
+       "name": "Ariston S.p.A., Fabriano",
+       "role": "independent controller",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "country": "US",
+       "name": "Ariston USA LLC, New Bedford, Massachusetts",
+       "role": "independent controller",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      }
+     ],
+     "policies": [
+      {
+       "title": "Ariston NET privacy notice, USA section",
+       "url": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "version": "Version 02/2025"
+      }
+     ],
+     "recipients": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+     },
+     "regions": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Not stated in the policy."
+     },
+     "retention": [
+      {
+       "data": "Account",
+       "period": "Until you ask to unsubscribe",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Remote control and diagnosis data",
+       "period": "Until the contract ends, then 2 years",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Direct marketing data",
+       "period": "24 months from collection",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      },
+      {
+       "data": "Profiling data",
+       "period": "14 months from collection",
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+     },
+     "training": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Not stated in the policy."
+     },
+     "transfers": {
+      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+      "statement": "Ariston's processors may be outside the EU, in countries the European Commission has found adequate and/or as state and federal law allows, or under Standard Contractual Clauses."
+     },
+     "user_controls": [
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+      },
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+      },
+      {
+       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+       "statement": "Ask to see, correct, delete, restrict or receive your data, or object, by writing to info.connectivity@aristonthermo.us."
+      }
+     ]
+    }
+   },
    "categories": [
     "energy",
+    "location",
     "occupancy"
    ],
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
      "country": "IT",
-     "name": "Ariston SpA",
-     "role": "not stated",
-     "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login"
+     "name": "Ariston S.p.A., Fabriano",
+     "role": "controller",
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
     }
    ],
    "domain": "ariston",
    "gaps": [
-    "Ariston NET links no privacy policy from its login site or its App Store listing; it may only be shown inside the app."
+    "For the EU, only the Irish section was compared line by line. Other countries have their own section in their own language, with the same version number."
    ],
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-29",
    "name": "Ariston",
+   "notes": [
+    "One page holds a separate notice for each of about 40 countries. The Irish and British ones are the same apart from the contact address."
+   ],
    "policies": [
     {
-     "title": "Ariston NET login site (no privacy policy linked)",
-     "url": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
-     "version": "Not dated"
+     "title": "Ariston NET privacy notice, Ireland and Great Britain section",
+     "url": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+     "version": "Version 09/2026"
     }
    ],
    "recipients": {
-    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
-    "statement": "Not stated in the policy."
+    "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+    "statement": "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
    },
    "regions": {
-    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+    "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
     "statement": "Not stated in the policy."
    },
+   "retention": [
+    {
+     "data": "Account",
+     "period": "Until you ask to unsubscribe",
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+    },
+    {
+     "data": "Remote control and diagnosis data",
+     "period": "Until the contract ends, then 2 years",
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+    },
+    {
+     "data": "Direct marketing data",
+     "period": "24 months from collection",
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+    },
+    {
+     "data": "Profiling data",
+     "period": "14 months from collection",
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
+    }
+   ],
    "reviewed_by": null,
    "scope": [
-    "global"
+    "EU",
+    "GB"
    ],
    "stated_data": {
-    "source": "https://github.com/fustom/ariston-remotethermo-home-assistant-v3",
-    "statement": "Sent by the integration: your Ariston NET login and commands to your boiler or heat pump, and its status and readings from Ariston's cloud."
+    "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+    "statement": "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
-    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
+    "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
     "statement": "Not stated in the policy."
    },
    "transfers": {
-    "source": "https://www.ariston-net.remotethermo.com/R2/Account/Login",
-    "statement": "Not stated in the policy."
+    "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+    "statement": "Processors may be outside the EU, in countries the European Commission has found adequate, or under Standard Contractual Clauses. You can ask for a copy of the safeguards."
    },
+   "user_controls": [
+    {
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+     "statement": "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+    },
+    {
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+     "statement": "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+    },
+    {
+     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
+     "statement": "Ask to see, correct, delete, restrict or receive your data, or object, by writing to Ariston. The Irish section gives Privacy.Ariston@ariston.com; the British one gives a different address. Data protection officer: DPO.AristonGroup@ariston.com."
+    }
+   ],
    "vendor": "Ariston"
   },
   "audiconnect": {
@@ -3294,57 +3574,308 @@
    "vendor": "Rheem"
   },
   "ecovacs": {
+   "by_region": {
+    "AU": {
+     "controllers": [
+      {
+       "country": "Not stated",
+       "name": "ECOVACS GLOBAL PTE. LTD.",
+       "role": "controller",
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT"
+      }
+     ],
+     "policies": [
+      {
+       "title": "ECOVACS HOME privacy policy (Australia)",
+       "url": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+       "version": "Effective 24 November 2025"
+      }
+     ],
+     "recipients": {
+      "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+      "statement": "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Salesforce (support); Apple and Google (notifications); Sensors Data (analytics); advertising partners; authorities; and a buyer of the business."
+     },
+     "regions": {
+      "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+      "statement": "Servers in Singapore and the United States. Customer service records are in Japan. Emails to its privacy address go to a server in China."
+     },
+     "retention": [
+      {
+       "data": "Home maps",
+       "period": "Until replaced by a newer map, the robot is used in a new home, or you cancel your account",
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT"
+      },
+      {
+       "data": "Pictures you save with the remote camera",
+       "period": "Until you ask for deletion, your storage is full, or you cancel your account",
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT"
+      },
+      {
+       "data": "Everything else",
+       "period": "As long as needed for the stated purposes or required by law; no period given",
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT"
+      }
+     ],
+     "stated_data": {
+      "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+      "statement": "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs and home maps also feed advertising profiles."
+     },
+     "training": {
+      "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+      "statement": "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+     },
+     "transfers": {
+      "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+      "statement": "May be sent to or opened from China, where its registered office and most service providers are, and other countries. Cloud suppliers must have safeguards the law requires."
+     },
+     "user_controls": [
+      {
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+       "statement": "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+      },
+      {
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+       "statement": "Opt out of personalised adverts in the app, and of sharing with third parties by emailing data-privacy@ecovacs.com."
+      },
+      {
+       "source": "https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT",
+       "statement": "Cancel your account in the app, or ask to see, correct, receive or delete your data by email."
+      }
+     ]
+    },
+    "CA": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Ecovacs Robotics, Inc.",
+       "role": "controller",
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT"
+      }
+     ],
+     "policies": [
+      {
+       "title": "ECOVACS HOME privacy policy (Canada)",
+       "url": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+       "version": "Effective 13 November 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+      "statement": "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Zendesk (support); Apple and Google (notifications); Sensors Data (analytics), 85SIXTY and Klaviyo (marketing); advertising partners; authorities; and a buyer of the business."
+     },
+     "regions": {
+      "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+      "statement": "Servers in the United States. Emails to its privacy address go to a server in China."
+     },
+     "retention": [
+      {
+       "data": "Home maps",
+       "period": "Until replaced by a newer map, the robot is used in a new home, or you cancel your account",
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT"
+      },
+      {
+       "data": "Pictures you save with the remote camera",
+       "period": "Until you ask for deletion, your storage is full, or you cancel your account",
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT"
+      },
+      {
+       "data": "Everything else",
+       "period": "As long as needed for the stated purposes or required by law; no period given",
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT"
+      }
+     ],
+     "stated_data": {
+      "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+      "statement": "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs and home maps also feed advertising profiles."
+     },
+     "training": {
+      "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+      "statement": "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+     },
+     "transfers": {
+      "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+      "statement": "May be sent to or opened from China, where its registered office and most service providers are, and other countries. Cloud suppliers must have safeguards the law requires."
+     },
+     "user_controls": [
+      {
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+       "statement": "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+      },
+      {
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+       "statement": "Opt out of personalised adverts in the app, and of sharing with third parties by emailing data-privacy@ecovacs.com."
+      },
+      {
+       "source": "https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT",
+       "statement": "Cancel your account in the app, or ask to see, correct, receive or delete your data by email."
+      }
+     ]
+    },
+    "US": {
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Ecovacs Robotics, Inc.",
+       "role": "controller",
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT"
+      }
+     ],
+     "policies": [
+      {
+       "title": "ECOVACS HOME privacy policy (US)",
+       "url": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+       "version": "Effective 13 November 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+      "statement": "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Zendesk (support); Apple and Google (notifications); Sensors Data (analytics), 85SIXTY and Klaviyo (marketing); advertising partners; authorities; and a buyer of the business."
+     },
+     "regions": {
+      "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+      "statement": "Servers in the United States. Emails to its privacy address go to a server in China."
+     },
+     "retention": [
+      {
+       "data": "Home maps",
+       "period": "Until replaced by a newer map, the robot is used in a new home, or you cancel your account",
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT"
+      },
+      {
+       "data": "Pictures you save with the remote camera",
+       "period": "Until you ask for deletion, your storage is full, or you cancel your account",
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT"
+      },
+      {
+       "data": "Everything else",
+       "period": "As long as needed for the stated purposes or required by law; no period given",
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT"
+      }
+     ],
+     "stated_data": {
+      "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+      "statement": "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs and home maps also feed advertising profiles."
+     },
+     "training": {
+      "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+      "statement": "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
+     },
+     "transfers": {
+      "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+      "statement": "May be sent to or opened from China, where its registered office and most service providers are, and other countries. Cloud suppliers must have safeguards the law requires."
+     },
+     "user_controls": [
+      {
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+       "statement": "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+      },
+      {
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+       "statement": "Opt out of personalised adverts in the app, and of sharing with third parties by emailing data-privacy@ecovacs.com."
+      },
+      {
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+       "statement": "Californians can opt out of the sale of their data at https://www.ecovacs.com/us/ccpa."
+      },
+      {
+       "source": "https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT",
+       "statement": "Cancel your account in the app, or ask to see, correct, receive or delete your data by email."
+      }
+     ]
+    }
+   },
    "categories": [
     "location",
-    "images"
+    "images",
+    "audio"
    ],
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
      "country": "DE",
-     "name": "Ecovacs Europe GmbH, Düsseldorf (website)",
+     "name": "Ecovacs Europe GmbH, Düsseldorf",
      "role": "controller",
-     "source": "https://www.ecovacs.com/uk/privacy-policy"
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT"
     }
    ],
    "domain": "ecovacs",
    "gaps": [
-    "Ecovacs's website policy says the ECOVACS HOME app and devices are covered by a separate app privacy policy, which we could not find published outside the app."
+    "EU countries can get a version in their own language, not compared line by line here. The French, German, Italian and Swedish ones are newer (effective 13 November 2026). The German one names the same storage places and kinds of recipient."
    ],
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-29",
    "name": "Ecovacs",
+   "notes": [
+    "The app and the robots have this policy of their own, separate from the Ecovacs website policy. The UK and Irish texts are identical."
+   ],
    "policies": [
     {
-     "title": "Ecovacs UK privacy policy (defers to a separate in-app policy)",
-     "url": "https://www.ecovacs.com/uk/privacy-policy",
-     "version": "Not dated"
+     "title": "ECOVACS HOME privacy policy (EU, English text)",
+     "url": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+     "version": "Effective 24 November 2025"
+    },
+    {
+     "title": "ECOVACS HOME privacy policy (UK)",
+     "url": "https://gl-uk-wap.ecovacs.com/content/agreementNewest/PRIVACY/UK/DEFAULT",
+     "version": "Effective 24 November 2025"
     }
    ],
    "recipients": {
-    "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "Affiliates and service providers for orders, delivery, support, data analysis, data annotation and marketing; social media, advertising and analytics partners; and a buyer of the business."
+    "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+    "statement": "Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Salesforce (support); Apple and Google (notifications); Sensors Data (analytics); advertising partners; authorities; and a buyer of the business."
    },
    "regions": {
-    "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "Ecovacs servers in the European Union and the United States."
+    "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+    "statement": "Servers in the European Union and the United States. Customer service records are in Japan. Emails to its privacy address go to a server in China."
    },
+   "retention": [
+    {
+     "data": "Home maps",
+     "period": "Until replaced by a newer map, the robot is used in a new home, or you cancel your account",
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT"
+    },
+    {
+     "data": "Pictures you save with the remote camera",
+     "period": "Until you ask for deletion, your storage is full, or you cancel your account",
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT"
+    },
+    {
+     "data": "Everything else",
+     "period": "As long as needed for the stated purposes or required by law; no period given",
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT"
+    }
+   ],
    "reviewed_by": null,
    "scope": [
-    "global"
+    "EU",
+    "GB"
    ],
    "stated_data": {
-    "source": "https://www.home-assistant.io/integrations/ecovacs/",
-    "statement": "Sent by the integration: your Ecovacs account login and commands to your robot, and the robot's status, maps and, on camera models, images from Ecovacs's cloud."
+    "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+    "statement": "Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home. Logs also feed advertising profiles."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
-    "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "Not stated in the policy."
+    "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+    "statement": "Only if you opt in. The Product Improvement Plan uses pictures of your home, and the voice improvement plan uses recordings and transcripts, to train AI. Both can be reviewed by people in China."
    },
    "transfers": {
-    "source": "https://www.ecovacs.com/uk/privacy-policy",
-    "statement": "May be sent to or accessed from countries outside the EU, including China, where its registered office and most of its service providers are. Uses Standard Contractual Clauses and additional safeguards."
+    "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+    "statement": "May be sent to or opened from China, where the company running the app and most service providers are, and other countries. Uses Standard Contractual Clauses and additional safeguards."
    },
+   "user_controls": [
+    {
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+     "statement": "Voice control, object recognition and the voice improvement plan are off by default, and the Product Improvement Plan needs your consent. Change them in the app or robot settings."
+    },
+    {
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+     "statement": "Turn off personalised adverts in the app's account settings."
+    },
+    {
+     "source": "https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT",
+     "statement": "Ask to see, correct, delete, restrict or receive your data, or object, by emailing data-privacy@ecovacs.com."
+    }
+   ],
    "vendor": "Ecovacs"
   },
   "edge_tts": {
@@ -3640,49 +4171,73 @@
    "controllers": [
     {
      "country": "NL",
-     "name": "EnergyZero",
-     "role": "not stated",
-     "source": "https://www.energyzero.nl/privacybeleid"
+     "name": "EnergyZero B.V.",
+     "role": "Publishes the policy; role not stated",
+     "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf"
     }
    ],
    "domain": "energyzero",
-   "gaps": [
-    "EnergyZero's 'privacy statement' link leads back to a disclaimer page; we found no published privacy statement."
-   ],
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-29",
    "name": "EnergyZero",
+   "notes": [
+    "The integration only asks for public energy prices and uses no account, so EnergyZero sees your IP address but no meter data (https://www.home-assistant.io/integrations/energyzero/). The policy covers all its products and services but does not mention the price service.",
+    "EnergyZero links this PDF from its terms page (https://www.energyzero.nl/algemene-voorwaarden). Its address may change when a new version is published."
+   ],
    "policies": [
     {
-     "title": "EnergyZero privacybeleid page (disclaimer; no privacy statement found)",
-     "url": "https://www.energyzero.nl/privacybeleid",
-     "version": "Not dated"
+     "title": "EnergyZero privacybeleid (PDF, in Dutch)",
+     "url": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
+     "version": "01/2026, in force from 1 January 2026"
     }
    ],
    "recipients": {
-    "source": "https://www.energyzero.nl/privacybeleid",
-    "statement": "Not stated in the policy."
+    "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
+    "statement": "Not shared unless you agree or your supply contract needs it. Processors under contract; authorities or others where the law requires. Your grid operator may give all market parties an anonymised monthly report."
    },
    "regions": {
-    "source": "https://www.energyzero.nl/privacybeleid",
+    "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
     "statement": "Not stated in the policy."
    },
+   "retention": [
+    {
+     "data": "Quarter-hour meter readings and energy use",
+     "period": "At most 2 months",
+     "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf"
+    },
+    {
+     "data": "Meter readings on the first of each month",
+     "period": "At most 5 years",
+     "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf"
+    },
+    {
+     "data": "Other personal data",
+     "period": "As the law requires; no period given",
+     "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf"
+    }
+   ],
    "reviewed_by": null,
    "scope": [
     "EU"
    ],
    "stated_data": {
-    "source": "https://www.home-assistant.io/integrations/energyzero/",
-    "statement": "Sent by the integration: requests for public Dutch dynamic energy prices; no account is used, but EnergyZero's API sees your IP address."
+    "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
+    "statement": "For customers: name, email, address and meter code (EAN), quarter-hour meter readings and energy use, and messages. For visitors to its website and customer portal: web requests, IP address, browser, date and time, and cookies."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
-    "source": "https://www.energyzero.nl/privacybeleid",
+    "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
     "statement": "Not stated in the policy."
    },
    "transfers": {
-    "source": "https://www.energyzero.nl/privacybeleid",
+    "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
     "statement": "Not stated in the policy."
    },
+   "user_controls": [
+    {
+     "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
+     "statement": "Ask to see, correct, delete or receive your data, object, or withdraw consent, by emailing support@energyzero.nl."
+    }
+   ],
    "vendor": "EnergyZero (The Sharing Group)"
   },
   "environment_canada": {
@@ -4221,43 +4776,77 @@
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
-     "country": "Not stated",
-     "name": "Knut Kohl . Consulting (named as publisher)",
-     "role": "not stated",
-     "source": "https://forecast.solar/privacy"
+     "country": "DE",
+     "name": "Knut Kohl . Consulting, Landsberg",
+     "role": "controller",
+     "source": "https://forecast.solar/about.html"
     }
    ],
    "domain": "forecast_solar",
-   "gaps": [
-    "No privacy policy exists to check (21 Dec 2026). forecast.solar/privacy and forecast.solar/datenschutz show the homepage, and doc.forecast.solar/privacy says the topic does not exist yet. Nothing is stated about API logging, coordinates, retention or hosting."
-   ],
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-29",
    "name": "Forecast.Solar",
+   "notes": [
+    "The integration sends latitude and longitude, panel tilt and direction, and total peak power (https://www.home-assistant.io/integrations/forecast_solar/). The policy is written for the website and the services offered there; it does not mention forecast requests or the locations in them."
+   ],
    "policies": [
     {
-     "title": "Forecast.Solar privacy page",
-     "url": "https://forecast.solar/privacy",
+     "title": "Forecast.Solar privacy policy (on the About page)",
+     "url": "https://forecast.solar/about.html",
      "version": "Not dated"
     }
    ],
+   "recipients": {
+    "source": "https://forecast.solar/about.html",
+    "statement": "Log data may go to its server provider. It says account data is not passed to third parties. It mentions third-party components but names none."
+   },
    "regions": {
-    "source": "https://forecast.solar/privacy",
+    "source": "https://forecast.solar/about.html",
     "statement": "Not stated in the policy."
    },
-   "retention": [],
+   "retention": [
+    {
+     "data": "Server logs",
+     "period": "No more than 7 days, unless needed as evidence",
+     "source": "https://forecast.solar/about.html"
+    },
+    {
+     "data": "Account data",
+     "period": "Until no longer needed, subject to tax and commercial law",
+     "source": "https://forecast.solar/about.html"
+    },
+    {
+     "data": "Messages",
+     "period": "Until your question is fully answered, unless the law requires longer",
+     "source": "https://forecast.solar/about.html"
+    }
+   ],
    "reviewed_by": null,
    "scope": [
     "global"
    ],
    "stated_data": {
-    "source": "https://www.home-assistant.io/integrations/forecast_solar/",
-    "statement": "Sent by the integration: latitude and longitude, panel tilt and direction, and total peak power."
+    "source": "https://forecast.solar/about.html",
+    "statement": "Server logs: IP address, browser, operating system, referring site, pages visited, date and time. If you open an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages you send."
    },
-   "status": "incomplete",
-   "transfers": {
-    "source": "https://forecast.solar/privacy",
+   "status": "draft",
+   "training": {
+    "source": "https://forecast.solar/about.html",
     "statement": "Not stated in the policy."
    },
+   "transfers": {
+    "source": "https://forecast.solar/about.html",
+    "statement": "Not stated in the policy."
+   },
+   "user_controls": [
+    {
+     "source": "https://forecast.solar/about.html",
+     "statement": "Ask to see, correct, delete, restrict or receive your data, or object to its use, by emailing mail@forecast.solar."
+    },
+    {
+     "source": "https://forecast.solar/about.html",
+     "statement": "Withdraw consent for your account data at any time by telling them."
+    }
+   ],
    "vendor": "Forecast.Solar (Knut Kohl Consulting)"
   },
   "fusion_solar": {
@@ -9016,50 +9605,77 @@
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
-     "country": "Not stated",
-     "name": "Pirate Weather",
-     "role": "not stated",
-     "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/"
+     "country": "CA",
+     "name": "Pirate Weather, Ottawa",
+     "role": "Publishes the policy; role not stated",
+     "source": "https://pirate-weather.apiable.io/privacy"
     }
    ],
    "domain": "pirateweather",
-   "gaps": [
-    "Pirate Weather publishes no privacy policy we could find; its docs only note that the browser demo sends your key straight to the API."
-   ],
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-29",
    "name": "Pirate Weather",
+   "notes": [
+    "The integration sends the location you set up and your Pirate Weather API key (https://github.com/Pirate-Weather/pirate-weather-ha). The policy does not say how it treats locations in forecast requests."
+   ],
    "policies": [
     {
-     "title": "Pirate Weather documentation (no privacy policy found)",
-     "url": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
-     "version": "Not dated"
+     "title": "Pirate Weather privacy policy",
+     "url": "https://pirate-weather.apiable.io/privacy",
+     "version": "Last updated 23 September 2024"
     }
    ],
    "recipients": {
-    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
-    "statement": "Not stated in the policy."
+    "source": "https://pirate-weather.apiable.io/privacy",
+    "statement": "Apiable, for registration; Stripe, which stores payment data; other service providers under contract; and another company in a merger or sale. It says it sold or shared nothing with third parties for a business or commercial purpose in the 12 months before the policy."
    },
    "regions": {
-    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "source": "https://pirate-weather.apiable.io/privacy",
     "statement": "Not stated in the policy."
    },
+   "retention": [
+    {
+     "data": "Personal information in general",
+     "period": "As long as needed for the stated purposes, and no longer than you have an account, unless the law requires more",
+     "source": "https://pirate-weather.apiable.io/privacy"
+    },
+    {
+     "data": "Geolocation data (California section, \"Category G\")",
+     "period": "6 months",
+     "source": "https://pirate-weather.apiable.io/privacy"
+    },
+    {
+     "data": "After you close your account",
+     "period": "Removed from active databases; some may be kept to prevent fraud, solve problems or meet legal duties",
+     "source": "https://pirate-weather.apiable.io/privacy"
+    }
+   ],
    "reviewed_by": null,
    "scope": [
     "global"
    ],
    "stated_data": {
-    "source": "https://github.com/Pirate-Weather/pirate-weather-ha",
-    "statement": "Sent by the integration: your configured location and your Pirate Weather API key."
+    "source": "https://pirate-weather.apiable.io/privacy",
+    "statement": "Name, email address and password when you register; payment details if you buy a plan; log, usage and device data, including your IP address; and precise or rough device location. It says it processes no sensitive information."
    },
-   "status": "incomplete",
+   "status": "draft",
    "training": {
-    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "source": "https://pirate-weather.apiable.io/privacy",
     "statement": "Not stated in the policy."
    },
    "transfers": {
-    "source": "https://pirateweather.readthedocs.io/en/latest/TryItNow/",
+    "source": "https://pirate-weather.apiable.io/privacy",
     "statement": "Not stated in the policy."
    },
+   "user_controls": [
+    {
+     "source": "https://pirate-weather.apiable.io/privacy",
+     "statement": "Ask to see, correct or delete your data by emailing mail@pirateweather.net. Rights depend on where you live; the policy has sections for the EEA, UK, Canada, California and Virginia."
+    },
+    {
+     "source": "https://pirate-weather.apiable.io/privacy",
+     "statement": "Change your details or close your account in your account settings."
+    }
+   ],
    "vendor": "Pirate Weather"
   },
   "playstation_network": {
