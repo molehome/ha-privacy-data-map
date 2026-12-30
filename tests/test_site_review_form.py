@@ -150,3 +150,15 @@ def test_our_own_entry_matches_the_notice() -> None:
     assert own["policies"][0]["version"] == dated
     for s in own["_views"][0]["statements"]:
         assert f'id="{s["source"].partition("#")[2]}"' in notice, s["id"]
+
+
+def test_only_our_own_entry_lists_disputes_turned_down() -> None:
+    """Every statement in it has a label there, and every form asks about authorship."""
+    labels = {*build.FIELD_LABELS, *build.LIST_LABELS}
+    for entry in build.load():
+        own = entry["domain"] == build.OWN_DOMAIN
+        assert ("data-own-decisions" in build.entry_page(entry)) == own
+        assert 'name="not_author" required' in build.review_page(entry)
+        if own:
+            ids = {s["id"].split(".")[0] for s in entry["_views"][0]["statements"]}
+            assert ids <= labels

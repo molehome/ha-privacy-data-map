@@ -245,6 +245,9 @@ async function submitReview(request, env, ctx) {
   const keys = Object.keys(answers);
   if (keys.length !== entry.statements.length || !entry.statements.every((id) => ANSWERS.has(answers[id])))
     return json(400, { error: "Answer every statement before sending." });
+  // Asked again here, not only by the page. Our word on "authors' reviews are worth nothing" depends on it.
+  if (body.not_author !== true)
+    return json(400, { error: "Tick the box to say you didn't write this entry or the policy it describes. If you don't see one, reload the page." });
   const comment = typeof body.comment === "string" ? body.comment.slice(0, MAX_COMMENT) : "";
   // The policy's own words, pasted under a disputed statement. Optional.
   const pasted = body.quotes && typeof body.quotes === "object" ? body.quotes : {};
@@ -431,6 +434,7 @@ const GH_ISSUER = "https://token.actions.githubusercontent.com";
 const GH_REPO = "molehome/ha-privacy-data-map";
 const GH_WORKFLOW = `${GH_REPO}/.github/workflows/kb-review.yml@refs/heads/main`;
 const MIN_ACCOUNT_AGE_DAYS = 30;
+const OWN_DOMAIN = "privacy_data_map"; // this project's own entry; also in site/build.py
 
 let jwks = null;
 let jwksAt = 0;
@@ -519,6 +523,8 @@ async function githubReview(request, env) {
   if (!(ageDays >= MIN_ACCOUNT_AGE_DAYS)) return reject(`GitHub accounts need to be at least ${MIN_ACCOUNT_AGE_DAYS} days old to review.`);
   if (entry.author && entry.author.toLowerCase() === `@${String(body.login).toLowerCase()}`)
     return reject("Authors can't review their own entry.");
+  if (body.domain === OWN_DOMAIN && String(body.login).toLowerCase() === GH_REPO.split("/")[0])
+    return reject("This entry is about this project's own policy, so its maintainer can't review it.");
 
   const blocked = await env.DB.prepare(
     "SELECT 1 FROM withdrawn WHERE reviewer_hash = ? AND domain = ? AND entry_hash = ? AND by_maintainer = 1",
@@ -614,6 +620,12 @@ async function medals(env) {
     entries[domain] = { medal: o.medal, points: o.points, reviewers: o.reviewers, networks: o.networks, disputed: o.disputed };
   }
   return { generated: new Date().toISOString(), entries };
+}
+
+// Disputes about our own entry that were turned down, and why. The maintainer is judging his own policy there, so it is public.
+async function ownDecisions(env) {
+  const { results } = await env.DB.prepare("SELECT day, statements, reason FROM own_decisions ORDER BY id DESC LIMIT 100").all();
+  return { decisions: results.map((r) => ({ day: r.day, statements: JSON.parse(r.statements), reason: r.reason })) };
 }
 
 // Held reviews waiting for a person. Only the held-reviews workflow on main can ask.
@@ -885,6 +897,10 @@ export default {
       if (url.pathname === "/api/medals") {
         if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
         return await cachedList(url.pathname, env, ctx, () => medals(env));
+      }
+      if (url.pathname === "/api/own-decisions") {
+        if (request.method !== "GET" && request.method !== "HEAD") return json(405, { error: "Use GET." }, { allow: "GET" });
+        return await cachedList(url.pathname, env, ctx, () => ownDecisions(env));
       }
       if (url.pathname === "/api/requests") {
         if (request.method === "POST") return await submitRequest(request, env);

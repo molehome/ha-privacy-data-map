@@ -237,3 +237,5 @@ textarea { min-height: 13rem; max-height: 44rem; line-height: 1.5; resize: verti
 .view { margin-top: 1.5rem; }
 .view-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 .region-tag { font-weight: 600; margin: 0; }
+.tick { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; margin: 1rem 0; max-width: var(--measure); }
+.tick input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--sky); flex: none; }

@@ -28,6 +28,17 @@ On the PDM Management page of his private dashboard:
 
 A dispute that isn't held marks the entry Disputed as soon as it is confirmed. It is on the page too, until it is settled.
 
+### Disputes about our own policy
+
+The entry `privacy_data_map` is about this project, so the maintainer is judging his own policy. **Rejecting a dispute about it needs a
+reason, which is published** under "Disputes we turned down" on [our entry](https://privacydatamap.org/kb/privacy_data_map/#turned-down): the
+date, which statements, and the reason. Never the reviewer or their words. It is kept in `own_decisions`, with no link to the review.
+
+- This goes for held disputes too. "Spam" is a reason.
+- **Never delete such a dispute from the database by hand**, and never edit or delete a published reason without the maintainer's yes.
+- A GitHub dispute is rejected on that page as well, before its issue is closed: closing the issue alone publishes no reason here.
+- In the analysis, be at least as hard on our policy as on anyone else's.
+
 ### Comments on reviews that agree
 
 Someone can tick "matches" everywhere and still describe a problem in the comment. That review counts, and the entry isn't Disputed,

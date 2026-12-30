@@ -41,6 +41,15 @@ CREATE TABLE IF NOT EXISTS dispute_analysis (
   settled_at  INTEGER                       -- a comment on a review that disputes nothing was dealt with
 );
 
+-- Disputes about our own entry (privacy_data_map) that the maintainer turned down, with his reason. Published on the entry.
+-- Nothing about the reviewer or their words, and no link to the review, which is deleted. Kept as long as the entry exists.
+CREATE TABLE IF NOT EXISTS own_decisions (
+  id         INTEGER PRIMARY KEY,
+  day        TEXT NOT NULL,                 -- when it was turned down, UTC
+  statements TEXT NOT NULL,                 -- JSON: ids of the disputed statements, or ["github"] for the whole entry
+  reason     TEXT NOT NULL                  -- the maintainer's own words
+);
+
 -- GitHub reviews that were withdrawn, so that editing the closed issue doesn't bring one back. Deleted after a year.
 CREATE TABLE IF NOT EXISTS withdrawn (
   ref           TEXT PRIMARY KEY,           -- github:#<issue>

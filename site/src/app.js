@@ -112,6 +112,11 @@
         form.email.focus();
         return;
       }
+      if (!form.not_author.checked) {
+        say("Tick the box to say you didn't write this entry or the policy it describes.", true);
+        form.not_author.focus();
+        return;
+      }
       const token = form.querySelector("[name='cf-turnstile-response']");
       if (!token || !token.value) {
         say("Wait for the bot check to finish, then send again.", true);
@@ -130,6 +135,7 @@
             quotes,
             comment: form.comment.value.trim(),
             email,
+            not_author: form.not_author.checked,
             turnstile: token.value,
             elapsed_ms: Date.now() - started,
             opened: opened.size,
@@ -147,6 +153,37 @@
       button.disabled = false;
       if (window.turnstile) window.turnstile.reset();
     });
+  }
+
+  // Our own entry: disputes about it that were turned down, and why.
+  async function ownDecisions() {
+    const section = document.querySelector("[data-own-decisions]");
+    if (!section) return;
+    const list = section.querySelector("[data-list]");
+    const labels = JSON.parse(section.dataset.labels);
+    const note = (text) => list.replaceChildren(Object.assign(document.createElement("p"), { className: "fine", textContent: text }));
+    let data;
+    try {
+      const res = await fetch("/api/own-decisions", { headers: { accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      data = await res.json();
+    } catch {
+      note("The list couldn't be loaded. Try again later.");
+      return;
+    }
+    if (!data.decisions.length) {
+      note("None so far.");
+      return;
+    }
+    const ul = Object.assign(document.createElement("ul"), { className: "notes" });
+    data.decisions.forEach((d) => {
+      const what = [...new Set(d.statements.map((id) => labels[id.split(".")[0]] || id))].join(", ");
+      const day = new Date(d.day).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+      const li = document.createElement("li");
+      li.append(Object.assign(document.createElement("strong"), { textContent: `${day}: ${what}.` }), ` ${d.reason}`);
+      ul.append(li);
+    });
+    list.replaceChildren(ul);
   }
 
   // Request an integration: suggestions from Home Assistant's own lists, then one POST.
@@ -367,6 +404,7 @@
   regions();
   search();
   reviewForm();
+  ownDecisions();
   requestForm();
   policyForm();
 })();

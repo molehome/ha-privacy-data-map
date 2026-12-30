@@ -646,8 +646,31 @@ def own_notice(domain: str) -> str:
         return ""
     return (
         '<p class="notice"><strong>This is us.</strong> We wrote both this policy and the summary of it, so we '
-        "can't vouch for it ourselves. Please check it as strictly as you would anyone else's.</p>"
+        "can't vouch for it ourselves. Please check it as strictly as you would anyone else's. If you dispute something and we "
+        f'don\'t agree, <a href="/kb/{OWN_DOMAIN}/#turned-down">we publish why</a>.</p>'
     )
+
+
+# The parts of an entry that hold a list, by the start of a statement's id.
+LIST_LABELS = {
+    "controllers": "Company responsible",
+    "retention": "How long it is kept",
+    "user_controls": "Your controls",
+}
+
+
+def own_decisions(domain: str) -> str:
+    """Where our own entry lists the disputes about it that were turned down (app.js fills it)."""
+    if domain != OWN_DOMAIN:
+        return ""
+    labels = {**FIELD_LABELS, **LIST_LABELS, "github": "the entry as a whole"}
+    return f"""
+  <section id="turned-down" data-own-decisions data-labels="{e(json.dumps(labels))}">
+    <h2>Disputes we turned down</h2>
+    <p>When someone disputes this entry, we are judging our own policy. So if we don't agree, we say why here. We don't say who
+    disputed it or repeat their words.</p>
+    <div data-list><p class="fine">The list hasn't loaded. It needs JavaScript.</p></div>
+  </section>"""
 
 
 def about_html(item: dict | None) -> str:
@@ -715,6 +738,7 @@ def entry_page(
   {no_policy_notice(x["domain"]) if x["domain"] in (no_policy or {}) else ""}
   {"".join(view_panel(x, v) for v in vs)}
   {f'<section><h2>Personal data involved</h2><ul class="tags">{cats}</ul></section>' if cats else ""}
+  {own_decisions(x["domain"])}
   <p class="fine">Spotted something wrong? Review the policy for your region and mark the statement,
   or <a href="{REPO}/blob/main/kb/{e(x["domain"])}.yaml">edit it on GitHub</a>.</p>
 </article>"""
@@ -818,6 +842,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
       <p>We'll email you a link. Your review counts once you click it.
       We use your address to send that one email and then discard it. <a href="/privacy/">How we handle it</a>.</p>
       <label class="field"><span>Email address</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+      <label class="tick"><input type="checkbox" name="not_author" required> <span>I didn't write this entry or the policy it describes.</span></label>
       <div class="cf-turnstile" data-sitekey="{e(TURNSTILE_SITEKEY)}" data-theme="light"></div>
     </fieldset>
     <p class="form-msg" role="status" aria-live="polite" data-msg></p>
@@ -1009,6 +1034,9 @@ Home Assistant. <strong>It happens only if you choose it.</strong></p>
 <h2>Keeping it fair</h2>
 <ul>
   <li>One review per person per entry.</li>
+  <li>Nobody reviews their own work. You confirm that you didn't write the entry or the policy it describes, and on GitHub we refuse the author's account.</li>
+  <li>That includes us. <a href="/review/{OWN_DOMAIN}/">Our own policy</a> is reviewed like any other, its maintainer's GitHub account is refused, and
+  <a href="/kb/{OWN_DOMAIN}/#turned-down">if we turn down a dispute about it, we publish why</a>.</li>
   <li>A review only counts if every statement is answered.</li>
   <li>When an entry changes, for example because the company updated its policy, its medal starts again. Reviews of old wording don't vouch for new wording.</li>
   <li>Only one review of an entry counts from each household or office network. Others wait for a person to look at them.</li>

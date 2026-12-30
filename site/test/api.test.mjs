@@ -10,6 +10,7 @@ const SITE = "https://privacydatamap.org";
 const REPO = "molehome/ha-privacy-data-map";
 const SCHEMA = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
 const KB = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`entry${i}`, { name: `Entry ${i}`, hash: `h${i}`, statements: ["stated_data", "regions"], author: "x" }]));
+KB.privacy_data_map = { name: "Us", hash: "own", statements: ["stated_data", "regions"], author: "x" };
 const FILES = { "/data/kb.json": JSON.stringify(KB), "/data/disposable-domains.txt": "mailinator.com\n",
   "/data/integrations.json": JSON.stringify({ tibber: ["Tibber", 1, "core"] }), "/data/no-policy.json": "[]" };
 
@@ -77,7 +78,7 @@ async function call(path, body, headers = {}) {
   return { status: res.status, body: await res.json().catch(() => null) };
 }
 const review = (email, ip, domain = "entry0", answer = "yes") => call("/api/reviews", {
-  domain, hash: KB[domain].hash, answers: { stated_data: "yes", regions: answer }, email, turnstile: "t", elapsed_ms: 90000, opened: 2,
+  domain, hash: KB[domain].hash, answers: { stated_data: "yes", regions: answer }, email, turnstile: "t", elapsed_ms: 90000, opened: 2, not_author: true,
 }, { "cf-connecting-ip": ip });
 const confirm = (mail) => call("/api/confirm", `t=${mail.text.match(/t=([\w-]+)/)[1]}`, { "content-type": "application/x-www-form-urlencoded" });
 const github = (issue, user, domain, ok, extra = {}) => call("/api/github-review", {
@@ -108,7 +109,7 @@ test("an email review counts once confirmed, and stores no address", async () =>
 });
 
 test("text pasted under a disputed statement is kept, and only there", async () => {
-  await call("/api/reviews", { domain: "entry0", hash: "h0", answers: { stated_data: "yes", regions: "no" }, email: "q@example.com", turnstile: "t", elapsed_ms: 90000, opened: 1,
+  await call("/api/reviews", { domain: "entry0", hash: "h0", answers: { stated_data: "yes", regions: "no" }, email: "q@example.com", not_author: true, turnstile: "t", elapsed_ms: 90000, opened: 1,
     quotes: { regions: "  Stored in Ohio.  ", stated_data: "agrees, so not kept", nonsense: "x" } }, { "cf-connecting-ip": "198.51.100.9" });
   assert.deepEqual(JSON.parse(db.prepare("SELECT quotes FROM reviews").get().quotes), { regions: "Stored in Ohio." });
   await review("r@example.com", "203.0.113.9");
@@ -189,7 +190,7 @@ test("a new issue doesn't get round a maintainer's withdrawal, but does the auth
 });
 
 test("one GitHub account can dispute five entries a day; the rest are held", async () => {
-  const got = await Promise.all(Object.keys(KB).map((d, i) => github(100 + i, 9, d, false)));
+  const got = await Promise.all(Object.keys(KB).filter((d) => d !== "privacy_data_map").map((d, i) => github(100 + i, 9, d, false)));
   assert.equal(got.filter((s) => s === "disputed").length, 5);
   assert.equal(got.filter((s) => s === "held").length, 7);
   cached.clear();
@@ -232,6 +233,26 @@ test("malformed input is refused, not an error", async () => {
   }
   assert.equal((await call("/api/requests", { domain: "constructor", turnstile: "t" })).status, 404);
   assert.equal(await github(1, 7, "constructor", false), "rejected");
+});
+
+test("nobody reviews their own work", async () => {
+  const send = (not_author) => call("/api/reviews", { domain: "entry0", hash: "h0", answers: { stated_data: "yes", regions: "yes" }, email: "a@example.com",
+    turnstile: "t", elapsed_ms: 90000, opened: 1, not_author }, { "cf-connecting-ip": "198.51.100.1" });
+  for (const no of [undefined, false, "true"]) assert.equal((await send(no)).status, 400, String(no));
+  assert.equal(sent.length, 0);
+  assert.equal((await send(true)).status, 202);
+  assert.equal(await github(1, 7, "privacy_data_map", true, { login: "MoleHome" }), "rejected", "the maintainer, on our own entry");
+  assert.equal(await github(2, 7, "entry0", true, { login: "molehome" }), "counted", "but not on others");
+  assert.equal(await github(3, 8, "privacy_data_map", true), "counted", "anyone else can review ours");
+});
+
+test("disputes about our own entry that were turned down are public, newest first", async () => {
+  assert.deepEqual((await call("/api/own-decisions")).body, { decisions: [] });
+  db.exec(`INSERT INTO own_decisions (day, statements, reason) VALUES ('2027-01-02', '["retention.1"]', 'It says 8 days.'), ('2027-01-03', '["github"]', 'Spam.')`);
+  cached.clear();
+  assert.deepEqual((await call("/api/own-decisions")).body.decisions, [
+    { day: "2027-01-03", statements: ["github"], reason: "Spam." }, { day: "2027-01-02", statements: ["retention.1"], reason: "It says 8 days." }]);
+  assert.equal((await call("/api/own-decisions", {})).status, 405);
 });
 
 test("the daily clean-up runs against the schema", async () => {

@@ -37,5 +37,5 @@ body:
       options:
         - label: I opened every source link and checked every statement myself.
           required: true
-        - label: I didn't write this entry.
+        - label: I didn't write this entry or the policy it describes.
           required: true

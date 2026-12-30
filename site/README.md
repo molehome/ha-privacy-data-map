@@ -45,6 +45,12 @@ or "Not stated in the policy." so the form recognises it.
 An answer that disputes a statement opens a box asking for the source's own words (optional, up to `MAX_QUOTE` characters), kept in
 `reviews.quotes`. `fixed` in `reviews.answers` means disputed, then corrected: it counts like `yes`, and the form can't send it.
 
+## Our own entry
+
+`privacy_data_map` is this project's own entry. `GET /api/own-decisions` lists the disputes about it that were turned down, from D1
+`own_decisions`, and `app.js` shows them on the entry. The maintainer's dashboard writes the rows. Statement ids get their names from
+`FIELD_LABELS` and `LIST_LABELS` in `build.py`.
+
 ## Held reviews
 
 A confirmed review is stored with status `held`, and doesn't count, when `held_reason` is:
