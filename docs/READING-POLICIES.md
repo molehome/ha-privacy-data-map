@@ -53,6 +53,27 @@ any other tool. What an entry looks like otherwise: [kb/README.md](../kb/README.
 - `controllers`, `stated_data`, `recipients`, `regions`, `transfers` and `retention` are always filled in, with
   `Not stated in the policy.` where the policy is silent. In `retention`, that goes in `period`.
 
+## Yes, or only in some cases?
+
+Two careful readers disagreed most about this, so these rules decide it:
+
+- **AI in one feature, or only if you use it** (an assistant, voice control): `some`, for `ai_processing` and `ai_companies`, and name the
+  feature. `yes` is for AI that is a normal part of the service.
+- **A voice or AI supplier that the policy names without mentioning AI:** `some`, and say that the policy doesn't call it AI.
+- **Marketing only if you agree:** `some`. Marketing that starts by itself, even if you can opt out: `yes`.
+- **"Where the law gives you this right", "depending on where you live", "as far as the law requires":** `some`. A right that everyone
+  covered has, but with conditions about the request ("in certain circumstances"): `yes`.
+- **Selling:** a merger or sale of the business isn't selling data: `not_stated`. A promise that covers one kind of data only is
+  `not_stated`, with the promise in `notes`. An opt-out from "sale or sharing", with no word on whether it sells: `some`.
+- **Withdrawing consent:** `yes` if it covers every use the policy bases on consent, even if there is only one. Unsubscribing counts only
+  if the policy treats it as withdrawing consent.
+- **Complaints:** only if the policy tells people they can go to an authority. "We cooperate with authorities" isn't that.
+- **Automated decisions:** profiles or groups built to choose adverts or content are `some`. Tailored content without a word about
+  profiles or groups is `not_stated`.
+- **A switch in the product isn't a right.** It goes in `user_controls`, unless the policy offers it as the way to use the right.
+- **A page that isn't a privacy policy** (documentation, API terms, a help article) can only answer what it covers. Everything else is
+  `not_checked`, never `not_stated`.
+
 ## Where it says so
 
 Each answer except `not_stated`, `not_checked` and `not_applicable` gets a location in `kb/evidence/<domain>.yaml`:
