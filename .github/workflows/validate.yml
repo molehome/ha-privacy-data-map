@@ -49,6 +49,8 @@ jobs:
           ruff format --check .
       - name: Knowledge base bundle is current
         run: python scripts/build_kb.py --check
+      - name: Review files are in order
+        run: python scripts/review_file.py check
       - name: Site builds from the knowledge base
         run: python site/build.py
       - name: Site Worker tests

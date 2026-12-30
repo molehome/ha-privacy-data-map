@@ -1289,6 +1289,8 @@ REVIEWS = f"""
   <li><h3>Open each source</h3><p>For every statement, say whether it matches the source, the source says something different, or you can't find it. Where we say "Not stated", say whether the page really is silent.</p></li>
   <li><h3>Confirm</h3><p>Click the link we email you, or review on GitHub instead.</p></li>
 </ol>
+<p>At home with GitHub? You can also <a href="https://github.com/molehome/ha-privacy-data-map/blob/main/reviews/README.md">send your review
+as a pull request</a>, with the help of an AI tool. You still confirm every answer yourself.</p>
 <h2 id="questions">The same {len(QUESTIONS)} questions for every policy</h2>
 <p>We ask every privacy policy the same questions, so that you can compare companies and nothing is left out because a page
 doesn't mention it.</p>

@@ -1,11 +1,14 @@
-name: Review a knowledge-base entry
-description: Check every statement in an entry against its source. A GitHub review counts double.
+name: Review a knowledge-base entry (the older way)
+description: Still works and counts double. The newer way is a pull request, where an AI tool can do the reading. See reviews/README.md.
 title: "Review: <integration domain>"
 labels: ["kb-review"]
 body:
   - type: markdown
     attributes:
       value: |
+        **This is the older way to review on GitHub.** It still works. [The newer way](https://github.com/molehome/ha-privacy-data-map/blob/main/reviews/README.md)
+        is a pull request: Claude Code, Codex or another tool can do the reading, and you answer each statement.
+
         Open the entry on https://privacydatamap.org/kb/ and check each statement against the page it links to.
         A review only counts if you check every statement.
         Where an entry says "Not stated", it matches if the page doesn't say.

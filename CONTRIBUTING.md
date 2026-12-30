@@ -5,8 +5,13 @@ Thanks for helping. Two kinds of contribution are most useful.
 ## Reviews
 
 The quickest way to help: pick an entry at [privacydatamap.org](https://privacydatamap.org/kb/) and check it against
-its sources. No account needed. With a GitHub account, open a
-[review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) instead; it counts double.
+its sources. No account needed.
+
+With a GitHub account, send a review as a pull request instead. It counts double, and Claude Code, Codex or another AI tool can do
+the reading: clone your fork, open it there and say, for example, "Review ring for the UK". You confirm every answer yourself.
+[How it works](reviews/README.md). Your GitHub name stays in the public history for good.
+
+The older way, a [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml), still works.
 
 ## Knowledge-base entries
 
@@ -49,6 +54,7 @@ ruff check . && ruff format --check .
 pytest -q
 python scripts/build_kb.py --check   # knowledge-base bundle is current
 python scripts/build_endpoints.py --check   # DNS hostname bundle is current
+python scripts/review_file.py check  # review files are in order
 python site/build.py                 # site builds
 node --test site/test/*.test.mjs     # Worker tests
 ```

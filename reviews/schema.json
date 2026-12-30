@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/molehome/ha-privacy-data-map/reviews/schema.json",
+  "title": "One person's review of one privacy policy entry",
+  "description": "reviews/<domain>/<region or main>/<github login>.yaml. scripts/review_file.py checks what a schema can't.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entry_version", "servers_version", "region", "reviewer", "reviewed", "tool", "confirmed_by_person", "not_author", "answers", "servers"],
+  "properties": {
+    "entry_version": {"type": "string", "pattern": "^[0-9a-f]{16}$", "description": "The version of our answers that was reviewed"},
+    "servers_version": {"type": "string", "pattern": "^[0-9a-f]{16}$", "description": "The version of the list of servers that was reviewed"},
+    "region": {"enum": ["main", "eu", "gb", "us", "ca", "au"]},
+    "reviewer": {"type": "string", "pattern": "^[A-Za-z0-9](-?[A-Za-z0-9]){0,38}$", "description": "GitHub login"},
+    "reviewed": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "tool": {"type": "string", "minLength": 1, "maxLength": 60, "description": "claude-code, codex, by hand or another"},
+    "confirmed_by_person": {"const": true, "description": "The reviewer confirmed or corrected every answer themselves"},
+    "not_author": {"const": true, "description": "The reviewer wrote neither the entry nor the policy"},
+    "answers": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 100,
+      "propertyNames": {"pattern": "^[a-z_]{1,40}([.][a-z0-9_]{1,40})?$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["verdict"],
+        "properties": {
+          "verdict": {"enum": ["matches", "differs", "not_found"]},
+          "note": {"type": "string", "minLength": 1, "maxLength": 1000},
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from"],
+            "properties": {
+              "section": {"type": "string", "minLength": 1, "maxLength": 120},
+              "from": {"type": "string", "minLength": 1, "maxLength": 160},
+              "to": {"type": "string", "minLength": 1, "maxLength": 160}
+            }
+          }
+        }
+      }
+    },
+    "servers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict"],
+      "properties": {
+        "verdict": {"enum": ["fits", "doesnt_fit", "cant_tell"]},
+        "note": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    }
+  }
+}
