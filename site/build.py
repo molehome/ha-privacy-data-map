@@ -185,7 +185,7 @@ def statements(entry: dict) -> list[dict]:
     return [
         s
         for s in every_statement(entry)
-        if s.get("answer") != "not_checked" and "Not known. The" not in s["text"]
+        if s.get("answer") != "not_checked" and "Not known. " not in s["text"]
     ]
 
 
