@@ -37,10 +37,6 @@ policies:
       section: Protection of Certain Personally-Identifying Information
       from: may occasionally send you an email to
       to: and our products
-    answers.ai_processing:
-      section: Voice services
-      from: rely on Microsoft Azure Cognitive services
-      to: input and output text
     answers.ai_companies:
       section: Voice services
       from: rely on Microsoft Azure Cognitive services

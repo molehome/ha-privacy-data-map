@@ -77,8 +77,9 @@ answers:
     statement: Not stated in the policy.
     source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
   ai_companies:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: If you use online voice recognition, voice samples and GPS location go to Cerence, which turns speech into
+      text. The policy doesn't call this AI.
     source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
   ai_opt_out:
     answer: not_stated

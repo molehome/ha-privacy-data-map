@@ -49,8 +49,8 @@ answers:
     source: https://www.electroluxgroup.com/privacy/en/
   advertising:
     answer: 'yes'
-    statement: Marketing relies on consent or a legitimate interest. With consent, hashed email addresses go to Meta and
-      Google for targeted adverts. Unsubscribe in messages or change your marketing settings.
+    statement: 'Marketing relies on consent or a legitimate interest. With consent, email addresses go to Meta
+      (hashed) and Google for targeted adverts. Unsubscribe in messages or change your marketing settings.'
     source: https://www.electroluxgroup.com/privacy/en/
   ai_training:
     answer: not_stated
@@ -69,8 +69,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.electroluxgroup.com/privacy/en/
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: 'Only for adverts, with consent: customer lists are matched by Meta and Google to build audiences,
+      and Google can profile how you use its website. No other automated decisions are mentioned.'
     source: https://www.electroluxgroup.com/privacy/en/
   access:
     answer: some

@@ -22,6 +22,9 @@ policies:
     answers.purposes:
       section: IV.3 Website User
       from: We process Personal Data of Website Users
+    answers.sold:
+      section: IX.3 Rights For California Residents
+      from: The right to opt-out of the sale
     answers.advertising:
       section: IX.3 Rights For California Residents
       from: If you have any concerns about how

@@ -1,3 +1,98 @@
 domain: withings
 policies:
-  main: {}
+  main:
+    controllers.0:
+      section: Which policy applies to you
+      from: Withings SAS, 2 rue Maurice Hartmann
+      to: is responsible for your personal data
+    stated_data:
+      section: 4.2 A) 3. Making data available via Withings App
+      from: 'PROCESSED DATA: Physiological (including data related'
+      to: using our Products and Services
+    recipients:
+      section: 4.3 Data sharing
+      from: We share certain Data with subcontractors, who
+      to: supply the Products and Services
+    regions:
+      section: The secured hosting of health data
+      from: We host health data on our certified
+      to: at a European operator (BSO)
+    transfers:
+      section: 6.1 Hosting in Europe and 6.2 Subcontractors
+      from: The processed Health Data are not transferred
+      to: security of banking transactions)
+    retention.0:
+      section: 4.2 A) 3. Making data available via Withings App
+      from: Data is retained until deletion of your
+      to: delete certain data via your Withings App
+    retention.1:
+      section: 5.2 Inactive user account
+      from: Your Withings App account will be considered
+      to: for 10 years
+    retention.2:
+      section: 4.2 A) 1. Purchase and delivery
+      from: WITHINGS must retain billing data for 10
+      to: due to legal requirements
+    retention.3:
+      section: 4.2 B) 1. Creation and management of user groups
+      from: Data is retained as long as your
+      to: no longer wish to be notified
+    retention.4:
+      section: 4.2 B) 5. Customer support
+      from: The data associated with the ticket is
+      to: until the user account is deleted
+    retention.5:
+      section: 4.2 B) 8. Vigilance of WITHINGS products
+      from: 15 years from the day of notification
+    retention.6:
+      section: 4.2 C) 2. Prevention and fight against computer fraud
+      from: One year from the date of registration
+    retention.7:
+      section: 4.2 A) 8. Activation of the ECG functionality
+      from: Data is retained 7 years by the
+    answers.purposes:
+      section: 4.1 Necessity of processing
+      from: We collect Personal Data from you in
+      to: purposes listed below
+    answers.advertising:
+      section: 2.2 d. Targeted communication
+      from: These groups also enable us to send
+      to: deliver tailored advertising content
+    answers.ai_processing:
+      section: 4.2 A) 9. Artificial intelligence algorithms
+      from: 'DATA PROCESSED: Data linked to your user'
+      to: allow you to identify yourself directly
+    answers.ai_opt_out:
+      section: 3.2 Withdrawal of your consent
+      from: Disable this feature via the app settings
+    answers.automated_decisions:
+      section: 2.2 d. Targeted communication
+      from: To offer you communications tailored to your
+      to: groups of users with similar interests
+    answers.access:
+      section: 7.1 Right of Access
+      from: You can access the Personal Data about
+      to: account or via customer support
+    answers.correction:
+      section: 7.1 Right of rectification
+      from: If you find that the data about
+      to: directly from your Withings App account
+    answers.deletion:
+      section: 7.1 d. Right to Erasure
+      from: You may request the deletion of Personal
+      to: via your account or customer support
+    answers.object_or_limit:
+      section: 7.1 c. Right of Limitation and Right to Object
+      from: If you find that any data about
+      to: stop processing Data relating to you
+    answers.withdraw_consent:
+      section: 3.2 Withdrawal of your consent
+      from: At any time, you can withdraw your
+    answers.complain:
+      section: 7.3 Assistance of the CNIL
+      from: In case of dispute, you have the
+      to: Informatique et des Libertés (CNIL)
+    answers.requests:
+      section: 7.2 Assistance in exercising your rights
+      from: You may exercise your rights at any
+      to: account to which the data relates

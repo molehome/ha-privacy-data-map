@@ -89,7 +89,8 @@ answers:
     source: https://www.duckdns.org/pp.jsp
   object_or_limit:
     answer: some
-    statement: You can ask to opt out of data collection and transfers. No right to object or limit use is given by name.
+    statement: 'Under the GDPR and other data protection laws, you can opt out of data collection and transfers. No
+      right to object or limit use is given by name.'
     source: https://www.duckdns.org/pp.jsp
   withdraw_consent:
     answer: 'yes'

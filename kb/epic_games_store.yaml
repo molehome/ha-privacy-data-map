@@ -55,7 +55,8 @@ answers:
     source: https://legal.epicgames.com/epicgames/privacy-policy
   sold:
     answer: 'no'
-    statement: It says it doesn't sell the personal information it collects, or share it as California law defines that.
+    statement: 'It says it doesn''t sell the personal information it collects, or share it as California law
+      defines that. It says so only in its sections for US residents.'
     source: https://legal.epicgames.com/epicgames/privacy-policy
   advertising:
     answer: 'yes'
@@ -82,8 +83,9 @@ answers:
     source: https://legal.epicgames.com/epicgames/privacy-policy
   automated_decisions:
     answer: some
-    statement: You can appeal decisions made by automated means, or ask for a person to review them, where the law requires.
-      It says it doesn't profile users for decisions with legal or similarly significant effects.
+    statement: 'You can appeal decisions made by automated means, or ask for a person to review them, where the law
+      requires. For US states it lists, it says it doesn''t profile users for decisions with legal or similarly
+      significant effects.'
     source: https://legal.epicgames.com/epicgames/privacy-policy
   access:
     answer: 'yes'

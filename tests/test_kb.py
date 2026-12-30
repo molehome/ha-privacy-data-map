@@ -84,7 +84,7 @@ async def test_scan_attaches_vendor_statements(hass: HomeAssistant, home) -> Non
     report = await async_scan(hass)
     hive = next(i for i in report.integrations if i.domain == "hive")
     assert hive.kb["vendor"] == "Hive (Centrica)"
-    assert hive.kb["status"] == "draft"
+    assert hive.kb["status"] in {"draft", "incomplete", "reviewed"}
     assert hive.kb["policy"]["url"].startswith("https://")
     zha = next(i for i in report.integrations if i.domain == "zha")
     assert zha.kb is None

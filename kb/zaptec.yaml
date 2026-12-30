@@ -84,7 +84,8 @@ answers:
     source: https://www.zaptec.com/policies/privacy-policy
   automated_decisions:
     answer: 'no'
-    statement: It says it doesn't currently make decisions by automated means alone.
+    statement: It says it doesn't currently make decisions by automated means alone that have legal or
+      similarly significant effects on you.
     source: https://www.zaptec.com/policies/privacy-policy
   access:
     answer: 'yes'

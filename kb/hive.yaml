@@ -2,14 +2,17 @@
 domain: hive
 name: Hive
 vendor: Hive (Centrica)
-status: incomplete
+status: draft
 last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Hive Privacy Policy
+- title: Hive Privacy Policy (PDF)
+  url: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
+  version: Version 2.7, December 2026
+- title: Hive privacy page, which links to the PDF
   url: https://hivehome.com/privacy
-  version: Not dated on the page; linked PDF is named Dec26 v2.7
+  version: Not dated
 scope:
 - GB
 categories:
@@ -22,89 +25,100 @@ controllers:
 - name: Centrica Hive Limited
   country: GB
   role: controller
-  source: https://hivehome.com/privacy
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 stated_data:
   statement: Contact, account, payment and delivery details; device and smart meter data; room temperatures, settings and
     schedules; motion; video and audio; EV charger data; how you use the app; home profile; exact location if you share
     it; lifestyle and demographic insight.
-  source: https://hivehome.com/privacy
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 recipients:
-  statement: Other Centrica group companies, such as British Gas. The page names no other recipients; the linked PDF hasn't
-    been read.
-  source: https://hivehome.com/privacy
+  statement: Centrica group companies; apps you connect; installers, makers and couriers; IT, analysis, call centre and
+    payment firms (GoCardless); advertising firms, including Facebook, Google, Twitter and Pinterest; insurers; market researchers;
+    debt collectors; a buyer of the business; authorities.
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 regions:
-  statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-  source: https://hivehome.com/privacy
+  statement: May be stored outside the UK and the European Economic Area. The countries aren't named.
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 transfers:
-  statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-  source: https://hivehome.com/privacy
+  statement: An agreement that covers transfers outside the UK and the European Economic Area, such as the European Commission's
+    standard contractual clauses and the UK's international data transfer agreement or addendum.
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 retention:
-- data: All
-  period: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-  source: https://hivehome.com/privacy
+- data: Personal data
+  period: While you have an account, then for a reasonable period after you close it. No length is given
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
+- data: Audio and video recordings
+  period: The period in your service plan, then deleted promptly
+  source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 answers:
   purposes:
-    statement: 'The page lists reasons only for sharing within Centrica: understand how its companies'' products are used,
-      improve and develop products, do market research and market to you. Other purposes haven''t been checked.'
-    source: https://hivehome.com/privacy
+    statement: Provide services and your account, take payment, deliver, install and repair, answer questions, analyse use,
+      improve and develop products, train staff, market to you, prevent fraud, collect debts, handle legal claims and sell
+      the business.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   sold:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   advertising:
     answer: 'yes'
-    statement: Shared among Centrica companies to market products and services. This page gives no way to opt out; the linked
-      PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    statement: Online adverts start by default; email, push, text, post and phone marketing only if you choose it. Scrambled
+      emails or phone numbers go to services such as Facebook and Google to match adverts. Opt out through customer service
+      or the unsubscribe link.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   ai_training:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   ai_processing:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   ai_companies:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   ai_opt_out:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   automated_decisions:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   access:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: 'yes'
+    statement: You have a right to access the personal information Hive holds about you.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   correction:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: 'yes'
+    statement: You can ask for inaccurate information to be corrected.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   deletion:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: 'yes'
+    statement: In some situations, which the policy doesn't describe.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   object_or_limit:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: 'yes'
+    statement: Both, in some situations, which the policy doesn't describe. You can always opt out of direct marketing.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   withdraw_consent:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: 'yes'
+    statement: At any time, for uses based on your consent. The policy names smart meter data and electronic marketing.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   complain:
-    answer: not_checked
-    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
-    source: https://hivehome.com/privacy
+    answer: 'yes'
+    statement: To the UK Information Commissioner's Office or your local data protection regulator. Hive asks you to contact
+      it first.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
   requests:
-    statement: The page gives the data protection officer's address, privacy@centrica.com, but doesn't explain requests.
-      The linked PDF hasn't been read.
-    source: https://hivehome.com/privacy
-gaps:
-- Read through a web reader on 30 December 2026, not from a saved copy.
-- The page covers only part of the policy and links to a PDF, version 2.7 (December 2026), on another company's file server,
-  which has not been read. Rights, AI, selling, storage, transfers and retention are not on the page.
+    statement: Email privacy@centrica.com or write to The Data Protection Officer, Centrica Plc, Floors 3 and 4, One Station
+      Hill, Garrard Street, Reading, RG1 1LN.
+    source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
+notes:
+- The web page holds only part of the policy. Purposes, outside recipients, transfers, retention and rights are only in
+  the PDF.
+- If you report a wrongly identified sound, that recording goes to Hive's audio analytics supplier to improve its detection.
+  If you join product improvement, all audio recordings do. Both go without details about you. The policy doesn't call this
+  AI.
+- If you got Hive devices with home insurance, insurers may use data about how you use them for prices, terms and claims.

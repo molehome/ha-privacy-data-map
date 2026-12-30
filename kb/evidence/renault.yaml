@@ -1,22 +1,10 @@
 domain: renault
 policies:
   main:
-    controllers.0:
-      section: Connected services and onboard apps
-      from: For other processing of your personal data
-      to: Group Privacy Policy
     stated_data:
       section: Charge status and history
       from: driving range, battery charge level
       to: battery percentage at start and end
-    recipients:
-      section: Smart navigation
-      from: technical identifier linked to the service licence
-      to: Partners do not receive the vehicle identification
-    regions:
-      section: Dashboard
-      from: vehicle usage data are stored on our
-      to: for a period of 90 days
     retention.0:
       section: Charge status and history
       from: vehicle usage data are stored on our
@@ -50,9 +38,9 @@ policies:
       from: Data are retained for the duration of
       to: connected services, or driving mode
     answers.purposes:
-      section: Remote control services
-      from: consult from your smartphone, via the My
-      to: precondition the vehicle
+      section: 3.2 objectives of personal data processing
+      from: we may use your data to
+      to: Manage our marketing operations
     answers.ai_processing:
       section: Reno, the official Renault avatar
       from: thanks to the Cerence Chat Pro tool
@@ -61,7 +49,78 @@ policies:
       section: Reno, the official Renault avatar
       from: developed by our technology partner Cerence Inc
       to: including ChatGPT
+    controllers.0:
+      section: 1. who processes your personal data?
+      from: Renault UK Limited located at The Rivers
+      to: Rickmansworth WD3 9YS
+    controllers.1:
+      section: 1. who processes your personal data?
+      from: In certain cases, Renault SAS and Renault
+      to: as independent data controllers
+    recipients:
+      section: 4. who has access to your personal data?
+      from: We may share your personal data with
+      to: RCI Banque SA and RCI Bank UK Limited
+    regions:
+      section: 6. how is your personal data kept secure?
+      from: Whenever possible, your data is processed in
+      to: processed in those countries
+    transfers:
+      section: 6. how is your personal data kept secure?
+      from: we put in place safeguards ensuring an
+      to: standard contractual clauses
+    retention.8:
+      section: 2. Improvement and development of products and/or services
+      from: is kept for an 8-year-period, except for
+      to: which is kept for 3 years
+    retention.9:
+      section: Automatic mapping update
+      from: connection logs are retained for 12 months
+      to: for the life of the vehicle
+    retention.10:
+      section: Connected services
+      from: the VIN and license ID are retained
+      to: connection logs are kept for 90 days
+    retention.11:
+      section: Battery Warranty Optimisation
+      from: retained for twelve months after collection
+    retention.12:
+      section: 3.3 the length of time for which we keep your data
+      from: we are committed to keeping your personal
+      to: to meet our legal obligations
+    answers.advertising:
+      section: 4. who has access to your personal data?
+      from: Your data may be shared with social
+      to: carried out under legitimate interest
+    answers.automated_decisions:
+      section: 3.2.e. manage our marketing operations
+      from: We can use these tools for profiling
+      to: customers’ preferences)
+    answers.access:
+      section: 5.1 Your rights
+      from: A right of access to your personal
+      to: and a copy thereof
+    answers.correction:
+      section: 5.1 Your rights
+      from: you have the right to correct your
+      to: inaccurate or incomplete
+    answers.deletion:
+      section: 5.1 Your rights
+      from: you have the right to have your
+      to: contractual or legal obligations
+    answers.object_or_limit:
+      section: 5.1 Your rights
+      from: A right to object to the processing
+      to: as provided for in regulations
+    answers.withdraw_consent:
+      section: 5.1 Your rights
+      from: A right to withdraw your consent at
+      to: we obtained your consent
+    answers.complain:
+      section: 5.1 Your rights
+      from: you have the right to lodge a
+      to: Information Commissioner’s Office (ICO)
     answers.requests:
-      section: Connected services and onboard apps
-      from: For other processing of your personal data
-      to: Group Privacy Policy
+      section: 5.2 How do I exercise them?
+      from: To exercise any of your rights, you
+      to: team on 0344 3350 000

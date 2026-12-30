@@ -84,14 +84,14 @@ policies:
       section: Our Use of Personal Information
       from: In addition, when we process data we collect
     answers.access:
-      section: Consumer rights and disclosures
-      from: Right to Access. You have the right to
+      section: Privacy FAQ, What are my rights?
+      from: "Access and Review: Request a copy"
     answers.correction:
-      section: Consumer rights and disclosures
-      from: Right to Correct. You have the right
+      section: Privacy FAQ, What are my rights?
+      from: "Correct and Update: Request to fix"
     answers.deletion:
-      section: Consumer rights and disclosures
-      from: Right to Delete. You have the right
+      section: Privacy FAQ, What are my rights?
+      from: "Request Deletion: Ask us to remove"
     answers.object_or_limit:
       section: Consumer rights and disclosures
       from: Right to Opt Out of Sales. You have

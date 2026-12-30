@@ -61,9 +61,9 @@ answers:
     statement: Not stated in the policy.
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   advertising:
-    answer: 'yes'
-    statement: 'With consent: promotions, personalised adverts, and sharing with partners for their own marketing. Withdraw
-      consent or object on its privacy portal.'
+    answer: some
+    statement: 'Only with consent: promotions, personalised adverts, and sharing with partners for their own
+      marketing. Withdraw consent or object on its privacy portal.'
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   ai_training:
     answer: not_stated

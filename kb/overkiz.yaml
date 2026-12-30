@@ -21,12 +21,13 @@ controllers:
   role: controller
   source: https://somfy.co.uk/privacy-policy
 stated_data:
-  statement: IP address, cloud ID, log files, device and network information; depending on the services chosen, location
-    or biometric data. TaHoma is not named specifically.
+  statement: Name, contact details, date of birth, bank and card details, preferences, messages and calls; IP address,
+    cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma
+    is not named specifically.
   source: https://somfy.co.uk/privacy-policy
 recipients:
-  statement: Somfy employees and possibly other Somfy Group entities; service providers such as software, hosting and legal/tax
-    advisers. Hosts not named.
+  statement: Somfy employees and possibly other Somfy Group entities; service providers for software, hosting,
+    legal and tax advice, transport, and cards or banking; parties to a sale or merger of the business. Hosts not named.
   source: https://somfy.co.uk/privacy-policy
 regions:
   statement: Mainly servers in the EU/EEA or Switzerland.

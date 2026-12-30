@@ -70,9 +70,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.solaredge.com/en/privacy-policy
   ai_processing:
-    answer: some
-    statement: What you type to its AI tools is used to produce answers and insights. It also uses AI, including chatbots,
-      to improve its site and app and serve customers.
+    answer: 'yes'
+    statement: AI is used generally to improve its site and app and to serve customers, for example with chatbots. What you
+      type to its AI tools is used to produce answers and insights.
     source: https://www.solaredge.com/en/privacy-policy
   ai_companies:
     answer: some

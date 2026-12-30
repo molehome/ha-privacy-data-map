@@ -3300,9 +3300,9 @@
      "statement": "Claude, Anthropic's AI model, answers your requests and can control the devices you expose to it. Automated safety systems can also flag content."
     },
     "ai_training": {
-     "answer": "no",
+     "answer": "not_checked",
      "source": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
-     "statement": "The 2025 consumer-terms changes (including training on chats) do not apply to services under the Commercial Terms, which include the API."
+     "statement": "This page doesn't say directly whether API data trains its models, and the Commercial Terms haven't been read."
     },
     "automated_decisions": {
      "answer": "not_checked",
@@ -3366,7 +3366,8 @@
    "name": "Anthropic (Claude)",
    "notes": [
     "The integration uses your own API key, so commercial (API) terms apply, not consumer Claude terms.",
-    "Anthropic's 2025 announcement about consumer accounts also says it doesn't sell users' data to third parties. The article on API data doesn't mention selling."
+    "Anthropic's 2025 announcement about consumer accounts also says it doesn't sell users' data to third parties. The article on API data doesn't mention selling.",
+    "Anthropic says its 2025 consumer terms changes, including training on chats, don't apply to services under its Commercial Terms, which include the API (https://www.anthropic.com/news/updates-to-our-consumer-terms)."
    ],
    "policies": [
     {
@@ -5833,9 +5834,9 @@
      "statement": "Not stated in the policy."
     },
     "ai_processing": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://nabucasa.com/privacy/",
-     "statement": "Only for voice: Microsoft Azure Cognitive Services turns speech into text and text into speech. Nabu Casa's page doesn't call this AI."
+     "statement": "Not stated in the policy."
     },
     "ai_training": {
      "answer": "not_stated",
@@ -7745,7 +7746,7 @@
     "object_or_limit": {
      "answer": "some",
      "source": "https://www.duckdns.org/pp.jsp",
-     "statement": "You can ask to opt out of data collection and transfers. No right to object or limit use is given by name."
+     "statement": "Under the GDPR and other data protection laws, you can opt out of data collection and transfers. No right to object or limit use is given by name."
     },
     "purposes": {
      "source": "https://www.duckdns.org/pp.jsp",
@@ -9870,7 +9871,7 @@
     "advertising": {
      "answer": "yes",
      "source": "https://www.electroluxgroup.com/privacy/en/",
-     "statement": "Marketing relies on consent or a legitimate interest. With consent, hashed email addresses go to Meta and Google for targeted adverts. Unsubscribe in messages or change your marketing settings."
+     "statement": "Marketing relies on consent or a legitimate interest. With consent, email addresses go to Meta (hashed) and Google for targeted adverts. Unsubscribe in messages or change your marketing settings."
     },
     "ai_companies": {
      "answer": "not_stated",
@@ -9893,9 +9894,9 @@
      "statement": "Not stated in the policy."
     },
     "automated_decisions": {
-     "answer": "not_stated",
+     "answer": "some",
      "source": "https://www.electroluxgroup.com/privacy/en/",
-     "statement": "Not stated in the policy."
+     "statement": "Only for adverts, with consent: customer lists are matched by Meta and Google to build audiences, and Google can profile how you use its website. No other automated decisions are mentioned."
     },
     "complain": {
      "answer": "some",
@@ -10750,7 +10751,7 @@
     "automated_decisions": {
      "answer": "some",
      "source": "https://legal.epicgames.com/epicgames/privacy-policy",
-     "statement": "You can appeal decisions made by automated means, or ask for a person to review them, where the law requires. It says it doesn't profile users for decisions with legal or similarly significant effects."
+     "statement": "You can appeal decisions made by automated means, or ask for a person to review them, where the law requires. For US states it lists, it says it doesn't profile users for decisions with legal or similarly significant effects."
     },
     "complain": {
      "answer": "some",
@@ -10783,7 +10784,7 @@
     "sold": {
      "answer": "no",
      "source": "https://legal.epicgames.com/epicgames/privacy-policy",
-     "statement": "It says it doesn't sell the personal information it collects, or share it as California law defines that."
+     "statement": "It says it doesn't sell the personal information it collects, or share it as California law defines that. It says so only in its sections for US residents."
     },
     "withdraw_consent": {
      "answer": "yes",
@@ -11833,9 +11834,9 @@
     "US": {
      "answers": {
       "access": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
-       "statement": "Anyone can see some data in their Ford account. A right to access applies in California and the other states it lists."
+       "statement": "The privacy FAQ says people in the United States can ask for a copy. California and other states it lists have their own sections on this right."
       },
       "advertising": {
        "answer": "yes",
@@ -11873,14 +11874,14 @@
        "statement": "Not stated in the policy."
       },
       "correction": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
-       "statement": "Anyone can edit some data in their Ford account. A right to correction applies in California and the other states it lists."
+       "statement": "The privacy FAQ says people in the United States can ask for corrections. Some data can also be edited in the Ford account."
       },
       "deletion": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
-       "statement": "Anyone can delete some data in their Ford account. A right to deletion applies in California and the other states it lists."
+       "statement": "The privacy FAQ says people in the United States can ask for deletion. Some data can also be deleted in the Ford account."
       },
       "object_or_limit": {
        "answer": "some",
@@ -15510,77 +15511,77 @@
   "hive": {
    "answers": {
     "access": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "yes",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "You have a right to access the personal information Hive holds about you."
     },
     "advertising": {
      "answer": "yes",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Shared among Centrica companies to market products and services. This page gives no way to opt out; the linked PDF hasn't been read."
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Online adverts start by default; email, push, text, post and phone marketing only if you choose it. Scrambled emails or phone numbers go to services such as Facebook and Google to match adverts. Opt out through customer service or the unsubscribe link."
     },
     "ai_companies": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "not_stated",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Not stated in the policy."
     },
     "ai_opt_out": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "not_stated",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Not stated in the policy."
     },
     "ai_processing": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "not_stated",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Not stated in the policy."
     },
     "ai_training": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "not_stated",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Not stated in the policy."
     },
     "automated_decisions": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "not_stated",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Not stated in the policy."
     },
     "complain": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "yes",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "To the UK Information Commissioner's Office or your local data protection regulator. Hive asks you to contact it first."
     },
     "correction": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "yes",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "You can ask for inaccurate information to be corrected."
     },
     "deletion": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "yes",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "In some situations, which the policy doesn't describe."
     },
     "object_or_limit": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "yes",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Both, in some situations, which the policy doesn't describe. You can always opt out of direct marketing."
     },
     "purposes": {
-     "source": "https://hivehome.com/privacy",
-     "statement": "The page lists reasons only for sharing within Centrica: understand how its companies' products are used, improve and develop products, do market research and market to you. Other purposes haven't been checked."
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Provide services and your account, take payment, deliver, install and repair, answer questions, analyse use, improve and develop products, train staff, market to you, prevent fraud, collect debts, handle legal claims and sell the business."
     },
     "requests": {
-     "source": "https://hivehome.com/privacy",
-     "statement": "The page gives the data protection officer's address, privacy@centrica.com, but doesn't explain requests. The linked PDF hasn't been read."
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Email privacy@centrica.com or write to The Data Protection Officer, Centrica Plc, Floors 3 and 4, One Station Hill, Garrard Street, Reading, RG1 1LN."
     },
     "sold": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "not_stated",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "Not stated in the policy."
     },
     "withdraw_consent": {
-     "answer": "not_checked",
-     "source": "https://hivehome.com/privacy",
-     "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+     "answer": "yes",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "statement": "At any time, for uses based on your consent. The policy names smart meter data and electronic marketing."
     }
    },
    "categories": [
@@ -15596,36 +15597,47 @@
      "country": "GB",
      "name": "Centrica Hive Limited",
      "role": "controller",
-     "source": "https://hivehome.com/privacy"
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf"
     }
    ],
    "domain": "hive",
-   "gaps": [
-    "Read through a web reader on 30 December 2026, not from a saved copy.",
-    "The page covers only part of the policy and links to a PDF, version 2.7 (December 2026), on another company's file server, which has not been read. Rights, AI, selling, storage, transfers and retention are not on the page."
-   ],
    "last_checked": "2026-12-30",
    "name": "Hive",
+   "notes": [
+    "The web page holds only part of the policy. Purposes, outside recipients, transfers, retention and rights are only in the PDF.",
+    "If you report a wrongly identified sound, that recording goes to Hive's audio analytics supplier to improve its detection. If you join product improvement, all audio recordings do. Both go without details about you. The policy doesn't call this AI.",
+    "If you got Hive devices with home insurance, insurers may use data about how you use them for prices, terms and claims."
+   ],
    "policies": [
     {
-     "title": "Hive Privacy Policy",
+     "title": "Hive Privacy Policy (PDF)",
+     "url": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+     "version": "Version 2.7, December 2026"
+    },
+    {
+     "title": "Hive privacy page, which links to the PDF",
      "url": "https://hivehome.com/privacy",
-     "version": "Not dated on the page; linked PDF is named Dec26 v2.7"
+     "version": "Not dated"
     }
    ],
    "recipients": {
-    "source": "https://hivehome.com/privacy",
-    "statement": "Other Centrica group companies, such as British Gas. The page names no other recipients; the linked PDF hasn't been read."
+    "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+    "statement": "Centrica group companies; apps you connect; installers, makers and couriers; IT, analysis, call centre and payment firms (GoCardless); advertising firms, including Facebook, Google, Twitter and Pinterest; insurers; market researchers; debt collectors; a buyer of the business; authorities."
    },
    "regions": {
-    "source": "https://hivehome.com/privacy",
-    "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+    "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+    "statement": "May be stored outside the UK and the European Economic Area. The countries aren't named."
    },
    "retention": [
     {
-     "data": "All",
-     "period": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read.",
-     "source": "https://hivehome.com/privacy"
+     "data": "Personal data",
+     "period": "While you have an account, then for a reasonable period after you close it. No length is given",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf"
+    },
+    {
+     "data": "Audio and video recordings",
+     "period": "The period in your service plan, then deleted promptly",
+     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf"
     }
    ],
    "reviewed_by": null,
@@ -15633,13 +15645,13 @@
     "GB"
    ],
    "stated_data": {
-    "source": "https://hivehome.com/privacy",
+    "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
     "statement": "Contact, account, payment and delivery details; device and smart meter data; room temperatures, settings and schedules; motion; video and audio; EV charger data; how you use the app; home profile; exact location if you share it; lifestyle and demographic insight."
    },
-   "status": "incomplete",
+   "status": "draft",
    "transfers": {
-    "source": "https://hivehome.com/privacy",
-    "statement": "Not on this page, which links to a PDF of the policy. The PDF hasn't been read."
+    "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
+    "statement": "An agreement that covers transfers outside the UK and the European Economic Area, such as the European Commission's standard contractual clauses and the UK's international data transfer agreement or addendum."
    },
    "vendor": "Hive (Centrica)"
   },
@@ -16756,7 +16768,7 @@
     "object_or_limit": {
      "answer": "some",
      "source": "https://www.hunterirrigation.com/privacy-policy",
-     "statement": "EU: object to uses based on a legitimate interest and to direct marketing, and limit use in certain circumstances. California: opt out of sale and of sharing for targeted adverts. Everyone: opt out of marketing."
+     "statement": "EU: object to uses based on a legitimate interest and to direct marketing, and limit use in certain circumstances. California: opt out of sale and of sharing for targeted adverts, and limit use of sensitive data. Everyone: opt out of marketing."
     },
     "purposes": {
      "source": "https://www.hunterirrigation.com/privacy-policy",
@@ -16767,9 +16779,9 @@
      "statement": "Use the data request form linked from the notice, write to the data protection officer in San Marcos, California, or call 866-221-3268."
     },
     "sold": {
-     "answer": "not_stated",
+     "answer": "some",
      "source": "https://www.hunterirrigation.com/privacy-policy",
-     "statement": "Not stated in the policy."
+     "statement": "It doesn't say whether it sells data, but lists a right for people in California to opt out of its sale and of sharing for targeted adverts."
     },
     "withdraw_consent": {
      "answer": "yes",
@@ -17426,9 +17438,9 @@
      "statement": "Marketing by email, app or car screen, usually with consent, and location-based adverts on some cars. Opt out in the app or car settings or with the unsubscribe link."
     },
     "ai_companies": {
-     "answer": "not_stated",
+     "answer": "some",
      "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
-     "statement": "Not stated in the policy."
+     "statement": "If you use online voice recognition, voice samples and GPS location go to Cerence, which turns speech into text. The policy doesn't call this AI."
     },
     "ai_opt_out": {
      "answer": "not_stated",
@@ -23617,7 +23629,7 @@
    ],
    "recipients": {
     "source": "https://somfy.co.uk/privacy-policy",
-    "statement": "Somfy employees and possibly other Somfy Group entities; service providers such as software, hosting and legal/tax advisers. Hosts not named."
+    "statement": "Somfy employees and possibly other Somfy Group entities; service providers for software, hosting, legal and tax advice, transport, and cards or banking; parties to a sale or merger of the business. Hosts not named."
    },
    "regions": {
     "source": "https://somfy.co.uk/privacy-policy",
@@ -23651,7 +23663,7 @@
    ],
    "stated_data": {
     "source": "https://somfy.co.uk/privacy-policy",
-    "statement": "IP address, cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is not named specifically."
+    "statement": "Name, contact details, date of birth, bank and card details, preferences, messages and calls; IP address, cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is not named specifically."
    },
    "status": "draft",
    "transfers": {
@@ -24854,77 +24866,77 @@
   "renault": {
    "answers": {
     "access": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "You can get information about how your data is used and a copy of it. You can also have data you gave passed to someone else, under certain conditions."
     },
     "advertising": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Shared with Facebook, Google and other partners for personalised adverts without asking first. Marketing emails and texts only if you agree. Unsubscribe, change preferences in My Renault, or object to marketing and profiling."
     },
     "ai_companies": {
      "answer": "some",
      "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Only for the Reno avatar: it uses Cerence's Chat Pro tool, which relies on sources including ChatGPT. The page doesn't say what data they receive."
+     "statement": "If you use the Reno avatar: Cerence, whose Chat Pro tool relies on sources including ChatGPT. The page doesn't say what data they receive. Cars with Google built in can use Google Assistant for voice commands, which it doesn't call AI."
     },
     "ai_opt_out": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "not_stated",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Not stated in the policy."
     },
     "ai_processing": {
      "answer": "some",
      "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "In compatible electric cars, the Reno avatar answers requests and voice commands with a tool that draws on ChatGPT. It uses your voice, driver details, car use and, for some questions, location. AI isn't mentioned for the app's data."
+     "statement": "In compatible electric cars, the Reno avatar answers requests and voice commands with a tool that draws on ChatGPT. It uses your voice, driver details, car use and, for some questions, location. Neither page mentions AI for other data."
     },
     "ai_training": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "not_stated",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Not stated in the policy."
     },
     "automated_decisions": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "some",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Profiling to work out your preferences and choose the adverts, offers and content you see. You can object. No other automated decisions are mentioned."
     },
     "complain": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "To the Information Commissioner's Office (ICO). Renault asks you to contact it first."
     },
     "correction": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "You can correct data that is inaccurate or incomplete. Contact details can be changed in your My Renault account."
     },
     "deletion": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "You can have your data erased. This may be limited by contracts or legal obligations."
     },
     "object_or_limit": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Object for reasons linked to your situation, and ask for limits in some cases. You can object to marketing and profiling at any time."
     },
     "purposes": {
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Show the car's status and position in the app, control charging, heating, horn and lights, plan routes, navigate, update software and maps, warn of maintenance, run diagnostics, check the battery warranty and handle breakdown and emergency calls."
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Run connected services, navigation, driving aids, battery and maintenance services; handle enquiries, orders, contracts, repairs, recalls and accounts; security and legal duties; surveys and studies; improve products, including partners' with your consent; marketing and profiling."
     },
     "requests": {
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "This page doesn't say how. It refers to Renault's Group Privacy Policy, which hasn't been read."
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Use the online form, call 0344 3350 000, email dataprivacy@renault.co.uk or write to Renault UK, The Rivers Office Park, Denham Way, Maple Cross, Rickmansworth WD3 9YS. It may ask for identity or vehicle documents."
     },
     "sold": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "not_stated",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Not stated in the policy."
     },
     "withdraw_consent": {
-     "answer": "not_checked",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-     "statement": "Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read."
+     "answer": "yes",
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "At any time, for anything based on your consent. Without location data, some connected services may stop working."
     }
    },
    "categories": [
@@ -24934,23 +24946,38 @@
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
-     "country": "Not stated",
-     "name": "Not named on the connected-services page (refers to the Group Privacy Policy)",
-     "role": "Not stated",
-     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+     "country": "GB",
+     "name": "Renault UK Limited",
+     "role": "joint controller with its dealer network; sometimes independent controller",
+     "source": "https://www.renault.co.uk/data-privacy.html"
+    },
+    {
+     "country": "FR",
+     "name": "Renault SAS",
+     "role": "independent controller in certain cases",
+     "source": "https://www.renault.co.uk/data-privacy.html"
     }
    ],
    "domain": "renault",
    "gaps": [
-    "Renault's Group Privacy Policy, which this page refers to, has not been read. It may name the company responsible and cover sharing, transfers, marketing and your rights."
+    "The notice also mentions a Group Personal Data Protection Policy on renaultgroup.com, which has not been read."
    ],
    "last_checked": "2026-12-30",
    "name": "Renault (My Renault)",
    "notes": [
     "This page describes each connected service. Which ones apply depends on the car's model, version and features.",
-    "For Google built-in, the page refers to Google's own privacy policy."
+    "The privacy notice also lists family and work situation, payment and transaction data, contracts and order history, contacts with Renault, vehicle preferences, and use of its websites, apps and messages.",
+    "For Google built-in, the page refers to Google's own privacy policy.",
+    "Only the connected-services page covers what each service collects and keeps, and the use of ChatGPT. Only the privacy notice covers who is responsible, advertising, transfers and your rights.",
+    "For navigation, the connected-services page says Google and TomTom get a temporary technical ID, not the VIN.",
+    "With your consent, location, technical and vehicle use data is used to improve products of Renault and its partners. The partner types listed include data brokers. The notice doesn't say whether data is sold."
    ],
    "policies": [
+    {
+     "title": "Renault UK privacy notice (Group Privacy Policy)",
+     "url": "https://www.renault.co.uk/data-privacy.html",
+     "version": "Last updated 29 January 2025"
+    },
     {
      "title": "Renault connected services data (UK)",
      "url": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
@@ -24958,12 +24985,12 @@
     }
    ],
    "recipients": {
-    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-    "statement": "Google and TomTom, for navigation, get a temporary technical ID but not the VIN. Emergency call centres, a partner insurer, Renault dealers and garages, and Cerence (for the Reno avatar) have a part in other services. No full list is given."
+    "source": "https://www.renault.co.uk/data-privacy.html",
+    "statement": "Dealers; Renault group companies, including its finance arm; IT, payment, breakdown and marketing suppliers; insurers; credit, fraud and debt agencies; Facebook, Google and other advertising partners; partners such as Bosch, Cerence and data brokers; a buyer of the business; authorities."
    },
    "regions": {
-    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-    "statement": "On Renault's servers. It doesn't say where they are."
+    "source": "https://www.renault.co.uk/data-privacy.html",
+    "statement": "On secure servers. Data is processed in the European Economic Area whenever possible, but some suppliers are in other countries, which aren't named."
    },
    "retention": [
     {
@@ -25005,6 +25032,31 @@
      "data": "Reno avatar",
      "period": "Connection data while your profile is active; location and usage data for 4 weeks. No separate period is given for voice",
      "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "Data used to improve products, with your consent",
+     "period": "8 years; location data 3 years",
+     "source": "https://www.renault.co.uk/data-privacy.html"
+    },
+    {
+     "data": "Map and software updates",
+     "period": "Logs 12 months; most other data for the life of the vehicle",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "Driving assistance pack (called \"connected services\")",
+     "period": "VIN and licence ID indefinitely; logs 90 days",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "Battery warranty data",
+     "period": "12 months after it's collected",
+     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html"
+    },
+    {
+     "data": "Other data",
+     "period": "As long as needed for the contract, request, account or law. An account counts as inactive after 3 years. Some data is archived for legal claims",
+     "source": "https://www.renault.co.uk/data-privacy.html"
     }
    ],
    "reviewed_by": null,
@@ -25015,15 +25067,19 @@
     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
     "statement": "VIN, mileage, range, tyre pressure, battery level, connection status and charging history; charging schedule; position at the end of each trip; app and service logs. Other services also use destinations, driving style, voice, contact details and vehicle faults."
    },
-   "status": "incomplete",
+   "status": "draft",
    "transfers": {
-    "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
-    "statement": "Not stated in the policy."
+    "source": "https://www.renault.co.uk/data-privacy.html",
+    "statement": "Safeguards for an adequate level of protection, in particular the European Commission's standard contractual clauses. You can ask for more information."
    },
    "user_controls": [
     {
      "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
      "statement": "Delete the car from your My Renault account to end the link kept between the two."
+    },
+    {
+     "source": "https://www.renault.co.uk/data-privacy.html",
+     "statement": "Change data sharing choices for connected services, and withdraw consent for location data. Some services may then stop working."
     }
    ],
    "vendor": "Renault"
@@ -28661,9 +28717,9 @@
      "statement": "Not stated in the policy."
     },
     "ai_processing": {
-     "answer": "some",
+     "answer": "yes",
      "source": "https://www.solaredge.com/en/privacy-policy",
-     "statement": "What you type to its AI tools is used to produce answers and insights. It also uses AI, including chatbots, to improve its site and app and serve customers."
+     "statement": "AI is used generally to improve its site and app and to serve customers, for example with chatbots. What you type to its AI tools is used to produce answers and insights."
     },
     "ai_training": {
      "answer": "not_stated",
@@ -30945,9 +31001,9 @@
      "statement": "Ask for access, and have your data moved elsewhere."
     },
     "advertising": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
-     "statement": "With consent: promotions, personalised adverts, and sharing with partners for their own marketing. Withdraw consent or object on its privacy portal."
+     "statement": "Only with consent: promotions, personalised adverts, and sharing with partners for their own marketing. Withdraw consent or object on its privacy portal."
     },
     "ai_companies": {
      "answer": "not_stated",
@@ -32761,12 +32817,12 @@
     "complain": {
      "answer": "some",
      "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
-     "statement": "EEA, UK and Switzerland: your data protection authority, or JAMS under the Data Privacy Framework. Named US states: the attorney general, after an appeal to Life360."
+     "statement": "Europe and places with similar privacy laws: your data protection authority. EEA, UK and Switzerland: also JAMS, under the Data Privacy Framework. Named US states: the attorney general, after an appeal to Life360."
     },
     "correction": {
      "answer": "some",
      "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
-     "statement": "Anyone can change their account details in the app. A wider right applies in the EEA, UK and Switzerland and in 19 named US states."
+     "statement": "Anyone can change their account details in the app. A wider right applies in Europe, places with similar privacy laws and 19 named US states."
     },
     "deletion": {
      "answer": "yes",
@@ -32776,7 +32832,7 @@
     "object_or_limit": {
      "answer": "some",
      "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
-     "statement": "EEA, UK and Switzerland: both may apply. Everyone can opt out of targeted adverts and of sharing with business partners."
+     "statement": "Europe and places with similar privacy laws: both may apply. Everyone can opt out of targeted adverts and of sharing with business partners."
     },
     "purposes": {
      "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
@@ -32794,7 +32850,7 @@
     "withdraw_consent": {
      "answer": "some",
      "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
-     "statement": "In the EEA, UK and Switzerland, where consent is the legal basis. Anyone can withdraw consent to marketing."
+     "statement": "In Europe and places with similar privacy laws, where consent is the legal basis. Anyone can withdraw consent to marketing."
     }
    },
    "categories": [
@@ -34830,81 +34886,82 @@
   "withings": {
    "answers": {
     "access": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "See it in your account or through customer support. You can also ask for your data in order to pass it to another company."
     },
     "advertising": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Users are grouped by interests to choose messages and adverts, including on other platforms, which get data that identifies you but no health data. Past buyers get marketing by default; others only if they agree. Opt out in Communication preferences."
     },
     "ai_companies": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "not_stated",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Not stated in the policy."
     },
     "ai_opt_out": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "AI personalisation is based on your consent, at least for health data. You can withdraw it at any time by turning the feature off in the app settings."
     },
     "ai_processing": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "some",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Only for a personalised experience: AI algorithms use your profile (first name, age, height, weight, gender) and body measurements, including health data, with direct identifiers replaced. Health data needs your consent."
     },
     "ai_training": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "not_stated",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Not stated in the policy."
     },
     "automated_decisions": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "some",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "It says it doesn't use personal data for automated decisions or profiling. But it groups users by interests, products and activity to choose the messages and adverts they get."
     },
     "complain": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "To the French data protection authority, CNIL."
     },
     "correction": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Ask for inaccurate data to be corrected. Some can be changed directly in the app account."
     },
     "deletion": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Delete it through your account or customer support. Withings asks its suppliers to delete it too. Backups already made aren't changed."
     },
     "object_or_limit": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Ask Withings to stop processing data about you, or to pause while inaccurate data is corrected. You can object to targeted messages at any time."
     },
     "purposes": {
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Sell and deliver products, run your account, show your measurements, personalise your experience, share with apps you choose, give support, market products, prevent fraud, monitor product safety, do research and improve products."
     },
     "requests": {
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Email privacy@withings.com or write to the DPO, 2 rue Maurice Hartmann, 92130 Issy-les-Moulineaux. Access and deletion also work through your account or customer support. It may ask for proof of identity."
     },
     "sold": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "not_stated",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Not stated in the policy."
     },
     "withdraw_consent": {
-     "answer": "not_checked",
-     "source": "https://www.withings.com/eu/en/privacy-policy",
-     "statement": "The policy in force since October 2026 hasn't been read."
+     "answer": "yes",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "At any time, for each use based on consent, mostly in the app settings. For health data, by deleting your account. It only affects future use."
     }
    },
    "categories": [
-    "health"
+    "health",
+    "location"
    ],
    "checked_by": "Claude (AI draft)",
    "controllers": [
@@ -34917,49 +34974,76 @@
    ],
    "domain": "withings",
    "gaps": [
-    "The policy in force since October 2026 hasn't been read: Withings' page only links to a PDF on another company's site (cdn.shopify.com). The facts shown are from the check on 20 December 2026.",
-    "Hosting, transfer and retention statements come from the 5 November 2025 PDF, which newer versions have replaced."
+    "The separate list of suppliers that process data for Withings has not been read. The policy itself names few of them."
    ],
-   "last_checked": "2026-12-20",
+   "last_checked": "2026-12-30",
    "name": "Withings",
    "notes": [
-    "People in the United States have a separate policy from Withings Inc., in force since 5 January 2026. It has not been read."
+    "The policy says it applies to everyone. People in the United States have a separate policy from Withings Inc., in force since 5 January 2026, which has not been read.",
+    "The policy says pseudonymised data is used to improve products, including how well its algorithms perform. It doesn't say this trains AI.",
+    "The policy says it does no profiling, but also describes grouping users by interests to choose messages and adverts.",
+    "Connected apps become responsible for the data they receive. Withings can't make sure they delete it."
    ],
    "policies": [
     {
-     "title": "Withings privacy policy (EU)",
-     "url": "https://www.withings.com/eu/en/privacy-policy",
-     "version": "In force since October 2026"
+     "title": "Withings Privacy Policy (English PDF)",
+     "url": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "version": "October 2026"
     },
     {
-     "title": "Withings privacy policy PDF (an older version, since replaced)",
-     "url": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf",
-     "version": "5 November 2025"
+     "title": "Withings privacy policy page, which links to the PDF",
+     "url": "https://www.withings.com/eu/en/privacy-policy",
+     "version": "Lists the PDF as in force since October 2026"
     }
    ],
    "recipients": {
-    "source": "https://www.withings.com/eu/en/privacy-policy",
-    "statement": "A limited number of processors, listed in a separate document."
+    "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+    "statement": "Withings' subsidiaries; suppliers on a separate list; apps you connect; advertising platforms (no health data); authorities where the law requires. For Cardio Check-up, DPV Analytics (Europe, Canada, Hong Kong) or Heartbeat Health (US), which also gets contact details for US ECG activation."
    },
    "regions": {
-    "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf",
-    "statement": "Personal data hosted in France; health data on servers in France at a European operator; Withings states ISO 27001 and HDS (health data hosting) certification."
+    "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+    "statement": "Personal data is hosted in France. Health data is on servers in France run by a European operator, on a platform certified for health data."
    },
    "retention": [
     {
-     "data": "Most account and health data",
-     "period": "Until the account is deleted",
-     "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf"
+     "data": "Account, health, activity and location data",
+     "period": "Until you delete your account. Some data can be deleted in the app sooner",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
     },
     {
      "data": "Inactive accounts",
-     "period": "Deleted after 10 years of inactivity",
-     "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf"
+     "period": "Deleted after 10 years without use, with an email 90 days before",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
     },
     {
      "data": "Billing data",
      "period": "10 years",
-     "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf"
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
+    },
+    {
+     "data": "Marketing data and user groups",
+     "period": "While your account is active, or until you no longer want messages",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
+    },
+    {
+     "data": "Support requests",
+     "period": "Up to 10 years, or until you delete your account. Feedback on support: up to 5 years",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
+    },
+    {
+     "data": "Product safety reports",
+     "period": "15 years",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
+    },
+    {
+     "data": "Security and fraud prevention data",
+     "period": "1 year",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
+    },
+    {
+     "data": "ECG activation data (US only)",
+     "period": "7 years, by Heartbeat Health",
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf"
     }
    ],
    "reviewed_by": null,
@@ -34967,14 +35051,24 @@
     "EU"
    ],
    "stated_data": {
-    "source": "https://www.withings.com/eu/en/privacy-policy",
-    "statement": "Health and account data from Withings devices and the app."
+    "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+    "statement": "Name, email, phone, address, date of birth, height, weight, country, payment details; health and activity measurements, which can include sex life; location if you allow it; IP and MAC addresses, phone details, app use; support requests and research answers."
    },
-   "status": "incomplete",
+   "status": "draft",
    "transfers": {
-    "source": "https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf",
-    "statement": "Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only exceptions for ECG services."
+    "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+    "statement": "It says health data isn't sent outside the EEA. Other data may go to partners outside it, such as for telecoms or payment security. Suppliers must follow the GDPR; no other safeguard is named. In the US, Cardio Check-up sends ECG data to a US company."
    },
+   "user_controls": [
+    {
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Turn off the AI personalisation feature in the app settings."
+    },
+    {
+     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
+     "statement": "Disconnect third-party apps, delete recorded routes and leave the research programme in the app."
+    }
+   ],
    "vendor": "Withings"
   },
   "wundergroundpws": {
@@ -36507,7 +36601,7 @@
     "automated_decisions": {
      "answer": "no",
      "source": "https://www.zaptec.com/policies/privacy-policy",
-     "statement": "It says it doesn't currently make decisions by automated means alone."
+     "statement": "It says it doesn't currently make decisions by automated means alone that have legal or similarly significant effects on you."
     },
     "complain": {
      "answer": "yes",

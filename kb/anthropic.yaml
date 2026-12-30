@@ -19,8 +19,8 @@ controllers:
   role: processor for API customers
   source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
 stated_data:
-  statement: 'Sent by the integration: prompts and responses; with Assist control on, the names and states of entities
-    exposed to Assist. Your home location is included in web searches if you turn that on.'
+  statement: 'Sent by the integration: prompts and responses; with Assist control on, the names and states of entities exposed
+    to Assist. Your home location is included in web searches if you turn that on.'
   source: https://www.home-assistant.io/integrations/anthropic/
 recipients:
   statement: Not stated in the policy.
@@ -33,8 +33,8 @@ transfers:
   source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
 retention:
 - data: API inputs and outputs
-  period: Deleted within 30 days, unless longer retention is agreed, needed to enforce the Usage Policy (flagged content
-    up to 2 years), or required by law
+  period: Deleted within 30 days, unless longer retention is agreed, needed to enforce the Usage Policy (flagged content up
+    to 2 years), or required by law
   source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
 - data: Safety scores for flagged content
   period: Up to 7 years
@@ -58,9 +58,8 @@ answers:
       haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   ai_training:
-    answer: 'no'
-    statement: The 2025 consumer-terms changes (including training on chats) do not apply to services under the Commercial
-      Terms, which include the API.
+    answer: not_checked
+    statement: This page doesn't say directly whether API data trains its models, and the Commercial Terms haven't been read.
     source: https://www.anthropic.com/news/updates-to-our-consumer-terms
   ai_processing:
     answer: 'yes'
@@ -94,8 +93,8 @@ answers:
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   deletion:
     answer: some
-    statement: API inputs and outputs are deleted automatically, normally within 30 days; no way to ask sooner is given.
-      In its other business products, such as Claude for Work, you can delete chats yourself.
+    statement: API inputs and outputs are deleted automatically, normally within 30 days; no way to ask sooner is given. In
+      its other business products, such as Claude for Work, you can delete chats yourself.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   object_or_limit:
     answer: not_checked
@@ -119,7 +118,9 @@ notes:
 - The integration uses your own API key, so commercial (API) terms apply, not consumer Claude terms.
 - Anthropic's 2025 announcement about consumer accounts also says it doesn't sell users' data to third parties. The article
   on API data doesn't mention selling.
+- Anthropic says its 2025 consumer terms changes, including training on chats, don't apply to services under its Commercial
+  Terms, which include the API (https://www.anthropic.com/news/updates-to-our-consumer-terms).
 gaps:
 - Only the article on how long business data is kept, and the 2025 announcement, were read. Anthropic's Commercial Terms,
-  Data Processing Addendum, Privacy Policy and rules for Covered Models have not been read, so the
-  questions they would answer are marked as not checked.
+  Data Processing Addendum, Privacy Policy and rules for Covered Models have not been read, so the questions they would answer
+  are marked as not checked.

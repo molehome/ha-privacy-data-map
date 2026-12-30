@@ -87,8 +87,8 @@ answers:
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   correction:
     answer: some
-    statement: Anyone can change their account details in the app. A wider right applies in the EEA, UK and Switzerland
-      and in 19 named US states.
+    statement: Anyone can change their account details in the app. A wider right applies in Europe, places with similar
+      privacy laws and 19 named US states.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   deletion:
     answer: 'yes'
@@ -97,16 +97,17 @@ answers:
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   object_or_limit:
     answer: some
-    statement: 'EEA, UK and Switzerland: both may apply. Everyone can opt out of targeted adverts and of sharing with business
+    statement: 'Europe and places with similar privacy laws: both may apply. Everyone can opt out of targeted adverts and of sharing with business
       partners.'
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   withdraw_consent:
     answer: some
-    statement: In the EEA, UK and Switzerland, where consent is the legal basis. Anyone can withdraw consent to marketing.
+    statement: In Europe and places with similar privacy laws, where consent is the legal basis. Anyone can withdraw consent to marketing.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   complain:
     answer: some
-    statement: 'EEA, UK and Switzerland: your data protection authority, or JAMS under the Data Privacy Framework. Named
+    statement: 'Europe and places with similar privacy laws: your data protection authority. EEA, UK and
+      Switzerland: also JAMS, under the Data Privacy Framework. Named
       US states: the attorney general, after an appeal to Life360.'
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   requests:

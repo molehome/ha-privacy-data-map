@@ -47,8 +47,9 @@ answers:
       business partners: contracts, orders and following the law.'
     source: https://www.hunterirrigation.com/privacy-policy
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: It doesn't say whether it sells data, but lists a right for people in California to opt out of its sale
+      and of sharing for targeted adverts.
     source: https://www.hunterirrigation.com/privacy-policy
   advertising:
     answer: 'yes'
@@ -90,7 +91,7 @@ answers:
   object_or_limit:
     answer: some
     statement: 'EU: object to uses based on a legitimate interest and to direct marketing, and limit use in certain circumstances.
-      California: opt out of sale and of sharing for targeted adverts. Everyone: opt out of marketing.'
+      California: opt out of sale and of sharing for targeted adverts, and limit use of sensitive data. Everyone: opt out of marketing.'
     source: https://www.hunterirrigation.com/privacy-policy
   withdraw_consent:
     answer: 'yes'

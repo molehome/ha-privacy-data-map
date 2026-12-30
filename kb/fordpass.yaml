@@ -182,19 +182,19 @@ by_region:
           it doesn't profile in ways that have legal or similarly significant effects.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       access:
-        answer: some
-        statement: Anyone can see some data in their Ford account. A right to access applies in California and the other
-          states it lists.
+        answer: 'yes'
+        statement: The privacy FAQ says people in the United States can ask for a copy. California and other states it lists
+          have their own sections on this right.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       correction:
-        answer: some
-        statement: Anyone can edit some data in their Ford account. A right to correction applies in California and the
-          other states it lists.
+        answer: 'yes'
+        statement: The privacy FAQ says people in the United States can ask for corrections. Some data can also be edited
+          in the Ford account.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       deletion:
-        answer: some
-        statement: Anyone can delete some data in their Ford account. A right to deletion applies in California and the
-          other states it lists.
+        answer: 'yes'
+        statement: The privacy FAQ says people in the United States can ask for deletion. Some data can also be deleted in
+          the Ford account.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       object_or_limit:
         answer: some

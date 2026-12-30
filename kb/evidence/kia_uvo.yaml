@@ -37,6 +37,9 @@ policies:
     answers.advertising:
       section: '12.3'
       from: 'Marketing: We may contact you via the Head'
+    answers.ai_companies:
+      section: '6.3'
+      from: This Service requires the transfer of your
     answers.access:
       section: 13. Your Rights
       from: You may have the right to obtain from

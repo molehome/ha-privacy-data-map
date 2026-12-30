@@ -59,7 +59,8 @@ Two careful readers disagreed most about this, so these rules decide it:
 
 - **AI in one feature, or only if you use it** (an assistant, voice control): `some`, for `ai_processing` and `ai_companies`, and name the
   feature. `yes` is for AI that is a normal part of the service.
-- **A voice or AI supplier that the policy names without mentioning AI:** `some`, and say that the policy doesn't call it AI.
+- **A voice or AI supplier that the policy names without mentioning AI:** `some` for `ai_companies`, and say that the policy doesn't call it
+  AI. `ai_processing` stays `not_stated`: turning speech into text counts only if the policy calls it AI.
 - **Marketing only if you agree:** `some`. Marketing that starts by itself, even if you can opt out: `yes`.
 - **"Where the law gives you this right", "depending on where you live", "as far as the law requires":** `some`. A right that everyone
   covered has, but with conditions about the request ("in certain circumstances"): `yes`.

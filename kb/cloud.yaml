@@ -66,9 +66,8 @@ answers:
     statement: Not stated in the policy.
     source: https://www.nabucasa.com/privacy_policy
   ai_processing:
-    answer: some
-    statement: 'Only for voice: Microsoft Azure Cognitive Services turns speech into text and text into speech. Nabu Casa''s page
-      doesn''t call this AI.'
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://nabucasa.com/privacy/
   ai_companies:
     answer: some

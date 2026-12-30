@@ -25,10 +25,6 @@ policies:
       section: Usage Policy Violations
       from: we may retain your chats or sessions
       to: research or statistical purposes
-    answers.ai_training:
-      section: Updates to Consumer Terms and Privacy Policy
-      from: apply to services under our Commercial Terms
-      to: or API use
     answers.ai_processing:
       section: Anthropic
       from: adds conversation agents and AI task entities

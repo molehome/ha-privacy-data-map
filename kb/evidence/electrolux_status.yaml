@@ -25,6 +25,9 @@ policies:
     answers.advertising:
       section: Social Media Advertising
       from: Upon your prior consent we provide Meta for
+    answers.automated_decisions:
+      section: Social Media Advertising
+      from: This allows Google to create a profile about
     answers.access:
       section: Your rights under applicable data protection law
       from: Request access to your personal data
