@@ -1,17 +1,35 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-30",
  "entries": {
+  "aarlo": {
+   "medal": "silver"
+  },
+  "airthings": {
+   "medal": "silver"
+  },
+  "aladdin_connect": {
+   "medal": "silver"
+  },
+  "alarmdotcom@eu": {
+   "medal": "silver"
+  },
   "alexa_devices": {
-   "medal": "bronze"
+   "medal": "silver"
   },
   "anthropic": {
-   "medal": "bronze"
+   "medal": "silver"
   },
   "cloud": {
-   "medal": "bronze"
+   "medal": "silver"
+  },
+  "discord": {
+   "medal": "silver"
   },
   "dnsip": {
-   "medal": "bronze"
+   "medal": "silver"
+  },
+  "overkiz": {
+   "medal": "silver"
   }
  },
  "source": "https://privacydatamap.org/api/medals"
