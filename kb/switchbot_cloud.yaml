@@ -79,9 +79,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.switch-bot.com/pages/switchbot-privacy-policy
   ai_opt_out:
-    answer: some
-    statement: 'For cameras: a robot''s camera stops working when you turn its AI function off, and you can withdraw your
-      consent to AI hubs collecting home video.'
+    answer: 'yes'
+    statement: 'For both AI uses it describes: AI hubs start only with your consent, which you can withdraw at any
+      time, and a robot''s AI function can be turned off, which also stops its camera.'
     source: https://www.switch-bot.com/pages/switchbot-privacy-policy
   automated_decisions:
     answer: not_stated

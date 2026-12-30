@@ -73,8 +73,9 @@ answers:
     statement: Not stated in the policy.
     source: https://telegram.org/privacy
   ai_companies:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: 'Only if you use them: text you have translated may go to Google or Microsoft, and voice and video messages
+      you turn into text may go to Google. The policy doesn''t call this AI, and says they use it for nothing else.'
     source: https://telegram.org/privacy
   ai_opt_out:
     answer: not_stated

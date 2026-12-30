@@ -3,44 +3,109 @@ domain: hydrawise
 name: Hunter Hydrawise
 vendor: Hunter Industries
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Hunter Industries Data Privacy Notice (linked from hydrawise.com)
   url: https://www.hunterirrigation.com/privacy-policy
-  version: Not dated
+  version: Effective December 2025
 scope:
 - global
+categories:
+- location
 controllers:
-- name: Hunter Industries (San Marcos, California), subsidiaries and affiliates
+- name: Hunter Industries, Inc. (San Marcos, California) and, where it has a contract with you, the local Hunter company
   country: US
   role: controller
   source: https://www.hunterirrigation.com/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Information collected when you use Hunter's websites and other online products and services, which
-    include Hydrawise.
+  statement: 'Website and login users: IP address, browser, language, time of request, name, email and sometimes contact
+    details and job title. Business partners and job applicants: more. It doesn''t list irrigation, controller or location
+    data.'
   source: https://www.hunterirrigation.com/privacy-policy
 recipients:
-  statement: 'Hunter affiliates and subsidiaries; service providers, contractors, suppliers and channel partners;
-    business partners; and government or law enforcement where required.'
+  statement: Hunter companies, including for research and marketing; suppliers, contractors and channel partners; business
+    partners; authorities and police; others for security and legal reasons. Google, for analytics on its website and mobile
+    apps.
   source: https://www.hunterirrigation.com/privacy-policy
 regions:
-  statement: 'Google Analytics data from its website is usually stored in the United States; nothing is said about
-    other data.'
+  statement: Google stores analytics data from its website and apps in the United States. It doesn't say where other data
+    is kept.
   source: https://www.hunterirrigation.com/privacy-policy
 transfers:
-  statement: When personal data leaves the EEA, Hunter uses appropriate safeguards such as the EU standard contractual
-    clauses.
-  source: https://www.hunterirrigation.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: Safeguards such as EU standard contractual clauses for data leaving the EEA. Google Analytics is covered by
+    a separate agreement with Google.
   source: https://www.hunterirrigation.com/privacy-policy
 retention:
 - data: Personal data
-  period: As long as necessary for the relationship, or as the law allows or requires
+  period: 'No fixed period: as long as the relationship needs or the law allows or requires, then deleted or anonymised'
   source: https://www.hunterirrigation.com/privacy-policy
+answers:
+  purposes:
+    statement: 'For website users: keep its sites working, check logins, and run marketing, surveys and promotions. For
+      business partners: contracts, orders and following the law.'
+    source: https://www.hunterirrigation.com/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.hunterirrigation.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing campaigns, surveys and promotions. Opt out with its data request form or the unsubscribe
+      link in emails. It doesn't say whether it uses targeted adverts.
+    source: https://www.hunterirrigation.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.hunterirrigation.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.hunterirrigation.com/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.hunterirrigation.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.hunterirrigation.com/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.hunterirrigation.com/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Everyone can ask to see their data. A portable copy is listed only for the EU.
+    source: https://www.hunterirrigation.com/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Everyone can have wrong data corrected.
+    source: https://www.hunterirrigation.com/privacy-policy
+  deletion:
+    answer: some
+    statement: A right in the EU and, with exceptions, in California. Elsewhere only removing wrong information is mentioned.
+    source: https://www.hunterirrigation.com/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'EU: object to uses based on a legitimate interest and to direct marketing, and limit use in certain circumstances.
+      California: opt out of sale and of sharing for targeted adverts. Everyone: opt out of marketing.'
+    source: https://www.hunterirrigation.com/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, with the data request form or, for marketing emails, the instructions in them.
+    source: https://www.hunterirrigation.com/privacy-policy
+  complain:
+    answer: some
+    statement: 'In the EU: your local data protection authority. No regulator is mentioned for other places.'
+    source: https://www.hunterirrigation.com/privacy-policy
+  requests:
+    statement: Use the data request form linked from the notice, write to the data protection officer in San Marcos, California,
+      or call 866-221-3268.
+    source: https://www.hunterirrigation.com/privacy-policy
 notes:
 - hydrawise.com's privacy link goes to this Hunter notice; it has no Hydrawise-specific section.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The notice doesn't mention Hydrawise or irrigation controllers, so it doesn't say what happens to their data.

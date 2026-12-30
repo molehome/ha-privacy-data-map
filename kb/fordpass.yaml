@@ -3,49 +3,116 @@ domain: fordpass
 name: FordPass
 vendor: Ford
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: FordPass Privacy and Cookie Policy (UK)
   url: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
-  version: Not dated
+  version: Version 1.4, June 2024
 scope:
 - GB
-controllers:
-- name: The Ford Motor Company affiliate for the country where you downloaded FordPass
-  country: GB
-  role: controller
-  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 categories:
 - location
+controllers:
+- name: The Ford Motor Company affiliate for the country where you downloaded FordPass
+  country: Not stated
+  role: controller
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 stated_data:
-  statement: Vehicle location (including travel direction, speed and charging locations), driving data such as speed,
-    accelerator, brake and seat-belt use, and vehicle status and diagnostics such as odometer, tyre pressure, fuel
-    and battery levels and door locks.
+  statement: Account details; vehicle location, direction and speed; driving data; vehicle status and diagnostics; charging,
+    voice and environment data; your phone's location and details; routes and destinations; app use; Ford Credit data; and
+    a crime reference number for Ford Secure.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 recipients:
-  statement: 'Ford dealers and affiliates; service providers such as hosting companies; professional advisers;
-    police, if you report a theft with Ford Secure; and authorities or others where legally needed.'
+  statement: Ford dealers and affiliates; hosting, IT, charging, navigation, roadside and Amazon Alexa providers; Google
+    Maps; advisers; other account holders for the vehicle; police for a Ford Secure theft report; authorities and courts;
+    and a buyer of the business.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 regions:
-  statement: 'On your phone, and on servers run by Ford and its service providers; no countries are named.'
+  statement: On your phone, and on servers run by Ford and its service providers. No server countries are named.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 transfers:
-  statement: Data may be transferred within the EEA and to countries outside it, including the UK, USA, India and
-    Ford Motor Company Group affiliates.
-  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
-training:
-  statement: Not stated in the policy.
+  statement: May go to countries outside the EEA, including the UK, USA and India. No safeguard, such as standard contract
+    clauses, is named.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 retention:
 - data: Personal information
-  period: Only as long as necessary for the policy's purposes
+  period: Only as long as its purposes need; where needed for legal claims, generally the legal time limit for them. No
+    fixed periods are given
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+answers:
+  purposes:
+    statement: Provide app features, remote control and subscriptions; give support; improve and develop products and services;
+      plan marketing; with consent, send marketing and personalise; and meet legal duties and prevent crime.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  advertising:
+    answer: 'yes'
+    statement: Used to plan marketing and, with your consent, to send it. With consent, dealers may get vehicle data for
+      their own marketing. Manage this in the Privacy tile of the app's Account section.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  access:
+    answer: 'yes'
+    statement: Ask for access. In some circumstances you can also get an electronic copy.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  correction:
+    answer: 'yes'
+    statement: Ask for corrections where they are needed.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  deletion:
+    answer: 'yes'
+    statement: In some circumstances, which it doesn't list.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, in some circumstances, which it doesn't list.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where you gave consent. Marketing, location and Google Maps consents are managed in the app.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  complain:
+    answer: 'yes'
+    statement: To a regulator. It doesn't name one.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+  requests:
+    statement: Write to Privacy Enquiry, PO Box 616, Hull HU9 9PR, or email the data protection officer at dpeurope@ford.com.
+      Marketing and location choices are in the app.
+    source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+user_controls:
+- statement: Stop the vehicle sharing data with FordPass in the vehicle or in Connectivity Settings. Ford Secure has to
+    be cancelled first for some data.
+  source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
+- statement: Manage marketing and location choices in the Privacy tile of the app's Account section.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 by_region:
   US:
     policies:
-    - title: Ford Connected Vehicle Privacy Notice (US)
+    - title: Ford Motor Company US Privacy Notice and Connected Vehicle Privacy (US)
       url: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       version: Effective 1 July 2026
     controllers:
@@ -54,16 +121,106 @@ by_region:
       role: controller
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     stated_data:
-      statement: Vehicle data such as fuel and fluid levels, tire pressure, engine temperature and odometer, driving
-        characteristics and behavior, and vehicle location; in limited situations Ford may collect vehicle location
-        regardless of location settings. Some model year 2020 and later vehicles send vehicle analytics and diagnostics
-        to Ford automatically from delivery.
+      statement: Contact, payment and service details; vehicle data such as diagnostics; driving data such as speed, braking
+        and steering; vehicle location, in limited situations whatever your location settings; audio and visual data; media
+        use; phone details; and inferred preferences.
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     recipients:
-      statement: When you share vehicle data with third-party apps or services, their own terms and privacy notices
-        apply to it.
+      statement: Affiliates; dealers; suppliers; business partners, including SiriusXM, advertising, analytics and social
+        media companies, joint marketing and vehicle valuation partners; advisers; authorities and courts; and parties to
+        a business deal.
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    regions:
+      statement: In your own country or any other where Ford, its affiliates or its suppliers have facilities. No countries
+        are named.
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    transfers:
+      statement: For data from the EEA and Switzerland, it uses legal mechanisms, including contracts.
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     retention:
     - data: Personal information
-      period: In identifiable form only as long as necessary for the notice's purposes
+      period: As long as its purposes and legal duties need; if it has several purposes, until the longest one ends. No
+        fixed periods are given
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    answers:
+      purposes:
+        statement: Provide and improve products and services, research, personalise, support dealers, marketing and advertising,
+          security and safety, recalls, legal compliance and running the business.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      sold:
+        answer: 'yes'
+        statement: The California notice says identifiers, account details and location are sold, and that built-in features
+          linked to a vehicle's VIN were sold to insurers, lenders and others. It says it doesn't sell data on how you drive
+          to insurers.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      advertising:
+        answer: 'yes'
+        statement: Used for marketing, and shared for adverts with advertising companies, social media and partners. Opt
+          out through Your Privacy Choices, the online form, Global Privacy Control or the opt-out in its emails.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      ai_training:
+        answer: some
+        statement: It may use personal information to develop and improve how it uses AI and machine learning. Connecticut
+          residents' data isn't used to train large language models.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      ai_processing:
+        answer: 'yes'
+        statement: It may use AI, machine learning and automated decision-making technology, including chatbots and virtual
+          assistants, when it processes data.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      automated_decisions:
+        answer: some
+        statement: It may use automated decision-making technology and works out preferences by automated means. It says
+          it doesn't profile in ways that have legal or similarly significant effects.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      access:
+        answer: some
+        statement: Anyone can see some data in their Ford account. A right to access applies in California and the other
+          states it lists.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      correction:
+        answer: some
+        statement: Anyone can edit some data in their Ford account. A right to correction applies in California and the
+          other states it lists.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      deletion:
+        answer: some
+        statement: Anyone can delete some data in their Ford account. A right to deletion applies in California and the
+          other states it lists.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      object_or_limit:
+        answer: some
+        statement: In California and the other states it lists, you can opt out of sale and of sharing for targeted adverts.
+          It doesn't offer a profiling opt-out or a way to limit sensitive data.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      withdraw_consent:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+      requests:
+        statement: Use the online request form, call 1-800-392-3673, email privacy@ford.com or write to P.O. Box 6248, Dearborn,
+          MI 48126. In the states listed, you can appeal a refusal.
+        source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    user_controls:
+    - statement: Change the in-vehicle settings to stop the vehicle sending data or its location. Some services may then
+        stop working.
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    - statement: A master or factory reset disconnects the vehicle from accounts. Deleting the app does not stop data sharing.
+      source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+notes:
+- 'US: some vehicles from model year 2020 on send analytics and some vehicle data to Ford automatically from delivery.'
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- 'UK: the page that names the responsible Ford company for each country has not been read.'

@@ -40,13 +40,16 @@ regions:
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 transfers:
   statement: From the EEA, only to countries with an adequacy decision, such as Japan and the UK, or under Standard Contractual
-    Clauses with extra measures where needed. Data from Serbia, Switzerland, Turkey and the UK is protected as their laws
-    require.
+    Clauses with extra measures where needed. Data from Serbia, Switzerland and the UK is protected as their laws require.
+    From Turkey, it asks for your explicit consent.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 retention:
 - data: Personal data
   period: As long as its purposes need, including the contract with you, legal, accounting and reporting duties, and legal
     claims
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+- data: Requests from people in California
+  period: 24 months
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 answers:
   purposes:
@@ -114,9 +117,9 @@ answers:
       Protection Committee in Thailand.
     source: https://accsmart.panasonic.com/Privacy/privacy.html
   requests:
-    statement: In the EEA, email heatingandcooling.customerservice@eu.panasonic.com; in the UK, UKLegal@eu.panasonic.com;
-      in California, privacy@us.panasonic.com or +1-855-772-2891. Elsewhere, use the contacts on Panasonic's global network
-      page.
+    statement: 'Email, by country: EEA heatingandcooling.customerservice@eu.panasonic.com; UK UKLegal@eu.panasonic.com;
+      California privacy@us.panasonic.com or +1-855-772-2891; Turkey kvkk@tr.panasonic.com; Vietnam info@vn.panasonic.com.
+      Elsewhere, use Panasonic''s global network page.'
     source: https://accsmart.panasonic.com/Privacy/privacy.html
 notes:
 - The notice has extra chapters for California, Turkey, Thailand and Vietnam. The one for Vietnam is mainly about Panasonic's

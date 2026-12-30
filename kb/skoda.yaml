@@ -70,8 +70,9 @@ answers:
     statement: Not stated in the policy.
     source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
   ai_companies:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: If you use Online Voice Control, it engages Cerence Inc. in the United States to provide it. The policy doesn't
+      call this AI.
     source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
   ai_opt_out:
     answer: not_stated

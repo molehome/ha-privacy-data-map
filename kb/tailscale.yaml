@@ -19,9 +19,9 @@ controllers:
   role: controller for website visitors and users; processor for organisations that are customers
   source: https://tailscale.com/privacy-policy
 stated_data:
-  statement: Name, email, username, address, organisation; your node and tailnet settings; device name, operating system,
-    IP address, public key, access times and logs of connections between devices; website use. It can't read traffic sent
-    through the VPN.
+  statement: 'Name, email, address, organisation; node and tailnet settings; device name, operating system, IP address, public
+    key, connection logs; website use. Aperture: AI prompts and answers. PAM: access logs and, if turned on, session recordings.
+    It can''t read VPN traffic.'
   source: https://tailscale.com/privacy-policy
 recipients:
   statement: Suppliers for billing, marketing, analytics, support, storage and hosting; its group companies; your organisation;

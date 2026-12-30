@@ -101,9 +101,9 @@ answers:
     statement: It mentions this only for the newsletter, marketing texts in the US and app crash reports.
     source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
   complain:
-    answer: 'yes'
-    statement: To your local data protection authority or Austria's, where the law allows. In the UK, to the Information
-      Commissioner's Office.
+    answer: some
+    statement: 'Where the law allows: to your local data protection authority or Austria''s. In the UK, to the Information
+      Commissioner''s Office.'
     source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
   requests:
     statement: Use your account settings, email privacy@tractive.com or write to Tractive in Pasching, Austria. The data

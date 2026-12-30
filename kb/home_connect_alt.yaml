@@ -86,8 +86,9 @@ answers:
       needed to control the appliance.
     source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: It builds typical usage profiles, called audiences, from how you use the app, to choose content for you in
+      the app and on websites. No other automated decisions are described.
     source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
   access:
     answer: 'yes'

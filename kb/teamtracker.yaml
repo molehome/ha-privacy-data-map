@@ -83,18 +83,18 @@ answers:
     statement: Not stated in the policy.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   access:
-    answer: 'yes'
-    statement: Ask through its Data Subject Rights Portal. It says your choices follow the law where you live.
+    answer: some
+    statement: Ask through its Data Subject Rights Portal. What you can get depends on the law where you live.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   correction:
-    answer: 'yes'
-    statement: Update your contact details in your MyDisney account, or ask through its Data Subject Rights Portal. It says
-      your choices follow the law where you live.
+    answer: some
+    statement: You can update your contact details in your MyDisney account. Wider correction, through its Data Subject
+      Rights Portal, depends on the law where you live.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   deletion:
-    answer: 'yes'
-    statement: Delete your MyDisney account, or ask through its Data Subject Rights Portal. It says your choices follow
-      the law where you live.
+    answer: some
+    statement: You can delete your MyDisney account. Deletion of other data, through its Data Subject Rights Portal, depends
+      on the law where you live.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   object_or_limit:
     answer: some

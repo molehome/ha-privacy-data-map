@@ -35,8 +35,8 @@ stated_data:
   source: https://www.samsung.com/uk/info/privacy/
 recipients:
   statement: Samsung companies; business partners, such as mobile networks and finance companies; suppliers, including for
-    repairs, support and advertising; analytics providers (Google, Firebase, Adobe); authorities where the law requires;
-    a buyer of the business; others with your consent.
+    repairs, support, turning voice into text and advertising; analytics firms (Google, Firebase, Adobe); authorities where
+    the law requires; a buyer of the business; others with your consent.
   source: https://www.samsung.com/uk/info/privacy/
 regions:
   statement: Inside and outside your own country. It will go to South Korea, and may go to the EEA, US, UK, Switzerland,
@@ -137,6 +137,10 @@ by_region:
     - name: Samsung Electronics GmbH (SEG)
       country: DE
       role: controller for its own services on the German website
+      source: https://www.samsung.com/de/info/privacy/
+    - name: Some of Samsung's European subsidiaries (not named)
+      country: Not stated
+      role: controllers in some cases, such as customer service and marketing; some marketing is run jointly with other companies
       source: https://www.samsung.com/de/info/privacy/
     stated_data:
       statement: Account and payment details; customer service calls and chats; model, maker and software of your devices
@@ -247,7 +251,7 @@ by_region:
       role: contact for privacy requests in the US
       source: https://www.samsung.com/us/account/privacy-policy/
     stated_data:
-      statement: Account and payment details; customer service calls and chats; model, maker and software of your devices
+      statement: Account and payment details; social security number for credit; support calls and chats; details of your
         and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location
         (precise only with consent); voice commands if enabled; data from other sources.
       source: https://www.samsung.com/us/account/privacy-policy/
@@ -300,8 +304,9 @@ by_region:
         statement: Not stated in the policy.
         source: https://www.samsung.com/us/account/privacy-policy/
       automated_decisions:
-        answer: not_stated
-        statement: Not stated in the policy.
+        answer: some
+        statement: 'Only profiling for adverts: the ad networks it takes part in build a profile of your browsing and app
+          use to show adverts matched to your interests. It mentions no other automated decisions about you.'
         source: https://www.samsung.com/us/account/privacy-policy/
       access:
         answer: 'yes'
@@ -352,9 +357,9 @@ by_region:
       role: responsible for information collected through customer support and marketing in Canada
       source: https://www.samsung.com/ca/info/privacy/
     stated_data:
-      statement: Account details; payment details; customer service calls; your devices' model, maker and software; serial,
-        MAC and IP address and advertising IDs; usage, search terms and error logs; location (GPS only with consent); voice
-        recordings; and data from social networks and other sources.
+      statement: Account and payment details; service calls; your devices' model and software; serial, MAC and IP address
+        and advertising IDs; usage, searches and error logs; location (GPS only with consent); voice recordings; words typed
+        with predictive text; and data from social networks and other sources.
       source: https://www.samsung.com/ca/info/privacy/
     recipients:
       statement: Samsung companies; business partners, such as a bank; suppliers, including for repairs, support, chatbots

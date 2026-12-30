@@ -29,6 +29,10 @@ policies:
       section: How long we retain your personal data
       from: Telephone records of Nord Pool's trading desk
       to: ongoing dispute or investigation
+    retention.3:
+      section: 8.4 Retention of your personal data
+      from: we will retain your personal data for
+      to: up to 12 months
     answers.purposes:
       section: How we collect and use your personal data
       from: Provide you with information from our website

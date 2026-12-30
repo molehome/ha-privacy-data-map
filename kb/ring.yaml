@@ -83,8 +83,9 @@ answers:
     statement: Not stated in the policy.
     source: https://ring.com/eu/en/privacy-notice
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: 'Only profiling for adverts: ad networks track what people do online and build a profile of it to
+      choose adverts. No other automated decisions are mentioned.'
     source: https://ring.com/eu/en/privacy-notice
   access:
     answer: 'yes'
@@ -196,8 +197,9 @@ by_region:
         statement: Not stated in the policy.
         source: https://en-uk.ring.com/pages/privacy-notice
       automated_decisions:
-        answer: not_stated
-        statement: Not stated in the policy.
+        answer: some
+        statement: 'Only profiling for adverts: ad networks track what people do online and build a profile of it to choose
+          adverts. No other automated decisions are mentioned.'
         source: https://en-uk.ring.com/pages/privacy-notice
       access:
         answer: 'yes'
@@ -304,8 +306,9 @@ by_region:
         statement: Not stated in the policy.
         source: https://ring.com/privacy-notice
       automated_decisions:
-        answer: not_stated
-        statement: Not stated in the policy.
+        answer: some
+        statement: 'Only profiling for adverts: ad networks track what people do online and build a profile of it to choose
+          adverts. No other automated decisions are mentioned.'
         source: https://ring.com/privacy-notice
       access:
         answer: some

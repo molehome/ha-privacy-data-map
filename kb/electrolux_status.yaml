@@ -3,41 +3,115 @@ domain: electrolux_status
 name: Electrolux Status
 vendor: Electrolux (incl. AEG, Frigidaire)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: 'Electrolux Group: Protection of your personal data and privacy'
   url: https://www.electroluxgroup.com/privacy/en/
-  version: Not dated
+  version: Version 1.3, last updated June 2026
 scope:
 - global
+categories:
+- occupancy
 controllers:
 - name: AB Electrolux (publ) and/or the local Electrolux entity
   country: SE
   role: controller
   source: https://www.electroluxgroup.com/privacy/en/
-categories:
-- occupancy
 stated_data:
-  statement: Appliance identifiers (such as PNC and serial number), appliance usage data such as how and when it
-    is used and which cycles, and app data such as login details and information about your phone.
+  statement: Contact, purchase and feedback details; appliance identifiers; how and when it is used, and data it generates;
+    app data such as login, phone details, logs and push tokens; and, with permission, location and camera scans.
   source: https://www.electroluxgroup.com/privacy/en/
 recipients:
-  statement: 'Electrolux group companies; service providers, suppliers and partners; public authorities where the law
-    requires; and a buyer of the business.'
+  statement: Electrolux companies; service providers, including Google Firebase and Datadog for analytics; repairers; Meta
+    and Google for adverts, with consent; voice assistants you connect; authorities; and a buyer of the business.
   source: https://www.electroluxgroup.com/privacy/en/
 regions:
-  statement: 'The EU, the EEA or other places where Electrolux or its service providers are located or have servers.'
+  statement: The EU, the EEA or other places where Electrolux or its service providers operate or have servers.
   source: https://www.electroluxgroup.com/privacy/en/
 transfers:
-  statement: With your consent, data may go to a country outside the EU/EEA with lower data protection, where state
-    authorities may be able to access it.
-  source: https://www.electroluxgroup.com/privacy/en/
-training:
-  statement: Not stated in the policy.
+  statement: Standard Contractual Clauses, codes of conduct or binding corporate rules; you can ask for copies. Meta and
+    Google also rely on the EU-US Data Privacy Framework.
   source: https://www.electroluxgroup.com/privacy/en/
 retention:
 - data: Personal data
-  period: Only as long as necessary for its purposes, unless law requires longer
+  period: As long as law or a contract requires, otherwise only as long as its purpose needs. No fixed periods are given
   source: https://www.electroluxgroup.com/privacy/en/
+answers:
+  purposes:
+    statement: Fulfil contracts; repairs and customer service; run and monitor its apps and websites; pair appliances; account
+      security; location-based features; marketing; run or restructure the business; and follow the law.
+    source: https://www.electroluxgroup.com/privacy/en/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.electroluxgroup.com/privacy/en/
+  advertising:
+    answer: 'yes'
+    statement: Marketing relies on consent or a legitimate interest. With consent, hashed email addresses go to Meta and
+      Google for targeted adverts. Unsubscribe in messages or change your marketing settings.
+    source: https://www.electroluxgroup.com/privacy/en/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.electroluxgroup.com/privacy/en/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.electroluxgroup.com/privacy/en/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.electroluxgroup.com/privacy/en/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.electroluxgroup.com/privacy/en/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.electroluxgroup.com/privacy/en/
+  access:
+    answer: some
+    statement: 'In the EU, EEA and other European countries with data protection rules, or if an EU or EEA Electrolux company
+      uses your data: ask for access, and in a form you can take elsewhere.'
+    source: https://www.electroluxgroup.com/privacy/en/
+  correction:
+    answer: some
+    statement: 'In the EU, EEA and other European countries with data protection rules, or if an EU or EEA Electrolux company
+      uses your data: ask for corrections.'
+    source: https://www.electroluxgroup.com/privacy/en/
+  deletion:
+    answer: some
+    statement: 'In the EU, EEA and other European countries with data protection rules, or if an EU or EEA Electrolux company
+      uses your data: ask for erasure.'
+    source: https://www.electroluxgroup.com/privacy/en/
+  object_or_limit:
+    answer: some
+    statement: 'In the EU, EEA and other European countries with data protection rules, or if an EU or EEA Electrolux company
+      uses your data: both.'
+    source: https://www.electroluxgroup.com/privacy/en/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. For personal offers, use the app's Profile settings.
+    source: https://www.electroluxgroup.com/privacy/en/
+  complain:
+    answer: some
+    statement: To the authority in your country, for people in Europe. UK customers can also complain to Electrolux.
+    source: https://www.electroluxgroup.com/privacy/en/
+  requests:
+    statement: Use the form at www.electroluxgroup.com/privacy (EEA and UK), email privacy@electrolux.com or write to the
+      Data Protection Officer, AB Electrolux, 105 45 Stockholm, Sweden.
+    source: https://www.electroluxgroup.com/privacy/en/
+user_controls:
+- statement: Turn off push notifications in your phone's settings.
+  source: https://www.electroluxgroup.com/privacy/en/
+- statement: Stop personal offers, and manage household sharing, in the app under Profile and Settings.
+  source: https://www.electroluxgroup.com/privacy/en/
+- statement: Location and camera features need your permission on the phone.
+  source: https://www.electroluxgroup.com/privacy/en/
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- Electrolux has separate policies for Asia and the Pacific, Latin America, the Middle East and Africa, and North America.
+  They have not been read.

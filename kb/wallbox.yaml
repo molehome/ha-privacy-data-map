@@ -52,8 +52,8 @@ answers:
     source: https://wallbox.com/en_uk/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for its own marketing, and your profile goes to partner companies to send you marketing for its products
-      and theirs. You can unsubscribe by email link, dpo@wallbox.com or phone, and object to direct marketing.
+    statement: Your profile goes to partner companies to send you marketing for its products and theirs. Wallbox's own marketing
+      messages need your agreement. You can unsubscribe by email link, dpo@wallbox.com or phone, and object to direct marketing.
     source: https://wallbox.com/en_uk/privacy-policy
   ai_training:
     answer: not_stated

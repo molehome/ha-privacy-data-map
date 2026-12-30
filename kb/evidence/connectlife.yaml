@@ -1,0 +1,69 @@
+domain: connectlife
+policies:
+  main:
+    controllers.0:
+      section: 1. Who processes your personal data?
+      from: The controller of your personal data is
+    stated_data:
+      section: 3.1.3. Connected Appliances and Device Usage
+      from: appliance data (brand, model, serial number)
+    recipients:
+      section: 12. Who processes your personal data and with whom do we share it?
+      from: The following companies within the Hisense Group may
+    regions:
+      section: 17. d. Location of Service Providers, Hosting and Servers
+      from: servers are currently located in the European Union
+    transfers:
+      section: 12. Who processes your personal data and with whom do we share it?
+      from: International transfers of personal data to related entities
+    retention.0:
+      section: 11. Retention
+      from: three (3) years following your last login
+    retention.1:
+      section: 11. Retention
+      from: no longer actively processed within one (1) month
+    retention.2:
+      section: 3.1.6. Optional Features and Integrations
+      from: retained for a maximum period of 31 days
+    answers.purposes:
+      section: 3.1. Providing the ConnectLife Services
+      from: In order to provide the ConnectLife Ecosystem
+    answers.sold:
+      section: 17.2. e. Right to Opt-Out Sale / Right to Opt-Out of Sharing for Targeted Advertising
+      from: we do not sell your personal information
+    answers.advertising:
+      section: 3.6. Notifications, Push Notifications, Personalized Offers
+      from: Without your consent, we will not contact you
+    answers.ai_training:
+      section: 6. Use of Artificial Intelligence (AI)
+      from: features do not use personal data to train
+    answers.ai_processing:
+      section: 6. Use of Artificial Intelligence (AI)
+      from: Examples of AI usage include AI chatbots that
+    answers.ai_companies:
+      section: 6. Use of Artificial Intelligence (AI)
+      from: Certain AI chat functionalities are provided through a
+    answers.automated_decisions:
+      section: 8. Profiling
+      from: if you have given your specific consent
+    answers.access:
+      section: 14. What are your rights and how to exercise them
+      from: Right of access – enables you to obtain
+    answers.correction:
+      section: 14. What are your rights and how to exercise them
+      from: Right to rectification – in case you notice
+    answers.deletion:
+      section: 14. What are your rights and how to exercise them
+      from: Right to erasure – allows you to request
+    answers.object_or_limit:
+      section: 14. What are your rights and how to exercise them
+      from: Right to restrict processing - allows you to
+    answers.withdraw_consent:
+      section: 14. What are your rights and how to exercise them
+      from: withdrawal of consent shall not affect the lawfulness
+    answers.complain:
+      section: 14. What are your rights and how to exercise them
+      from: right to lodge a complaint with the
+    answers.requests:
+      section: 14. What are your rights and how to exercise them
+      from: If you wish to use any of the

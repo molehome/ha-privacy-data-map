@@ -2,7 +2,7 @@
 domain: rtetempo
 name: RTE Tempo
 vendor: RTE (Réseau de Transport d'Électricité)
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -12,15 +12,15 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
 - name: RTE Réseau de Transport d'Électricité
   country: FR
   role: controller
   source: https://data.rte-france.com/dcp
-categories: []
 stated_data:
-  statement: Personal data for your account on RTE's data portals, used for account creation, providing services
-    and information about them.
+  statement: Personal data for your account on RTE's data portals, used for account creation, providing services and information
+    about them.
   source: https://data.rte-france.com/dcp
 recipients:
   statement: Not stated in the policy.
@@ -31,12 +31,71 @@ regions:
 transfers:
   statement: RTE says the collected data is not designed to be shared outside the European Union.
   source: https://data.rte-france.com/dcp
-training:
-  statement: Not stated in the policy.
-  source: https://data.rte-france.com/dcp
 retention:
 - data: Account data
   period: As long as you keep using the portals
   source: https://data.rte-france.com/dcp
+answers:
+  purposes:
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  sold:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  advertising:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  ai_training:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  ai_processing:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  ai_companies:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  ai_opt_out:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  automated_decisions:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  access:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  correction:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  deletion:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  object_or_limit:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  withdraw_consent:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  complain:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
+  requests:
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://data.rte-france.com/dcp
 notes:
 - The integration fetches Tempo electricity-tariff colours from RTE's API using your API credentials.
+gaps:
+- The policy couldn't be opened on 30 December 2026, because its site doesn't allow automated readers. The facts shown are
+  from the check on 24 December 2026.

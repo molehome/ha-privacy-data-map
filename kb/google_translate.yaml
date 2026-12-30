@@ -73,8 +73,9 @@ answers:
     statement: Not stated in the policy.
     source: https://policies.google.com/privacy?hl=en-gb&gl=uk
   ai_opt_out:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: You can turn off Search services personalisation, which AI answers based on your account use. No way to refuse
+      AI training is described.
     source: https://policies.google.com/privacy?hl=en-gb&gl=uk
   automated_decisions:
     answer: some

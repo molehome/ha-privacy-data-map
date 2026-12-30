@@ -26,9 +26,9 @@ stated_data:
     IP address, device ID and browsing.
   source: https://sense.com/privacy/
 recipients:
-  statement: Suppliers and consultants; resellers, installers and programme providers, for research, support or their own
-    services; advertising and analytics companies; anyone you agree to; authorities, or to protect rights and safety; and
-    a buyer of the business.
+  statement: Suppliers and consultants; resellers, installers and programme providers, for research, support or their own services;
+    advertising and analytics companies, such as Meta; anyone you agree to; authorities, or to protect rights and safety;
+    and a buyer of the business.
   source: https://sense.com/privacy/
 regions:
   statement: May be stored and processed in the United States and in other countries, which aren't named.

@@ -41,6 +41,10 @@ policies:
       section: 1. The purposes of our data collection
       from: We will use the data to show
       to: based on audiences
+    answers.automated_decisions:
+      section: 1. The purposes of our data collection
+      from: users will be allocated to groups
+      to: based on their behaviour
     answers.access:
       section: 4. Your rights when we process your personal data
       from: about the processing of your data free

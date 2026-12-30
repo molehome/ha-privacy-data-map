@@ -108,9 +108,8 @@ answers:
     statement: At any time, mostly in the app. Features that need the data may then stop working.
     source: https://discord.com/privacy
   complain:
-    answer: some
-    statement: 'For data sent to the US from the EU, UK or Switzerland under the Data Privacy Framework: Discord says it
-      cooperates with those regulators on unresolved complaints. No other right to complain is given.'
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://discord.com/privacy
   requests:
     statement: Use the settings in Discord, or email privacy@discord.com. The data protection officer is at dpo@discord.com.

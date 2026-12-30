@@ -74,8 +74,9 @@ answers:
     source: https://www.ecobee.com/legal/
   ai_companies:
     answer: some
-    statement: The Terms of Service say it may use outside suppliers that develop, run or support AI, and that they may
-      process data for it. None is named.
+    statement: The Terms say it may use outside suppliers that develop, run or support AI, and that they may process data
+      for it. None is named. If you turn on voice control, recordings go to services such as Amazon's or Apple's, which it
+      doesn't call AI.
     source: https://www.ecobee.com/legal/
   ai_opt_out:
     answer: some
@@ -87,13 +88,14 @@ answers:
     statement: Not stated in the policy.
     source: https://www.ecobee.com/legal/
   access:
-    answer: 'yes'
-    statement: See some of it on your account page, or ask for it, as far as the law allows or requires. It may turn down
-      requests that are repetitive, impractical or need too much technical work.
+    answer: some
+    statement: See some of it on your account page. A wider right to ask for it applies as far as the law allows or requires.
+      It may turn down requests that are repetitive, impractical or need too much technical work.
     source: https://www.ecobee.com/legal/
   correction:
-    answer: 'yes'
-    statement: Change some of it on your account page, or ask ecobee to correct it, as far as the law allows or requires.
+    answer: some
+    statement: Change some of it on your account page. A wider right to ask ecobee to correct it applies as far as the law
+      allows or requires.
     source: https://www.ecobee.com/legal/
   deletion:
     answer: 'yes'

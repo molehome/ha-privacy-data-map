@@ -67,9 +67,10 @@ answers:
     statement: Not stated in the policy.
     source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   advertising:
-    answer: 'yes'
-    statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that personalises
-      offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile" section.
+    answer: some
+    statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
+      personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
+      section.
     source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   ai_training:
     answer: not_stated
@@ -190,7 +191,7 @@ by_region:
         statement: Not stated in the policy.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
       advertising:
-        answer: 'yes'
+        answer: some
         statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
           personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
           section.
@@ -241,7 +242,7 @@ by_region:
           lawful.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
       complain:
-        answer: some
+        answer: 'yes'
         statement: To the supervisory authority of the EU country where you live or work, or of the state where the breach
           happened. It names no US regulator.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
@@ -314,7 +315,7 @@ by_region:
         statement: Not stated in the policy.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
       advertising:
-        answer: 'yes'
+        answer: some
         statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
           personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
           section.
@@ -365,7 +366,7 @@ by_region:
           lawful.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
       complain:
-        answer: some
+        answer: 'yes'
         statement: To the supervisory authority of the EU country where you live or work, or of the state where the breach
           happened. It names no Canadian regulator.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
@@ -439,7 +440,7 @@ by_region:
         statement: Not stated in the policy.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
       advertising:
-        answer: 'yes'
+        answer: some
         statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
           personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
           section.
@@ -490,7 +491,7 @@ by_region:
           lawful.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
       complain:
-        answer: some
+        answer: 'yes'
         statement: To the supervisory authority of the EU country where you live or work, or of the state where the breach
           happened. You may tell the data protection officer first. It names no Australian regulator.
         source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy

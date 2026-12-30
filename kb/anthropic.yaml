@@ -48,12 +48,14 @@ answers:
       the law and, if your contract allows, research or statistics with anonymised data.'
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   advertising:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   ai_training:
     answer: 'no'
@@ -66,25 +68,29 @@ answers:
       safety systems can also flag content.
     source: https://www.home-assistant.io/integrations/anthropic/
   ai_companies:
-    answer: 'yes'
-    statement: 'Anthropic is itself the AI company: what you ask, and the device details you allow, go to its API. No
-      other AI company is mentioned.'
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://www.home-assistant.io/integrations/anthropic/
   ai_opt_out:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   access:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   correction:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   deletion:
     answer: some
@@ -92,16 +98,19 @@ answers:
       In its other business products, such as Claude for Work, you can delete chats yourself.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   object_or_limit:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   withdraw_consent:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   complain:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: Not covered by the article on how long business data is kept. Anthropic's Privacy Policy and Commercial Terms
+      haven't been read.
     source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
   requests:
     statement: Not stated in the policy.
@@ -112,5 +121,5 @@ notes:
   on API data doesn't mention selling.
 gaps:
 - Only the article on how long business data is kept, and the 2025 announcement, were read. Anthropic's Commercial Terms,
-  Data Processing Addendum, Privacy Policy and rules for Covered Models have not been read, so 'not stated' here means
-  not stated in those two pages.
+  Data Processing Addendum, Privacy Policy and rules for Covered Models have not been read, so the
+  questions they would answer are marked as not checked.

@@ -1,0 +1,48 @@
+domain: electrolux_status
+policies:
+  main:
+    controllers.0:
+      section: How to contact us
+      from: The responsible controller of your
+    stated_data:
+      section: The types of personal data we collect
+      from: A) Contact information - such as
+    recipients:
+      section: Information that we share
+      from: For the Processing purposes set out above, we
+    regions:
+      section: International transfers
+      from: As a global company, we may store your
+    transfers:
+      section: International transfers
+      from: Standard Contractual Clauses approved by the European Commission
+    retention.0:
+      section: Storage of your personal data
+      from: We will store your personal data for as
+    answers.purposes:
+      section: Why we process your personal data and the legal basis for the processing
+      from: We may use your personal data for the
+    answers.advertising:
+      section: Social Media Advertising
+      from: Upon your prior consent we provide Meta for
+    answers.access:
+      section: Your rights under applicable data protection law
+      from: Request access to your personal data
+    answers.correction:
+      section: Your rights under applicable data protection law
+      from: Rectification of your personal data
+    answers.deletion:
+      section: Your rights under applicable data protection law
+      from: Request the erasure of your personal data
+    answers.object_or_limit:
+      section: Your rights under applicable data protection law
+      from: Object to the processing of your personal data
+    answers.withdraw_consent:
+      section: Your consent
+      from: withdraw your consent at any time
+    answers.complain:
+      section: Your rights under applicable data protection law
+      from: Lodge a complaint with the competent supervisory authority
+    answers.requests:
+      section: How to contact us
+      from: If you want to exercise your data subject

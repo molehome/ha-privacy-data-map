@@ -45,6 +45,10 @@ policies:
       section: 3.3 Other Purposes
       from: If third-party AI services (such as OpenAI
       to: retain it for other purposes
+    answers.ai_opt_out:
+      section: 3.3 Other Purposes
+      from: You may disable this functionality at any
+      to: device or app settings
     answers.automated_decisions:
       section: 3.3 Other Purposes
       from: We may engage in automated decision-making

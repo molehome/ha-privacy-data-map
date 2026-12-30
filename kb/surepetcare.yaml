@@ -56,7 +56,7 @@ answers:
     statement: Not stated in the policy.
     source: https://www.surepetcare.com/en-gb/privacy
   advertising:
-    answer: 'yes'
+    answer: some
     statement: With your consent, sends marketing from itself and third parties that can match your interests, using details
       such as your pet's species and breed. Every message has an unsubscribe link.
     source: https://www.surepetcare.com/en-gb/privacy
@@ -81,20 +81,22 @@ answers:
     statement: Not stated in the policy.
     source: https://www.surepetcare.com/en-gb/privacy
   access:
-    answer: 'yes'
-    statement: Ask to see your data or receive it in a portable form, where the law gives you that right.
+    answer: some
+    statement: 'Only where the law gives you the right: ask to see your data or receive it in a portable form. No places
+      are named.'
     source: https://www.surepetcare.com/en-gb/privacy
   correction:
-    answer: 'yes'
-    statement: Ask for it to be corrected, where the law gives you that right.
+    answer: some
+    statement: 'Only where the law gives you the right: ask for it to be corrected. No places are named.'
     source: https://www.surepetcare.com/en-gb/privacy
   deletion:
-    answer: 'yes'
-    statement: Ask for it to be erased, where the law gives you that right.
+    answer: some
+    statement: 'Only where the law gives you the right: ask for it to be erased. No places are named.'
     source: https://www.surepetcare.com/en-gb/privacy
   object_or_limit:
-    answer: 'yes'
-    statement: 'Both: you can object to its use or ask for it to be restricted, where the law gives you that right.'
+    answer: some
+    statement: 'Both, but only where the law gives you the right: object to its use or ask for it to be restricted. No places
+      are named. Anyone can unsubscribe from marketing emails.'
     source: https://www.surepetcare.com/en-gb/privacy
   withdraw_consent:
     answer: 'yes'

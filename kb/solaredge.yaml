@@ -3,42 +3,122 @@ domain: solaredge
 name: SolarEdge
 vendor: SolarEdge
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: SolarEdge Privacy Statement
   url: https://www.solaredge.com/en/privacy-policy
-  version: Not dated
+  version: Last updated 28 September 2026
 scope:
 - global
+categories:
+- energy
 controllers:
 - name: SolarEdge Technologies Inc. and affiliates
   country: US/IL
   role: controller
   source: https://www.solaredge.com/en/privacy-policy
-categories:
-- energy
 stated_data:
-  statement: Data about customers registered on SolarEdge's monitoring platform, as installer or system owner, and
-    users of its websites and apps.
+  statement: Contact, account and system ID; address; energy production, use, bills and battery use; roof, house size, wiring,
+    permits and photos; meter data; payments; what the gateway reports; IP address, device identifiers and general location;
+    what you type to its AI tools.
   source: https://www.solaredge.com/en/privacy-policy
 recipients:
-  statement: 'Affiliates; service providers; energy providers, installers and energy partners; developers; social
-    networks and advertisers; professional advisers; authorities; and a buyer of the business.'
+  statement: Affiliates; suppliers; installers and energy partners; energy companies at your direction; developers, with
+    your written consent; social networks (Facebook is named) and advertisers; outside AI providers; advisers; authorities;
+    and a buyer of the business. Google Analytics is also used.
   source: https://www.solaredge.com/en/privacy-policy
 regions:
-  statement: Stored and processed wherever SolarEdge has facilities or service providers, mainly in the EU or Israel.
+  statement: Mainly in the EU or Israel. Data may also go to the United States.
   source: https://www.solaredge.com/en/privacy-policy
 transfers:
-  statement: By using the monitoring platform you consent to transfers outside your country, including to the United
-    States.
-  source: https://www.solaredge.com/en/privacy-policy
-training:
-  statement: 'Processes what you type to its AI features to generate answers and insights, and uses AI to improve its
-    site and app. It doesn''t say whether your data trains AI models.'
+  statement: Standard Contractual Clauses for data leaving the EEA, and the European Commission's adequacy decision for
+    Israel. It also says that using its site, app or monitoring platform means you consent to transfers, including to the
+    United States.
   source: https://www.solaredge.com/en/privacy-policy
 retention:
-- data: Personal data
-  period: Varies by purpose, business need and legal requirements
+- data: Customer data
+  period: At least while the account is active, or as needed for the sites created
   source: https://www.solaredge.com/en/privacy-policy
+- data: Site and app users
+  period: While you use them, unless the law requires deletion or it decides to remove the data
+  source: https://www.solaredge.com/en/privacy-policy
+- data: Other personal data
+  period: 'No fixed period: depends on its purpose, how sensitive it is, business needs and the law'
+  source: https://www.solaredge.com/en/privacy-policy
+- data: Combined data that identifies nobody
+  period: No limit
+  source: https://www.solaredge.com/en/privacy-policy
+answers:
+  purposes:
+    statement: Run its site, app and services, handle orders and payments, answer you, give support, send marketing, improve
+      products, prevent fraud, keep data secure, protect its interests and follow the law.
+    source: https://www.solaredge.com/en/privacy-policy
+  sold:
+    answer: some
+    statement: It says it doesn't sell data for money or anything else of value, but that US laws may count what it shares
+      with its suppliers as "selling" or "sharing".
+    source: https://www.solaredge.com/en/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing. Depending on your marketing choices, data goes to social networks and advertisers. Anyone
+      can unsubscribe through its request form; people in the US can also opt out of targeted adverts.
+    source: https://www.solaredge.com/en/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.solaredge.com/en/privacy-policy
+  ai_processing:
+    answer: some
+    statement: What you type to its AI tools is used to produce answers and insights. It also uses AI, including chatbots,
+      to improve its site and app and serve customers.
+    source: https://www.solaredge.com/en/privacy-policy
+  ai_companies:
+    answer: some
+    statement: When you use its AI features, your messages and related information may go to outside AI providers. None
+      are named.
+    source: https://www.solaredge.com/en/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.solaredge.com/en/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.solaredge.com/en/privacy-policy
+  access:
+    answer: some
+    statement: In the US, ask for the specific data it holds. In the EEA, UK and Switzerland, only having data transferred
+      is listed. People covered by other privacy laws are promised rights like those in the EEA.
+    source: https://www.solaredge.com/en/privacy-policy
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.solaredge.com/en/privacy-policy
+  deletion:
+    answer: some
+    statement: In the US, and in the EEA, UK and Switzerland. People covered by other privacy laws are promised similar
+      rights.
+    source: https://www.solaredge.com/en/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'EEA, UK and Switzerland: object to direct marketing, or ask to restrict access to your data. US: opt out
+      of selling, sharing, targeted adverts and some profiling. Other places with privacy laws: similar to the EEA.'
+    source: https://www.solaredge.com/en/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: In the EEA, UK and Switzerland, at any time. People covered by other privacy laws are promised similar rights.
+    source: https://www.solaredge.com/en/privacy-policy
+  complain:
+    answer: some
+    statement: 'EEA, UK and Switzerland: the data protection authority where you live, work or think the law was broken.
+      US: your state attorney general, where available.'
+    source: https://www.solaredge.com/en/privacy-policy
+  requests:
+    statement: Use the request form linked from the policy. It checks who you are and aims to answer within 30 days, or
+      up to 30 more. In the US you can appeal.
+    source: https://www.solaredge.com/en/privacy-policy
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The Cookie Policy has not been read.

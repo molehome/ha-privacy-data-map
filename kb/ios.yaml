@@ -26,9 +26,9 @@ stated_data:
     count of notifications per device per day. Location and sensor readings go only to your own Home Assistant.
   source: https://companion.home-assistant.io/docs/notifications/notification-details
 recipients:
-  statement: Google, through Firebase Cloud Messaging, for notifications. Apple turns coordinates into an address if you
-    enable that sensor, and gets crash and usage data if you share it in the phone's settings. A public IP sensor, if you
-    enable it, asks ipify.
+  statement: Google, through Firebase, for notifications. Apple turns coordinates into an address if you enable that sensor,
+    and gets crash and usage data if you share it in the phone's settings. ipify, if you enable the public IP sensor. Nabu
+    Casa relays the connection if you use Home Assistant Cloud.
   source: https://companion.home-assistant.io/docs/data-handling/
 regions:
   statement: Not stated in the policy.

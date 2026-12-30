@@ -61,10 +61,6 @@ policies:
       section: Reno, the official Renault avatar
       from: developed by our technology partner Cerence Inc
       to: including ChatGPT
-    answers.deletion:
-      section: Dashboard
-      from: link between the VIN and the My
-      to: deletes the vehicle from their account
     answers.requests:
       section: Connected services and onboard apps
       from: For other processing of your personal data

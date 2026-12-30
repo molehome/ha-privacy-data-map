@@ -1,0 +1,57 @@
+domain: overkiz
+policies:
+  main:
+    controllers.0:
+      section: Who is responsible?
+      from: The legal entity responsible for the
+    stated_data:
+      section: How do we collect personal data and what personal data do we process?
+      from: Other information collected when you use
+    recipients:
+      section: Who is receiving your personal data?
+      from: We only share your personal data in
+    regions:
+      section: International data transfers
+      from: We store and process your personal data mainly
+    transfers:
+      section: International data transfers
+      from: Any transfer of data outside the EU/EEA
+    retention.0:
+      section: Data retention
+      from: 5 years maximum from the last connection
+    retention.1:
+      section: Data retention
+      from: We retain your personal data for as long
+    retention.2:
+      section: Data retention
+      from: We retain your personal data for as long
+    retention.3:
+      section: Data retention
+      from: We retain your personal data for as long
+    answers.purposes:
+      section: What do we do with your personal data?
+      from: We collect and use your personal data where
+    answers.advertising:
+      section: Your rights
+      from: You have the right at any time to
+    answers.access:
+      section: Right to receive and transmit
+      from: You have the right to receive the
+    answers.correction:
+      section: Your rights
+      from: You can help Somfy ensure that your contact
+    answers.deletion:
+      section: Your rights
+      from: We delete your personal data on your request
+    answers.object_or_limit:
+      section: Right to object and to restrict
+      from: Under certain circumstances, you can restrict
+    answers.withdraw_consent:
+      section: Your rights
+      from: Where we process your personal data based
+    answers.complain:
+      section: Right to lodge a complaint
+      from: You also have the right to lodge a
+    answers.requests:
+      section: Your rights
+      from: You can contact us through our DPO

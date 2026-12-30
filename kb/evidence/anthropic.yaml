@@ -33,10 +33,6 @@ policies:
       section: Anthropic
       from: adds conversation agents and AI task entities
       to: Claude models to Home Assistant
-    answers.ai_companies:
-      section: Anthropic
-      from: adds conversation agents and AI task entities
-      to: Claude models to Home Assistant
     answers.deletion:
       section: Standard Retention Timeframe
       from: You control your conversations and can delete

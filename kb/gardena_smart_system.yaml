@@ -58,8 +58,8 @@ answers:
     statement: Not stated in the policy.
     source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
   advertising:
-    answer: 'yes'
-    statement: With your consent, it uses your name and email to tell you about watering and garden products. You can
+    answer: some
+    statement: Only with your consent, it uses your name and email to tell you about watering and garden products. You can
       withdraw consent in the app under More > Permissions.
     source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
   ai_training:

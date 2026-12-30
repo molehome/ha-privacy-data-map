@@ -35,9 +35,9 @@ stated_data:
     recordings; food and recipe choices; data from partners and social media.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 recipients:
-  statement: Suppliers for delivery, repair, payments and marketing analysis; companies that send you marketing; extended
-    service contract sellers; GE Appliances Canada, for Canadians; platforms you connect, such as Instacart; authorities;
-    and a buyer of the business. None goes to its parent, Haier Smart Home.
+  statement: Suppliers for delivery, repair, payments and marketing analysis; companies that send you marketing; extended contract
+    sellers; promotion sponsors; GE Appliances Canada, for Canadians; platforms you connect, such as Instacart; authorities;
+    and a buyer. None goes to its parent, Haier Smart Home.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 regions:
   statement: Appliance data goes to servers in the United States. Fisher & Paykel's may also go to New Zealand and Mabe's
@@ -85,9 +85,9 @@ answers:
     statement: Not stated in the policy.
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   automated_decisions:
-    answer: 'no'
-    statement: It says it makes no automated decisions, and builds no profile, with legal, financial or other significant
-      effects. It may profile you to recommend products.
+    answer: some
+    statement: 'Only to recommend products: it may build a profile of you to suggest ones you may like. It says it makes no automated
+      decisions, and builds no profile, with legal, financial or other significant effects.'
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   access:
     answer: 'yes'

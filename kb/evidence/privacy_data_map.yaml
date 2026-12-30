@@ -45,14 +45,14 @@ policies:
       section: Reviewing an entry
       from: Used only while that email is
       to: 90 days, then deleted
+    retention.5:
+      section: Sending a privacy policy link
+      from: We keep the link, which is
+      to: itself
     answers.purposes:
       section: DNS community sharing from Home Assistant
       from: find and fix the DNS servers
       to: to the data every home gets
-    answers.sold:
-      section: DNS community sharing from Home Assistant
-      from: no advertising and no profiles
-      to: sell it or pass it on
     answers.advertising:
       section: DNS community sharing from Home Assistant
       from: no advertising and no profiles

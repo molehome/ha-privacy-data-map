@@ -53,9 +53,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.dreametech.com/pages/privacy-policy
   advertising:
-    answer: 'yes'
-    statement: With your consent, it uses your phone and email for marketing, and partners may show adverts based on
-      your browsing and interests. You can refuse marketing messages at any time.
+    answer: some
+    statement: 'Only if you agree: it uses your phone number and email for marketing, and partners may show adverts based on your
+      browsing and interests. You can refuse marketing messages at any time.'
     source: https://www.dreametech.com/pages/privacy-policy
   ai_training:
     answer: not_stated

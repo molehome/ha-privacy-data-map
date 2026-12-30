@@ -18,7 +18,7 @@ categories:
 controllers:
 - name: Viessmann Holding International GmbH
   country: DE
-  role: controller
+  role: controller; jointly with your installer or service company if you give it access
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 stated_data:
   statement: Name, address, email, phone; heating setup and operating data, fault log, temperature profiles, room controls;
@@ -63,9 +63,9 @@ answers:
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   advertising:
     answer: 'yes'
-    statement: With your consent, your email, phone number and app data are used for advertising and market research, by
-      Viessmann or firms working for it. Withdraw at any time. You can turn off in-app messages that may be advertising
-      in the app settings.
+    statement: In-app messages that may be advertising are shown unless you turn them off in the app settings. With your consent,
+      your email, phone number and app data are used for adverts and market research, by Viessmann or firms working for
+      it. You can withdraw that at any time.
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   ai_training:
     answer: not_stated

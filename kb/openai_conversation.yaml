@@ -54,25 +54,25 @@ answers:
     statement: Carry out your requests, and enforce its usage policies and reduce harmful use of AI.
     source: https://developers.openai.com/api/docs/guides/your-data
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   advertising:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   ai_training:
-    answer: 'no'
-    statement: Data sent to the API hasn't been used to train or improve its models since 1 March 2023, unless you choose
-      to share it for that.
+    answer: some
+    statement: Only if you choose to share your data with OpenAI for that. Otherwise, data sent to the API hasn't been used
+      to train or improve its models since 1 March 2023.
     source: https://developers.openai.com/api/docs/guides/your-data
   ai_processing:
     answer: 'yes'
     statement: 'OpenAI''s models process what you send: conversations, AI tasks, speech-to-text and text-to-speech.'
     source: https://www.home-assistant.io/integrations/openai_conversation/
   ai_companies:
-    answer: 'yes'
-    statement: 'OpenAI is the AI company: the integration sends your requests straight to its API.'
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://www.home-assistant.io/integrations/openai_conversation/
   ai_opt_out:
     answer: some
@@ -80,16 +80,16 @@ answers:
       it.
     source: https://developers.openai.com/api/docs/guides/your-data
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   access:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   correction:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   deletion:
     answer: some
@@ -97,16 +97,16 @@ answers:
       logs is given.
     source: https://developers.openai.com/api/docs/guides/your-data
   object_or_limit:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   withdraw_consent:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   complain:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: 'Not covered: this page is a developer guide to the API, and OpenAI''s privacy policy hasn''t been read.'
     source: https://developers.openai.com/api/docs/guides/your-data
   requests:
     statement: Not stated in the policy.

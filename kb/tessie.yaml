@@ -63,10 +63,9 @@ answers:
       It does list suppliers that process data for it.
     source: https://www.tessie.com/privacy
   advertising:
-    answer: 'no'
-    statement: Its data processing agreement says vehicle data isn't used for advertising. It doesn't mention other data.
-      AppsFlyer, which tracks where app installs come from, is on its supplier list.
-    source: https://www.tessie.com/privacy/dpa
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
   ai_training:
     answer: not_stated
     statement: Not stated in the policy.
@@ -101,13 +100,13 @@ answers:
       enforce its terms or follow the law.
     source: https://www.tessie.com/privacy
   object_or_limit:
-    answer: some
-    statement: 'Only in its data processing agreement: Tessie helps business customers answer requests from people, such as
-      their drivers, to restrict or object. The privacy policy gives no such right.'
-    source: https://www.tessie.com/privacy/dpa
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
   withdraw_consent:
-    answer: some
-    statement: 'Only for location: you can revoke your consent at any time.'
+    answer: 'yes'
+    statement: You can revoke your consent to the use of your location at any time. It's the only use the policy bases on
+      consent.
     source: https://www.tessie.com/privacy
   complain:
     answer: some
@@ -119,3 +118,5 @@ answers:
 notes:
 - Tessie reads your Tesla's data from Tesla on your behalf; Tesla's own policy also applies.
 - The data processing agreement also names Amazon Web Services as a hosting provider, which isn't on the sub-processor list.
+- The data processing agreement, written for customers acting as controllers, says vehicle data isn't used for advertising.
+  It also says Tessie helps those customers answer people's requests to restrict or object to use.

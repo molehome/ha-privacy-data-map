@@ -2,7 +2,7 @@
 domain: withings
 name: Withings
 vendor: Withings
-status: draft
+status: incomplete
 last_checked: '2026-12-20'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -10,18 +10,18 @@ policies:
 - title: Withings privacy policy (EU)
   url: https://www.withings.com/eu/en/privacy-policy
   version: In force since October 2026
-- title: Withings privacy policy PDF
+- title: Withings privacy policy PDF (an older version, since replaced)
   url: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
   version: 5 November 2025
 scope:
 - EU
+categories:
+- health
 controllers:
 - name: Withings SAS
   country: FR
   role: controller
   source: https://www.withings.com/eu/en/privacy-policy
-categories:
-- health
 stated_data:
   statement: Health and account data from Withings devices and the app.
   source: https://www.withings.com/eu/en/privacy-policy
@@ -29,12 +29,12 @@ recipients:
   statement: A limited number of processors, listed in a separate document.
   source: https://www.withings.com/eu/en/privacy-policy
 regions:
-  statement: Personal data hosted in France; health data on servers in France at a European operator; Withings states
-    ISO 27001 and HDS (health data hosting) certification.
+  statement: Personal data hosted in France; health data on servers in France at a European operator; Withings states ISO
+    27001 and HDS (health data hosting) certification.
   source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
 transfers:
-  statement: Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only
-    exceptions for ECG services.
+  statement: Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only exceptions
+    for ECG services.
   source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
 retention:
 - data: Most account and health data
@@ -46,5 +46,69 @@ retention:
 - data: Billing data
   period: 10 years
   source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+answers:
+  purposes:
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  sold:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  advertising:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  ai_training:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  ai_processing:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  ai_companies:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  ai_opt_out:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  automated_decisions:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  access:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  correction:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  deletion:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  object_or_limit:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  withdraw_consent:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  complain:
+    answer: not_checked
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+  requests:
+    statement: The policy in force since October 2026 hasn't been read.
+    source: https://www.withings.com/eu/en/privacy-policy
+notes:
+- People in the United States have a separate policy from Withings Inc., in force since 5 January 2026. It has not been
+  read.
 gaps:
-- Hosting and transfer statements come from the November 2025 PDF; confirm against the October 2026 version.
+- 'The policy in force since October 2026 hasn''t been read: Withings'' page only links to a PDF on another company''s site
+  (cdn.shopify.com). The facts shown are from the check on 20 December 2026.'
+- Hosting, transfer and retention statements come from the 5 November 2025 PDF, which newer versions have replaced.

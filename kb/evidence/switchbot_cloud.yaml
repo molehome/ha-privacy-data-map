@@ -50,8 +50,8 @@ policies:
       to: third- party platforms for use
     answers.ai_opt_out:
       section: 1.2.3 Usage information
-      from: When the AI function is turned off
-      to: the camera will no longer work
+      from: We will only collect your data and
+      to: withdraw your consent at any time
     answers.access:
       section: 4. Your right about your information
       from: You have the right to request access

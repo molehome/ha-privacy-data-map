@@ -29,6 +29,10 @@ policies:
       section: 7. Retention of personal data
       from: Under some circumstances we may anonymize
       to: sharing it with utility companies
+    retention.2:
+      section: 8. Additional information regarding U.S. residents
+      from: we may maintain your rights requests for
+      to: at least 2 years
     answers.purposes:
       section: 3. Processing of your personal data
       from: When you sign up for connected services
@@ -70,9 +74,9 @@ policies:
       from: You have the right to withdraw your
       to: calling our designated contact number
     answers.complain:
-      section: 8. Additional information regarding U.S. residents
-      from: you may have the right to appeal
-      to: the results of the appeal
+      section: 10. Additional rights for non-U.S. residents
+      from: You may have the right to lodge
+      to: depending on your jurisdiction
     answers.requests:
       section: 13. How to contact us and submit requests
       from: Chief Privacy Officer, Law Department

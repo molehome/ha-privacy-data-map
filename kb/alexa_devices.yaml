@@ -416,17 +416,17 @@ by_region:
         statement: Not stated in the policy.
         source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       access:
-        answer: 'yes'
-        statement: You can see your account details, orders and Alexa voice recordings in your account. You can also ask for
-          access, as far as the law requires.
+        answer: some
+        statement: You can see your account details, orders and Alexa voice recordings in your account. A right to ask for
+          access applies as far as the law requires.
         source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       correction:
-        answer: 'yes'
-        statement: Update some information in your account, or ask for a correction, as far as the law requires. Amazon usually
-          keeps the earlier version of what you update.
+        answer: some
+        statement: You can add or update some information in your account. A right to ask for a correction applies as far
+          as the law requires. Amazon usually keeps the earlier version of what you update.
         source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       deletion:
-        answer: 'yes'
+        answer: some
         statement: You can ask for deletion, as far as the law requires. Some services may be limited or unavailable, depending
           on your choices and province.
         source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
@@ -518,14 +518,14 @@ by_region:
           notice describes them.
         source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       access:
-        answer: 'yes'
-        statement: You can see your account details, orders and Alexa voice recordings in your account. You may also ask for
-          access, as far as the law requires.
+        answer: some
+        statement: You can see your account details, orders and Alexa voice recordings in your account. A wider right to ask
+          for access applies only as far as the law requires.
         source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       correction:
-        answer: 'yes'
-        statement: Update some information in your account, or ask for a correction, as far as the law requires. Amazon usually
-          keeps the earlier version of what you update.
+        answer: some
+        statement: You can update some information in your account; Amazon usually keeps the earlier version. A wider right
+          to ask for a correction applies only as far as the law requires.
         source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       deletion:
         answer: not_stated

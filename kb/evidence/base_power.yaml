@@ -25,6 +25,10 @@ policies:
       section: B. Personal Information We Collect When You Use Our Services
       from: To provide, maintain, improve, and enhance our
       to: and otherwise provide customer support
+    answers.sold:
+      section: Targeted Advertising
+      from: You can opt out of targeted advertising
+      to: sharing of your personal information
     answers.advertising:
       section: B. Personal Information We Collect When You Use Our Services
       from: For marketing and advertising purposes, such as

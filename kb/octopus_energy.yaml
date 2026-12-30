@@ -80,9 +80,10 @@ answers:
     statement: Not stated in the policy.
     source: https://octopus.energy/privacy/
   automated_decisions:
-    answer: 'no'
-    statement: It says it doesn't currently make automated decisions with a legal or similarly significant effect. If that
-      changes, there will be human oversight and you can challenge an AI decision.
+    answer: some
+    statement: It builds a profile of you to choose which products and services to show you. It says it doesn't currently
+      make automated decisions with a legal or similarly significant effect, and that you could challenge any AI decision
+      if that changes.
     source: https://octopus.energy/privacy/
   access:
     answer: 'yes'

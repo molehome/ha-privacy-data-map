@@ -59,8 +59,9 @@ answers:
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   advertising:
     answer: 'yes'
-    statement: Customised adverts and newsletters if you consent. If you accepted marketing cookies, your name, email and
-      country may go to advertising partners in pseudonymised form. Unsubscribe by email link, or object to direct marketing.
+    statement: It may contact you about products and offers. The Automower app needs consent for customised adverts and
+      newsletters, and for giving your name, email and country to advertising partners in pseudonymised form. Unsubscribe
+      by email link, or object.
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   ai_training:
     answer: not_stated
@@ -93,9 +94,9 @@ answers:
     statement: Where the law that applies to you gives this right. You can ask for mistakes to be put right.
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   deletion:
-    answer: some
-    statement: Where the law that applies to you gives this right. You can also ask to have your data for one service deleted,
-      and delete your Husqvarna Group-ID yourself on its account page.
+    answer: 'yes'
+    statement: Ask to have your data for one service deleted, and delete your Husqvarna Group-ID yourself on its account
+      page. A wider right to have data erased depends on the law that applies to you.
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   object_or_limit:
     answer: some

@@ -1,0 +1,72 @@
+domain: epic_games_store
+policies:
+  main:
+    controllers.0:
+      section: 12. How can you contact us?
+      from: 'Address: 620 Crossroads Boulevard, Cary, North Carolina 27518'
+    controllers.1:
+      section: 12. How can you contact us?
+      from: 'Address: Platz 10, 6039 Root D4, Switzerland'
+    stated_data:
+      section: 3. What information do we collect and how?
+      from: technical information about the computer, device, hardware
+    recipients:
+      section: 5. Who do we disclose information to?
+      from: We may disclose some of your information to
+    regions:
+      section: 6. Where do we process information?
+      from: Epic Games, Inc. is based in
+    transfers:
+      section: 6. Where do we process information?
+      from: These measures include model contractual clauses
+    retention.0:
+      section: 7. How do we handle information?
+      from: We generally retain information for as long as
+    retention.1:
+      section: 2. How do we process children's information?
+      from: Starting in April 2026, if a child
+    retention.2:
+      section: 2. How do we process children's information?
+      from: If a child provides their parent/guardian
+    answers.purposes:
+      section: 4. Why do we process information?
+      from: We process the information we collect, either individually
+    answers.sold:
+      section: 10. Additional notice for residents of certain US states
+      from: Epic also does not sell or share
+    answers.advertising:
+      section: 9. What choices and controls do you have?
+      from: You can change your email marketing preferences
+    answers.ai_training:
+      section: 4. Why do we process information?
+      from: including by training machine learning technologies
+    answers.ai_processing:
+      section: 3. What information do we collect and how?
+      from: When you use AI-powered features
+    answers.ai_companies:
+      section: 5. Who do we disclose information to?
+      from: large language model providers to enable AI-powered features
+    answers.automated_decisions:
+      section: 9. What choices and controls do you have?
+      from: You can appeal or request human review
+    answers.access:
+      section: 9. What choices and controls do you have?
+      from: You can request that we provide access to
+    answers.correction:
+      section: 9. What choices and controls do you have?
+      from: You can correct your information through
+    answers.deletion:
+      section: 9. What choices and controls do you have?
+      from: correct or delete, information
+    answers.object_or_limit:
+      section: 11. Additional notice for the European Economic Area, the United Kingdom, or Switzerland
+      from: temporarily restrict our use of your personal data
+    answers.withdraw_consent:
+      section: 4. Why do we process information?
+      from: you may withdraw your consent at any time
+    answers.complain:
+      section: 11. Additional notice for the European Economic Area, the United Kingdom, or Switzerland
+      from: You also have the right to make
+    answers.requests:
+      section: 12. How can you contact us?
+      from: If you want to learn more about our

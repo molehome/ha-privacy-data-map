@@ -25,10 +25,6 @@ policies:
       section: Hoe gaat het KNMI om met uw persoonsgegevens?
       from: Het KNMI gebruikt uw persoonsgegevens alleen
       to: dit staat aangegeven in het formulier
-    answers.sold:
-      section: Gebruik van locatiegegevens in de KNMI-app
-      from: worden nooit gedeeld, verkocht
-      to: inclusief reclame of analyse
     answers.advertising:
       section: Gebruik van locatiegegevens in de KNMI-app
       from: worden nooit gedeeld, verkocht

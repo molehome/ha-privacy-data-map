@@ -45,6 +45,10 @@ policies:
       section: 'Legal bases of processing: To meet any applicable law'
       from: use machine learning technology to determine
       to: likely over 18
+    answers.ai_opt_out:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: Search services history
     answers.automated_decisions:
       section: 'Legal bases of processing: To meet any applicable law'
       from: use machine learning technology to determine

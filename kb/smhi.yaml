@@ -92,8 +92,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
   withdraw_consent:
-    answer: some
-    statement: It mentions this only for the app's push notices, which you can turn off at any time in the app's settings.
+    answer: 'yes'
+    statement: The app's push notices are the only use it bases on consent. You can turn them off at any time in the
+      app's settings.
     source: https://www.smhi.se/om-smhi/hantering-av-personuppgifter
   complain:
     answer: 'yes'

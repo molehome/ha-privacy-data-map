@@ -25,6 +25,10 @@ policies:
       section: Why share?
       from: integration usage numbers help the Home Assistant team
       to: help new users decide what to try
+    answers.access:
+      section: Enabling analytics
+      from: The exact data that is sent
+      to: see what was shared
     answers.deletion:
       section: Changing or disabling analytics
       from: Any data related to your installation is removed

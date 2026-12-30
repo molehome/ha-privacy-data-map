@@ -41,6 +41,10 @@ policies:
       section: Data collected from website browsing and use of applications
       from: If you log into your Škoda ID
       to: better tailor our offers to you
+    answers.ai_companies:
+      section: Your use of a third-party service
+      from: we engage Cerence Inc., seated at
+      to: “Online Voice Control” service
     answers.automated_decisions:
       section: Right to no fully automated decision-making
       from: Unless otherwise specified for a particular digital

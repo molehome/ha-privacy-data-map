@@ -45,9 +45,9 @@ policies:
       from: We may utilise Artificial Intelligence (AI) technologies
       to: functioning of these AI tools
     answers.automated_decisions:
-      section: 2. Use of Artificial Intelligence (AI)
-      from: We don’t currently use your personal information
-      to: legal or similarly significant effect
+      section: 2. How do we collect and use your personal information?
+      from: to build a profile personally for you
+      to: interest and relevance to you
     answers.access:
       section: 7. What are my rights under data protection laws?
       from: The right to access your personal information which

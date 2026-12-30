@@ -63,8 +63,8 @@ answers:
       the business and the law.
     source: https://www.lg.com/uk/privacy/
   sold:
-    answer: some
-    statement: Says it won't sell biometric data, such as voiceprints. It doesn't say whether it sells other data.
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://www.lg.com/uk/privacy/
   advertising:
     answer: 'yes'
@@ -81,9 +81,9 @@ answers:
       products. AI cooking features use your photos and text, and other AI services use images, text and voice.
     source: https://www.lg.com/uk/privacy/
   ai_companies:
-    answer: 'yes'
-    statement: Its suppliers include AI service providers and third-party models that process your text prompts, images
-      and voice for AI features. They aren't named.
+    answer: some
+    statement: 'Only for AI features, such as AI cooking: outside AI services and third-party models process your text prompts,
+      images and voice. They aren''t named.'
     source: https://www.lg.com/uk/privacy/
   ai_opt_out:
     answer: not_stated
@@ -129,5 +129,6 @@ user_controls:
   source: https://www.lg.com/uk/privacy/
 notes:
 - LG smart TVs and LG home cameras have their own privacy policies, which aren't covered here.
+- LG says it won't sell or share biometric data, such as voiceprints. The policy doesn't say whether it sells other data.
 gaps:
 - The UK policy is the only one covered. LG's policies for other regions have not been read.

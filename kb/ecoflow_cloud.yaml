@@ -69,12 +69,13 @@ answers:
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   ai_companies:
     answer: some
-    statement: If you use the AI assistant, outside AI services such as OpenAI or Google may produce the answers. It says
-      they use your information only for the chat and don't keep it for other purposes.
+    statement: If you use the AI assistant, outside AI services such as OpenAI or Google may produce the answers, and it says
+      they don't keep your information for other purposes. Voice control uses AISPEECH and Google; it doesn't call that AI.
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   ai_opt_out:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: Voice control can be turned off with the microphone setting. In certain states and countries you can opt out
+      of automated decisions and profiling. No opt-out is described for the AI chat assistant.
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   automated_decisions:
     answer: some
@@ -107,9 +108,9 @@ answers:
       affected.
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   complain:
-    answer: 'yes'
-    statement: To the regulator for your US state, an EU data protection authority or another authority responsible. EcoFlow
-      asks you to contact it first.
+    answer: some
+    statement: 'In certain states and countries: to the regulator for your US state, an EU data protection authority or another
+      authority responsible. EcoFlow asks you to contact it first.'
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   requests:
     statement: Email privacy@ecoflow.com or call +1 (800) 368-8604. You may have to confirm your identity. It aims to answer

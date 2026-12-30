@@ -3,7 +3,7 @@ domain: mbapi2020
 name: Mercedes-Benz (mbapi2020)
 vendor: Mercedes-Benz
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,36 +12,115 @@ policies:
   version: Last updated 8 December 2026
 scope:
 - GB
+categories:
+- location
 controllers:
 - name: Mercedes-Benz AG, Stuttgart (provider of Mercedes me connect services)
   country: DE
   role: controller
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
-categories:
-- location
+- name: The Mercedes-Benz company you deal with in the UK, such as Mercedes-Benz Financial Services UK Ltd
+  country: GB
+  role: controller
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 stated_data:
-  statement: Data for vehicle-related Mercedes me connect and Mercedes me assist services, such as log-in, profile,
-    inbox, settings and connected vehicles.
+  statement: Name, contact and enquiry details; browser, IP address and use of the site; data from others; vehicle location
+    from tracking software in some cases; and, for Mercedes me, log-in, profile, inbox, settings and connected vehicles.
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 recipients:
-  statement: 'Mercedes-Benz Group companies; service providers, including cloud and advertising companies; authorised
-    dealers; companies offering related products such as finance and insurance; authorities where the law
-    requires; and a buyer of the business.'
+  statement: Mercedes-Benz Group companies; suppliers, including advertising and analytics firms such as Google, Adobe and
+    Facebook; dealers; finance and insurance firms; credit and fraud agencies for finance; authorities; and a buyer of the
+    business.
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 regions:
-  statement: 'May be transferred to countries outside the EEA, in particular the United States and India.'
+  statement: May be transferred outside the EEA, in particular to the USA and India. It doesn't say where the main servers
+    are.
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 transfers:
-  statement: Information may be transferred outside the European Economic Area, in particular to the USA and India.
-  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
-training:
-  statement: 'Personal data, generally anonymised or pseudonymised, may be processed with AI to improve its products
-    and processes. It doesn''t say whether your data trains AI models.'
+  statement: Contract terms for whoever receives it, and international frameworks, including EU standard contractual clauses
+    and binding corporate rules.
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 retention:
+- data: Personal information
+  period: Only as long as its purposes and legal duties need
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+- data: Information needed for legal claims
+  period: 7 years after it was last used
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+- data: Credit checks
+  period: 7 years after the finance agreement ends
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+- data: Fraud and money-laundering records, if you are flagged as a risk
+  period: Up to 6 years, held by fraud prevention agencies
+  source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 - data: IP address and internet provider name stored for security
   period: Deleted after seven days
   source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+answers:
+  purposes:
+    statement: Test drives, brochures and enquiries; warranty and breakdown services; finance and insurance; safety recalls;
+      legal duties; marketing, profiling and research; preventing fraud; credit checks; and running and securing its sites
+      and business.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  advertising:
+    answer: 'yes'
+    statement: Marketing by email or text with consent, and targeted online adverts unless you object. Stop it with the
+      unsubscribe tool or by contacting the company.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  ai_processing:
+    answer: 'yes'
+    statement: Data, generally anonymised or pseudonymised, may be processed with AI to improve products and processes.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  automated_decisions:
+    answer: some
+    statement: For finance, decisions such as flagging a fraud or money-laundering risk may be automated, and you can contest
+      them. It also profiles for marketing.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  access:
+    answer: 'yes'
+    statement: Ask for a copy. Where it relies on consent or a contract, you can have a structured file, such as CSV.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  correction:
+    answer: 'yes'
+    statement: Ask it to correct or update your data.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  deletion:
+    answer: 'yes'
+    statement: In certain circumstances, unless there is a legal reason to keep it.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object where the reason is a legitimate interest, or to direct marketing, and ask it to restrict use
+      in set situations.'
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
+  requests:
+    statement: Email datacompliance@mercedes-benz.com or write to the Legal Department, Mercedes-Benz Group UK Ltd, Tongwell,
+      Milton Keynes MK15 8BA. The data protection officer is at data.protection@mercedes-benz.com.
+    source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
 by_region:
   US:
     policies:
@@ -54,11 +133,100 @@ by_region:
       role: controller
       source: https://www.mbusa.com/en/legal-notices/privacy-statement
     stated_data:
-      statement: Information you give when using MBUSA's apps and services, including your vehicle identification
-        number for some features, and device permissions such as location and camera access for functions you turn
-        on.
+      statement: Name, contact, payment and finance details; VIN and vehicle data such as status, charging, location, use
+        and pictures or video; device and app use; purchase history; call and chat recordings; biometric data to check identity;
+        and inferred preferences.
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    recipients:
+      statement: Dealers; service providers; Mercedes-Benz Group companies; roadside and connected-service providers; marketing
+        partners, with consent or where the law allows; satellite radio companies; vehicle owners; authorities; and parties
+        to a sale or merger.
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    regions:
+      statement: Not stated in the policy.
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    transfers:
+      statement: Not stated in the policy.
       source: https://www.mbusa.com/en/legal-notices/privacy-statement
     retention:
     - data: Personal information
-      period: As long as reasonably necessary for the purposes disclosed when it was collected
+      period: As long as reasonably necessary for the purposes it was collected for
       source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    - data: Account information
+      period: While the account is active, then deleted on a schedule that depends on the type of data
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    answers:
+      purposes:
+        statement: Provide products, accounts, support and connected vehicle services; marketing and personalisation; improve
+          products; run the business; prevent fraud; security; legal compliance; and gain insights with the help of AI.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      sold:
+        answer: some
+        statement: Identifiers, internet activity, and purchase and maintenance history went to dealers and marketing partners
+          in ways some laws may call a sale or sharing. Sensitive data, which includes precise location, isn't sold or shared.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      advertising:
+        answer: 'yes'
+        statement: Used for marketing and personalised adverts, and shared with marketing partners. Opt out with the online
+          form, which also covers its own marketing and customer groups, or on the email preferences page.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      ai_training:
+        answer: 'yes'
+        statement: Your data may be used to train, test and refine its AI models. It says it limits the data to what is
+          necessary.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      ai_processing:
+        answer: 'yes'
+        statement: To personalise, make recommendations, do research, develop features, prevent fraud and gain sales insights.
+          Support includes AI tools, and those chats may be recorded.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      automated_decisions:
+        answer: some
+        statement: It sorts customers into groups and uses automated systems for insights. It says it doesn't profile in
+          ways that have legal or similarly significant effects.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      access:
+        answer: some
+        statement: Anyone can ask to review their data. A right to access, and to a portable copy, applies only in certain
+          states, California included.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      correction:
+        answer: some
+        statement: Anyone can ask for an update. A right to correction applies only in certain states, California included.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      deletion:
+        answer: some
+        statement: Anyone can ask for deletion. A right to it applies only in certain states, California included, with
+          exceptions.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      object_or_limit:
+        answer: some
+        statement: In certain states you may opt out of sale, sharing, targeted adverts and profiling, and limit the use
+          of sensitive data. No general right to object is given.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      withdraw_consent:
+        answer: some
+        statement: In certain states, California included, you may have the right to revoke consent.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+      requests:
+        statement: Use the online request and opt-out forms or call 1-833-808-5050. You can also email myprivacy@mbusa.com
+          or write to its Privacy Team in Sandy Springs, Georgia. In certain states you may appeal a refusal.
+        source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    user_controls:
+    - statement: Location and camera access are used only for app functions you turn on.
+      source: https://www.mbusa.com/en/legal-notices/privacy-statement
+gaps:
+- 'UK policy: read through a web reader on 30 December 2026, not from a saved copy.'
+- 'US: connected vehicle features have extra privacy terms of their own, which have not been read.'

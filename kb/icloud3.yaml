@@ -62,9 +62,9 @@ answers:
       Personalized Ads in settings. It isn't shared with others for their own marketing.
     source: https://www.apple.com/legal/privacy/en-ww/
   ai_training:
-    answer: 'no'
-    statement: It says your private personal data isn't used to train its foundational AI models. Those models do use public
-      web pages, which may include personal data.
+    answer: some
+    statement: Not your private personal data, it says. Its foundational AI models do use public web pages, which may include
+      personal data. It doesn't try to connect that data to Apple users.
     source: https://www.apple.com/legal/privacy/en-ww/
   ai_processing:
     answer: not_stated

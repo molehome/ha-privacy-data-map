@@ -92,6 +92,7 @@ policies:
 - The passage is the shortest one that proves the answer, inside one paragraph if possible. Leave out `to` if `from` is enough.
 - For a list built from several sections, point to the main one. If the words repeat, the first place is fine.
 - Pick words without bullets or line breaks in the middle.
+- A policy that couldn't be read (every answer `not_checked`) needs no locations.
 - Check: `python scripts/evidence.py check <domain> --pages <folder>`.
 
 ## Before you finish

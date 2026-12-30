@@ -3,42 +3,113 @@ domain: duckdns
 name: Duck DNS
 vendor: Duck DNS
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Duck DNS FAQs (data questions)
-  url: https://www.duckdns.org/faqs.jsp
-  version: Not dated
+- title: Duck DNS Privacy Statement
+  url: https://www.duckdns.org/pp.jsp
+  version: Last updated 28 January 2020
 scope:
 - global
-controllers:
-- name: Duck DNS
-  country: US
-  role: controller
-  source: https://www.duckdns.org/faqs.jsp
 categories: []
+controllers:
+- name: Duckbill Holdings (Canada) Ltd
+  country: CA
+  role: controller
+  source: https://www.duckdns.org/pp.jsp
 stated_data:
-  statement: Besides service logs, Duck DNS stores your email address, IP address, token, domains and the IP addresses
-    your domains point to.
-  source: https://www.duckdns.org/faqs.jsp
+  statement: 'From the account you sign in with: name, username, email and profile picture. Your IP address, access token
+    and the IP address your domain points to. Browser, device and language details, pages viewed, and logs with IP and email
+    addresses.'
+  source: https://www.duckdns.org/pp.jsp
 recipients:
-  statement: 'The FAQ says the service is hosted on Amazon Web Services; no other recipients are named.'
-  source: https://www.duckdns.org/faqs.jsp
+  statement: Affiliates and service providers, including Amazon Web Services (hosting), Google Analytics and Google Drive;
+    courts, police and other authorities; and parties to a merger, sale or bankruptcy.
+  source: https://www.duckdns.org/pp.jsp
 regions:
-  statement: The service is hosted on AWS.
-  source: https://www.duckdns.org/faqs.jsp
+  statement: On Amazon Web Services, in an Amazon data centre. Data may go to the US or other jurisdictions.
+  source: https://www.duckdns.org/pp.jsp
 transfers:
-  statement: Not stated in the policy.
-  source: https://www.duckdns.org/faqs.jsp
-training:
-  statement: Not stated in the policy.
-  source: https://www.duckdns.org/faqs.jsp
+  statement: Data sent to the US or elsewhere is subject to the laws there. It mentions general security measures, but no
+    specific safeguard for transfers.
+  source: https://www.duckdns.org/pp.jsp
+retention:
+- data: Logs
+  period: 90 days
+  source: https://www.duckdns.org/pp.jsp
+- data: Account and DNS data
+  period: About a year after the account and its DNS entry stop being active, with a purge once a year; longer where the
+    law requires
+  source: https://www.duckdns.org/pp.jsp
+answers:
+  purposes:
+    statement: Provide the dynamic DNS service, sign you in, personalise the site, analyse use, combat fraud and abuse,
+      ask for contributions, and meet legal duties.
+    source: https://www.duckdns.org/pp.jsp
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  access:
+    answer: 'yes'
+    statement: Ask what is held about you and get a copy.
+    source: https://www.duckdns.org/pp.jsp
+  correction:
+    answer: 'yes'
+    statement: Ask for it to be corrected or updated.
+    source: https://www.duckdns.org/pp.jsp
+  deletion:
+    answer: 'yes'
+    statement: Delete your account yourself on the Account page, or ask.
+    source: https://www.duckdns.org/pp.jsp
+  object_or_limit:
+    answer: some
+    statement: You can ask to opt out of data collection and transfers. No right to object or limit use is given by name.
+    source: https://www.duckdns.org/pp.jsp
+  withdraw_consent:
+    answer: 'yes'
+    statement: You can opt out of a consent you gave.
+    source: https://www.duckdns.org/pp.jsp
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.duckdns.org/pp.jsp
+  requests:
+    statement: Email privacy@duckdns.org or write to PO Box 53046 City Centre, Victoria, British Columbia. It checks that
+      you own the account first.
+    source: https://www.duckdns.org/pp.jsp
 user_controls:
-- statement: Duck DNS says your data goes into a private database and will never be sold.
-  source: https://www.duckdns.org/faqs.jsp
+- statement: Delete your account with the button on the Account page.
+  source: https://www.duckdns.org/pp.jsp
 notes:
-- The integration sends your token and domain to Duck DNS so it can update the domain's IP address; Duck DNS sees
-  your home IP address.
+- The integration sends your token and domain to Duck DNS so it can update the domain's IP address; Duck DNS sees your home
+  IP address.
+- The FAQ page (https://www.duckdns.org/faqs.jsp) says stored data goes into a private database and will never be sold on.
+  The Privacy Statement itself says nothing about selling.
 gaps:
-- Duck DNS publishes FAQs rather than a full privacy policy; retention and controller details aren't stated.
+- Read through a web reader on 30 December 2026, not from a saved copy.

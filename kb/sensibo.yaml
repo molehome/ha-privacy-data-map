@@ -70,9 +70,9 @@ answers:
       are used to answer, make suggestions and run your devices. AI features also suggest schedules and energy savings.'
     source: https://sensibo.com/pages/privacy-policy
   ai_companies:
-    answer: 'yes'
-    statement: OpenAI and similar companies receive prompts, voice transcripts and related context to run the AI assistant
-      and AI suggestions.
+    answer: some
+    statement: 'For its AI assistant and AI suggestions: OpenAI and similar companies receive prompts, voice transcripts
+      and related context.'
     source: https://sensibo.com/pages/privacy-policy
   ai_opt_out:
     answer: some
@@ -80,8 +80,9 @@ answers:
       from other AI features is given.
     source: https://sensibo.com/pages/privacy-policy
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: Advertising and social media partners may use your data to put people into groups and personalise adverts.
+      No other automated decisions are described.
     source: https://sensibo.com/pages/privacy-policy
   access:
     answer: some

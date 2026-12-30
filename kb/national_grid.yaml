@@ -2,8 +2,8 @@
 domain: national_grid
 name: National Grid (custom integration)
 vendor: Elexon and NESO (public data)
-status: draft
-last_checked: '2026-12-24'
+status: incomplete
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,15 +12,96 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: Elexon
+  country: Not stated
+  role: developed the BMRS API the integration reads
+  source: https://github.com/JRascagneres/HA-NationalGrid
+- name: National Grid ESO
+  country: Not stated
+  role: behind the Carbon Intensity and embedded generation APIs the integration reads
+  source: https://github.com/JRascagneres/HA-NationalGrid
 stated_data:
-  statement: 'Sent by the integration: requests to Elexon''s BMRS API, NESO''s data portal and the Carbon Intensity
-    API for grid-wide figures; an optional region for regional carbon intensity.'
+  statement: 'Sent by the integration: requests to Elexon''s BMRS API, a National Grid ESO API and the Carbon Intensity
+    API for grid-wide figures, with a region if you choose one. The project''s page doesn''t mention an account or key.'
+  source: https://github.com/JRascagneres/HA-NationalGrid
+recipients:
+  statement: 'The operators of those APIs: Elexon and National Grid ESO.'
   source: https://github.com/JRascagneres/HA-NationalGrid
 regions:
-  statement: Not stated in the policy.
+  statement: Not stated.
   source: https://github.com/JRascagneres/HA-NationalGrid
-retention: []
+transfers:
+  statement: Not stated.
+  source: https://github.com/JRascagneres/HA-NationalGrid
+retention:
+- data: Records of your requests
+  period: Not stated
+  source: https://github.com/JRascagneres/HA-NationalGrid
+answers:
+  purposes:
+    statement: Show grid-wide generation, prices, forecasts and carbon intensity in Home Assistant.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  sold:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  advertising:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  ai_training:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  ai_processing:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  ai_companies:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  ai_opt_out:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  automated_decisions:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  access:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  correction:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  deletion:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  object_or_limit:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  withdraw_consent:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  complain:
+    answer: not_checked
+    statement: The project's page has no privacy policy, and the policies of the API operators haven't been read.
+    source: https://github.com/JRascagneres/HA-NationalGrid
+  requests:
+    statement: The project's page doesn't say. Ask Elexon or National Grid ESO.
+    source: https://github.com/JRascagneres/HA-NationalGrid
 notes:
-- Public grid data; nothing about your home is sent beyond your IP address and the optional region.
+- The figures are about the grid, not your home. As with any web request, each API can see your IP address.
+gaps:
+- The project's page has no privacy policy, and it doesn't link to one from Elexon or National Grid ESO. Theirs haven't
+  been read.
+- Read through a web reader on 30 December 2026, not from a saved copy. The reader used a copy of the page from 30 October
+  2026.

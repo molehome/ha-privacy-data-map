@@ -50,8 +50,9 @@ answers:
       usage analysis; make anonymous statistics; prevent fraud; and follow the law and enforce its terms.
     source: https://www.basepowercompany.com/privacy-policy
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: It offers an opt-out from the "sale or sharing" of your data, next to its advertising partners, but never says plainly
+      whether it sells data.
     source: https://www.basepowercompany.com/privacy-policy
   advertising:
     answer: 'yes'

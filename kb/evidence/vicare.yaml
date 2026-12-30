@@ -42,8 +42,8 @@ policies:
       to: improvement of our systems and products
     answers.advertising:
       section: Advertisement
-      from: Viessmann uses your e-mail and the data
-      to: for the future at any time
+      from: The in-app messages associated with this may
+      to: information in the APP settings
     answers.access:
       section: Your rights
       from: to request information about your personal data

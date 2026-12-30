@@ -33,7 +33,3 @@ policies:
       section: Removing your data and disconnecting
       from: To delete the data your instance has
       to: removes its data from your device
-    answers.object_or_limit:
-      section: Crash reports sent by the app
-      from: you can turn it off at any
-      to: Crash reporting setting

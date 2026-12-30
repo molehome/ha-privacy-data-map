@@ -60,6 +60,9 @@ retention:
 - data: Invoices
   period: 10 years from the end of the financial year
   source: https://legals.netatmo.com/
+- data: Survey and contest data
+  period: 2 years
+  source: https://legals.netatmo.com/
 answers:
   purposes:
     statement: Run your account, products and orders, give support, research and improve products, send and measure marketing,

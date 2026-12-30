@@ -21,6 +21,10 @@ policies:
       section: How we use your information
       from: Communicate with you, either directly or through
       to: marketing and promotional purposes
+    answers.sold:
+      section: CCPA Privacy Rights (Do Not Sell My Personal Information)
+      from: Request that a business that sells a
+      to: not sell the consumer
     answers.access:
       section: GDPR Data Protection Rights
       from: You have the right to request copies

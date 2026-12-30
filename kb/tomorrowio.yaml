@@ -2,7 +2,7 @@
 domain: tomorrowio
 name: Tomorrow.io
 vendor: Tomorrow.io
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -12,35 +12,95 @@ policies:
   version: Last updated 30 March 2021
 scope:
 - global
+categories:
+- location
 controllers:
 - name: The Tomorrow Companies Inc.
   country: US
   role: controller
   source: https://www.tomorrow.io/legal/app-privacy-policy/
-categories:
-- location
 stated_data:
   statement: Device information that may include geolocation, IP address and unique identifiers.
   source: https://www.tomorrow.io/legal/app-privacy-policy/
 recipients:
-  statement: 'Subsidiaries and affiliates; service providers including Google Cloud, Amazon Web Services, HubSpot and
-    Drift; auditors and advisers; authorities where needed; and a buyer of or investor in the company.'
+  statement: Subsidiaries and affiliates; service providers including Google Cloud, Amazon Web Services, HubSpot and Drift;
+    auditors and advisers; authorities where needed; and a buyer of or investor in the company.
   source: https://www.tomorrow.io/legal/app-privacy-policy/
 regions:
   statement: Not stated in the policy.
   source: https://www.tomorrow.io/legal/app-privacy-policy/
 transfers:
-  statement: Personal information may be transferred outside the EU, to Israel and the USA, for storage and service
-    management.
+  statement: Personal information may be transferred outside the EU, to Israel and the USA, for storage and service management.
   source: https://www.tomorrow.io/legal/app-privacy-policy/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: Not known. The page couldn't be opened on 30 December 2026.
   source: https://www.tomorrow.io/legal/app-privacy-policy/
-user_controls:
-- statement: Tomorrow.io says it does not rent, sell or share personal information except as the policy describes.
-  source: https://www.tomorrow.io/legal/app-privacy-policy/
+answers:
+  purposes:
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  sold:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  advertising:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  ai_training:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  ai_processing:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  ai_companies:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  ai_opt_out:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  automated_decisions:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  access:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  correction:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  deletion:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  object_or_limit:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  withdraw_consent:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  complain:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
+  requests:
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.tomorrow.io/legal/app-privacy-policy/
 notes:
 - The integration sends your configured location to Tomorrow.io's weather API using your API key; this is the company's
   consumer app policy, the closest published one.
+- At the check on 24 December 2026, the policy said Tomorrow.io does not rent, sell or share personal information except
+  as the policy describes.
 gaps:
 - Tomorrow.io publishes no separate privacy policy for its weather API.
+- The policy couldn't be opened on 30 December 2026, because its site doesn't allow automated readers. The facts shown are
+  from the check on 24 December 2026.

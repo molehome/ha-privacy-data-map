@@ -79,8 +79,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.airthings.com/legal/privacy-notice
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: With your consent, you're put into groups based on how you use the app and website, to choose adverts, emails
+      and content. No other automated decisions are described.
     source: https://www.airthings.com/legal/privacy-notice
   access:
     answer: 'yes'

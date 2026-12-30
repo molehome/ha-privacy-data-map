@@ -3,43 +3,110 @@ domain: environment_canada
 name: Environment Canada
 vendor: Environment and Climate Change Canada
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Canada.ca Privacy notice (linked from weather.gc.ca)
   url: https://www.canada.ca/en/transparency/privacy.html
-  version: Not dated
+  version: Page details dated 5 September 2025
 scope:
 - global
-controllers:
-- name: Government of Canada (Canada.ca is administered by Employment and Social Development Canada)
-  country: CA
-  role: controller
-  source: https://www.canada.ca/en/transparency/privacy.html
 categories: []
+controllers:
+- name: Employment and Social Development Canada (ESDC)
+  country: CA
+  role: responsible for Canada.ca
+  source: https://www.canada.ca/en/transparency/privacy.html
 stated_data:
-  statement: IP addresses are collected incidentally as part of any internet communication and used to work out
-    visitors' city, province or country, but are never stored in a form that identifies an individual.
+  statement: IP address, browser, operating system, device, visit times, pages, clicks, search terms and how you arrived.
+    Your email address if you write in. Analytics never store IP addresses in a form that identifies you; security monitoring
+    logs them too.
   source: https://www.canada.ca/en/transparency/privacy.html
 recipients:
-  statement: 'Adobe, for web analytics; and law enforcement if criminal activity is suspected.'
+  statement: Adobe (analytics and testing) and Coveo (search analytics); other government institutions that need to answer
+    your question; and law enforcement if criminal activity is suspected.
   source: https://www.canada.ca/en/transparency/privacy.html
 regions:
-  statement: 'Web analytics information collected by Adobe is stored in the United States; nothing is said about
-    other data.'
+  statement: Web analytics information collected by Adobe is stored in the United States. Nothing is said about where other
+    data is kept.
   source: https://www.canada.ca/en/transparency/privacy.html
 transfers:
-  statement: 'Web analytics information held in the United States could be shared if American law requires it.'
-  source: https://www.canada.ca/en/transparency/privacy.html
-training:
-  statement: Not stated in the policy.
+  statement: No protection is named. It says analytics information held in the United States could be shared if American
+    law requires it.
   source: https://www.canada.ca/en/transparency/privacy.html
 retention:
 - data: Web analytics information
   period: Up to 37 months
   source: https://www.canada.ca/en/transparency/privacy.html
+- data: Emails and security logs
+  period: No period given; the notice refers to separate descriptions of its records
+  source: https://www.canada.ca/en/transparency/privacy.html
+answers:
+  purposes:
+    statement: Improve government websites, test pages and show content it thinks is relevant to you, answer questions,
+      spot attempts to damage the site, and for security statistics, audit, research, planning and reporting.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  access:
+    answer: 'yes'
+    statement: It says you have a right of access to your personal information, and that you will be told how to use it
+      when information is needed from you.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  deletion:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  complain:
+    answer: 'yes'
+    statement: To the Office of the Privacy Commissioner of Canada, about how your personal information is handled.
+    source: https://www.canada.ca/en/transparency/privacy.html
+  requests:
+    statement: The notice doesn't set out steps. Questions and concerns go to ESDC's Access to Information and Privacy Coordinator,
+      through a link on the page.
+    source: https://www.canada.ca/en/transparency/privacy.html
 notes:
 - The integration fetches public weather data for your location from Environment Canada's servers.
 gaps:
 - The notice covers Canada.ca websites; it doesn't describe the weather data servers the integration calls.
+- Read through a web reader on 30 December 2026, not from a saved copy. The reader used a copy of the page from 25 November
+  2026.

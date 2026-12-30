@@ -45,6 +45,10 @@ policies:
       section: 5.6.1. Additional advertising tools
       from: To keep ads relevant, ads can be
       to: basis of the channels they follow
+    answers.ai_companies:
+      section: 8.4. Translation
+      from: Telegram may rely on Google LLC
+      to: obtain their translated versions
     answers.access:
       section: 9.1. Your Rights
       from: request a copy of all your personal data

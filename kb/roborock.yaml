@@ -20,6 +20,10 @@ categories:
 - audio
 - occupancy
 controllers:
+- name: Roborock Inc. and affiliated companies
+  country: Not stated
+  role: the website policy says it covers how they treat data; role not stated
+  source: https://global.roborock.com/pages/privacy-policy
 - name: Beijing Roborock Technology Co., Ltd.
   country: CN
   role: named as the "Personal Information Handler" for its websites

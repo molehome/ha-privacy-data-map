@@ -2,6 +2,10 @@ domain: roborock
 policies:
   main:
     controllers.0:
+      section: Privacy Policy
+      from: provides details on how Roborock Inc.
+      to: and its affiliated companies
+    controllers.1:
       section: CONTACT US
       from: Beijing Roborock Technology Co., Ltd
     stated_data:

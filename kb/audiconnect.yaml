@@ -3,41 +3,139 @@ domain: audiconnect
 name: Audi Connect
 vendor: Audi
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: myAudi Privacy Notice (AUDI AG)
   url: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
-  version: Not dated
+  version: Version 01/2026
 scope:
 - EU
 - GB
+categories:
+- location
 controllers:
 - name: AUDI AG, Ingolstadt
   country: DE
   role: controller
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
-categories:
-- location
 stated_data:
-  statement: Your myAudi account and, once you link your vehicle to it, vehicle data such as vehicle usage, equipment
-    and location data.
+  statement: Name, contact details, birth date and place; identity document and biometric data to verify the main user;
+    IP address, device and app IDs; VIN, equipment, speed, mileage, fuel, doors and warnings; vehicle location and its history;
+    contracts; photos and video; support calls if you agree.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 recipients:
-  statement: 'Service providers such as the Volkswagen Group''s CARIAD, listed in an annex; other companies where
-    needed for the contract, with your consent or for a legitimate interest; and authorities where the law
-    requires.'
+  statement: Suppliers listed in an annex, such as CARIAD, Volkswagen AG, Salesforce, Adobe, TomTom and HERE; other companies
+    including importers, dealers, Google, Apple, Amazon and Meta, where needed, agreed or required; publishers of adverts
+    (pseudonymised); authorities and courts.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 regions:
-  statement: 'An annex lists the country of processing for each service provider.'
+  statement: An annex lists suppliers in Germany, the Netherlands, Ireland, Bulgaria, Croatia, Romania, Austria, Poland,
+    Portugal, Spain, Luxembourg, Switzerland, Great Britain, the United States, Canada and India.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 transfers:
-  statement: Data may be shared with processors in third countries, under the conditions the notice describes.
+  statement: Adequacy decisions, Standard Contractual Clauses or Binding Corporate Rules, with extra technical and organisational
+    measures where needed.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
-training:
-  statement: 'Uses AI to assess your interests for personalised advertising and, with your consent, to evaluate
-    customer service calls. It doesn''t say whether your data trains AI models.'
+retention:
+- data: Account and most services
+  period: Until you delete the data or your Audi ID, unless a service has its own period
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- data: Remote lock and unlock actions
+  period: Up to 5 years
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- data: Online logbook
+  period: Up to 10 years, or until you delete it
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- data: Audi Assistant
+  period: Up to 28 days to provide it, and up to 4 years for analysis and improvement
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- data: Customer support
+  period: Up to 5 years
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- data: Advertising profile
+  period: 5 years after you withdraw consent
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- data: Website log files
+  period: 7 days
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+answers:
+  purposes:
+    statement: Provide digital and connected car services, handle orders and warranties, support customers, analyse use,
+      improve products, keep IT secure, advertise and follow the law.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  advertising:
+    answer: 'yes'
+    statement: With your consent, it builds a customer profile for personalised adverts. Withdraw it in your myAudi account
+      settings. You can also object to direct marketing at any time.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  ai_training:
+    answer: some
+    statement: With your explicit consent, full transcripts of support calls are used to improve its AI voice bot. It doesn't
+      say that other data trains AI.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  ai_processing:
+    answer: some
+    statement: AI assesses your interests for personalised adverts if you consent, transcribes and sums up support calls,
+      evaluates calls if you agree, and answers in the Audi Assistant.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  ai_companies:
+    answer: some
+    statement: The Audi Assistant works with a built-in ChatGPT database, using your messages, VIN and vehicle status. The
+      notice doesn't name the company that runs it.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  ai_opt_out:
+    answer: some
+    statement: AI for adverts, full call transcripts and AI evaluation of calls need your consent, which you can withdraw.
+      No opt-out is given for the AI that handles support calls or for the Audi Assistant.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't make automated decisions about individuals, profiling included. It does build customer
+      profiles for adverts if you consent.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  access:
+    answer: 'yes'
+    statement: Ask to see your data. A portable copy covers data used by consent or contract.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  correction:
+    answer: 'yes'
+    statement: Have wrong data corrected.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  deletion:
+    answer: 'yes'
+    statement: On request, within limits.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to uses based on a legitimate interest, and to direct marketing without limits; and ask to
+      limit use.'
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, for future use.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  complain:
+    answer: 'yes'
+    statement: Bavaria's data protection authority (BayLDA), or an EU authority where you live or work. It doesn't mention
+      the UK's regulator.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+  requests:
+    statement: Use the portal at data-subject-rights.audi.com or write to AUDI AG in Ingolstadt. The data protection officer
+      is at datenschutz@audi.de.
+    source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+user_controls:
+- statement: Set privacy settings in the vehicle and turn single services on or off. Theft tracking stays on.
+  source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
+- statement: See and remove access given to connected apps on your account page.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 notes:
 - The notice sets different retention periods for different myAudi functions.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- 'Retention lines are a selection: the notice gives a period for each service, and none for some.'

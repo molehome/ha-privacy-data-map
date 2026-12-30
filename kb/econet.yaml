@@ -46,6 +46,9 @@ retention:
   period: May be used for any legitimate business purpose, including sharing with utility companies, with no further notice.
     No period given
   source: https://www.rheem.com/legal/
+- data: Requests about your rights
+  period: May be kept for at least 2 years, depending on where you live
+  source: https://www.rheem.com/legal/
 answers:
   purposes:
     statement: Run your app account and connected products, send fault alerts and status updates, set your home location
@@ -111,8 +114,8 @@ answers:
     source: https://www.rheem.com/legal/
   complain:
     answer: some
-    statement: Depending on where you live, you may be able to contact your Attorney General if you're unhappy with the
-      result of an appeal.
+    statement: 'Depending on where you live: to the data protection authority in your country, or to your Attorney General
+      if you''re unhappy with the result of an appeal.'
     source: https://www.rheem.com/legal/
   requests:
     statement: Use the web form, email compliancemanager@rheem.com, call (770) 351-3000 or write to the Chief Privacy Officer

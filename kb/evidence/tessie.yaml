@@ -36,10 +36,6 @@ policies:
       section: Privacy
       from: will never sell, rent, or share personal information
       to: legally forced to share it
-    answers.advertising:
-      section: 2.2 Tessie’s own purposes
-      from: Tessie does not sell Personal Data
-      to: vehicle data for advertising
     answers.access:
       section: Privacy
       from: You own all of your data
@@ -52,10 +48,6 @@ policies:
       section: Privacy
       from: Upon your request to delete your account
       to: comply with legal requirements
-    answers.object_or_limit:
-      section: 2.6 Assistance
-      from: in responding to data subject requests
-      to: portability, objection
     answers.withdraw_consent:
       section: Privacy
       from: You agree to allow us to obtain

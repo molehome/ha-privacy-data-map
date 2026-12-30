@@ -43,6 +43,9 @@ retention:
 - data: Recorded calls to the trading desk
   period: 9 months, or longer for a dispute or investigation
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+- data: Unsuccessful job applications
+  period: Up to 12 months
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
 answers:
   purposes:
     statement: 'Provide the website, answer questions, and see how the site is used. For traders and business contacts: provide

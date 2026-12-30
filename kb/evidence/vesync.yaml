@@ -45,6 +45,10 @@ policies:
       section: 2. Artificial Intelligence (AI)
       from: We may use artificial intelligence
       to: automated processing of personal data
+    answers.automated_decisions:
+      section: 4. Personal Data Sharing and Disclosures
+      from: match you to their users
+      to: apps and websites
     answers.access:
       section: 9. Your Rights and Choices
       from: You can export the information you provided

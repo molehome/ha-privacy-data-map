@@ -2,8 +2,8 @@
 domain: hive
 name: Hive
 vendor: Hive (Centrica)
-status: draft
-last_checked: '2026-12-24'
+status: incomplete
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,36 +12,99 @@ policies:
   version: Not dated on the page; linked PDF is named Dec26 v2.7
 scope:
 - GB
-controllers:
-- name: Centrica Hive Limited
-  country: GB
-  role: controller
-  source: https://hivehome.com/privacy
 categories:
 - occupancy
 - energy
 - images
 - audio
 - location
+controllers:
+- name: Centrica Hive Limited
+  country: GB
+  role: controller
+  source: https://hivehome.com/privacy
 stated_data:
-  statement: Room temperatures, settings and heating schedules; lighting use; door/window contact and motion events;
-    water flow; smart-plug energy use; EV charger data; video and audio from monitoring devices; precise location
-    only when the user chooses to share it.
+  statement: Contact, account, payment and delivery details; device and smart meter data; room temperatures, settings and
+    schedules; motion; video and audio; EV charger data; how you use the app; home profile; exact location if you share
+    it; lifestyle and demographic insight.
   source: https://hivehome.com/privacy
 recipients:
-  statement: Other Centrica group companies, including for product development and marketing; other companies by
-    category (e.g. installers, debt collection agencies) without saying what data each receives. No vendors are
-    named.
+  statement: Other Centrica group companies, such as British Gas. The page names no other recipients; the linked PDF hasn't
+    been read.
   source: https://hivehome.com/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
   source: https://hivehome.com/privacy
 transfers:
-  statement: Not stated in the policy.
+  statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
   source: https://hivehome.com/privacy
 retention:
 - data: All
-  period: Not stated in the policy.
+  period: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
   source: https://hivehome.com/privacy
+answers:
+  purposes:
+    statement: 'The page lists reasons only for sharing within Centrica: understand how its companies'' products are used,
+      improve and develop products, do market research and market to you. Other purposes haven''t been checked.'
+    source: https://hivehome.com/privacy
+  sold:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  advertising:
+    answer: 'yes'
+    statement: Shared among Centrica companies to market products and services. This page gives no way to opt out; the linked
+      PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  ai_training:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  ai_processing:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  ai_companies:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  ai_opt_out:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  automated_decisions:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  access:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  correction:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  deletion:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  object_or_limit:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  withdraw_consent:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  complain:
+    answer: not_checked
+    statement: Not on this page, which links to a PDF of the policy. The PDF hasn't been read.
+    source: https://hivehome.com/privacy
+  requests:
+    statement: The page gives the data protection officer's address, privacy@centrica.com, but doesn't explain requests.
+      The linked PDF hasn't been read.
+    source: https://hivehome.com/privacy
 gaps:
-- Regions, transfers and retention are not stated on the web page; the linked PDF was not reviewed.
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The page covers only part of the policy and links to a PDF, version 2.7 (December 2026), on another company's file server,
+  which has not been read. Rights, AI, selling, storage, transfers and retention are not on the page.

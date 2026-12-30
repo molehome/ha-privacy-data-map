@@ -50,12 +50,14 @@ answers:
       your prompts, detect misuse, keep the service safe and make legal disclosures.'
     source: https://ai.google.dev/gemini-api/terms
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   advertising:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   ai_training:
     answer: some
@@ -68,8 +70,9 @@ answers:
     statement: 'That is what the service does: Google''s AI models process your prompts and files and generate the responses.'
     source: https://ai.google.dev/gemini-api/terms
   ai_companies:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   ai_opt_out:
     answer: some
@@ -77,35 +80,42 @@ answers:
       active billing keeps prompts and responses from being used to improve products.
     source: https://ai.google.dev/gemini-api/terms
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   access:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   correction:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   deletion:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   object_or_limit:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   withdraw_consent:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   complain:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
+      entry.
     source: https://ai.google.dev/gemini-api/terms
   requests:
-    statement: Not stated in the policy.
+    statement: These terms don't say how. They refer to Google's Privacy Policy, which hasn't been read for this entry.
     source: https://ai.google.dev/gemini-api/terms
 notes:
 - 'Sent by the integration: your prompts, and with device control turned on, information about the entities you expose to

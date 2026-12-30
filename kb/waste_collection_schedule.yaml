@@ -2,7 +2,7 @@
 domain: waste_collection_schedule
 name: Waste Collection Schedule (custom integration)
 vendor: Your local council (varies by source)
-status: draft
+status: incomplete
 last_checked: '2026-12-20'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -12,16 +12,91 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories:
 - location
+controllers:
+- name: Your local council
+  country: Not stated
+  role: runs the site your source reads
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
 stated_data:
-  statement: 'Sent by the integration: each source queries the council''s own site. Example: the Elmbridge source
-    sends your property''s UPRN to elmbridge-self.achieveservice.com.'
+  statement: 'Sent by the integration: each source queries the council''s own site. Example: the Elmbridge source sends
+    your property''s UPRN to elmbridge-self.achieveservice.com.'
   source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
+recipients:
+  statement: Your council.
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
 regions:
   statement: Depends on the council and its web platform.
   source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
-retention: []
+transfers:
+  statement: Not known. The project's documentation couldn't be read on 30 December 2026.
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
+retention:
+- data: Personal data
+  period: Not known. The project's documentation couldn't be read on 30 December 2026.
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
+answers:
+  purposes:
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  sold:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  advertising:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  ai_training:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  ai_processing:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  ai_companies:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  ai_opt_out:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  automated_decisions:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  access:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  correction:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  deletion:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  object_or_limit:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  withdraw_consent:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  complain:
+    answer: not_checked
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
+  requests:
+    statement: The project's documentation couldn't be read on 30 December 2026.
+    source: https://github.com/mampfes/hacs_waste_collection_schedule
 notes:
 - A UPRN identifies your exact address. The council is the recipient; check its privacy notice.
+gaps:
+- The project's documentation and the Elmbridge source code couldn't be read on 30 December 2026. The facts shown are from
+  the check on 20 December 2026. Your council's own privacy policy isn't covered.

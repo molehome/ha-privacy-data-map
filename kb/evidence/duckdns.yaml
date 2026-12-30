@@ -1,0 +1,45 @@
+domain: duckdns
+policies:
+  main:
+    controllers.0:
+      section: 5. Data Controller, Breaches
+      from: data controller is Duckbill Holdings
+    stated_data:
+      section: 1. Information that we collect and why we collect it
+      from: Signing In. When you visit our website, you
+    recipients:
+      section: 2. Sharing of Personal Data
+      from: our affiliates and other third parties
+    regions:
+      section: 4. Our Server & DuckDNS Services
+      from: This Website is hosted on AWS cloud services
+    transfers:
+      section: 3. Safeguarding Personal Information
+      from: subject to the laws of that jurisdiction
+    retention.0:
+      section: 4. Our Server & DuckDNS Services
+      from: Logs are deleted after 90 days
+    retention.1:
+      section: 7. Data Retention
+      from: We store the data we collect
+    answers.purposes:
+      section: 1. Information that we collect and why we collect it
+      from: to provide the DDNS Service
+    answers.access:
+      section: 6. Your Rights and Opting Out
+      from: request the correction/update, copy, or deletion
+    answers.correction:
+      section: 6. Your Rights and Opting Out
+      from: request the correction/update, copy, or deletion
+    answers.deletion:
+      section: 6. Your Rights and Opting Out
+      from: request the correction/update, copy, or deletion
+    answers.object_or_limit:
+      section: 6. Your Rights and Opting Out
+      from: opt out of data collection and transfers
+    answers.withdraw_consent:
+      section: 6. Your Rights and Opting Out
+      from: opt out of a consent that you may
+    answers.requests:
+      section: 8. Privacy Related Requests & Communications
+      from: You may contact us regarding any privacy-related requests

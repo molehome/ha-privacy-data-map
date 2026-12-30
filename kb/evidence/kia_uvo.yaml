@@ -1,0 +1,60 @@
+domain: kia_uvo
+policies:
+  main:
+    controllers.0:
+      section: 2. Controller
+      from: Unless expressly stated otherwise, Kia Connect GmbH
+    controllers.1:
+      section: '2.3'
+      from: Please note that we act as joint controllers
+    controllers.2:
+      section: '2.4'
+      from: Please note that we act as joint controllers
+    stated_data:
+      section: 5.3.2
+      from: location data (GPS data) of user and vehicle
+    recipients:
+      section: 14. Recipients and Categories of Recipients
+      from: We disclose your personal data for the
+    regions:
+      section: 14. Recipients and Categories of Recipients
+      from: The service providers for our customer data management
+    transfers:
+      section: 21. Local Law Amendments, United Kingdom
+      from: Where we transfer personal data to a recipient
+    retention.0:
+      section: '16.1'
+      from: Your personal data is stored by us and/or
+    retention.1:
+      section: 5.12. Firebase Crashlytics
+      from: Any information collected by and stored
+    retention.2:
+      section: 7. Cyber Security Standards
+      from: When you activate the Services in the Head
+    answers.purposes:
+      section: 4. Purposes, Legal Bases and Categories of Personal Data
+      from: We mainly process your personal data for the
+    answers.advertising:
+      section: '12.3'
+      from: 'Marketing: We may contact you via the Head'
+    answers.access:
+      section: 13. Your Rights
+      from: You may have the right to obtain from
+    answers.correction:
+      section: 13. Your Rights
+      from: The right to have your personal data rectified
+    answers.deletion:
+      section: 13. Your Rights
+      from: Under certain circumstances, you may have the right
+    answers.object_or_limit:
+      section: '13.6'
+      from: UNDER CERTAIN CIRCUMSTANCES AND WHERE THE
+    answers.withdraw_consent:
+      section: 13. Your Rights
+      from: Where we process your personal data on
+    answers.complain:
+      section: 13. Your Rights
+      from: You also have the right to lodge
+    answers.requests:
+      section: '2.2'
+      from: If you have any questions about this Privacy

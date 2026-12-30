@@ -62,7 +62,7 @@ retention:
 - data: Smart Charging consent, VIN and sign-in
   period: Up to 5 years while the account is in use; deleted with the account
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
-- data: Service bookings
+- data: Service bookings, and data on appointment requests used to improve the process
   period: 5 years
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 answers:

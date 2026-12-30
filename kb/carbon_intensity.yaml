@@ -3,7 +3,7 @@ domain: carbon_intensity
 name: Carbon Intensity (custom integration)
 vendor: NESO (Carbon Intensity API)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,24 +12,108 @@ policies:
   version: Not dated
 - title: NESO privacy notice
   url: https://www.neso.energy/privacy-notice
-  version: Not dated
+  version: Last updated July 2026
 scope:
 - global
+categories: []
 controllers:
 - name: National Energy System Operator Limited
   country: GB
   role: owns the API
   source: https://github.com/carbon-intensity/terms
-categories: []
 stated_data:
-  statement: 'Sent by the integration: requests for your GB region''s forecast by region number, not your postcode.'
-  source: https://github.com/BottlecapDave/HomeAssistant-CarbonIntensity/blob/develop/custom_components/carbon_intensity/api_client/__init__.py
-regions:
-  statement: 'NESO''s general privacy notice says personal data may be transferred to and stored in countries outside
-    the UK.'
+  statement: NESO's general notice lists names, contact details, meter point and vehicle registration numbers, CCTV, voice
+    recordings and job applications, plus website and data portal accounts. It doesn't mention the Carbon Intensity API
+    or IP addresses.
   source: https://www.neso.energy/privacy-notice
-retention: []
+recipients:
+  statement: Contractors and consultants; suppliers; National Grid plc, for its Warwick site; the energy department (DESNZ),
+    Ofgem and other public bodies; police and regulators; and a buyer of part of the business.
+  source: https://www.neso.energy/privacy-notice
+regions:
+  statement: Personal data may be stored outside the UK. No countries are named.
+  source: https://www.neso.energy/privacy-notice
+transfers:
+  statement: Only to countries the UK treats as adequate, or with safeguards such as the International Data Transfer Agreement
+    or the UK Addendum to the EU's standard contractual clauses.
+  source: https://www.neso.energy/privacy-notice
+retention:
+- data: Website and data portal accounts
+  period: Deleted after one year without use, or within seven days if never verified
+  source: https://www.neso.energy/privacy-notice
+- data: Enquiries and complaints
+  period: 6 years
+  source: https://www.neso.energy/privacy-notice
+- data: Everything else
+  period: Depends on the purpose. The notice lists other periods for land, site and safety records
+  source: https://www.neso.energy/privacy-notice
+answers:
+  purposes:
+    statement: Manage contracts, consultations, enquiries, information requests, recruitment, events and site visits, website
+      and data portal accounts, cookies and reviews. The API isn't mentioned.
+    source: https://www.neso.energy/privacy-notice
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.neso.energy/privacy-notice
+  advertising:
+    answer: some
+    statement: Photos, video and audio from sites and events may be used in publicity, with a way to opt out. It sends project
+      updates you can stop, and you can object to direct marketing.
+    source: https://www.neso.energy/privacy-notice
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.neso.energy/privacy-notice
+  ai_processing:
+    answer: some
+    statement: It may use limited automation and AI tools to support its staff. It doesn't say which data they use.
+    source: https://www.neso.energy/privacy-notice
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.neso.energy/privacy-notice
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.neso.energy/privacy-notice
+  automated_decisions:
+    answer: 'no'
+    statement: It says its AI and automation tools support people's decisions and don't make decisions about you.
+    source: https://www.neso.energy/privacy-notice
+  access:
+    answer: 'yes'
+    statement: Ask to see your data. A portable copy covers automated data used by consent or contract.
+    source: https://www.neso.energy/privacy-notice
+  correction:
+    answer: 'yes'
+    statement: Ask for it to be corrected.
+    source: https://www.neso.energy/privacy-notice
+  deletion:
+    answer: 'yes'
+    statement: Ask for it to be erased.
+    source: https://www.neso.energy/privacy-notice
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. Objecting to direct marketing always counts.
+    source: https://www.neso.energy/privacy-notice
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent.
+    source: https://www.neso.energy/privacy-notice
+  complain:
+    answer: 'yes'
+    statement: To NESO's data protection officer first, then the Information Commissioner's Office (ICO).
+    source: https://www.neso.energy/privacy-notice
+  requests:
+    statement: Contact the data protection officer by email or by post in Warwick. It may check who you are, and answers
+      within one month. The first request is free.
+    source: https://www.neso.energy/privacy-notice
 notes:
 - 'Public, unauthenticated API: the only personal data is your IP address on each request.'
+- When its code was read on 24 December 2026, the integration asked for a GB region's forecast by region number and didn't
+  send your postcode.
 gaps:
-- The API terms do not mention logging or personal data.
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The API terms and NESO's privacy notice don't say whether API requests or IP addresses are logged.
+- The integration's code couldn't be opened again on 30 December 2026.

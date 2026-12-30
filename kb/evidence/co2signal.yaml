@@ -1,0 +1,57 @@
+domain: co2signal
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: This Privacy Policy describes how Electricity Maps ApS
+    stated_data:
+      section: 1.2 Data Collected Through Direct Interaction
+      from: Company or organization information
+    recipients:
+      section: 2. How We Share Your Information
+      from: We share your information with
+    transfers:
+      section: 3. International Transfers
+      from: We may transfer your Data outside of the
+    retention.0:
+      section: 1.1 Data Collected When Browsing Our Website
+      from: Connection logs are retained between 90 days and
+    retention.1:
+      section: 1.2 Data Collected Through Direct Interaction
+      from: 'Account data: Up to 90 days after account'
+    retention.2:
+      section: 1.2 Data Collected Through Direct Interaction
+      from: 'General contact requests: Up to 2 years after'
+    retention.3:
+      section: 1.2 Data Collected Through Direct Interaction
+      from: 'Job applications: 1 year following application processing'
+    retention.4:
+      section: 1.3 Client And Prospect Data
+      from: Three (3) years after the end of the
+    answers.purposes:
+      section: 1.1 Data Collected When Browsing Our Website
+      from: Handle your requests on our Website
+    answers.advertising:
+      section: 1.2 Data Collected Through Direct Interaction
+      from: Send newsletters and marketing communications
+    answers.access:
+      section: 5. Your Rights
+      from: Access your personal data
+    answers.correction:
+      section: 5. Your Rights
+      from: Correct inaccurate data
+    answers.deletion:
+      section: 5. Your Rights
+      from: Request erasure of your data
+    answers.object_or_limit:
+      section: 5. Your Rights
+      from: Object to processing
+    answers.withdraw_consent:
+      section: 5. Your Rights
+      from: Withdraw consent
+    answers.complain:
+      section: 5. Your Rights
+      from: You have the right to submit complaints to
+    answers.requests:
+      section: 8. Contact
+      from: For questions, please contact

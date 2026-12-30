@@ -3,7 +3,7 @@ domain: feedparser
 name: Feedparser (custom integration)
 vendor: The feed publishers you choose
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,14 +12,92 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: The publishers of the feeds you choose
+  country: Not stated
+  role: run the sites the feeds come from
+  source: https://github.com/custom-components/feedparser
 stated_data:
-  statement: 'Sent by the integration: an ordinary download of each feed URL you configure.'
+  statement: 'Sent by the integration: a download of each feed address you configure. The project''s page doesn''t mention
+    an account, a key or any other data.'
+  source: https://github.com/custom-components/feedparser
+recipients:
+  statement: Each feed's publisher, or whoever hosts the feed.
   source: https://github.com/custom-components/feedparser
 regions:
   statement: Depends on each feed's publisher.
   source: https://github.com/custom-components/feedparser
-retention: []
+transfers:
+  statement: Depends on each feed's publisher.
+  source: https://github.com/custom-components/feedparser
+retention:
+- data: Records of your downloads
+  period: Depends on each feed's publisher
+  source: https://github.com/custom-components/feedparser
+answers:
+  purposes:
+    statement: Read the feeds you choose and show their entries in Home Assistant. Anything else depends on each feed's
+      publisher.
+    source: https://github.com/custom-components/feedparser
+  sold:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  advertising:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  ai_training:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  ai_processing:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  ai_companies:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  ai_opt_out:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  automated_decisions:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  access:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  correction:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  deletion:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  object_or_limit:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  withdraw_consent:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  complain:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on each feed''s publisher.'
+    source: https://github.com/custom-components/feedparser
+  requests:
+    statement: Ask the feed's publisher.
+    source: https://github.com/custom-components/feedparser
 notes:
-- Each publisher sees your IP address and polling pattern, nothing more.
+- Each publisher can see your IP address and how often you download the feed.
+gaps:
+- The integration reads any feed you choose, so there is no one privacy policy to read. Check each publisher's.
+- Read through a web reader on 30 December 2026, not from a saved copy. The reader used a copy of the page from 10 November
+  2026.

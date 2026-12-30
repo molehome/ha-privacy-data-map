@@ -108,6 +108,7 @@ answers:
     statement: Use the form in the Privacy Portal or email privacy@ookla.com. You may have to prove your identity.
     source: https://www.speedtest.net/about/privacy
 notes:
+- The page footer calls Ookla an Accenture company.
 - The policy covers Ookla's websites and apps as well as speed tests. Its section on location data partners such as Outlogic
   applies only to another app, SpeedCheck.
 - People in the EU, UK and Switzerland can take unresolved complaints under the Data Privacy Framework to TrustArc, free of

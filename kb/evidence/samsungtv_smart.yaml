@@ -86,6 +86,10 @@ policies:
       section: ZUSAMMENFASSUNG DER DATENSCHUTZERKLÄRUNG VON SAMSUNG
       from: Verantwortlicher für die Erhebung und Verarbeitung
       to: diesen Fällen die SEG
+    controllers.2:
+      section: KONTAKT
+      from: Einige unserer europäischen Samsung-Tochtergesellschaften verarbeiten
+      to: auf verschiedene Marketingaktivitäten
     stated_data:
       section: WELCHE DATEN ERFASSEN WIR?
       from: Ihre Geräteinformationen, einschließlich verbundener Geräte
@@ -195,6 +199,10 @@ policies:
       section: 'US SUPPLEMENT: Additional Uses of Your Information'
       from: such as to develop and train
       to: algorithms and models
+    answers.automated_decisions:
+      section: Online Tracking And Personalized Advertising
+      from: to build a profile of users
+      to: browsing and app usage activities
     answers.access:
       section: WHAT ARE YOUR RIGHTS?
       from: You have the right to ask us

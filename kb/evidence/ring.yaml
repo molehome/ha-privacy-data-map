@@ -41,6 +41,10 @@ policies:
       section: Online Tracking and Interest-Based Advertising
       from: information about your online activities may
       to: participate in advertising networks
+    answers.automated_decisions:
+      section: Online Tracking and Interest-Based Advertising
+      from: The networks use this information to show
+      to: online browsing activities
     answers.access:
       section: Your Choices
       from: have the right to access certain
@@ -106,6 +110,10 @@ policies:
       section: Online Tracking and Interest-Based Advertising
       from: information about your online activities may
       to: participate in advertising networks
+    answers.automated_decisions:
+      section: Online Tracking and Interest-Based Advertising
+      from: to show ads that may be tailored
+      to: and to build a profile of
     answers.access:
       section: Your Choices
       from: have the right to access certain
@@ -163,6 +171,10 @@ policies:
       section: Online Tracking and Interest-Based Advertising
       from: information about your online activities may
       to: participate in advertising networks
+    answers.automated_decisions:
+      section: Online Tracking and Interest-Based Advertising
+      from: to show ads that may be tailored
+      to: and to build a profile of
     answers.access:
       section: Your Choices
       from: to the extent required by applicable

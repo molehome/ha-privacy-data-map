@@ -73,6 +73,14 @@ def needed(block: dict) -> dict[str, str]:
     return out
 
 
+def unread(block: dict) -> bool:
+    """Whether the policy couldn't be read, so older facts have no passage behind them yet."""
+    answers = [
+        a["answer"] for a in (block.get("answers") or {}).values() if "answer" in a
+    ]
+    return bool(answers) and set(answers) == {"not_checked"}
+
+
 def found(page: str, item: dict) -> bool:
     """Whether the passage is on the page: its first words, then its last words soon after."""
     page = f" {squash(page)} "
@@ -83,6 +91,24 @@ def found(page: str, item: dict) -> bool:
             return True
         at = page.find(f" {start} ", at + 1)
     return False
+
+
+def passage_problems(item: object, source: str, pages: Path | None) -> list[str]:
+    allowed = {"section", "from", "to"}
+    if not isinstance(item, dict) or not {"from"} <= set(item) <= allowed:
+        return ["use section, from and to"]
+    if not str(item["from"] or "").strip():
+        return ["needs the first words of the passage"]
+    out = []
+    if any(len(str(item.get(p) or "").split()) > MAX_WORDS for p in ("from", "to")):
+        out.append(f"at most {MAX_WORDS} words at each end")
+    if pages:
+        text = pages / f"{page_name(source)}.txt"
+        if not text.exists():
+            out.append(f"page not saved: {source}")
+        elif not found(text.read_text(), item):
+            out.append(f"passage not found on {source}")
+    return out
 
 
 def problems(domain: str, pages: Path | None = None) -> list[str]:
@@ -102,32 +128,19 @@ def problems(domain: str, pages: Path | None = None) -> list[str]:
     for name, block in blocks.items():
         want, have = needed(block), data["policies"][name] or {}
         out += [
-            f"{domain}/{name}: {k}: no passage given" for k in want if k not in have
+            f"{domain}/{name}: {k}: no passage given"
+            for k in want
+            if k not in have and not unread(block)
         ]
         out += [
             f"{domain}/{name}: {k}: nothing to point at" for k in have if k not in want
         ]
         for key, item in have.items():
-            if key not in want:
-                continue
-            where = f"{domain}/{name}: {key}"
-            if not isinstance(item, dict) or not {"from"} <= set(item) <= {
-                "section",
-                "from",
-                "to",
-            }:
-                out.append(f"{where}: use section, from and to")
-                continue
-            if any(
-                len(str(item.get(p) or "").split()) > MAX_WORDS for p in ("from", "to")
-            ):
-                out.append(f"{where}: at most {MAX_WORDS} words at each end")
-            if pages:
-                text = pages / f"{page_name(want[key])}.txt"
-                if not text.exists():
-                    out.append(f"{where}: page not saved: {want[key]}")
-                elif not found(text.read_text(), item):
-                    out.append(f"{where}: passage not found on {want[key]}")
+            if key in want:
+                out += [
+                    f"{domain}/{name}: {key}: {p}"
+                    for p in passage_problems(item, want[key], pages)
+                ]
     return out
 
 

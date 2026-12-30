@@ -2,7 +2,7 @@
 domain: smart_meter_texas
 name: Smart Meter Texas
 vendor: Smart Meter Texas (AEP Texas, CenterPoint Energy, Oncor and TNMP)
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
@@ -12,6 +12,8 @@ policies:
   version: Dated 8 September 2023
 scope:
 - US
+categories:
+- energy
 controllers:
 - name: AEP Texas Inc.
   country: US
@@ -29,15 +31,13 @@ controllers:
   country: US
   role: owner or operator of the website
   source: https://www.smartmetertexas.com/
-categories:
-- energy
 stated_data:
   statement: Contact details such as name, address and email from registration; how you use the website, your IP address
     and cookies. The site also holds daily, monthly and 15-minute readings from your smart meter.
   source: https://www.smartmetertexas.com/
 recipients:
-  statement: Contact details go to the utilities' own staff and support affiliates, your representatives, suppliers bound to
-    confidentiality, a merged or acquiring company, and anyone entitled by law; they aren't sold without your consent.
+  statement: Contact details go to the utilities' own staff and support affiliates, your representatives, suppliers bound
+    to confidentiality, a merged or acquiring company, and anyone entitled by law; they aren't sold without your consent.
     Meter data is open to your electricity retailer and to providers you approve.
   source: https://www.smartmetertexas.com/
 regions:
@@ -56,6 +56,65 @@ retention:
 - data: Meter readings
   period: Not stated in the policy.
   source: https://www.smartmetertexas.com/
+answers:
+  purposes:
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  sold:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  advertising:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  ai_training:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  ai_processing:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  ai_companies:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  ai_opt_out:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  automated_decisions:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  access:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  correction:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  deletion:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  object_or_limit:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  withdraw_consent:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  complain:
+    answer: not_checked
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
+  requests:
+    statement: The terms couldn't be read on 30 December 2026.
+    source: https://www.smartmetertexas.com/
 user_controls:
 - statement: Change your contact details by logging in to the website.
   source: https://www.smartmetertexas.com/
@@ -64,7 +123,8 @@ user_controls:
 - statement: Deactivate your account, which ends your agreement with the site.
   source: https://www.smartmetertexas.com/
 notes:
-- The integration reads your current meter reading once an hour
-  (https://www.home-assistant.io/integrations/smart_meter_texas/).
+- The integration reads your current meter reading once an hour (https://www.home-assistant.io/integrations/smart_meter_texas/).
 gaps:
 - The terms have no web address of their own. They open inside the site, and were read from the site's published code.
+- 'The terms couldn''t be read on 30 December 2026: the site''s address shows no text to a web reader. The facts shown are
+  from the check on 24 December 2026.'

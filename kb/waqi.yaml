@@ -93,9 +93,9 @@ answers:
       API requests. Limiting use isn''t mentioned.'
     source: https://aqicn.org/privacy/
   withdraw_consent:
-    answer: some
-    statement: For its mailing lists, at any time by unsubscribing. It doesn't list consent as the basis for API requests
-      or API tokens.
+    answer: 'yes'
+    statement: 'For newsletters, at any time by unsubscribing. Outside its websites, that''s the only use based on consent:
+      API requests and tokens rest on other grounds.'
     source: https://aqicn.org/privacy/
   complain:
     answer: not_stated

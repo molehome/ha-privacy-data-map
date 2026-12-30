@@ -108,9 +108,8 @@ answers:
     statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
     source: https://www.renault.co.uk/renault-connect/connected-services-data.html
   deletion:
-    answer: some
-    statement: Deleting the car from your My Renault account ends the link between the two. This page mentions no wider
-      right; the Group Privacy Policy hasn't been read.
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
     source: https://www.renault.co.uk/renault-connect/connected-services-data.html
   object_or_limit:
     answer: not_checked
@@ -127,6 +126,9 @@ answers:
   requests:
     statement: This page doesn't say how. It refers to Renault's Group Privacy Policy, which hasn't been read.
     source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+user_controls:
+- statement: Delete the car from your My Renault account to end the link kept between the two.
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 notes:
 - This page describes each connected service. Which ones apply depends on the car's model, version and features.
 - For Google built-in, the page refers to Google's own privacy policy.

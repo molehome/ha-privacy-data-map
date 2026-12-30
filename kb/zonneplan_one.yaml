@@ -81,8 +81,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.zonneplan.nl/privacy
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: 'Only for marketing: segment data, used together with Whooz, decides which addresses get its post. It
+      doesn''t say whether the credit check for an energy contract is decided automatically.'
     source: https://www.zonneplan.nl/privacy
   access:
     answer: 'yes'

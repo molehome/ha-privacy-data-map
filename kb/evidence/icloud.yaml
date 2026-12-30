@@ -43,8 +43,8 @@ policies:
       to: what device you are using
     answers.ai_training:
       section: Personal Data Apple Receives from Other Sources
-      from: Your private personal data is not used
-      to: our foundational AI models
+      from: as a source for our foundational AI models
+      to: available on the internet
     answers.ai_opt_out:
       section: Personal Data Apple Receives from Other Sources
       from: To exercise your right as an individual

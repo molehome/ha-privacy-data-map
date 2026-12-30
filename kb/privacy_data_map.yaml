@@ -32,9 +32,9 @@ stated_data:
     your email briefly, and page views with country.'
   source: https://privacydatamap.org/privacy/#sharing
 recipients:
-  statement: Cloudflare, which hosts the site, and Anthropic, whose AI reads reviews that disagree or comment. A domain
-    and integration that ten networks agree on become public, without saying who sent them. So do review counts, requests
-    and policy links.
+  statement: Cloudflare, which hosts the site, and Anthropic, whose AI reads reviews that disagree or comment. A domain and
+    integration that ten networks agree on become public, without saying who sent them. So do review counts, requests and
+    policy links.
   source: https://privacydatamap.org/privacy/#processors
 regions:
   statement: What is kept is in a Cloudflare database restricted to the EU. On the way there, and to deliver pages, Cloudflare
@@ -61,18 +61,19 @@ retention:
   source: https://privacydatamap.org/privacy/#sharing
 - data: Reviews on the site
   period: As long as the entry exists. The email address is discarded once the confirmation is sent; its fingerprint stays
-    while the review counts. Network fingerprints last 30 or 90 days
-  source: https://privacydatamap.org/privacy/
+    while the review counts. Network fingerprints last 30 or 90 days. Unconfirmed reviews are deleted within two days
+  source: https://privacydatamap.org/privacy/#reviews
+- data: Privacy policy links sent on the site
+  period: Up to 90 days, with a keyed network fingerprint kept for 30 days
+  source: https://privacydatamap.org/privacy/#policy-links
 answers:
   purposes:
-    statement: 'Find and fix DNS servers it can''t read, check what homes learn, count addresses homes can''t identify,
-      and add those ten homes agree on to public data. On the site: run reviews and requests, limit abuse and count page
-      loads.'
+    statement: 'Find and fix DNS servers it can''t read, check what homes learn, count addresses homes can''t identify, and
+      add those ten homes agree on to public data. On the site: run reviews and requests, limit abuse and count page loads.'
     source: https://privacydatamap.org/privacy/#sharing
   sold:
-    answer: 'no'
-    statement: It says it never sells what Home Assistant shares. It also says it never passes it on, though names that
-      ten networks agree on are published. For site data it says who receives it, without mentioning selling.
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://privacydatamap.org/privacy/#sharing
   advertising:
     answer: 'no'
@@ -82,44 +83,44 @@ answers:
   ai_training:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/
+    source: https://privacydatamap.org/privacy/#processors
   ai_processing:
     answer: some
-    statement: If you review an entry on the site and disagree or leave a comment, Claude compares your answers, comment
-      and pasted text with the policy and writes notes. AI isn't mentioned for data from Home Assistant.
+    statement: If you review an entry on the site and disagree or leave a comment, Claude compares your answers, comment and
+      pasted text with the policy and writes notes. AI isn't mentioned for data from Home Assistant.
     source: https://privacydatamap.org/privacy/#processors
   ai_companies:
     answer: some
-    statement: Anthropic, for reviews on the site that disagree or have a comment. It isn't given your email address or
-      any fingerprint. Nothing from Home Assistant is said to go there.
+    statement: Anthropic, for reviews on the site that disagree or have a comment. It isn't given your email address or any
+      fingerprint. Nothing from Home Assistant is said to go there.
     source: https://privacydatamap.org/privacy/#processors
   ai_opt_out:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/
+    source: https://privacydatamap.org/privacy/#rights
   automated_decisions:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/
+    source: https://privacydatamap.org/privacy/#reviews
   access:
     answer: some
-    statement: For reviews on the site, you can email to ask what is held. What Home Assistant shared can't be found for
-      you, because nothing kept says which home it came from.
-    source: https://privacydatamap.org/privacy/
+    statement: For reviews on the site, you can email to ask what is held. What Home Assistant shared can't be found for you,
+      because nothing kept says which home it came from.
+    source: https://privacydatamap.org/privacy/#rights
   correction:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/
+    source: https://privacydatamap.org/privacy/#rights
   deletion:
     answer: some
-    statement: For reviews on the site, by email. What Home Assistant already shared can't be found and deleted, though
-      most of it is deleted after set periods.
-    source: https://privacydatamap.org/privacy/
+    statement: For reviews on the site, by email. What Home Assistant already shared can't be found and deleted, though most
+      of it is deleted after set periods.
+    source: https://privacydatamap.org/privacy/#rights
   object_or_limit:
-    answer: some
-    statement: Object only, by email. The policy only explains how for a review on the site, and doesn't mention limiting
-      use. You can stop sharing from Home Assistant by turning it off.
-    source: https://privacydatamap.org/privacy/
+    answer: 'yes'
+    statement: Object only, by email. The policy explains how for a review on the site, and doesn't mention limiting use.
+      Sharing from Home Assistant can be turned off instead.
+    source: https://privacydatamap.org/privacy/#rights
   withdraw_consent:
     answer: 'yes'
     statement: Turn sharing off in Home Assistant at any time and nothing more is sent. What was already sent can't be found
@@ -129,22 +130,24 @@ answers:
     answer: 'yes'
     statement: To the UK's Information Commissioner's Office. No authority elsewhere is mentioned, although the policy says
       it follows EU law too.
-    source: https://privacydatamap.org/privacy/
+    source: https://privacydatamap.org/privacy/#rights
   requests:
     statement: Email privacy@privacydatamap.org. For a review, give the entry and the email address you used, so the fingerprint
       can be worked out again. No time limit for an answer is given.
-    source: https://privacydatamap.org/privacy/
+    source: https://privacydatamap.org/privacy/#rights
 user_controls:
 - statement: Live medal updates are off by default. Turn the setting off and the requests stop.
   source: https://privacydatamap.org/privacy/#live-medals
-- statement: DNS community sharing is off by default. Home Assistant shows what would be sent before you turn it on, and
-    its Sharing tab lists what was sent and has the switch to turn it off.
+- statement: DNS community sharing is off by default. Home Assistant shows what would be sent before you turn it on, and its
+    Sharing tab lists what was sent and has the switch to turn it off.
   source: https://privacydatamap.org/privacy/#sharing
 notes:
-- Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups
-  are read from your own server, on your local network.
+- The policy says it never sells or passes on what Home Assistant shares, though names that ten networks agree on are published.
+  For data from the site it lists who receives it, without mentioning selling.
+- Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups are
+  read from your own server, on your local network.
 - The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels.
-- The shared codes can't be read directly, but the policy says someone who guessed a domain and integration could check
-  the guess against one.
-- If you review on GitHub instead of the site, your username is public there. If that review is withdrawn, a fingerprint
-  of your account number is kept for up to a year.
+- The shared codes can't be read directly, but the policy says someone who guessed a domain and integration could check the
+  guess against one.
+- If you review on GitHub instead of the site, your username is public there. If that review is withdrawn, a fingerprint of
+  your account number is kept for up to a year.

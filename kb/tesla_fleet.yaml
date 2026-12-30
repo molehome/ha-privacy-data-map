@@ -2,7 +2,7 @@
 domain: tesla_fleet
 name: Tesla Fleet
 vendor: Tesla
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -15,34 +15,97 @@ policies:
   version: Not dated
 scope:
 - EU
-controllers: []
 categories:
 - location
 - energy
+controllers:
+- name: 'Not identified: the notice couldn''t be read'
+  country: Not stated
+  role: Not stated
+  source: https://www.tesla.com/en_ie/legal/privacy
 stated_data:
-  statement: Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate
-    driving data with the owner's identity or account. Energy products collect the minimum needed for the in-app
-    experience.
+  statement: Vehicles generate vehicle, diagnostic, infotainment and AI data; by default Tesla does not associate driving
+    data with the owner's identity or account. Energy products collect the minimum needed for the in-app experience.
   source: https://www.tesla.com/en_ie/legal/privacy
 recipients:
-  statement: 'Affiliates and subsidiaries; service providers and payment processors; companies you authorise,
-    including energy companies, installers, repair centres and app developers; and law enforcement and
-    government.'
+  statement: Affiliates and subsidiaries; service providers and payment processors; companies you authorise, including energy
+    companies, installers, repair centres and app developers; and law enforcement and government.
   source: https://www.tesla.com/en_ie/legal/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: 'Not checked: the page couldn''t be read on 30 December 2026.'
   source: https://www.tesla.com/en_ie/legal/privacy
 transfers:
-  statement: 'To the United States and other countries; for data from the EEA, UK and Switzerland, under Standard
-    Contractual Clauses.'
+  statement: To the United States and other countries; for data from the EEA, UK and Switzerland, under Standard Contractual
+    Clauses.
   source: https://www.tesla.com/en_ie/legal/privacy
 retention:
 - data: General
   period: Varies by data type and law; schedules reviewed under data minimisation
   source: https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf
+answers:
+  purposes:
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  sold:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  advertising:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  ai_training:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  ai_processing:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  ai_companies:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  ai_opt_out:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  automated_decisions:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  access:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  correction:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  deletion:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  object_or_limit:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  withdraw_consent:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  complain:
+    answer: not_checked
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
+  requests:
+    statement: The page couldn't be read on 30 December 2026.
+    source: https://www.tesla.com/en_ie/legal/privacy
 notes:
-- 'Fleet API access is account-linked: data the integration fetches (location, charge state) is tied to your account,
-  unlike the anonymous fleet data described in the notice''s default.'
+- 'Fleet API access is account-linked: data the integration fetches (location, charge state) is tied to your account, unlike
+  the anonymous fleet data described in the notice''s default.'
 gaps:
 - Full notice did not render for automated reading; controller, regions and transfers need manual review.
 - 'DPO contact (Amsterdam) seen only on the Malaysian page: https://www.tesla.com/en_my/legal/privacy'
+- 'Tesla''s privacy notice couldn''t be read on 30 December 2026: only a title and a browser notice came back. None of the
+  questions has been answered from it, and what this entry says from that page is older and unconfirmed.'

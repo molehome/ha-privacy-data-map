@@ -3,47 +3,129 @@ domain: volvo
 name: Volvo
 vendor: Volvo Cars
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Volvo Cars General Privacy Notice (UK)
   url: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
-  version: Not dated
+  version: Version 2026.362.0, effective 28 December 2026
 scope:
 - GB
-controllers:
-- name: Volvo Car Corporation (Gothenburg)
-  country: SE
-  role: controller
-  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 categories:
 - location
 - energy
 - security
+controllers:
+- name: Volvo Car Corporation (Gothenburg) and the Volvo Cars companies in your market
+  country: SE
+  role: controller
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 stated_data:
-  statement: Vehicle identifiers (VIN, registration, battery ID) and vehicle information, fault codes and diagnostics,
-    charging data, the status of onboard systems, alarms, warnings and security logs.
+  statement: Contact, account, contract and payment details; VIN and other vehicle identifiers; faults, mileage, charging
+    and vehicle status; how the car is used; location, speed and direction; safety events, outside and in-cabin camera data;
+    biometric data; home charger data; calls and chats.
   source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 recipients:
-  statement: Other Volvo Cars group companies for customer care, IT systems, data storage, websites and product
-    administration.
+  statement: Volvo Cars group companies; IT suppliers; marketing and advertising partners; finance companies; dealers and
+    repairers; mobile networks, roadside assistance, insurers and charging operators; authorities and police; legal advisers;
+    possible buyers; and anyone you approve. None are named.
   source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 regions:
-  statement: Not stated in the policy.
+  statement: Data goes to other countries, which aren't named. It doesn't say where it is stored.
   source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 transfers:
-  statement: In many cases Volvo has signed the European Commission's standard contractual clauses and uses other
-    safeguards such as encryption.
-  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
-training:
-  statement: 'Uses AI to help analyse customer communications for quality checks, staff training and improving its
-    services. It doesn''t say whether your data trains AI models.'
+  statement: In many cases the European Commission's standard contractual clauses, along with safeguards such as encryption
+    and pseudonymisation.
   source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 retention:
-- data: Customer case data
-  period: Between 1 and 10 years after the case closes, depending on your country
+- data: Remote vehicle services
+  period: 90 days after the subscription ends
   source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+- data: Trips, including location
+  period: 400 days, then deleted or anonymised
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+- data: Volvo ID account
+  period: While you have it
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+- data: Vehicle data for analysis
+  period: 'Up to 2 years or up to 5 years, depending on the programme. High-voltage battery data: the life of the battery'
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+- data: Customer support cases
+  period: As long as needed, then 1 to 10 years after the case closes, depending on the country
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+- data: Call recordings and chat transcripts
+  period: 'Up to 1 year. Analysis of them: up to 10 years'
+  source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+answers:
+  purposes:
+    statement: Run accounts, orders and connected services such as remote control, trips, charging and emergency calls;
+      give support; maintain and repair cars; handle warranties; market its products; research and develop products and
+      safety; and follow the law.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing, offers, marketing profiles and, with consent, relevant adverts shown with advertising
+      partners. You can object to direct marketing at any time.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  ai_processing:
+    answer: some
+    statement: AI may help study customer calls and chats, for quality checks and staff training. AI isn't mentioned for
+      vehicle data on its own.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  automated_decisions:
+    answer: some
+    statement: Marketing analysis may count as profiling. It says this isn't used for automated decisions with legal or
+      similarly significant effects.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  access:
+    answer: 'yes'
+    statement: Ask for information about your data. A portable copy covers data handled automatically by consent or contract.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  correction:
+    answer: 'yes'
+    statement: Have wrong data corrected and incomplete data completed.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  deletion:
+    answer: 'yes'
+    statement: On request, with exceptions such as an active subscription, a legal duty or a legal claim.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. Object to uses based on a legitimate interest, unless Volvo shows compelling grounds, and to direct
+      marketing without limits. Limiting use applies in four listed situations.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: For future use, where you gave consent.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office (ICO). Volvo asks you to contact its data protection officer first,
+      but you don't have to.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
+  requests:
+    statement: Use the online rights request form linked from the notice, or write to the data protection officer in Gothenburg.
+    source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 notes:
-- The UK link for the Volvo Cars App notice redirects to this general notice; app-specific notices exist for other
-  markets.
+- The UK link for the Volvo Cars App notice redirects to this general notice; app-specific notices exist for other markets.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The cookie notice has not been read.
+- 'Retention lines are a selection: the notice lists dozens of periods, one for each service.'

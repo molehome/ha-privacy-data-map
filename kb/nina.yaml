@@ -2,7 +2,7 @@
 domain: nina
 name: NINA
 vendor: Federal Office of Civil Protection and Disaster Assistance (BBK)
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -12,15 +12,14 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
 - name: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)
   country: DE
   role: controller (German federal agency)
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
-categories: []
 stated_data:
-  statement: BBK stores data on access to its online services to protect its IT systems, as provided for by the
-    BSI Act.
+  statement: BBK stores data on access to its online services to protect its IT systems, as provided for by the BSI Act.
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 recipients:
   statement: Hosting by the federal IT service centre ITZBund.
@@ -29,13 +28,75 @@ regions:
   statement: Hosted by the federal IT service centre ITZBund.
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 transfers:
-  statement: 'Says the BSI, which protects the government network, does not send its log data outside the EU and EEA;
-    nothing is said about other data.'
+  statement: Says the BSI, which protects the government network, does not send its log data outside the EU and EEA; nothing
+    is said about other data.
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: Not known. The page couldn't be opened on 30 December 2026.
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+answers:
+  purposes:
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  sold:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  advertising:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  ai_training:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  ai_processing:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  ai_companies:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  ai_opt_out:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  automated_decisions:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  access:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  correction:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  deletion:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  object_or_limit:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  withdraw_consent:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  complain:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
+  requests:
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 notes:
-- The policy is in German and covers BBK's online services generally; it has no section specific to the warning
-  API.
+- The policy is in German and covers BBK's online services generally; it has no section specific to the warning API.
 - The integration requests warnings for the regions you choose; it sends no coordinates.
+gaps:
+- The policy couldn't be opened on 30 December 2026, because its site doesn't allow automated readers. The facts shown are
+  from the check on 24 December 2026.

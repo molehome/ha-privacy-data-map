@@ -1,0 +1,30 @@
+domain: hive
+policies:
+  main:
+    controllers.0:
+      section: Your personal information
+      from: This privacy policy explains how we (Centrica Hive
+    stated_data:
+      section: Personal information we process
+      from: We may process the following types of personal
+    recipients:
+      section: Data sharing within the Centrica group
+      from: We share personal data with, and receive
+    regions:
+      section: Hive Privacy Policy [PDF 218kb]
+      from: Hive Privacy Policy [PDF 218kb]
+    transfers:
+      section: Hive Privacy Policy [PDF 218kb]
+      from: Hive Privacy Policy [PDF 218kb]
+    retention.0:
+      section: Hive Privacy Policy [PDF 218kb]
+      from: Hive Privacy Policy [PDF 218kb]
+    answers.purposes:
+      section: Data sharing within the Centrica group
+      from: In particular, we do this for the
+    answers.advertising:
+      section: Data sharing within the Centrica group
+      from: Marketing products and services that you
+    answers.requests:
+      section: Your personal information
+      from: You can also contact our data protection officer

@@ -3,7 +3,7 @@ domain: stellantis_vehicles
 name: Stellantis Vehicles
 vendor: Stellantis (Peugeot, Citroën, DS, Opel, Fiat, Jeep and others)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,36 +13,111 @@ policies:
 scope:
 - EU
 - GB
+categories:
+- location
 controllers:
 - name: Stellantis Europe S.p.A., Turin
   country: IT
   role: controller
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
-categories:
-- location
 stated_data:
-  statement: Vehicle data, data inferred from your activities, location information if you share it, and data from
-    your browser, device and the app.
+  statement: What you give it; data from your browser, device and the app; what it infers from your activity; location,
+    if you share it; data from partners and public sources; and vehicle data such as location, speed, distances, engine
+    times and diagnostics.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 recipients:
-  statement: Stellantis says it shares data inferred from your activity, vehicle data or aggregated information
-    with selected partners for their own profiling purposes.
+  statement: Its staff and suppliers; its dealer network and car makers; authorities; and, only with your consent, selected
+    partners for their own marketing and profiling, which can include vehicle data. Partners include banks, insurers and
+    retailers.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 regions:
-  statement: 'May be stored and processed outside your country, including in the European Union, the United States
-    and wherever its processors or their servers are.'
+  statement: May be stored and processed outside your country, including in the European Union, the United States and any
+    other country where its suppliers or their servers are.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 transfers:
-  statement: Transfers outside the EU use adequate safeguards such as EU standard contractual clauses, where EU
-    law requires.
-  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
-training:
-  statement: Not stated in the policy.
+  statement: Transfers outside the EU have safeguards such as EU standard contractual clauses, or another basis in EU law.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 retention:
-- data: Personal data
-  period: Only as long as strictly necessary for each purpose
+- data: General
+  period: Only as long as strictly necessary for each purpose; longer for claims or legal duties
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+- data: Marketing and profiling
+  period: Until you withdraw consent; possibly longer for claims
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+- data: Improving products and services
+  period: No more than three years
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+- data: Legal and tax duties
+  period: As long as the law sets
+  source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+answers:
+  purposes:
+    statement: Provide services; keep data correct; detect faults; send promotions; analyse preferences and personalise;
+      improve services; share with partners for their marketing and profiling; meet legal and tax duties; and protect its
+      interests.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  advertising:
+    answer: 'yes'
+    statement: 'With consent: promotions, personalised adverts, and sharing with partners for their own marketing. Withdraw
+      consent or object on its privacy portal.'
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  automated_decisions:
+    answer: some
+    statement: 'Only profiling for personalised services and marketing: with consent, it analyses and predicts preferences,
+      and partners may profile you too. It mentions no other decisions about you.'
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  access:
+    answer: 'yes'
+    statement: Ask for access, and have your data moved elsewhere.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  correction:
+    answer: 'yes'
+    statement: Ask for your data to be corrected.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  deletion:
+    answer: 'yes'
+    statement: Ask for your data to be deleted.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  object_or_limit:
+    answer: 'yes'
+    statement: Both.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time. Marketing and profiling then stop, though data may still be kept for claims.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  complain:
+    answer: 'yes'
+    statement: To the competent supervisory authority. It says the Italian one, the Garante, is currently competent for
+      Stellantis Europe. No UK regulator is named.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+  requests:
+    statement: Use privacyportal.stellantis.com or email the data protection officer at dataprotectionofficer@stellantis.com.
+    source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
+user_controls:
+- statement: Limit the use of your position by changing your browser or device settings.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 notes:
-- This is the policy linked from the MyPeugeot app; other Stellantis brand apps link Stellantis policies for their
-  own markets.
+- This is the policy linked from the MyPeugeot app; other Stellantis brand apps link Stellantis policies for their own markets.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.

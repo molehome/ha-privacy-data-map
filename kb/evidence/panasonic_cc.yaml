@@ -29,6 +29,10 @@ policies:
       section: 10. How long will we retain your Personal Data?
       from: We will only retain your Personal Data
       to: defense of legal claims
+    retention.1:
+      section: Chapter 2 (California)
+      from: We will record your requests and
+      to: store them for 24 months
     answers.purposes:
       section: 4. How do we use your Personal Data
       from: To securely provide and administer our Services

@@ -1,0 +1,6 @@
+domain: ecovacs
+policies:
+  main: {}
+  US: {}
+  CA: {}
+  AU: {}

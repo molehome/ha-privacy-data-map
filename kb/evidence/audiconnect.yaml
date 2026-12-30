@@ -1,0 +1,81 @@
+domain: audiconnect
+policies:
+  main:
+    controllers.0:
+      section: B.I.1 Audi as sole controller
+      from: The controller for the processing of your personal
+    stated_data:
+      section: D.IV.3 Vehicle Status Report
+      from: When using the Audi connect "Vehicle Status
+    recipients:
+      section: C.IV Who receives my data? Third parties
+      from: We will generally share your personal data
+    regions:
+      section: Annex 3 Processors
+      from: Netherlands, Ireland, Germany, USA
+    transfers:
+      section: Is data transferred to a third country?
+      from: Details of data transfers to third countries
+    retention.0:
+      section: D. Data processing myAudi
+      from: Unless otherwise stated, we will store the
+    retention.1:
+      section: D.IV.5 Remote Locking and Unlocking
+      from: The actions performed
+    retention.2:
+      section: D.IV.18 Online logbook
+      from: 'Storage period: The data is stored for'
+    retention.3:
+      section: D.III.18 Audi Assistant
+      from: 'Storage period: For the provision of the'
+    retention.4:
+      section: D.I.2 Customer support
+      from: 'Storage period: The data will be stored'
+    retention.5:
+      section: D.I.6 Data processing for personalised advertising and communication
+      from: Audi will delete your data 5 years
+    retention.6:
+      section: C.I.1 Access to the myAudi website
+      from: Log files with personal data are stored
+    answers.purposes:
+      section: C.II Purposes and legal bases
+      from: The specific data processed, and purposes of data
+    answers.advertising:
+      section: D.I.6 Data processing for personalised advertising and communication
+      from: For the sending of personalized advertising and communication
+    answers.ai_training:
+      section: D.I.2 Customer support
+      from: With your explicit consent, we will also
+    answers.ai_processing:
+      section: D.I.6 Data processing for personalised advertising and communication
+      from: Audi uses Artificial Intelligence to assess your interests
+    answers.ai_companies:
+      section: D.III.18 Audi Assistant
+      from: For the use of the Audi Assistant
+    answers.ai_opt_out:
+      section: B.IV.8 Withdrawal of consent
+      from: If you have given consent to the
+    answers.automated_decisions:
+      section: B.II
+      from: We do not process your personal data for
+    answers.access:
+      section: B.IV.2 Access
+      from: You have the right to obtain
+    answers.correction:
+      section: B.IV.3 Rectification
+      from: You have the right to obtain without
+    answers.deletion:
+      section: B.IV.4 Erasure
+      from: You have the right to obtain the
+    answers.object_or_limit:
+      section: B.IV.7 Objection
+      from: If we process your personal data on
+    answers.withdraw_consent:
+      section: B.IV.8 Withdrawal of consent
+      from: If you have given consent to the
+    answers.complain:
+      section: B.IV.9 Complaint
+      from: In addition, you have the right to
+    answers.requests:
+      section: B.II Who can I contact?
+      from: If you wish to assert your

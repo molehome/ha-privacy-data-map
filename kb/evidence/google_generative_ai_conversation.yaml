@@ -41,3 +41,7 @@ policies:
       section: Paid Services
       from: Your access to Gemini API is
       to: responses to improve our products
+    answers.requests:
+      section: 'Paid Services: How Google Uses Your Data'
+      from: remains subject to the Google Controller-Controller
+      to: referenced in the API Terms

@@ -48,10 +48,6 @@ policies:
       section: OpenAI
       from: adds conversation agents, AI tasks, speech-to-text
       to: to Home Assistant
-    answers.ai_companies:
-      section: Prerequisites
-      from: This integration works only with the official
-      to: proxies, or alternative backends
     answers.ai_opt_out:
       section: Data controls in the OpenAI platform
       from: is not used to train or improve

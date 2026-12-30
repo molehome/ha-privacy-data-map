@@ -1,0 +1,137 @@
+domain: mbapi2020
+policies:
+  main:
+    controllers.0:
+      section: Contact us
+      from: The following company is the provider of those
+    controllers.1:
+      section: '2.1'
+      from: Whenever you deal with one of these companies
+    stated_data:
+      section: 3. How and what personal information we collect
+      from: Personal information you give to us
+    recipients:
+      section: '5.2'
+      from: We may disclose your information to
+    regions:
+      section: '7.1'
+      from: All information you provide to us may be
+    transfers:
+      section: '7.2'
+      from: If we transfer your information outside of the
+    retention.0:
+      section: '8.2'
+      from: We do not retain personal information in an
+    retention.1:
+      section: '8.3'
+      from: We may need your personal information to establish
+    retention.2:
+      section: '8.5'
+      from: Where credit checks are completed, we will retain
+    retention.3:
+      section: Finance and leasing by Mercedes-Benz Financial Services UK Ltd
+      from: Fraud prevention agencies can hold your personal data
+    retention.4:
+      section: 3. How and what personal information we collect
+      from: Your IP address and the name of your
+    answers.purposes:
+      section: '4.6'
+      from: for analysis, and profiling to inform our
+    answers.advertising:
+      section: '13.2'
+      from: We may contact you with targeted advertising
+    answers.ai_processing:
+      section: '4.6'
+      from: For the fulfillment of the aforementioned purposes
+    answers.automated_decisions:
+      section: Finance and leasing by Mercedes-Benz Financial Services UK Ltd
+      from: decisions may be made by automated means
+    answers.access:
+      section: '9.2'
+      from: You have the right to ask for a
+    answers.correction:
+      section: '9.3'
+      from: The accuracy of your information is important to
+    answers.deletion:
+      section: '9.6'
+      from: In certain circumstances, you may ask for your
+    answers.object_or_limit:
+      section: '9.5'
+      from: Where we rely on our legitimate business interests
+    answers.withdraw_consent:
+      section: '9.4'
+      from: Where we rely on your consent as the
+    answers.complain:
+      section: '9.8'
+      from: You have the right to complain to the
+    answers.requests:
+      section: Contact us
+      from: If you have any questions, suggestions or complaints
+  US:
+    controllers.0:
+      section: Introduction
+      from: At Mercedes-Benz USA ("MBUSA,"
+      to: protect your information
+    stated_data:
+      section: 5. Data Categories and Sharing Practices
+      from: (build, systems status, charging, location
+    recipients:
+      section: 3. Information Sharing
+      from: We may share any of the categories
+      to: the following categories of recipients
+    retention.0:
+      section: 6. Data Retention
+      from: We retain the personal information we collect
+      to: required by law
+    retention.1:
+      section: 6. Data Retention
+      from: For account information, we store this
+      to: support, and audit purposes
+    answers.purposes:
+      section: 2. How We Use Your Information
+      from: To fulfill orders, manage accounts
+      to: relevant and useful to you
+    answers.sold:
+      section: 5. Data Categories and Sharing Practices
+      from: We have also disclosed the following categories
+      to: under 16 years of age
+    answers.advertising:
+      section: 4. State-Specific Privacy Rights
+      from: The opt-out will also apply to MBUSA
+      to: customer segmentation processing
+    answers.ai_training:
+      section: 10. Artificial Intelligence
+      from: Your data may be used to train
+      to: and predictive analytics
+    answers.ai_processing:
+      section: 10. Artificial Intelligence
+      from: We may utilize artificial intelligence
+      to: research and development purposes
+    answers.automated_decisions:
+      section: 4. State-Specific Privacy Rights
+      from: We do not profile in a manner
+      to: potential customer segmentation processing
+    answers.access:
+      section: 4. State-Specific Privacy Rights
+      from: You may request confirmation that we
+      to: with whom we share it
+    answers.correction:
+      section: 4. State-Specific Privacy Rights
+      from: You may request that we correct inaccurate
+      to: we maintain about you
+    answers.deletion:
+      section: 4. State-Specific Privacy Rights
+      from: You may request that we delete personal
+      to: subject to certain exceptions
+    answers.object_or_limit:
+      section: 4. State-Specific Privacy Rights
+      from: You may opt out of the sale
+      to: to specific purposes
+    answers.withdraw_consent:
+      section: 4. State-Specific Privacy Rights
+      from: You may have the right to revoke
+      to: processing of your personal information
+    answers.requests:
+      section: 4. State-Specific Privacy Rights
+      from: Call us at 1-833-808-5050
+      to: to opt out of sales or sharing

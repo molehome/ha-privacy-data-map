@@ -88,13 +88,14 @@ answers:
     statement: Not stated in the policy.
     source: https://us.govee.com/policies/privacy-policy
   access:
-    answer: 'yes'
-    statement: Ask to see it, or to move it to another provider, under the laws that apply to you. California and other
-      US states with privacy laws have their own sections.
+    answer: some
+    statement: 'Where the laws that apply to you give that right: ask to see your data, or to move it to another provider.
+      The EEA, UK and Switzerland, California and other US states with privacy laws have their own sections.'
     source: https://us.govee.com/policies/privacy-policy
   correction:
-    answer: 'yes'
-    statement: Ask for it to be corrected, under the laws that apply to you.
+    answer: some
+    statement: Where the laws that apply to you give that right, ask for it to be corrected. The short version of the policy
+      says you can change your details on the Edit Profile page.
     source: https://us.govee.com/policies/privacy-policy
   deletion:
     answer: 'yes'
@@ -102,9 +103,10 @@ answers:
       Order records are anonymised, and some financial records are kept by law.
     source: https://us.govee.com/policies/privacy-policy
   object_or_limit:
-    answer: 'yes'
-    statement: Object to use for specific purposes, under the laws that apply to you. In California you can also limit the
-      sharing of data for targeted adverts, and in some other states opt out of adverts, sale and profiling.
+    answer: some
+    statement: 'Where the laws that apply to you give that right: object to some uses and, in the EEA, UK and Switzerland,
+      have use restricted. In California you can limit sharing for targeted adverts; some other states let you opt out of
+      adverts, sale and profiling.'
     source: https://us.govee.com/policies/privacy-policy
   withdraw_consent:
     answer: some

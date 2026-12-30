@@ -3,7 +3,7 @@ domain: kia_uvo
 name: Kia Connect (custom integration)
 vendor: Kia
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,6 +12,9 @@ policies:
   version: Last updated 15 July 2024
 scope:
 - GB
+categories:
+- location
+- energy
 controllers:
 - name: Kia Connect GmbH
   country: DE
@@ -23,34 +26,103 @@ controllers:
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 - name: Kia Europe GmbH
   country: DE
-  role: joint controller (OTA updates)
+  role: joint controller (vehicle system updates over the air)
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
-categories:
-- location
-- energy
 stated_data:
-  statement: GPS location for remote services and Find my Car; charging and state of charge; trip distance, speed
-    and driving time.
+  statement: Name, email, mobile number and password; VIN; GPS location; vehicle status and diagnostics; charging and state
+    of charge; trips, speed and driving patterns; voice recordings; and security events.
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 recipients:
-  statement: Named processors include Hyundai AutoEver Europe, Salesforce, AWS EMEA, Hyundai AutoEver Corp. (Seoul),
-    Cerence, TomTom, HERE; Vodafone as independent controller; Google Ireland for Firebase Crashlytics.
+  statement: Kia companies and dealers; Hyundai AutoEver, Salesforce, AWS, Cerence (voice), TomTom and HERE (maps), Momentive
+    (surveys), 4.screen (adverts), Google (crash reports); Vodafone; authorities; advisers; a buyer; and, on set conditions,
+    insurers, leasing and fleet firms.
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 regions:
-  statement: Salesforce and AWS servers are in the EU/EEA; no general statement for all data.
+  statement: Salesforce and AWS servers are in the EU or EEA. It doesn't say where all data is kept.
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 transfers:
-  statement: South Korea (adequacy decision); USA under the EU-US Data Privacy Framework or SCCs; some Cerence sub-processors
-    may be outside the EU/EEA.
+  statement: 'South Korea is covered by an adequacy decision, and US companies if they are in the EU-US Data Privacy Framework.
+    Elsewhere: EU or UK standard contractual clauses or other measures. Some Cerence subcontractors may be outside the EEA.'
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 retention:
 - data: General
-  period: No longer than necessary for the purposes
+  period: No longer than its purposes need, unless the law requires longer or a legal claim is running
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
-- data: Firebase crash data
+- data: Firebase crash reports
   period: Deleted within 90 days
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+- data: Security events kept in the vehicle
+  period: The last 100 events
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+answers:
+  purposes:
+    statement: Provide the services, upgrades and support; contact you; marketing and location-based adverts; surveys; improve
+      and develop services; keep vehicles secure; and meet legal duties and handle claims.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  advertising:
+    answer: 'yes'
+    statement: Marketing by email, app or car screen, usually with consent, and location-based adverts on some cars. Opt
+      out in the app or car settings or with the unsubscribe link.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  access:
+    answer: 'yes'
+    statement: Ask for confirmation, access and a copy. In some circumstances you can have data moved elsewhere.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  correction:
+    answer: 'yes'
+    statement: Ask to have wrong data put right.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  deletion:
+    answer: 'yes'
+    statement: In some circumstances. Turning the services off in the car deletes the data there and what was sent to Kia,
+      unless it must be kept. The app account is deleted separately.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, in some circumstances. You can always object to direct marketing.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority. For the UK it lists the Information Commissioner's Office.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+  requests:
+    statement: Email info@kia-connect.eu, use the contact form or write to Kia Connect GmbH in Frankfurt. The data protection
+      officer is at dpo@kia-connect.eu.
+    source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+user_controls:
+- statement: Offline mode in the car turns off all services and stops data collection, including GPS location.
+  source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+- statement: Turn off online voice recognition in the car settings.
   source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
 notes:
 - Custom integration (kia_uvo); the data flow is to Kia's own connected-car backend.
 gaps:
-- The end of section 16 (Data Retention) was cut off when read; specific periods may follow.
+- Read through a web reader on 30 December 2026, not from a saved copy.

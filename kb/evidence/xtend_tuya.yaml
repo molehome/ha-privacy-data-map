@@ -38,9 +38,9 @@ policies:
       from: We will never sell customer data
       to: to third parties
     answers.advertising:
-      section: Data Subject Rights
-      from: You may opt-out from receiving marketing-related
-      to: continue to receive generic ads
+      section: Purpose and Legal Basis for Processing Personal Data
+      from: We process your Personal Data to inform
+      to: this processing is your consent
     answers.automated_decisions:
       section: Purpose and Legal Basis for Processing Personal Data
       from: we do not use automated decision-making

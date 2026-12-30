@@ -28,7 +28,8 @@ stated_data:
   source: https://companion.home-assistant.io/docs/data-handling/
 recipients:
   statement: Google (Firebase Cloud Messaging) for notifications; Sentry for crash reports from the full Android app; ipify
-    if you turn on the public IP sensor; the phone's own service, Apple's on iPhone, if you turn on the address sensor.
+    if you turn on the public IP sensor; the phone's own service, Apple's on iPhone, if you turn on the address sensor;
+    Nabu Casa, which relays the connection if you use Home Assistant Cloud.
   source: https://companion.home-assistant.io/docs/data-handling/
 regions:
   statement: Not stated in the policy.
@@ -49,40 +50,40 @@ answers:
       app.
     source: https://companion.home-assistant.io/docs/data-handling/
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   advertising:
     answer: 'no'
     statement: The app shows no adverts, doesn't monitor what you do for marketing and has no outside usage analytics.
     source: https://companion.home-assistant.io/docs/data-handling/
   ai_training:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   ai_processing:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   ai_companies:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   ai_opt_out:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   access:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   correction:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   deletion:
     answer: some
@@ -90,17 +91,16 @@ answers:
       its data from the phone. It doesn't say how to delete the push registration or crash reports.
     source: https://companion.home-assistant.io/docs/data-handling/
   object_or_limit:
-    answer: some
-    statement: No right is described, but you can turn off crash reports, and choose what location and sensor data each Home
-      Assistant gets.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   withdraw_consent:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   complain:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: not_checked
+    statement: No privacy policy found.
     source: https://companion.home-assistant.io/docs/data-handling/
   requests:
     statement: Not stated in the policy.
@@ -108,6 +108,8 @@ answers:
 user_controls:
 - statement: The minimal Android app never uses Firebase. With Local Push set up, the full Android app uses it only as a fallback.
     On iPhone you can opt out, but notifications then stop.
+  source: https://companion.home-assistant.io/docs/data-handling/
+- statement: Choose what location and sensor data each Home Assistant gets.
   source: https://companion.home-assistant.io/docs/data-handling/
 - statement: Turn off crash reports in the full Android app. They are on by default.
   source: https://companion.home-assistant.io/docs/data-handling/
@@ -119,5 +121,6 @@ connection_override:
 notes:
 - 'For Apple devices, Firebase hands messages to the Apple Push Notification service: https://firebase.google.com/docs/cloud-messaging/fcm-architecture'
 gaps:
-- This page explains how the app works and isn't a full privacy policy.
+- No privacy policy was found for the app or its push service. These pages explain how the app works, so questions only a
+  policy could answer are marked as not checked.
 - Google's and Apple's own retention and regions for push messages haven't been checked, nor has Sentry's privacy policy.

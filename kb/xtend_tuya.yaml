@@ -60,10 +60,10 @@ answers:
     statement: Says it never sells customer or service data to third parties.
     source: https://tuya.com/privacy
   advertising:
-    answer: 'yes'
-    statement: Used to tell you about its services, with consent; opt out by email or as each message explains. An advertising
-      partner uses browsing activity for adverts, with a separate opt-out. Not given to others for their own marketing without
-      consent.
+    answer: some
+    statement: Used to tell you about its services only with your consent; opt out by email or as each message explains.
+      An advertising partner uses browsing activity for adverts, with a separate opt-out. Not given to others for their
+      own marketing without consent.
     source: https://protect.console.tuya.com/auth/policies/privacy
   ai_training:
     answer: not_stated

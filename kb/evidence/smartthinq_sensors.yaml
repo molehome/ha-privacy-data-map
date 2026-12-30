@@ -45,10 +45,6 @@ policies:
       section: 3. How We Use this Information
       from: Improve our services and customer care
       to: carbon credits on your behalf
-    answers.sold:
-      section: '2. Personal Information We Collect: Biometric Information'
-      from: LG will not sell or share
-      to: use by a third party
     answers.advertising:
       section: '4. Sharing Information: Advertising partners'
       from: We share personal information including how

@@ -42,8 +42,9 @@ answers:
       and marketing, and prevent fraud.
     source: https://plantbook.io/privacy-policy-for-plantbook/
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: It doesn't say whether it sells data. It says people in California can ask a business that sells their data
+      not to sell it.
     source: https://plantbook.io/privacy-policy-for-plantbook/
   advertising:
     answer: 'yes'

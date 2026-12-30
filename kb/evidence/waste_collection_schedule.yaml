@@ -1,0 +1,3 @@
+domain: waste_collection_schedule
+policies:
+  main: {}

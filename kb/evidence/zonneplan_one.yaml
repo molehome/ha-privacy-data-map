@@ -49,6 +49,10 @@ policies:
       section: Informatie van externe bronnen
       from: Wij gebruiken segmentatiegegevens om adressen
       to: communicatie per post
+    answers.automated_decisions:
+      section: Segmentatiegegevens
+      from: Wij gebruiken segmentatiegegevens om adressen
+      to: onze communicatie per post
     answers.access:
       section: Wat zijn mijn privacyrechten?
       from: Je hebt recht op inzage in je persoonsgegevens

@@ -50,7 +50,7 @@ transfers:
   source: https://cloud.google.com/terms/cloud-privacy-notice
 retention:
 - data: Most Service Data
-  period: A set period of up to 180 days, depending on the type
+  period: A set period of up to 180 days, depending on the type. Copies stay in encrypted backups for a limited time after deletion
   source: https://cloud.google.com/terms/cloud-privacy-notice
 - data: Service Data kept for security, fraud prevention or legal reasons
   period: Longer, and can be over a year
@@ -68,8 +68,8 @@ answers:
     statement: It says it doesn't sell Service Data to anyone, and doesn't "share" it as California law defines that.
     source: https://cloud.google.com/terms/cloud-privacy-notice
   advertising:
-    answer: some
-    statement: Used to tell you about new or related Google Cloud products. Where EU, UK or Swiss law applies, it asks for
+    answer: 'yes'
+    statement: Used to tell you about new or related products and features. Where EU, UK or Swiss law applies, it asks for
       consent for marketing messages in some cases. No opt-out is given.
     source: https://cloud.google.com/terms/cloud-privacy-notice
   ai_training:

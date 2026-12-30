@@ -30,8 +30,8 @@ stated_data:
     pressure, if you sync or enter it.
   source: https://levoit.com/policies/privacy-policy
 recipients:
-  statement: VeSync companies; suppliers for hosting, analytics, payments, IT, support, email and marketing; advertisers,
-    social media and advertising platforms; apps you sync with; authorities; and a buyer of the business.
+  statement: VeSync companies; suppliers for hosting, analytics, payments (PayPal and Stripe), IT, support, email and marketing;
+    advertisers, social media and advertising platforms; apps you sync with; authorities; and a buyer of the business.
   source: https://levoit.com/policies/privacy-policy
 regions:
   statement: The country isn't named. Suppliers may process data outside your own country. Synced wellness data is stored
@@ -79,8 +79,9 @@ answers:
     statement: Not stated in the policy.
     source: https://levoit.com/policies/privacy-policy
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: Ad platforms match you by details such as your email address and build groups of similar people to choose
+      who sees VeSync adverts. You can opt out. No other automated decisions about you are described.
     source: https://levoit.com/policies/privacy-policy
   access:
     answer: 'yes'

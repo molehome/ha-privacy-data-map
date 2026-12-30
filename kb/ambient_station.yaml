@@ -66,9 +66,9 @@ answers:
     statement: Not stated in the policy.
     source: https://privacy.nkhome.com/privacy-policy
   ai_companies:
-    answer: 'yes'
-    statement: The section for the EEA, UK and Switzerland says personal data may go to OpenAI for business purposes, and
-      that OpenAI's own privacy policy applies. Minnesota's section lists OpenAI too.
+    answer: some
+    statement: The section for the EEA, UK and Switzerland says personal data may go to OpenAI for business purposes, under OpenAI's
+      own privacy policy. Minnesota's section lists it too. The policy doesn't mention AI or say what OpenAI does with it.
     source: https://privacy.nkhome.com/privacy-policy
   ai_opt_out:
     answer: not_stated

@@ -61,6 +61,10 @@ policies:
       section: 1. c. Appliance usage data
       from: You can object to the use of
       to: at any time in the App
+    answers.automated_decisions:
+      section: 6. Recording of App usage
+      from: We create typical usage profiles
+      to: relevant to you
     answers.access:
       section: 12. b) Your rights with regard to data protection
       from: We will provide you with information about

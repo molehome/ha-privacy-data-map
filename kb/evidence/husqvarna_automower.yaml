@@ -36,9 +36,9 @@ policies:
       from: Provide you with Automower
       to: analyse the input you provide
     answers.advertising:
-      section: Appendix 2 (2) Automower Apps, products and system
-      from: Send you customised advertisements and newsletters
-      to: if you have consented to the use
+      section: (R) Direct marketing
+      from: We Process Personal Data to contact you
+      to: unsubscribe for free at any time
     answers.automated_decisions:
       section: (I) Profiling
       from: We do not Process Personal Data for
@@ -51,9 +51,9 @@ policies:
       section: (O) Your legal rights
       from: the right to request rectification of any inaccuracies
     answers.deletion:
-      section: (O) Your legal rights
-      from: the right to request, on legitimate grounds
-      to: erasure of your Relevant Personal Data
+      section: Appendix 2 (1) Husqvarna Group-ID
+      from: You may request deletion of your personal
+      to: personal data from our systems
     answers.object_or_limit:
       section: (O) Your legal rights
       from: the right to object, on grounds relating

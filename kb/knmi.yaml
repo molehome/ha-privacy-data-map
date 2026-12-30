@@ -45,8 +45,8 @@ answers:
       App location is used for local warnings and forecasts. Calls are recorded for a legal duty, quality and training.
     source: https://www.knmi.nl/privacy
   sold:
-    answer: 'no'
-    statement: App location is never sold or shared. Other data isn't given to anyone else unless the law requires it.
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://www.knmi.nl/privacy
   advertising:
     answer: 'no'
@@ -107,6 +107,8 @@ user_controls:
 notes:
 - The integration fetches public weather data for your configured location; KNMI's statement covers its website and app
   rather than its open-data API.
+- The statement says app location is never sold. For other data it says nothing about selling, only that it isn't shared with
+  others unless the law requires it.
 gaps:
 - For a full explanation of your rights, the statement sends you to the Autoriteit Persoonsgegevens' website, which isn't
   covered here.

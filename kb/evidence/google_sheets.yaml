@@ -1,10 +1,6 @@
 domain: google_sheets
 policies:
   main:
-    controllers.0:
-      section: When this policy applies
-      from: This Privacy Policy applies to all of
-      to: services offered by Google LLC
     stated_data:
       section: Information that Google collects
       from: We also collect the content that you create
@@ -73,11 +69,27 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: We work with the appropriate regulatory authorities
-      to: cannot resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and
       to: using Google services
+    answers.automated_decisions:
+      section: 'Legal bases of processing: To meet any applicable law'
+      from: use machine learning technology to determine
+      to: or your phone number
+    answers.withdraw_consent:
+      section: Legal bases of processing
+      from: We ask for your consent to process
+      to: withdraw your consent at any time
+    answers.complain:
+      section: How to exercise your rights and contact Google
+      from: you can contact your local data protection
+      to: under local law
+    controllers.0:
+      section: Data controller
+      from: Google LLC for users of Google services
+      to: California 94043, USA
+    controllers.1:
+      section: Data controller
+      from: Google Ireland Limited for users of Google
+      to: Dublin 4, Ireland

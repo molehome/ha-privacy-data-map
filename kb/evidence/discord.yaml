@@ -77,10 +77,6 @@ policies:
       section: How we use your information
       from: You can revoke your consent at any time
       to: mostly through our services directly
-    answers.complain:
-      section: International data transfers
-      from: Discord commits to cooperate and comply
-      to: with regard to unresolved complaints
     answers.requests:
       section: Information about local privacy laws
       from: If you have any questions about these rights

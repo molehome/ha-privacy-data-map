@@ -34,8 +34,8 @@ regions:
   statement: May be hosted in countries other than yours, including the United States. No definite location is given.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 transfers:
-  statement: Information may be transferred outside your home country; for European residents this includes Canada and the
-    United States. No safeguards are named.
+  statement: 'No safeguards are named. It relies on your consent: by using the site you agree to your information going
+    outside your home country. For European residents this includes Canada and the United States.'
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 retention:
 - data: Your information

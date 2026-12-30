@@ -1,0 +1,21 @@
+domain: national_grid
+policies:
+  main:
+    controllers.0:
+      section: BMRS - Balancing Mechanism Reporting Service
+      from: An Elexon developed API responsible for reporting power
+    controllers.1:
+      section: National Grid ESO API
+      from: A National Grid ESO API responsible for estimating
+    stated_data:
+      section: Setup
+      from: Optionally select a region for regional carbon intensity
+    recipients:
+      section: BMRS - Balancing Mechanism Reporting Service
+      from: An Elexon developed API responsible for reporting power
+    answers.purposes:
+      section: BMRS - Balancing Mechanism Reporting Service
+      from: An Elexon developed API responsible for reporting power
+    answers.requests:
+      section: BMRS - Balancing Mechanism Reporting Service
+      from: An Elexon developed API responsible for reporting power

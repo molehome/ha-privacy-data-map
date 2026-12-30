@@ -45,6 +45,9 @@ policies:
       section: Making a purchase on our e-shop
       from: Billing receipts will be kept for 10
       to: end of the financial year
+    retention.6:
+      section: Surveys, Quizzes and Contests
+      from: Contests data are kept for 2 years
     answers.purposes:
       section: WEATHER Mobile Application
       from: On the basis of Our legitimate interest
