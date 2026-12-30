@@ -19,5 +19,6 @@ afvalbeheer: "Supports many Dutch and Belgian waste collectors; each has its own
 afvalwijzer: "Fetches collection dates from whichever Dutch waste collector you choose (Ximmio, Cyclus, PreZero, RD4 and others)."
 f1_sensor: "Combines public Formula 1 data from several sources (Formula 1 live timing, FIA, MultiViewer, Jolpica); no single service."
 epex_spot: "You choose the price source: aWATTar, Energyforecast.de, SMARD.de, smartENERGY.at and others; no single service."
-mobile_app: "Taken out by the maintainer on 30 December 2026: only documentation, and no policy to review."
+mobile_app: "The Home Assistant app for Android and iPhone: a feature of Home Assistant, not an integration (maintainer, 30 December 2026)."
+ios: "Part of the Home Assistant app for iPhone: a feature of Home Assistant, not an integration (maintainer, 30 December 2026)."
 radio_browser: "Taken out by the maintainer on 30 December 2026: a community project with no policy to review."

@@ -35,15 +35,16 @@ Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launc
 ### Go back through every entry with no medal
 
 Asked for by the maintainer on 30 December: "make sure we did the right thing". He found that some can't be reviewed, some cite documentation or code instead of a policy, and some say "Couldn't check" when
-the policy is fine and our reader wasn't. 28 policies have no medal, after he had `mobile_app` and `radio_browser` taken out that evening. `ios` is the same case as `mobile_app`: ask him about it. Not started, except where it says so. **Agree the approach for each group with him first.**
+the policy is fine and our reader wasn't. 27 policies have no medal, after he had `mobile_app`, `ios` and `radio_browser` taken out that evening. Not started, except where it says so. **Agree the approach for each group with him first.**
 
 | Group | Entries | What to do |
 | --- | --- | --- |
-| **The user chooses the provider**, so there is no one policy | `waste_collection_schedule`, `feedparser`, `smtp` | Suggested: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `imap`. The maintainer's rule, 30 December: the integration says "Depends on your setup" unless it can detect where data goes, and it doesn't belong on the review site. Also add it to `YOUR_SETUP` in `kb.py` and, for its addresses, `endpoints/no-entry.yaml`. Older versions link to these pages, so each address has to go on answering |
+| **The user chooses the provider**, so there is no one policy | `waste_collection_schedule` | Stays, by the maintainer's decision. [It needs a plan](#waste-collection-schedule-needs-a-plan) |
+| **The same, not decided** | `smtp`, `feedparser` | He wants to know more about them first. Leave them until he says |
 | **Terms or documentation where a policy should be** | `openai_conversation`, `google_generative_ai_conversation`, `national_grid`, `analytics` | Find the documents that really apply, and read those. For OpenAI: its privacy policies say they don't cover what is sent through the API, and that customer agreements do. So the services agreement and the data processing addendum, and the privacy policy for the account |
 | **The page needs a real browser** | `tesla_fleet`, `tesla_custom`, `bureau_of_meteorology`; try `wundergroundpws`, `buienradar`, `tomorrowio`, `smart_meter_texas` | On 30 December Tesla's (Ireland) and the bureau's opened in full in an ordinary browser. The bureau's text is in sections that have to be clicked open. Read all of it, save the text, two separate readings, `readings.py record` |
 | **The site doesn't allow automated readers** | `dwd`, `dwd_pollenflug`, `dwd_weather`, `dwd_weather_warnings`, `ecovacs` (all four policies), `nina`, `rtetempo` | **Never with a browser that a program drives**: that is another way into a page that refuses ([AI-REVIEW.md](AI-REVIEW.md#before-reading)). A person has to open and read it. Ask the maintainer how: he, or a reviewer, or leave it and say so |
-| **No policy exists that we could find** | `aemet`, `dwains_dashboard`, `ios` | Search once more. If there is still none, the page should say "publishes no privacy policy", which is a finding, and not ask for a review of answers it doesn't have |
+| **No policy exists that we could find** | `aemet`, `dwains_dashboard` | Search once more. If there is still none, the page should say "publishes no privacy policy", which is a finding, and not ask for a review of answers it doesn't have |
 | **Never gets Bronze** | `privacy_data_map` | Right as it is. Only people can check our own |
 
 Also check `anthropic` (Silver, but based on a help article; its privacy policy and commercial terms weren't read) and `dnsip` (Silver, documentation only).
@@ -59,6 +60,21 @@ On 30 December a session opened two of the refusing sites (Ecovacs and BBK) in a
 
 **The "top 20" on the website** uses figures from 21 December (`site/data/integrations.json`), and nothing refreshes them. `sonoff` has more installs than most of the 20 but no entry, because its manifest says
 it is local. Its own documentation says it uses eWeLink's cloud too. It needs a look, and so does the rule that trusts the manifest.
+
+**Taking an entry out**, as done for those three: the entry and its evidence file, its paragraph in `_about.yaml`, a line in `docs/kb-no-vendor.yaml` and the same name in `YOUR_SETUP` (`kb.py`), a line in
+`endpoints/no-entry.yaml` to keep its addresses, and two lines in `site/src/_redirects`, because older versions link to its pages. The panel then says "Depends on your setup", unless it can tell where data goes.
+
+### Waste Collection Schedule needs a plan
+
+The maintainer keeps this one (30 December): many homes have it, and it does send something that points to a home. One entry can't describe it: about 970 source files for councils and waste companies in about 30 countries, each with a policy of its own.
+**A proposal to discuss with him, not agreed:**
+
+1. **In the integration: say where it goes in this home.** Its setup stores the source and the country the user chose. So the panel can name the provider and its web address, from the setup alone: no lookup, nothing sent.
+   It stays on screen: a council says where someone lives, so it must never be in an entity, a repair card, the download, diagnostics or sharing. Test on invented homes in several countries, with the 2.x and the 3.0 beta of that integration.
+2. **On the website: a page of its own kind.** What the integration does, what kind of details it sends, that each provider has its own policy, and how to find yours. No 21 questions full of "Couldn't check", no medal and no review button.
+3. **Later, perhaps: a list of providers' privacy notices** that people send in, by country. That is hundreds of policies. Decide first whether it is worth it, and whether a link without a review is enough.
+
+The same kind of page could suit others where the user chooses. Start with this one.
 
 ### Also asked for: a missing region's policy, without GitHub
 

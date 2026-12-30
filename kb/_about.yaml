@@ -616,12 +616,6 @@ ifttt:
     can start IFTTT applets, and applets can start automations.
   source: https://www.home-assistant.io/integrations/ifttt/
 
-ios:
-  text: >-
-    Stores settings for the Home Assistant app on iPhone and iPad, such as buttons on notifications
-    and actions you can run from the app.
-  source: https://www.home-assistant.io/integrations/ios/
-
 kia_uvo:
   text: >-
     Connects Kia and Hyundai cars through Kia Connect or Bluelink. It shows charge or fuel, range,

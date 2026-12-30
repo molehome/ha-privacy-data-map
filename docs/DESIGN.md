@@ -102,7 +102,7 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 
 ## Knowledge base
 
-See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every statement sourced and dated; 207 entries so far, drafted from vendors' own policies. `scripts/build_kb.py` bundles them, with the medal snapshot `kb/medals.json`, into `kb.json` inside the integration; CI fails if the bundle is stale. Entries older than 12 months are flagged.
+See [kb/README.md](../kb/README.md). One YAML file per domain, schema-checked, every statement sourced and dated; 206 entries so far, drafted from vendors' own policies. `scripts/build_kb.py` bundles them, with the medal snapshot `kb/medals.json`, into `kb.json` inside the integration; CI fails if the bundle is stale. Entries older than 12 months are flagged.
 
 ### Reviews ([privacydatamap.org](https://privacydatamap.org))
 
@@ -173,7 +173,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | Phase | Scope | Gate to next |
 | --- | --- | --- |
 | 1 — Inventory (done) | Cloud vs local, core vs custom; data-category rules; Exposures view; sidebar panel; change alerts; sensors; report | Tested on a throwaway instance and the maintainer's live instance |
-| 2 — Knowledge base (released, reviews in progress) | 207 entries drafted; review site, medals and GitHub reviews live; next: regional policies | Entries for the most-installed integrations reviewed |
+| 2 — Knowledge base (released, reviews in progress) | 206 entries drafted; review site, medals and GitHub reviews live; next: regional policies | Entries for the most-installed integrations reviewed |
 | 3 — Observation (built, in 0.2.0) | [DNS integration](DNS-INTEGRATION.md): TelltaleDNS, AdGuard Home and Pi-hole, HA host only, learn then alert; contributor tooling; staleness checks in CI | Maintainer's trial: learning over, about a week of alerts looked at, fewer than 5 unidentified domains |
 
 ## Risks

@@ -337,6 +337,7 @@ YOUR_SETUP = frozenset(
         "feedreader",
         "html5",
         "imap",
+        "ios",
         "llmvision",
         "mobile_app",
         "nextcloud",
