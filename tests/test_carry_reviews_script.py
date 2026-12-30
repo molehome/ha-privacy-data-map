@@ -37,3 +37,27 @@ def test_one_statement_for_each_policy(tmp_path, capsys) -> None:
 def test_anything_odd_stops_it(items) -> None:
     with pytest.raises(SystemExit):
         carry.check(items)
+
+
+def test_pairs_lists_only_what_changed(tmp_path, capsys) -> None:
+    old, new = tmp_path / "old.json", tmp_path / "new.json"
+    old.write_text(
+        json.dumps(
+            {
+                "met": {"hash": "0" * 16},
+                "same": {"hash": "b" * 16},
+                "gone": {"hash": "c" * 16},
+            }
+        )
+    )
+    new.write_text(
+        json.dumps(
+            {
+                "met": {"hash": "a" * 16},
+                "same": {"hash": "b" * 16},
+                "added": {"hash": "d" * 16},
+            }
+        )
+    )
+    assert carry.main(["pairs", str(old), str(new)]) == 0
+    assert json.loads(capsys.readouterr().out) == [{**ITEM, "key": "met"}]

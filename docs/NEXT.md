@@ -1,14 +1,31 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-29. v0.1.2 is the latest release; 0.2.0b26 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. **Feature freeze until then: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-30. v0.1.2 is the latest release; 0.2.0b26 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
+
+## Waiting for the maintainer
+
+The fixed questions, the new review page, reviews by pull request and the panel's new parts are built. To put them live, in this order,
+each with his yes:
+
+1. **Settle the open dispute on `discord`** with the present dashboard. Disputes aren't carried across.
+2. **Read what changed on the entries people had confirmed**: `aarlo`, `airthings`, `aladdin_connect`, `alexa_devices`, `anthropic`, `cloud`,
+   `dnsip`, `overkiz` and `alarmdotcom@eu`. Compare with `git diff 8aceb21 -- kb/<domain>.yaml`.
+3. **Live database, first:** `ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';` and
+   `ALTER TABLE reviews ADD COLUMN carried_from TEXT;`. Without them, medals and GitHub reviews fail.
+4. **Push to `main`**, which deploys the site.
+5. **Carry the medals at once:** `python scripts/carry_reviews.py pairs <old kb.json> <new kb.json> > list.json`, with the site's
+   `/data/kb.json` saved before and after, then `python scripts/carry_reviews.py list.json` and run what it prints. Between 4 and 5 those medals show
+   "Needs review". Check them on the site before the next medal refresh.
+6. **One real review by pull request** from a second account.
+7. Release 0.2.0.
 
 ## State
 
 | Part | State |
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | v0.1.2 released 2026-12-29, after v0.1.1 the same day and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). `main` holds what will be 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: the maintainer builds it in early January |
-| Knowledge base (`kb/`) | 209 entries, all drafts ("Needs review"); 5 of them incomplete (`radio_browser`, `dwains_dashboard`, `aemet`: no policy found; `blitzortung`: a short policy that covers its website only; `mobile_app`: see its `gaps`). Another 40 list something that couldn't be checked, under `gaps`. Every "Not stated" answer was rechecked on 2026-12-24 |
+| Knowledge base (`kb/`) | 209 entries, 249 policies counting each region's, every one asked the [21 fixed questions](../kb/_questions.yaml) on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 20 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. Every entry still "Needs review" by a person |
 | What each integration does | A paragraph under the name of all 209 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |

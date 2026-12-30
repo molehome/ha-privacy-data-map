@@ -1,6 +1,9 @@
 """Print the SQL that carries reviews across to an entry's new version. It runs nothing.
 
     python scripts/carry_reviews.py list.json      ("-" reads the list from standard input)
+    python scripts/carry_reviews.py pairs old.json new.json > list.json
+
+"pairs" makes the list from the site's /data/kb.json, saved before and after publishing.
 
 The list: [{"key": "met", "old_hash": "…", "new_hash": "…"}, …]. A key is an integration's
 domain, or domain@region for another region's policy.
@@ -49,7 +52,20 @@ WHERE domain = '{key}' AND entry_hash = '{old}' AND status = 'confirmed' AND car
     AND n.reviewer_hash = reviews.reviewer_hash AND n.status IN ('confirmed', 'held'));"""
 
 
+def pairs(old: dict, new: dict) -> list[dict]:
+    """Every entry whose version changed. Entries without a review are harmless: nothing matches."""
+    return [
+        {"key": k, "old_hash": old[k]["hash"], "new_hash": new[k]["hash"]}
+        for k in sorted(old)
+        if k in new and old[k]["hash"] != new[k]["hash"]
+    ]
+
+
 def main(args: list[str]) -> int:
+    if len(args) == 3 and args[0] == "pairs":
+        old, new = (json.loads(Path(a).read_text()) for a in args[1:])
+        print(json.dumps(check(pairs(old, new)), indent=1))
+        return 0
     if len(args) != 1:
         print(__doc__)
         return 2

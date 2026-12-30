@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2026-12-29, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2026-12-30, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -9,11 +9,13 @@ and queue; this page has what you need first.
 | --- | --- |
 | Latest release | v0.1.2 (29 December): v0.1.1 with new install steps in its README, nothing else. v0.1.1 (same day) was the privacy and safety fixes, on v0.1.0's code. Both made from a temporary branch, because `main` holds 0.2.0 |
 | Next release | **0.2.0, possibly within days. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
-| Latest beta | v0.2.0b26 (b25 plus an end-of-learning card that lists its findings by name, and says when an integration that isn't installed was removed), 0.2.0 but for its number (feature freeze since b18: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b26 (b25 plus an end-of-learning card that lists its findings by name, and says when an integration that isn't installed was removed), 0.2.0 but for its number (feature freeze from b18 to 30 December: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
 
 ## What to do next
+
+**First: [what is waiting for the maintainer](NEXT.md#waiting-for-the-maintainer)**, in that order.
 
 1. **0.2.0 is the maintainer's to release.** Learning ended on 29 December with nothing unidentified. The maintainer decides after
    b24 has run and some alerts have been seen. Look for false alerts and for 5 or more unidentified domains first. Automatic data releases start after it.
