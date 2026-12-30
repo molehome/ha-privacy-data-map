@@ -1,0 +1,300 @@
+domain: alarmdotcom
+policies:
+  main:
+    controllers.0:
+      section: 1. Scope of this Privacy Policy
+      from: If you are an End-User, then
+      to: acting as a data controller
+    stated_data:
+      section: 3. Types of Personal Information We Collect
+      from: name, home or business address, phone number
+      to: usage and alert logs
+    recipients:
+      section: 5. Sharing of Personal Information
+      from: To your Authorized Service Provider, the company
+      to: required or permitted by law
+    regions:
+      section: 9. Transfer of Personal Information from Outside of the United States
+      from: in the United States, where our servers
+      to: data centers are located in the United States
+    transfers:
+      section: 9. Transfer of Personal Information from Outside of the United States
+      from: uses European Commission-approved
+      to: Swiss-U.S. Data Privacy Framework
+    retention.1:
+      section: Retention of Personal Information
+      from: We retain the Personal Information that we collect
+      to: permitted or required under law
+    answers.purposes:
+      section: 4. How We Use the Information We Collect
+      from: Provide the User Interfaces and Services to you
+      to: applicable laws and industry regulations
+    answers.sold:
+      section: 7.3 Notice of Right to Opt-Out of Interest-Based Advertising
+      from: may be deemed by applicable state laws
+      to: of Personal Information
+    answers.advertising:
+      section: 7.3 Notice of Right to Opt-Out of Interest-Based Advertising
+      from: deliver advertisements tailored to your interests
+      to: submit a request directly to us
+    answers.ai_processing:
+      section: 3. Types of Personal Information We Collect
+      from: may be recorded and monitored, including by
+      to: evaluate and make recommendations
+    answers.ai_companies:
+      section: 3. Types of Personal Information We Collect
+      from: Many of these technology solutions and applications
+      to: with these third-party entities
+    answers.access:
+      section: 7.2 Residents in Other States with Privacy Laws
+      from: The right to confirm whether we are processing
+      to: access such Personal Information
+    answers.correction:
+      section: 7.2 Residents in Other States with Privacy Laws
+      from: The right to correct inaccuracies in
+      to: processing of such Personal Information
+    answers.deletion:
+      section: 7.2 Residents in Other States with Privacy Laws
+      from: The right to delete Personal Information
+      to: obtained about you
+    answers.object_or_limit:
+      section: 7.2 Residents in Other States with Privacy Laws
+      from: The right to opt out of the processing
+      to: similarly significant effects
+    answers.requests:
+      section: 7.4 Exercising Your Privacy Rights
+      from: you can exercise any of your rights
+      to: forward your request to your Authorized Service Provider
+  EU:
+    controllers.0:
+      section: Scope
+      from: your information will be processed by Alarm.com
+      to: will remain responsible
+    stated_data:
+      section: Data We Collect and Process on Behalf of Authorized Service Providers
+      from: When using the User Interfaces, you may
+      to: usage and alert logs
+    recipients:
+      section: Data Sharing
+      from: will not disclose your personal data to any
+      to: one of the transferred business assets
+    regions:
+      section: International Data Transfers
+      from: Our servers and offices are located
+      to: processed in the United States
+    transfers:
+      section: International Data Transfers
+      from: We rely on legally-provided mechanisms
+      to: Model Clauses
+    retention.0:
+      section: Retention Period
+      from: We retain the personal data that we collect
+      to: applicable legal requirement
+    answers.purposes:
+      section: Legal Basis for Processing Personal Data
+      from: We process your personal data based on legitimate
+      to: personalize them for your benefit
+    answers.automated_decisions:
+      section: Exercising Your Rights
+      from: We do not make use of automated decision-making
+    answers.access:
+      section: Exercising Your Rights
+      from: You can ask for a copy
+      to: machine readable form
+    answers.correction:
+      section: Exercising Your Rights
+      from: You may view, update, or delete certain
+      to: make changes to its records
+    answers.deletion:
+      section: Exercising Your Rights
+      from: You can ask to erase or delete
+      to: of your personal data
+    answers.object_or_limit:
+      section: Exercising Your Rights
+      from: You can ask to stop using all
+      to: to limit use of it
+    answers.withdraw_consent:
+      section: Exercising Your Rights
+      from: then you can withdraw your consent
+      to: prior to your withdrawal
+    answers.complain:
+      section: Exercising Your Rights
+      from: You have the right to register a complaint
+      to: your personal information
+    answers.requests:
+      section: Exercising Your Rights
+      from: By contacting your Authorized Service Providers
+      to: respond efficiently to your request
+  GB:
+    controllers.0:
+      section: Scope
+      from: your information will be processed by Alarm.com
+      to: will remain responsible
+    stated_data:
+      section: Data We Collect and Process on Behalf of Authorized Service Providers
+      from: When using the User Interfaces, you may
+      to: usage and alert logs
+    recipients:
+      section: Data Sharing
+      from: will not disclose your personal data to any
+      to: one of the transferred business assets
+    regions:
+      section: International Data Transfers
+      from: Our servers and offices are located
+      to: processed in the United States
+    transfers:
+      section: International Data Transfers
+      from: We rely on legally-provided mechanisms
+      to: Model Clauses
+    retention.0:
+      section: Retention Period
+      from: We retain the personal data that we collect
+      to: applicable legal requirement
+    answers.purposes:
+      section: Legal Basis for Processing Personal Data
+      from: We process your personal data based on legitimate
+      to: personalize them for your benefit
+    answers.automated_decisions:
+      section: Exercising Your Rights
+      from: We do not make use of automated decision-making
+    answers.access:
+      section: Exercising Your Rights
+      from: You can ask for a copy
+      to: machine readable form
+    answers.correction:
+      section: Exercising Your Rights
+      from: You may view, update, or delete certain
+      to: make changes to its records
+    answers.deletion:
+      section: Exercising Your Rights
+      from: You can ask to erase or delete
+      to: of your personal data
+    answers.object_or_limit:
+      section: Exercising Your Rights
+      from: You can ask to stop using all
+      to: to limit use of it
+    answers.withdraw_consent:
+      section: Exercising Your Rights
+      from: then you can withdraw your consent
+      to: prior to your withdrawal
+    answers.complain:
+      section: Exercising Your Rights
+      from: contact details for the data protection authority in
+      to: https://ico.org.uk/
+    answers.requests:
+      section: Exercising Your Rights
+      from: By contacting your Authorized Service Providers
+      to: respond efficiently to your request
+  CA:
+    controllers.0:
+      section: Our Privacy Mission
+      from: your information will be processed by Alarm.com
+      to: will remain responsible for processing
+    stated_data:
+      section: Information Collection and Use
+      from: When using the User Interfaces, you may
+      to: usage and alert logs
+    recipients:
+      section: Information Sharing
+      from: will not disclose your Personal Information to any
+      to: one of the transferred business assets
+    regions:
+      section: Cross-Border Transfer of Personal Information
+      from: located in the United States, so your
+      to: foreign provinces or countries
+    transfers:
+      section: Cross-Border Transfer of Personal Information
+      from: In all cases of transfer of your
+      to: the security of your Personal Information
+    retention.0:
+      section: Retention Period
+      from: The Retention Period is generally the period
+      to: such anonymized information indefinitely
+    answers.purposes:
+      section: Information Collection and Use
+      from: We use this Personal Information to provide
+      to: changes to our website or our Services
+    answers.advertising:
+      section: Information Sharing
+      from: if you are an existing customer of
+      to: directly or through a third party
+    answers.automated_decisions:
+      section: Right to Access, Correct and Delete Personal Information
+      from: We do not make use of automated decision-making
+    answers.access:
+      section: Right to Access, Correct and Delete Personal Information
+      from: You have the right to request a copy
+      to: that we hold about you
+    answers.correction:
+      section: Right to Access, Correct and Delete Personal Information
+      from: You may update your Personal Information at
+      to: any time
+    answers.deletion:
+      section: Right to Access, Correct and Delete Personal Information
+      from: right to request that your Personal Information be
+      to: has been used unlawfully
+    answers.withdraw_consent:
+      section: Right to Access, Correct and Delete Personal Information
+      from: you may withdraw your consent at any
+      to: provide you with the Services
+    answers.requests:
+      section: Right to Access, Correct and Delete Personal Information
+      from: In order to exercise your rights, you
+      to: using the contact information below
+  AU:
+    controllers.0:
+      section: Contact Information
+      from: regarding this Privacy Policy, please contact us
+      to: Incorporated
+    stated_data:
+      section: Information Collection and Use
+      from: When using the User Interfaces, you may
+      to: usage and alert logs
+    recipients:
+      section: Information Sharing
+      from: will not use or disclose your Personal Information
+      to: one of the transferred business assets
+    regions:
+      section: Utilizing our User Interfaces from Outside of the United States
+      from: in the United States, where our servers
+      to: central database is operated
+    transfers:
+      section: 'For our Australian customers only: Overseas Disclosure'
+      from: sent outside of Australia to our related
+      to: disclosure or storage of personal information overseas
+    retention.0:
+      section: For our Australian customers only
+      from: We retain the personal information that we
+      to: applicable legal requirement
+    answers.purposes:
+      section: Information Sharing
+      from: as is necessary to provide the Alarm.com
+      to: as required or permitted by law
+    answers.advertising:
+      section: 'For our Australian customers only: Direct marketing'
+      from: We will not use or disclose personal information
+      to: receive no further such communications
+    answers.access:
+      section: 'For our Australian customers only: Access, correction and further information'
+      from: You may request access to any personal
+      to: actually providing you with access
+    answers.correction:
+      section: 'For our Australian customers only: Access, correction and further information'
+      from: we will take reasonable steps, consistent with
+      to: if you so request
+    answers.deletion:
+      section: Right to Access, Correct and Delete Personal Information
+      from: You may view, update, or delete your
+      to: profile and address book pages
+    answers.object_or_limit:
+      section: 'For our Australian customers only: Direct marketing'
+      from: an option for you to elect
+      to: no further such communications
+    answers.complain:
+      section: 'For our Australian customers only: Complaints'
+      from: If you remain unsatisfied with the way
+      to: courses of action which may be available
+    answers.requests:
+      section: Contact Information
+      from: regarding this Privacy Policy, please contact us
+      to: (877)

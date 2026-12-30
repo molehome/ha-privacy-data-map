@@ -37,6 +37,16 @@ any other tool. What an entry looks like otherwise: [kb/README.md](../kb/README.
   presents it that way.
 - **Object or limit** (`object_or_limit`): if only one of the two is offered, say which.
 - **Rights that depend on where people live**: `some`, and say where, unless the entry's region is one that has them: then `yes`.
+  Opting out of adverts, sale or profiling alone is `some`.
+- **A right to refuse something isn't a statement that it happens.** A right to opt out of profiling goes in `object_or_limit`, and
+  `automated_decisions` stays `not_stated`.
+- **Editing some data in the account**, with a wider right only in some places, is `some`.
+- **Tracking in the app** counts: ignore cookie banners, not what the policy says tracking data is used for.
+- **"We don't disclose except…"** without a word about selling is `not_stated` for `sold`.
+- An AI company can be named with no use described: `ai_companies` is `yes` and `ai_processing` is `not_stated`.
+- **Several policies for one region:** cite the main one. Put what only the other says in `notes`, and name it.
+- **"No separate period"** for one kind of data goes in the general retention line, not a line of its own.
+- **Several integrations with one policy** (Google's, for example) get the same answers where the policy says the same for each.
 - `user_controls` now holds product settings only, such as deleting voice history. Leave it out if there are none. "We don't sell your
   data" belongs in `sold`.
 - `training` is gone: use `answers.ai_training`.
@@ -59,7 +69,8 @@ policies:
 - `from` and `to` are the first and last 3 to 6 words of the passage, exactly as on the page. Never more than 8. We keep a location,
   not the text: it belongs to the company.
 - The passage is the shortest one that proves the answer, inside one paragraph if possible. Leave out `to` if `from` is enough.
-- Pick words that appear once on the page, without bullets or line breaks in the middle.
+- For a list built from several sections, point to the main one. If the words repeat, the first place is fine.
+- Pick words without bullets or line breaks in the middle.
 - Check: `python scripts/evidence.py check <domain> --pages <folder>`.
 
 ## Before you finish

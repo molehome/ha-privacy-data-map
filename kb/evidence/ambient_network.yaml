@@ -1,0 +1,75 @@
+domain: ambient_network
+policies:
+  main:
+    controllers.0:
+      section: Privacy Notice for EEA, UK, and Switzerland Residents
+      from: The controller of the personal data collected
+      to: Boothwyn, PA 19061 USA
+    stated_data:
+      section: Information collected from you
+      from: Personal Identifiers, including name, email address
+      to: humidity, pressure, air quality, moisture
+    recipients:
+      section: How We Disclose Your Personal Information
+      from: We may disclose your personal information to our
+      to: forecasting, climate modeling and research
+    regions:
+      section: International Transfers
+      from: U.S. law and the laws of other
+      to: where our servers are located
+    transfers:
+      section: 'EEA/UK/CH (GDPR): International Data Transfers'
+      from: When we transfer personal data, we endeavor
+      to: as otherwise allowed by law
+    retention.0:
+      section: How long we keep your data
+      from: We do not retain data for any longer
+      to: may have for the Personal Information
+    answers.purposes:
+      section: Why We Process Your Information
+      from: Delivering Targeted Ads
+      to: Tracking Purchases & Customer Data
+    answers.sold:
+      section: 'California (CCPA): (4) Sharing Personal Information'
+      from: certain personal information with third party ad
+      to: as defined in CCPA
+    answers.advertising:
+      section: 'California (CCPA): (4) Sharing Personal Information'
+      from: certain personal information with third party ad
+      to: opt-out of these data practices here
+    answers.ai_companies:
+      section: 'EEA/UK/CH (GDPR): Collection and Disclosure of Personal Data'
+      from: following third party controllers for business purposes
+      to: their respective privacy policies
+    answers.automated_decisions:
+      section: 'Colorado (CPA): Profiling'
+      from: We do not profile consumers in furtherance
+      to: similarly significant effects
+    answers.access:
+      section: 'EEA/UK/CH (GDPR): Privacy Rights'
+      from: You have the right to request a copy
+      to: data we hold about you
+    answers.correction:
+      section: 'EEA/UK/CH (GDPR): Privacy Rights'
+      from: right to request that we rectify any incorrect
+      to: information we have about you
+    answers.deletion:
+      section: How long we keep your data
+      from: subject to your right to request we
+      to: delete your Personal Information
+    answers.object_or_limit:
+      section: 'EEA/UK/CH (GDPR): Privacy Rights'
+      from: You have the right to object to our
+      to: subject to some exceptions
+    answers.withdraw_consent:
+      section: 'EEA/UK/CH (GDPR): Privacy Rights'
+      from: You have the right to withdraw your consent
+      to: process your personal data
+    answers.complain:
+      section: 'EEA/UK/CH (GDPR): Privacy Rights'
+      from: You have a right to lodge a complaint
+      to: supervisory authority
+    answers.requests:
+      section: 'EEA/UK/CH (GDPR): Privacy Rights'
+      from: Once you submit a request, we will
+      to: in most cases within 30 days
