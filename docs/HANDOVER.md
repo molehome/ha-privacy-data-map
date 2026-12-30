@@ -40,11 +40,27 @@ The maintainer found these on 30 December. Not started, except where it says so.
   Suggested, waiting for his yes: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `afvalbeheer`. Older versions link to its page, so the page has to go on answering.
 - **`openai_conversation`**: its only policy is a developer guide. OpenAI's privacy policies say that they don't cover what is sent through the API, and that customer agreements do.
   So read the services agreement and the data processing addendum, with the guide beside them, and the privacy policy for the account. Then two readings, as [AI-REVIEW.md](AI-REVIEW.md) says.
+- **`anthropic` and `google_generative_ai_conversation`** have the same problem as OpenAI: API terms or a help article, with the privacy policy not read.
+- **Policies that our reader couldn't open, but a browser can.** They say "Couldn't check", as if the company were at fault. On 30 December an ordinary cloud browser showed the full text for
+  `tesla_fleet` and `tesla_custom` (tesla.com), `ecovacs` (Ireland's; the US, Canadian and Australian links weren't tried) and `nina` (bbk.bund.de). `bureau_of_meteorology` opens too, with its text in sections that have to be clicked open.
+  Not tried yet: `buienradar`, the four `dwd` entries, `rtetempo`, `smart_meter_texas`, `tomorrowio`, `wundergroundpws`.
+  For each: read all of it in the browser, save the text, two separate readings, `readings.py record`. Decline cookies. If a site refuses the browser as well, stop there and say so.
+  The scheduled sweep may already use a browser for this, but only for entries it works on.
+- **Say it better on the page.** "Couldn't check" should make clear that we couldn't open the page, not that the policy is silent. And an entry in that state shouldn't ask people for a review of answers it doesn't have.
 - **Look at the others whose only source is documentation or code**: `analytics`, `dnsip`, `feedparser`, `ios`, `mobile_app`, `national_grid`, `radio_browser`, `smtp`.
   For each: is there a real policy, or is it a provider the user chooses? They shouldn't ask people for a review that can't be done.
 - **No example in an entry may come from the maintainer's own setup**, even as an example. Use none, or an invented one.
 - **The "top 20" on the website uses figures from 21 December** (`site/data/integrations.json`), and nothing refreshes them. `sonoff` has more installs than most of the 20 but no entry, because its manifest says
   it is local. Its own documentation says it uses eWeLink's cloud too. It needs a look, and so does the rule that trusts the manifest.
+
+### Also asked for: a missing region's policy, without GitHub
+
+Asked for by the maintainer on 30 December. Not started. When an entry has no policy for the visitor's region, the only way to send one is "Tell us on GitHub" (`site/build.py`, `data-region-missing`). Most people have no account.
+
+- It should be a form on this site. `/api/policy-submissions` does nearly the same already, for integrations with no policy at all: bot check, https only, a limit per network. It needs a region, and to accept entries that have a policy.
+- `policy_submissions` gets a column for the region: add it to the live database before the Worker that uses it. `policy-submissions.yml`, the sweep and the dashboard have to understand it.
+- The [privacy notice](https://privacydatamap.org/privacy/#policy-links) has to cover it, so put it in the same draft as the dashboard's text.
+- Keep GitHub as the second choice. Show the maintainer the plan and wait for his yes first: it is a new feature and stores something new.
 
 ### 2. The week after
 
