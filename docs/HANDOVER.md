@@ -17,6 +17,16 @@ and queue; this page has what you need first.
 
 Written on the evening of 30 December 2026. The website, the 21 questions, the new medals and 0.2.0b27 went out that day.
 
+**Questions waiting for the maintainer:**
+
+1. Feedparser out, and SMTP into the Waste Collection plan? ([facts](#smtp-and-feedparser-waiting-for-his-answer))
+2. The [plan for Waste Collection Schedule](#waste-collection-schedule-needs-a-plan): does he agree?
+3. The sites that don't allow automated readers: who reads them? ([list](#go-back-through-every-entry-with-no-medal))
+4. A small beta 28 before 0.2.0? ([why](#3-before-020))
+5. A form for a missing region's policy: he gets [a plan](#also-asked-for-a-missing-regions-policy-without-github) first.
+
+The dashboard comes first, and none of these hold it up.
+
 ### 1. 31 December: the management dashboard goes live
 
 Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launch): do 2 to 8, and stop before 9. Checked on 30 December: nothing of it is live. There is no Worker
@@ -40,7 +50,7 @@ the policy is fine and our reader wasn't. 27 policies have no medal, after he ha
 | Group | Entries | What to do |
 | --- | --- | --- |
 | **The user chooses the provider**, so there is no one policy | `waste_collection_schedule` | Stays, by the maintainer's decision. [It needs a plan](#waste-collection-schedule-needs-a-plan) |
-| **The same, not decided** | `smtp`, `feedparser` | He wants to know more about them first. Leave them until he says |
+| **The same, not decided** | `smtp`, `feedparser` | [Facts and a suggestion](#smtp-and-feedparser-waiting-for-his-answer). He was asked on 30 December and hasn't answered: leave both as they are until he does |
 | **Terms or documentation where a policy should be** | `openai_conversation`, `google_generative_ai_conversation`, `national_grid`, `analytics` | Find the documents that really apply, and read those. For OpenAI: its privacy policies say they don't cover what is sent through the API, and that customer agreements do. So the services agreement and the data processing addendum, and the privacy policy for the account |
 | **The page needs a real browser** | `tesla_fleet`, `tesla_custom`, `bureau_of_meteorology`; try `wundergroundpws`, `buienradar`, `tomorrowio`, `smart_meter_texas` | On 30 December Tesla's (Ireland) and the bureau's opened in full in an ordinary browser. The bureau's text is in sections that have to be clicked open. Read all of it, save the text, two separate readings, `readings.py record` |
 | **The site doesn't allow automated readers** | `dwd`, `dwd_pollenflug`, `dwd_weather`, `dwd_weather_warnings`, `ecovacs` (all four policies), `nina`, `rtetempo` | **Never with a browser that a program drives**: that is another way into a page that refuses ([AI-REVIEW.md](AI-REVIEW.md#before-reading)). A person has to open and read it. Ask the maintainer how: he, or a reviewer, or leave it and say so |
@@ -75,6 +85,25 @@ The maintainer keeps this one (30 December): many homes have it, and it does sen
 3. **Later, perhaps: a list of providers' privacy notices** that people send in, by country. That is hundreds of policies. Decide first whether it is worth it, and whether a link without a review is enough.
 
 The same kind of page could suit others where the user chooses. Start with this one.
+
+### SMTP and Feedparser: waiting for his answer
+
+| | SMTP | Feedparser |
+| --- | --- | --- |
+| What it does | Sends emails from Home Assistant, such as an alert with a camera picture | Shows headlines from the news feeds (RSS) someone chooses |
+| Who makes it | Built into Home Assistant | A custom integration |
+| Homes counted, 30 December | 14,007 | 1,619 |
+| What leaves home | The whole email: text, pictures, both addresses, and the sign-in for the mail server | A request for each feed. The publisher sees the internet address and how often |
+| Who gets it | The mail provider set up | Each feed's publisher |
+| How much it matters | Can be a lot: pictures, alarm states, who is home | Little |
+| A policy to review | None of its own | None of its own |
+
+**Suggested, not agreed:**
+
+- **Feedparser: take it out.** It sends very little, and Home Assistant's own `feedreader` is already left out for the same reason.
+- **SMTP: keep it, but not as a policy to review.** Give it the same kind of page as Waste Collection Schedule, and let the panel name the mail server that is set up. `imap` is already left out; if SMTP gets a page, ask whether that should too.
+
+**Ask him first:** remove Feedparser, and add SMTP to the Waste Collection plan?
 
 ### Also asked for: a missing region's policy, without GitHub
 
