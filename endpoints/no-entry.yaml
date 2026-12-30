@@ -1,0 +1,4 @@
+# Integrations with no knowledge-base entry whose addresses we still sort, so that DNS lookups can name them.
+# domain: why. Read by scan_endpoints.py and curate_endpoints.py. Their rules are in decisions.yaml as usual.
+mobile_app: "Entry taken out on 30 December 2026. Many homes have it."
+radio_browser: "Entry taken out on 30 December 2026. New homes get it by default."

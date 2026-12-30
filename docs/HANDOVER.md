@@ -35,15 +35,15 @@ Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launc
 ### Go back through every entry with no medal
 
 Asked for by the maintainer on 30 December: "make sure we did the right thing". He found that some can't be reviewed, some cite documentation or code instead of a policy, and some say "Couldn't check" when
-the policy is fine and our reader wasn't. 30 policies have no medal. Not started, except where it says so. **Agree the approach for each group with him first.**
+the policy is fine and our reader wasn't. 28 policies have no medal, after he had `mobile_app` and `radio_browser` taken out that evening. `ios` is the same case as `mobile_app`: ask him about it. Not started, except where it says so. **Agree the approach for each group with him first.**
 
 | Group | Entries | What to do |
 | --- | --- | --- |
-| **The user chooses the provider**, so there is no one policy | `waste_collection_schedule`, `feedparser`, `smtp` | Suggested: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `imap`. Older versions link to these pages, so each address has to go on answering |
+| **The user chooses the provider**, so there is no one policy | `waste_collection_schedule`, `feedparser`, `smtp` | Suggested: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `imap`. The maintainer's rule, 30 December: the integration says "Depends on your setup" unless it can detect where data goes, and it doesn't belong on the review site. Also add it to `YOUR_SETUP` in `kb.py` and, for its addresses, `endpoints/no-entry.yaml`. Older versions link to these pages, so each address has to go on answering |
 | **Terms or documentation where a policy should be** | `openai_conversation`, `google_generative_ai_conversation`, `national_grid`, `analytics` | Find the documents that really apply, and read those. For OpenAI: its privacy policies say they don't cover what is sent through the API, and that customer agreements do. So the services agreement and the data processing addendum, and the privacy policy for the account |
 | **The page needs a real browser** | `tesla_fleet`, `tesla_custom`, `bureau_of_meteorology`; try `wundergroundpws`, `buienradar`, `tomorrowio`, `smart_meter_texas` | On 30 December Tesla's (Ireland) and the bureau's opened in full in an ordinary browser. The bureau's text is in sections that have to be clicked open. Read all of it, save the text, two separate readings, `readings.py record` |
 | **The site doesn't allow automated readers** | `dwd`, `dwd_pollenflug`, `dwd_weather`, `dwd_weather_warnings`, `ecovacs` (all four policies), `nina`, `rtetempo` | **Never with a browser that a program drives**: that is another way into a page that refuses ([AI-REVIEW.md](AI-REVIEW.md#before-reading)). A person has to open and read it. Ask the maintainer how: he, or a reviewer, or leave it and say so |
-| **No policy exists that we could find** | `aemet`, `radio_browser`, `dwains_dashboard`, `ios`, `mobile_app` | Search once more. If there is still none, the page should say "publishes no privacy policy", which is a finding, and not ask for a review of answers it doesn't have |
+| **No policy exists that we could find** | `aemet`, `dwains_dashboard`, `ios` | Search once more. If there is still none, the page should say "publishes no privacy policy", which is a finding, and not ask for a review of answers it doesn't have |
 | **Never gets Bronze** | `privacy_data_map` | Right as it is. Only people can check our own |
 
 Also check `anthropic` (Silver, but based on a help article; its privacy policy and commercial terms weren't read) and `dnsip` (Silver, documentation only).
@@ -77,7 +77,7 @@ Asked for by the maintainer on 30 December. Not started. When an entry has no po
 
 ### 3. Before 0.2.0
 
-1. **Small beta 28?** Suggested on 30 December, not decided. `main` has one code change that no beta had (old medal downloads, [below](#known-and-expected)). A beta with it means that what is released is what was tested.
+1. **Small beta 28?** Suggested on 30 December, not decided. `main` has code that no beta had: old medal downloads ([below](#known-and-expected)), "Depends on your setup" for integrations with no entry, and the phone rule moved out of the knowledge base. A beta with it means that what is released is what was tested.
 2. **The latest beta runs well** on the maintainer's own system. Look for false alerts.
 3. **Upgrade from every published version again**: `python scripts/upgrade_versions.py /tmp/upgrades`. Also on Home Assistant 2027.1 once it is out, with `scripts/demo_home.py`.
 4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.

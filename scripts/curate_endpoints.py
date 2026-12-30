@@ -23,6 +23,7 @@ KB = ROOT / "kb"
 RAW = ROOT / "endpoints" / "raw"
 OUT = KB / "endpoints"
 DECISIONS = ROOT / "endpoints" / "decisions.yaml"
+NO_ENTRY = ROOT / "endpoints" / "no-entry.yaml"
 EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
 
 # Shared clouds and CDNs: never identify an integration on their own.
@@ -300,10 +301,17 @@ def summarise_sources(hits: list[dict]) -> list[str]:
 def curate(domain: str, decisions: dict) -> dict | None:  # noqa: PLR0912
     raw_path = RAW / f"{domain}.json"
     entry_path = KB / f"{domain}.yaml"
-    if not raw_path.exists() or not entry_path.exists():
+    known = entry_path.exists()
+    if not raw_path.exists() or not (
+        known or domain in yaml.safe_load(NO_ENTRY.read_text())
+    ):
         return None
     raw = json.loads(raw_path.read_text())
-    entry = yaml.safe_load(entry_path.read_text())
+    entry = (
+        yaml.safe_load(entry_path.read_text())
+        if known
+        else {"domain": domain, "name": "", "vendor": "", "policies": []}
+    )
     vdoms, vwords = vendor_domains(entry), vendor_words(entry)
     by_host: dict[str, list] = {}
     for h in raw["hits"]:

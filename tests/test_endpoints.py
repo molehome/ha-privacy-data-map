@@ -17,10 +17,12 @@ KINDS = {"vendor", "auth", "shared", "telemetry", "web", "optional", "selectable
 COVERAGE = {"code", "partial", "depends", "none"}
 ENTRIES = {p.stem for p in KB.glob("*.yaml") if not p.name.startswith("_")}
 FILES = sorted(ENDPOINTS.glob("*.yaml"))
+NO_ENTRY = set(yaml.safe_load((DECISIONS.parent / "no-entry.yaml").read_text()))
 
 
 def test_every_entry_has_endpoints():
-    assert {p.stem for p in FILES} == ENTRIES
+    assert not NO_ENTRY & ENTRIES
+    assert {p.stem for p in FILES} == ENTRIES | NO_ENTRY
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
@@ -43,7 +45,7 @@ def test_endpoint_file(path):
 
 def test_decisions_name_real_integrations():
     decisions = yaml.safe_load(DECISIONS.read_text())
-    unknown = set(decisions) - ENTRIES - {"*"}
+    unknown = set(decisions) - ENTRIES - NO_ENTRY - {"*"}
     assert not unknown, f"decisions for integrations not in the KB: {sorted(unknown)}"
     for domain, rules in decisions.items():
         for key, kind in rules.items():

@@ -72,6 +72,8 @@ To refresh it by hand: `python scripts/update_medals.py && python scripts/build_
 
 ## Adding or changing an entry
 
+First look in [`docs/kb-no-vendor.yaml`](../docs/kb-no-vendor.yaml): integrations listed there get no entry. If someone asks for one, tell them why and close the issue.
+
 1. Copy [`_template.yaml`](_template.yaml) to `kb/<domain>.yaml` (the file name must match `domain`).
 2. Read [docs/READING-POLICIES.md](../docs/READING-POLICIES.md). Fill in only what the vendor publishes, with a source for each statement, and write
    where each answer is in `evidence/<domain>.yaml`. Check it with `python scripts/evidence.py check <domain>`.

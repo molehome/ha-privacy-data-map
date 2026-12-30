@@ -73,6 +73,8 @@ class IntegrationRecord:
     own_server: bool = False
     # Set up in configuration.yaml, with no entry in the interface.
     yaml: bool = False
+    # No knowledge-base entry, and none to expect: it depends on how it is set up.
+    your_setup: bool = False
 
 
 # Entity domains that are handed something to say, read or answer.
@@ -351,10 +353,11 @@ async def async_scan(  # noqa: PLR0912, PLR0915
             connection, evidence = verdict.connection, verdict.evidence
             note = verdict.note or note
         entry_kb = knowledge.get(domain)
+        rules = entry_kb or kb_module.SETUP_RULES.get(domain)
         from_setup = own_server = False
-        if entry_kb and not says_cloud:
+        if rules and not says_cloud:
             override = kb_module.connection_override(
-                entry_kb, config_entries_by_domain.get(domain, [])
+                rules, config_entries_by_domain.get(domain, [])
             )
             if override:
                 connection, note = CONNECTION_CLOUD, override
@@ -389,7 +392,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                 own_server=own_server,
                 yaml=domain in only_yaml,
                 entities_stay=bool(
-                    from_setup and entry_kb and kb_module.entities_stay(entry_kb)
+                    from_setup and rules and kb_module.entities_stay(rules)
                 )
                 or bool(
                     in_yaml
@@ -405,6 +408,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
                 )
                 if entry_kb
                 else None,
+                your_setup=not entry_kb and domain in kb_module.YOUR_SETUP,
             )
         )
 

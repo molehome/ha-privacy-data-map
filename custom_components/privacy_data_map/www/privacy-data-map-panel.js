@@ -634,7 +634,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           i.connection === "cloud" && i.leaves_home === false
             ? esc(i.note || "Not sending")
             : i.connection === "cloud"
-            ? `${["likely", "told"].includes(i.evidence) ? (i.evidence === "likely" ? "Probably leaves your home" : "Leaves your home") : i.kb ? kbCell(i.kb) : "Not in knowledge base yet"}${
+            ? `${["likely", "told"].includes(i.evidence) ? (i.evidence === "likely" ? "Probably leaves your home" : "Leaves your home") : i.kb ? kbCell(i.kb) : i.your_setup ? "Depends on your setup" : "Not in knowledge base yet"}${
                 i.note ? `<div class="small note">${esc(i.note)}</div>` : ""
               }`
             : i.connection === "unknown"
@@ -1698,7 +1698,7 @@ function buildMarkdown(report) {
       }${i.note ? ` (${i.note})` : ""} | ${
         [...i.categories.map((c) => labels[c] || c), ...(i.receives ? ["depends on what you send it"] : [])].join(", ") || "-"
       } | ${
-        i.connection === "cloud" && i.leaves_home !== false ? kbText(i.kb) : "-"
+        i.connection === "cloud" && i.leaves_home !== false ? (i.your_setup ? "Depends on your setup" : kbText(i.kb)) : "-"
       } | ${EVIDENCE_LABELS[i.evidence] || i.evidence} |`
     );
   }

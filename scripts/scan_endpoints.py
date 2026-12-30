@@ -229,7 +229,10 @@ def fetch(url: str, timeout: int = 60) -> bytes:
 
 
 def kb_domains() -> list[str]:
-    return sorted(p.stem for p in KB.glob("*.yaml") if not p.name.startswith("_"))
+    """Every entry, and the few integrations we only keep addresses for."""
+    entries = {p.stem for p in KB.glob("*.yaml") if not p.name.startswith("_")}
+    no_entry = ROOT / "endpoints" / "no-entry.yaml"
+    return sorted(entries | set(yaml.safe_load(no_entry.read_text())))
 
 
 def core_tree(version: str) -> Path:

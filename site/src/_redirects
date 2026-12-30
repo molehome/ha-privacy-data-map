@@ -2,3 +2,8 @@
 # bmw_connected_drive: removed from Home Assistant in 2026.10; BavarianData replaced it.
 /kb/bmw_connected_drive/ /kb/bavariandata/ 301
 /review/bmw_connected_drive/ /review/bavariandata/ 301
+# Taken out on 30 December 2026: there is no policy of their own to read. Older versions link here.
+/kb/mobile_app/ /kb/ 302
+/review/mobile_app/ /kb/ 302
+/kb/radio_browser/ /kb/ 302
+/review/radio_browser/ /kb/ 302

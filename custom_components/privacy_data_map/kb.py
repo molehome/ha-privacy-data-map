@@ -322,6 +322,47 @@ def summarise(
     }
 
 
+# Where the data goes is up to the user, or there is no policy to read, so these get no entry. The panel says so,
+# and still shows what the setup gives away. The same list as docs/kb-no-vendor.yaml: a test checks.
+YOUR_SETUP = frozenset(
+    {
+        "afvalbeheer",
+        "afvalwijzer",
+        "ai_automation_suggester",
+        "caldav",
+        "cert_expiry",
+        "epex_spot",
+        "extended_openai_conversation",
+        "f1_sensor",
+        "feedreader",
+        "html5",
+        "imap",
+        "llmvision",
+        "mobile_app",
+        "nextcloud",
+        "opower",
+        "radio_browser",
+        "remote_calendar",
+        "scrape",
+        "uptime_kuma",
+        "webdav",
+    }
+)
+
+# The same kind of rule as an entry's `connection_override`, for integrations that have no entry.
+SETUP_RULES: dict[str, dict[str, Any]] = {
+    "mobile_app": {
+        "connection_override": {
+            "cloud_when_entry_has": "app_data.push_url",
+            "entities_stay": True,
+            "note": "Notifications to at least one phone can go through Google's push service, and on "
+            "to Apple's for an iPhone. Location and sensor readings come straight to your Home "
+            "Assistant, or through Home Assistant Cloud if you use it.",
+        }
+    }
+}
+
+
 def connection_override(
     entry: dict[str, Any], config_entries: list[ConfigEntry]
 ) -> str | None:

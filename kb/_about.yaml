@@ -720,12 +720,6 @@ miele:
     supported.
   source: https://www.home-assistant.io/integrations/miele/
 
-mobile_app:
-  text: >-
-    Links the Home Assistant app on your phone or tablet to your home. It lets Home Assistant send
-    you notifications, and can share your phone's location, battery and other sensors with it.
-  source: https://www.home-assistant.io/integrations/mobile_app/
-
 myenergi:
   text: >-
     Connects myenergi devices, including the zappi car charger, eddi hot water diverter, harvi
@@ -921,12 +915,6 @@ rachio:
     Controls Rachio sprinkler systems and smart hose timers. You can start and stop zones and
     schedules, turn on a rain delay, and see when watering is planned.
   source: https://www.home-assistant.io/integrations/rachio/
-
-radio_browser:
-  text: >-
-    Lets you browse and play thousands of internet radio stations from around the world on your
-    speakers. It uses a free directory run by volunteers.
-  source: https://www.home-assistant.io/integrations/radio_browser/
 
 renault:
   text: >-
