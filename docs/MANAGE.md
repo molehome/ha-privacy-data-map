@@ -221,7 +221,25 @@ With Claude off, analyses stop when the daily task does. People can settle every
 - **The Claude API was never called.** Requests follow its documentation as read on 30 December 2026. Pages that need a browser, PDFs and very long policies go to a person.
 - **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"
   until someone runs `scripts/readings.py`.
-- **No emails** about new work.
+- **No emails** about new work: [next on the list](#morning-email).
+
+## Morning email
+
+**Asked for by the maintainer on 30 December 2026. Not started.**
+
+What was asked:
+
+- An email in the morning if something in the queue is waiting for that person. Nothing waiting, no email.
+- Everyone with access can turn their own on and off.
+
+Proposed, still to agree:
+
+- **What counts as waiting:** what that person may decide or has claimed, by the rules in `roles.js`. Not what someone else has claimed, their own submissions, or companies they work for.
+- **What it says:** how many of each kind, the oldest one's age, and a link to the dashboard. No reviewer's words, no names, and no link that signs anyone in.
+- **When:** once a day, about 07:30 UK time, summer and winter. Never twice for one day, and one failed email doesn't stop the others.
+- **Off until someone turns it on**, on "You". Only an owner sees who has it on, and nobody can turn it on for someone else.
+- **It needs an address, and today none is kept**, only fingerprints. So: keep one proven address per person who turns it on, encrypted, and delete it when they turn it off or leave. The [privacy notice](#privacy-notice) has to say so first.
+- Turning it on, or changing the address, needs the second check, as other changes to an account do. The email says how to turn it off.
 
 ## Replacing the fortnightly sweep
 

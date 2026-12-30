@@ -14,6 +14,8 @@ Still to do, in this order:
 2. **One real review by pull request** from a second account.
 3. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again.
 
+Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
+
 ## State
 
 | Part | State |
