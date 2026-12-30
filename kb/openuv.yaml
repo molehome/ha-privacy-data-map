@@ -4,6 +4,7 @@ name: OpenUV
 vendor: OpenUV.io
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,8 +21,8 @@ controllers:
   role: Not stated; the page footer names FullStack Cafe Ltd.
   source: https://www.openuv.io/kb/privacy
 stated_data:
-  statement: It doesn't list what it collects. It says it asks for personal information only when it needs it to provide
-    a service, with your knowledge and consent.
+  statement: It doesn't list what it collects. It says it asks for personal information only when it needs it to provide a
+    service, with your knowledge and consent.
   source: https://www.openuv.io/kb/privacy
 recipients:
   statement: It says it doesn't share information that identifies you publicly or with third parties, except when the law

@@ -4,6 +4,7 @@ name: Environment Canada
 vendor: Environment and Climate Change Canada
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -32,8 +33,8 @@ regions:
     data is kept.
   source: https://www.canada.ca/en/transparency/privacy.html
 transfers:
-  statement: No protection is named. It says analytics information held in the United States could be shared if American
-    law requires it.
+  statement: No protection is named. It says analytics information held in the United States could be shared if American law
+    requires it.
   source: https://www.canada.ca/en/transparency/privacy.html
 retention:
 - data: Web analytics information
@@ -44,8 +45,8 @@ retention:
   source: https://www.canada.ca/en/transparency/privacy.html
 answers:
   purposes:
-    statement: Improve government websites, test pages and show content it thinks is relevant to you, answer questions,
-      spot attempts to damage the site, and for security statistics, audit, research, planning and reporting.
+    statement: Improve government websites, test pages and show content it thinks is relevant to you, answer questions, spot
+      attempts to damage the site, and for security statistics, audit, research, planning and reporting.
     source: https://www.canada.ca/en/transparency/privacy.html
   sold:
     answer: not_stated
@@ -77,8 +78,8 @@ answers:
     source: https://www.canada.ca/en/transparency/privacy.html
   access:
     answer: 'yes'
-    statement: It says you have a right of access to your personal information, and that you will be told how to use it
-      when information is needed from you.
+    statement: It says you have a right of access to your personal information, and that you will be told how to use it when
+      information is needed from you.
     source: https://www.canada.ca/en/transparency/privacy.html
   correction:
     answer: not_stated

@@ -4,6 +4,7 @@ name: Spotify
 vendor: Spotify
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,17 +26,17 @@ stated_data:
     if you use them; age check photos; data from partners.
   source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
 recipients:
-  statement: Suppliers; payment, advertising and marketing partners; podcast hosts; academic researchers, in coded form;
-    Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and labels
-    you choose to share with.
+  statement: Suppliers; payment, advertising and marketing partners; podcast hosts; academic researchers, in coded form; Spotify
+    companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and labels you choose
+    to share with.
   source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
 regions:
-  statement: In several countries, including some whose data protection laws may be weaker than those of the EU or where
-    you live. This page names no countries and doesn't say where data is stored.
+  statement: In several countries, including some whose data protection laws may be weaker than those of the EU or where you
+    live. This page names no countries and doesn't say where data is stored.
   source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
 transfers:
-  statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others, plus
-    extra protections such as encryption, pseudonymisation and transfer impact assessments.
+  statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others, plus extra
+    protections such as encryption, pseudonymisation and transfer impact assessments.
   source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
 retention:
 - data: Personal data in general
@@ -66,8 +67,8 @@ answers:
     source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   advertising:
     answer: 'yes'
-    statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that off
-      in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing. Marketing
+    statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that off in
+      the Tailored Ads setting, but still get adverts based on your registration details and what you're playing. Marketing
       messages have their own settings.
     source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   ai_training:
@@ -85,8 +86,8 @@ answers:
     source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   ai_opt_out:
     answer: some
-    statement: No AI setting is mentioned. Spotify bases model training on its legitimate interests, and you can object
-      to uses on that basis by contacting it.
+    statement: No AI setting is mentioned. Spotify bases model training on its legitimate interests, and you can object to
+      uses on that basis by contacting it.
     source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   automated_decisions:
     answer: 'no'
@@ -109,8 +110,8 @@ answers:
     source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: you can object to tailored advertising and to uses based on legitimate interests, and ask Spotify
-      to stop some or all use, for example if your data is wrong or no longer needed.'
+    statement: 'Both: you can object to tailored advertising and to uses based on legitimate interests, and ask Spotify to
+      stop some or all use, for example if your data is wrong or no longer needed.'
     source: https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB
   withdraw_consent:
     answer: 'yes'
@@ -145,22 +146,22 @@ by_region:
       role: controller
       source: https://www.spotify.com/ie/legal/privacy-policy/
     stated_data:
-      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists,
-        AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and
-        precise location if you use them; age check photos; data from partners.
+      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI
+        prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise
+        location if you use them; age check photos; data from partners.
       source: https://www.spotify.com/ie/legal/privacy-policy/
     recipients:
       statement: Suppliers; payment, advertising and marketing partners; podcast hosts; academic researchers, in coded form;
-        Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and
-        labels you choose to share with.
+        Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and labels
+        you choose to share with.
       source: https://www.spotify.com/ie/legal/privacy-policy/
     regions:
       statement: In several countries, including some whose data protection laws may be weaker than those of the EU or where
         you live. This page names no countries and doesn't say where data is stored.
       source: https://www.spotify.com/ie/legal/privacy-policy/
     transfers:
-      statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others,
-        plus extra protections such as encryption, pseudonymisation and transfer impact assessments.
+      statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others, plus
+        extra protections such as encryption, pseudonymisation and transfer impact assessments.
       source: https://www.spotify.com/ie/legal/privacy-policy/
     retention:
     - data: Personal data in general
@@ -191,9 +192,9 @@ by_region:
         source: https://www.spotify.com/ie/legal/privacy-policy/
       advertising:
         answer: 'yes'
-        statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that
-          off in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing.
-          Marketing messages have their own settings.
+        statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that off
+          in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing. Marketing
+          messages have their own settings.
         source: https://www.spotify.com/ie/legal/privacy-policy/
       ai_training:
         answer: 'yes'
@@ -215,8 +216,8 @@ by_region:
         source: https://www.spotify.com/ie/legal/privacy-policy/
       automated_decisions:
         answer: 'no'
-        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant
-          effects on you.
+        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant effects
+          on you.
         source: https://www.spotify.com/ie/legal/privacy-policy/
       access:
         answer: 'yes'
@@ -258,6 +259,7 @@ by_region:
       source: https://www.spotify.com/ie/legal/privacy-policy/
     - statement: Choose which marketing messages you get in Notification Settings.
       source: https://www.spotify.com/ie/legal/privacy-policy/
+    settled: '2026-12-30'
   US:
     policies:
     - title: Spotify Privacy Policy (US)
@@ -269,14 +271,14 @@ by_region:
       role: controller
       source: https://www.spotify.com/us/legal/privacy-policy/
     stated_data:
-      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists,
-        AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and
-        precise location if you use them; age check photos; data from partners.
+      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI
+        prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise
+        location if you use them; age check photos; data from partners.
       source: https://www.spotify.com/us/legal/privacy-policy/
     recipients:
       statement: Suppliers; payment, advertising and marketing partners; podcast hosts; academic researchers, in coded form;
-        Spotify companies; a buyer of the business; courts and authorities; other users; event partners for tickets; and
-        apps, devices, artists and labels you choose to share with.
+        Spotify companies; a buyer of the business; courts and authorities; other users; event partners for tickets; and apps,
+        devices, artists and labels you choose to share with.
       source: https://www.spotify.com/us/legal/privacy-policy/
     regions:
       statement: 'In several countries: Spotify sends data to group companies, subcontractors and partners internationally.
@@ -317,8 +319,8 @@ by_region:
       advertising:
         answer: 'yes'
         statement: Shared with advertising and marketing partners, though not for under-18s by default, and used to tailor
-          adverts. Opt out in the Tailored Ads setting, or with the "Your Privacy Choices" link or a browser signal. You
-          still get other adverts.
+          adverts. Opt out in the Tailored Ads setting, or with the "Your Privacy Choices" link or a browser signal. You still
+          get other adverts.
         source: https://www.spotify.com/us/legal/privacy-policy/
       ai_training:
         answer: 'yes'
@@ -339,8 +341,8 @@ by_region:
         source: https://www.spotify.com/us/legal/privacy-policy/
       automated_decisions:
         answer: 'no'
-        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant
-          effects on you.
+        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant effects
+          on you.
         source: https://www.spotify.com/us/legal/privacy-policy/
       access:
         answer: 'yes'
@@ -370,8 +372,8 @@ by_region:
         source: https://www.spotify.com/us/legal/privacy-policy/
       requests:
         statement: Use the Account Privacy page, or contact the data protection officer at privacy@spotify.com or by post
-          in New York. Spotify checks your account details first. Someone you authorise can ask for you, and you may be
-          able to appeal a refusal.
+          in New York. Spotify checks your account details first. Someone you authorise can ask for you, and you may be able
+          to appeal a refusal.
         source: https://www.spotify.com/us/legal/privacy-policy/
     user_controls:
     - statement: Turn tailored adverts off in the Tailored Ads setting.
@@ -382,6 +384,7 @@ by_region:
       source: https://www.spotify.com/us/legal/privacy-policy/
     - statement: Choose which marketing messages you get in Notification Settings.
       source: https://www.spotify.com/us/legal/privacy-policy/
+    settled: '2026-12-30'
   CA:
     policies:
     - title: Spotify Privacy Policy (Canada)
@@ -393,22 +396,22 @@ by_region:
       role: controller
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
     stated_data:
-      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists,
-        AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and
-        precise location if you use them; age check photos; data from partners.
+      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI
+        prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise
+        location if you use them; age check photos; data from partners.
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
     recipients:
       statement: Suppliers; payment, advertising and marketing partners; podcast hosts; academic researchers, in coded form;
-        Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and
-        labels you choose to share with.
+        Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and labels
+        you choose to share with.
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
     regions:
       statement: In several countries, including some whose data protection laws may be weaker than those of the EU or where
         you live. This page names no countries and doesn't say where data is stored.
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
     transfers:
-      statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others,
-        plus extra protections such as encryption, pseudonymisation and transfer impact assessments.
+      statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others, plus
+        extra protections such as encryption, pseudonymisation and transfer impact assessments.
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
     retention:
     - data: Personal data in general
@@ -439,9 +442,9 @@ by_region:
         source: https://www.spotify.com/ca-en/legal/privacy-policy/
       advertising:
         answer: 'yes'
-        statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that
-          off in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing.
-          Marketing messages have their own settings.
+        statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that off
+          in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing. Marketing
+          messages have their own settings.
         source: https://www.spotify.com/ca-en/legal/privacy-policy/
       ai_training:
         answer: 'yes'
@@ -463,8 +466,8 @@ by_region:
         source: https://www.spotify.com/ca-en/legal/privacy-policy/
       automated_decisions:
         answer: 'no'
-        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant
-          effects on you.
+        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant effects
+          on you.
         source: https://www.spotify.com/ca-en/legal/privacy-policy/
       access:
         answer: 'yes'
@@ -506,6 +509,7 @@ by_region:
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
     - statement: Choose which marketing messages you get in Notification Settings.
       source: https://www.spotify.com/ca-en/legal/privacy-policy/
+    settled: '2026-12-30'
   AU:
     policies:
     - title: Spotify Privacy Policy (Australia)
@@ -517,22 +521,22 @@ by_region:
       role: controller
       source: https://www.spotify.com/au/legal/privacy-policy/
     stated_data:
-      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists,
-        AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and
-        precise location if you use them; age check photos; data from partners.
+      statement: Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI
+        prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise
+        location if you use them; age check photos; data from partners.
       source: https://www.spotify.com/au/legal/privacy-policy/
     recipients:
       statement: Suppliers; payment, advertising and marketing partners; podcast hosts; academic researchers, in coded form;
-        Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and
-        labels you choose to share with.
+        Spotify companies; a buyer of the business; courts and authorities; other users; and apps, devices, artists and labels
+        you choose to share with.
       source: https://www.spotify.com/au/legal/privacy-policy/
     regions:
       statement: In several countries, including some whose data protection laws may be weaker than those of the EU or where
         you live. This page names no countries and doesn't say where data is stored.
       source: https://www.spotify.com/au/legal/privacy-policy/
     transfers:
-      statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others,
-        plus extra protections such as encryption, pseudonymisation and transfer impact assessments.
+      statement: European Commission adequacy decisions for some countries and Standard Contractual Clauses for others, plus
+        extra protections such as encryption, pseudonymisation and transfer impact assessments.
       source: https://www.spotify.com/au/legal/privacy-policy/
     retention:
     - data: Personal data in general
@@ -563,9 +567,9 @@ by_region:
         source: https://www.spotify.com/au/legal/privacy-policy/
       advertising:
         answer: 'yes'
-        statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that
-          off in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing.
-          Marketing messages have their own settings.
+        statement: Shared with advertising and marketing partners, and used to tailor adverts to you. You can turn that off
+          in the Tailored Ads setting, but still get adverts based on your registration details and what you're playing. Marketing
+          messages have their own settings.
         source: https://www.spotify.com/au/legal/privacy-policy/
       ai_training:
         answer: 'yes'
@@ -587,8 +591,8 @@ by_region:
         source: https://www.spotify.com/au/legal/privacy-policy/
       automated_decisions:
         answer: 'no'
-        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant
-          effects on you.
+        statement: Spotify says it makes no decisions by automated means alone that have legal or similarly significant effects
+          on you.
         source: https://www.spotify.com/au/legal/privacy-policy/
       access:
         answer: 'yes'
@@ -630,5 +634,6 @@ by_region:
       source: https://www.spotify.com/au/legal/privacy-policy/
     - statement: Choose which marketing messages you get in Notification Settings.
       source: https://www.spotify.com/au/legal/privacy-policy/
+    settled: '2026-12-30'
 gaps:
 - The California Notice at Collection, which the US policy links to, has not been read.

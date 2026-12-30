@@ -4,6 +4,7 @@ name: Homematic IP Cloud
 vendor: Homematic IP (eQ-3)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -56,8 +57,8 @@ retention:
   source: https://homematic-ip.com/en/data-protection-app
 answers:
   purposes:
-    statement: Let the app control your devices, keep the system stable and secure, detect attacks and take legal action
-      over misuse, offer location features such as shading, and improve the app with anonymised usage data.
+    statement: Let the app control your devices, keep the system stable and secure, detect attacks and take legal action over
+      misuse, offer location features such as shading, and improve the app with anonymised usage data.
     source: https://homematic-ip.com/en/data-protection-app
   sold:
     answer: not_stated

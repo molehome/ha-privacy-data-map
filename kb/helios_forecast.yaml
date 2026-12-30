@@ -4,6 +4,7 @@ name: Helios Forecast
 vendor: Open-Meteo (weather data)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -46,8 +47,8 @@ retention:
   source: https://open-meteo.com/en/terms
 answers:
   purposes:
-    statement: 'Free API: maintain servers, prevent misuse and fix problems. Paid API: take payment, provide and support
-      the service, and monitor use. Newsletter: send it to you.'
+    statement: 'Free API: maintain servers, prevent misuse and fix problems. Paid API: take payment, provide and support the
+      service, and monitor use. Newsletter: send it to you.'
     source: https://open-meteo.com/en/terms
   sold:
     answer: 'no'
@@ -108,7 +109,7 @@ answers:
     source: https://open-meteo.com/en/terms
 notes:
 - The integration sends your location to Open-Meteo for weather forecasts.
-- 'Optional and off by default: an hourly upload to the project''s benchmark at helios-ha.org of your forecast, measured
-  solar production, installation geometry and coordinates rounded to about a kilometre, under an anonymous ID.'
+- 'Optional and off by default: an hourly upload to the project''s benchmark at helios-ha.org of your forecast, measured solar
+  production, installation geometry and coordinates rounded to about a kilometre, under an anonymous ID.'
 gaps:
 - helios-ha.org, which receives the optional benchmark upload, publishes no privacy policy we could find.

@@ -4,6 +4,7 @@ name: Pirate Weather
 vendor: Pirate Weather
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -56,8 +57,8 @@ answers:
     source: https://pirate-weather.apiable.io/privacy
   advertising:
     answer: some
-    statement: Used to send you details of its products and services, which it calls administrative messages. No opt-out
-      from those is given. It doesn't say your data is used for adverts.
+    statement: Used to send you details of its products and services, which it calls administrative messages. No opt-out from
+      those is given. It doesn't say your data is used for adverts.
     source: https://pirate-weather.apiable.io/privacy
   ai_training:
     answer: not_stated
@@ -81,8 +82,8 @@ answers:
     source: https://pirate-weather.apiable.io/privacy
   access:
     answer: 'yes'
-    statement: Anyone can ask to see the data collected from them. A right to a copy is mentioned for places such as the
-      EEA, UK, Canada and Virginia.
+    statement: Anyone can ask to see the data collected from them. A right to a copy is mentioned for places such as the EEA,
+      UK, Canada and Virginia.
     source: https://pirate-weather.apiable.io/privacy
   correction:
     answer: 'yes'
@@ -90,8 +91,8 @@ answers:
     source: https://pirate-weather.apiable.io/privacy
   deletion:
     answer: 'yes'
-    statement: Close your account or ask by email. Some information may be kept to prevent fraud, fix problems or follow
-      the law.
+    statement: Close your account or ask by email. Some information may be kept to prevent fraud, fix problems or follow the
+      law.
     source: https://pirate-weather.apiable.io/privacy
   object_or_limit:
     answer: some
@@ -108,8 +109,8 @@ answers:
       Virginia: the Attorney General, if an appeal is refused.'
     source: https://pirate-weather.apiable.io/privacy
   requests:
-    statement: Email mail@pirateweather.net or write to its address in Ottawa, Canada. It checks your identity. Virginia
-      requests are answered within 45 days, and you can appeal a refusal.
+    statement: Email mail@pirateweather.net or write to its address in Ottawa, Canada. It checks your identity. Virginia requests
+      are answered within 45 days, and you can appeal a refusal.
     source: https://pirate-weather.apiable.io/privacy
 user_controls:
 - statement: Turn off location on your device to stop it being collected; some parts of the service may then not work.

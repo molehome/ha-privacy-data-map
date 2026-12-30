@@ -205,6 +205,22 @@ def write(path: Path, entry: dict) -> None:
     path.write_text("\n".join([*top, body]))
 
 
+def keep_records(domain: str, why: str) -> None:
+    """Keep Bronze through a change that needs no new reading: kb/readings.json follows."""
+    path = KB / "readings.json"
+    if not path.exists():
+        return
+    records = json.loads(path.read_text())
+    entry = yaml.safe_load((KB / f"{domain}.yaml").read_text())
+    for view in build.views(entry):
+        record = records.get(view["key"])
+        if record and record["version"] != view["hash"]:
+            day = datetime.now(UTC).date().isoformat()
+            record |= {"version": view["hash"], "kept": {"day": day, "why": why}}
+    text = json.dumps(records, indent=1, sort_keys=True, ensure_ascii=False)
+    path.write_text(text + "\n")
+
+
 def change(key: str, wording: dict[str, dict[str, str]]) -> str:
     """Put accepted wording into an entry. Returns the entry's new version."""
     path, entry, view = load(key)
@@ -252,6 +268,8 @@ def change(key: str, wording: dict[str, dict[str, str]]) -> str:
     version = load(key)[2]["hash"]
     if version == old:
         raise Refused(f"{key}: the wording is what the entry already says")
+    # A person accepted it, so the policy keeps its Bronze medal (docs/AI-REVIEW.md).
+    keep_records(entry["domain"], "A person accepted a reviewer's correction")
     return version
 
 
@@ -277,6 +295,8 @@ def apply(accepted: list[dict]) -> list[dict]:
                     f"{key} {sid}: two accepted reviews word this differently"
                 )
     before = {load(key)[0]: load(key)[0].read_text() for key in merged}
+    if (records := KB / "readings.json").exists():
+        before[records] = records.read_text()
     try:
         for key, wording in merged.items():
             if wording:

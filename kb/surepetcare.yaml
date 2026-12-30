@@ -4,6 +4,7 @@ name: Sure Petcare
 vendor: Sure Petcare (SureFlap)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -82,8 +83,8 @@ answers:
     source: https://www.surepetcare.com/en-gb/privacy
   access:
     answer: some
-    statement: 'Only where the law gives you the right: ask to see your data or receive it in a portable form. No places
-      are named.'
+    statement: 'Only where the law gives you the right: ask to see your data or receive it in a portable form. No places are
+      named.'
     source: https://www.surepetcare.com/en-gb/privacy
   correction:
     answer: some

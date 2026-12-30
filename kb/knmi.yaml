@@ -4,6 +4,7 @@ name: KNMI
 vendor: KNMI (Royal Netherlands Meteorological Institute)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,8 +20,8 @@ controllers:
   role: controller
   source: https://www.knmi.nl/privacy
 stated_data:
-  statement: What you enter in a form, such as name, address and email; recordings of calls to the weather room; and, in
-    the KNMI app, a rough location if you agree, of which only a grid number is sent to KNMI. It doesn't mention the open-data
+  statement: What you enter in a form, such as name, address and email; recordings of calls to the weather room; and, in the
+    KNMI app, a rough location if you agree, of which only a grid number is sent to KNMI. It doesn't mention the open-data
     API or its keys.
   source: https://www.knmi.nl/privacy
 recipients:
@@ -105,8 +106,8 @@ user_controls:
 - statement: In the KNMI app, location is used only if you agree. You can change that in your phone's settings at any time.
   source: https://www.knmi.nl/privacy
 notes:
-- The integration fetches public weather data for your configured location; KNMI's statement covers its website and app
-  rather than its open-data API.
+- The integration fetches public weather data for your configured location; KNMI's statement covers its website and app rather
+  than its open-data API.
 - The statement says app location is never sold. For other data it says nothing about selling, only that it isn't shared with
   others unless the law requires it.
 gaps:

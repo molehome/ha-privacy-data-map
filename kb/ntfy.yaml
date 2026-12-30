@@ -4,6 +4,7 @@ name: ntfy
 vendor: ntfy
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,8 +26,8 @@ stated_data:
   source: https://docs.ntfy.sh/privacy/
 recipients:
   statement: Google Firebase and Apple for app notifications; browser makers for web notifications; Twilio for calls; Amazon
-    for email; Stripe for payments; law enforcement and others with valid legal process; and police or providers when it
-    reports abuse.
+    for email; Stripe for payments; law enforcement and others with valid legal process; and police or providers when it reports
+    abuse.
   source: https://docs.ntfy.sh/privacy/
 regions:
   statement: Not stated in the policy.
@@ -104,8 +105,8 @@ answers:
     source: https://docs.ntfy.sh/privacy/
   object_or_limit:
     answer: 'yes'
-    statement: 'Object only: to use based on its legitimate interests, such as logging to prevent abuse. It may carry on
-      if it has compelling reasons. Limiting use isn''t mentioned.'
+    statement: 'Object only: to use based on its legitimate interests, such as logging to prevent abuse. It may carry on if
+      it has compelling reasons. Limiting use isn''t mentioned.'
     source: https://docs.ntfy.sh/privacy/
   withdraw_consent:
     answer: not_stated

@@ -4,6 +4,7 @@ name: Yale
 vendor: Yale (ASSA ABLOY)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:

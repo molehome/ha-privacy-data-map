@@ -4,6 +4,7 @@ name: OneDrive (backups)
 vendor: Microsoft
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,14 +24,13 @@ controllers:
   role: also a controller for people in the EEA, the UK and Switzerland
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 stated_data:
-  statement: The files you store and how you use OneDrive; device information; and Microsoft account data such as name,
-    contact and sign-in details, payment data, IP address and activity. It indexes what is in your documents so you can
-    search them.
+  statement: The files you store and how you use OneDrive; device information; and Microsoft account data such as name, contact
+    and sign-in details, payment data, IP address and activity. It indexes what is in your documents so you can search them.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 recipients:
   statement: People you share files with; Microsoft's affiliates and subsidiaries; suppliers working for it; advert partners
-    such as Yahoo, Facebook and Trade Desk; payment firms; others with your consent; a buyer; and authorities where the
-    law requires or for safety or security, which can include your files.
+    such as Yahoo, Facebook and Trade Desk; payment firms; others with your consent; a buyer; and authorities where the law
+    requires or for safety or security, which can include your files.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 regions:
   statement: Your region, the United States, and anywhere Microsoft, its affiliates, subsidiaries or suppliers have facilities.
@@ -80,8 +80,8 @@ answers:
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   ai_opt_out:
     answer: some
-    statement: Copilot in Microsoft 365 apps uses your files only when you ask it to. The statement gives no way to opt
-      out of AI training.
+    statement: Copilot in Microsoft 365 apps uses your files only when you ask it to. The statement gives no way to opt out
+      of AI training.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   automated_decisions:
     answer: some
@@ -90,8 +90,8 @@ answers:
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   access:
     answer: 'yes'
-    statement: 'Wherever you live: view and download files in OneDrive, see other data on the privacy dashboard, or ask
-      Microsoft. The law may limit this in some cases.'
+    statement: 'Wherever you live: view and download files in OneDrive, see other data on the privacy dashboard, or ask Microsoft.
+      The law may limit this in some cases.'
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   correction:
     answer: 'yes'
@@ -116,8 +116,8 @@ answers:
     statement: To a data protection authority or another official with jurisdiction.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   requests:
-    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests
-      page. You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
+    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests page.
+      You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
 user_controls:
 - statement: View, download and delete your files by signing in to OneDrive.
@@ -126,7 +126,7 @@ user_controls:
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 notes:
 - This integration uploads Home Assistant backups to your OneDrive; encrypt them in Home Assistant's backup settings.
-- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either
-  way for anyone else.
+- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either way
+  for anyone else.
 gaps:
 - The pages the statement links to on how AI models are trained, and the US State Data Privacy Notice, have not been read.

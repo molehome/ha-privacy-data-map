@@ -92,7 +92,7 @@ Read only these columns: the fingerprints are not needed. No rows: stop.
 3. Publish the wording exactly as accepted. If something in it is plainly wrong (a name, a number), don't fix it: treat it as a
    problem (step 6).
 4. If the entry has `answers`, bring `kb/evidence/<domain>.yaml` in line for every statement you changed: a new passage, or none if the answer is now
-   `not_stated`. Check with `python scripts/evidence.py check <domain>`. It isn't part of the entry's version.
+   `not_stated`. Check with `python scripts/evidence.py check <domain>`. It isn't part of the entry's version. `apply` keeps the policy's Bronze medal and says so in `kb/readings.json`: commit that file too.
    If a file changed, run `python scripts/build_kb.py` and every check in [CLAUDE.md](../CLAUDE.md#checks). Pull, then push to `main`.
    Commit as `Corrections from reviews: <domains>`. Never mention a reviewer.
 5. Wait until `https://privacydatamap.org/data/kb.json` shows the new version for that key. Only then move the review, in one batch:

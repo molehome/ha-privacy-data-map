@@ -4,6 +4,7 @@ name: Electrolux Status
 vendor: Electrolux (incl. AEG, Frigidaire)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -31,8 +32,8 @@ regions:
   statement: The EU, the EEA or other places where Electrolux or its service providers operate or have servers.
   source: https://www.electroluxgroup.com/privacy/en/
 transfers:
-  statement: Standard Contractual Clauses, codes of conduct or binding corporate rules; you can ask for copies. Meta and
-    Google also rely on the EU-US Data Privacy Framework.
+  statement: Standard Contractual Clauses, codes of conduct or binding corporate rules; you can ask for copies. Meta and Google
+    also rely on the EU-US Data Privacy Framework.
   source: https://www.electroluxgroup.com/privacy/en/
 retention:
 - data: Personal data
@@ -49,8 +50,8 @@ answers:
     source: https://www.electroluxgroup.com/privacy/en/
   advertising:
     answer: 'yes'
-    statement: 'Marketing relies on consent or a legitimate interest. With consent, email addresses go to Meta
-      (hashed) and Google for targeted adverts. Unsubscribe in messages or change your marketing settings.'
+    statement: Marketing relies on consent or a legitimate interest. With consent, email addresses go to Meta (hashed) and
+      Google for targeted adverts. Unsubscribe in messages or change your marketing settings.
     source: https://www.electroluxgroup.com/privacy/en/
   ai_training:
     answer: not_stated
@@ -70,8 +71,8 @@ answers:
     source: https://www.electroluxgroup.com/privacy/en/
   automated_decisions:
     answer: some
-    statement: 'Only for adverts, with consent: customer lists are matched by Meta and Google to build audiences,
-      and Google can profile how you use its website. No other automated decisions are mentioned.'
+    statement: 'Only for adverts, with consent: customer lists are matched by Meta and Google to build audiences, and Google
+      can profile how you use its website. No other automated decisions are mentioned.'
     source: https://www.electroluxgroup.com/privacy/en/
   access:
     answer: some

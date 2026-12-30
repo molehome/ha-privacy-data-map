@@ -4,6 +4,7 @@ name: Volvo
 vendor: Volvo Cars
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -59,9 +60,9 @@ retention:
   source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
 answers:
   purposes:
-    statement: Run accounts, orders and connected services such as remote control, trips, charging and emergency calls;
-      give support; maintain and repair cars; handle warranties; market its products; research and develop products and
-      safety; and follow the law.
+    statement: Run accounts, orders and connected services such as remote control, trips, charging and emergency calls; give
+      support; maintain and repair cars; handle warranties; market its products; research and develop products and safety;
+      and follow the law.
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   sold:
     answer: not_stated
@@ -69,8 +70,8 @@ answers:
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   advertising:
     answer: 'yes'
-    statement: Used for marketing, offers, marketing profiles and, with consent, relevant adverts shown with advertising
-      partners. You can object to direct marketing at any time.
+    statement: Used for marketing, offers, marketing profiles and, with consent, relevant adverts shown with advertising partners.
+      You can object to direct marketing at any time.
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   ai_training:
     answer: not_stated
@@ -78,8 +79,8 @@ answers:
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   ai_processing:
     answer: some
-    statement: AI may help study customer calls and chats, for quality checks and staff training. AI isn't mentioned for
-      vehicle data on its own.
+    statement: AI may help study customer calls and chats, for quality checks and staff training. AI isn't mentioned for vehicle
+      data on its own.
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   ai_companies:
     answer: not_stated
@@ -91,8 +92,8 @@ answers:
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   automated_decisions:
     answer: some
-    statement: Marketing analysis may count as profiling. It says this isn't used for automated decisions with legal or
-      similarly significant effects.
+    statement: Marketing analysis may count as profiling. It says this isn't used for automated decisions with legal or similarly
+      significant effects.
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   access:
     answer: 'yes'
@@ -108,8 +109,8 @@ answers:
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   object_or_limit:
     answer: 'yes'
-    statement: Both. Object to uses based on a legitimate interest, unless Volvo shows compelling grounds, and to direct
-      marketing without limits. Limiting use applies in four listed situations.
+    statement: Both. Object to uses based on a legitimate interest, unless Volvo shows compelling grounds, and to direct marketing
+      without limits. Limiting use applies in four listed situations.
     source: https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/
   withdraw_consent:
     answer: 'yes'

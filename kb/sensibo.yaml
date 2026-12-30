@@ -4,6 +4,7 @@ name: Sensibo
 vendor: Sensibo
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -47,13 +48,13 @@ retention:
   source: https://sensibo.com/pages/privacy-policy
 answers:
   purposes:
-    statement: Run your devices and automations, manage accounts and orders, power the AI assistant, give support, send
-      marketing, measure adverts, study and improve the service, prevent fraud and follow the law.
+    statement: Run your devices and automations, manage accounts and orders, power the AI assistant, give support, send marketing,
+      measure adverts, study and improve the service, prevent fraud and follow the law.
     source: https://sensibo.com/pages/privacy-policy
   sold:
     answer: some
-    statement: It says it doesn't sell personal data for money. Identifiers, online activity, purchases, rough location
-      and inferences may go to advertising and social media partners in ways California law may call "sharing".
+    statement: It says it doesn't sell personal data for money. Identifiers, online activity, purchases, rough location and
+      inferences may go to advertising and social media partners in ways California law may call "sharing".
     source: https://sensibo.com/pages/privacy-policy
   advertising:
     answer: 'yes'
@@ -71,8 +72,8 @@ answers:
     source: https://sensibo.com/pages/privacy-policy
   ai_companies:
     answer: some
-    statement: 'For its AI assistant and AI suggestions: OpenAI and similar companies receive prompts, voice transcripts
-      and related context.'
+    statement: 'For its AI assistant and AI suggestions: OpenAI and similar companies receive prompts, voice transcripts and
+      related context.'
     source: https://sensibo.com/pages/privacy-policy
   ai_opt_out:
     answer: some
@@ -94,13 +95,13 @@ answers:
     source: https://sensibo.com/pages/privacy-policy
   deletion:
     answer: 'yes'
-    statement: Email privacy@sensibo.com to ask for your account and its data to be deleted. The legal right to deletion
-      depends on where you live.
+    statement: Email privacy@sensibo.com to ask for your account and its data to be deleted. The legal right to deletion depends
+      on where you live.
     source: https://sensibo.com/pages/privacy-policy
   object_or_limit:
     answer: some
-    statement: Both, for certain uses, depending on where you live. California residents can opt out of sale and sharing
-      and limit some uses of sensitive data.
+    statement: Both, for certain uses, depending on where you live. California residents can opt out of sale and sharing and
+      limit some uses of sensitive data.
     source: https://sensibo.com/pages/privacy-policy
   withdraw_consent:
     answer: some

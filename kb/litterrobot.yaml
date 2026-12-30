@@ -4,6 +4,7 @@ name: Whisker (Litter-Robot)
 vendor: Whisker (Automated Pet Care Products, LLC)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,21 +22,20 @@ controllers:
   role: controller
   source: https://www.litter-robot.com/legal.html
 stated_data:
-  statement: Name, email, addresses, phone, payment and login details; pet profile; device use such as cycles, waste
-    level, feeding times, pet weight and visits; IP address and device IDs; video and audio if you use a camera, which
-    can include people; data from social networks, suppliers and ad partners.
+  statement: Name, email, addresses, phone, payment and login details; pet profile; device use such as cycles, waste level,
+    feeding times, pet weight and visits; IP address and device IDs; video and audio if you use a camera, which can include
+    people; data from social networks, suppliers and ad partners.
   source: https://www.litter-robot.com/legal.html
 recipients:
   statement: Suppliers for payment, cloud hosting, shipping, marketing and developing AI models; advertising and analytics
-    partners, including Meta, TikTok and Google; a company it merges with or that buys part of it; and others where the
-    law requires or to protect rights and safety.
+    partners, including Meta, TikTok and Google; a company it merges with or that buys part of it; and others where the law
+    requires or to protect rights and safety.
   source: https://www.litter-robot.com/legal.html
 regions:
   statement: The United States and other countries, which aren't named. Camera recordings are kept in Whisker's cloud.
   source: https://www.litter-robot.com/legal.html
 transfers:
-  statement: 'For the EEA, the UK and other places that restrict transfers: Standard Contractual Clauses or equivalent
-    measures.'
+  statement: 'For the EEA, the UK and other places that restrict transfers: Standard Contractual Clauses or equivalent measures.'
   source: https://www.litter-robot.com/legal.html
 retention:
 - data: Camera recordings
@@ -45,8 +45,7 @@ retention:
   period: Only as long as the features you turn on need it, then deleted or de-identified
   source: https://www.litter-robot.com/legal.html
 - data: Other personal information
-  period: 'No fixed period: as long as reasonably needed for its purposes, legal and contractual duties and business
-    records'
+  period: 'No fixed period: as long as reasonably needed for its purposes, legal and contractual duties and business records'
   source: https://www.litter-robot.com/legal.html
 answers:
   purposes:
@@ -55,23 +54,23 @@ answers:
     source: https://www.litter-robot.com/legal.html
   sold:
     answer: some
-    statement: It says it doesn't sell data for money, but some transfers for analytics and advertising may count as
-      a "sale" or "sharing" under US state laws. Biometric and other sensitive data isn't sold.
+    statement: It says it doesn't sell data for money, but some transfers for analytics and advertising may count as a "sale"
+      or "sharing" under US state laws. Biometric and other sensitive data isn't sold.
     source: https://www.litter-robot.com/legal.html
   advertising:
     answer: 'yes'
-    statement: Used for marketing and personalised adverts, and shared with ad partners. You can unsubscribe from emails
-      and texts, and opt out of sharing for adverts. Camera recordings and sensitive data aren't used for adverts.
+    statement: Used for marketing and personalised adverts, and shared with ad partners. You can unsubscribe from emails and
+      texts, and opt out of sharing for adverts. Camera recordings and sensitive data aren't used for adverts.
     source: https://www.litter-robot.com/legal.html
   ai_training:
     answer: 'yes'
-    statement: With your consent or where the law allows, selected video, audio and other data may be used to train and
-      improve AI models. The terms say turning on the camera means you agree to this.
+    statement: With your consent or where the law allows, selected video, audio and other data may be used to train and improve
+      AI models. The terms say turning on the camera means you agree to this.
     source: https://www.litter-robot.com/legal.html
   ai_processing:
     answer: 'yes'
-    statement: AI models recognise pets, classify waste and spot patterns in pet behaviour, using device, sensor and
-      camera data. Generative AI isn't used on camera recordings.
+    statement: AI models recognise pets, classify waste and spot patterns in pet behaviour, using device, sensor and camera
+      data. Generative AI isn't used on camera recordings.
     source: https://www.litter-robot.com/legal.html
   ai_companies:
     answer: some
@@ -80,18 +79,18 @@ answers:
     source: https://www.litter-robot.com/legal.html
   ai_opt_out:
     answer: some
-    statement: You can control the use of certain data for AI through device and app settings, or by sending a request
-      form. It doesn't say which data.
+    statement: You can control the use of certain data for AI through device and app settings, or by sending a request form.
+      It doesn't say which data.
     source: https://www.litter-robot.com/legal.html
   automated_decisions:
     answer: some
-    statement: Only where a product feature needs it, with human review as appropriate. Camera recordings are never used
-      for this, and AI profiling with legal or similarly significant effects isn't done.
+    statement: Only where a product feature needs it, with human review as appropriate. Camera recordings are never used for
+      this, and AI profiling with legal or similarly significant effects isn't done.
     source: https://www.litter-robot.com/legal.html
   access:
     answer: some
-    statement: Where local law gives you the right, you can see your data and get a copy in a machine-readable format.
-      It doesn't say which places.
+    statement: Where local law gives you the right, you can see your data and get a copy in a machine-readable format. It
+      doesn't say which places.
     source: https://www.litter-robot.com/legal.html
   correction:
     answer: some
@@ -99,13 +98,13 @@ answers:
     source: https://www.litter-robot.com/legal.html
   deletion:
     answer: some
-    statement: Anyone can delete camera recordings in the app. Other data can be deleted where local law gives you the
-      right, with exceptions. It doesn't say which places.
+    statement: Anyone can delete camera recordings in the app. Other data can be deleted where local law gives you the right,
+      with exceptions. It doesn't say which places.
     source: https://www.litter-robot.com/legal.html
   object_or_limit:
     answer: some
-    statement: Where local law gives you the right, you can limit use of sensitive data, and opt out of sale or sharing
-      for targeted adverts. No general right to object is given.
+    statement: Where local law gives you the right, you can limit use of sensitive data, and opt out of sale or sharing for
+      targeted adverts. No general right to object is given.
     source: https://www.litter-robot.com/legal.html
   withdraw_consent:
     answer: some
@@ -117,8 +116,8 @@ answers:
     statement: Not stated in the policy.
     source: https://www.litter-robot.com/legal.html
   requests:
-    statement: Use the Data Subject Access Request Form linked from the notice. Questions go to support@whisker.com or
-      its Michigan address. If it refuses, its reply explains how to appeal.
+    statement: Use the Data Subject Access Request Form linked from the notice. Questions go to support@whisker.com or its
+      Michigan address. If it refuses, its reply explains how to appeal.
     source: https://www.litter-robot.com/legal.html
 user_controls:
 - statement: Turn camera recording on or off, and delete recordings, in the app.
@@ -126,5 +125,5 @@ user_controls:
 - statement: Turn off the microphone in the camera controls in the app.
   source: https://www.litter-robot.com/legal.html
 notes:
-- The same page holds Whisker's terms, whose camera section covers recording, storage and AI training, and a separate
-  notice for job applicants.
+- The same page holds Whisker's terms, whose camera section covers recording, storage and AI training, and a separate notice
+  for job applicants.

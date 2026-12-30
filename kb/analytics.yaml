@@ -75,8 +75,8 @@ answers:
     source: https://www.home-assistant.io/integrations/analytics/
   access:
     answer: some
-    statement: The exact data sent is printed in your own Home Assistant log. The page doesn't mention getting a copy of
-      what is stored.
+    statement: The exact data sent is printed in your own Home Assistant log. The page doesn't mention getting a copy of what
+      is stored.
     source: https://www.home-assistant.io/integrations/analytics/
   correction:
     answer: not_checked

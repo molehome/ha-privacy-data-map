@@ -4,6 +4,7 @@ name: IFTTT
 vendor: IFTTT
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,14 +20,14 @@ controllers:
   role: controller
   source: https://ifttt.ai/terms#privacy-policy
 stated_data:
-  statement: Name, email, postal address, phone, password; content your Applets handle and accounts you link; purchases;
-    IP address, device IDs, browsing and usage; session recordings of clicks, scrolls and keystrokes; location; and, if
-    you allow it in the app, contacts, photos and calendar.
+  statement: Name, email, postal address, phone, password; content your Applets handle and accounts you link; purchases; IP
+    address, device IDs, browsing and usage; session recordings of clicks, scrolls and keystrokes; location; and, if you allow
+    it in the app, contacts, photos and calendar.
   source: https://ifttt.ai/terms#privacy-policy
 recipients:
-  statement: Suppliers for payments, fraud prevention, advertising, analytics, hosting and telecoms; partners and joint
-    ventures; services you connect; other users where you share; group companies; law enforcement; and a buyer of the business
-    or its assets.
+  statement: Suppliers for payments, fraud prevention, advertising, analytics, hosting and telecoms; partners and joint ventures;
+    services you connect; other users where you share; group companies; law enforcement; and a buyer of the business or its
+    assets.
   source: https://ifttt.ai/terms#privacy-policy
 regions:
   statement: Servers in the United States, and possibly other countries, which aren't named.
@@ -37,8 +38,8 @@ transfers:
   source: https://ifttt.ai/terms#privacy-policy
 retention:
 - data: Personal data
-  period: While your account is open or as needed to provide the service; longer for legal duties, disputes, unpaid fees
-    or where the law allows. Data that no longer identifies you may be kept after that
+  period: While your account is open or as needed to provide the service; longer for legal duties, disputes, unpaid fees or
+    where the law allows. Data that no longer identifies you may be kept after that
   source: https://ifttt.ai/terms#privacy-policy
 answers:
   purposes:
@@ -90,8 +91,8 @@ answers:
     source: https://ifttt.ai/terms#privacy-policy
   object_or_limit:
     answer: some
-    statement: 'Both, but only for people in the EU, UK, Liechtenstein, Norway and Iceland: object to some uses, such as
-      direct marketing, or ask for use to be restricted.'
+    statement: 'Both, but only for people in the EU, UK, Liechtenstein, Norway and Iceland: object to some uses, such as direct
+      marketing, or ask for use to be restricted.'
     source: https://ifttt.ai/terms#privacy-policy
   withdraw_consent:
     answer: some
@@ -103,6 +104,6 @@ answers:
     statement: To the supervisory authority of your country, for people in the EU, UK, Liechtenstein, Norway and Iceland.
     source: https://ifttt.ai/terms#privacy-policy
   requests:
-    statement: Export or delete from your profile, or use the contact form. People in the EU, UK, Liechtenstein, Norway
-      and Iceland can email IFTTT@gdpr-rep.com. You may have to prove your identity.
+    statement: Export or delete from your profile, or use the contact form. People in the EU, UK, Liechtenstein, Norway and
+      Iceland can email IFTTT@gdpr-rep.com. You may have to prove your identity.
     source: https://ifttt.ai/terms#privacy-policy

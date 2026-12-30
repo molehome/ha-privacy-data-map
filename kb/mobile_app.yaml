@@ -28,8 +28,8 @@ stated_data:
   source: https://companion.home-assistant.io/docs/data-handling/
 recipients:
   statement: Google (Firebase Cloud Messaging) for notifications; Sentry for crash reports from the full Android app; ipify
-    if you turn on the public IP sensor; the phone's own service, Apple's on iPhone, if you turn on the address sensor;
-    Nabu Casa, which relays the connection if you use Home Assistant Cloud.
+    if you turn on the public IP sensor; the phone's own service, Apple's on iPhone, if you turn on the address sensor; Nabu
+    Casa, which relays the connection if you use Home Assistant Cloud.
   source: https://companion.home-assistant.io/docs/data-handling/
 regions:
   statement: Not stated in the policy.

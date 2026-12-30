@@ -4,6 +4,7 @@ name: Garmin Connect
 vendor: Garmin
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -51,9 +52,9 @@ retention:
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 answers:
   purposes:
-    statement: Run your account, analyse your activities and health, sync devices, run location, messaging and emergency
-      features, give support, take payments, send marketing if you agree, show relevant offers, study use, improve and develop
-      products, and prevent fraud.
+    statement: Run your account, analyse your activities and health, sync devices, run location, messaging and emergency features,
+      give support, take payments, send marketing if you agree, show relevant offers, study use, improve and develop products,
+      and prevent fraud.
     source: https://www.garmin.com/en-GB/privacy/connect/policy/
   sold:
     answer: not_stated
@@ -127,5 +128,5 @@ notes:
 - If you are opted in to product improvement, activity and health data is also used for internal research and development.
   In the EEA, UK and Switzerland this needs your consent.
 gaps:
-- The separate pages "Your Data Protection Rights", "CCPA Privacy Notice", Data Privacy Framework Notice, Cookie Policy
-  and Garmin Pay details have not been read.
+- The separate pages "Your Data Protection Rights", "CCPA Privacy Notice", Data Privacy Framework Notice, Cookie Policy and
+  Garmin Pay details have not been read.

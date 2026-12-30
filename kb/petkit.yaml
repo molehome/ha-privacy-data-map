@@ -4,6 +4,7 @@ name: PETKIT (custom)
 vendor: PETKIT
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,21 +21,21 @@ controllers:
   role: controller
   source: https://www.petkit.com/pages/privacy-policy
 stated_data:
-  statement: 'Name, address, email, phone, account name; ID numbers such as passport or driving licence; payment and
-    order details; location; IP address, device and network details; browsing. From camera devices: screenshots, videos
-    and speech through the app.'
+  statement: 'Name, address, email, phone, account name; ID numbers such as passport or driving licence; payment and order
+    details; location; IP address, device and network details; browsing. From camera devices: screenshots, videos and speech
+    through the app.'
   source: https://www.petkit.com/pages/privacy-policy
 recipients:
   statement: Service providers such as Shopify; subsidiaries, suppliers and contractors; outside companies that set cookies,
-    including Google, Facebook, Klaviyo and Umeng; authorities and others where the law requires or to protect rights;
-    and a buyer of the business.
+    including Google, Facebook, Klaviyo and Umeng; authorities and others where the law requires or to protect rights; and
+    a buyer of the business.
   source: https://www.petkit.com/pages/privacy-policy
 regions:
   statement: It may be kept on, or opened from, servers in the United States.
   source: https://www.petkit.com/pages/privacy-policy
 transfers:
-  statement: No safeguard is named. It says the EU and UK haven't found US protection adequate, and not to give it your
-    data if you don't agree to it being kept there.
+  statement: No safeguard is named. It says the EU and UK haven't found US protection adequate, and not to give it your data
+    if you don't agree to it being kept there.
   source: https://www.petkit.com/pages/privacy-policy
 retention:
 - data: Personal data
@@ -43,8 +44,8 @@ retention:
   source: https://www.petkit.com/pages/privacy-policy
 answers:
   purposes:
-    statement: Provide its products and services, take payments, give support, personalise and improve the site, develop
-      new products, send newsletters and surveys, market its own and others' products, prevent fraud and follow the law.
+    statement: Provide its products and services, take payments, give support, personalise and improve the site, develop new
+      products, send newsletters and surveys, market its own and others' products, prevent fraud and follow the law.
     source: https://www.petkit.com/pages/privacy-policy
   sold:
     answer: 'no'
@@ -52,9 +53,8 @@ answers:
     source: https://www.petkit.com/pages/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for marketing and personal adverts, for PETKIT's and other companies' products. It may contact you
-      for partners without giving them your data. You can opt out of emails, and of personalised adverts through ad industry
-      tools.
+    statement: Used for marketing and personal adverts, for PETKIT's and other companies' products. It may contact you for
+      partners without giving them your data. You can opt out of emails, and of personalised adverts through ad industry tools.
     source: https://www.petkit.com/pages/privacy-policy
   ai_training:
     answer: not_stated
@@ -93,8 +93,8 @@ answers:
     source: https://www.petkit.com/pages/privacy-policy
   object_or_limit:
     answer: some
-    statement: 'EU and UK: both, in set cases. In Canada and the listed US states you may have both. You can also ask
-      to opt out of sharing for targeted adverts there.'
+    statement: 'EU and UK: both, in set cases. In Canada and the listed US states you may have both. You can also ask to opt
+      out of sharing for targeted adverts there.'
     source: https://www.petkit.com/pages/privacy-policy
   withdraw_consent:
     answer: some
@@ -102,17 +102,17 @@ answers:
     source: https://www.petkit.com/pages/privacy-policy
   complain:
     answer: some
-    statement: 'EU and UK: your data protection regulator. California: the California Privacy Protection Agency. Texas:
-      the attorney general. Other US states with these rights: your attorney general, if an appeal to PETKIT fails.'
+    statement: 'EU and UK: your data protection regulator. California: the California Privacy Protection Agency. Texas: the
+      attorney general. Other US states with these rights: your attorney general, if an appeal to PETKIT fails.'
     source: https://www.petkit.com/pages/privacy-policy
   requests:
-    statement: Email service@petkit.com or write to its address in Chino, California. It checks who you are and aims
-      to answer within 45 days. In the US you can appeal a refusal with a form linked from the policy.
+    statement: Email service@petkit.com or write to its address in Chino, California. It checks who you are and aims to answer
+      within 45 days. In the US you can appeal a refusal with a form linked from the policy.
     source: https://www.petkit.com/pages/privacy-policy
 user_controls:
 - statement: Privacy settings can block some of the data collected by devices with cameras.
   source: https://www.petkit.com/pages/privacy-policy
 notes:
 - custom integration
-- 'The policy lists these US states as having privacy rights: California, Colorado, Connecticut, Florida, Indiana, Iowa,
-  Kentucky, Montana, Oregon, Tennessee, Texas, Utah and Virginia.'
+- 'The policy lists these US states as having privacy rights: California, Colorado, Connecticut, Florida, Indiana, Iowa, Kentucky,
+  Montana, Oregon, Tennessee, Texas, Utah and Virginia.'

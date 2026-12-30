@@ -22,13 +22,37 @@ OUT = ROOT / "custom_components" / "privacy_data_map" / "kb.json"
 NOT_STATED = "Not stated in the policy."
 
 
+OWN_DOMAIN = "privacy_data_map"
+# Of the 13 with a fixed answer (docs/AI-REVIEW.md).
+BRONZE_MIN_ANSWERS = 7
+
+
+def settled_problems(entry: dict, blocks: dict[str, dict]) -> list[str]:
+    """`settled` gives a policy its Bronze medal, so it needs something to have been settled."""
+    out = []
+    for name, block in blocks.items():
+        if "settled" not in block:
+            continue
+        if entry.get("domain") == OWN_DOMAIN:
+            out.append(f"{name}: we don't give our own policy a medal")
+        given = block.get("answers")
+        given = given.values() if isinstance(given, dict) else ()
+        said = [a["answer"] for a in given if isinstance(a, dict) and "answer" in a]
+        if sum(a != "not_checked" for a in said) < BRONZE_MIN_ANSWERS:
+            out.append(
+                f"{name}: settled, but fewer than {BRONZE_MIN_ANSWERS} questions were answered"
+            )
+    return out
+
+
 def question_problems(entry: dict) -> list[str]:
     """What the schema can't say about the fixed questions (kb/_questions.yaml)."""
     blocks = {"main": entry, **(entry.get("by_region") or {})}
     asked = [name for name, block in blocks.items() if "answers" in block]
+    out = settled_problems(entry, blocks)
     if not asked:
-        return []
-    out = [f"{n}: has no answers" for n in blocks if n not in asked]
+        return out
+    out += [f"{n}: has no answers" for n in blocks if n not in asked]
     for name in asked:
         block, answers = blocks[name], blocks[name]["answers"]
         if not isinstance(answers, dict):

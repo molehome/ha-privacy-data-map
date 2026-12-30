@@ -4,6 +4,7 @@ name: Todoist
 vendor: Doist
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,8 +21,8 @@ controllers:
   source: https://www.todoist.com/privacy
 stated_data:
   statement: Name, photo, job title, email, payment details; tasks, projects, comments, files and messages; what you give
-    its AI features and their answers; GPS location for location reminders; contacts if you allow it; IP address, device
-    ID, searches and use of the service.
+    its AI features and their answers; GPS location for location reminders; contacts if you allow it; IP address, device ID,
+    searches and use of the service.
   source: https://www.todoist.com/privacy
 recipients:
   statement: People you share with; your organisation; Microsoft Azure, Amazon Web Services, Google Cloud; Zendesk; AI providers;
@@ -31,8 +32,8 @@ regions:
   statement: Stored and processed in the United States. Data may also go to other countries, which aren't named.
   source: https://www.todoist.com/privacy
 transfers:
-  statement: 'For the EEA and UK: Standard Contractual Clauses approved by the European Commission or the UK Government,
-    or other means the law allows.'
+  statement: 'For the EEA and UK: Standard Contractual Clauses approved by the European Commission or the UK Government, or
+    other means the law allows.'
   source: https://www.todoist.com/privacy
 retention:
 - data: Personal information
@@ -43,8 +44,8 @@ retention:
   source: https://www.todoist.com/privacy
 answers:
   purposes:
-    statement: Provide the service, take payments, improve it, give support, analyse use, send reports, product news and
-      tips, run surveys, prevent fraud, defend its legal rights and handle job applications.
+    statement: Provide the service, take payments, improve it, give support, analyse use, send reports, product news and tips,
+      run surveys, prevent fraud, defend its legal rights and handle job applications.
     source: https://www.todoist.com/privacy
   sold:
     answer: not_stated
@@ -87,8 +88,8 @@ answers:
     source: https://www.todoist.com/privacy
   deletion:
     answer: some
-    statement: People in the EEA and UK have a right to delete their account and data. It says it generally deletes data
-      after a valid request. Content in shared projects passes to the other members.
+    statement: People in the EEA and UK have a right to delete their account and data. It says it generally deletes data after
+      a valid request. Content in shared projects passes to the other members.
     source: https://www.todoist.com/privacy
   object_or_limit:
     answer: some
@@ -104,8 +105,8 @@ answers:
     statement: 'People in the EEA and UK: to the authority where you live or work, or where the problem happened.'
     source: https://www.todoist.com/privacy
   requests:
-    statement: Use the contact form at todoist.com/contact or email privacy@doist.com. It may check who you are. People
-      in the EEA and UK can also email its representative, DataRep, at doist@datarep.com.
+    statement: Use the contact form at todoist.com/contact or email privacy@doist.com. It may check who you are. People in
+      the EEA and UK can also email its representative, DataRep, at doist@datarep.com.
     source: https://www.todoist.com/privacy
 user_controls:
 - statement: Choose who can see the content you share, in your workspace settings.

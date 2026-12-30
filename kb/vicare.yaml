@@ -4,6 +4,7 @@ name: Viessmann ViCare
 vendor: Viessmann
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,13 +27,13 @@ stated_data:
     geofencing on, when you come and go, but not where you are.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 recipients:
-  statement: 'Viessmann companies: Viessmann Limited, Viessmann Climate Solutions Berlin and Viessmann IT Service; your
-    installer if you allow it or a contract needs it; people you share the app with; Google (Firebase and Crashlytics);
-    firms that send its advertising; and your voice assistant''s provider.'
+  statement: 'Viessmann companies: Viessmann Limited, Viessmann Climate Solutions Berlin and Viessmann IT Service; your installer
+    if you allow it or a contract needs it; people you share the app with; Google (Firebase and Crashlytics); firms that send
+    its advertising; and your voice assistant''s provider.'
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 regions:
-  statement: Heating data is stored on Viessmann servers in the European Union. Viessmann companies also handle data in
-    Germany and in other countries, such as the United States. App analytics are stored in the United States once anonymised.
+  statement: Heating data is stored on Viessmann servers in the European Union. Viessmann companies also handle data in Germany
+    and in other countries, such as the United States. App analytics are stored in the United States once anonymised.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 transfers:
   statement: Countries found to protect data adequately, or suitable guarantees under GDPR. Google gets app analytics and
@@ -46,16 +47,16 @@ retention:
   period: Deleted after 90 days
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 - data: Other data, including heating data
-  period: While you have an account, then only where there is a legal reason. Deleted sooner if you withdraw consent or
-    it is no longer needed
+  period: While you have an account, then only where there is a legal reason. Deleted sooner if you withdraw consent or it
+    is no longer needed
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 - data: Anonymised data
   period: Not deleted
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 answers:
   purposes:
-    statement: Control and analyse your heating, send warnings and maintenance messages, fix faults, make systems safer
-      and more efficient, improve and develop products, detect hacking, and send advertising and surveys.
+    statement: Control and analyse your heating, send warnings and maintenance messages, fix faults, make systems safer and
+      more efficient, improve and develop products, detect hacking, and send advertising and surveys.
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   sold:
     answer: not_stated
@@ -64,8 +65,8 @@ answers:
   advertising:
     answer: 'yes'
     statement: In-app messages that may be advertising are shown unless you turn them off in the app settings. With your consent,
-      your email, phone number and app data are used for adverts and market research, by Viessmann or firms working for
-      it. You can withdraw that at any time.
+      your email, phone number and app data are used for adverts and market research, by Viessmann or firms working for it.
+      You can withdraw that at any time.
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   ai_training:
     answer: not_stated
@@ -107,21 +108,20 @@ answers:
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   withdraw_consent:
     answer: 'yes'
-    statement: At any time, by emailing dataprotection-uk@viessmann.com or, for geofencing and installer access, in the
-      app.
+    statement: At any time, by emailing dataprotection-uk@viessmann.com or, for geofencing and installer access, in the app.
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   complain:
     answer: 'yes'
-    statement: To any data protection authority. It gives details for the UK's Information Commissioner's Office and the
-      one in Hesse, Germany.
+    statement: To any data protection authority. It gives details for the UK's Information Commissioner's Office and the one
+      in Hesse, Germany.
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
   requests:
     statement: 'Contact Viessmann Limited in Telford: dataprotection-uk@viessmann.com or +44 1952 675000. The group''s data
       protection officer is at datenschutz@viessmann.com. It may ask you to prove your identity.'
     source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 user_controls:
-- statement: Geofencing is used only if you turn it on, and you can turn it off in the ViCare app. The main user can see
-    when other activated users come and go.
+- statement: Geofencing is used only if you turn it on, and you can turn it off in the ViCare app. The main user can see when
+    other activated users come and go.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 - statement: Turn off app analytics (Google Firebase) in the app settings.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html

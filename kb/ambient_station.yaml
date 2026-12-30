@@ -4,6 +4,7 @@ name: Ambient Weather Station
 vendor: Ambient Weather (Nielsen-Kellerman)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,8 +27,8 @@ stated_data:
   source: https://privacy.nkhome.com/privacy-policy
 recipients:
   statement: Payment, shipping, sales and marketing suppliers; ad networks, including Google, Meta, Amazon and Microsoft;
-    OpenAI; weather businesses and government agencies; and a buyer of the business. Outdoor weather readings it treats
-    as non-personal may be shared or sold for forecasting and research.
+    OpenAI; weather businesses and government agencies; and a buyer of the business. Outdoor weather readings it treats as
+    non-personal may be shared or sold for forecasting and research.
   source: https://privacy.nkhome.com/privacy-policy
 regions:
   statement: Servers are in the United States. Data may also be stored and processed in other countries, which aren't named.
@@ -39,8 +40,8 @@ transfers:
   source: https://privacy.nkhome.com/privacy-policy
 retention:
 - data: Personal data
-  period: 'No fixed period: no longer than reasonably necessary, judged by why it was collected, how sensitive it is and
-    how it might be used'
+  period: 'No fixed period: no longer than reasonably necessary, judged by why it was collected, how sensitive it is and how
+    it might be used'
   source: https://privacy.nkhome.com/privacy-policy
 answers:
   purposes:
@@ -67,8 +68,9 @@ answers:
     source: https://privacy.nkhome.com/privacy-policy
   ai_companies:
     answer: some
-    statement: The section for the EEA, UK and Switzerland says personal data may go to OpenAI for business purposes, under OpenAI's
-      own privacy policy. Minnesota's section lists it too. The policy doesn't mention AI or say what OpenAI does with it.
+    statement: The section for the EEA, UK and Switzerland says personal data may go to OpenAI for business purposes, under
+      OpenAI's own privacy policy. Minnesota's section lists it too. The policy doesn't mention AI or say what OpenAI does
+      with it.
     source: https://privacy.nkhome.com/privacy-policy
   ai_opt_out:
     answer: not_stated
@@ -91,13 +93,13 @@ answers:
     source: https://privacy.nkhome.com/privacy-policy
   deletion:
     answer: 'yes'
-    statement: The general section mentions a right to ask for deletion, and the regional sections repeat it. Some data
-      may be kept where the law allows.
+    statement: The general section mentions a right to ask for deletion, and the regional sections repeat it. Some data may
+      be kept where the law allows.
     source: https://privacy.nkhome.com/privacy-policy
   object_or_limit:
     answer: some
-    statement: 'EEA, UK and Switzerland: object or restrict. Canada: object by email, which it will try to accommodate.
-      California: limit the use of sensitive data. Most other US states with a section: opt out of targeted adverts only.'
+    statement: 'EEA, UK and Switzerland: object or restrict. Canada: object by email, which it will try to accommodate. California:
+      limit the use of sensitive data. Most other US states with a section: opt out of targeted adverts only.'
     source: https://privacy.nkhome.com/privacy-policy
   withdraw_consent:
     answer: some
@@ -109,8 +111,8 @@ answers:
       Kentucky, Louisiana, Maryland, Minnesota, Oklahoma, Rhode Island and Tennessee: the state attorney general.'
     source: https://privacy.nkhome.com/privacy-policy
   requests:
-    statement: Use the request form linked from the policy, or email privacy@nkhome.com. In California and Texas you can
-      also call 1-800-784-4221. It checks who you are first.
+    statement: Use the request form linked from the policy, or email privacy@nkhome.com. In California and Texas you can also
+      call 1-800-784-4221. It checks who you are first.
     source: https://privacy.nkhome.com/privacy-policy
 notes:
 - This integration reads your own weather station's data from Ambient Weather's cloud with your API keys.

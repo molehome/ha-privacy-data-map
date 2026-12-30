@@ -4,6 +4,7 @@ name: Bring!
 vendor: Bring! Labs
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,9 +20,9 @@ controllers:
   role: controller
   source: https://www.getbring.com/en/privacy-policy
 stated_data:
-  statement: Email, user name, coded password, photo if you add one, social account details; device IDs and IP address;
-    country and language; items, recipes and offers you add or that interest you; loyalty card details if you save them;
-    location if you agree, for local offers.
+  statement: Email, user name, coded password, photo if you add one, social account details; device IDs and IP address; country
+    and language; items, recipes and offers you add or that interest you; loyalty card details if you save them; location
+    if you agree, for local offers.
   source: https://www.getbring.com/en/privacy-policy
 recipients:
   statement: Amazon Web Services, for hosting; Google (Firebase Analytics); AppsFlyer; Braze, for newsletters and notifications;
@@ -44,8 +45,8 @@ retention:
   source: https://www.getbring.com/en/privacy-policy
 answers:
   purposes:
-    statement: Provide, protect and improve the app, analyse how it's used, show you offers and shops nearby, send news
-      and recipes, give you insights into your shopping, show adverts and retargeting, and answer you.
+    statement: Provide, protect and improve the app, analyse how it's used, show you offers and shops nearby, send news and
+      recipes, give you insights into your shopping, show adverts and retargeting, and answer you.
     source: https://www.getbring.com/en/privacy-policy
   sold:
     answer: not_stated

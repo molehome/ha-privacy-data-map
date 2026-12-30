@@ -4,6 +4,7 @@ name: Met Office
 vendor: Met Office
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,16 +25,16 @@ stated_data:
     surveys and competitions. The policy doesn''t mention data from apps or the API, such as locations.'
   source: https://www.metoffice.gov.uk/policies/privacy
 recipients:
-  statement: Outside companies that process data for the Met Office, such as technology providers, for set purposes and
-    on its instructions; and accredited market research companies that ask for feedback on its behalf.
+  statement: Outside companies that process data for the Met Office, such as technology providers, for set purposes and on
+    its instructions; and accredited market research companies that ask for feedback on its behalf.
   source: https://www.metoffice.gov.uk/policies/privacy
 regions:
   statement: The Met Office is based in the UK. Data goes outside the UK or EEA only with safeguards. It doesn't say where
     it's stored.
   source: https://www.metoffice.gov.uk/policies/privacy
 transfers:
-  statement: Outside the UK and EEA, only to countries the European Commission has found to protect data well enough, or
-    under contract terms the Commission approved.
+  statement: Outside the UK and EEA, only to countries the European Commission has found to protect data well enough, or under
+    contract terms the Commission approved.
   source: https://www.metoffice.gov.uk/policies/privacy
 retention:
 - data: Personal information

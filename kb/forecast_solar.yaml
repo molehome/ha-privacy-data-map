@@ -4,6 +4,7 @@ name: Forecast.Solar
 vendor: Forecast.Solar (Knut Kohl Consulting)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,8 +23,8 @@ controllers:
   source: https://forecast.solar/about.html
 stated_data:
   statement: 'Server logs: IP address, browser, operating system, referring site, pages visited, date and time. If you open
-    an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages
-    you send.'
+    an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages you
+    send.'
   source: https://forecast.solar/about.html
 recipients:
   statement: Log data may go to its server provider. It says account data isn't passed to third parties. It mentions third-party

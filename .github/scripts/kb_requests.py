@@ -50,7 +50,7 @@ def body(r: dict) -> str:
     lines += [
         "",
         "To write the entry, follow [kb/README.md](../blob/main/kb/README.md): draft every statement from the "
-        'vendor\'s own policy, link each one to its source, and leave it as "Needs review".',
+        "vendor's own policy, link each one to its source, and set `settled` only after a second, separate reading.",
         "",
         "_This issue is kept up to date automatically. It closes when the entry is published._",
     ]

@@ -4,6 +4,7 @@ name: Wallbox
 vendor: Wallbox
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,8 +23,8 @@ controllers:
   source: https://wallbox.com/en_uk/privacy-policy
 stated_data:
   statement: Name, address, username, password, email, phone; how you use the charging service, including preferences, settings
-    and amount charged; device identification; data from your face if you use face recognition; feedback; and education
-    and work history if you apply for a job.
+    and amount charged; device identification; data from your face if you use face recognition; feedback; and education and
+    work history if you apply for a job.
   source: https://wallbox.com/en_uk/privacy-policy
 recipients:
   statement: Group companies; suppliers of face, fingerprint and voice recognition; payment, delivery, marketing, hosting
@@ -43,8 +44,8 @@ retention:
   source: https://wallbox.com/en_uk/privacy-policy
 answers:
   purposes:
-    statement: Run your account and the charging service, send notifications, build a profile of you, answer you, market
-      its own and other companies' products, and handle job applications.
+    statement: Run your account and the charging service, send notifications, build a profile of you, answer you, market its
+      own and other companies' products, and handle job applications.
     source: https://wallbox.com/en_uk/privacy-policy
   sold:
     answer: not_stated
@@ -73,8 +74,8 @@ answers:
     source: https://wallbox.com/en_uk/privacy-policy
   automated_decisions:
     answer: some
-    statement: It automatically builds a profile of you from your sign-up details and charging use, and passes profiles
-      on for marketing. It doesn't describe any other automated decisions.
+    statement: It automatically builds a profile of you from your sign-up details and charging use, and passes profiles on
+      for marketing. It doesn't describe any other automated decisions.
     source: https://wallbox.com/en_uk/privacy-policy
   access:
     answer: 'yes'
@@ -90,8 +91,8 @@ answers:
     source: https://wallbox.com/en_uk/privacy-policy
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: object to direct marketing at any time, to automated decisions with legal or similar effects, and
-      in some other cases; and restrict use in certain circumstances.'
+    statement: 'Both: object to direct marketing at any time, to automated decisions with legal or similar effects, and in
+      some other cases; and restrict use in certain circumstances.'
     source: https://wallbox.com/en_uk/privacy-policy
   withdraw_consent:
     answer: 'yes'

@@ -4,6 +4,7 @@ name: Leviton Decora Wi-Fi
 vendor: Leviton
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,13 +21,13 @@ controllers:
   role: controller
   source: https://leviton.com/company/footer/privacy-policy
 stated_data:
-  statement: Name, address, email, phone or fax, location; IP address, browser and pages viewed. For California it also
-    lists purchases, biometric, sensory and sensitive data, job information, precise location and inferences about you.
+  statement: Name, address, email, phone or fax, location; IP address, browser and pages viewed. For California it also lists
+    purchases, biometric, sensory and sensitive data, job information, precise location and inferences about you.
   source: https://leviton.com/company/footer/privacy-policy
 recipients:
-  statement: Service providers and contractors; others where needed to fulfil your request, with your permission, where
-    the law requires or to defend its rights; and a buyer or merger partner. Affiliates and partners may get site statistics
-    that don't identify people.
+  statement: Service providers and contractors; others where needed to fulfil your request, with your permission, where the
+    law requires or to defend its rights; and a buyer or merger partner. Affiliates and partners may get site statistics that
+    don't identify people.
   source: https://leviton.com/company/footer/privacy-policy
 regions:
   statement: Not stated in the policy.
@@ -79,8 +80,8 @@ answers:
     source: https://leviton.com/company/footer/privacy-policy
   access:
     answer: some
-    statement: Only for EU residents or citizens, who can ask what data is processed, and California residents, who can
-      ask for the data collected about them.
+    statement: Only for EU residents or citizens, who can ask what data is processed, and California residents, who can ask
+      for the data collected about them.
     source: https://leviton.com/company/footer/privacy-policy
   correction:
     answer: 'yes'

@@ -4,6 +4,7 @@ name: EcoFlow Cloud (custom)
 vendor: EcoFlow
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,13 +22,13 @@ controllers:
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 stated_data:
   statement: Account and contact details, birthday, social media account; device serial number, location, logs, usage and
-    status; solar generation and electricity flow between grid, home and battery; phone, Wi-Fi and Bluetooth details, IP
-    address; photos, videos, audio, messages and AI chats.
+    status; solar generation and electricity flow between grid, home and battery; phone, Wi-Fi and Bluetooth details, IP address;
+    photos, videos, audio, messages and AI chats.
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 recipients:
-  statement: Affiliates; installers; advertisers; authorities; a buyer of the business; and suppliers including Google,
-    Amazon, Shopify, Hotjar, Microsoft, SurveyMonkey, Emarsys, Easemob, OpenWeather and AISPEECH. It says the list isn't
-    complete. Its California table adds social networks.
+  statement: Affiliates; installers; advertisers; authorities; a buyer of the business; and suppliers including Google, Amazon,
+    Shopify, Hotjar, Microsoft, SurveyMonkey, Emarsys, Easemob, OpenWeather and AISPEECH. It says the list isn't complete.
+    Its California table adds social networks.
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 regions:
   statement: Mainly the United States, the European Union and China, depending on your region. If you live elsewhere, it's
@@ -54,9 +55,9 @@ answers:
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   advertising:
     answer: 'yes'
-    statement: Used for marketing and targeted ads, and shared with advertising companies. Device location is also used
-      to improve marketing. Unsubscribe in emails, change notifications in the app, or email privacy@ecoflow.com to opt
-      out of targeted ads.
+    statement: Used for marketing and targeted ads, and shared with advertising companies. Device location is also used to
+      improve marketing. Unsubscribe in emails, change notifications in the app, or email privacy@ecoflow.com to opt out of
+      targeted ads.
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   ai_training:
     answer: not_stated
@@ -89,13 +90,13 @@ answers:
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   correction:
     answer: some
-    statement: You can update your details in your account or by email at any time. A right to have wrong or incomplete
-      data corrected applies in certain states and countries.
+    statement: You can update your details in your account or by email at any time. A right to have wrong or incomplete data
+      corrected applies in certain states and countries.
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   deletion:
     answer: some
-    statement: In certain states and countries, you can ask for deletion by email. EcoFlow may refuse for legal reasons
-      and will tell you.
+    statement: In certain states and countries, you can ask for deletion by email. EcoFlow may refuse for legal reasons and
+      will tell you.
     source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
   object_or_limit:
     answer: some

@@ -4,6 +4,7 @@ name: Dreo (custom)
 vendor: Dreo (Hesung Innovation)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,21 +20,21 @@ controllers:
   role: controller
   source: https://www.dreo.com/pages/privacy-policy
 stated_data:
-  statement: 'Name, email, phone, address; location; orders; chats; app use, advertising IDs and cookies. From connected
-    products: serial number, IP address, status, settings, control and use, room temperature, humidity and air quality.
-    For DREO AI: voice, images, chosen photos and chats.'
+  statement: 'Name, email, phone, address; location; orders; chats; app use, advertising IDs and cookies. From connected products:
+    serial number, IP address, status, settings, control and use, room temperature, humidity and air quality. For DREO AI:
+    voice, images, chosen photos and chats.'
   source: https://www.dreo.com/pages/privacy-policy
 recipients:
-  statement: Affiliates; suppliers for analytics, advertising, payment and support, including Google, Meta, Shopify and
-    Zendesk; business partners that offer you products or promotions; online advertising and marketing partners; the authorities;
-    and a buyer of the business.
+  statement: Affiliates; suppliers for analytics, advertising, payment and support, including Google, Meta, Shopify and Zendesk;
+    business partners that offer you products or promotions; online advertising and marketing partners; the authorities; and
+    a buyer of the business.
   source: https://www.dreo.com/pages/privacy-policy
 regions:
   statement: At its offices and wherever others involved in the processing are. No countries are named.
   source: https://www.dreo.com/pages/privacy-policy
 transfers:
-  statement: It says it takes reasonable steps to protect data under this policy and privacy laws, and treats using the
-    service as agreeing to the transfer. No specific safeguard is named.
+  statement: It says it takes reasonable steps to protect data under this policy and privacy laws, and treats using the service
+    as agreeing to the transfer. No specific safeguard is named.
   source: https://www.dreo.com/pages/privacy-policy
 retention:
 - data: Personal data
@@ -47,8 +48,8 @@ retention:
   source: https://www.dreo.com/pages/privacy-policy
 answers:
   purposes:
-    statement: Provide and maintain the service, manage your account, give support, find faults, improve performance and
-      products, develop DREO AI, study use, send news and offers, and target adverts.
+    statement: Provide and maintain the service, manage your account, give support, find faults, improve performance and products,
+      develop DREO AI, study use, send news and offers, and target adverts.
     source: https://www.dreo.com/pages/privacy-policy
   sold:
     answer: some
@@ -57,13 +58,13 @@ answers:
     source: https://www.dreo.com/pages/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for marketing by email, text and app notification, and for adverts on other sites and apps. You can
-      unsubscribe, reply Stop, turn off notifications, use your phone's ad settings or opt out of the sharing.
+    statement: Used for marketing by email, text and app notification, and for adverts on other sites and apps. You can unsubscribe,
+      reply Stop, turn off notifications, use your phone's ad settings or opt out of the sharing.
     source: https://www.dreo.com/pages/privacy-policy
   ai_training:
     answer: some
-    statement: 'If you use DREO AI: people, including at suppliers, read and annotate your conversations to improve its
-      generative machine-learning models, after they''re disconnected from your account.'
+    statement: 'If you use DREO AI: people, including at suppliers, read and annotate your conversations to improve its generative
+      machine-learning models, after they''re disconnected from your account.'
     source: https://www.dreo.com/pages/privacy-policy
   ai_processing:
     answer: some
@@ -98,8 +99,8 @@ answers:
     source: https://www.dreo.com/pages/privacy-policy
   object_or_limit:
     answer: some
-    statement: Where a local law gives the right, you can opt out of targeted adverts, sales and profiling for important
-      decisions, and limit use of sensitive data or have it need your consent. There's no general right to object.
+    statement: Where a local law gives the right, you can opt out of targeted adverts, sales and profiling for important decisions,
+      and limit use of sensitive data or have it need your consent. There's no general right to object.
     source: https://www.dreo.com/pages/privacy-policy
   withdraw_consent:
     answer: not_stated

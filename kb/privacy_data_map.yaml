@@ -32,18 +32,17 @@ stated_data:
     your email briefly, and page views with country.'
   source: https://privacydatamap.org/privacy/#sharing
 recipients:
-  statement: Cloudflare, which hosts the site, and Anthropic, whose AI reads reviews that disagree or comment. A domain and
-    integration that ten networks agree on become public, without saying who sent them. So do review counts, requests and
-    policy links.
+  statement: Cloudflare, its processor. Anthropic, for reviews that disagree or have a comment. GitHub, if you review there.
+    A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts,
+    requests and policy links.
   source: https://privacydatamap.org/privacy/#processors
 regions:
-  statement: What is kept is in a Cloudflare database restricted to the EU. On the way there, and to deliver pages, Cloudflare
-    may process data in the UK, the EU, the US or wherever its nearest location is. It doesn't say where Anthropic processes
-    reviews.
+  statement: The database is restricted to the EU. On the way there, and to deliver pages, Cloudflare may use the UK, the
+    EU, the US or its nearest location to you. Anthropic's servers are in the US, and it may use other countries.
   source: https://privacydatamap.org/privacy/#processors
 transfers:
-  statement: Only Cloudflare's data processing terms are mentioned. No specific safeguard is named for data processed outside
-    the UK and EU, and nothing is said about Anthropic.
+  statement: 'Cloudflare: Standard Contractual Clauses, the UK Addendum, and the EU-US Data Privacy Framework with its UK
+    Extension. Anthropic: adequacy decisions and Standard Contractual Clauses, or their UK equivalent.'
   source: https://privacydatamap.org/privacy/#processors
 retention:
 - data: Live medal download requests
@@ -66,60 +65,67 @@ retention:
 - data: Privacy policy links sent on the site
   period: Up to 90 days, with a keyed network fingerprint kept for 30 days
   source: https://privacydatamap.org/privacy/#policy-links
+- data: Anthropic's copy of a review it read
+  period: Until the maintainer deletes the session in his Claude account, then up to 30 days. Longer if Anthropic's safety
+    checks flag it
+  source: https://privacydatamap.org/privacy/#processors
 answers:
   purposes:
     statement: 'Find and fix DNS servers it can''t read, check what homes learn, count addresses homes can''t identify, and
       add those ten homes agree on to public data. On the site: run reviews and requests, limit abuse and count page loads.'
     source: https://privacydatamap.org/privacy/#sharing
   sold:
-    answer: not_stated
-    statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/#sharing
+    answer: 'no'
+    statement: It says it never sells personal information, on the site or from Home Assistant.
+    source: https://privacydatamap.org/privacy/#selling
   advertising:
     answer: 'no'
-    statement: It says there is no advertising on the site and none from what Home Assistant shares, and that the only email
-      it sends is the confirmation you asked for.
-    source: https://privacydatamap.org/privacy/#sharing
+    statement: It says it doesn't use personal information for advertising or marketing, share it with advertisers, or build
+      profiles.
+    source: https://privacydatamap.org/privacy/#selling
   ai_training:
-    answer: not_stated
-    statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/#processors
+    answer: 'no'
+    statement: It says nothing you send is used to train AI models, and that training is switched off in the Claude account
+      it uses.
+    source: https://privacydatamap.org/privacy/#ai
   ai_processing:
     answer: some
-    statement: If you review an entry on the site and disagree or leave a comment, Claude compares your answers, comment and
-      pasted text with the policy and writes notes. AI isn't mentioned for data from Home Assistant.
-    source: https://privacydatamap.org/privacy/#processors
+    statement: Claude reads the answers, comment and pasted text of a review that disagrees or has a comment, and may read
+      reviews on GitHub. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it.
+    source: https://privacydatamap.org/privacy/#ai
   ai_companies:
     answer: some
-    statement: Anthropic, for reviews on the site that disagree or have a comment. It isn't given your email address or any
-      fingerprint. Nothing from Home Assistant is said to go there.
+    statement: Anthropic, for reviews that disagree or have a comment. Nothing from Home Assistant goes there.
     source: https://privacydatamap.org/privacy/#processors
   ai_opt_out:
-    answer: not_stated
-    statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/#rights
+    answer: some
+    statement: Leave the comment empty, or email your correction, which a person then reads. It can correct an entry but doesn't
+      count as a review.
+    source: https://privacydatamap.org/privacy/#ai
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
-    source: https://privacydatamap.org/privacy/#reviews
+    answer: 'no'
+    statement: It says there are none with legal or similarly important effects. Some reviews are held automatically until
+      a person looks at them.
+    source: https://privacydatamap.org/privacy/#ai
   access:
     answer: some
-    statement: For reviews on the site, you can email to ask what is held. What Home Assistant shared can't be found for you,
-      because nothing kept says which home it came from.
+    statement: 'For reviews: ask to see what is held and get a copy. What Home Assistant shared can''t be found for you, because
+      nothing kept says which home it came from.'
     source: https://privacydatamap.org/privacy/#rights
   correction:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: 'For reviews: ask for your answers, comment or anything else to be corrected. What Home Assistant already shared
+      can''t be found.'
     source: https://privacydatamap.org/privacy/#rights
   deletion:
     answer: some
-    statement: For reviews on the site, by email. What Home Assistant already shared can't be found and deleted, though most
-      of it is deleted after set periods.
+    statement: 'For reviews: ask for yours to be deleted. The public copy of a GitHub review can stay in the history. What
+      Home Assistant already shared can''t be found, and is deleted after set periods.'
     source: https://privacydatamap.org/privacy/#rights
   object_or_limit:
-    answer: 'yes'
-    statement: Object only, by email. The policy explains how for a review on the site, and doesn't mention limiting use.
-      Sharing from Home Assistant can be turned off instead.
+    answer: some
+    statement: 'For reviews, both: you can object, or ask for use to be limited, for example during a complaint. For Home
+      Assistant you can turn sharing off.'
     source: https://privacydatamap.org/privacy/#rights
   withdraw_consent:
     answer: 'yes'
@@ -128,12 +134,12 @@ answers:
     source: https://privacydatamap.org/privacy/#sharing
   complain:
     answer: 'yes'
-    statement: To the UK's Information Commissioner's Office. No authority elsewhere is mentioned, although the policy says
-      it follows EU law too.
+    statement: To the Information Commissioner's Office in the UK, or the data protection authority where you live or work
+      in the EU or EEA. You can also complain to the project first.
     source: https://privacydatamap.org/privacy/#rights
   requests:
-    statement: Email privacy@privacydatamap.org. For a review, give the entry and the email address you used, so the fingerprint
-      can be worked out again. No time limit for an answer is given.
+    statement: Email privacy@privacydatamap.org. It is free and answered within one month. For a review sent by email, give
+      the entry and the address you used.
     source: https://privacydatamap.org/privacy/#rights
 user_controls:
 - statement: Live medal updates are off by default. Turn the setting off and the requests stop.
@@ -142,8 +148,6 @@ user_controls:
     Sharing tab lists what was sent and has the switch to turn it off.
   source: https://privacydatamap.org/privacy/#sharing
 notes:
-- The policy says it never sells or passes on what Home Assistant shares, though names that ten networks agree on are published.
-  For data from the site it lists who receives it, without mentioning selling.
 - Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups are
   read from your own server, on your local network.
 - The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels.

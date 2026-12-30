@@ -4,6 +4,7 @@ name: Roborock
 vendor: Roborock
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,20 +31,19 @@ controllers:
   source: https://global.roborock.com/pages/privacy-policy
 stated_data:
   statement: Map data, device status and anonymised usage information. Obstacle and pet photos are stored encrypted on the
-    robot, and video calls aren't stored. A few models send voice commands to the cloud. The app lists what each device
-    collects.
+    robot, and video calls aren't stored. A few models send voice commands to the cloud. The app lists what each device collects.
   source: https://global.roborock.com/pages/privacy-new
 recipients:
   statement: Affiliates, including those that make, sell or repair products; suppliers for mailing, data storage, technical
-    and customer support; partners for site operation, login and payments; authorities; others with your consent; and a
-    new owner of the business.
+    and customer support; partners for site operation, login and payments; authorities; others with your consent; and a new
+    owner of the business.
   source: https://global.roborock.com/pages/privacy-policy
 regions:
   statement: Data centres in China, Germany and the United States.
   source: https://global.roborock.com/pages/privacy-policy
 transfers:
-  statement: Group companies outside your country get limited remote access, only when needed and with approval. Others
-    abroad who receive data have committed to follow data protection law and keep it secure. No legal mechanism is named.
+  statement: Group companies outside your country get limited remote access, only when needed and with approval. Others abroad
+    who receive data have committed to follow data protection law and keep it secure. No legal mechanism is named.
   source: https://global.roborock.com/pages/privacy-policy
 retention:
 - data: Personal information
@@ -73,8 +73,8 @@ answers:
     source: https://global.roborock.com/pages/privacy-policy
   ai_training:
     answer: 'no'
-    statement: It says obstacle recognition is trained only on data from simulated homes, and voice recognition only on
-      data from its own labs, not on data from users.
+    statement: It says obstacle recognition is trained only on data from simulated homes, and voice recognition only on data
+      from its own labs, not on data from users.
     source: https://global.roborock.com/pages/privacy-new
   ai_processing:
     answer: some
@@ -82,8 +82,8 @@ answers:
     source: https://global.roborock.com/pages/privacy-new
   ai_companies:
     answer: 'no'
-    statement: It says all AI work is done on the robot, with nothing sent to the cloud or third parties. It doesn't say
-      who runs the cloud service that handles voice commands on some models.
+    statement: It says all AI work is done on the robot, with nothing sent to the cloud or third parties. It doesn't say who
+      runs the cloud service that handles voice commands on some models.
     source: https://global.roborock.com/pages/privacy-new
   ai_opt_out:
     answer: 'yes'
@@ -108,18 +108,17 @@ answers:
     source: https://global.roborock.com/pages/privacy-policy
   object_or_limit:
     answer: some
-    statement: You may be able to restrict or object to use, in some situations and where the law where you live allows
-      it.
+    statement: You may be able to restrict or object to use, in some situations and where the law where you live allows it.
     source: https://global.roborock.com/pages/privacy-policy
   withdraw_consent:
     answer: 'yes'
-    statement: Where your data is used with your consent. Some services may then stop working for you. It doesn't affect
-      earlier use.
+    statement: Where your data is used with your consent. Some services may then stop working for you. It doesn't affect earlier
+      use.
     source: https://global.roborock.com/pages/privacy-policy
   complain:
     answer: 'yes'
-    statement: In the EEA, to a data protection authority. California residents can go to the state attorney general if
-      an appeal is refused. Others can go to the relevant authority or court.
+    statement: In the EEA, to a data protection authority. California residents can go to the state attorney general if an
+      appeal is refused. Others can go to the relevant authority or court.
     source: https://global.roborock.com/pages/privacy-policy
   requests:
     statement: Email privacy@roborock.com, or privacy@roborock-eu.com in the EEA. EEA users can also write to the data protection
@@ -136,10 +135,10 @@ user_controls:
   source: https://global.roborock.com/pages/privacy-new
 notes:
 - Manifest says local_polling, but the integration signs in to a Roborock cloud account.
-- Roborock's privacy policy covers its websites. What this entry says about the robots comes from its Trust Center page,
-  which says practices vary by model.
+- Roborock's privacy policy covers its websites. What this entry says about the robots comes from its Trust Center page, which
+  says practices vary by model.
 - The Trust Center says data is stored according to the region you registered in.
-- Through the websites, Roborock collects your email address and feedback if you give them, IP address, device details,
-  cookies and pages visited, to answer you, send news you subscribe to, and secure and improve the site.
+- Through the websites, Roborock collects your email address and feedback if you give them, IP address, device details, cookies
+  and pages visited, to answer you, send news you subscribe to, and secure and improve the site.
 gaps:
 - The privacy policy inside the Roborock app, which covers the account this integration signs in to, has not been read.

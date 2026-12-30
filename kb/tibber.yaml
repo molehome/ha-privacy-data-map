@@ -4,6 +4,7 @@ name: Tibber
 vendor: Tibber
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,13 +26,12 @@ controllers:
   role: controller
   source: https://www.tibber.com/en/terms/privacy-policy
 stated_data:
-  statement: Identification and contact information, sensor data (including electricity use through the API), household
-    information and technical data from Tibber's own devices; survey answers and demographic information; and log files
-    for troubleshooting.
+  statement: Identification and contact information, sensor data (including electricity use through the API), household information
+    and technical data from Tibber's own devices; survey answers and demographic information; and log files for troubleshooting.
   source: https://www.tibber.com/en/terms/privacy-policy
 recipients:
-  statement: Other Tibber companies; suppliers of communication, survey and IT tools; consultants and advisers; apps and
-    partners you give access to your account; authorities and courts; and investors or others in a business sale or purchase.
+  statement: Other Tibber companies; suppliers of communication, survey and IT tools; consultants and advisers; apps and partners
+    you give access to your account; authorities and courts; and investors or others in a business sale or purchase.
   source: https://www.tibber.com/en/terms/privacy-policy
 regions:
   statement: Almost only in the EU/EEA. Its central IT system uses only cloud services there, but some suppliers may handle
@@ -69,8 +69,8 @@ answers:
     source: https://www.tibber.com/en/terms/privacy-policy
   advertising:
     answer: some
-    statement: If you register interest, your email is used, with your consent, to send you news about Tibber coming to
-      your country. You can withdraw. Local marketing is up to your local Tibber company, whose notice isn't covered here.
+    statement: If you register interest, your email is used, with your consent, to send you news about Tibber coming to your
+      country. You can withdraw. Local marketing is up to your local Tibber company, whose notice isn't covered here.
     source: https://www.tibber.com/en/terms/privacy-policy
   ai_training:
     answer: not_stated
@@ -111,16 +111,16 @@ answers:
     source: https://www.tibber.com/en/terms/privacy-policy
   withdraw_consent:
     answer: 'yes'
-    statement: Where your data is used with your consent, such as when you register interest in a new market, it is used
-      only until you withdraw.
+    statement: Where your data is used with your consent, such as when you register interest in a new market, it is used only
+      until you withdraw.
     source: https://www.tibber.com/en/terms/privacy-policy
   complain:
     answer: not_stated
     statement: Not stated in the policy.
     source: https://www.tibber.com/en/terms/privacy-policy
   requests:
-    statement: Email hello@tibber.com, or the data protection officer at privacy@tibber.com. A linked page explains how
-      to use your rights.
+    statement: Email hello@tibber.com, or the data protection officer at privacy@tibber.com. A linked page explains how to
+      use your rights.
     source: https://www.tibber.com/en/terms/privacy-policy
 notes:
 - To stop an app or partner reading your account through the API, the policy says to contact that company first.

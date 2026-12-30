@@ -78,7 +78,7 @@ async def test_review_card(
     # A medal that is lost again is no news about this home.
     for record in coordinator.data.integrations:
         if record.domain == "hive":
-            record.kb = {**record.kb, "medal": "bronze"}
+            record.kb = {**record.kb, "medal": "silver"}
     assert coordinator.needs_review() == []
     await coordinator.async_close_needs_review()
     assert coordinator.baseline["reviews_closed"] == ["hive", "tado"]

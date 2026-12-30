@@ -63,6 +63,13 @@ test("every entry has a visible link to its review form, beside its policy", () 
   assert.doesNotMatch(kbCell({ ...kb, review_url: null }), /Review this/);
 });
 
+test("a medal from AI never says that people checked it", () => {
+  assert.match(kbCell({ ...kb, medal: "bronze" }), /Read twice by AI.*No person has checked it yet\. Not a guarantee\./);
+  assert.doesNotMatch(kbCell({ ...kb, medal: "bronze" }), /Checked by people/);
+  assert.match(kbCell({ ...kb, medal: "silver" }), /Checked by people against the sources\. Not a guarantee\./);
+  assert.match(kbCell({ ...kb, medal: "none" }), /No medal yet/);
+});
+
 test("only our own entry says it is ours", () => {
   assert.match(kbCell({ ...kb, own: true }), /This is us:/);
   assert.doesNotMatch(kbCell(kb), /This is us/);
@@ -96,10 +103,10 @@ test("the review card names integrations, links to their forms and can be closed
   const rows = Array.from({ length: 8 }, (_, i) => ({ domain: `d${i}`, name: `Thing ${i}<i>`, url: `https://privacydatamap.org/review/d${i}/` }));
   const card = (list, open = []) => Panel.prototype._renderNeedsReview.call({ _open: new Set(open) }, list);
   assert.equal(card([]), "");
-  assert.match(plain(card(rows)), /8 integrations you use still need a review .*Show all 8/);
+  assert.match(plain(card(rows)), /8 integrations you use haven't been checked by a person .*Show all 8/);
   assert.equal(card(rows).split("<li>").length, 7);
   assert.equal(card(rows, ["needs-review"]).split("<li>").length, 9);
-  assert.match(plain(card(rows.slice(0, 1))), /1 integration you use still needs a review/);
+  assert.match(plain(card(rows.slice(0, 1))), /1 integration you use hasn't been checked by a person/);
   assert.match(card(rows), /href="https:\/\/privacydatamap\.org\/review\/d0\/".*data-action|close-needs-review/s);
   assert.doesNotMatch(card(rows), /<i>/);
 });

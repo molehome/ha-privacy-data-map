@@ -4,6 +4,7 @@ name: Hunter Hydrawise
 vendor: Hunter Industries
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,9 +21,8 @@ controllers:
   role: controller
   source: https://www.hunterirrigation.com/privacy-policy
 stated_data:
-  statement: 'Website and login users: IP address, browser, language, time of request, name, email and sometimes contact
-    details and job title. Business partners and job applicants: more. It doesn''t list irrigation, controller or location
-    data.'
+  statement: 'Website and login users: IP address, browser, language, time of request, name, email and sometimes contact details
+    and job title. Business partners and job applicants: more. It doesn''t list irrigation, controller or location data.'
   source: https://www.hunterirrigation.com/privacy-policy
 recipients:
   statement: Hunter companies, including for research and marketing; suppliers, contractors and channel partners; business
@@ -34,8 +34,8 @@ regions:
     is kept.
   source: https://www.hunterirrigation.com/privacy-policy
 transfers:
-  statement: Safeguards such as EU standard contractual clauses for data leaving the EEA. Google Analytics is covered by
-    a separate agreement with Google.
+  statement: Safeguards such as EU standard contractual clauses for data leaving the EEA. Google Analytics is covered by a
+    separate agreement with Google.
   source: https://www.hunterirrigation.com/privacy-policy
 retention:
 - data: Personal data
@@ -43,13 +43,13 @@ retention:
   source: https://www.hunterirrigation.com/privacy-policy
 answers:
   purposes:
-    statement: 'For website users: keep its sites working, check logins, and run marketing, surveys and promotions. For
-      business partners: contracts, orders and following the law.'
+    statement: 'For website users: keep its sites working, check logins, and run marketing, surveys and promotions. For business
+      partners: contracts, orders and following the law.'
     source: https://www.hunterirrigation.com/privacy-policy
   sold:
     answer: some
-    statement: It doesn't say whether it sells data, but lists a right for people in California to opt out of its sale
-      and of sharing for targeted adverts.
+    statement: It doesn't say whether it sells data, but lists a right for people in California to opt out of its sale and
+      of sharing for targeted adverts.
     source: https://www.hunterirrigation.com/privacy-policy
   advertising:
     answer: 'yes'
@@ -91,7 +91,8 @@ answers:
   object_or_limit:
     answer: some
     statement: 'EU: object to uses based on a legitimate interest and to direct marketing, and limit use in certain circumstances.
-      California: opt out of sale and of sharing for targeted adverts, and limit use of sensitive data. Everyone: opt out of marketing.'
+      California: opt out of sale and of sharing for targeted adverts, and limit use of sensitive data. Everyone: opt out
+      of marketing.'
     source: https://www.hunterirrigation.com/privacy-policy
   withdraw_consent:
     answer: 'yes'

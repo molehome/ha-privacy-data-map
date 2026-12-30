@@ -4,6 +4,7 @@ name: myPyllant
 vendor: Vaillant
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,21 +23,21 @@ controllers:
   source: https://my-vaillant.web.app/vaillant-pp.html
 stated_data:
   statement: 'Name, email, phone, your address and the product''s, serial numbers; temperatures, settings, timers, operating
-    times, energy use and savings, fault events, user profiles and actions. With energyPLUS: location, solar, battery,
-    car charger and tariff details.'
+    times, energy use and savings, fault events, user profiles and actions. With energyPLUS: location, solar, battery, car
+    charger and tariff details.'
   source: https://my-vaillant.web.app/vaillant-pp.html
 recipients:
   statement: Vaillant GmbH and other group companies; enercast GmbH (Germany) for energyPLUS; service companies you choose
-    to connect; regulators and authorities, including Gas Safe and HM Revenue & Customs; lawyers, banks, auditors and
-    insurers; and a buyer of the business.
+    to connect; regulators and authorities, including Gas Safe and HM Revenue & Customs; lawyers, banks, auditors and insurers;
+    and a buyer of the business.
   source: https://my-vaillant.web.app/vaillant-pp.html
 regions:
-  statement: A copy of your registration details is in a Salesforce database managed by Vaillant GmbH in Germany. Where
-    the rest is stored isn't stated.
+  statement: A copy of your registration details is in a Salesforce database managed by Vaillant GmbH in Germany. Where the
+    rest is stored isn't stated.
   source: https://my-vaillant.web.app/vaillant-pp.html
 transfers:
-  statement: 'Outside the UK: a UK adequacy decision, as for all EU countries, or the UK International Data Transfer
-    Agreement or the EU''s 2021 standard contractual clauses with the UK addendum.'
+  statement: 'Outside the UK: a UK adequacy decision, as for all EU countries, or the UK International Data Transfer Agreement
+    or the EU''s 2021 standard contractual clauses with the UK addendum.'
   source: https://my-vaillant.web.app/vaillant-pp.html
 retention:
 - data: Personal data in the app
@@ -47,8 +48,8 @@ retention:
   source: https://my-vaillant.web.app/vaillant-pp.html
 answers:
   purposes:
-    statement: Provide the app and control your heating, pass data to service companies you choose, manage your customer
-      record, check your details, make statistics, research and improve products, fix faults and keep the app secure.
+    statement: Provide the app and control your heating, pass data to service companies you choose, manage your customer record,
+      check your details, make statistics, research and improve products, fix faults and keep the app secure.
     source: https://my-vaillant.web.app/vaillant-pp.html
   sold:
     answer: not_stated
@@ -80,8 +81,8 @@ answers:
     source: https://my-vaillant.web.app/vaillant-pp.html
   access:
     answer: 'yes'
-    statement: You can see your data and have it moved elsewhere. It's free, and it answers within one month unless it
-      tells you otherwise.
+    statement: You can see your data and have it moved elsewhere. It's free, and it answers within one month unless it tells
+      you otherwise.
     source: https://my-vaillant.web.app/vaillant-pp.html
   correction:
     answer: 'yes'
@@ -104,14 +105,14 @@ answers:
     statement: To the Information Commissioner's Office in the UK, or the Data Protection Commission in Ireland.
     source: https://my-vaillant.web.app/vaillant-pp.html
   requests:
-    statement: Email the data protection officer at DataProtectionUK@Vaillant-Group.com, or write to Vaillant Group UK
-      Limited in Belper, Derbyshire.
+    statement: Email the data protection officer at DataProtectionUK@Vaillant-Group.com, or write to Vaillant Group UK Limited
+      in Belper, Derbyshire.
     source: https://my-vaillant.web.app/vaillant-pp.html
 user_controls:
 - statement: Turn push notifications on or off in the app settings.
   source: https://my-vaillant.web.app/vaillant-pp.html
-- statement: Approve or ignore requests from service companies to see your app data. To end access later, delete your
-    account or end your contract with them.
+- statement: Approve or ignore requests from service companies to see your app data. To end access later, delete your account
+    or end your contract with them.
   source: https://my-vaillant.web.app/vaillant-pp.html
 notes:
 - This is the notice for the UK and Ireland; other countries' myVAILLANT apps name their local Vaillant company.

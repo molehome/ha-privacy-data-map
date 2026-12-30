@@ -4,6 +4,7 @@ name: Eufy RoboVac MQTT (custom)
 vendor: Anker (eufy)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -49,22 +50,22 @@ stated_data:
     Google Assistant; phone location; support messages.
   source: https://www.eufy.com/policies/privacy-policy
 recipients:
-  statement: Anker companies; suppliers for storage, notifications, payments, delivery, marketing, AI and analytics; ad
-    networks; business partners; Riskified (fraud checks); smart home platforms you connect; people you share a device with;
-    advisers; authorities; and a buyer of the business.
+  statement: Anker companies; suppliers for storage, notifications, payments, delivery, marketing, AI and analytics; ad networks;
+    business partners; Riskified (fraud checks); smart home platforms you connect; people you share a device with; advisers;
+    authorities; and a buyer of the business.
   source: https://www.eufy.com/policies/privacy-policy
 regions:
   statement: 'Depending on your region and the Anker company you deal with: the United States, Germany, Ireland, Singapore
     and other countries where its service providers operate.'
   source: https://www.eufy.com/policies/privacy-policy
 transfers:
-  statement: Sent only to countries with an adequacy decision or under safeguards such as the EU's Standard Contractual
-    Clauses or the UK's transfer agreement. This includes transfers to Anker Innovations Technology Co., Ltd. in China.
+  statement: Sent only to countries with an adequacy decision or under safeguards such as the EU's Standard Contractual Clauses
+    or the UK's transfer agreement. This includes transfers to Anker Innovations Technology Co., Ltd. in China.
   source: https://www.eufy.com/policies/privacy-policy
 retention:
 - data: Personal data
-  period: 'As long as its purposes need, or longer if the law requires. For possible legal claims: until the time limit
-    for a claim ends, plus 12 months'
+  period: 'As long as its purposes need, or longer if the law requires. For possible legal claims: until the time limit for
+    a claim ends, plus 12 months'
   source: https://www.eufy.com/policies/privacy-policy
 answers:
   purposes:
@@ -74,19 +75,19 @@ answers:
   sold:
     answer: some
     statement: Identifiers, hashed contact details, purchases, online activity and inferences go to ad networks, which US
-      state laws may call a "sale" or "sharing". Sensitive data, such as biometrics, health and precise location, isn't
-      sold, except where law and any required consent allow.
+      state laws may call a "sale" or "sharing". Sensitive data, such as biometrics, health and precise location, isn't sold,
+      except where law and any required consent allow.
     source: https://www.eufy.com/policies/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for marketing by email, phone, text, post and in the app, and shared with ad networks for adverts on
-      other sites and devices. You can unsubscribe or ask support to stop marketing, and in the US opt out of sale, sharing
-      and targeted adverts.
+    statement: Used for marketing by email, phone, text, post and in the app, and shared with ad networks for adverts on other
+      sites and devices. You can unsubscribe or ask support to stop marketing, and in the US opt out of sale, sharing and
+      targeted adverts.
     source: https://www.eufy.com/policies/privacy-policy
   ai_training:
     answer: some
-    statement: Only recordings, images, device data or other material you choose to give to an improvement programme or
-      product test, with your consent. eufy Clean programmes are named.
+    statement: Only recordings, images, device data or other material you choose to give to an improvement programme or product
+      test, with your consent. eufy Clean programmes are named.
     source: https://www.eufy.com/policies/privacy-policy
   ai_processing:
     answer: some
@@ -95,8 +96,8 @@ answers:
     source: https://www.eufy.com/policies/privacy-policy
   ai_companies:
     answer: 'yes'
-    statement: Its suppliers include outside companies that provide AI models. It names OpenAI, Google and Jina AI, but
-      only for its eufyMake design tools.
+    statement: Its suppliers include outside companies that provide AI models. It names OpenAI, Google and Jina AI, but only
+      for its eufyMake design tools.
     source: https://www.eufy.com/policies/privacy-policy
   ai_opt_out:
     answer: some
@@ -110,13 +111,13 @@ answers:
     source: https://www.eufy.com/policies/privacy-policy
   access:
     answer: some
-    statement: Where your local law gives this right. It names US states, the EEA, UK, Switzerland, South Korea, Canada,
-      Turkey, Saudi Arabia, the UAE, Brazil and Mexico.
+    statement: Where your local law gives this right. It names US states, the EEA, UK, Switzerland, South Korea, Canada, Turkey,
+      Saudi Arabia, the UAE, Brazil and Mexico.
     source: https://www.eufy.com/policies/privacy-policy
   correction:
     answer: some
-    statement: Where your local law gives this right. It names US states, the EEA, UK, Switzerland, South Korea, Canada,
-      Turkey, Saudi Arabia, the UAE, Brazil and Mexico.
+    statement: Where your local law gives this right. It names US states, the EEA, UK, Switzerland, South Korea, Canada, Turkey,
+      Saudi Arabia, the UAE, Brazil and Mexico.
     source: https://www.eufy.com/policies/privacy-policy
   deletion:
     answer: some

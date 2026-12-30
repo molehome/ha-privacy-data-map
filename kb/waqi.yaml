@@ -4,6 +4,7 @@ name: World Air Quality Index (WAQI)
 vendor: World Air Quality Index project
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,8 +26,8 @@ stated_data:
     it, ad identifiers. Also messages, orders and donations.'
   source: https://aqicn.org/privacy/
 recipients:
-  statement: Bugsnag (error reports from its map and shop pages), Google (adverts on its websites, and reCAPTCHA on the
-    API token form), Google's advertising partners, and Stripe (payments).
+  statement: Bugsnag (error reports from its map and shop pages), Google (adverts on its websites, and reCAPTCHA on the API
+    token form), Google's advertising partners, and Stripe (payments).
   source: https://aqicn.org/privacy/
 regions:
   statement: Not stated in the policy.
@@ -46,14 +47,14 @@ answers:
     source: https://aqicn.org/privacy/
   sold:
     answer: some
-    statement: It says it doesn't sell personal data for money. Some US state laws may count the advertising cookies on
-      its websites as a "sale" or "sharing".
+    statement: It says it doesn't sell personal data for money. Some US state laws may count the advertising cookies on its
+      websites as a "sale" or "sharing".
     source: https://aqicn.org/privacy/
   advertising:
     answer: some
     statement: On its websites, Google and its partners use cookies, IP address and rough location for adverts. It doesn't
-      mention adverts for API use, and precise location isn't used for them. Newsletters go only to people who sign up,
-      and can be stopped by unsubscribing.
+      mention adverts for API use, and precise location isn't used for them. Newsletters go only to people who sign up, and
+      can be stopped by unsubscribing.
     source: https://aqicn.org/privacy/
   ai_training:
     answer: not_stated

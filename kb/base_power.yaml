@@ -4,6 +4,7 @@ name: Base Power (base_power, custom)
 vendor: Base Power
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
 policies:
@@ -51,8 +52,8 @@ answers:
     source: https://www.basepowercompany.com/privacy-policy
   sold:
     answer: some
-    statement: It offers an opt-out from the "sale or sharing" of your data, next to its advertising partners, but never says plainly
-      whether it sells data.
+    statement: It offers an opt-out from the "sale or sharing" of your data, next to its advertising partners, but never says
+      plainly whether it sells data.
     source: https://www.basepowercompany.com/privacy-policy
   advertising:
     answer: 'yes'

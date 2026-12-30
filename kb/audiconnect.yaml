@@ -4,6 +4,7 @@ name: Audi Connect
 vendor: Audi
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,8 +22,8 @@ controllers:
   role: controller
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 stated_data:
-  statement: Name, contact details, birth date and place; identity document and biometric data to verify the main user;
-    IP address, device and app IDs; VIN, equipment, speed, mileage, fuel, doors and warnings; vehicle location and its history;
+  statement: Name, contact details, birth date and place; identity document and biometric data to verify the main user; IP
+    address, device and app IDs; VIN, equipment, speed, mileage, fuel, doors and warnings; vehicle location and its history;
     contracts; photos and video; support calls if you agree.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 recipients:
@@ -31,8 +32,8 @@ recipients:
     (pseudonymised); authorities and courts.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 regions:
-  statement: An annex lists suppliers in Germany, the Netherlands, Ireland, Bulgaria, Croatia, Romania, Austria, Poland,
-    Portugal, Spain, Luxembourg, Switzerland, Great Britain, the United States, Canada and India.
+  statement: An annex lists suppliers in Germany, the Netherlands, Ireland, Bulgaria, Croatia, Romania, Austria, Poland, Portugal,
+    Spain, Luxembourg, Switzerland, Great Britain, the United States, Canada and India.
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 transfers:
   statement: Adequacy decisions, Standard Contractual Clauses or Binding Corporate Rules, with extra technical and organisational
@@ -62,8 +63,8 @@ retention:
   source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
 answers:
   purposes:
-    statement: Provide digital and connected car services, handle orders and warranties, support customers, analyse use,
-      improve products, keep IT secure, advertise and follow the law.
+    statement: Provide digital and connected car services, handle orders and warranties, support customers, analyse use, improve
+      products, keep IT secure, advertise and follow the law.
     source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
   sold:
     answer: not_stated
@@ -95,9 +96,9 @@ answers:
       No opt-out is given for the AI that handles support calls or for the Audi Assistant.
     source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
   automated_decisions:
-    answer: 'no'
-    statement: It says it doesn't make automated decisions about individuals, profiling included. It does build customer
-      profiles for adverts if you consent.
+    answer: some
+    statement: With your consent, it builds a customer profile and uses AI to choose adverts. It says it doesn't make automated
+      decisions about individuals, profiling included.
     source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
   access:
     answer: 'yes'
@@ -113,8 +114,8 @@ answers:
     source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: object to uses based on a legitimate interest, and to direct marketing without limits; and ask to
-      limit use.'
+    statement: 'Both: object to uses based on a legitimate interest, and to direct marketing without limits; and ask to limit
+      use.'
     source: https://www.audi.co.uk/en/myaudi/legal-ag/privacy/
   withdraw_consent:
     answer: 'yes'

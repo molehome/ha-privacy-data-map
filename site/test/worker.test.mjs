@@ -68,7 +68,10 @@ test("normalises email addresses for duplicate checks", () => {
 });
 
 test("medal thresholds", () => {
-  assert.deepEqual([0, 1, 2, 4, 5, 9].map((p) => medalFor(p, false)), ["none", "bronze", "silver", "silver", "gold", "gold"]);
+  assert.deepEqual([0, 1, 2, 4, 5, 9].map((p) => medalFor(p, false)), ["none", "silver", "silver", "silver", "gold", "gold"]);
+  assert.deepEqual([0, 1, 5].map((p) => medalFor(p, false, true, true)), ["bronze", "silver", "gold"]);
+  assert.equal(medalFor(5, false, false, true), "silver");
+  assert.equal(medalFor(0, true, true, true), "disputed");
   assert.equal(medalFor(7, true), "disputed");
 });
 
@@ -104,7 +107,7 @@ test("requests accept only plain integration domains", () => {
 
 test("live medals are signed, stable and carry medal levels only", async () => {
   const { privateKey, publicKey } = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
-  const levels = { hive: "gold", ring: "none", nest: "disputed" };
+  const levels = { hive: "gold", ring: "none", nest: "disputed", tado: "bronze" };
   const a = await signedMedals(levels, privateKey, new Date("2026-12-21T03:00:00Z"));
   const b = await signedMedals(levels, privateKey, new Date("2026-12-22T03:00:00Z"));
   assert.equal(a.etag, b.etag, "ETag depends on medals, not the time");
@@ -117,7 +120,7 @@ test("live medals are signed, stable and carry medal levels only", async () => {
   assert.equal(data.as_of, "2026-12-21T03:00:00.000Z");
   const tampered = Buffer.from(JSON.stringify({ ...data, entries: { hive: { medal: "bronze" } } }));
   assert.equal(await crypto.subtle.verify("Ed25519", publicKey, Buffer.from(env.sig, "base64"), tampered), false);
-  const c = await signedMedals({ ...levels, ring: "bronze" }, privateKey);
+  const c = await signedMedals({ ...levels, ring: "silver" }, privateKey);
   assert.notEqual(a.etag, c.etag);
 });
 

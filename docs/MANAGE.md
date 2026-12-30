@@ -177,6 +177,8 @@ With Claude off, analyses stop when the daily task does. People can settle every
   that exists is shown, and settled by hand.
 - **A new entry's servers** aren't scanned. Its file says so, and the next sweep fills it in.
 - **The Claude API was never called.** Requests follow its documentation as read on 30 December 2026. Pages that need a browser, PDFs and very long policies go to a person.
+- **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"
+  until someone runs `scripts/readings.py`.
 - **No emails** about new work.
 
 ## Working on it

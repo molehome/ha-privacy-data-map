@@ -4,6 +4,7 @@ name: FusionSolar
 vendor: Huawei FusionSolar
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,9 +21,9 @@ controllers:
   role: controller
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 stated_data:
-  statement: User name, password, country, email, phone; plant address, coordinates and picture; device serial numbers;
-    power, energy yield, consumption and alarms; Wi-Fi name and password; phone details, IP address and location; logs;
-    questions, audio and images sent to its AI assistant.
+  statement: User name, password, country, email, phone; plant address, coordinates and picture; device serial numbers; power,
+    energy yield, consumption and alarms; Wi-Fi name and password; phone details, IP address and location; logs; questions,
+    audio and images sent to its AI assistant.
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 recipients:
   statement: Huawei companies in the EEA, such as Huawei Technologies S.R.L. in Romania; other suppliers; your grid service
@@ -69,8 +70,8 @@ answers:
     source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
   advertising:
     answer: some
-    statement: Push messages about marketing and new features, only with your consent. Turn them off in the app under Me
-      > Message center > Settings. Sharing for adverts isn't mentioned.
+    statement: Push messages about marketing and new features, only with your consent. Turn them off in the app under Me >
+      Message center > Settings. Sharing for adverts isn't mentioned.
     source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
   ai_training:
     answer: not_stated
@@ -115,8 +116,8 @@ answers:
     source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
   withdraw_consent:
     answer: 'yes'
-    statement: At any time, in your phone's settings or by request. The data is then anonymised or deleted. Earlier use
-      isn't affected.
+    statement: At any time, in your phone's settings or by request. The data is then anonymised or deleted. Earlier use isn't
+      affected.
     source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
   complain:
     answer: 'yes'
@@ -127,8 +128,8 @@ answers:
       protection officer is at Huawei Technologies Düsseldorf GmbH, Hansaallee 205, 40549 Düsseldorf, Germany.
     source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 user_controls:
-- statement: Delete your account in the app under Me > Settings > Account security > Account Deletion, or on the website
-    under System > System Settings > Delete Account.
+- statement: Delete your account in the app under Me > Settings > Account security > Account Deletion, or on the website under
+    System > System Settings > Delete Account.
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
 - statement: Turn off marketing push messages in the app under Me > Message center > Settings.
   source: https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html

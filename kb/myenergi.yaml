@@ -4,6 +4,7 @@ name: myenergi (custom integration)
 vendor: myenergi
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,20 +24,20 @@ controllers:
   source: https://www.myenergi.com/privacy
 stated_data:
   statement: Name, address, contact details; device serial number, energy supplier and tariff; device state, performance,
-    charge events, schedules and energy use, which may show habits such as charge times; address or postcode for dynamic
-    tariffs; recorded calls; bank details for some reward schemes.
+    charge events, schedules and energy use, which may show habits such as charge times; address or postcode for dynamic tariffs;
+    recorded calls; bank details for some reward schemes.
   source: https://www.myenergi.com/privacy
 recipients:
   statement: Its group; installers; delivery, IT, analytics, payment and advice firms; Axle Energy, for grid schemes; energy
-    suppliers and services you connect; market researchers; referral partners; finance providers; regulators and police;
-    a buyer. Hosting companies aren't named.
+    suppliers and services you connect; market researchers; referral partners; finance providers; regulators and police; a
+    buyer. Hosting companies aren't named.
   source: https://www.myenergi.com/privacy
 regions:
   statement: In the UK and the European Union. App and myaccount data is stored in the UK and EEA.
   source: https://www.myenergi.com/privacy
 transfers:
-  statement: For data processed outside the UK and EU, it says it uses controls and safeguards that meet UK and EU data
-    protection law. It doesn't say which ones.
+  statement: For data processed outside the UK and EU, it says it uses controls and safeguards that meet UK and EU data protection
+    law. It doesn't say which ones.
   source: https://www.myenergi.com/privacy
 retention:
 - data: Personal data
@@ -106,16 +107,16 @@ answers:
     source: https://www.myenergi.com/privacy
   complain:
     answer: 'yes'
-    statement: To the Information Commissioner's Office in the UK, or your data protection authority in the EEA. It asks
-      you to contact myenergi first.
+    statement: To the Information Commissioner's Office in the UK, or your data protection authority in the EEA. It asks you
+      to contact myenergi first.
     source: https://www.myenergi.com/privacy
   requests:
     statement: Email the data protection officer at dpo@myenergi.com or write to its Grimsby address. You can edit or delete
       your information in the app and myaccount.
     source: https://www.myenergi.com/privacy
 user_controls:
-- statement: Opt out of the grid balancing service (Demand Side Response) in myaccount, or of a single test in the app.
-    Eligible devices are enrolled automatically.
+- statement: Opt out of the grid balancing service (Demand Side Response) in myaccount, or of a single test in the app. Eligible
+    devices are enrolled automatically.
   source: https://www.myenergi.com/privacy
 - statement: Opt out of Gridpay Lite, which can shorten an overnight charge by up to an hour, by emailing gridpay@myenergi.com.
     Eligible devices are enrolled by myenergi.

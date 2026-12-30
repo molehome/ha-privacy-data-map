@@ -4,6 +4,7 @@ name: Solis (SolisCloud)
 vendor: Solis (Ginlong)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,8 +27,8 @@ stated_data:
     photos and voice if you allow them.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 recipients:
-  statement: Suppliers for IT, support, push messages and maps, including Google Maps; your installer; authorities where
-    the law requires; others with your consent; and a buyer of the business. SolisCloud runs on the AliCloud platform.
+  statement: Suppliers for IT, support, push messages and maps, including Google Maps; your installer; authorities where the
+    law requires; others with your consent; and a buyer of the business. SolisCloud runs on the AliCloud platform.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 regions:
   statement: SolisCloud runs on the AliCloud platform. The policy doesn't name the countries where data is kept.
@@ -45,8 +46,8 @@ retention:
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 answers:
   purposes:
-    statement: Create your account, show and manage your solar system and devices, allow remote control, offer updates,
-      find errors, keep data secure and improve its website, products and services.
+    statement: Create your account, show and manage your solar system and devices, allow remote control, offer updates, find
+      errors, keep data secure and improve its website, products and services.
     source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
   sold:
     answer: not_stated
@@ -85,8 +86,8 @@ answers:
     source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
   correction:
     answer: 'yes'
-    statement: Change your username, phone number, email and other basic details in your account, or ask for wrong data
-      to be corrected.
+    statement: Change your username, phone number, email and other basic details in your account, or ask for wrong data to
+      be corrected.
     source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
   deletion:
     answer: 'yes'

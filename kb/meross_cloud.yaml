@@ -4,6 +4,7 @@ name: Meross Cloud (custom)
 vendor: Meross
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,9 +22,9 @@ controllers:
   role: controller
   source: https://www.meross.com/en-gc/privacy-policy
 stated_data:
-  statement: Email, password, user name, birthday, phone number; precise location and geofence; device names, settings,
-    online times and connection drops; IP and MAC address, advertising ID and app use; interests; images you upload; and
-    data from accounts you link, such as name, gender or age.
+  statement: Email, password, user name, birthday, phone number; precise location and geofence; device names, settings, online
+    times and connection drops; IP and MAC address, advertising ID and app use; interests; images you upload; and data from
+    accounts you link, such as name, gender or age.
   source: https://www.meross.com/en-gc/privacy-policy
 recipients:
   statement: Companies working for Meross, such as those that send texts and voice alerts; partner businesses whose terms
@@ -78,8 +79,8 @@ answers:
     source: https://www.meross.com/en-gc/privacy-policy
   access:
     answer: some
-    statement: 'Through your account you may be able to see some of what you gave it: user name, email, location, group,
-      device, profile and app information. Email it with questions about the rest.'
+    statement: 'Through your account you may be able to see some of what you gave it: user name, email, location, group, device,
+      profile and app information. Email it with questions about the rest.'
     source: https://www.meross.com/en-gc/privacy-policy
   correction:
     answer: some

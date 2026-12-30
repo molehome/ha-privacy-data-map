@@ -4,6 +4,7 @@ name: Fast.com
 vendor: Netflix
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,17 +21,17 @@ controllers:
   source: https://help.netflix.com/legal/privacy
 stated_data:
   statement: IP address, general location worked out from it, device and network details, unique IDs, performance data and
-    cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs,
-    messages to support, and advertising data and likely interests.
+    cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs, messages
+    to support, and advertising data and likely interests.
   source: https://help.netflix.com/legal/privacy
 recipients:
-  statement: Netflix companies; suppliers; partners such as TV makers, internet providers and mobile carriers; marketing
-    providers; advertising companies; partners in offers; a buyer in a merger or sale; and others for safety, fraud prevention
-    or legal reasons.
+  statement: Netflix companies; suppliers; partners such as TV makers, internet providers and mobile carriers; marketing providers;
+    advertising companies; partners in offers; a buyer in a merger or sale; and others for safety, fraud prevention or legal
+    reasons.
   source: https://help.netflix.com/legal/privacy
 regions:
-  statement: No storage place is given. Netflix, its suppliers and partners work from various countries, and data may be
-    moved to countries other than yours.
+  statement: No storage place is given. Netflix, its suppliers and partners work from various countries, and data may be moved
+    to countries other than yours.
   source: https://help.netflix.com/legal/privacy
 transfers:
   statement: Contractual, technical and organisational measures, including data protection agreements and challenging unlawful
@@ -38,13 +39,13 @@ transfers:
   source: https://help.netflix.com/legal/privacy
 retention:
 - data: Personal information
-  period: 'No fixed period: as long as its purposes and the law need, judged by your relationship with Netflix, the kind
-    of data and legal claims. It is then destroyed or de-identified'
+  period: 'No fixed period: as long as its purposes and the law need, judged by your relationship with Netflix, the kind of
+    data and legal claims. It is then destroyed or de-identified'
   source: https://help.netflix.com/legal/privacy
 answers:
   purposes:
-    statement: Provide and personalise its service, run the business, research and improve it, work with partners, send
-      marketing, support adverts, keep things secure, prevent fraud and follow the law.
+    statement: Provide and personalise its service, run the business, research and improve it, work with partners, send marketing,
+      support adverts, keep things secure, prevent fraud and follow the law.
     source: https://help.netflix.com/legal/privacy
   sold:
     answer: some
@@ -103,13 +104,13 @@ answers:
     statement: To a data protection authority. Netflix asks you to contact it first.
     source: https://help.netflix.com/legal/privacy
   requests:
-    statement: Email privacy@netflix.com, or use netflix.com/account/getmyinfo for a copy. The US section says it can't
-      verify requests from people without an account to the standard those state laws require.
+    statement: Email privacy@netflix.com, or use netflix.com/account/getmyinfo for a copy. The US section says it can't verify
+      requests from people without an account to the standard those state laws require.
     source: https://help.netflix.com/legal/privacy
 notes:
 - The integration runs a speed test against Netflix's fast.com servers, which see your IP address.
 - The policy covers all of Netflix and doesn't mention fast.com. Most of the data it lists comes from having a Netflix account,
   which the speed test doesn't use.
 gaps:
-- The linked Netflix pages on international transfers, retention, deletion and which Netflix company is responsible have
-  not been read.
+- The linked Netflix pages on international transfers, retention, deletion and which Netflix company is responsible have not
+  been read.

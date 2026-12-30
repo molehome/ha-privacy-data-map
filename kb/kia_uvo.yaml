@@ -4,6 +4,7 @@ name: Kia Connect (custom integration)
 vendor: Kia
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -65,8 +66,8 @@ answers:
     source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
   advertising:
     answer: 'yes'
-    statement: Marketing by email, app or car screen, usually with consent, and location-based adverts on some cars. Opt
-      out in the app or car settings or with the unsubscribe link.
+    statement: Marketing by email, app or car screen, usually with consent, and location-based adverts on some cars. Opt out
+      in the app or car settings or with the unsubscribe link.
     source: https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
   ai_training:
     answer: not_stated

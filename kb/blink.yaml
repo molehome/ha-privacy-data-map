@@ -4,6 +4,7 @@ name: Blink
 vendor: Blink (Amazon)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,9 +28,9 @@ stated_data:
     details from carriers.
   source: https://blinkforhome.com/privacy-policy
 recipients:
-  statement: Affiliates; companies that handle orders, payments, data analysis, marketing help and customer service for
-    it; a buyer of the business; authorities and others, to follow the law or protect Blink and others; and anyone you agree
-    to. No companies are named.
+  statement: Affiliates; companies that handle orders, payments, data analysis, marketing help and customer service for it;
+    a buyer of the business; authorities and others, to follow the law or protect Blink and others; and anyone you agree to.
+    No companies are named.
   source: https://blinkforhome.com/privacy-policy
 regions:
   statement: Not stated in the policy.
@@ -55,8 +56,8 @@ answers:
     source: https://blinkforhome.com/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for interest-based adverts and promotional messages. You can unsubscribe from promotional emails. No
-      opt-out from interest-based adverts is given.
+    statement: Used for interest-based adverts and promotional messages. You can unsubscribe from promotional emails. No opt-out
+      from interest-based adverts is given.
     source: https://blinkforhome.com/privacy-policy
   ai_training:
     answer: not_stated
@@ -93,8 +94,8 @@ answers:
     source: https://blinkforhome.com/privacy-policy
   object_or_limit:
     answer: some
-    statement: Opt out of promotional messages. You can contact Customer Support with an objection to how data is used,
-      but it doesn't promise to stop or limit that use.
+    statement: Opt out of promotional messages. You can contact Customer Support with an objection to how data is used, but
+      it doesn't promise to stop or limit that use.
     source: https://blinkforhome.com/privacy-policy
   withdraw_consent:
     answer: 'yes'

@@ -4,6 +4,7 @@ name: Energi Data Service
 vendor: Energinet
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -16,20 +17,19 @@ categories: []
 controllers:
 - name: Energinet (Danish public enterprise)
   country: DK
-  role: controller; the group company you deal with is responsible, and the section on Energi Data Service doesn't name
-    which one
+  role: controller; the group company you deal with is responsible, and the section on Energi Data Service doesn't name which
+    one
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 stated_data:
-  statement: 'When you use Energi Data Service: your IP address if you use the API or accept optional cookies, and your
-    name and email address if you subscribe to newsletters.'
+  statement: 'When you use Energi Data Service: your IP address if you use the API or accept optional cookies, and your name
+    and email address if you subscribe to newsletters.'
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 recipients:
   statement: Suppliers and advisers working on Energinet's behalf, who can't use it for themselves; Energinet's group companies;
     people who ask for access to documents under the applicable rules; and the Danish National Archives.
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 regions:
-  statement: Generally only in EU and EEA countries. In individual cases, with partners in other countries, which aren't
-    named.
+  statement: Generally only in EU and EEA countries. In individual cases, with partners in other countries, which aren't named.
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 transfers:
   statement: Transfers to partners outside the EU and EEA always rest on a European Commission adequacy decision or on standard
@@ -50,8 +50,8 @@ retention:
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 answers:
   purposes:
-    statement: Statistics on how the website is used, and newsletters on topics you subscribe to. It says using the API
-      counts as consent to processing for this purpose.
+    statement: Statistics on how the website is used, and newsletters on topics you subscribe to. It says using the API counts
+      as consent to processing for this purpose.
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
   sold:
     answer: not_stated
@@ -93,8 +93,8 @@ answers:
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
   deletion:
     answer: 'yes'
-    statement: In certain cases, such as when the data is no longer needed, was used unlawfully, or you withdraw consent
-      and there's no other legal ground.
+    statement: In certain cases, such as when the data is no longer needed, was used unlawfully, or you withdraw consent and
+      there's no other legal ground.
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
   object_or_limit:
     answer: 'yes'
@@ -103,16 +103,16 @@ answers:
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
   withdraw_consent:
     answer: 'yes'
-    statement: Withdrawing consent is listed as a reason to have your data deleted, if there's no other legal ground for
-      using it. The section on this service doesn't explain how.
+    statement: Withdrawing consent is listed as a reason to have your data deleted, if there's no other legal ground for using
+      it. The section on this service doesn't explain how.
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
   complain:
     answer: 'yes'
     statement: To the Danish Data Protection Agency, Datatilsynet.
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
   requests:
-    statement: Contact Energinet at info@energinet.dk, or its GDPR team at koncernjura@energinet.dk. The data protection
-      officer is at TIM@hortendahl.dk. It answers within one month.
+    statement: Contact Energinet at info@energinet.dk, or its GDPR team at koncernjura@energinet.dk. The data protection officer
+      is at TIM@hortendahl.dk. It answers within one month.
     source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 notes:
 - The integration fetches public Nordic electricity spot prices for your chosen price area.

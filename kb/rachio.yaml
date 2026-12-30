@@ -4,6 +4,7 @@ name: Rachio
 vendor: Rain Bird (Rachio)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -34,8 +35,8 @@ regions:
   source: https://www.rainbird.com/privacy
 transfers:
   statement: 'For data from the EEA, UK and Switzerland: countries recognised as protecting data well enough, the European
-    Commission''s Standard Contractual Clauses (adjusted for the UK and Switzerland), the UK transfer agreement, or your
-    consent. For Mexico, transfers generally need consent.'
+    Commission''s Standard Contractual Clauses (adjusted for the UK and Switzerland), the UK transfer agreement, or your consent.
+    For Mexico, transfers generally need consent.'
   source: https://www.rainbird.com/privacy
 retention:
 - data: Personal data
@@ -81,18 +82,18 @@ answers:
     source: https://www.rainbird.com/privacy
   access:
     answer: 'yes'
-    statement: Ask what it holds and get a copy, also in a format you can move elsewhere. Exceptions apply, and it says
-      rights vary by country and state.
+    statement: Ask what it holds and get a copy, also in a format you can move elsewhere. Exceptions apply, and it says rights
+      vary by country and state.
     source: https://www.rainbird.com/privacy
   correction:
     answer: 'yes'
-    statement: Change it in your account settings, or ask through support.rachio.com if you can't. Exceptions apply, and
-      it says rights vary by country and state.
+    statement: Change it in your account settings, or ask through support.rachio.com if you can't. Exceptions apply, and it
+      says rights vary by country and state.
     source: https://www.rainbird.com/privacy
   deletion:
     answer: 'yes'
-    statement: Ask to have it deleted, anonymised or blocked. If that isn't possible for technical or legal reasons, it
-      will consider limiting how it uses the data. It says rights vary by country and state.
+    statement: Ask to have it deleted, anonymised or blocked. If that isn't possible for technical or legal reasons, it will
+      consider limiting how it uses the data. It says rights vary by country and state.
     source: https://www.rainbird.com/privacy
   object_or_limit:
     answer: 'yes'

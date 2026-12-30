@@ -4,6 +4,7 @@ name: tado°
 vendor: tado
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,16 +27,16 @@ stated_data:
     and your exact location if you share it.
   source: https://tado.com/all-en/privacy-policy
 recipients:
-  statement: Apps and products of other companies; installers; delivery companies; suppliers for IT, analysis, payments,
-    messages and advice; market researchers; partners that bundled your product; authorities and police; and a buyer of
-    the business. It uses Amazon Web Services data centres.
+  statement: Apps and products of other companies; installers; delivery companies; suppliers for IT, analysis, payments, messages
+    and advice; market researchers; partners that bundled your product; authorities and police; and a buyer of the business.
+    It uses Amazon Web Services data centres.
   source: https://tado.com/all-en/privacy-policy
 regions:
   statement: May be stored in countries outside the EU, which aren't named.
   source: https://tado.com/all-en/privacy-policy
 transfers:
-  statement: It says it takes all reasonable steps to have data used only as its policy and European data protection law
-    allow, and kept secure. It names no legal mechanism, and says protection may be weaker in some countries.
+  statement: It says it takes all reasonable steps to have data used only as its policy and European data protection law allow,
+    and kept secure. It names no legal mechanism, and says protection may be weaker in some countries.
   source: https://tado.com/all-en/privacy-policy
 retention:
 - data: Personal information
@@ -56,8 +57,8 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used to send you marketing, following your preferences. Unsubscribe in emails or write to support@tado.com.
-      Its agencies show tado adverts elsewhere using anonymised data. It says it gives no data for advertising to anyone
-      it hasn't listed.
+      Its agencies show tado adverts elsewhere using anonymised data. It says it gives no data for advertising to anyone it
+      hasn't listed.
     source: https://tado.com/all-en/privacy-policy
   ai_training:
     answer: not_stated
@@ -106,8 +107,8 @@ answers:
     statement: To the data protection regulator in your country. tado asks you to contact it first.
     source: https://tado.com/all-en/privacy-policy
   requests:
-    statement: Email the data protection officer at privacy@tado.com or write to tado GmbH in Munich. It answers within
-      one month, or up to two months more if it has many requests.
+    statement: Email the data protection officer at privacy@tado.com or write to tado GmbH in Munich. It answers within one
+      month, or up to two months more if it has many requests.
     source: https://tado.com/all-en/privacy-policy
 user_controls:
 - statement: Choose whether to share your phone's location, which is needed to turn heating off when you're out.

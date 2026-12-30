@@ -4,6 +4,7 @@ name: Miele
 vendor: Miele
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -108,5 +109,4 @@ answers:
       Gütersloh, and general contact is info@miele.de or +49 5241 89-0.
     source: https://developer.miele.com/data-protection
 notes:
-- This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer privacy
-  policy.
+- This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer privacy policy.

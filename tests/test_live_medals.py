@@ -90,8 +90,8 @@ def test_verify_rejects_stale_file() -> None:
 
 
 def test_effective_medal_prefers_newer_live() -> None:
-    entry = {"domain": "hive", "_medal": {"medal": "bronze", "as_of": "2026-12-20"}}
-    assert kb_module.effective_medal(entry) == ("bronze", "2026-12-20", "release")
+    entry = {"domain": "hive", "_medal": {"medal": "silver", "as_of": "2026-12-20"}}
+    assert kb_module.effective_medal(entry) == ("silver", "2026-12-20", "release")
     live = {
         "as_of": "2026-12-21T03:00:00+00:00",
         "entries": {"hive": {"medal": "gold"}},

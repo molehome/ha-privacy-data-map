@@ -4,6 +4,7 @@ name: Aladdin Connect
 vendor: Genie (Overhead Door Corporation)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -34,8 +35,8 @@ regions:
   statement: May be hosted in countries other than yours, including the United States. No definite location is given.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 transfers:
-  statement: 'No safeguards are named. It relies on your consent: by using the site you agree to your information going
-    outside your home country. For European residents this includes Canada and the United States.'
+  statement: 'No safeguards are named. It relies on your consent: by using the site you agree to your information going outside
+    your home country. For European residents this includes Canada and the United States.'
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 retention:
 - data: Your information
@@ -44,8 +45,8 @@ retention:
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 answers:
   purposes:
-    statement: Fulfil requests, run programmes and services, support its apps and devices, train staff, send marketing,
-      develop its site, make credit-related decisions, and for other business purposes.
+    statement: Fulfil requests, run programmes and services, support its apps and devices, train staff, send marketing, develop
+      its site, make credit-related decisions, and for other business purposes.
     source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
   sold:
     answer: 'no'
@@ -79,8 +80,8 @@ answers:
     source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
   access:
     answer: some
-    statement: California residents can ask what was collected about them in the last 12 months and get a portable copy.
-      Nevada residents have "many of the same rights". It isn't offered to others.
+    statement: California residents can ask what was collected about them in the last 12 months and get a portable copy. Nevada
+      residents have "many of the same rights". It isn't offered to others.
     source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
   correction:
     answer: 'yes'
@@ -98,8 +99,8 @@ answers:
     source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
   withdraw_consent:
     answer: 'yes'
-    statement: For being contacted and for the continued collection, use or disclosure of your information, by emailing
-      Genie with "Privacy Compliance" as the subject.
+    statement: For being contacted and for the continued collection, use or disclosure of your information, by emailing Genie
+      with "Privacy Compliance" as the subject.
     source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
   complain:
     answer: not_stated
@@ -111,6 +112,6 @@ answers:
       you.
     source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 user_controls:
-- statement: You can turn off location services on your device to stop the app accessing your location. Camera, calling
-    and notification access can be refused too.
+- statement: You can turn off location services on your device to stop the app accessing your location. Camera, calling and
+    notification access can be refused too.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions

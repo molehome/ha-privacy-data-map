@@ -4,6 +4,7 @@ name: Google Cloud
 vendor: Google
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -33,16 +34,15 @@ controllers:
   source: https://cloud.google.com/terms/cloud-privacy-notice
 stated_data:
   statement: 'Service Data: name, username, contact details, job title; charges and payments; settings; usage, errors, sign-in
-    details, device IDs, cookies and IP address; your messages to Google. The US section adds age, language, approximate
-    location and support call recordings.'
+    details, device IDs, cookies and IP address; your messages to Google. The US section adds age, language, approximate location
+    and support call recordings.'
   source: https://cloud.google.com/terms/cloud-privacy-notice
 recipients:
   statement: Google affiliates; suppliers working for Google, such as for technical support; third-party services you choose
     through Google Cloud; your administrator and authorised resellers; others with your consent; and others for legal reasons.
   source: https://cloud.google.com/terms/cloud-privacy-notice
 regions:
-  statement: Data centres around the world. Service Data may be processed outside your country. Separate pages list the
-    locations.
+  statement: Data centres around the world. Service Data may be processed outside your country. Separate pages list the locations.
   source: https://cloud.google.com/terms/cloud-privacy-notice
 transfers:
   statement: For the EEA, UK and Switzerland, it follows legal frameworks listed on a separate page. For Türkiye, adequacy
@@ -50,7 +50,8 @@ transfers:
   source: https://cloud.google.com/terms/cloud-privacy-notice
 retention:
 - data: Most Service Data
-  period: A set period of up to 180 days, depending on the type. Copies stay in encrypted backups for a limited time after deletion
+  period: A set period of up to 180 days, depending on the type. Copies stay in encrypted backups for a limited time after
+    deletion
   source: https://cloud.google.com/terms/cloud-privacy-notice
 - data: Service Data kept for security, fraud prevention or legal reasons
   period: Longer, and can be over a year
@@ -125,10 +126,9 @@ answers:
       Privacy Help Center. For US state requests it checks who you are, and you can ask it to reconsider a refusal.
     source: https://cloud.google.com/terms/cloud-privacy-notice
 notes:
-- The integration sends text and recorded speech to Google Cloud's text-to-speech and speech-to-text APIs under your own
-  Google Cloud account; the content you send is customer data under Google Cloud's terms, not Service Data.
-- If your organisation has signed a Service Data Addendum, a supplemental notice applies instead of the purposes listed
-  here.
+- The integration sends text and recorded speech to Google Cloud's text-to-speech and speech-to-text APIs under your own Google
+  Cloud account; the content you send is customer data under Google Cloud's terms, not Service Data.
+- If your organisation has signed a Service Data Addendum, a supplemental notice applies instead of the purposes listed here.
 gaps:
 - The Cloud Data Processing Addendum, which covers the text and speech you send, the page of legal frameworks for transfers
   and the supplemental notice have not been read.

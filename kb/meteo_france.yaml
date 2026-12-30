@@ -4,6 +4,7 @@ name: Météo-France
 vendor: Météo-France
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,16 +21,16 @@ controllers:
   role: controller (French public body)
   source: https://meteofrance.com/politique-de-confidentialite
 stated_data:
-  statement: Your IP address when you use its forecast websites; your name, email and message if you use a form or write
-    to it; and, with your consent, your device's IP and MAC addresses for adverts. It says it handles no sensitive data.
+  statement: Your IP address when you use its forecast websites; your name, email and message if you use a form or write to
+    it; and, with your consent, your device's IP and MAC addresses for adverts. It says it handles no sensitive data.
   source: https://meteofrance.com/politique-de-confidentialite
 recipients:
-  statement: Hosting companies and other subcontractors; advertising agencies for its forecast websites, if you consent;
-    social networks, if you share something; and police, courts and authorities where the law requires.
+  statement: Hosting companies and other subcontractors; advertising agencies for its forecast websites, if you consent; social
+    networks, if you share something; and police, courts and authorities where the law requires.
   source: https://meteofrance.com/politique-de-confidentialite
 regions:
-  statement: Its meteo.pf site is hosted in Canada, with a backup in the United States, and those for New Caledonia and
-    Wallis and Futuna in Australia. It doesn't say where the main site is hosted.
+  statement: Its meteo.pf site is hosted in Canada, with a backup in the United States, and those for New Caledonia and Wallis
+    and Futuna in Australia. It doesn't say where the main site is hosted.
   source: https://meteofrance.com/politique-de-confidentialite
 transfers:
   statement: Advert data goes only to US companies in the EU-US Data Privacy Framework, and only with your consent. No protection
@@ -102,16 +103,16 @@ answers:
     source: https://meteofrance.com/politique-de-confidentialite
   withdraw_consent:
     answer: 'yes'
-    statement: At any time, by contacting the data protection officer. Data already held may be kept unless you also ask
-      for it to be erased.
+    statement: At any time, by contacting the data protection officer. Data already held may be kept unless you also ask for
+      it to be erased.
     source: https://meteofrance.com/politique-de-confidentialite
   complain:
     answer: 'yes'
     statement: To the French authority, the CNIL, online.
     source: https://meteofrance.com/politique-de-confidentialite
   requests:
-    statement: Email the data protection officer at dpo@meteo.fr, saying which right you want to use and why. It may ask
-      for more details about who you are.
+    statement: Email the data protection officer at dpo@meteo.fr, saying which right you want to use and why. It may ask for
+      more details about who you are.
     source: https://meteofrance.com/politique-de-confidentialite
 notes:
 - The policy is in French.

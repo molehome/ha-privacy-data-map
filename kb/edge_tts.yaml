@@ -4,6 +4,7 @@ name: Edge TTS (custom)
 vendor: Microsoft
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,14 +25,14 @@ controllers:
   role: also a controller for people in the EEA, the UK and Switzerland
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 stated_data:
-  statement: Name and contact details, sign-in details, age, payment data; device and usage data, IP address, location;
-    searches, commands, voice, typed text and other content; interests it works out from your activity. Some comes from
-    data brokers and other companies.
+  statement: Name and contact details, sign-in details, age, payment data; device and usage data, IP address, location; searches,
+    commands, voice, typed text and other content; interests it works out from your activity. Some comes from data brokers
+    and other companies.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 recipients:
-  statement: Microsoft's affiliates and subsidiaries; suppliers working for it; advert partners such as Yahoo, Facebook
-    and Trade Desk; payment firms; others with your consent or at your request; a buyer in a merger or sale; and authorities
-    where the law requires, or to protect people, security or its rights.
+  statement: Microsoft's affiliates and subsidiaries; suppliers working for it; advert partners such as Yahoo, Facebook and
+    Trade Desk; payment firms; others with your consent or at your request; a buyer in a merger or sale; and authorities where
+    the law requires, or to protect people, security or its rights.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 regions:
   statement: Your region, the United States, and anywhere Microsoft, its affiliates, subsidiaries or suppliers have facilities.
@@ -59,8 +60,8 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used for promotions and personalised adverts, with data going to partners such as Yahoo, Facebook and Trade
-      Desk. Emails, personal chats and files aren't used to target adverts, but Copilot chats can be. You can opt out of
-      personalised adverts, partner sharing and promotions.
+      Desk. Emails, personal chats and files aren't used to target adverts, but Copilot chats can be. You can opt out of personalised
+      adverts, partner sharing and promotions.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   ai_training:
     answer: 'yes'
@@ -112,13 +113,13 @@ answers:
     statement: To a data protection authority or another official with jurisdiction.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   requests:
-    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests
-      page. You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
+    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests page.
+      You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
 notes:
 - This custom integration sends the text to be spoken to Microsoft Edge's online text-to-speech service.
-- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either
-  way for anyone else.
+- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either way
+  for anyone else.
 gaps:
 - The statement doesn't mention Edge's online text-to-speech service, so these answers are Microsoft's general ones.
 - The pages the statement links to on how AI models are trained, and the US State Data Privacy Notice, have not been read.

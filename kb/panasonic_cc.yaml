@@ -4,6 +4,7 @@ name: Panasonic Comfort Cloud
 vendor: Panasonic
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,13 +27,13 @@ controllers:
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 stated_data:
   statement: Name, title and username; when and how long you use the app, and login data; device model, MAC and IP address,
-    operating system and time zone; products bought and serial numbers; marketing preferences. The Turkish chapter also
-    lists device settings and sensor data.
+    operating system and time zone; products bought and serial numbers; marketing preferences. The Turkish chapter also lists
+    device settings and sensor data.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 recipients:
   statement: Panasonic group companies; suppliers for IT, customer management, consent and analytics, including Google and
-    Amazon Web Services; Google Assistant and Amazon Alexa if you use voice control; competition sponsors; authorities;
-    a buyer; and, if you agree, others such as GALVANY Energy GmbH.
+    Amazon Web Services; Google Assistant and Amazon Alexa if you use voice control; competition sponsors; authorities; a
+    buyer; and, if you agree, others such as GALVANY Energy GmbH.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 regions:
   statement: Where it's stored isn't stated. For people in the EEA, it may be processed at Panasonic's headquarters in Japan,
@@ -63,8 +64,8 @@ answers:
     source: https://accsmart.panasonic.com/Privacy/privacy.html
   advertising:
     answer: 'yes'
-    statement: Used for customised adverts, sponsored content, recommendations and newsletters. Newsletters need you to
-      confirm by email. If you object to marketing use, it stops.
+    statement: Used for customised adverts, sponsored content, recommendations and newsletters. Newsletters need you to confirm
+      by email. If you object to marketing use, it stops.
     source: https://accsmart.panasonic.com/Privacy/privacy.html
   ai_training:
     answer: not_stated
@@ -94,8 +95,7 @@ answers:
     source: https://accsmart.panasonic.com/Privacy/privacy.html
   correction:
     answer: some
-    statement: Under the GDPR, and in California, Turkey, Thailand and Vietnam. It doesn't mention this right for people
-      elsewhere.
+    statement: Under the GDPR, and in California, Turkey, Thailand and Vietnam. It doesn't mention this right for people elsewhere.
     source: https://accsmart.panasonic.com/Privacy/privacy.html
   deletion:
     answer: some
@@ -117,14 +117,14 @@ answers:
       Protection Committee in Thailand.
     source: https://accsmart.panasonic.com/Privacy/privacy.html
   requests:
-    statement: 'Email, by country: EEA heatingandcooling.customerservice@eu.panasonic.com; UK UKLegal@eu.panasonic.com;
-      California privacy@us.panasonic.com or +1-855-772-2891; Turkey kvkk@tr.panasonic.com; Vietnam info@vn.panasonic.com.
-      Elsewhere, use Panasonic''s global network page.'
+    statement: 'Email, by country: EEA heatingandcooling.customerservice@eu.panasonic.com; UK UKLegal@eu.panasonic.com; California
+      privacy@us.panasonic.com or +1-855-772-2891; Turkey kvkk@tr.panasonic.com; Vietnam info@vn.panasonic.com. Elsewhere,
+      use Panasonic''s global network page.'
     source: https://accsmart.panasonic.com/Privacy/privacy.html
 notes:
 - The notice has extra chapters for California, Turkey, Thailand and Vietnam. The one for Vietnam is mainly about Panasonic's
   website there.
-- Chapter 1 names Panasonic HVAC & CC Co., Ltd. as the issuer of the notice but Panasonic Corporation as the controller
-  for app data.
+- Chapter 1 names Panasonic HVAC & CC Co., Ltd. as the issuer of the notice but Panasonic Corporation as the controller for
+  app data.
 gaps:
 - The Cookie Policy, which covers analytics in the app, has not been read.

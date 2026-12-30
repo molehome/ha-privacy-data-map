@@ -4,6 +4,7 @@ name: Easee (custom)
 vendor: Easee
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,8 +28,8 @@ stated_data:
   source: https://easee.com/en/privacy/
 recipients:
   statement: Easee companies; suppliers for hosting (AWS), payments, support, email, marketing and analytics; tariff data
-    providers; installers; the operator of a professional charging station; UK energy partners and bodies such as NESO;
-    Flex Rewards partners if you join; advisers; authorities.
+    providers; installers; the operator of a professional charging station; UK energy partners and bodies such as NESO; Flex
+    Rewards partners if you join; advisers; authorities.
   source: https://easee.com/en/privacy/
 regions:
   statement: Cloud hosting is with AWS Europe in Ireland. Data is also processed or stored in Norway and the United States.
@@ -89,13 +90,13 @@ answers:
     source: https://easee.com/en/privacy/
   automated_decisions:
     answer: some
-    statement: Smart Charging decides when and how fast your car charges, from prices and your settings. Easee says this
-      has no legal or similarly significant effect. You can turn it off, override it or ask for a review.
+    statement: Smart Charging decides when and how fast your car charges, from prices and your settings. Easee says this has
+      no legal or similarly significant effect. You can turn it off, override it or ask for a review.
     source: https://easee.com/en/privacy/
   access:
     answer: 'yes'
-    statement: Ask whether and which data it holds about you. For data used with your consent or for a contract, you can
-      get it in a common electronic format or have it moved.
+    statement: Ask whether and which data it holds about you. For data used with your consent or for a contract, you can get
+      it in a common electronic format or have it moved.
     source: https://easee.com/en/privacy/
   correction:
     answer: 'yes'
@@ -121,8 +122,8 @@ answers:
       to Easee.
     source: https://easee.com/en/privacy/
   requests:
-    statement: Email the data protection officer at dpo@easee.com, or write to Vassbotnen 23, 4033 Stavanger, Norway. It
-      answers within one month, or up to two months later if needed.
+    statement: Email the data protection officer at dpo@easee.com, or write to Vassbotnen 23, 4033 Stavanger, Norway. It answers
+      within one month, or up to two months later if needed.
     source: https://easee.com/en/privacy/
 user_controls:
 - statement: Turn Smart Charging off at any time, or override it with the Play or Start button where the app has one.
@@ -133,8 +134,8 @@ user_controls:
   source: https://easee.com/en/privacy/
 notes:
 - Easee processes some data about everyone who uses a charger, even without an account.
-- The operator of a professional charging station, and your installer, are responsible for their own use of the data and
-  have their own privacy notices.
+- The operator of a professional charging station, and your installer, are responsible for their own use of the data and have
+  their own privacy notices.
 - This English notice applies in the UK and other countries where Easee provides it.
 gaps:
 - Easee's versions in other languages, and the separate Flex Rewards terms, have not been read.

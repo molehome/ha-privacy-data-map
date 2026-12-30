@@ -4,6 +4,7 @@ name: Epic Games Store
 vendor: Epic Games
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,8 +29,8 @@ stated_data:
     and data from linked accounts.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 recipients:
-  statement: Affiliates; service providers for hosting, email, payments, anti-cheat, AI features, marketing and adverts;
-    publishers and developers; consoles and linked accounts; other users; advisers; authorities; and a buyer of the business.
+  statement: Affiliates; service providers for hosting, email, payments, anti-cheat, AI features, marketing and adverts; publishers
+    and developers; consoles and linked accounts; other users; advisers; authorities; and a buyer of the business.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 regions:
   statement: Any country where Epic operates, including the United States, where Epic Games, Inc. is based.
@@ -39,8 +40,8 @@ transfers:
   source: https://legal.epicgames.com/epicgames/privacy-policy
 retention:
 - data: Personal information
-  period: 'As long as reasonably needed for its purposes, unless law requires or allows longer. Account data: as long as
-    needed to run the account'
+  period: 'As long as reasonably needed for its purposes, unless law requires or allows longer. Account data: as long as needed
+    to run the account'
   source: https://legal.epicgames.com/epicgames/privacy-policy
 - data: A child's account that is inactive
   period: Deleted after 18 months without use, from April 2026
@@ -55,8 +56,8 @@ answers:
     source: https://legal.epicgames.com/epicgames/privacy-policy
   sold:
     answer: 'no'
-    statement: 'It says it doesn''t sell the personal information it collects, or share it as California law
-      defines that. It says so only in its sections for US residents.'
+    statement: It says it doesn't sell the personal information it collects, or share it as California law defines that. It
+      says so only in its sections for US residents.
     source: https://legal.epicgames.com/epicgames/privacy-policy
   advertising:
     answer: 'yes'
@@ -83,9 +84,8 @@ answers:
     source: https://legal.epicgames.com/epicgames/privacy-policy
   automated_decisions:
     answer: some
-    statement: 'You can appeal decisions made by automated means, or ask for a person to review them, where the law
-      requires. For US states it lists, it says it doesn''t profile users for decisions with legal or similarly
-      significant effects.'
+    statement: You can appeal decisions made by automated means, or ask for a person to review them, where the law requires.
+      For US states it lists, it says it doesn't profile users for decisions with legal or similarly significant effects.
     source: https://legal.epicgames.com/epicgames/privacy-policy
   access:
     answer: 'yes'
@@ -109,8 +109,8 @@ answers:
     source: https://legal.epicgames.com/epicgames/privacy-policy
   complain:
     answer: some
-    statement: 'Only in the EEA, UK and Switzerland: to your data protection authority, the Information Commissioner''s
-      Office or the Swiss commissioner. Epic asks to hear from you first.'
+    statement: 'Only in the EEA, UK and Switzerland: to your data protection authority, the Information Commissioner''s Office
+      or the Swiss commissioner. Epic asks to hear from you first.'
     source: https://legal.epicgames.com/epicgames/privacy-policy
   requests:
     statement: Email privacy@support.epicgames.com or dpo@support.epicgames.com, or write to the Epic company that provides

@@ -4,6 +4,7 @@ name: Open Plantbook
 vendor: Open Plantbook
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -48,8 +49,8 @@ answers:
     source: https://plantbook.io/privacy-policy-for-plantbook/
   advertising:
     answer: 'yes'
-    statement: Used to contact you for marketing and promotion, directly or through partners. Ad networks on its website
-      receive your IP address. It gives no way to opt out of its own marketing.
+    statement: Used to contact you for marketing and promotion, directly or through partners. Ad networks on its website receive
+      your IP address. It gives no way to opt out of its own marketing.
     source: https://plantbook.io/privacy-policy-for-plantbook/
   ai_training:
     answer: not_stated

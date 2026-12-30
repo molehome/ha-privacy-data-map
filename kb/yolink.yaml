@@ -4,6 +4,7 @@ name: YoLink
 vendor: YoSmart
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,8 +28,7 @@ stated_data:
   source: https://doc.yosmart.com/blog/privacy/privacy/
 recipients:
   statement: Others where needed to follow the law, protect rights, deal with emergencies, or provide and bill for services;
-    and a buyer of the business. Information that can't identify you directly may go to third parties. No companies are
-    named.
+    and a buyer of the business. Information that can't identify you directly may go to third parties. No companies are named.
   source: https://doc.yosmart.com/blog/privacy/privacy/
 regions:
   statement: Not stated in the policy.
@@ -104,5 +104,4 @@ answers:
       +1 949-825-5958 and an address in Lake Forest, California.
     source: https://doc.yosmart.com/blog/privacy/privacy/
 gaps:
-- The published policy is short and says nothing about where device data is stored, transfers abroad, retention or your
-  rights.
+- The published policy is short and says nothing about where device data is stored, transfers abroad, retention or your rights.

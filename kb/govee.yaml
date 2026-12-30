@@ -4,6 +4,7 @@ name: Govee (custom)
 vendor: Govee
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,17 +24,17 @@ controllers:
   source: https://us.govee.com/policies/privacy-policy
 stated_data:
   statement: 'For the website and shop: name, email, password, photo, birth date, phone, address; payment and orders; search
-    and browsing history; device and browser details; IP address and rough location; reviews, survey answers and support
-    chats; details from a Facebook or Google login.'
+    and browsing history; device and browser details; IP address and rough location; reviews, survey answers and support chats;
+    details from a Facebook or Google login.'
   source: https://us.govee.com/policies/privacy-policy
 recipients:
-  statement: Govee companies; payment and anti-fraud firms (Riskified); an insurer (Seel); delivery firms; marketing and
-    ad tools, including Klaviyo, Google, Facebook/Meta, TikTok and Microsoft Clarity; Shopify; IT suppliers; authorities;
-    and a buyer of the business.
+  statement: Govee companies; payment and anti-fraud firms (Riskified); an insurer (Seel); delivery firms; marketing and ad
+    tools, including Klaviyo, Google, Facebook/Meta, TikTok and Microsoft Clarity; Shopify; IT suppliers; authorities; and
+    a buyer of the business.
   source: https://us.govee.com/policies/privacy-policy
 regions:
-  statement: Data may be processed outside your country. The countries aren't listed, but it mentions servers in the US
-    for data from the EEA, Switzerland and the UK.
+  statement: Data may be processed outside your country. The countries aren't listed, but it mentions servers in the US for
+    data from the EEA, Switzerland and the UK.
   source: https://us.govee.com/policies/privacy-policy
 transfers:
   statement: 'For the EEA, Switzerland and the UK: a framework such as the EU-US Data Privacy Framework, or another mechanism
@@ -47,13 +48,13 @@ retention:
   period: The shortest time its purpose needs, or longer where the law requires
   source: https://us.govee.com/policies/privacy-policy
 - data: Data in a deleted account
-  period: Erased or anonymised within 14 business days, after a 10-day wait if you have placed orders. Financial records
-    stay as long as the law requires
+  period: Erased or anonymised within 14 business days, after a 10-day wait if you have placed orders. Financial records stay
+    as long as the law requires
   source: https://us.govee.com/policies/privacy-policy
 answers:
   purposes:
-    statement: Run your account and the shop, show and recommend products, handle orders, give support, run rewards and
-      surveys, send marketing, target and measure adverts, improve services, prevent fraud and follow the law.
+    statement: Run your account and the shop, show and recommend products, handle orders, give support, run rewards and surveys,
+      send marketing, target and measure adverts, improve services, prevent fraud and follow the law.
     source: https://us.govee.com/policies/privacy-policy
   sold:
     answer: some
@@ -122,8 +123,8 @@ answers:
       +1 (855) 925-3570. It checks who you are, and in California usually answers within 45 days.
     source: https://us.govee.com/policies/privacy-policy
 notes:
-- The short version (https://us.govee.com/pages/privacy-policy) says Govee never sells, rents or shares your information
-  without your permission, and that you can change your details on the Edit Profile page.
+- The short version (https://us.govee.com/pages/privacy-policy) says Govee never sells, rents or shares your information without
+  your permission, and that you can change your details on the Edit Profile page.
 - For the EEA, Govee names GOVEE MOMENTS (DE) HANDEL GmbH in Germany as its representative.
 gaps:
 - Both policies cover Govee's website and shop. The longer one says its app and device control may have a separate privacy

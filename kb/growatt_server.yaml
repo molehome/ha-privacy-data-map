@@ -4,6 +4,7 @@ name: Growatt
 vendor: Growatt
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,9 +21,9 @@ controllers:
   role: Not stated
   source: https://en.growatt.com/privacy-policy
 stated_data:
-  statement: Name, gender, business name, address, email, phone, login details and password; messages to support; device
-    information, usage data and how you use its website and products; and data bought or taken from public and commercial
-    sources. Solar or battery readings aren't mentioned.
+  statement: Name, gender, business name, address, email, phone, login details and password; messages to support; device information,
+    usage data and how you use its website and products; and data bought or taken from public and commercial sources. Solar
+    or battery readings aren't mentioned.
   source: https://en.growatt.com/privacy-policy
 recipients:
   statement: Group companies and partners; distributors and installers that provide services such as running power stations,
@@ -32,8 +33,8 @@ regions:
   statement: Your own country, or other countries where Growatt, its affiliates, suppliers or partners are. None is named.
   source: https://en.growatt.com/privacy-policy
 transfers:
-  statement: 'For data from the EU: the European Commission''s standard contract terms, your consent, or making the data
-    anonymous first.'
+  statement: 'For data from the EU: the European Commission''s standard contract terms, your consent, or making the data anonymous
+    first.'
   source: https://en.growatt.com/privacy-policy
 retention:
 - data: Business information, as the policy calls it

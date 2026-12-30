@@ -19,13 +19,13 @@ controllers:
   role: processor for prompts and responses under the paid terms; controller for other data, such as account and usage information
   source: https://ai.google.dev/gemini-api/terms
 stated_data:
-  statement: Prompts, including instructions and files such as images, videos and documents, and the responses; account
-    details and settings, billing history, messages and feedback; usage and error details, which may include device identifiers,
-    cookie identifiers and IP addresses.
+  statement: Prompts, including instructions and files such as images, videos and documents, and the responses; account details
+    and settings, billing history, messages and feedback; usage and error details, which may include device identifiers, cookie
+    identifiers and IP addresses.
   source: https://ai.google.dev/gemini-api/terms
 recipients:
-  statement: Human reviewers may read free-service prompts and responses, once separated from your account. Paid-service
-    logs may be disclosed where law or regulators require. No other recipients are named.
+  statement: Human reviewers may read free-service prompts and responses, once separated from your account. Paid-service logs
+    may be disclosed where law or regulators require. No other recipients are named.
   source: https://ai.google.dev/gemini-api/terms
 regions:
   statement: Paid-service logs may be stored briefly or cached in any country where Google or its agents have facilities.
@@ -51,19 +51,18 @@ answers:
     source: https://ai.google.dev/gemini-api/terms
   sold:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   advertising:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   ai_training:
     answer: some
     statement: 'Free services: prompts and responses are used to develop Google''s machine learning technologies. Not with
-      paid services, or for users in the EEA, Switzerland and the UK, even when free: there they aren''t used to improve
-      products.'
+      paid services, or for users in the EEA, Switzerland and the UK, even when free: there they aren''t used to improve products.'
     source: https://ai.google.dev/gemini-api/terms
   ai_processing:
     answer: 'yes'
@@ -71,8 +70,8 @@ answers:
     source: https://ai.google.dev/gemini-api/terms
   ai_companies:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   ai_opt_out:
     answer: some
@@ -81,38 +80,38 @@ answers:
     source: https://ai.google.dev/gemini-api/terms
   automated_decisions:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   access:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   correction:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   deletion:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   object_or_limit:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   withdraw_consent:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   complain:
     answer: not_checked
-    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for this
-      entry.
+    statement: These are API terms, not a privacy policy, and don't cover this. Google's Privacy Policy hasn't been read for
+      this entry.
     source: https://ai.google.dev/gemini-api/terms
   requests:
     statement: These terms don't say how. They refer to Google's Privacy Policy, which hasn't been read for this entry.
@@ -120,8 +119,8 @@ answers:
 notes:
 - 'Sent by the integration: your prompts, and with device control turned on, information about the entities you expose to
   voice assistants.'
-- Outside the EEA, Switzerland and the UK, whether your prompts are used to develop Google's machine learning depends on
-  whether the API key belongs to a project with active billing.
+- Outside the EEA, Switzerland and the UK, whether your prompts are used to develop Google's machine learning depends on whether
+  the API key belongs to a project with active billing.
 - The terms say apps offered to users in the EEA, Switzerland and the UK must use paid services, and that the service isn't
   for consumer use.
 - Google asks people not to send sensitive, confidential or personal information to the free services.

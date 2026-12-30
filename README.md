@@ -96,14 +96,14 @@ Requires Home Assistant 2026.10 or later.
 
 ## Reviews and medals
 
-The knowledge base was drafted from vendors' policies, with AI help, and people are checking it. Until someone has, an entry says **Needs review**. Anyone can check one at [privacydatamap.org](https://privacydatamap.org), or [with a pull request](reviews/README.md) on GitHub, where Claude Code or Codex can do the reading and you confirm each answer. That includes [our own privacy policy](https://privacydatamap.org/review/privacy_data_map/).
+AI reads each policy twice, separately, and the differences are settled from the policy. That is **Bronze**. People then check it, for **Silver** and **Gold**. ([what Bronze takes](docs/AI-REVIEW.md)). **A medal shows how much checking there was. It isn't a guarantee** that an entry is right, or that a company does what it says. Anyone can check one at [privacydatamap.org](https://privacydatamap.org), or [with a pull request](reviews/README.md) on GitHub, where Claude Code or Codex can do the reading and you confirm each answer. That includes [our own privacy policy](https://privacydatamap.org/review/privacy_data_map/).
 
-| Medal | Points | Meaning |
+| Medal | Points from people | Meaning |
 | --- | --- | --- |
-| Needs review | 0 | No person has checked it |
-| ★ Bronze | 1 | Confirmed once |
-| ★ Silver | 2 to 4 | Confirmed more than once, or by a GitHub reviewer |
-| ★ Gold | 5 or more | Well established. Needs reviews from at least three different networks, or one from GitHub |
+| No medal yet | 0 | The policy couldn't be read, or hasn't been read twice |
+| ★ Bronze | 0 | Read twice by AI, with the differences settled. No person has checked it |
+| ★ Silver | 1 to 4 | At least one person confirmed every statement |
+| ★ Gold | 5 or more | Several people confirmed it. Needs reviews from at least three different networks, or one from GitHub |
 | Disputed | – | A reviewer found a statement the source doesn't support |
 
 A review confirmed by email is worth 1 point and one from GitHub 2. Medals reset when what an entry says changes, and reach you with each release. Is an integration missing? [Request it](https://privacydatamap.org/request/), or [contribute an entry](kb/README.md).

@@ -57,14 +57,14 @@ need nothing but PyYAML. Links use text fragments (`#:~:text=`). PDFs, and sourc
 
 ## Order of the knowledge base
 
-`/kb/` is sorted by the opt-in installs in `data/integrations.json`. `app.js` colours in the top 20 houses and works out "Most used, needs review"
-from `/api/medals`. A policy of any region with a medal counts.
+`/kb/` is sorted by the opt-in installs in `data/integrations.json`. `app.js` colours in the top 20 houses and works out "Most used, not yet checked by a person"
+from `/api/medals`. A policy of any region with Silver or Gold counts: Bronze is AI alone.
 
 ## Carried reviews
 
 When entries were rewritten for the fixed questions, their medals were carried across once. `reviews.carried_from` holds the old version. Such a review
 counts as before, and `/api/medals` says `carried: true` when a policy's medal rests on carried reviews alone. When the same person reviews the
-new version, the carried one is deleted in the same transaction, even if the new one is held. `/api/live-medals` doesn't change.
+new version, the carried one is deleted in the same transaction, even if the new one is held. `/api/live-medals` carries only Silver, Gold and Disputed.
 
 `python scripts/carry_reviews.py list.json` prints the SQL for a list of `{key, old_hash, new_hash}` and runs nothing. The column has to exist first:
 

@@ -4,6 +4,7 @@ name: Home Assistant Link (formerly Home Assistant Cloud)
 vendor: Nabu Casa
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,29 +24,28 @@ controllers:
   role: controller
   source: https://www.nabucasa.com/privacy_policy
 stated_data:
-  statement: 'Account, transaction and website data only: username, email, details needed for payments, IP addresses
-    of logged-in users, browser type, language, referring site and visit times. It doesn''t address remote access traffic,
-    backups, voice or Alexa/Google.'
+  statement: 'Account, transaction and website data only: username, email, details needed for payments, IP addresses of logged-in
+    users, browser type, language, referring site and visit times. It doesn''t address remote access traffic, backups, voice
+    or Alexa/Google.'
   source: https://www.nabucasa.com/privacy_policy
 recipients:
-  statement: Employees, contractors and affiliates who need it and agree to keep it private; authorities that demand
-    it; others where needed to protect rights, property or the public; and a buyer of the business. Support requests
-    may be published.
+  statement: Employees, contractors and affiliates who need it and agree to keep it private; authorities that demand it; others
+    where needed to protect rights, property or the public; and a buyer of the business. Support requests may be published.
   source: https://www.nabucasa.com/privacy_policy
 regions:
   statement: Not stated in the policy.
   source: https://www.nabucasa.com/privacy_policy
 transfers:
-  statement: Some employees, contractors and affiliates may be outside your home country. Using its websites counts as
-    agreeing to that. No safeguard is named.
+  statement: Some employees, contractors and affiliates may be outside your home country. Using its websites counts as agreeing
+    to that. No safeguard is named.
   source: https://www.nabucasa.com/privacy_policy
 retention:
 - data: General
   period: Only stored when required for the ongoing operation of a service. No fixed period is given
   source: https://www.nabucasa.com/privacy_policy
 - data: Voice audio and text at Microsoft
-  period: Nabu Casa says Microsoft processes live audio in memory only, and quotes Microsoft as not keeping text sent
-    for speech
+  period: Nabu Casa says Microsoft processes live audio in memory only, and quotes Microsoft as not keeping text sent for
+    speech
   source: https://nabucasa.com/privacy/
 answers:
   purposes:
@@ -58,8 +58,8 @@ answers:
     source: https://www.nabucasa.com/privacy_policy
   advertising:
     answer: 'yes'
-    statement: It may occasionally email registered users about new features and products, or to ask for feedback. No
-      opt-out is given.
+    statement: It may occasionally email registered users about new features and products, or to ask for feedback. No opt-out
+      is given.
     source: https://www.nabucasa.com/privacy_policy
   ai_training:
     answer: not_stated
@@ -71,8 +71,8 @@ answers:
     source: https://nabucasa.com/privacy/
   ai_companies:
     answer: some
-    statement: 'Only for voice: speech and text go straight to Microsoft Azure Cognitive Services, which the page doesn''t call
-      AI. Nabu Casa says it doesn''t pass the requests through its servers and can''t access the audio or text.'
+    statement: 'Only for voice: speech and text go straight to Microsoft Azure Cognitive Services, which the page doesn''t
+      call AI. Nabu Casa says it doesn''t pass the requests through its servers and can''t access the audio or text.'
     source: https://nabucasa.com/privacy/
   ai_opt_out:
     answer: not_stated
@@ -111,9 +111,9 @@ answers:
     source: https://www.nabucasa.com/privacy_policy
 notes:
 - Renamed Home Assistant Link in October 2026; the integration domain is still 'cloud'.
-- The voice details come from Nabu Casa's separate privacy page, not the policy. It says privacy for voice ultimately
-  depends on Microsoft Azure's own policies, and that the code connecting Home Assistant to Link is open source.
+- The voice details come from Nabu Casa's separate privacy page, not the policy. It says privacy for voice ultimately depends
+  on Microsoft Azure's own policies, and that the code connecting Home Assistant to Link is open source.
 gaps:
-- The policy predates remote access encryption claims, cloud backups and Assist; current practice is only described on
-  marketing pages.
+- The policy predates remote access encryption claims, cloud backups and Assist; current practice is only described on marketing
+  pages.
 - Microsoft Azure's privacy policies have not been read.

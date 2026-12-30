@@ -4,6 +4,7 @@ name: Tuya / Smart Life
 vendor: Tuya
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,8 +22,7 @@ categories:
 controllers:
 - name: Tuya Global Inc., its affiliates and subsidiaries
   country: US
-  role: responsible for its sites, IoT platform and cloud; handles data from other brands' apps and Tuya's APIs on their
-    behalf
+  role: responsible for its sites, IoT platform and cloud; handles data from other brands' apps and Tuya's APIs on their behalf
   source: https://protect.console.tuya.com/auth/policies/privacy
 - name: Tuya GmbH
   country: DE
@@ -38,8 +38,8 @@ recipients:
     and affiliates; others with your consent or for legal, safety or fraud reasons; and a buyer of the business.
   source: https://protect.console.tuya.com/auth/policies/privacy
 regions:
-  statement: 'Seven data centres. By default: Frankfurt for Europe, including the UK, and Australia; Oregon for the US,
-    Canada and New Zealand; Singapore, Mumbai and Shanghai for parts of Asia. A Dutch and a Virginia centre are optional.'
+  statement: 'Seven data centres. By default: Frankfurt for Europe, including the UK, and Australia; Oregon for the US, Canada
+    and New Zealand; Singapore, Mumbai and Shanghai for parts of Asia. A Dutch and a Virginia centre are optional.'
   source: https://tuya.com/privacy
 transfers:
   statement: 'Data may be stored and used outside your country. For the EEA, UK and Switzerland: European Commission adequacy
@@ -47,13 +47,13 @@ transfers:
   source: https://protect.console.tuya.com/auth/policies/privacy
 retention:
 - data: Personal data
-  period: 'No fixed period: the minimum its purposes need, unless the law requires longer. It stops keeping it when you
-    ask for removal; if that isn''t technically possible, it prevents further use'
+  period: 'No fixed period: the minimum its purposes need, unless the law requires longer. It stops keeping it when you ask
+    for removal; if that isn''t technically possible, it prevents further use'
   source: https://protect.console.tuya.com/auth/policies/privacy
 answers:
   purposes:
-    statement: Provide and improve services, control devices, manage accounts, give support, send marketing and service
-      messages, research and develop products, analyse trends, prevent fraud and follow the law.
+    statement: Provide and improve services, control devices, manage accounts, give support, send marketing and service messages,
+      research and develop products, analyse trends, prevent fraud and follow the law.
     source: https://protect.console.tuya.com/auth/policies/privacy
   sold:
     answer: 'no'
@@ -61,9 +61,9 @@ answers:
     source: https://tuya.com/privacy
   advertising:
     answer: some
-    statement: Used to tell you about its services only with your consent; opt out by email or as each message explains.
-      An advertising partner uses browsing activity for adverts, with a separate opt-out. Not given to others for their
-      own marketing without consent.
+    statement: Used to tell you about its services only with your consent; opt out by email or as each message explains. An
+      advertising partner uses browsing activity for adverts, with a separate opt-out. Not given to others for their own marketing
+      without consent.
     source: https://protect.console.tuya.com/auth/policies/privacy
   ai_training:
     answer: not_stated

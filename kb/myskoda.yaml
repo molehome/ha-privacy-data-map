@@ -4,6 +4,7 @@ name: MySkoda
 vendor: Škoda
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -33,8 +34,8 @@ regions:
   statement: Some data goes to servers in the United States. No other storage place is given.
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 transfers:
-  statement: 'Your explicit consent, countries found to protect data adequately, or the European Commission''s standard
-    contract terms. For the United States: companies certified under the EU-US Data Privacy Framework.'
+  statement: 'Your explicit consent, countries found to protect data adequately, or the European Commission''s standard contract
+    terms. For the United States: companies certified under the EU-US Data Privacy Framework.'
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 retention:
 - data: Personal data
@@ -44,8 +45,8 @@ retention:
   period: Up to 10 years
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 - data: Accounts not used
-  period: You are told no later than 5 years after your last activity, and the account is deleted unless you respond. A
-    Škoda ID may go after 1 year if never used to sign up for a product
+  period: You are told no later than 5 years after your last activity, and the account is deleted unless you respond. A Škoda
+    ID may go after 1 year if never used to sign up for a product
   source: https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html
 answers:
   purposes:

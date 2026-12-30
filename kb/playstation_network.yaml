@@ -4,6 +4,7 @@ name: PlayStation Network
 vendor: Sony Interactive Entertainment
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,14 +25,14 @@ controllers:
   role: controller, with its parent company above
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 stated_data:
-  statement: Contact, billing and account details, date of birth, profile; console and network identifiers; games, music
-    and content used and for how long; trophies, scores, in-game actions and gameplay recordings; friends, messages and
-    their content; purchases; error reports; support calls.
+  statement: Contact, billing and account details, date of birth, profile; console and network identifiers; games, music and
+    content used and for how long; trophies, scores, in-game actions and gameplay recordings; friends, messages and their
+    content; purchases; error reports; support calls.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 recipients:
   statement: Payment companies; game publishers and developers; services you link; security and fraud partners; advertising
-    partners; Sony group companies; a buyer of the business; authorities; other users and, for your public profile, the
-    internet and some outside sites, apps and services.
+    partners; Sony group companies; a buyer of the business; authorities; other users and, for your public profile, the internet
+    and some outside sites, apps and services.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 regions:
   statement: Worldwide, in countries including the United States, United Kingdom and Japan.

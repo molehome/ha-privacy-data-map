@@ -76,7 +76,7 @@ function simpleMarkdown(text) {
 const MEDAL_LABELS = { gold: "★ Gold", silver: "★ Silver", bronze: "★ Bronze", disputed: "Disputed" };
 
 function medalLabel(kb) {
-  return MEDAL_LABELS[kb.medal] || "Needs review";
+  return MEDAL_LABELS[kb.medal] || "No medal yet";
 }
 
 // The medal pill doubles as the link to review the entry on privacydatamap.org.
@@ -96,11 +96,13 @@ function kbBadge(kb) {
   if (kb.medal && MEDAL_LABELS[kb.medal]) {
     const title = kb.medal === "disputed"
       ? `A reviewer found a statement the source doesn't support.${asOf}`
-      : `Checked by people against the sources.${asOf}`;
+      : kb.medal === "bronze"
+        ? "Read twice by AI, with the differences settled. No person has checked it yet. Not a guarantee."
+        : `Checked by people against the sources. Not a guarantee.${asOf}`;
     badges.push(medalPill(`medal-${esc(kb.medal)}`, MEDAL_LABELS[kb.medal], title, kb.review_url));
   } else {
-    badges.push(medalPill("kb-draft", "Needs review",
-      "Drafted from the vendor's own published policy. No person has checked it yet.", kb.review_url));
+    badges.push(medalPill("kb-draft", "No medal yet",
+      "The policy couldn't be read, or hasn't been read twice.", kb.review_url));
   }
   if (kb.status === "incomplete") badges.push(`<span class="pill kb-warn">Incomplete</span>`);
   if (kb.overdue) badges.push(`<span class="pill kb-warn">Check overdue</span>`);
@@ -576,9 +578,9 @@ class PrivacyDataMapPanel extends HTMLElement {
     const shown = open ? rows : rows.slice(0, some);
     return `<section class="card needs-review" aria-labelledby="needs-review-h">
       <div class="learned-head"><h2 id="needs-review-h">${
-        rows.length === 1 ? "1 integration you use still needs a review" : `${rows.length} integrations you use still need a review`
+        rows.length === 1 ? "1 integration you use hasn't been checked by a person" : `${rows.length} integrations you use haven't been checked by a person`
       }</h2><button data-action="close-needs-review" ${this._busy ? "disabled" : ""}>Not now</button></div>
-      <p class="small muted">No person has checked what we say about them yet. Reviewing one takes five to ten minutes on privacydatamap.org.
+      <p class="small muted">AI has read most of these policies twice. A review by a person takes an entry from Bronze to Silver. It takes five to ten minutes on privacydatamap.org.
         If you close this, it comes back only when there is a new one.</p>
       <ul>${shown
         .map(
@@ -1109,7 +1111,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           ${this._renderCustomDays(medals)}
           <div class="small helps">${medals ? `On. Fetched ${esc(everyDays(medals.days))}.` : "Off. New medals come with the next release."}</div>
           ${medals ? `<div class="small">${esc(medalStatus(medals))}</div>` : ""}
-          <div class="small">Fetches the review medals (Bronze, Silver, Gold) shown beside each integration. It can change nothing else.${
+          <div class="small">Fetches the review medals (Silver, Gold, Disputed) shown beside each integration. It can change nothing else.${
             medals ? " Turn it off and new medals come with the next release instead." : ""
           } You can see the latest at any time <a href="${esc(s.kb_url)}" target="_blank" rel="noopener noreferrer">on the website</a>.</div>
           <div class="small"><strong>Nothing about your home is sent.</strong> It asks for one file, the same one for everybody. As with any web

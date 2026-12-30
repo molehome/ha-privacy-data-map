@@ -61,7 +61,7 @@ country set in **Settings → System → General**. It reads that setting locall
 what you can ask for. "Not stated" means the policy doesn't say. It doesn't mean you lack the right: the law where you live may give it to you anyway.
 "Not yet asked" means we haven't put that question to this policy yet.
 
-A card above the record lists the integrations you use that nobody has reviewed, those with the most entities first. It is worked out on your Home Assistant from the medals it
+A card above the record lists the integrations you use that no person has checked, those with the most entities first. It is worked out on your Home Assistant from the medals it
 already has. **Not now** closes it until there is one that wasn't on the list.
 
 To check an entry against its policy, choose **Review this** beside it. That includes our own, which says "This is us".

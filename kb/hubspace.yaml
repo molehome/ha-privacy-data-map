@@ -4,6 +4,7 @@ name: Hubspace
 vendor: Hubspace (The Home Depot)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,9 +21,9 @@ controllers:
   role: controller
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
 stated_data:
-  statement: Name, contact details, ID numbers, device ID, IP address; payments and purchases; browsing and app activity; location;
-    age, race and gender; property details; interests it infers; at stores, video and face recognition. It covers connected
-    device apps but doesn't list what Hubspace devices send.
+  statement: Name, contact details, ID numbers, device ID, IP address; payments and purchases; browsing and app activity;
+    location; age, race and gender; property details; interests it infers; at stores, video and face recognition. It covers
+    connected device apps but doesn't list what Hubspace devices send.
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
 recipients:
   statement: Affiliates; suppliers such as shipping, security and analytics companies; product makers and warranty companies;

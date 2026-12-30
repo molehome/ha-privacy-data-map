@@ -4,6 +4,7 @@ name: Orbit B-hyve (custom)
 vendor: Orbit
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,20 +27,20 @@ stated_data:
   source: https://www.orbitonline.com/policies/privacy-policy
 recipients:
   statement: Payment, shipping and other suppliers; dealers and distributors; marketing firms; advertisers, search providers
-    and ad networks; Google Analytics; Bazaarvoice, for reviews; fraud and credit risk checks; authorities; and a buyer.
-    It says geolocation isn't shared.
+    and ad networks; Google Analytics; Bazaarvoice, for reviews; fraud and credit risk checks; authorities; and a buyer. It
+    says geolocation isn't shared.
   source: https://www.orbitonline.com/policies/privacy-policy
 regions:
   statement: Kept in Canada and the United States. Suppliers may also store it in other countries, which aren't named.
   source: https://www.orbitonline.com/policies/privacy-policy
 transfers:
-  statement: No specific legal safeguard is named. It says it takes steps to protect data under the laws that apply and
-    this policy, and that by giving your data you agree to it going to the United States and other countries.
+  statement: No specific legal safeguard is named. It says it takes steps to protect data under the laws that apply and this
+    policy, and that by giving your data you agree to it going to the United States and other countries.
   source: https://www.orbitonline.com/policies/privacy-policy
 retention:
 - data: Personal information
-  period: 'No fixed period: as long as its purpose needs, for example while you have an account, unless the law requires
-    otherwise. Then destroyed, erased or made anonymous'
+  period: 'No fixed period: as long as its purpose needs, for example while you have an account, unless the law requires otherwise.
+    Then destroyed, erased or made anonymous'
   source: https://www.orbitonline.com/policies/privacy-policy
 answers:
   purposes:
@@ -48,8 +49,8 @@ answers:
     source: https://www.orbitonline.com/policies/privacy-policy
   sold:
     answer: some
-    statement: It says it doesn't directly sell personal data, but some sharing, or letting others collect it, may count
-      as a "sale" under some privacy laws. It says geolocation isn't shared.
+    statement: It says it doesn't directly sell personal data, but some sharing, or letting others collect it, may count as
+      a "sale" under some privacy laws. It says geolocation isn't shared.
     source: https://www.orbitonline.com/policies/privacy-policy
   advertising:
     answer: 'yes'

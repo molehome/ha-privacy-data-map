@@ -4,6 +4,7 @@ name: Alexa Devices
 vendor: Amazon
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -247,6 +248,7 @@ by_region:
     gaps:
     - 'Linked pages that haven''t been read: the Alexa privacy page for this store, Interest-Based Ads notice and Generative
       AI Development Disclosure.'
+    settled: '2026-12-30'
   US:
     policies:
     - title: Amazon.com Privacy Notice
@@ -348,6 +350,7 @@ by_region:
     gaps:
     - 'Linked pages that haven''t been read: the Additional State-Specific Privacy Disclosures, Alexa privacy page for this
       store, Interest-Based Ads notice and Generative AI Development Disclosure.'
+    settled: '2026-12-30'
   CA:
     policies:
     - title: Amazon.ca Privacy Notice
@@ -450,6 +453,7 @@ by_region:
     gaps:
     - 'Linked pages that haven''t been read: the Alexa privacy page for this store, Interest-Based Ads notice and Generative
       AI Development Disclosure.'
+    settled: '2026-12-30'
   AU:
     policies:
     - title: Amazon.com.au Privacy Notice
@@ -550,6 +554,7 @@ by_region:
     gaps:
     - 'Linked pages that haven''t been read: the Alexa privacy page for this store, Interest-Based Ads notice and Automated
       Decision-Making Technology Notice.'
+    settled: '2026-12-30'
 notes:
 - 'Built-in integration that signs in to your Amazon account (cloud polling, with push updates): https://www.home-assistant.io/integrations/alexa_devices/'
 - 'Sends announcements, spoken text and commands to Echo devices; receives sensor readings and, for each voice request, the

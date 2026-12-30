@@ -4,6 +4,7 @@ name: EZVIZ
 vendor: EZVIZ
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,8 +28,8 @@ stated_data:
     camera video, sound or alerts.'
   source: https://www.ezviz.com/uk/legal/privacy-policy
 recipients:
-  statement: EZVIZ group companies and their suppliers; payment, delivery, cloud hosting and customer service companies;
-    professional advisers, insurers, police, government and regulators; and others if you agree. Ask EZVIZ for the list.
+  statement: EZVIZ group companies and their suppliers; payment, delivery, cloud hosting and customer service companies; professional
+    advisers, insurers, police, government and regulators; and others if you agree. Ask EZVIZ for the list.
   source: https://www.ezviz.com/uk/legal/privacy-policy
 regions:
   statement: On EZVIZ's servers, which run on other companies' servers. Those may be outside the UK but in the EEA. No country
@@ -40,8 +41,8 @@ transfers:
   source: https://www.ezviz.com/uk/legal/privacy-policy
 retention:
 - data: Your information
-  period: Until you delete or edit it, or while your account exists or EZVIZ needs it for the service, or longer if the
-    law requires or allows
+  period: Until you delete or edit it, or while your account exists or EZVIZ needs it for the service, or longer if the law
+    requires or allows
   source: https://www.ezviz.com/uk/legal/privacy-policy
 answers:
   purposes:
@@ -54,8 +55,8 @@ answers:
     source: https://www.ezviz.com/uk/legal/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Marketing about its products and services, with your consent where the law requires it. You can opt out,
-      and object to direct marketing at any time.
+    statement: Marketing about its products and services, with your consent where the law requires it. You can opt out, and
+      object to direct marketing at any time.
     source: https://www.ezviz.com/uk/legal/privacy-policy
   ai_training:
     answer: not_stated
@@ -79,8 +80,8 @@ answers:
     source: https://www.ezviz.com/uk/legal/privacy-policy
   access:
     answer: 'yes'
-    statement: Get information about how your data is used. Where it's used by consent or contract, you can also have it
-      in a machine-readable format.
+    statement: Get information about how your data is used. Where it's used by consent or contract, you can also have it in
+      a machine-readable format.
     source: https://www.ezviz.com/uk/legal/privacy-policy
   correction:
     answer: 'yes'

@@ -4,6 +4,7 @@ name: Steam
 vendor: Valve
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,9 +21,9 @@ controllers:
   role: controller
   source: https://store.steampowered.com/privacy_agreement/
 stated_data:
-  statement: Email, country, user name, password, Steam ID; payment and card details with name and address; chats, posts
-    and support messages; browser, device and IP address details, crash data; games, playtime, progress and preferences;
-    and data used to detect fraud and cheating.
+  statement: Email, country, user name, password, Steam ID; payment and card details with name and address; chats, posts and
+    support messages; browser, device and IP address details, crash data; games, playtime, progress and preferences; and data
+    used to detect fraud and cheating.
   source: https://store.steampowered.com/privacy_agreement/
 recipients:
   statement: Valve companies; payment, support, content delivery and game server providers; game developers and publishers;
@@ -33,8 +34,8 @@ regions:
   statement: Not stated in the policy.
   source: https://store.steampowered.com/privacy_agreement/
 transfers:
-  statement: 'For the EEA, UK and Switzerland: Standard Contractual Clauses approved by the European Commission and the
-    UK regulator, and the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.'
+  statement: 'For the EEA, UK and Switzerland: Standard Contractual Clauses approved by the European Commission and the UK
+    regulator, and the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.'
   source: https://store.steampowered.com/privacy_agreement/
 retention:
 - data: Personal data

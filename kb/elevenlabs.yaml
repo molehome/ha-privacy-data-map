@@ -4,6 +4,7 @@ name: ElevenLabs
 vendor: ElevenLabs
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -72,8 +73,8 @@ answers:
     source: https://elevenlabs.io/privacy-policy
   ai_opt_out:
     answer: some
-    statement: 'Users can opt out of training at any time in their account: Terms and Privacy, then Data use. It covers
-      only later training. The AI that provides the service has no opt-out.'
+    statement: 'Users can opt out of training at any time in their account: Terms and Privacy, then Data use. It covers only
+      later training. The AI that provides the service has no opt-out.'
     source: https://elevenlabs.io/privacy-policy
   automated_decisions:
     answer: not_checked
@@ -94,8 +95,8 @@ answers:
     source: https://elevenlabs.io/privacy-policy
   object_or_limit:
     answer: some
-    statement: Any user can opt out of training and marketing. Rights to object to other uses or to restrict use depend
-      on the law in your country.
+    statement: Any user can opt out of training and marketing. Rights to object to other uses or to restrict use depend on
+      the law in your country.
     source: https://elevenlabs.io/privacy-policy
   withdraw_consent:
     answer: some

@@ -4,6 +4,7 @@ name: FordPass
 vendor: Ford
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,9 +26,9 @@ stated_data:
     a crime reference number for Ford Secure.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 recipients:
-  statement: Ford dealers and affiliates; hosting, IT, charging, navigation, roadside and Amazon Alexa providers; Google
-    Maps; advisers; other account holders for the vehicle; police for a Ford Secure theft report; authorities and courts;
-    and a buyer of the business.
+  statement: Ford dealers and affiliates; hosting, IT, charging, navigation, roadside and Amazon Alexa providers; Google Maps;
+    advisers; other account holders for the vehicle; police for a Ford Secure theft report; authorities and courts; and a
+    buyer of the business.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 regions:
   statement: On your phone, and on servers run by Ford and its service providers. No server countries are named.
@@ -38,8 +39,8 @@ transfers:
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 retention:
 - data: Personal information
-  period: Only as long as its purposes need; where needed for legal claims, generally the legal time limit for them. No
-    fixed periods are given
+  period: Only as long as its purposes need; where needed for legal claims, generally the legal time limit for them. No fixed
+    periods are given
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 answers:
   purposes:
@@ -52,8 +53,8 @@ answers:
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
   advertising:
     answer: 'yes'
-    statement: Used to plan marketing and, with your consent, to send it. With consent, dealers may get vehicle data for
-      their own marketing. Manage this in the Privacy tile of the app's Account section.
+    statement: Used to plan marketing and, with your consent, to send it. With consent, dealers may get vehicle data for their
+      own marketing. Manage this in the Privacy tile of the app's Account section.
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
   ai_training:
     answer: not_stated
@@ -64,8 +65,9 @@ answers:
     statement: Not stated in the policy.
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
   ai_companies:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: If you choose to use Alexa in the vehicle, vehicle data goes to Amazon, which is responsible for what you give
+      Alexa. The policy doesn't call it AI.
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
   ai_opt_out:
     answer: not_stated
@@ -92,8 +94,9 @@ answers:
     statement: Both, in some circumstances, which it doesn't list.
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
   withdraw_consent:
-    answer: 'yes'
-    statement: At any time, where you gave consent. Marketing, location and Google Maps consents are managed in the app.
+    answer: some
+    statement: In the app, for marketing, location, app use and Google Maps. It gives no way to withdraw consent for personalised
+      recommendations or dealer marketing.
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
   complain:
     answer: 'yes'
@@ -104,8 +107,8 @@ answers:
       Marketing and location choices are in the app.
     source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 user_controls:
-- statement: Stop the vehicle sharing data with FordPass in the vehicle or in Connectivity Settings. Ford Secure has to
-    be cancelled first for some data.
+- statement: Stop the vehicle sharing data with FordPass in the vehicle or in Connectivity Settings. Ford Secure has to be
+    cancelled first for some data.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
 - statement: Manage marketing and location choices in the Privacy tile of the app's Account section.
   source: https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html
@@ -139,8 +142,8 @@ by_region:
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     retention:
     - data: Personal information
-      period: As long as its purposes and legal duties need; if it has several purposes, until the longest one ends. No
-        fixed periods are given
+      period: As long as its purposes and legal duties need; if it has several purposes, until the longest one ends. No fixed
+        periods are given
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     answers:
       purposes:
@@ -155,8 +158,8 @@ by_region:
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       advertising:
         answer: 'yes'
-        statement: Used for marketing, and shared for adverts with advertising companies, social media and partners. Opt
-          out through Your Privacy Choices, the online form, Global Privacy Control or the opt-out in its emails.
+        statement: Used for marketing, and shared for adverts with advertising companies, social media and partners. Opt out
+          through Your Privacy Choices, the online form, Global Privacy Control or the opt-out in its emails.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       ai_training:
         answer: some
@@ -169,8 +172,9 @@ by_region:
           assistants, when it processes data.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       ai_companies:
-        answer: not_stated
-        statement: Not stated in the policy.
+        answer: some
+        statement: Its AI chatbots and virtual assistants may come from outside suppliers, which it doesn't name. It says
+          it will tell you when a chat uses one.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       ai_opt_out:
         answer: not_stated
@@ -178,8 +182,8 @@ by_region:
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       automated_decisions:
         answer: some
-        statement: It may use automated decision-making technology and works out preferences by automated means. It says
-          it doesn't profile in ways that have legal or similarly significant effects.
+        statement: It may use automated decision-making technology and works out preferences by automated means. It says it
+          doesn't profile in ways that have legal or similarly significant effects.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
       access:
         answer: 'yes'
@@ -214,11 +218,12 @@ by_region:
           MI 48126. In the states listed, you can appeal a refusal.
         source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     user_controls:
-    - statement: Change the in-vehicle settings to stop the vehicle sending data or its location. Some services may then
-        stop working.
+    - statement: Change the in-vehicle settings to stop the vehicle sending data or its location. Some services may then stop
+        working.
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
     - statement: A master or factory reset disconnects the vehicle from accounts. Deleting the app does not stop data sharing.
       source: https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/
+    settled: '2026-12-30'
 notes:
 - 'US: some vehicles from model year 2020 on send analytics and some vehicle data to Ford automatically from delivery.'
 gaps:

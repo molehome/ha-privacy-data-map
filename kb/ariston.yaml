@@ -4,6 +4,7 @@ name: Ariston
 vendor: Ariston
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -68,9 +69,8 @@ answers:
     source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   advertising:
     answer: some
-    statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
-      personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
-      section.
+    statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that personalises
+      offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile" section.
     source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   ai_training:
     answer: not_stated
@@ -110,7 +110,7 @@ answers:
   object_or_limit:
     answer: 'yes'
     statement: 'Both: object for reasons to do with your situation, where the reason for use is Ariston''s legitimate interest,
-      and ask to limit use in the cases listed in Article 18 of the GDPR.'
+      and ask to limit use in the cases listed in Article 18 of the GDPR. The Hungarian section offers only limiting.'
     source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   withdraw_consent:
     answer: 'yes'
@@ -257,6 +257,7 @@ by_region:
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     - statement: Your phone's location is collected only if you turn that function on.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    settled: '2026-12-30'
   CA:
     policies:
     - title: Ariston NET privacy notice, Canada section
@@ -381,6 +382,7 @@ by_region:
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     - statement: Your phone's location is collected only if you turn that function on.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    settled: '2026-12-30'
   AU:
     policies:
     - title: Ariston NET privacy notice, Australia section
@@ -506,6 +508,7 @@ by_region:
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     - statement: Your phone's location is collected only if you turn that function on.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    settled: '2026-12-30'
 notes:
 - One page holds a separate notice for each of about 40 countries. The Irish and British ones are the same apart from the
   contact address.

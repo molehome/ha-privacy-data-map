@@ -648,11 +648,12 @@ async function reviewStatus(env, ref, domain) {
   return json(200, { status: Object.values(JSON.parse(answers)).every((v) => AGREES.has(v)) ? "counted" : "disputed", medal: medal.medal, points: medal.points });
 }
 
-export function medalFor(points, disputed, broad = true) {
+// Bronze: two separate AI readings, settled (kb/<domain>.yaml, `settled`). Silver and Gold: people.
+export function medalFor(points, disputed, broad = true, settled = false) {
   if (disputed) return "disputed";
   if (points >= 5 && broad) return "gold";
-  if (points >= 2) return "silver";
-  if (points >= 1) return "bronze";
+  if (points >= 1) return "silver";
+  if (settled) return "bronze";
   return "none";
 }
 
@@ -686,7 +687,7 @@ async function medalsData(env) {
   }
   for (const [domain, o] of Object.entries(out)) {
     o.networks = nets[domain].size;
-    o.medal = medalFor(o.points, o.disputed, o.github || o.networks >= GOLD_MIN_NETWORKS);
+    o.medal = medalFor(o.points, o.disputed, o.github || o.networks >= GOLD_MIN_NETWORKS, entries[domain].settled === true);
   }
   return out;
 }
@@ -819,7 +820,9 @@ const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 export async function signedMedals(levels, key, now = new Date()) {
   const entries = {};
   for (const domain of Object.keys(levels).sort()) {
-    if (levels[domain] !== "none") entries[domain] = { medal: levels[domain] };
+    // Not Bronze. Homes with 0.1.x say that people checked every medal, and Bronze comes from AI alone. Later versions
+    // know which entries have it from their own copy of the knowledge base.
+    if (!["none", "bronze"].includes(levels[domain])) entries[domain] = { medal: levels[domain] };
   }
   const etag = `"${(await sha256(JSON.stringify(entries))).slice(0, 32)}"`;
   const payload = enc.encode(JSON.stringify({ as_of: now.toISOString(), entries }));

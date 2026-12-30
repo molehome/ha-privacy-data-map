@@ -4,6 +4,7 @@ name: Coinbase
 vendor: Coinbase
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
 policies:
@@ -45,14 +46,14 @@ regions:
   statement: Anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines.
   source: https://www.coinbase.com/legal/privacy
 transfers:
-  statement: 'EEA, Swiss and UK data: mainly the European Commission''s Standard Contractual Clauses, plus the EU-US, UK
-    and Swiss-US Data Privacy Frameworks. Brazil: clauses approved by its data protection authority. Argentina: the European
-    clauses. No protection is named for other countries.'
+  statement: 'EEA, Swiss and UK data: mainly the European Commission''s Standard Contractual Clauses, plus the EU-US, UK and
+    Swiss-US Data Privacy Frameworks. Brazil: clauses approved by its data protection authority. Argentina: the European clauses.
+    No protection is named for other countries.'
   source: https://www.coinbase.com/legal/privacy
 retention:
 - data: Personal information
-  period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect its own or
-    others' interests; varies by country
+  period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect its own or others'
+    interests; varies by country
   source: https://www.coinbase.com/legal/privacy
 - data: Biometric information
   period: As long as financial regulation or other law requires. Outside identity checkers follow their own policies
@@ -153,14 +154,14 @@ by_region:
       role: joint controller
       source: https://www.coinbase.com/legal/privacy
     stated_data:
-      statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and
-        salary; bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings;
-        device, IP address and usage; GPS location if you allow it.
+      statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary;
+        bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device,
+        IP address and usage; GPS location if you allow it.
       source: https://www.coinbase.com/legal/privacy
     recipients:
-      statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax
-        authorities and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups
-        such as Stand With Crypto; and advertisers such as Meta and AppLovin.
+      statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax authorities
+        and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups such as
+        Stand With Crypto; and advertisers such as Meta and AppLovin.
       source: https://www.coinbase.com/legal/privacy
     regions:
       statement: Anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines.
@@ -192,8 +193,8 @@ by_region:
       advertising:
         answer: 'yes'
         statement: Used for targeted marketing. Data such as your IP address goes to advertisers such as Meta and AppLovin
-          so they can target adverts. You can opt out of marketing messages in your account settings, through support or
-          at dpo@coinbase.com.
+          so they can target adverts. You can opt out of marketing messages in your account settings, through support or at
+          dpo@coinbase.com.
         source: https://www.coinbase.com/legal/privacy
       ai_training:
         answer: not_stated
@@ -213,8 +214,8 @@ by_region:
         source: https://www.coinbase.com/legal/privacy
       automated_decisions:
         answer: 'yes'
-        statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent
-          behaviour and prevent account takeovers.
+        statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent behaviour
+          and prevent account takeovers.
         source: https://www.coinbase.com/legal/privacy
       access:
         answer: 'yes'
@@ -253,6 +254,7 @@ by_region:
     notes:
     - The policy says Coinbase Luxembourg S.A. will soon become a joint controller for EEA customers.
     - Coinbase Financial Services Europe Limited (Cyprus) provides regulated investment services in the EEA.
+    settled: '2026-12-30'
   GB:
     policies:
     - title: Coinbase Global Privacy Policy
@@ -264,14 +266,14 @@ by_region:
       role: service provider for UK residents (e-money and digital asset services)
       source: https://www.coinbase.com/legal/privacy
     stated_data:
-      statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and
-        salary; bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings;
-        device, IP address and usage; GPS location if you allow it.
+      statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary;
+        bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device,
+        IP address and usage; GPS location if you allow it.
       source: https://www.coinbase.com/legal/privacy
     recipients:
-      statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax
-        authorities and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups
-        such as Stand With Crypto; and advertisers such as Meta and AppLovin.
+      statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax authorities
+        and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups such as
+        Stand With Crypto; and advertisers such as Meta and AppLovin.
       source: https://www.coinbase.com/legal/privacy
     regions:
       statement: Anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines.
@@ -303,8 +305,8 @@ by_region:
       advertising:
         answer: 'yes'
         statement: Used for targeted marketing. Data such as your IP address goes to advertisers such as Meta and AppLovin
-          so they can target adverts. You can opt out of marketing messages in your account settings, through support or
-          at dpo@coinbase.com.
+          so they can target adverts. You can opt out of marketing messages in your account settings, through support or at
+          dpo@coinbase.com.
         source: https://www.coinbase.com/legal/privacy
       ai_training:
         answer: not_stated
@@ -324,8 +326,8 @@ by_region:
         source: https://www.coinbase.com/legal/privacy
       automated_decisions:
         answer: 'yes'
-        statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent
-          behaviour and prevent account takeovers.
+        statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent behaviour
+          and prevent account takeovers.
         source: https://www.coinbase.com/legal/privacy
       access:
         answer: 'yes'
@@ -360,6 +362,7 @@ by_region:
       source: https://www.coinbase.com/legal/privacy
     - statement: GPS location, camera and photos are used only if you allow them in your device settings.
       source: https://www.coinbase.com/legal/privacy
+    settled: '2026-12-30'
 notes:
 - The integration reads account balances and exchange rates with an API key. Home Assistant recommends giving the key View
   permission only (https://www.home-assistant.io/integrations/coinbase/).

@@ -533,6 +533,12 @@
             },
             "answers": {
               "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -653,6 +659,12 @@
             },
             "answers": {
               "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -773,6 +785,12 @@
             },
             "answers": {
               "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -893,6 +911,12 @@
             },
             "answers": {
               "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -1013,6 +1037,12 @@
             },
             "answers": {
               "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         }
@@ -1020,6 +1050,12 @@
     },
     "answers": {
       "$ref": "#/$defs/answers"
+    },
+    "settled": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
     }
   },
   "allOf": [

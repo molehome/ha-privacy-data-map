@@ -103,3 +103,7 @@ policies:
 1. Every name, number, country and period in a statement is on the page it cites.
 2. `python scripts/build_kb.py --check` complains only that kb.json is out of date.
 3. List every place where the old entry was wrong, and every answer you weren't sure of.
+
+## The second reading
+
+Bronze needs a second reading by someone or something that hasn't seen the first answers, and a record of it: [AI-REVIEW.md](AI-REVIEW.md).

@@ -19,7 +19,7 @@ See [kb/README.md](kb/README.md). Every claim needs a link to the vendor's own p
 
 Open a pull request, or use the [knowledge-base entry form](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_entry.yml).
 A policy link is enough, and a full draft is welcome, AI-assisted or not. We check every statement against its source
-before publishing, so your text may be reworded, corrected or cut. The entry credits you and starts as "Needs review":
+before publishing, so your text may be reworded, corrected or cut. The entry credits you. It gets Bronze after two separate AI readings, and Silver once a person has reviewed it:
 sending it doesn't count as a review. By sending text, you agree to publish it under CC BY 4.0, the licence of `kb/`.
 
 Does your own integration need a privacy policy? [This guide](https://privacydatamap.org/policy-guide/) has a template.

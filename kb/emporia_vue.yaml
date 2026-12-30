@@ -4,6 +4,7 @@ name: Emporia Vue
 vendor: Emporia
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -54,8 +55,8 @@ answers:
     source: https://emporiaenergy.com/privacy-policy/
   sold:
     answer: 'no'
-    statement: It says it has never sold personal data. It also says it doesn't "share" data from its products, accounts
-      or apps, as California law defines that.
+    statement: It says it has never sold personal data. It also says it doesn't "share" data from its products, accounts or
+      apps, as California law defines that.
     source: https://emporiaenergy.com/privacy-policy/
   advertising:
     answer: 'yes'

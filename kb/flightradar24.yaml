@@ -4,6 +4,7 @@ name: Flightradar24 (custom)
 vendor: Flightradar24
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,9 +21,9 @@ controllers:
   role: controller
   source: https://www.flightradar24.com/privacy-policy
 stated_data:
-  statement: Email and password; name and country if you subscribe; company, address and VAT number for business plans;
-    profile data from a linked social account, with consent; phone location if you allow it; IP address, device ID, browser,
-    what you post and how you use the service.
+  statement: Email and password; name and country if you subscribe; company, address and VAT number for business plans; profile
+    data from a linked social account, with consent; phone location if you allow it; IP address, device ID, browser, what
+    you post and how you use the service.
   source: https://www.flightradar24.com/privacy-policy
 recipients:
   statement: Suppliers for performance and sales monitoring and customer support; shipping companies, if it sends you hardware;
@@ -50,8 +51,8 @@ answers:
     source: https://www.flightradar24.com/privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for direct marketing, by email or otherwise, from Flightradar24 or other companies; you agree to it
-      when you set up an account. You have the right to refuse it.
+    statement: Used for direct marketing, by email or otherwise, from Flightradar24 or other companies; you agree to it when
+      you set up an account. You have the right to refuse it.
     source: https://www.flightradar24.com/privacy-policy
   ai_training:
     answer: not_stated
@@ -100,8 +101,8 @@ answers:
     statement: To the supervisory authority; it doesn't name one.
     source: https://www.flightradar24.com/privacy-policy
   requests:
-    statement: Write to Flightradar24 AB, Kungsgatan 12 9tr, 111 35 Stockholm, Sweden, with your full name, username and
-      registered email. A request for your data must be signed.
+    statement: Write to Flightradar24 AB, Kungsgatan 12 9tr, 111 35 Stockholm, Sweden, with your full name, username and registered
+      email. A request for your data must be signed.
     source: https://www.flightradar24.com/privacy-policy
 user_controls:
 - statement: Choose whether to share data with other users in the privacy preferences in the app and website settings.

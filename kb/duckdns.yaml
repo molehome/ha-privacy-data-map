@@ -4,6 +4,7 @@ name: Duck DNS
 vendor: Duck DNS
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -39,13 +40,13 @@ retention:
   period: 90 days
   source: https://www.duckdns.org/pp.jsp
 - data: Account and DNS data
-  period: About a year after the account and its DNS entry stop being active, with a purge once a year; longer where the
-    law requires
+  period: About a year after the account and its DNS entry stop being active, with a purge once a year; longer where the law
+    requires
   source: https://www.duckdns.org/pp.jsp
 answers:
   purposes:
-    statement: Provide the dynamic DNS service, sign you in, personalise the site, analyse use, combat fraud and abuse,
-      ask for contributions, and meet legal duties.
+    statement: Provide the dynamic DNS service, sign you in, personalise the site, analyse use, combat fraud and abuse, ask
+      for contributions, and meet legal duties.
     source: https://www.duckdns.org/pp.jsp
   sold:
     answer: not_stated
@@ -89,8 +90,8 @@ answers:
     source: https://www.duckdns.org/pp.jsp
   object_or_limit:
     answer: some
-    statement: 'Under the GDPR and other data protection laws, you can opt out of data collection and transfers. No
-      right to object or limit use is given by name.'
+    statement: Under the GDPR and other data protection laws, you can opt out of data collection and transfers. No right to
+      object or limit use is given by name.
     source: https://www.duckdns.org/pp.jsp
   withdraw_consent:
     answer: 'yes'

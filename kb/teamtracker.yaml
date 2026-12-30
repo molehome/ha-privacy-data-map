@@ -4,6 +4,7 @@ name: Team Tracker (custom)
 vendor: ESPN (The Walt Disney Company)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -32,16 +33,16 @@ stated_data:
     and data from other companies.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 recipients:
-  statement: Disney companies; suppliers; advertisers, who may get identifiers or hashed email addresses; companies you
-    choose; banks for co-branded cards; the National Geographic Society; Hulu's partners; a buyer of a business; and others
-    for legal and safety reasons.
+  statement: Disney companies; suppliers; advertisers, who may get identifiers or hashed email addresses; companies you choose;
+    banks for co-branded cards; the National Geographic Society; Hulu's partners; a buyer of a business; and others for legal
+    and safety reasons.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 regions:
   statement: Locations around the world. No countries are named.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 transfers:
-  statement: It says it takes reasonable steps to protect the data, which may include standard contractual clauses, your
-    consent or other lawful means.
+  statement: It says it takes reasonable steps to protect the data, which may include standard contractual clauses, your consent
+    or other lawful means.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 retention:
 - data: Personal information
@@ -88,8 +89,8 @@ answers:
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   correction:
     answer: some
-    statement: You can update your contact details in your MyDisney account. Wider correction, through its Data Subject
-      Rights Portal, depends on the law where you live.
+    statement: You can update your contact details in your MyDisney account. Wider correction, through its Data Subject Rights
+      Portal, depends on the law where you live.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   deletion:
     answer: some
@@ -110,8 +111,8 @@ answers:
     statement: Not stated in the policy.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
   requests:
-    statement: Use the Data Subject Rights Portal. Manage your account at MyDisney, adverts in the website footer or app
-      settings, and emails at Privacy Choices. Contact Guest Services with questions.
+    statement: Use the Data Subject Rights Portal. Manage your account at MyDisney, adverts in the website footer or app settings,
+      and emails at Privacy Choices. Contact Guest Services with questions.
     source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 user_controls:
 - statement: Turn off targeted adverts, and sale or sharing of data, in the website footer or the app settings, where available.

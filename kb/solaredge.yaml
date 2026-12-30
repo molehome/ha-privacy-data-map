@@ -4,6 +4,7 @@ name: SolarEdge
 vendor: SolarEdge
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,17 +26,16 @@ stated_data:
     what you type to its AI tools.
   source: https://www.solaredge.com/en/privacy-policy
 recipients:
-  statement: Affiliates; suppliers; installers and energy partners; energy companies at your direction; developers, with
-    your written consent; social networks (Facebook is named) and advertisers; outside AI providers; advisers; authorities;
-    and a buyer of the business. Google Analytics is also used.
+  statement: Affiliates; suppliers; installers and energy partners; energy companies at your direction; developers, with your
+    written consent; social networks (Facebook is named) and advertisers; outside AI providers; advisers; authorities; and
+    a buyer of the business. Google Analytics is also used.
   source: https://www.solaredge.com/en/privacy-policy
 regions:
   statement: Mainly in the EU or Israel. Data may also go to the United States.
   source: https://www.solaredge.com/en/privacy-policy
 transfers:
-  statement: Standard Contractual Clauses for data leaving the EEA, and the European Commission's adequacy decision for
-    Israel. It also says that using its site, app or monitoring platform means you consent to transfers, including to the
-    United States.
+  statement: Standard Contractual Clauses for data leaving the EEA, and the European Commission's adequacy decision for Israel.
+    It also says that using its site, app or monitoring platform means you consent to transfers, including to the United States.
   source: https://www.solaredge.com/en/privacy-policy
 retention:
 - data: Customer data
@@ -76,8 +76,8 @@ answers:
     source: https://www.solaredge.com/en/privacy-policy
   ai_companies:
     answer: some
-    statement: When you use its AI features, your messages and related information may go to outside AI providers. None
-      are named.
+    statement: When you use its AI features, your messages and related information may go to outside AI providers. None are
+      named.
     source: https://www.solaredge.com/en/privacy-policy
   ai_opt_out:
     answer: not_stated
@@ -98,13 +98,12 @@ answers:
     source: https://www.solaredge.com/en/privacy-policy
   deletion:
     answer: some
-    statement: In the US, and in the EEA, UK and Switzerland. People covered by other privacy laws are promised similar
-      rights.
+    statement: In the US, and in the EEA, UK and Switzerland. People covered by other privacy laws are promised similar rights.
     source: https://www.solaredge.com/en/privacy-policy
   object_or_limit:
     answer: some
-    statement: 'EEA, UK and Switzerland: object to direct marketing, or ask to restrict access to your data. US: opt out
-      of selling, sharing, targeted adverts and some profiling. Other places with privacy laws: similar to the EEA.'
+    statement: 'EEA, UK and Switzerland: object to direct marketing, or ask to restrict access to your data. US: opt out of
+      selling, sharing, targeted adverts and some profiling. Other places with privacy laws: similar to the EEA.'
     source: https://www.solaredge.com/en/privacy-policy
   withdraw_consent:
     answer: some
@@ -112,12 +111,12 @@ answers:
     source: https://www.solaredge.com/en/privacy-policy
   complain:
     answer: some
-    statement: 'EEA, UK and Switzerland: the data protection authority where you live, work or think the law was broken.
-      US: your state attorney general, where available.'
+    statement: 'EEA, UK and Switzerland: the data protection authority where you live, work or think the law was broken. US:
+      your state attorney general, where available.'
     source: https://www.solaredge.com/en/privacy-policy
   requests:
-    statement: Use the request form linked from the policy. It checks who you are and aims to answer within 30 days, or
-      up to 30 more. In the US you can appeal.
+    statement: Use the request form linked from the policy. It checks who you are and aims to answer within 30 days, or up
+      to 30 more. In the US you can appeal.
     source: https://www.solaredge.com/en/privacy-policy
 gaps:
 - Read through a web reader on 30 December 2026, not from a saved copy.

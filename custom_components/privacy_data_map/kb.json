@@ -124,6 +124,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://us.arlo.com/pages/privacy-notice",
     "statement": "Video, audio and photos; account and billing details; device and usage data, including advertising IDs. If you turn on the features: precise location, face images and prints, crash and motion data, and emergency profiles, which can include family medical conditions and contacts' phone numbers."
@@ -413,6 +414,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.airthings.com/legal/privacy-notice",
     "statement": "Name, email, username, password, phone number; sensor readings; device ID, name, type and location, such as postcode or address; phone type, phone ID and IP address; support messages; and how you use the app and website. Sensor data used to improve the service is anonymised."
@@ -542,6 +544,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions",
     "statement": "Name, email, phone and account details; your door's operation history, the commands you send and your connection quality; voice service logs; location if you turn it on; IP address, device and browsing; orders; and credit data from credit agencies when you buy or apply for service."
@@ -742,6 +745,7 @@
        "source": "https://alarm.com/legal/privacy?culture=en-au"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://alarm.com/legal/privacy?culture=en-au",
       "statement": "Name, address, phone, email, payment information; emergency contacts; device settings, schedules, usage and alert logs, electricity, heating and cooling data; video and audio; location if you turn it on; IP address, device ID and type, and how you use the app and website."
@@ -867,6 +871,7 @@
        "source": "https://alarm.com/legal/privacy?culture=en-ca"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://alarm.com/legal/privacy?culture=en-ca",
       "statement": "Name, address, phone, email, payment information; emergency contacts; system and device settings, schedules and modes; how devices perform, usage and alert logs, electricity, heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
@@ -992,6 +997,7 @@
        "source": "https://m.alarm.com/legal/eea-policy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://m.alarm.com/legal/eea-policy",
       "statement": "Name, address, phone, email; emergency contacts; system and device settings, schedules and modes; how monitored devices perform, usage and alert logs, electricity, heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
@@ -1117,6 +1123,7 @@
        "source": "https://m.alarm.com/legal/eea-policy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://m.alarm.com/legal/eea-policy",
       "statement": "Name, address, phone, email; emergency contacts; system and device settings, schedules and modes; how monitored devices perform, usage and alert logs, electricity, heating and cooling data; video and audio from cameras and doorbells; location if you turn on location features."
@@ -1203,6 +1210,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.alarm.com/legal/privacy",
     "statement": "Name, address, phone, email; IP addresses, device IDs, settings; usage and alert logs, electricity, heating and cooling data; video and audio; call recordings and chat transcripts; if you use those features, location, connected car data and face measurements (also from some business cameras)."
@@ -1410,6 +1418,7 @@
        "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -1528,6 +1537,7 @@
        "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -1654,6 +1664,7 @@
        "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -1772,6 +1783,7 @@
        "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -1855,6 +1867,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
     "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -2070,6 +2083,7 @@
        "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -2188,6 +2202,7 @@
        "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -2314,6 +2329,7 @@
        "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -2432,6 +2448,7 @@
        "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ",
       "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -2514,6 +2531,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ",
     "statement": "Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa; images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa; credit history."
@@ -2666,6 +2684,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacy.nkhome.com/privacy-policy",
     "statement": "Name, email, address, phone, online identifiers; purchases, last four card digits; online activity; general and precise location; messages; review photos; what it infers about you. For the Ambient Weather Network: indoor temperature, humidity, pressure, air quality and moisture."
@@ -2800,6 +2819,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacy.nkhome.com/privacy-policy",
     "statement": "Name, email, address, phone, online identifiers; purchases, last four card digits; online activity; general and precise location; messages; review photos; what it infers about you. For the Ambient Weather Network: indoor temperature, humidity, pressure, air quality and moisture."
@@ -3118,6 +3138,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.eufy.com/policies/privacy-policy",
     "statement": "Email, phone, password, profile; orders and delivery; device IDs, Wi-Fi name, IP address, logs; for SOLIX, power generation, use and charging, settings, location, and installer's name, email, phone and address; support messages; inferences about you."
@@ -3261,6 +3282,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://anovaculinary.com/pages/privacy-policy",
     "statement": "Name, address, email, phone; how products, including connected appliances, are used and perform; purchases, reviews; browsing and activity on its website, apps and adverts; rough location from your IP address; recordings of support calls. It may also buy contact details from others."
@@ -3471,7 +3493,7 @@
     "object_or_limit": {
      "answer": "yes",
      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
-     "statement": "Both: object for reasons to do with your situation, where the reason for use is Ariston's legitimate interest, and ask to limit use in the cases listed in Article 18 of the GDPR."
+     "statement": "Both: object for reasons to do with your situation, where the reason for use is Ariston's legitimate interest, and ask to limit use in the cases listed in Article 18 of the GDPR. The Hungarian section offers only limiting."
     },
     "purposes": {
      "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
@@ -3625,6 +3647,7 @@
        "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
       "statement": "Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type; the appliance's location, and your phone's if you allow it."
@@ -3780,6 +3803,7 @@
        "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
       "statement": "Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
@@ -3935,6 +3959,7 @@
        "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
       "statement": "Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
@@ -4033,6 +4058,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy",
     "statement": "Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
@@ -4091,9 +4117,9 @@
      "statement": "With your explicit consent, full transcripts of support calls are used to improve its AI voice bot. It doesn't say that other data trains AI."
     },
     "automated_decisions": {
-     "answer": "no",
+     "answer": "some",
      "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
-     "statement": "It says it doesn't make automated decisions about individuals, profiling included. It does build customer profiles for adverts if you consent."
+     "statement": "With your consent, it builds a customer profile and uses AI to choose adverts. It says it doesn't make automated decisions about individuals, profiling included."
     },
     "complain": {
      "answer": "yes",
@@ -4213,6 +4239,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.audi.co.uk/en/myaudi/legal-ag/privacy/",
     "statement": "Name, contact details, birth date and place; identity document and biometric data to verify the main user; IP address, device and app IDs; VIN, equipment, speed, mileage, fuel, doors and warnings; vehicle location and its history; contracts; photos and video; support calls if you agree."
@@ -4369,6 +4396,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://august.com/pages/privacy-policy",
     "statement": "Name, email, password, phone; user and lock IDs, serial numbers and MAC address; who locks and unlocks, and when; app and phone details; guests' contact details; messages; connected products you use; doorbell photos and videos. Location for Auto-Unlock stays on your phone."
@@ -4519,6 +4547,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.weather.gov/privacy",
     "statement": "For each request: date and time, IP address, browser and operating system, referring page, what was requested, whether it worked and pages visited. Name, address, phone and email only if you give them."
@@ -4659,6 +4688,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.basepowercompany.com/privacy-policy",
     "statement": "Name, email, phone, service address, payment details; photos and videos of your meter and home electrics, meter number and Electric Service Identifier; device, IP address and usage data; calls and texts. You also agree to it accessing your Smart Meter Texas data."
@@ -4834,6 +4864,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.bmw.co.uk/global/privacy-policy",
     "statement": "Contact and personal details; account data; interests; website and app use; sales and service records; credit and anti-fraud data; how devices and services are used; vehicle configuration and technical data; and vehicle or phone location."
@@ -4974,6 +5005,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.orbitonline.com/policies/privacy-policy",
     "statement": "Name, birth date or age, gender, address, email, phone; purchases; username and password; product identifiers, location, and actions triggered by linked services; device type, IP address and app use; your interactions with adverts; messages and reviews."
@@ -5114,6 +5146,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://blinkforhome.com/privacy-policy",
     "statement": "Name, email, password, address, phone, age; images, audio and video stored with Blink; financial information and identity documents; IP address, device details, logs and settings, and device location; how you use its site; delivery details from carriers."
@@ -5253,6 +5286,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1",
     "statement": "What you enter on its website, email or otherwise give it, and what your browser tells its web servers, such as your IP address, operating system and languages."
@@ -5382,6 +5416,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.getbring.com/en/privacy-policy",
     "statement": "Email, user name, coded password, photo if you add one, social account details; device IDs and IP address; country and language; items, recipes and offers you add or that interest you; loyalty card details if you save them; location if you agree, for local offers."
@@ -5804,6 +5839,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.neso.energy/privacy-notice",
     "statement": "NESO's general notice lists names, contact details, meter point and vehicle registration numbers, CCTV, voice recordings and job applications, plus website and data portal accounts. It doesn't mention the Carbon Intensity API or IP addresses."
@@ -5950,6 +5986,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.nabucasa.com/privacy_policy",
     "statement": "Account, transaction and website data only: username, email, details needed for payments, IP addresses of logged-in users, browser type, language, referring site and visit times. It doesn't address remote access traffic, backups, voice or Alexa/Google."
@@ -6082,6 +6119,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.cloudflare.com/privacypolicy/",
     "statement": "For account holders: name, email, phone and addresses; how you set up your account and services; logs of what administrators do; payment and billing details for paid plans; crash reports you choose to send. It also collects data about traffic on its network."
@@ -6237,6 +6275,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://help.electricitymaps.com/en/articles/11513950-privacy-policy",
     "statement": "Name, email, phone, company and job title, login and payment details; IP address, browser, operating system, pages and connection logs; and a CV if you apply for a job. Location sent through the API isn't mentioned."
@@ -6457,6 +6496,7 @@
        "source": "https://www.coinbase.com/legal/privacy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.coinbase.com/legal/privacy",
       "statement": "Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary; bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device, IP address and usage; GPS location if you allow it."
@@ -6592,6 +6632,7 @@
        "source": "https://www.coinbase.com/legal/privacy"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.coinbase.com/legal/privacy",
       "statement": "Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary; bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device, IP address and usage; GPS location if you allow it."
@@ -6686,6 +6727,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.coinbase.com/legal/privacy",
     "statement": "Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary; bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device, IP address and usage; GPS location if you allow it."
@@ -6840,6 +6882,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://connectlife.io/en/app/connectlife/privacy-policy/v10-0",
     "statement": "Account and household details; Wi-Fi name, password, IP and MAC address; appliance details, use, sensor data and food images; location; phone permissions such as camera and microphone; support chats and recordings; crash logs; and marketing interests."
@@ -6987,6 +7030,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.daikin.eu/en_us/data-protection-policy.html",
     "statement": "Name, birth date, address, phone, email, ID and passport numbers, job, client number, card details, interests and feedback; from its apps and website, IP address, login data, browser, searches and location; also product, installation and usage data."
@@ -7123,6 +7167,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://leviton.com/company/footer/privacy-policy",
     "statement": "Name, address, email, phone or fax, location; IP address, browser and pages viewed. For California it also lists purchases, biometric, sensory and sensitive data, job information, precise location and inferences about you."
@@ -7261,6 +7306,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://discord.com/privacy",
     "statement": "Username, email or phone, birthday; messages, files and voice messages; billing details; friends, servers, apps and bots you use; activity, IP address and device details; advertising ID if you use sponsored content; data from linked accounts, advertisers and data providers."
@@ -7534,6 +7580,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.dreametech.com/pages/privacy-policy",
     "statement": "Name, username, email, password; orders, delivery and billing details, phone; support messages and the products you own; IP address, browser, operating system, language and visit times. It doesn't mention maps, camera images or cleaning data from robots."
@@ -7670,6 +7717,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.dreo.com/pages/privacy-policy",
     "statement": "Name, email, phone, address; location; orders; chats; app use, advertising IDs and cookies. From connected products: serial number, IP address, status, settings, control and use, room temperature, humidity and air quality. For DREO AI: voice, images, chosen photos and chats."
@@ -7822,6 +7870,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.duckdns.org/pp.jsp",
     "statement": "From the account you sign in with: name, username, email and profile picture. Your IP address, access token and the IP address your domain points to. Browser, device and language details, pages viewed, and logs with IP and email addresses."
@@ -8657,6 +8706,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://easee.com/en/privacy/",
     "statement": "Name, email, phone, address; charger serial number, RFID tags, settings and site address; energy use, charging sessions and error logs; tariff and meter number; payment data; support messages; app use, IP address and rough location. UK Flex Rewards: half-hourly smart meter readings."
@@ -8812,6 +8862,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.ecobee.com/legal/",
     "statement": "Name, email, address, utility account; home details; temperature, humidity, heating run times, set points, motion; phone identifiers, location, app use, Bluetooth; camera video and audio; meter data from your utility; orders and payments. Voice recordings go straight to the voice service."
@@ -8962,6 +9013,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html",
     "statement": "Account and contact details, birthday, social media account; device serial number, location, logs, usage and status; solar generation and electricity flow between grid, home and battery; phone, Wi-Fi and Bluetooth details, IP address; photos, videos, audio, messages and AI chats."
@@ -9115,6 +9167,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.rheem.com/legal/",
     "statement": "In the app: name, phone, email, IP address, geolocation and account name; from connected products, internal and surrounding temperature, usage history, how they work and other statistics. Also product registration, purchase, warranty and payment details, call recordings and website use."
@@ -9870,6 +9923,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
     "statement": "Name and contact details, sign-in details, age, payment data; device and usage data, IP address, location; searches, commands, voice, typed text and other content; interests it works out from your activity. Some comes from data brokers and other companies."
@@ -10002,6 +10056,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.electroluxgroup.com/privacy/en/",
     "statement": "Contact, purchase and feedback details; appliance identifiers; how and when it is used, and data it generates; app data such as login, phone details, logs and push tokens; and, with permission, location and camera scans."
@@ -10153,6 +10208,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://elevenlabs.io/privacy-policy",
     "statement": "Name, email, phone, address; text, voice recordings and other content you put in, and what it creates; voice models; ID or age checks; IP address, rough location, device and advertising IDs; how you use the services, including clicks and keystrokes; and data from partners, logins and public sources."
@@ -10301,6 +10357,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://emporiaenergy.com/privacy-policy/",
     "statement": "Name, address, email, phone, login; device details, including IP and MAC address, Wi-Fi name, and the devices and locations you set up; electricity storage, generation and use; purchases and payment cards; messages; and what it infers about your habits and interests."
@@ -10445,6 +10502,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://en.energinet.dk/about-us/personal-data/privacy-policy/",
     "statement": "When you use Energi Data Service: your IP address if you use the API or accept optional cookies, and your name and email address if you subscribe to newsletters."
@@ -10587,6 +10645,7 @@
    "scope": [
     "EU"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf",
     "statement": "For customers: name, email, address and meter code (EAN), quarter-hour meter readings and energy use, and messages. For visitors to its website and customer portal: web requests, IP address, browser, date and time, and cookies."
@@ -10725,6 +10784,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.canada.ca/en/transparency/privacy.html",
     "statement": "IP address, browser, operating system, device, visit times, pages, clicks, search terms and how you arrived. Your email address if you write in. Analytics never store IP addresses in a form that identifies you; security monitoring logs them too."
@@ -10873,6 +10933,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://legal.epicgames.com/epicgames/privacy-policy",
     "statement": "Account, contact, birth date and payment details; purchases; chat, reported voice clips, AI prompts and images you submit; games played, use and crash reports; IP address, device details and a rough location from the IP address; and data from linked accounts."
@@ -11057,6 +11118,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.eufy.com/policies/privacy-policy",
     "statement": "Email, phone, password, profile; device IDs, Wi-Fi name, IP address, logs; live video, recordings, event images, sensor events, lock and keypad history, voice commands; phone location if you use Geofence; emergency contacts for Expert Monitoring. Face, fingerprint and palm data stay on the device."
@@ -11217,6 +11279,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
     "statement": "Name, email, phone, address, account name and password; payment and order details; marketing choices and feedback; nationality for export checks; IP address, browser and use of its sites and apps; phone location if you agree; data from others, such as social media."
@@ -11357,6 +11420,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.ezviz.com/uk/legal/privacy-policy",
     "statement": "For its UK online shop: name, address, phone, email, payment and order details, complaints, account details, survey answers, IP address, device type and ID, rough location, browsing and what it infers from that. It doesn't mention camera video, sound or alerts."
@@ -11490,6 +11554,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://help.netflix.com/legal/privacy",
     "statement": "IP address, general location worked out from it, device and network details, unique IDs, performance data and cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs, messages to support, and advertising data and likely interests."
@@ -11757,6 +11822,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.flightradar24.com/privacy-policy",
     "statement": "Email and password; name and country if you subscribe; company, address and VAT number for business plans; profile data from a linked social account, with consent; phone location if you allow it; IP address, device ID, browser, what you post and how you use the service."
@@ -11787,9 +11853,9 @@
      "statement": "Used to plan marketing and, with your consent, to send it. With consent, dealers may get vehicle data for their own marketing. Manage this in the Privacy tile of the app's Account section."
     },
     "ai_companies": {
-     "answer": "not_stated",
+     "answer": "some",
      "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
-     "statement": "Not stated in the policy."
+     "statement": "If you choose to use Alexa in the vehicle, vehicle data goes to Amazon, which is responsible for what you give Alexa. The policy doesn't call it AI."
     },
     "ai_opt_out": {
      "answer": "not_stated",
@@ -11845,9 +11911,9 @@
      "statement": "Not stated in the policy."
     },
     "withdraw_consent": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
-     "statement": "At any time, where you gave consent. Marketing, location and Google Maps consents are managed in the app."
+     "statement": "In the app, for marketing, location, app use and Google Maps. It gives no way to withdraw consent for personalised recommendations or dealer marketing."
     }
    },
    "by_region": {
@@ -11864,9 +11930,9 @@
        "statement": "Used for marketing, and shared for adverts with advertising companies, social media and partners. Opt out through Your Privacy Choices, the online form, Global Privacy Control or the opt-out in its emails."
       },
       "ai_companies": {
-       "answer": "not_stated",
+       "answer": "some",
        "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
-       "statement": "Not stated in the policy."
+       "statement": "Its AI chatbots and virtual assistants may come from outside suppliers, which it doesn't name. It says it will tell you when a chat uses one."
       },
       "ai_opt_out": {
        "answer": "not_stated",
@@ -11957,6 +12023,7 @@
        "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/",
       "statement": "Contact, payment and service details; vehicle data such as diagnostics; driving data such as speed, braking and steering; vehicle location, in limited situations whatever your location settings; audio and visual data; media use; phone details; and inferred preferences."
@@ -12025,6 +12092,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html",
     "statement": "Account details; vehicle location, direction and speed; driving data; vehicle status and diagnostics; charging, voice and environment data; your phone's location and details; routes and destinations; app use; Ford Credit data; and a crime reference number for Ford Secure."
@@ -12177,6 +12245,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://forecast.solar/about.html",
     "statement": "Server logs: IP address, browser, operating system, referring site, pages visited, date and time. If you open an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages you send."
@@ -12342,6 +12411,7 @@
    "scope": [
     "EU"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html",
     "statement": "User name, password, country, email, phone; plant address, coordinates and picture; device serial numbers; power, energy yield, consumption and alarms; Wi-Fi name and password; phone details, IP address and location; logs; questions, audio and images sent to its AI assistant."
@@ -12494,6 +12564,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY",
     "statement": "Name, email and hardware details with unique IDs; your location if you give it; mower coordinates if LONA Intelligence is on; plant photos you upload; data from linked partner devices; IP address; and phone type, system and country if you send feedback."
@@ -12656,6 +12727,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.garmin.com/en-GB/privacy/connect/policy/",
     "statement": "Name, email or phone, password, date of birth; gender, height, weight; activities and health data you upload, such as heart rate, sleep, location and menstrual cycle; device details; sync logs with IP address and location; messages and contacts; purchases; support calls; app use."
@@ -12816,6 +12888,7 @@
     "US",
     "CA"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html",
     "statement": "Name, address, phone, email; appliance model, serial number, settings, faults, use, energy, water and gas; phone GPS or geofence location; IP and MAC addresses, Wi-Fi name; images and video from appliances with cameras; voice recordings; food and recipe choices; data from partners and social media."
@@ -12954,6 +13027,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "statement": "Username, name, email, password, payment and profile details; code, text, files, AI inputs and outputs; feedback and support messages; gender or ethnicity if you give it; IP address, device and usage details; rough location; and data from other users, linked services, partners and public sources."
@@ -13113,6 +13187,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -13286,6 +13361,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Voice and audio, including a few seconds before an activation command such as \"Hey Google\"; name, password and other account details; content you create or receive; device details and IP address; activity; and location."
@@ -13467,6 +13543,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://cloud.google.com/terms/cloud-privacy-notice",
     "statement": "Service Data: name, username, contact details, job title; charges and payments; settings; usage, errors, sign-in details, device IDs, cookies and IP address; your messages to Google. The US section adds age, language, approximate location and support call recordings."
@@ -13621,6 +13698,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -13937,6 +14015,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14108,6 +14187,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14279,6 +14359,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14450,6 +14531,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14609,6 +14691,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Unique identifiers, IP address, app, browser and device details, crash reports and request times, even when you're signed out; what you do in its services, including audio; location; what you create or upload; and, with an account, name, phone and payment details."
@@ -14765,6 +14848,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14932,6 +15016,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://us.govee.com/policies/privacy-policy",
     "statement": "For the website and shop: name, email, password, photo, birth date, phone, address; payment and orders; search and browsing history; device and browser details; IP address and rough location; reviews, survey answers and support chats; details from a Facebook or Google login."
@@ -15063,6 +15148,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://en.growatt.com/privacy-policy",
     "statement": "Name, gender, business name, address, email, phone, login details and password; messages to support; device information, usage data and how you use its website and products; and data bought or taken from public and commercial sources. Solar or battery readings aren't mentioned."
@@ -15195,6 +15281,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "statement": "Username, name, email, password, payment and profile details; code, text, files, AI inputs and outputs; feedback and support messages; gender or ethnicity if you give it; IP address, device and usage details; rough location; and data from other users, linked services, partners and public sources."
@@ -15357,6 +15444,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html",
     "statement": "Phone number, name, birth date, address; appliance IDs, MAC and IP addresses, Wi-Fi names and passwords, logs, commands; location; voice; security camera video; chats and calls; purchases; installed apps; and, for health features, weight, blood pressure, sleep and medical history."
@@ -15517,6 +15605,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://open-meteo.com/en/terms",
     "statement": "Free API: IP addresses, and server logs that may hold coordinates. Paid API: name, email, phone, billing and card details, payment history, and IP addresses and URLs of requests, tied to your subscription. Newsletter: email and IP address."
@@ -15664,6 +15753,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf",
     "statement": "Contact, account, payment and delivery details; device and smart meter data; room temperatures, settings and schedules; motion; video and audio; EV charger data; how you use the app; home profile; exact location if you share it; lifestyle and demographic insight."
@@ -15811,6 +15901,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
     "statement": "Name, email, country, language; approximate location; appliance serial number, MAC address, settings, programmes, status and faults; camera images; app use; service history; comments. Use by other people you give access to is stored too."
@@ -15971,6 +16062,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection",
     "statement": "Name, email, country, language; approximate location; appliance serial number, MAC address, settings, programmes, status and faults; camera images; app use; service history; comments. Use by other people you give access to is stored too."
@@ -16138,6 +16230,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://homematic-ip.com/en/data-protection-app",
     "statement": "An anonymous account ID; phone ID, type and system; access point serial number and PIN; devices, rooms, schedules and rules; voice assistant links; time zone; what you ask the app to do and when; IP addresses; and location in anonymised form, if you allow it."
@@ -16293,6 +16386,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://go.he.services/privacy/V3/en_GB/privacy.html",
     "statement": "Name, address, phone, email, login, preferences and profile photo; purchases, warranties and payments; IP address and browsing data; location through the app; appliance status, errors, programmes and how often you use it; voice commands, audio or video files; and social login data."
@@ -16436,6 +16530,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.resideo.com/us/en/corporate/legal/privacy/en/",
     "statement": "Name, email, phone, address, account name and password; payment and order details; marketing choices and feedback; nationality for export checks; IP address, browser and use of its sites and apps; phone location if you agree; data from others, such as social media."
@@ -16577,6 +16672,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.homedepot.com/privacy/privacy-and-security-statement",
     "statement": "Name, contact details, ID numbers, device ID, IP address; payments and purchases; browsing and app activity; location; age, race and gender; property details; interests it infers; at stores, video and face recognition. It covers connected device apps but doesn't list what Hubspace devices send."
@@ -16722,6 +16818,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacyportal.husqvarnagroup.com/en/privacy-notice/",
     "statement": "Name, nationality, language, email, account number and password; the mower's GPS position; mower, zone and garden names; actions through partner integrations; phone model, system and app version; app use. Purchases and payments if you buy from it."
@@ -16857,6 +16954,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.hunterirrigation.com/privacy-policy",
     "statement": "Website and login users: IP address, browser, language, time of request, name, email and sometimes contact details and job title. Business partners and job applicants: more. It doesn't list irrigation, controller or location data."
@@ -16997,6 +17095,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.apple.com/legal/privacy/en-ww/",
     "statement": "Email address, devices and age on your account; device serial number; contact, payment and purchase details; app use, searches and diagnostics; precise location only for services such as Find My or where you agree; in some cases health, fitness, financial and ID data."
@@ -17143,6 +17242,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.apple.com/legal/privacy/en-ww/",
     "statement": "Email address, devices and age on your account; device serial number; contact, payment and purchase details; app use, searches and diagnostics; precise location only for services such as Find My or where you agree; in some cases health, fitness, financial and ID data."
@@ -17275,6 +17375,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://ifttt.ai/terms#privacy-policy",
     "statement": "Name, email, postal address, phone, password; content your Applets handle and accounts you link; purchases; IP address, device IDs, browsing and usage; session recordings of clicks, scrolls and keystrokes; location; and, if you allow it in the app, contacts, photos and calendar."
@@ -17591,6 +17692,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf",
     "statement": "Name, email, mobile number and password; VIN; GPS location; vehicle status and diagnostics; charging and state of charge; trips, speed and driving patterns; voice recordings; and security events."
@@ -17739,6 +17841,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.knmi.nl/privacy",
     "statement": "What you enter in a form, such as name, address and email; recordings of calls to the weather room; and, in the KNMI app, a rough location if you agree, of which only a grid number is sent to KNMI. It doesn't mention the open-data API or its keys."
@@ -17891,6 +17994,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://id.worx.com/documents/en/privacy-notice",
     "statement": "Name, address, email, IP address, the mower's MAC address and GPS data; on models with cameras, images of your garden and surroundings; and what you tell its service team."
@@ -18055,6 +18159,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.lg.com/uk/privacy/",
     "statement": "Account details; home name and address; appliance settings, history, faults and power use; network details and IP address; location; voice recordings and voiceprints; photos and video from appliance cameras; air conditioner presence sensing; vacuum maps; data brokers' data."
@@ -18203,6 +18308,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.litter-robot.com/legal.html",
     "statement": "Name, email, addresses, phone, payment and login details; pet profile; device use such as cycles, waste level, feeding times, pet weight and visits; IP address and device IDs; video and audio if you use a camera, which can include people; data from social networks, suppliers and ad partners."
@@ -18352,6 +18458,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.home-assistant.io/integrations/marketplace/",
     "statement": "Sent by the integration: requests for the catalog and downloads, which come from GitHub by default. A connected GitHub account gives Home Assistant a token with read-only access to public information."
@@ -18565,6 +18672,7 @@
        "source": "https://www.mbusa.com/en/legal-notices/privacy-statement"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.mbusa.com/en/legal-notices/privacy-statement",
       "statement": "Name, contact, payment and finance details; VIN and vehicle data such as status, charging, location, use and pictures or video; device and app use; purchase history; call and chat recordings; biometric data to check identity; and inferred preferences."
@@ -18652,6 +18760,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html",
     "statement": "Name, contact and enquiry details; browser, IP address and use of the site; data from others; vehicle location from tracking software in some cases; and, for Mercedes me, log-in, profile, inbox, settings and connected vehicles."
@@ -18783,6 +18892,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://meater.com/privacy-policy",
     "statement": "Name, email, phone, address, birth date, social media names; cook data (time, temperature, errors) and recipe use; purchases and payment details; preferences and what it infers from them; IP address, device ID, system and browsing; precise location."
@@ -18920,6 +19030,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://europe.mitsubishielectric.com/en/privacy/",
     "statement": "Name, address, email, phone, date of birth, interests; payment and purchase details; messages and survey answers; IP address, browser, location and usage data from its websites; and data from public sources and third parties. Heating and cooling data isn't mentioned."
@@ -19053,6 +19164,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.meross.com/en-gc/privacy-policy",
     "statement": "Email, password, user name, birthday, phone number; precise location and geofence; device names, settings, online times and connection drops; IP and MAC address, advertising ID and app use; interests; images you upload; and data from accounts you link, such as name, gender or age."
@@ -19200,6 +19312,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://docs.api.met.no/doc/TermsOfService",
     "statement": "When the weather API is called directly, as here, its logs keep your IP address and any coordinates in the request."
@@ -19350,6 +19463,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://meteofrance.com/politique-de-confidentialite",
     "statement": "Your IP address when you use its forecast websites; your name, email and message if you use a form or write to it; and, with your consent, your device's IP and MAC addresses for adverts. It says it handles no sensitive data."
@@ -19488,6 +19602,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf",
     "statement": "Contact form: name, email, message and IP address. Emails you send it. For people who use its data and services: work contact details, organisation, country, role, how you use its data, and survey answers."
@@ -19622,6 +19737,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.metoffice.gov.uk/policies/privacy",
     "statement": "What you give it: order and account details, forms and subscriptions, emails, letters and phone calls, feedback, surveys and competitions. The policy doesn't mention data from apps or the API, such as locations."
@@ -19777,6 +19893,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html",
     "statement": "Name, email, phone, password; phone identifiers (including IMEI), IP address; location; appliance model, serial number, status and history; voice; photos and videos for support; community posts; AI Assistant chats. Smart lock codes, fingerprints and face data stay on the lock."
@@ -19933,6 +20050,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://developer.miele.com/data-protection",
     "statement": "Registration data for your Miele app account and the third-party API, Miele customer number, appliance machine numbers, features and status, \"personal identification features for telecommunication purposes\", and log data: internet provider, IP address, time, app ID and API addresses used."
@@ -20238,6 +20356,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.myenergi.com/privacy",
     "statement": "Name, address, contact details; device serial number, energy supplier and tariff; device state, performance, charge events, schedules and energy use, which may show habits such as charge times; address or postcode for dynamic tariffs; recorded calls; bank details for some reward schemes."
@@ -20388,6 +20507,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://my-vaillant.web.app/vaillant-pp.html",
     "statement": "Name, email, phone, your address and the product's, serial numbers; temperatures, settings, timers, operating times, energy use and savings, fault events, user profiles and actions. With energyPLUS: location, solar, battery, car charger and tariff details."
@@ -20536,6 +20656,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
     "statement": "Name, country, language, email, phone; messages; preferred dealer; VIN and licence plate; car and app location; trips, fuel use, charging and alerts; logins, IP address. For Škoda Connect also date and place of birth, driving licence number, bank account number, photos, videos and voice."
@@ -20671,6 +20792,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://myuplink.com/legal/privacy-policy",
     "statement": "Name, phone, address, email; location if you choose; IP address and details that identify your browser or device; information from your connected product, including settings and energy use; and messages you send to your technician."
@@ -20947,6 +21069,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://navimow-h5-fra.willand.com/old/#/privacy_policy",
     "statement": "Email or phone, password, username, picture; mower model, serial number and status; phone location if you allow it; working areas, obstacles; logs, IP address, device IDs; cookies; data from insurers, public sources and marketing suppliers. Mower location is reached only for diagnosis."
@@ -21130,6 +21253,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://support.google.com/googlenest/answer/9415830",
     "statement": "Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service use and feedback."
@@ -21308,6 +21432,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://support.google.com/googlenest/answer/9415830",
     "statement": "Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement; and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical details."
@@ -21474,6 +21599,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://legals.netatmo.com/",
     "statement": "Email, password; name, addresses, phone, purchases; readings such as temperature, humidity, CO2 and noise; heating schedule; product location, phone location if you agree; camera events, home occupancy; IP and MAC addresses. Face recognition data stays on the camera's SD card."
@@ -21774,6 +21900,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/",
     "statement": "Website visitors: IP address and device information, and what you send by contact form or chat. Trading platform users: contact details, employer, login, device and orders. Business contacts: contact details. Calls to the trading desk are recorded."
@@ -21935,6 +22062,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://docs.ntfy.sh/privacy/",
     "statement": "Messages, attachments and topic names; IP address, time, requested address and app or browser type in server logs; phone app registration and push tokens. With an account: user name, password (hashed), access tokens, and email, phone number and Stripe billing ID if you use those features."
@@ -22089,6 +22217,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.weather.gov/privacy",
     "statement": "For each request: date and time, IP address, browser and operating system, referring page, what was requested, whether it worked and pages visited. Name, address, phone and email only if you give them."
@@ -22233,6 +22362,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.weather.gov/privacy",
     "statement": "For each request: date and time, IP address, browser and operating system, referring page, what was requested, whether it worked and pages visited. Name, address, phone and email only if you give them."
@@ -22375,6 +22505,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://octopus.energy/privacy/",
     "statement": "Name, address, date of birth, contact and payment details; meter details and use, half-hourly on smart tariffs; vehicle details; on Intelligent Octopus, your device's location, power use and settings; calls and messages; app use and location; health or money difficulties if you need extra support."
@@ -22519,6 +22650,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
     "statement": "The files you store and how you use OneDrive; device information; and Microsoft account data such as name, contact and sign-in details, payment data, IP address and activity. It indexes what is in your documents so you can search them."
@@ -22671,6 +22803,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://open-meteo.com/en/terms",
     "statement": "Free API: IP addresses, and server logs that may hold coordinates. Paid API: name, email, phone, billing and card details, payment history, and IP addresses and URLs of requests, tied to your subscription. Newsletter: email and IP address."
@@ -22813,6 +22946,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://open-meteo.com/en/terms",
     "statement": "Free API: IP addresses, and server logs that may hold coordinates. Paid API: name, email, phone, billing and card details, payment history, and IP addresses and URLs of requests, tied to your subscription. Newsletter: email and IP address."
@@ -22960,6 +23094,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://openrouter.ai/privacy",
     "statement": "Name, address, email, phone and account details; what you send to AI models, including text, images, audio and video; files you store; purchases; searches; survey answers; messages to it; IP address, device and browser details, pages visited, and general or, if you give it, precise location."
@@ -23256,6 +23391,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://plantbook.io/privacy-policy-for-plantbook/",
     "statement": "For an account: contact details such as name, company, address, email and phone. Messages you send. Website logs: IP address, browser type, internet provider, date and time, pages and clicks. Cookies."
@@ -23390,6 +23526,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.openuv.io/kb/privacy",
     "statement": "It doesn't list what it collects. It says it asks for personal information only when it needs it to provide a service, with your knowledge and consent."
@@ -23535,6 +23672,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://openweather.co.uk/privacy-policy",
     "statement": "For the API: how many requests you make and for which products. It says it doesn't collect or store the locations you ask for, your IP address or other request details. For customers: name, username, password, email, billing address, payments. On the website: IP address, device and use."
@@ -23549,9 +23687,9 @@
   "overkiz": {
    "answers": {
     "access": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://somfy.co.uk/privacy-policy",
-     "statement": "Get the data you gave it in a common electronic format, or have it sent to another company."
+     "statement": "Only the data you gave it, in a common electronic format. You can also have it sent to another company."
     },
     "advertising": {
      "answer": "yes",
@@ -23599,9 +23737,9 @@
      "statement": "On request, unless a law or its retention rules mean it has to keep the data."
     },
     "object_or_limit": {
-     "answer": "some",
+     "answer": "yes",
      "source": "https://somfy.co.uk/privacy-policy",
-     "statement": "Object only to direct marketing. Limit use in certain circumstances, for example while wrong data is being corrected."
+     "statement": "Both, but you can object only to direct marketing. Limit use in certain circumstances, for example while wrong data is being corrected."
     },
     "purposes": {
      "source": "https://somfy.co.uk/privacy-policy",
@@ -23689,6 +23827,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://somfy.co.uk/privacy-policy",
     "statement": "Name, contact details, date of birth, bank and card details, preferences, messages and calls; IP address, cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is not named specifically."
@@ -23836,6 +23975,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://accsmart.panasonic.com/Privacy/privacy.html",
     "statement": "Name, title and username; when and how long you use the app, and login data; device model, MAC and IP address, operating system and time zone; products bought and serial numbers; marketing preferences. The Turkish chapter also lists device settings and sensor data."
@@ -23968,6 +24108,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.petkit.com/pages/privacy-policy",
     "statement": "Name, address, email, phone, account name; ID numbers such as passport or driving licence; payment and order details; location; IP address, device and network details; browsing. From camera devices: screenshots, videos and speech through the app."
@@ -24115,6 +24256,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://pirate-weather.apiable.io/privacy",
     "statement": "Name, email address and password when you register; payment details if you buy a plan; log, usage and device data, including your IP address; and precise or rough device location. California's section also lists purchase history. It says it processes no sensitive information."
@@ -24259,6 +24401,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.playstation.com/en-gb/legal/privacy-policy/",
     "statement": "Contact, billing and account details, date of birth, profile; console and network identifiers; games, music and content used and for how long; trophies, scores, in-game actions and gameplay recordings; friends, messages and their content; purchases; error reports; support calls."
@@ -24297,57 +24440,57 @@
     "access": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "For reviews on the site, you can email to ask what is held. What Home Assistant shared can't be found for you, because nothing kept says which home it came from."
+     "statement": "For reviews: ask to see what is held and get a copy. What Home Assistant shared can't be found for you, because nothing kept says which home it came from."
     },
     "advertising": {
      "answer": "no",
-     "source": "https://privacydatamap.org/privacy/#sharing",
-     "statement": "It says there is no advertising on the site and none from what Home Assistant shares, and that the only email it sends is the confirmation you asked for."
+     "source": "https://privacydatamap.org/privacy/#selling",
+     "statement": "It says it doesn't use personal information for advertising or marketing, share it with advertisers, or build profiles."
     },
     "ai_companies": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#processors",
-     "statement": "Anthropic, for reviews on the site that disagree or have a comment. It isn't given your email address or any fingerprint. Nothing from Home Assistant is said to go there."
+     "statement": "Anthropic, for reviews that disagree or have a comment. Nothing from Home Assistant goes there."
     },
     "ai_opt_out": {
-     "answer": "not_stated",
-     "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "Not stated in the policy."
+     "answer": "some",
+     "source": "https://privacydatamap.org/privacy/#ai",
+     "statement": "Leave the comment empty, or email your correction, which a person then reads. It can correct an entry but doesn't count as a review."
     },
     "ai_processing": {
      "answer": "some",
-     "source": "https://privacydatamap.org/privacy/#processors",
-     "statement": "If you review an entry on the site and disagree or leave a comment, Claude compares your answers, comment and pasted text with the policy and writes notes. AI isn't mentioned for data from Home Assistant."
+     "source": "https://privacydatamap.org/privacy/#ai",
+     "statement": "Claude reads the answers, comment and pasted text of a review that disagrees or has a comment, and may read reviews on GitHub. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it."
     },
     "ai_training": {
-     "answer": "not_stated",
-     "source": "https://privacydatamap.org/privacy/#processors",
-     "statement": "Not stated in the policy."
+     "answer": "no",
+     "source": "https://privacydatamap.org/privacy/#ai",
+     "statement": "It says nothing you send is used to train AI models, and that training is switched off in the Claude account it uses."
     },
     "automated_decisions": {
-     "answer": "not_stated",
-     "source": "https://privacydatamap.org/privacy/#reviews",
-     "statement": "Not stated in the policy."
+     "answer": "no",
+     "source": "https://privacydatamap.org/privacy/#ai",
+     "statement": "It says there are none with legal or similarly important effects. Some reviews are held automatically until a person looks at them."
     },
     "complain": {
      "answer": "yes",
      "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "To the UK's Information Commissioner's Office. No authority elsewhere is mentioned, although the policy says it follows EU law too."
+     "statement": "To the Information Commissioner's Office in the UK, or the data protection authority where you live or work in the EU or EEA. You can also complain to the project first."
     },
     "correction": {
-     "answer": "not_stated",
+     "answer": "some",
      "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "Not stated in the policy."
+     "statement": "For reviews: ask for your answers, comment or anything else to be corrected. What Home Assistant already shared can't be found."
     },
     "deletion": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "For reviews on the site, by email. What Home Assistant already shared can't be found and deleted, though most of it is deleted after set periods."
+     "statement": "For reviews: ask for yours to be deleted. The public copy of a GitHub review can stay in the history. What Home Assistant already shared can't be found, and is deleted after set periods."
     },
     "object_or_limit": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "Object only, by email. The policy explains how for a review on the site, and doesn't mention limiting use. Sharing from Home Assistant can be turned off instead."
+     "statement": "For reviews, both: you can object, or ask for use to be limited, for example during a complaint. For Home Assistant you can turn sharing off."
     },
     "purposes": {
      "source": "https://privacydatamap.org/privacy/#sharing",
@@ -24355,12 +24498,12 @@
     },
     "requests": {
      "source": "https://privacydatamap.org/privacy/#rights",
-     "statement": "Email privacy@privacydatamap.org. For a review, give the entry and the email address you used, so the fingerprint can be worked out again. No time limit for an answer is given."
+     "statement": "Email privacy@privacydatamap.org. It is free and answered within one month. For a review sent by email, give the entry and the address you used."
     },
     "sold": {
-     "answer": "not_stated",
-     "source": "https://privacydatamap.org/privacy/#sharing",
-     "statement": "Not stated in the policy."
+     "answer": "no",
+     "source": "https://privacydatamap.org/privacy/#selling",
+     "statement": "It says it never sells personal information, on the site or from Home Assistant."
     },
     "withdraw_consent": {
      "answer": "yes",
@@ -24388,7 +24531,6 @@
    "last_checked": "2026-12-30",
    "name": "Privacy Data Map (optional updates and sharing)",
    "notes": [
-    "The policy says it never sells or passes on what Home Assistant shares, though names that ten networks agree on are published. For data from the site it lists who receives it, without mentioning selling.",
     "Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups are read from your own server, on your local network.",
     "The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels.",
     "The shared codes can't be read directly, but the policy says someone who guessed a domain and integration could check the guess against one.",
@@ -24403,11 +24545,11 @@
    ],
    "recipients": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "Cloudflare, which hosts the site, and Anthropic, whose AI reads reviews that disagree or comment. A domain and integration that ten networks agree on become public, without saying who sent them. So do review counts, requests and policy links."
+    "statement": "Cloudflare, its processor. Anthropic, for reviews that disagree or have a comment. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
    },
    "regions": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "What is kept is in a Cloudflare database restricted to the EU. On the way there, and to deliver pages, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location is. It doesn't say where Anthropic processes reviews."
+    "statement": "The database is restricted to the EU. On the way there, and to deliver pages, Cloudflare may use the UK, the EU, the US or its nearest location to you. Anthropic's servers are in the US, and it may use other countries."
    },
    "retention": [
     {
@@ -24439,6 +24581,11 @@
      "data": "Privacy policy links sent on the site",
      "period": "Up to 90 days, with a keyed network fingerprint kept for 30 days",
      "source": "https://privacydatamap.org/privacy/#policy-links"
+    },
+    {
+     "data": "Anthropic's copy of a review it read",
+     "period": "Until the maintainer deletes the session in his Claude account, then up to 30 days. Longer if Anthropic's safety checks flag it",
+     "source": "https://privacydatamap.org/privacy/#processors"
     }
    ],
    "reviewed_by": null,
@@ -24452,7 +24599,7 @@
    "status": "draft",
    "transfers": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "Only Cloudflare's data processing terms are mentioned. No specific safeguard is named for data processed outside the UK and EU, and nothing is said about Anthropic."
+    "statement": "Cloudflare: Standard Contractual Clauses, the UK Addendum, and the EU-US Data Privacy Framework with its UK Extension. Anthropic: adequacy decisions and Standard Contractual Clauses, or their UK equivalent."
    },
    "user_controls": [
     {
@@ -24606,6 +24753,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://pushover.net/privacy",
     "statement": "Email address and account password; the notifications sent to you; app version, operating system, device make and model, licence status and a device ID that Pushover assigns; IP addresses, times and other connection details in server logs."
@@ -24738,6 +24886,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.rainbird.com/privacy",
     "statement": "Name, address, email, phone, username, password, IP and MAC address, product serial and model number; purchases; how you use the apps and physical changes to devices; browsing; voice and video recordings; the product's location and your GPS position when you locate it; job details."
@@ -25091,6 +25240,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.renault.co.uk/renault-connect/connected-services-data.html",
     "statement": "VIN, mileage, range, tyre pressure, battery level, connection status and charging history; charging schedule; position at the end of each trip; app and service logs. Other services also use destinations, driving style, voice, contact details and vehicle faults."
@@ -25306,6 +25456,7 @@
        "source": "https://en-uk.ring.com/pages/privacy-notice"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://en-uk.ring.com/pages/privacy-notice",
       "statement": "Contact, account and payment details (last four card digits); phone location with consent; where devices are installed, their settings and Wi-Fi details; app use and IP address; data from linked services. On your behalf: video, audio, images, motion, temperature and light."
@@ -25440,6 +25591,7 @@
        "source": "https://ring.com/privacy-notice"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://ring.com/privacy-notice",
       "statement": "Contact, account and payment details (last four card digits); location of your phone or some Ring devices with consent; where devices are installed, settings and Wi-Fi details; app use and IP address; data from linked services; video, audio, images, motion, temperature and light."
@@ -25526,6 +25678,7 @@
    "scope": [
     "EU"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://ring.com/eu/en/privacy-notice",
     "statement": "Contact, account and payment details (last four card digits); phone location with consent; where devices are installed, their settings and Wi-Fi details; app use and IP address; data from linked services. On your behalf: video, audio, images, motion, temperature and light."
@@ -25705,6 +25858,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://global.roborock.com/pages/privacy-new",
     "statement": "Map data, device status and anonymised usage information. Obstacle and pet photos are stored encrypted on the robot, and video calls aren't stored. A few models send voice commands to the cloud. The app lists what each device collects."
@@ -25895,6 +26049,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.eufy.com/policies/privacy-policy",
     "statement": "Email, phone, password, profile; device IDs, Wi-Fi name, IP address, logs; cleaning history, home maps, floor types, objects and dirt found; navigation images or video, processed on the device; voice commands passed to Alexa or Google Assistant; phone location; support messages."
@@ -26229,6 +26384,7 @@
        "source": "https://www.samsung.com/au/info/privacy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/au/info/privacy/",
       "statement": "Age or birth date, gender, contact and bank or card details, purchases, survey answers; device model, IMEI, MAC and IP address; usage and search terms, apps used and websites visited; location; voice commands; and data from social networks and other sources."
@@ -26356,6 +26512,7 @@
        "source": "https://www.samsung.com/ca/info/privacy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/ca/info/privacy/",
       "statement": "Account and payment details; service calls; your devices' model and software; serial, MAC and IP address and TV advertising IDs; usage, searches and error logs; location (GPS only with consent); voice recordings; words typed with predictive text; and data from social networks and other sources."
@@ -26492,6 +26649,7 @@
        "source": "https://www.samsung.com/de/info/privacy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/de/info/privacy/",
       "statement": "Account and payment details; customer service calls and chats; model, maker and software of your devices and connected devices; serial, MAC and IP address and TV advertising IDs; usage, searches and error logs; location (precise only with consent); voice commands if enabled; data from other sources."
@@ -26619,6 +26777,7 @@
        "source": "https://www.samsung.com/us/account/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/us/account/privacy-policy/",
       "statement": "Account and payment details; social security number for credit; support calls and chats; details of your and connected devices; serial, MAC and IP address and TV advertising IDs; usage, searches and error logs; location (precise only with consent); voice commands if enabled; data from other sources."
@@ -26701,6 +26860,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.samsung.com/uk/info/privacy/",
     "statement": "Account and payment details; customer service calls and chats; model, maker and software of your devices and connected devices; serial, MAC and IP address and TV advertising IDs; usage, searches and error logs; location (precise only with consent); voice commands if enabled; data from other sources."
@@ -26841,6 +27001,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.schlage.com/en/home/privacy-policy.html",
     "statement": "Contact, account and payment details, purchases; device type, IDs and IP address; how you use connected products; location, including precise location; photos, audio, video and call recordings; age, income and other demographics; social media data; and insights it infers. Some comes from data brokers."
@@ -26976,6 +27137,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://sense.com/privacy/",
     "statement": "Detailed electricity use and guesses at which devices are running, partly sent to its servers; name, phone, email, location; your home, appliances, smart devices, utility account and bills; purchases and addresses; app use and crashes; IP address, device ID and browsing."
@@ -27113,6 +27275,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://sensibo.com/pages/privacy-policy",
     "statement": "Name, email, password; orders; temperature, humidity, air quality, motion and occupancy, energy use, AC settings; device IDs; home location, Wi-Fi name and comings and goings if you use geofencing; AI assistant prompts and voice recordings; app use; IP address; support messages."
@@ -27268,6 +27431,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html",
     "statement": "Name, country, language, email, phone; messages; preferred dealer; VIN and licence plate; car and app location; trips, fuel use, charging and alerts; logins, IP address. For Škoda Connect also date and place of birth, driving licence number, bank account number, photos, videos and voice."
@@ -27411,6 +27575,7 @@
    "scope": [
     "US"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf",
     "statement": "Name, email, phone, birth year, gender, height, weight; health conditions and sleep habits you enter; heart rate, breathing, movement, sleep and time in bed, body and bed temperature; bed settings, Wi-Fi, IP and MAC address, rough bed location; purchases and online activity."
@@ -27790,6 +27955,7 @@
        "source": "https://www.samsung.com/au/info/privacy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/au/info/privacy/",
       "statement": "Age or birth date, gender, contact and bank or card details, purchases, survey answers; device model, IMEI, MAC and IP address; usage and search terms, apps used and websites visited; location; voice commands; and data from social networks and other sources."
@@ -27917,6 +28083,7 @@
        "source": "https://www.samsung.com/ca/info/privacy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/ca/info/privacy/",
       "statement": "Account and payment details; service calls; your devices' model and software; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (GPS only with consent); voice recordings; words typed with predictive text; and data from social networks and other sources."
@@ -28053,6 +28220,7 @@
        "source": "https://www.samsung.com/de/info/privacy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/de/info/privacy/",
       "statement": "Account and payment details; customer service calls and chats; model, maker and software of your devices and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise only with consent); voice commands if enabled; data from other sources."
@@ -28180,6 +28348,7 @@
        "source": "https://www.samsung.com/us/account/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.samsung.com/us/account/privacy-policy/",
       "statement": "Account and payment details; social security number for credit; support calls and chats; details of your and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise only with consent); voice commands if enabled; data from other sources."
@@ -28263,6 +28432,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.samsung.com/uk/info/privacy/",
     "statement": "Account and payment details; customer service calls and chats; model, maker and software of your devices and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise only with consent); voice commands if enabled; data from other sources."
@@ -28428,6 +28598,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.lg.com/uk/privacy/",
     "statement": "Account details; home name and address; appliance settings, history, faults and power use; network details and IP address; location; voice recordings and voiceprints; photos and video from appliance cameras; air conditioner presence sensing; vacuum maps; data brokers' data."
@@ -28572,6 +28743,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.smhi.se/om-smhi/hantering-av-personuppgifter",
     "statement": "Data about website visitors, newsletter readers, app testers, event guests, partners and people who write to it or post on its social media. The app may use your location, if you allow it, and phone details for push notices. It gives no full list."
@@ -28862,6 +29034,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.solaredge.com/en/privacy-policy",
     "statement": "Contact, account and system ID; address; energy production, use, bills and battery use; roof, house size, wiring, permits and photos; meter data; payments; what the gateway reports; IP address, device identifiers and general location; what you type to its AI tools."
@@ -28997,6 +29170,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://solcast.com/privacy-policy",
     "statement": "Name, email, phone, password and payment details; IP address, browser and device details and identifiers; precise or approximate device location; and logs of how you use the service."
@@ -29134,6 +29308,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html",
     "statement": "Username, organisation, phone, email; your solar system's name, location, power, yield and faults; device serial numbers, status and settings; what you do in the app, device model, Android ID, IP address, app list; and GPS location, photos and voice if you allow them."
@@ -29285,6 +29460,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.speedtest.net/about/privacy",
     "statement": "Precise location, to complete a test; IP address, city and postcode; device type and ID, Wi-Fi name and phone identifiers (IMSI, IMEI); test results; account details; age, gender and job title; advertising IDs; how you use services and adverts; what it infers about you."
@@ -29499,6 +29675,7 @@
        "source": "https://www.spotify.com/au/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/au/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -29652,6 +29829,7 @@
        "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -29805,6 +29983,7 @@
        "source": "https://www.spotify.com/ie/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/ie/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -29958,6 +30137,7 @@
        "source": "https://www.spotify.com/us/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/us/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -30053,6 +30233,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
     "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -30285,6 +30466,7 @@
        "source": "https://www.spotify.com/au/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/au/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -30438,6 +30620,7 @@
        "source": "https://www.spotify.com/ca-en/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/ca-en/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -30591,6 +30774,7 @@
        "source": "https://www.spotify.com/ie/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/ie/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -30744,6 +30928,7 @@
        "source": "https://www.spotify.com/us/legal/privacy-policy/"
       }
      ],
+     "settled": "2026-12-30",
      "stated_data": {
       "source": "https://www.spotify.com/us/legal/privacy-policy/",
       "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -30836,6 +31021,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB",
     "statement": "Name, contact details, date of birth, gender; payment details; searches, streaming history, playlists, AI prompts; inferred interests; device details, connected devices, IP address, rough location; voice, messages and precise location if you use them; age check photos; data from partners."
@@ -31000,6 +31186,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://store.steampowered.com/privacy_agreement/",
     "statement": "Email, country, user name, password, Steam ID; payment and card details with name and address; chats, posts and support messages; browser, device and IP address details, crash data; games, playtime, progress and preferences; and data used to detect fraud and cheating."
@@ -31164,6 +31351,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB",
     "statement": "What you give it; data from your browser, device and the app; what it infers from your activity; location, if you share it; data from partners and public sources; and vehicle data such as location, speed, distances, engine times and diagnostics."
@@ -31312,6 +31500,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.surepetcare.com/en-gb/privacy",
     "statement": "Name, addresses, email, phone, country, user ID and password; purchases and payment details; your pet's microchip number, name, birth date, breed, food, weight and medical conditions; messages; IP address, device identifiers, GPS location and how you use the website."
@@ -31451,6 +31640,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.switch-bot.com/pages/switchbot-privacy-policy",
     "statement": "Name, email, password, address, purchases; device names, IDs, MAC and IP address, Wi-Fi name; when devices are used, readings, motion, battery and scenes; camera video if you turn on cloud storage; robot maps of your home. Fingerprints and faces for locks stay on the device."
@@ -31602,6 +31792,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://tado.com/all-en/privacy-policy",
     "statement": "Contact, account, order, payment and installation details; room temperatures, settings, heating schedules and boiler data; phone and device details, IP address; app and website use; support messages and recorded calls; surveys; and your exact location if you share it."
@@ -31742,6 +31933,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://tailscale.com/privacy-policy",
     "statement": "Name, email, address, organisation; node and tailnet settings; device name, operating system, IP address, public key, connection logs; website use. Aperture: AI prompts and answers. PAM: access logs and, if turned on, session recordings. It can't read VPN traffic."
@@ -31892,6 +32084,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.tankerkoenig.de/datenschutz",
     "statement": "IP address, date and time, what was requested, referring page, browser and operating system; your search, such as place, radius and fuel type; your location if you allow it; station error reports; and your contact details and message if you get in touch."
@@ -32036,6 +32229,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/",
     "statement": "Name, country, gender, date of birth, email; address, phone and payment details; posts and messages; precise or approximate location; what you view and do; device type and ID, IP address; camera images at its sites; call recordings; and data from other companies."
@@ -32186,6 +32380,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://telegram.org/privacy",
     "statement": "Phone number, profile name and picture; messages, photos, videos and files in cloud chats; contacts if you sync them; location you share; email for login codes; IP address, devices and username history. Bots get the public profile, messages and language of people who use them."
@@ -32639,6 +32834,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.tessie.com/privacy",
     "statement": "Email address, vehicle identification number (VIN), and your location with your consent. Its data processing agreement also lists vehicle data and location, such as drives, charging and states, and access logs. Support staff may see account and vehicle details when you ask for help."
@@ -32802,6 +32998,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.tibber.com/en/terms/privacy-policy",
     "statement": "Identification and contact information, sensor data (including electricity use through the API), household information and technical data from Tibber's own devices; survey answers and demographic information; and log files for troubleshooting."
@@ -32937,6 +33134,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy",
     "statement": "Name, email, phone, birth date, addresses, photo; circle members; purchases; messages, photos and videos; device identifiers and IP address; with consent, precise location, plus speed, movement and driving events; optional health, race and ethnicity details; what it infers about you."
@@ -33085,6 +33283,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.todoist.com/privacy",
     "statement": "Name, photo, job title, email, payment details; tasks, projects, comments, files and messages; what you give its AI features and their answers; GPS location for location reminders; contacts if you allow it; IP address, device ID, searches and use of the service."
@@ -33362,6 +33561,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://assets.tractive.com/static/legal/en/privacy-policy.pdf",
     "statement": "Name, email, password, birth date, photos, pet chip ID; payment details; phone location; IP address, device, usage and crash data; support messages; Facebook friend IDs if you agree. It covers GPS and activity tracking of your pet, but doesn't list what that data is."
@@ -33525,6 +33725,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://protect.console.tuya.com/auth/policies/privacy",
     "statement": "Name, email, address, phone, login and payment details; support sessions; device ID, IP address, wireless connection details and system version; smart-device data; usage and log data; pictures and videos if you buy cloud storage; data from partners and other users."
@@ -33697,6 +33898,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html",
     "statement": "Volkswagen ID account details; vehicle number (VIN); app, device and error logs; charging sessions and wallbox data; battery level, routes and vehicle location for route planning; service bookings, registration and mileage; support requests; your device's location and camera if you allow it."
@@ -33854,6 +34056,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.verisure.co.uk/privacy-notice",
     "statement": "Contact, login, order and payment details; alarm times, how it was set and by whom; pictures, video and audio when an alarm is triggered or checked; recorded calls; location of protected places and, if you agree, your phone; emergency contacts; health needs you share; IP address and device details."
@@ -34005,6 +34208,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://levoit.com/policies/privacy-policy",
     "statement": "Email, birth date, gender, orders, preferences; device model and ID, MAC and IP address, Wi-Fi name; history of device use; precise location; support calls and messages; and wellness data, such as weight, heart rate and blood pressure, if you sync or enter it."
@@ -34163,6 +34367,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://climate-solutions.com/vicare/privacy-policy/GB/en.html",
     "statement": "Name, address, email, phone; heating setup and operating data, fault log, temperature profiles, room controls; phone ID, IP address and operating system; app use and crash data; whether and how you use a voice assistant; and, with geofencing on, when you come and go, but not where you are."
@@ -34344,6 +34549,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/",
     "statement": "Contact, account, contract and payment details; VIN and other vehicle identifiers; faults, mileage, charging and vehicle status; how the car is used; location, speed and direction; safety events, outside and in-cabin camera data; biometric data; home charger data; calls and chats."
@@ -34476,6 +34682,7 @@
    "scope": [
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://wallbox.com/en_uk/privacy-policy",
     "statement": "Name, address, username, password, email, phone; how you use the charging service, including preferences, settings and amount charged; device identification; data from your face if you use face recognition; feedback; and education and work history if you apply for a job."
@@ -34611,6 +34818,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://aqicn.org/privacy/",
     "statement": "Every API request: IP address, time, address requested, browser type, languages and cookies. API token: name, email, IP address, token and use. On its websites: rough location from your IP address, precise location if you allow it, ad identifiers. Also messages, orders and donations."
@@ -34902,6 +35110,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://support.google.com/waze/answer/12075406",
     "statement": "Name, email, phone; home, work and favourite places; searches; detailed location and route history, sometimes when the app is closed; reports, messages and voice; calendar if you connect it; ads you view; device type, IP address, unique identifiers and linked apps."
@@ -35090,6 +35299,7 @@
    "scope": [
     "EU"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf",
     "statement": "Name, email, phone, address, date of birth, height, weight, country, payment details; health and activity measurements, which can include sex life; location if you allow it; IP and MAC addresses, phone details, app use; support requests and research answers."
@@ -35398,6 +35608,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.wyze.com/policies/privacy-policy",
     "statement": "Name, email, address, phone; camera video, images and sound; device logs and sensor events; device, network and app use; purchases; approximate location, and precise if you consent; faces if you turn on Friendly Faces; body, heart rate and fitness data from its scale, watch and band."
@@ -35557,6 +35768,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.microsoft.com/en-gb/privacy/privacystatement",
     "statement": "Gamertag, account and device identifiers; sign-ins, purchases, games and apps used, play time and achievements; console, network and error data; chats, friends, and pictures and video you share. Also account data such as name, age and country. Some regions check age or identity."
@@ -35716,6 +35928,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacy.mi.com/all/en_GB/",
     "statement": "Depends on the product. Can include name, account ID, birth date, email, phone, address, payment details; device IDs, IP address, connected devices and their settings; app use and logs; precise or approximate location; photos, videos and other files synced to its cloud."
@@ -35857,6 +36070,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacy.mi.com/all/en_GB/",
     "statement": "Depends on the product. Can include name, account ID, birth date, email, phone, address, payment details; device IDs, IP address, connected devices and their settings; app use and logs; precise or approximate location; photos, videos and other files synced to its cloud."
@@ -35999,6 +36213,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://privacy.mi.com/all/en_GB/",
     "statement": "Depends on the product. Can include name, account ID, birth date, email, phone, address, payment details; device IDs, IP address, connected devices and their settings; app use and logs; precise or approximate location; photos, videos and other files synced to its cloud."
@@ -36149,6 +36364,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://protect.console.tuya.com/auth/policies/privacy",
     "statement": "Name, email, address, phone, login and payment details; support sessions; device ID, IP address, wireless connection details and system version; smart-device data; usage and log data; pictures and videos if you buy cloud storage; data from partners and other users."
@@ -36301,6 +36517,7 @@
     "EU",
     "GB"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english",
     "statement": "Name, email, phone, password; who locks, unlocks or arms, and when; guests' names, contact details and PIN codes; device, product and user IDs, IP address; app use; camera recordings viewed in the app and thumbnails. Fingerprints and Auto-Unlock location stay on your devices."
@@ -36455,6 +36672,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://yandex.com/legal/confidential/en/",
     "statement": "Name, phone, address, age; IP address, cookies, device, software and Wi-Fi data; searches, purchases, contacts, files and other activity; location; payment cards; and data from partners. Voice recordings and smart home devices aren't mentioned."
@@ -36597,6 +36815,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://doc.yosmart.com/blog/privacy/privacy/",
     "statement": "What you give it when you register, buy, contact it or send feedback; usage information, including device and room names; IP address and browser type; and data from other companies' services you connect and from partners. It doesn't mention sensor readings."
@@ -36747,6 +36966,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.zaptec.com/policies/privacy-policy",
     "statement": "Name, email, phone, address, language, RFID tags and serial numbers; charger settings, charging times, energy delivered, status and fault codes; site details; payment data and, for rewards, bank account; IP address; support logs, meter readings and call recordings; survey answers."
@@ -36897,6 +37117,7 @@
    "scope": [
     "EU"
    ],
+   "settled": "2026-12-30",
    "stated_data": {
     "source": "https://www.zonneplan.nl/privacy",
     "statement": "Name, address, sex, birth date, contact and bank details; credit score; gas and electricity use from the smart meter; output and fault codes from the Zonneplan ONE inverter; IP address, browser and network; preferences; recorded calls and chats; roof details; citizen number (BSN) for VAT refunds."

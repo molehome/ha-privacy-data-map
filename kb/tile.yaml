@@ -4,6 +4,7 @@ name: Tile
 vendor: Life360 (Tile)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -26,12 +27,12 @@ stated_data:
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 recipients:
   statement: Your circle and people you share a Tile with; suppliers; advertising partners; business partners that use location
-    and movement data for their own purposes; services you connect, such as Uber; insurers, councils and retailers, for
-    combined data; a buyer; police, regulators and courts.
+    and movement data for their own purposes; services you connect, such as Uber; insurers, councils and retailers, for combined
+    data; a buyer; police, regulators and courts.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 regions:
-  statement: May be sent, handled and stored anywhere in the world, including the United States, the United Kingdom and
-    the European Union.
+  statement: May be sent, handled and stored anywhere in the world, including the United States, the United Kingdom and the
+    European Union.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 transfers:
   statement: 'For the EEA, UK and Switzerland: the EU-US Data Privacy Framework with its UK and Swiss versions, or agreements
@@ -44,20 +45,20 @@ retention:
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 answers:
   purposes:
-    statement: Provide and improve its products, show location, manage accounts and payments, personalise, research and
-      develop products, give support, prevent fraud, enforce its terms, advertise and market.
+    statement: Provide and improve its products, show location, manage accounts and payments, personalise, research and develop
+      products, give support, prevent fraud, enforce its terms, advertise and market.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   sold:
     answer: 'yes'
-    statement: Precise location and movement data is licensed to partners that make money from it, and its Texas notice
-      says it may sell sensitive data. You can opt out in the app. It says it doesn't sell the data of members it knows
-      are under 18.
+    statement: Precise location and movement data is licensed to partners that make money from it, and its Texas notice says
+      it may sell sensitive data. You can opt out in the app. It says it doesn't sell the data of members it knows are under
+      18.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   advertising:
     answer: 'yes'
-    statement: Used for targeted adverts in its apps and elsewhere. Partners get device and advertising identifiers and
-      a scrambled (hashed) email. Opt out under Your Privacy Choices in the app or website footer; marketing messages have
-      their own opt-out.
+    statement: Used for targeted adverts in its apps and elsewhere. Partners get device and advertising identifiers and a
+      scrambled (hashed) email. Opt out under Your Privacy Choices in the app or website footer; marketing messages have their
+      own opt-out.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   ai_training:
     answer: not_stated
@@ -82,13 +83,13 @@ answers:
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   access:
     answer: 'yes'
-    statement: Ask to see your data in the app's privacy settings or by email. A portable copy is offered in Europe and
-      in 19 named US states.
+    statement: Ask to see your data in the app's privacy settings or by email. A portable copy is offered in Europe and in
+      19 named US states.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   correction:
     answer: some
-    statement: Anyone can change their account details in the app. A wider right applies in Europe, places with similar
-      privacy laws and 19 named US states.
+    statement: Anyone can change their account details in the app. A wider right applies in Europe, places with similar privacy
+      laws and 19 named US states.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   deletion:
     answer: 'yes'
@@ -97,22 +98,22 @@ answers:
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   object_or_limit:
     answer: some
-    statement: 'Europe and places with similar privacy laws: both may apply. Everyone can opt out of targeted adverts and of sharing with business
-      partners.'
+    statement: 'Europe and places with similar privacy laws: both may apply. Everyone can opt out of targeted adverts and
+      of sharing with business partners.'
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   withdraw_consent:
     answer: some
-    statement: In Europe and places with similar privacy laws, where consent is the legal basis. Anyone can withdraw consent to marketing.
+    statement: In Europe and places with similar privacy laws, where consent is the legal basis. Anyone can withdraw consent
+      to marketing.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   complain:
     answer: some
-    statement: 'Europe and places with similar privacy laws: your data protection authority. EEA, UK and
-      Switzerland: also JAMS, under the Data Privacy Framework. Named
-      US states: the attorney general, after an appeal to Life360.'
+    statement: 'Europe and places with similar privacy laws: your data protection authority. EEA, UK and Switzerland: also
+      JAMS, under the Data Privacy Framework. Named US states: the attorney general, after an appeal to Life360.'
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
   requests:
-    statement: Use the Additional Data Rights page in the app's privacy settings, email privacy@life360.com or write to
-      San Francisco. It has representatives in Dublin and Belfast.
+    statement: Use the Additional Data Rights page in the app's privacy settings, email privacy@life360.com or write to San
+      Francisco. It has representatives in Dublin and Belfast.
     source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 user_controls:
 - statement: Turn off sharing with advertisers and business partners under Your Privacy Choices.

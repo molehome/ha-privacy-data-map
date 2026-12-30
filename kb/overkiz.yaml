@@ -4,6 +4,7 @@ name: Overkiz (Somfy TaHoma)
 vendor: Somfy
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,13 +22,13 @@ controllers:
   role: controller
   source: https://somfy.co.uk/privacy-policy
 stated_data:
-  statement: Name, contact details, date of birth, bank and card details, preferences, messages and calls; IP address,
-    cloud ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma
-    is not named specifically.
+  statement: Name, contact details, date of birth, bank and card details, preferences, messages and calls; IP address, cloud
+    ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is
+    not named specifically.
   source: https://somfy.co.uk/privacy-policy
 recipients:
-  statement: Somfy employees and possibly other Somfy Group entities; service providers for software, hosting,
-    legal and tax advice, transport, and cards or banking; parties to a sale or merger of the business. Hosts not named.
+  statement: Somfy employees and possibly other Somfy Group entities; service providers for software, hosting, legal and tax
+    advice, transport, and cards or banking; parties to a sale or merger of the business. Hosts not named.
   source: https://somfy.co.uk/privacy-policy
 regions:
   statement: Mainly servers in the EU/EEA or Switzerland.
@@ -83,8 +84,8 @@ answers:
     statement: Not stated in the policy.
     source: https://somfy.co.uk/privacy-policy
   access:
-    answer: 'yes'
-    statement: Get the data you gave it in a common electronic format, or have it sent to another company.
+    answer: some
+    statement: Only the data you gave it, in a common electronic format. You can also have it sent to another company.
     source: https://somfy.co.uk/privacy-policy
   correction:
     answer: 'yes'
@@ -95,9 +96,9 @@ answers:
     statement: On request, unless a law or its retention rules mean it has to keep the data.
     source: https://somfy.co.uk/privacy-policy
   object_or_limit:
-    answer: some
-    statement: Object only to direct marketing. Limit use in certain circumstances, for example while wrong data is being
-      corrected.
+    answer: 'yes'
+    statement: Both, but you can object only to direct marketing. Limit use in certain circumstances, for example while
+      wrong data is being corrected.
     source: https://somfy.co.uk/privacy-policy
   withdraw_consent:
     answer: 'yes'
@@ -108,8 +109,8 @@ answers:
     statement: To the data protection authority in your country, or the one where the responsible Somfy company is.
     source: https://somfy.co.uk/privacy-policy
   requests:
-    statement: Email the data protection officer at dpo@somfy.com, or use the links in the policy. Don't send copies of
-      a passport or identity card.
+    statement: Email the data protection officer at dpo@somfy.com, or use the links in the policy. Don't send copies of a
+      passport or identity card.
     source: https://somfy.co.uk/privacy-policy
 connection_override:
   cloud_when_entry_data:

@@ -4,6 +4,7 @@ name: Airthings
 vendor: Airthings
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,9 +20,9 @@ controllers:
   role: controller
   source: https://www.airthings.com/legal/privacy-notice
 stated_data:
-  statement: Name, email, username, password, phone number; sensor readings; device ID, name, type and location, such as
-    postcode or address; phone type, phone ID and IP address; support messages; and how you use the app and website. Sensor
-    data used to improve the service is anonymised.
+  statement: Name, email, username, password, phone number; sensor readings; device ID, name, type and location, such as postcode
+    or address; phone type, phone ID and IP address; support messages; and how you use the app and website. Sensor data used
+    to improve the service is anonymised.
   source: https://www.airthings.com/legal/privacy-notice
 recipients:
   statement: Data processors working for Airthings; the reseller, if you bought the device from one, which may see its sensor
@@ -50,8 +51,8 @@ retention:
   source: https://www.airthings.com/legal/privacy-notice
 answers:
   purposes:
-    statement: Run your account, provide air quality readings and advice, improve the service, support the Radon Map and
-      research with anonymised data, answer you, send marketing, and personalise content and adverts.
+    statement: Run your account, provide air quality readings and advice, improve the service, support the Radon Map and research
+      with anonymised data, answer you, send marketing, and personalise content and adverts.
     source: https://www.airthings.com/legal/privacy-notice
   sold:
     answer: not_stated
@@ -93,13 +94,13 @@ answers:
     source: https://www.airthings.com/legal/privacy-notice
   deletion:
     answer: 'yes'
-    statement: Ask for your data to be deleted or blocked, for example after you withdraw consent or object. Conditions
-      can apply.
+    statement: Ask for your data to be deleted or blocked, for example after you withdraw consent or object. Conditions can
+      apply.
     source: https://www.airthings.com/legal/privacy-notice
   object_or_limit:
     answer: 'yes'
-    statement: Both. You can also object to your data going to others or being used for a materially different purpose.
-      Conditions can apply.
+    statement: Both. You can also object to your data going to others or being used for a materially different purpose. Conditions
+      can apply.
     source: https://www.airthings.com/legal/privacy-notice
   withdraw_consent:
     answer: 'yes'
@@ -107,8 +108,7 @@ answers:
     source: https://www.airthings.com/legal/privacy-notice
   complain:
     answer: 'yes'
-    statement: To the Norwegian Data Protection Authority (Datatilsynet), its lead authority, including for cross-border
-      complaints.
+    statement: To the Norwegian Data Protection Authority (Datatilsynet), its lead authority, including for cross-border complaints.
     source: https://www.airthings.com/legal/privacy-notice
   requests:
     statement: Log in to your account, or email support@airthings.com. Californians can also call 800-674-9012. It answers

@@ -4,6 +4,7 @@ name: myUplink
 vendor: myUpTech (NIBE Group)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -75,8 +76,8 @@ answers:
     source: https://myuplink.com/legal/privacy-policy
   access:
     answer: 'yes'
-    statement: Ask for information about the data being used. In some cases you can have it in a machine-readable format
-      or sent elsewhere.
+    statement: Ask for information about the data being used. In some cases you can have it in a machine-readable format or
+      sent elsewhere.
     source: https://myuplink.com/legal/privacy-policy
   correction:
     answer: 'yes'

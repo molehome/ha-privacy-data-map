@@ -4,6 +4,7 @@ name: NWS Alerts (custom)
 vendor: US National Weather Service (NOAA)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -24,9 +25,9 @@ stated_data:
     whether it worked and pages visited. Name, address, phone and email only if you give them.'
   source: https://www.weather.gov/privacy
 recipients:
-  statement: It may share website data with other US federal agencies, and with law enforcement and homeland security
-    officials, for example after a security breach. Messages you send become agency records that people can ask for under
-    freedom of information law.
+  statement: It may share website data with other US federal agencies, and with law enforcement and homeland security officials,
+    for example after a security breach. Messages you send become agency records that people can ask for under freedom of
+    information law.
   source: https://www.weather.gov/privacy
 regions:
   statement: Not stated in the policy.
@@ -36,20 +37,20 @@ transfers:
   source: https://www.weather.gov/privacy
 retention:
 - data: Server logs, including IP addresses
-  period: May be kept indefinitely for security. The policy also says raw logs are regularly destroyed under National
-    Archives General Schedule 20
+  period: May be kept indefinitely for security. The policy also says raw logs are regularly destroyed under National Archives
+    General Schedule 20
   source: https://www.weather.gov/privacy
 - data: Information you send
   period: Destroyed once its purpose is met, unless law or policy requires longer
   source: https://www.weather.gov/privacy
 - data: Cookie data
-  period: Only as long as the law or a programme needs, under National Archives General Records Schedule 20 or another
-    approved schedule
+  period: Only as long as the law or a programme needs, under National Archives General Records Schedule 20 or another approved
+    schedule
   source: https://www.weather.gov/privacy
 answers:
   purposes:
-    statement: Count visitors, make its websites more useful, keep its servers secure, answer you and provide services
-      you ask for.
+    statement: Count visitors, make its websites more useful, keep its servers secure, answer you and provide services you
+      ask for.
     source: https://www.weather.gov/privacy
   sold:
     answer: not_stated

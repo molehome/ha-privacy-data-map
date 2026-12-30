@@ -4,6 +4,7 @@ name: Husqvarna Automower
 vendor: Husqvarna
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -59,9 +60,9 @@ answers:
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   advertising:
     answer: 'yes'
-    statement: It may contact you about products and offers. The Automower app needs consent for customised adverts and
-      newsletters, and for giving your name, email and country to advertising partners in pseudonymised form. Unsubscribe
-      by email link, or object.
+    statement: It may contact you about products and offers. The Automower app needs consent for customised adverts and newsletters,
+      and for giving your name, email and country to advertising partners in pseudonymised form. Unsubscribe by email link,
+      or object.
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   ai_training:
     answer: not_stated
@@ -95,8 +96,8 @@ answers:
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   deletion:
     answer: 'yes'
-    statement: Ask to have your data for one service deleted, and delete your Husqvarna Group-ID yourself on its account
-      page. A wider right to have data erased depends on the law that applies to you.
+    statement: Ask to have your data for one service deleted, and delete your Husqvarna Group-ID yourself on its account page.
+      A wider right to have data erased depends on the law that applies to you.
     source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
   object_or_limit:
     answer: some

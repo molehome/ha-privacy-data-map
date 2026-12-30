@@ -48,12 +48,16 @@ Each entry covers what users in each region actually agree to:
 
 Anyone can review an entry at [privacydatamap.org](https://privacydatamap.org), or with a
 [pull request](../reviews/README.md) (worth double).
-Medals are earned from reviews of the entry's current wording: Bronze 1 point, Silver 2-4, Gold 5+ (from at least three networks, or with a GitHub review); Disputed if
-anyone finds a statement the source doesn't support. Editing what an entry says or its sources resets its medal (a new `last_checked`, `checked_by`, `reviewed_by` or `status` doesn't), so fix disputed
+**Bronze** means AI read the policy twice, the second time without seeing the first answers, and the differences were settled from the page. The standard is [docs/AI-REVIEW.md](../docs/AI-REVIEW.md), and `python scripts/readings.py record` puts the date in
+`settled`, in the main block and in each regional block that was read twice. It isn't part of the entry's version. Leave it out if the policy couldn't be read.
+**If you change what an entry says without a second reading, run `readings.py drop`.** Wording the maintainer accepted from a reviewer can keep it. Our own entry never has one.
+
+Silver and Gold are earned from people's reviews of the entry's current wording: Silver 1-4 points, Gold 5+ (from at least three networks, or with a GitHub review); Disputed if
+anyone finds a statement the source doesn't support. Editing what an entry says or its sources resets its medal (a new `last_checked`, `settled`, `checked_by`, `reviewed_by` or `status` doesn't), so fix disputed
 statements promptly. A review that led to a correction the maintainer accepted counts for the new wording: see
 [docs/DISPUTES.md](../docs/DISPUTES.md).
 
-`kb/medals.json` is a snapshot of each entry's medal level, refreshed every two weeks, and only when an entry's medal changes, and bundled with the entries.
+`kb/medals.json` is a snapshot of each entry's medal from people (Silver, Gold or Disputed), refreshed every two weeks, and only when an entry's medal changes, and bundled with the entries.
 To refresh it by hand: `python scripts/update_medals.py && python scripts/build_kb.py`. It stops if the site sends anything but known medal levels.
 
 ## Optional fields

@@ -85,7 +85,9 @@ def e(value: object) -> str:
 
 # Our own notes about an entry, not something a reviewer checks. A recheck that finds
 # nothing new changes only these, and must not cost an entry its medal.
-BOOKKEEPING = frozenset({"last_checked", "checked_by", "reviewed_by", "status"})
+BOOKKEEPING = frozenset(
+    {"last_checked", "checked_by", "reviewed_by", "status", "settled"}
+)
 
 
 def entry_hash(entry: dict) -> str:
@@ -244,7 +246,14 @@ def views(entry: dict) -> list[dict]:
     """
     domain = entry["domain"]
     scope = entry.get("scope") or ["global"]
-    out = [{"key": domain, "regions": scope, "data": entry}]
+    out = [
+        {
+            "key": domain,
+            "regions": scope,
+            "data": entry,
+            "settled": entry.get("settled"),
+        }
+    ]
     for region, block in (entry.get("by_region") or {}).items():
         # Inherit from the main block only when it is a worldwide policy: never show one
         # region's statements as another's.
@@ -255,7 +264,12 @@ def views(entry: dict) -> list[dict]:
         )
         merged = {**base, **{k: block[k] for k in REGIONAL_FIELDS if k in block}}
         out.append(
-            {"key": f"{domain}@{region.lower()}", "regions": [region], "data": merged}
+            {
+                "key": f"{domain}@{region.lower()}",
+                "regions": [region],
+                "data": merged,
+                "settled": block.get("settled"),
+            }
         )
     for i, v in enumerate(out):
         v["label"] = ", ".join(REGION_NAMES.get(r, r) for r in v["regions"])
@@ -440,13 +454,13 @@ MARK = """<svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="
 
 
 def medal_html(*keys: str) -> str:
-    """Placeholder the page script fills from /api/medals; renders 'Needs review' without script.
+    """Placeholder the page script fills from /api/medals.
 
     With several keys, one for each region's policy, it shows the best of them.
     """
     return (
         f'<span class="medal medal-none" data-medal="{e(" ".join(keys))}" '
-        f'title="No person has checked this entry yet.">Needs review</span>'
+        f'title="Medals couldn\'t be loaded.">Medal</span>'
     )
 
 
@@ -455,12 +469,26 @@ def long_date(day: str) -> str:
     return f"{d.day} {d:%B %Y}"
 
 
+# How the two AI readings behind a Bronze medal compared: docs/AI-REVIEW.md.
+_RECORDS = KB / "readings.json"
+READINGS = json.loads(_RECORDS.read_text()) if _RECORDS.exists() else {}
+
+
 def checked_html(x: dict, v: dict) -> str:
     """Who checked a policy. The page script changes it once a person has."""
     who, _, credit = str(x["checked_by"]).partition(", ")
     day = long_date(x["last_checked"])
     by_ai = "(ai" in who.lower()
-    says = f"AI checked {day}" if by_ai else f"Checked {day} by {who}"
+    if v["settled"]:
+        says = f"Read twice by AI, {long_date(v['settled'])}"
+        if record := READINGS.get(v["key"]):
+            all_same = record["agreed"] == record["of"]
+            says += (
+                f". The readings agreed on {record['agreed']} of {record['of']} yes-or-no answers"
+                + ("" if all_same else ", and we settled the rest from the policy")
+            )
+    else:
+        says = f"AI checked {day}" if by_ai else f"Checked {day} by {who}"
     return (
         f'<p class="checked"><span data-checked="{e(v["key"])}" data-says="{e(says)}" data-day="{e(day)}">'
         f"{e(says)}. No person has reviewed it yet.</span>"
@@ -557,7 +585,7 @@ SHOTS = {
         "home through BavarianData, with a Mark as reviewed button. Summary tiles: 20 integrations, "
         "10 sending data to a cloud, 6 categories of personal data leaving, 3 active exposures. Below, one row "
         "per integration, such as BavarianData: cloud, location and home security state, BMW (UK) Limited, "
-        "Needs review, with a link to its policy. Alexa Devices shows a Bronze review medal."
+        "with its medal and a link to its policy."
     ),
     "automations": (
         "The What you send tab lists 11 things set up in the demo home. An automation called Who is at the door "
@@ -668,8 +696,8 @@ def home(entries: list[dict]) -> str:
       <h2>The knowledge base</h2>
       <p>For each integration, the knowledge base records what the company says happens to the data, with a link to
       the exact policy each statement comes from. When a policy says nothing, the entry says so.</p>
-      <p>Entries are drafted from published policies and checked by people like you.
-      Each one earns a medal as more people confirm it.</p>
+      <p>AI reads each policy twice, separately, and we settle the differences. That is Bronze. People like you then check
+      it, for Silver and Gold. A medal shows how much checking there was. It isn't a guarantee.</p>
       <p><a class="btn" href="/reviews/">How reviews work</a></p>
     </div>
     <div class="tally" data-tally>
@@ -678,7 +706,7 @@ def home(entries: list[dict]) -> str:
         <li><span class="medal medal-gold">Gold</span><span class="n" data-count="gold">0</span></li>
         <li><span class="medal medal-silver">Silver</span><span class="n" data-count="silver">0</span></li>
         <li><span class="medal medal-bronze">Bronze</span><span class="n" data-count="bronze">0</span></li>
-        <li><span class="medal medal-none">Needs review</span><span class="n" data-count="none">{total}</span></li>
+        <li><span class="medal medal-none">No medal yet</span><span class="n" data-count="none">0</span></li>
       </ul>
     </div>
   </div>
@@ -750,7 +778,7 @@ def top_html(ranked: list[tuple[dict, int]]) -> str:
   <ol class="street" data-street>{houses}</ol>
   <p class="fine top-key" data-top-key hidden>{HOUSE} Reviewed by a person, for at least one region.</p>
   <div class="next-up">
-    <h3>Most used, needs review</h3>
+    <h3>Most used, not yet checked by a person</h3>
     <ol data-next-up data-count="{NEXT_UP}">{todo}</ol>
   </div>
   <p class="fine">Most used means installs counted by <a href="https://analytics.home-assistant.io/">Home Assistant
@@ -1299,7 +1327,8 @@ as a pull request</a>, with the help of an AI tool. You still confirm every answ
 <p>We ask every privacy policy the same questions, so that you can compare companies and nothing is left out because a page
 doesn't mention it.</p>
 <ul class="questions">{questions_html()}</ul>
-<p>AI reads the policy first and answers each one. That is what "AI checked" and a date mean. Then people check the answers.</p>
+<p>AI reads the policy twice. The second reading doesn't see the first one's answers. Where the two differ, we go back to the policy and settle it.
+Then people check the answers.</p>
 <table class="medal-table">
   <thead><tr><th scope="col">Answer</th><th scope="col">What it means</th></tr></thead>
   <tbody>
@@ -1314,17 +1343,32 @@ doesn't mention it.</p>
 instead: look for the section by name.</p>
 <h2>Medals</h2>
 <table class="medal-table">
-  <thead><tr><th scope="col">Status</th><th scope="col">Points</th><th scope="col">What it means</th></tr></thead>
+  <thead><tr><th scope="col">Medal</th><th scope="col">Points from people</th><th scope="col">What it means</th></tr></thead>
   <tbody>
-    <tr><td><span class="medal medal-none">Needs review</span></td><td>0</td><td>Drafted from the company's own policy. No person has checked it yet.</td></tr>
-    <tr><td><span class="medal medal-bronze">Bronze</span></td><td>1</td><td>One person confirmed every statement.</td></tr>
-    <tr><td><span class="medal medal-silver">Silver</span></td><td>2 to 4</td><td>Confirmed more than once, or by a GitHub reviewer.</td></tr>
-    <tr><td><span class="medal medal-gold">Gold</span></td><td>5 or more</td><td>Well established. Needs reviews from at least three different networks, or one from GitHub.</td></tr>
+    <tr><td><span class="medal medal-bronze">Bronze</span></td><td>0</td><td>Checked by AI. Two separate readings of the company's own policy, with the differences settled. No person has reviewed it yet.</td></tr>
+    <tr><td><span class="medal medal-silver">Silver</span></td><td>1 to 4</td><td>At least one person also confirmed every statement.</td></tr>
+    <tr><td><span class="medal medal-gold">Gold</span></td><td>5 or more</td><td>Several people confirmed it. Needs reviews from at least three different networks, or one from GitHub.</td></tr>
+    <tr><td><span class="medal medal-none">No medal yet</span></td><td>0</td><td>We couldn't read the policy, or haven't read it twice. Our own policy starts here too: we don't give ourselves a medal.</td></tr>
     <tr><td><span class="medal medal-disputed">Disputed</span></td><td>-</td><td>Someone found a statement the source doesn't support. The medal returns once it is fixed.</td></tr>
   </tbody>
 </table>
-<p>A review confirmed by email is worth 1 point. A review from a GitHub account is worth 2. Drafts written by AI, and
-reviews by an entry's own author, are worth nothing.</p>
+<p><strong>A medal isn't a guarantee.</strong> It says how much checking there was, not that an entry is right, up to date or complete, or that a
+company does what its policy says. AI and people both make mistakes. It isn't a rating of the company either, and it isn't legal advice.
+If something matters to you, read the policy: every statement links to it.</p>
+<h2 id="bronze">What Bronze takes</h2>
+<ol>
+  <li><strong>The company's own policy, all of it,</strong> for one region. Each region's policy is read by itself.</li>
+  <li><strong>Two separate readings</strong> of the same {len(QUESTIONS)} questions. The second reader doesn't see the first one's answers. If it does, even by accident, we start again.</li>
+  <li><strong>The place in the policy</strong> for every answer that says something.</li>
+  <li><strong>Every difference settled from the policy itself.</strong> Neither reader is right by default.</li>
+  <li><strong>At least 7 of the 13 yes-or-no questions answered.</strong> A page we couldn't read, or that isn't really a privacy policy, doesn't get there.</li>
+  <li><strong>A public record</strong> of when it was done, and how often the two readings agreed. Each entry shows it. If the entry changes, it needs two new readings.</li>
+</ol>
+<p>We may use the same AI for both readings, in separate sessions. Two readings by one AI can share a mistake, which is why people's reviews come on top.
+<a href="{REPO}/blob/main/docs/AI-REVIEW.md">The full standard</a> and <a href="{REPO}/blob/main/kb/readings.json">the record</a> are public.</p>
+<h2>Points and people</h2>
+<p>A review confirmed by email is worth 1 point. A review from a GitHub account is worth 2. AI never earns points, and neither do
+reviews by an entry's own author.</p>
 <h2 id="when-medals-change">When medals change</h2>
 <p><strong>On this site</strong>, within about a minute of a review counting.</p>
 <p><strong>In Home Assistant</strong>, the panel's medals are copied into the integration every two weeks, and only when
@@ -1353,7 +1397,7 @@ Home Assistant. <strong>It happens only if you choose it.</strong></p>
   <li>That includes us. <a href="/review/{OWN_DOMAIN}/">Our own policy</a> is reviewed like any other, its maintainer's GitHub account is refused, and
   <a href="/kb/{OWN_DOMAIN}/#turned-down">if we turn down a dispute about it, we publish why</a>.</li>
   <li>A review only counts if every statement is answered.</li>
-  <li>When an entry changes, for example because the company updated its policy, its medal starts again. Reviews of old wording don't vouch for new wording.
+  <li>When an entry changes, for example because the company updated its policy, its reviews start again, and it needs two new readings for Bronze. Reviews of old wording don't vouch for new wording.
   There is one exception. When we added the fixed questions, we carried medals across once, so that nobody's work was lost. Those say
   "Reviewed before the new questions" until someone reviews the entry again. If you review it again yourself, your new review replaces your old one.</li>
   <li>Only one review of an entry counts from each household or office network. Others wait for a person to look at them.</li>
@@ -1545,6 +1589,7 @@ def main() -> None:
                     "hash": v["hash"],
                     "statements": [st["id"] for st in v["statements"]],
                     "author": x.get("checked_by", ""),
+                    "settled": bool(v["settled"]),
                 }
                 for x in entries
                 for v in x["_views"]

@@ -22,8 +22,8 @@ controllers:
   role: Not stated
   source: https://companion.home-assistant.io/docs/notifications/notification-details
 stated_data:
-  statement: Notification content, which isn't encrypted at Google; the registration needed to send to your phone; and a
-    count of notifications per device per day. Location and sensor readings go only to your own Home Assistant.
+  statement: Notification content, which isn't encrypted at Google; the registration needed to send to your phone; and a count
+    of notifications per device per day. Location and sensor readings go only to your own Home Assistant.
   source: https://companion.home-assistant.io/docs/notifications/notification-details
 recipients:
   statement: Google, through Firebase, for notifications. Apple turns coordinates into an address if you enable that sensor,

@@ -98,12 +98,13 @@ def hashes(**changes) -> list[str]:
 
 def test_a_recheck_that_finds_nothing_keeps_reviews() -> None:
     """Rechecking 152 entries on 24 December 2026 cost four of them their medals."""
-    assert ENTRY.keys() >= build.BOOKKEEPING
+    assert ENTRY.keys() >= build.BOOKKEEPING - {"settled"}
     assert hashes() == hashes(
         last_checked="2027-12-20",
         checked_by="Someone else",
         reviewed_by="A person",
         status="reviewed",
+        settled="2027-12-20",
     )
 
 

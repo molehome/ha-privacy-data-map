@@ -4,6 +4,7 @@ name: Navimow
 vendor: Segway Navimow
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,9 +30,9 @@ stated_data:
     suppliers. Mower location is reached only for diagnosis.
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 recipients:
-  statement: Affiliates; suppliers for hosting, support and analysis; in the app, NetEase, Salesforce, Shopify, Volcano,
-    Zendesk, Google (Maps, Firebase) and Bugsnag; advisers; authorities; and a buyer of the business. The US section adds
-    advertising partners, dealers and repair providers.
+  statement: Affiliates; suppliers for hosting, support and analysis; in the app, NetEase, Salesforce, Shopify, Volcano, Zendesk,
+    Google (Maps, Firebase) and Bugsnag; advisers; authorities; and a buyer of the business. The US section adds advertising
+    partners, dealers and repair providers.
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 regions:
   statement: Servers in China, the United States, Singapore and Germany. Data from the EEA, Switzerland and the UK is stored
@@ -43,8 +44,8 @@ transfers:
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 retention:
 - data: Personal information
-  period: As long as needed for the notice's purposes and to comply with the law. It varies by type and purpose, and no
-    fixed periods are given
+  period: As long as needed for the notice's purposes and to comply with the law. It varies by type and purpose, and no fixed
+    periods are given
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 answers:
   purposes:
@@ -54,8 +55,8 @@ answers:
   sold:
     answer: some
     statement: 'The section for residents of 16 US states says it sells personal data: purchases, online activity and inferences
-      about you, to advertising partners, dealers and others. Identifiers, location and sensitive data aren''t sold. The
-      rest of the notice doesn''t mention selling.'
+      about you, to advertising partners, dealers and others. Identifiers, location and sensitive data aren''t sold. The rest
+      of the notice doesn''t mention selling.'
     source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
   advertising:
     answer: 'yes'
@@ -99,8 +100,8 @@ answers:
     source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
   object_or_limit:
     answer: some
-    statement: Both in the EEA, Switzerland and the UK. In the US states it lists, only opting out of sale and sharing.
-      Anyone can opt out of direct marketing.
+    statement: Both in the EEA, Switzerland and the UK. In the US states it lists, only opting out of sale and sharing. Anyone
+      can opt out of direct marketing.
     source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
   withdraw_consent:
     answer: some

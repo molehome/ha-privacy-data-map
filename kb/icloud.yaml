@@ -4,6 +4,7 @@ name: Apple iCloud
 vendor: Apple
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -34,8 +35,8 @@ recipients:
     a merger or sale.
   source: https://www.apple.com/legal/privacy/en-ww/
 regions:
-  statement: Data collected worldwide is generally stored by Apple Inc. in the United States. Apple companies around the
-    world may also access it.
+  statement: Data collected worldwide is generally stored by Apple Inc. in the United States. Apple companies around the world
+    may also access it.
   source: https://www.apple.com/legal/privacy/en-ww/
 transfers:
   statement: Data from the EEA, UK and Switzerland is covered by Standard Contractual Clauses, and you can ask for a copy.
@@ -48,13 +49,13 @@ retention:
   source: https://www.apple.com/legal/privacy/en-ww/
 answers:
   purposes:
-    statement: Run and improve its services, process payments, contact you, market its products, personalise services if
-      you choose, keep people and systems secure, prevent fraud, scan uploads for illegal content, and follow the law.
+    statement: Run and improve its services, process payments, contact you, market its products, personalise services if you
+      choose, keep people and systems secure, prevent fraud, scan uploads for illegal content, and follow the law.
     source: https://www.apple.com/legal/privacy/en-ww/
   sold:
     answer: 'no'
-    statement: It says it doesn't sell personal data, including as Nevada and California define a sale, or "share" it as
-      California defines that.
+    statement: It says it doesn't sell personal data, including as Nevada and California define a sale, or "share" it as California
+      defines that.
     source: https://www.apple.com/legal/privacy/en-ww/
   advertising:
     answer: 'yes'
@@ -95,8 +96,7 @@ answers:
     source: https://www.apple.com/legal/privacy/en-ww/
   deletion:
     answer: 'yes'
-    statement: Offered to customers worldwide. Apple can refuse in some cases, for example where the law makes it keep a
-      record.
+    statement: Offered to customers worldwide. Apple can refuse in some cases, for example where the law makes it keep a record.
     source: https://www.apple.com/legal/privacy/en-ww/
   object_or_limit:
     answer: 'yes'

@@ -2,16 +2,17 @@
 (() => {
   "use strict";
 
-  const LABELS = { gold: "Gold", silver: "Silver", bronze: "Bronze", none: "Needs review", disputed: "Disputed" };
+  const LABELS = { gold: "Gold", silver: "Silver", bronze: "Bronze", none: "No medal yet", disputed: "Disputed" };
   const TITLES = {
-    gold: "Confirmed by reviewers worth 5 or more points.",
-    silver: "Confirmed by reviewers worth 2 to 4 points.",
-    bronze: "Confirmed by one reviewer.",
-    none: "No person has checked this entry yet.",
+    gold: "Checked by several people. Not a guarantee.",
+    silver: "Checked by at least one person. Not a guarantee.",
+    bronze: "Read twice by AI, with the differences settled. No person has checked it yet. Not a guarantee.",
+    none: "We couldn't read this policy, or haven't read it twice.",
     disputed: "A reviewer found a statement the source doesn't support.",
   };
 
-  const EARNED = new Set(["gold", "silver", "bronze"]);
+  // Bronze comes from AI alone.
+  const BY_PEOPLE = new Set(["gold", "silver"]);
   const ORDER = ["gold", "silver", "bronze", "disputed", "none"];
   // The best medal among an integration's policies: each region's is reviewed by itself.
   function bestOf(entries, keys) {
@@ -23,7 +24,7 @@
   function checkedBy(entries) {
     document.querySelectorAll("[data-checked]").forEach((el) => {
       const entry = entries[el.dataset.checked];
-      if (!entry || entry.medal === "none") return;
+      if (!entry || (entry.medal !== "disputed" && !BY_PEOPLE.has(entry.medal))) return;
       const { says, day } = el.dataset;
       if (entry.medal === "disputed") el.textContent = `${says}. A reviewer disputes part of it.`;
       else if (entry.carried) el.textContent = `${says}. No person has reviewed the new questions yet.`;
@@ -39,21 +40,21 @@
     let done = 0;
     houses.forEach((el) => {
       const { medal } = bestOf(entries, el.dataset.house.split(" "));
-      const reviewed = EARNED.has(medal);
+      const reviewed = BY_PEOPLE.has(medal);
       if (reviewed) done += 1;
       el.classList.toggle("reviewed", reviewed);
-      el.querySelector("[data-house-state]").textContent = reviewed ? `: reviewed, ${LABELS[medal]}` : `: ${LABELS[medal].toLowerCase()}`;
+      el.querySelector("[data-house-state]").textContent = reviewed ? `: reviewed, ${LABELS[medal]}` : medal === "disputed" ? ": disputed" : ": not yet reviewed by a person";
     });
     document.querySelector("[data-top-says]").textContent = done
-      ? `${done} of the top ${houses.length} ${done === 1 ? "has" : "have"} been reviewed.`
-      : `None of the top ${houses.length} has been reviewed yet.`;
+      ? `${done} of the top ${houses.length} ${done === 1 ? "has" : "have"} been checked by a person.`
+      : `None of the top ${houses.length} has been checked by a person yet.`;
     document.querySelector("[data-top-key]").hidden = false;
 
     const next = document.querySelector("[data-next-up]");
     const region = guessRegion().toLowerCase();
     const items = [...document.querySelectorAll(".kb-register tbody tr")]
       .map((row) => ({ row, keys: row.querySelector("[data-medal]").dataset.medal.split(" ") }))
-      .filter(({ keys }) => bestOf(entries, keys).medal === "none")
+      .filter(({ keys }) => ["bronze", "none"].includes(bestOf(entries, keys).medal))
       .slice(0, Number(next.dataset.count))
       .map(({ row, keys }) => {
         const { domain, name } = row.dataset;
@@ -89,9 +90,9 @@
       el.className = `medal medal-${m}`;
       el.textContent = LABELS[m];
       el.title = TITLES[m];
-      const earned = keys.filter((k) => EARNED.has((entries[k] || {}).medal)).length;
+      const earned = keys.filter((k) => (entries[k] || {}).medal === m).length;
       const notes = [];
-      if (keys.length > 1 && earned) notes.push(`${earned} of ${keys.length} regions`);
+      if (keys.length > 1 && earned && earned < keys.length) notes.push(`${earned} of ${keys.length} regions`);
       if (best.carried) notes.push("Reviewed before the new questions");
       notes.forEach((text) => el.insertAdjacentElement("afterend",
         Object.assign(document.createElement("span"), { className: "medal-extra", textContent: text })));

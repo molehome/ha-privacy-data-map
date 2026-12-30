@@ -4,6 +4,7 @@ name: Meteorologisk institutt (Met.no)
 vendor: Norwegian Meteorological Institute
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,8 +24,7 @@ controllers:
   role: controller
   source: https://www.met.no/en/About-us/privacy
 stated_data:
-  statement: When the weather API is called directly, as here, its logs keep your IP address and any coordinates in the
-    request.
+  statement: When the weather API is called directly, as here, its logs keep your IP address and any coordinates in the request.
   source: https://docs.api.met.no/doc/TermsOfService
 recipients:
   statement: Certain Norwegian authorities get network log information in anonymised form, to prevent attacks. Usage statistics
@@ -34,8 +34,8 @@ regions:
   statement: In MET's own data centre in Oslo, Norway, for the weather API's access logs.
   source: https://docs.api.met.no/doc/TermsOfService
 transfers:
-  statement: 'Only mentioned for emails you send to MET: Google handles them under an agreement on transfers, mostly on
-    servers in Europe. Nothing is said about sending the weather API''s logs abroad.'
+  statement: 'Only mentioned for emails you send to MET: Google handles them under an agreement on transfers, mostly on servers
+    in Europe. Nothing is said about sending the weather API''s logs abroad.'
   source: https://www.met.no/en/About-us/privacy
 retention:
 - data: IP addresses on MET's weather data sites that need no login

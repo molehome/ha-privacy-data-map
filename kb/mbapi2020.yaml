@@ -4,6 +4,7 @@ name: Mercedes-Benz (mbapi2020)
 vendor: Mercedes-Benz
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -68,8 +69,8 @@ answers:
     source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
   advertising:
     answer: 'yes'
-    statement: Marketing by email or text with consent, and targeted online adverts unless you object. Stop it with the
-      unsubscribe tool or by contacting the company.
+    statement: Marketing by email or text with consent, and targeted online adverts unless you object. Stop it with the unsubscribe
+      tool or by contacting the company.
     source: https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html
   ai_training:
     answer: not_stated
@@ -172,8 +173,7 @@ by_region:
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       ai_training:
         answer: 'yes'
-        statement: Your data may be used to train, test and refine its AI models. It says it limits the data to what is
-          necessary.
+        statement: Your data may be used to train, test and refine its AI models. It says it limits the data to what is necessary.
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       ai_processing:
         answer: 'yes'
@@ -190,8 +190,8 @@ by_region:
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       automated_decisions:
         answer: some
-        statement: It sorts customers into groups and uses automated systems for insights. It says it doesn't profile in
-          ways that have legal or similarly significant effects.
+        statement: It sorts customers into groups and uses automated systems for insights. It says it doesn't profile in ways
+          that have legal or similarly significant effects.
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       access:
         answer: some
@@ -204,13 +204,12 @@ by_region:
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       deletion:
         answer: some
-        statement: Anyone can ask for deletion. A right to it applies only in certain states, California included, with
-          exceptions.
+        statement: Anyone can ask for deletion. A right to it applies only in certain states, California included, with exceptions.
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       object_or_limit:
         answer: some
-        statement: In certain states you may opt out of sale, sharing, targeted adverts and profiling, and limit the use
-          of sensitive data. No general right to object is given.
+        statement: In certain states you may opt out of sale, sharing, targeted adverts and profiling, and limit the use of
+          sensitive data. No general right to object is given.
         source: https://www.mbusa.com/en/legal-notices/privacy-statement
       withdraw_consent:
         answer: some
@@ -227,6 +226,7 @@ by_region:
     user_controls:
     - statement: Location and camera access are used only for app functions you turn on.
       source: https://www.mbusa.com/en/legal-notices/privacy-statement
+    settled: '2026-12-30'
 gaps:
 - 'UK policy: read through a web reader on 30 December 2026, not from a saved copy.'
 - 'US: connected vehicle features have extra privacy terms of their own, which have not been read.'

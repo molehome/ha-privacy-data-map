@@ -4,6 +4,7 @@ name: ConnectLife
 vendor: ConnectLife (Hisense Group)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -58,8 +59,8 @@ answers:
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   advertising:
     answer: 'yes'
-    statement: Marketing and personal offers only with consent. Withdraw it in the account settings, by unsubscribing or
-      by email. Advertising partners also get device identifiers.
+    statement: Marketing and personal offers only with consent. Withdraw it in the account settings, by unsubscribing or by
+      email. Advertising partners also get device identifiers.
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   ai_training:
     answer: 'no'
@@ -67,8 +68,7 @@ answers:
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   ai_processing:
     answer: some
-    statement: For support chatbots, troubleshooting tips and recipe suggestions. AI isn't mentioned for other appliance
-      data.
+    statement: For support chatbots, troubleshooting tips and recipe suggestions. AI isn't mentioned for other appliance data.
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   ai_companies:
     answer: some
@@ -80,13 +80,13 @@ answers:
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   automated_decisions:
     answer: some
-    statement: Only profiling for personal offers, with your consent. It says it makes no automated decisions that could
-      have legal consequences.
+    statement: Only profiling for personal offers, with your consent. It says it makes no automated decisions that could have
+      legal consequences.
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   access:
     answer: some
-    statement: Ask for access or a portable copy. In the US, only California, Colorado, Connecticut, Oregon, Texas, Utah
-      and Virginia residents have it.
+    statement: Ask for access or a portable copy. In the US, only California, Colorado, Connecticut, Oregon, Texas, Utah and
+      Virginia residents have it.
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   correction:
     answer: 'yes'
@@ -111,14 +111,14 @@ answers:
     statement: To Slovenia's Information Commissioner. Mexico has its own authority, INAI.
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
   requests:
-    statement: Email privacy@connectlife.io or use Manage Your Data at the bottom of its website. The postal address is
-      Partizanska cesta 12, 3320 Velenje, Slovenia.
+    statement: Email privacy@connectlife.io or use Manage Your Data at the bottom of its website. The postal address is Partizanska
+      cesta 12, 3320 Velenje, Slovenia.
     source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 user_controls:
 - statement: Choose which notifications and marketing you get in the app.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
-- statement: Turn off background features such as geofencing and widgets, and phone permissions such as location, camera
-    and Bluetooth.
+- statement: Turn off background features such as geofencing and widgets, and phone permissions such as location, camera and
+    Bluetooth.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 notes:
 - The same account may be used for services run by other Hisense Group companies in some markets.

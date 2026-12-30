@@ -4,6 +4,7 @@ name: Hive
 vendor: Hive (Centrica)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -28,12 +29,12 @@ controllers:
   source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 stated_data:
   statement: Contact, account, payment and delivery details; device and smart meter data; room temperatures, settings and
-    schedules; motion; video and audio; EV charger data; how you use the app; home profile; exact location if you share
-    it; lifestyle and demographic insight.
+    schedules; motion; video and audio; EV charger data; how you use the app; home profile; exact location if you share it;
+    lifestyle and demographic insight.
   source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 recipients:
-  statement: Centrica group companies; apps you connect; installers, makers and couriers; IT, analysis, call centre and
-    payment firms (GoCardless); advertising firms, including Facebook, Google, Twitter and Pinterest; insurers; market researchers;
+  statement: Centrica group companies; apps you connect; installers, makers and couriers; IT, analysis, call centre and payment
+    firms (GoCardless); advertising firms, including Facebook, Google, Twitter and Pinterest; insurers; market researchers;
     debt collectors; a buyer of the business; authorities.
   source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 regions:
@@ -116,8 +117,8 @@ answers:
       Hill, Garrard Street, Reading, RG1 1LN.
     source: https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
 notes:
-- The web page holds only part of the policy. Purposes, outside recipients, transfers, retention and rights are only in
-  the PDF.
+- The web page holds only part of the policy. Purposes, outside recipients, transfers, retention and rights are only in the
+  PDF.
 - If you report a wrongly identified sound, that recording goes to Hive's audio analytics supplier to improve its detection.
   If you join product improvement, all audio recordings do. Both go without details about you. The policy doesn't call this
   AI.

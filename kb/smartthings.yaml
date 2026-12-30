@@ -4,6 +4,7 @@ name: SmartThings
 vendor: Samsung
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,8 +31,8 @@ controllers:
   source: https://www.samsung.com/uk/info/privacy/
 stated_data:
   statement: Account and payment details; customer service calls and chats; model, maker and software of your devices and
-    connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise
-    only with consent); voice commands if enabled; data from other sources.
+    connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise only
+    with consent); voice commands if enabled; data from other sources.
   source: https://www.samsung.com/uk/info/privacy/
 recipients:
   statement: Samsung companies; business partners, such as mobile networks and finance companies; suppliers, including for
@@ -39,8 +40,8 @@ recipients:
     the law requires; a buyer of the business; others with your consent.
   source: https://www.samsung.com/uk/info/privacy/
 regions:
-  statement: Inside and outside your own country. It will go to South Korea, and may go to the EEA, US, UK, Switzerland,
-    Singapore, Vietnam, India, Canada, Mexico, the Philippines, Japan and Egypt, among others.
+  statement: Inside and outside your own country. It will go to South Korea, and may go to the EEA, US, UK, Switzerland, Singapore,
+    Vietnam, India, Canada, Mexico, the Philippines, Japan and Egypt, among others.
   source: https://www.samsung.com/uk/info/privacy/
 transfers:
   statement: Some countries, including South Korea, are recognised as protecting data adequately. Safeguards for transfers
@@ -48,8 +49,8 @@ transfers:
   source: https://www.samsung.com/uk/info/privacy/
 retention:
 - data: Personal information
-  period: 'No fixed period: at least while it''s used to provide the service, and as long as its purpose, a contract or
-    the law needs, or longer for statistics with safeguards'
+  period: 'No fixed period: at least while it''s used to provide the service, and as long as its purpose, a contract or the
+    law needs, or longer for statistics with safeguards'
   source: https://www.samsung.com/uk/info/privacy/
 - data: Customer support text chats and video recordings
   period: At most 12 months
@@ -66,9 +67,9 @@ answers:
     source: https://www.samsung.com/uk/info/privacy/
   advertising:
     answer: 'yes'
-    statement: Used for personalised adverts and direct marketing, for Samsung and its partners. Personalised marketing
-      needs your consent, which you can withdraw. You can also object to marketing, including emails about products like
-      those you bought.
+    statement: Used for personalised adverts and direct marketing, for Samsung and its partners. Personalised marketing needs
+      your consent, which you can withdraw. You can also object to marketing, including emails about products like those you
+      bought.
     source: https://www.samsung.com/uk/info/privacy/
   ai_training:
     answer: not_stated
@@ -105,8 +106,8 @@ answers:
     source: https://www.samsung.com/uk/info/privacy/
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: limit use, sharing or transfer, and object where the reason is a legitimate interest or marketing,
-      including profiling. Legal exceptions apply.'
+    statement: 'Both: limit use, sharing or transfer, and object where the reason is a legitimate interest or marketing, including
+      profiling. Legal exceptions apply.'
     source: https://www.samsung.com/uk/info/privacy/
   withdraw_consent:
     answer: 'yes'
@@ -117,8 +118,8 @@ answers:
     statement: To the relevant supervisory authority. For the UK it links to the Information Commissioner's Office.
     source: https://www.samsung.com/uk/info/privacy/
   requests:
-    statement: Use www.samsung.com/request-desk, or write to the European Data Protection Officer at Samsung Electronics
-      (UK) Limited in Chertsey, Surrey.
+    statement: Use www.samsung.com/request-desk, or write to the European Data Protection Officer at Samsung Electronics (UK)
+      Limited in Chertsey, Surrey.
     source: https://www.samsung.com/uk/info/privacy/
 user_controls:
 - statement: Voice commands are recorded on Samsung's servers only when you enable that function.
@@ -144,8 +145,8 @@ by_region:
       source: https://www.samsung.com/de/info/privacy/
     stated_data:
       statement: Account and payment details; customer service calls and chats; model, maker and software of your devices
-        and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location
-        (precise only with consent); voice commands if enabled; data from other sources.
+        and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise
+        only with consent); voice commands if enabled; data from other sources.
       source: https://www.samsung.com/de/info/privacy/
     recipients:
       statement: Samsung companies; business partners, such as mobile networks and finance companies; suppliers, including
@@ -172,8 +173,8 @@ by_region:
         source: https://www.samsung.com/de/info/privacy/
       sold:
         answer: some
-        statement: Some sharing with business partners may count as a "sale" or "sharing" under some US privacy laws. It
-          doesn't otherwise say whether data is sold.
+        statement: Some sharing with business partners may count as a "sale" or "sharing" under some US privacy laws. It doesn't
+          otherwise say whether data is sold.
         source: https://www.samsung.com/de/info/privacy/
       advertising:
         answer: 'yes'
@@ -236,6 +237,7 @@ by_region:
       source: https://www.samsung.com/de/info/privacy/
     notes:
     - Each EU country has its own Samsung privacy page; this is Germany's, in German.
+    settled: '2026-12-30'
   US:
     policies:
     - title: Samsung Privacy Policy (US)
@@ -252,25 +254,25 @@ by_region:
       source: https://www.samsung.com/us/account/privacy-policy/
     stated_data:
       statement: Account and payment details; social security number for credit; support calls and chats; details of your
-        and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location
-        (precise only with consent); voice commands if enabled; data from other sources.
+        and connected devices; serial, MAC and IP address and advertising IDs; usage, searches and error logs; location (precise
+        only with consent); voice commands if enabled; data from other sources.
       source: https://www.samsung.com/us/account/privacy-policy/
     recipients:
       statement: Samsung companies; business partners, such as mobile networks, content providers, finance companies, repairers
-        and ad partners; suppliers; analytics providers (Google, Firebase, Adobe); authorities where the law requires; a
-        buyer of the business; others with your consent.
+        and ad partners; suppliers; analytics providers (Google, Firebase, Adobe); authorities where the law requires; a buyer
+        of the business; others with your consent.
       source: https://www.samsung.com/us/account/privacy-policy/
     regions:
       statement: Inside and outside your own country where needed. In particular, it will go to South Korea.
       source: https://www.samsung.com/us/account/privacy-policy/
     transfers:
-      statement: It says it takes appropriate measures that follow the law. Adequacy decisions and standard contractual
-        clauses are mentioned only for residents of the EEA, UK and Switzerland.
+      statement: It says it takes appropriate measures that follow the law. Adequacy decisions and standard contractual clauses
+        are mentioned only for residents of the EEA, UK and Switzerland.
       source: https://www.samsung.com/us/account/privacy-policy/
     retention:
     - data: Personal information
-      period: 'No fixed period: at least while it''s used to provide the service, and as long as its purpose, a contract
-        or the law needs, or longer for statistics with safeguards'
+      period: 'No fixed period: at least while it''s used to provide the service, and as long as its purpose, a contract or
+        the law needs, or longer for statistics with safeguards'
       source: https://www.samsung.com/us/account/privacy-policy/
     answers:
       purposes:
@@ -279,8 +281,8 @@ by_region:
         source: https://www.samsung.com/us/account/privacy-policy/
       sold:
         answer: some
-        statement: To show personalised adverts, it may let third parties collect identifiers and online activity, which
-          some privacy laws may call a "sale". US residents may ask to opt out, subject to the law where they live.
+        statement: To show personalised adverts, it may let third parties collect identifiers and online activity, which some
+          privacy laws may call a "sale". US residents may ask to opt out, subject to the law where they live.
         source: https://www.samsung.com/us/account/privacy-policy/
       advertising:
         answer: 'yes'
@@ -310,8 +312,8 @@ by_region:
         source: https://www.samsung.com/us/account/privacy-policy/
       access:
         answer: 'yes'
-        statement: Ask what it has collected and get your data in a machine-readable format. US residents may also ask,
-          subject to applicable law, which third parties received it.
+        statement: Ask what it has collected and get your data in a machine-readable format. US residents may also ask, subject
+          to applicable law, which third parties received it.
         source: https://www.samsung.com/us/account/privacy-policy/
       correction:
         answer: 'yes'
@@ -342,6 +344,7 @@ by_region:
     user_controls:
     - statement: You can choose whether to turn on voice recognition on your device.
       source: https://www.samsung.com/us/account/privacy-policy/
+    settled: '2026-12-30'
   CA:
     policies:
     - title: Samsung Privacy Policy (Canada)
@@ -367,17 +370,17 @@ by_region:
         requires; a buyer of the business; others with your consent.
       source: https://www.samsung.com/ca/info/privacy/
     regions:
-      statement: South Korea, Canada, the United States and other countries where Samsung, its suppliers or its partners
-        process data.
+      statement: South Korea, Canada, the United States and other countries where Samsung, its suppliers or its partners process
+        data.
       source: https://www.samsung.com/ca/info/privacy/
     transfers:
-      statement: It says it takes appropriate measures that follow the law. Courts, governments and others may still get
-        access under the laws of the country the data is in.
+      statement: It says it takes appropriate measures that follow the law. Courts, governments and others may still get access
+        under the laws of the country the data is in.
       source: https://www.samsung.com/ca/info/privacy/
     retention:
     - data: Personal information
-      period: 'No fixed period: no longer than its purpose needs, judged by the service, legal and contract duties, and
-        business needs such as statistics'
+      period: 'No fixed period: no longer than its purpose needs, judged by the service, legal and contract duties, and business
+        needs such as statistics'
       source: https://www.samsung.com/ca/info/privacy/
     answers:
       purposes:
@@ -423,8 +426,8 @@ by_region:
         source: https://www.samsung.com/ca/info/privacy/
       deletion:
         answer: some
-        statement: In some cases, which it doesn't list. You may lose access to services, and data the law makes it keep
-          isn't deleted.
+        statement: In some cases, which it doesn't list. You may lose access to services, and data the law makes it keep isn't
+          deleted.
         source: https://www.samsung.com/ca/info/privacy/
       object_or_limit:
         answer: some
@@ -447,6 +450,7 @@ by_region:
     - statement: Voice commands are recorded on Samsung's servers only when you enable that function. A separate Bixby policy
         covers them.
       source: https://www.samsung.com/ca/info/privacy/
+    settled: '2026-12-30'
   AU:
     policies:
     - title: Samsung Privacy Policy (Australia)
@@ -482,8 +486,7 @@ by_region:
     answers:
       purposes:
         statement: Provide and personalise services, register you and your device, answer you, maintain devices, run surveys
-          and promotions, advertise, analyse its market and customers, improve products, run its business and follow the
-          law.
+          and promotions, advertise, analyse its market and customers, improve products, run its business and follow the law.
         source: https://www.samsung.com/au/info/privacy/
       sold:
         answer: not_stated
@@ -523,8 +526,8 @@ by_region:
         source: https://www.samsung.com/au/info/privacy/
       correction:
         answer: 'yes'
-        statement: Ask the Privacy Officer to correct data that's inaccurate, incomplete or out of date. It isn't always
-          possible, and it usually gives reasons.
+        statement: Ask the Privacy Officer to correct data that's inaccurate, incomplete or out of date. It isn't always possible,
+          and it usually gives reasons.
         source: https://www.samsung.com/au/info/privacy/
       deletion:
         answer: not_stated
@@ -550,12 +553,12 @@ by_region:
     user_controls:
     - statement: You can turn voice services off at any time in your device's settings.
       source: https://www.samsung.com/au/info/privacy/
+    settled: '2026-12-30'
 notes:
-- SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific
-  section. US users get a separate SmartThings notice.
+- SmartThings' UK support article sends UK users to Samsung's general UK privacy policy; it has no SmartThings-specific section.
+  US users get a separate SmartThings notice.
 gaps:
-- The SmartThings UK support article couldn't be opened on 30 December 2026. What's said about it comes from an earlier
-  reading.
-- Samsung's policies say notices for particular products and services, such as the Samsung Account Privacy Notice, take
-  priority over them where they differ. Those notices, including the US SmartThings notice, have not been read.
+- The SmartThings UK support article couldn't be opened on 30 December 2026. What's said about it comes from an earlier reading.
+- Samsung's policies say notices for particular products and services, such as the Samsung Account Privacy Notice, take priority
+  over them where they differ. Those notices, including the US SmartThings notice, have not been read.
 - The California Consumer Privacy Statement and US Consumer Health Data Privacy Statement have not been read.

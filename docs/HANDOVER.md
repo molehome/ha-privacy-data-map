@@ -136,6 +136,7 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | Sharing: what is sent and why it is safe | [SHARING.md](SHARING.md), `sharing.py`, `site/worker/share.js` |
 | Which integration was it | `endpoints.py`, `code_search.py` |
 | The panel | `www/privacy-data-map-panel.js` |
+| What Bronze takes, and its records | [AI-REVIEW.md](AI-REVIEW.md), `scripts/readings.py`, `kb/readings.json` |
 | Reviews by pull request | [reviews/README.md](../reviews/README.md), `scripts/review_file.py`, `.github/scripts/review_pr.py`, `review_merged.py` |
 | The management dashboard for 0.3.0: built, **not live**. Never deploy it, apply `manage/schema.sql` or set `PDM_MANAGE_ENABLED` outside its launch steps | [MANAGE.md](MANAGE.md), `manage/` |
 | Disputed reviews, and the daily run that publishes corrections | [DISPUTES.md](DISPUTES.md), `scripts/disputes.py` |

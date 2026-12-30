@@ -4,6 +4,7 @@ name: ecobee
 vendor: ecobee (Generac)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,9 +22,9 @@ controllers:
   role: controller
   source: https://www.ecobee.com/legal/
 stated_data:
-  statement: Name, email, address, utility account; home details; temperature, humidity, heating run times, set points,
-    motion; phone identifiers, location, app use, Bluetooth; camera video and audio; meter data from your utility; orders
-    and payments. Voice recordings go straight to the voice service.
+  statement: Name, email, address, utility account; home details; temperature, humidity, heating run times, set points, motion;
+    phone identifiers, location, app use, Bluetooth; camera video and audio; meter data from your utility; orders and payments.
+    Voice recordings go straight to the voice service.
   source: https://www.ecobee.com/legal/
 recipients:
   statement: Affiliates; suppliers and technicians; your utility and other energy programme administrators if you turn on
@@ -31,12 +32,11 @@ recipients:
     and a buyer of the business.
   source: https://www.ecobee.com/legal/
 regions:
-  statement: Processed in the United States or Canada. It may also be stored in or sent to other countries, which aren't
-    named.
+  statement: Processed in the United States or Canada. It may also be stored in or sent to other countries, which aren't named.
   source: https://www.ecobee.com/legal/
 transfers:
-  statement: It tries to require suppliers to meet its own notice and privacy law. The Terms of Service on the same page
-    promise safeguards where the law requires them, without naming any for home users.
+  statement: It tries to require suppliers to meet its own notice and privacy law. The Terms of Service on the same page promise
+    safeguards where the law requires them, without naming any for home users.
   source: https://www.ecobee.com/legal/
 retention:
 - data: Personal information
@@ -48,14 +48,13 @@ retention:
   source: https://www.ecobee.com/legal/
 answers:
   purposes:
-    statement: Provide and secure the service, manage heating and cut energy use, run energy programmes, handle orders,
-      contact you, market its own and affiliates' products, target adverts, do research and product development, and follow
-      the law.
+    statement: Provide and secure the service, manage heating and cut energy use, run energy programmes, handle orders, contact
+      you, market its own and affiliates' products, target adverts, do research and product development, and follow the law.
     source: https://www.ecobee.com/legal/
   sold:
     answer: some
-    statement: It says it may be "selling" or "sharing" as US state laws define it, because of advertising and analytics
-      tools on its websites and because it gives certain product user data to other companies for their own marketing.
+    statement: It says it may be "selling" or "sharing" as US state laws define it, because of advertising and analytics tools
+      on its websites and because it gives certain product user data to other companies for their own marketing.
     source: https://www.ecobee.com/legal/
   advertising:
     answer: 'yes'
@@ -80,8 +79,8 @@ answers:
     source: https://www.ecobee.com/legal/
   ai_opt_out:
     answer: some
-    statement: The Terms of Service say AI features can be turned off in the app, for everyone in the home, and earlier
-      data may be kept. No opt-out is given for the machine learning in the thermostats.
+    statement: The Terms of Service say AI features can be turned off in the app, for everyone in the home, and earlier data
+      may be kept. No opt-out is given for the machine learning in the thermostats.
     source: https://www.ecobee.com/legal/
   automated_decisions:
     answer: not_stated
@@ -99,13 +98,13 @@ answers:
     source: https://www.ecobee.com/legal/
   deletion:
     answer: 'yes'
-    statement: Delete your account, or deregister the product to remove its data and your account data. You can also ask
-      by form or email. It may refuse for a business or legal reason.
+    statement: Delete your account, or deregister the product to remove its data and your account data. You can also ask by
+      form or email. It may refuse for a business or legal reason.
     source: https://www.ecobee.com/legal/
   object_or_limit:
     answer: some
-    statement: In US states with a privacy law, you can opt out of sale, sharing and targeted advertising, and limit the
-      use of sensitive data. Nevada residents can opt out of some sales. There's no general right to object or limit.
+    statement: In US states with a privacy law, you can opt out of sale, sharing and targeted advertising, and limit the use
+      of sensitive data. Nevada residents can opt out of some sales. There's no general right to object or limit.
     source: https://www.ecobee.com/legal/
   withdraw_consent:
     answer: some
@@ -114,8 +113,8 @@ answers:
     source: https://www.ecobee.com/legal/
   complain:
     answer: some
-    statement: Canadian residents can go to the Office of the Privacy Commissioner of Canada if ecobee's Data Protection
-      Officer can't settle it. No regulator is mentioned for anyone else.
+    statement: Canadian residents can go to the Office of the Privacy Commissioner of Canada if ecobee's Data Protection Officer
+      can't settle it. No regulator is mentioned for anyone else.
     source: https://www.ecobee.com/legal/
   requests:
     statement: Use the Personal Information form or the app's Profile settings, email privacy@ecobee.com, call 877-932-6233,
@@ -136,5 +135,5 @@ notes:
 - The Privacy Notice and the Terms of Service are on the same page. The AI answers rely mainly on the Terms of Service.
 - The Privacy Notice says location data from the app is used for analytics and may go to analytics providers.
 gaps:
-- The table of data categories in the US state section, the full End User License Agreement and the Smart Security Terms
-  of Service are separate documents that have not been read.
+- The table of data categories in the US state section, the full End User License Agreement and the Smart Security Terms of
+  Service are separate documents that have not been read.

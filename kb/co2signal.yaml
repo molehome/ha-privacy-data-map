@@ -4,6 +4,7 @@ name: Electricity Maps
 vendor: Electricity Maps
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -60,8 +61,8 @@ answers:
     source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
   advertising:
     answer: 'yes'
-    statement: Used for newsletters and marketing, and shared with advertising providers. It gives no separate opt-out,
-      but you can object or withdraw consent.
+    statement: Used for newsletters and marketing, and shared with advertising providers. It gives no separate opt-out, but
+      you can object or withdraw consent.
     source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
   ai_training:
     answer: not_stated
@@ -108,8 +109,8 @@ answers:
     statement: To the Danish data protection authority, Datatilsynet.
     source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
   requests:
-    statement: Email the address in the Contact section or write to Electricity Maps ApS, Bragesgade 8B, 2200 Copenhagen
-      N, Denmark.
+    statement: Email the address in the Contact section or write to Electricity Maps ApS, Bragesgade 8B, 2200 Copenhagen N,
+      Denmark.
     source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
 notes:
 - The integration sends your home's coordinates or country code with your API key.

@@ -4,6 +4,7 @@ name: Xiaomi Miot Auto (custom)
 vendor: Xiaomi
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -31,12 +32,12 @@ stated_data:
   source: https://privacy.mi.com/all/en_GB/
 recipients:
   statement: Xiaomi companies; content, payment, delivery and other partners; advertising networks, platforms and measurement
-    firms; suppliers for hosting, analytics, support and marketing; developers on its platforms; advisers; authorities;
-    and investors or a buyer.
+    firms; suppliers for hosting, analytics, support and marketing; developers on its platforms; advisers; authorities; and
+    investors or a buyer.
   source: https://privacy.mi.com/all/en_GB/
 regions:
-  statement: 'Outside mainland China, in data centres by region: the Netherlands for the EEA, UK and Switzerland; India
-    for India; Russia for Russia; Singapore for everywhere else.'
+  statement: 'Outside mainland China, in data centres by region: the Netherlands for the EEA, UK and Switzerland; India for
+    India; Russia for Russia; Singapore for everywhere else.'
   source: https://privacy.mi.com/all/en_GB/
 transfers:
   statement: 'EEA, UK and Switzerland: adequacy decisions, or else standard contractual clauses, including for Xiaomi companies
@@ -59,9 +60,9 @@ answers:
     source: https://privacy.mi.com/all/en_GB/
   advertising:
     answer: 'yes'
-    statement: Used for promotions and personalised adverts, combining data across devices and services, and shared with
-      advertising partners; with your consent where the law requires it. You can turn off Ad services in Settings, unsubscribe
-      or contact Xiaomi.
+    statement: Used for promotions and personalised adverts, combining data across devices and services, and shared with advertising
+      partners; with your consent where the law requires it. You can turn off Ad services in Settings, unsubscribe or contact
+      Xiaomi.
     source: https://privacy.mi.com/all/en_GB/
   ai_training:
     answer: 'yes'
@@ -102,8 +103,8 @@ answers:
     source: https://privacy.mi.com/all/en_GB/
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: object to use based on legitimate interests, and to direct marketing at any time; and restrict use
-      in some cases, such as when you think it''s unlawful but don''t want the data erased.'
+    statement: 'Both: object to use based on legitimate interests, and to direct marketing at any time; and restrict use in
+      some cases, such as when you think it''s unlawful but don''t want the data erased.'
     source: https://privacy.mi.com/all/en_GB/
   withdraw_consent:
     answer: 'yes'
@@ -116,12 +117,12 @@ answers:
       Data Protection and Information Commissioner for Switzerland.
     source: https://privacy.mi.com/all/en_GB/
   requests:
-    statement: Use privacy.mi.com/support, or write to Xiaomi in The Hague (EEA, UK and Switzerland), Bengaluru (India)
-      or Singapore (elsewhere). It checks who you are, and rights depend on your local law.
+    statement: Use privacy.mi.com/support, or write to Xiaomi in The Hague (EEA, UK and Switzerland), Bengaluru (India) or
+      Singapore (elsewhere). It checks who you are, and rights depend on your local law.
     source: https://privacy.mi.com/all/en_GB/
 notes:
 - This custom integration controls Xiaomi Mi Home devices, through Xiaomi's cloud or locally depending on your settings.
 - The official Xiaomi Home integration talks to Xiaomi's cloud with your Xiaomi account.
 gaps:
-- Each Xiaomi product can have its own privacy notice, which comes first if the two differ. The one for the Mi Home app
-  and devices has not been read.
+- Each Xiaomi product can have its own privacy notice, which comes first if the two differ. The one for the Mi Home app and
+  devices has not been read.

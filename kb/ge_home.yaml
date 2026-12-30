@@ -4,6 +4,7 @@ name: GE Home (SmartHQ)
 vendor: GE Appliances (Haier)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -30,13 +31,13 @@ controllers:
   role: responsible for its own customers
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 stated_data:
-  statement: Name, address, phone, email; appliance model, serial number, settings, faults, use, energy, water and gas;
-    phone GPS or geofence location; IP and MAC addresses, Wi-Fi name; images and video from appliances with cameras; voice
-    recordings; food and recipe choices; data from partners and social media.
+  statement: Name, address, phone, email; appliance model, serial number, settings, faults, use, energy, water and gas; phone
+    GPS or geofence location; IP and MAC addresses, Wi-Fi name; images and video from appliances with cameras; voice recordings;
+    food and recipe choices; data from partners and social media.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 recipients:
-  statement: Suppliers for delivery, repair, payments and marketing analysis; companies that send you marketing; extended contract
-    sellers; promotion sponsors; GE Appliances Canada, for Canadians; platforms you connect, such as Instacart; authorities;
+  statement: Suppliers for delivery, repair, payments and marketing analysis; companies that send you marketing; extended
+    contract sellers; promotion sponsors; GE Appliances Canada, for Canadians; platforms you connect, such as Instacart; authorities;
     and a buyer. None goes to its parent, Haier Smart Home.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 regions:
@@ -54,8 +55,8 @@ retention:
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 answers:
   purposes:
-    statement: Run your account and appliances, give support and safety notices, handle orders, personalise offers, send
-      marketing, improve and develop products, research and analytics, prevent fraud, and follow the law.
+    statement: Run your account and appliances, give support and safety notices, handle orders, personalise offers, send marketing,
+      improve and develop products, research and analytics, prevent fraud, and follow the law.
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   sold:
     answer: some
@@ -65,8 +66,7 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used for marketing and tailored offers, and appliance data may go to others so they can send you marketing.
-      You can opt out of marketing emails, calls and post, and of sharing with affiliates and other companies for their
-      marketing.
+      You can opt out of marketing emails, calls and post, and of sharing with affiliates and other companies for their marketing.
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   ai_training:
     answer: not_stated
@@ -86,8 +86,8 @@ answers:
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   automated_decisions:
     answer: some
-    statement: 'Only to recommend products: it may build a profile of you to suggest ones you may like. It says it makes no automated
-      decisions, and builds no profile, with legal, financial or other significant effects.'
+    statement: 'Only to recommend products: it may build a profile of you to suggest ones you may like. It says it makes no
+      automated decisions, and builds no profile, with legal, financial or other significant effects.'
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   access:
     answer: 'yes'
@@ -118,13 +118,13 @@ answers:
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
   requests:
     statement: 'GE Appliances: the online form linked from the policy; in Canada, servicerequest@mabe.ca or (888) 561-3344;
-      California requests, 1-833-524-9055. Fisher & Paykel: privacy@fisherpaykel.com. Mabe: serviciomabe@mabe.com.mx. It
-      may check your identity.'
+      California requests, 1-833-524-9055. Fisher & Paykel: privacy@fisherpaykel.com. Mabe: serviciomabe@mabe.com.mx. It may
+      check your identity.'
     source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 user_controls:
 - statement: Remove an appliance from your account, or delete the account, to stop its data being collected.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 notes:
 - Fisher & Paykel and Haier customers in the UK and EU have their own SmartHQ statements.
-- The policy has extra sections for California, Mexico, Colombia, Costa Rica and Peru. California's also lists education
-  information, and conclusions drawn about you, among what is collected.
+- The policy has extra sections for California, Mexico, Colombia, Costa Rica and Peru. California's also lists education information,
+  and conclusions drawn about you, among what is collected.

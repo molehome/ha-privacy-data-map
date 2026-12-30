@@ -4,6 +4,7 @@ name: Pushover
 vendor: Pushover
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -20,13 +21,13 @@ controllers:
   source: https://pushover.net/privacy
 stated_data:
   statement: Email address and account password; the notifications sent to you; app version, operating system, device make
-    and model, licence status and a device ID that Pushover assigns; IP addresses, times and other connection details in
-    server logs.
+    and model, licence status and a device ID that Pushover assigns; IP addresses, times and other connection details in server
+    logs.
   source: https://pushover.net/privacy
 recipients:
-  statement: Apple and Google (notifications, in-app purchases), Cloudflare (network protection), FastMail and Postmark
-    (email), PayPal and Stripe (cards), rsync.net (encrypted backups), Vultr (servers); a buyer, after telling you; and
-    others where the law, fraud, safety or its terms require.
+  statement: Apple and Google (notifications, in-app purchases), Cloudflare (network protection), FastMail and Postmark (email),
+    PayPal and Stripe (cards), rsync.net (encrypted backups), Vultr (servers); a buyer, after telling you; and others where
+    the law, fraud, safety or its terms require.
   source: https://pushover.net/privacy
 regions:
   statement: On servers in the United States.
@@ -66,8 +67,8 @@ answers:
     source: https://pushover.net/privacy
   advertising:
     answer: some
-    statement: Used to send you updates about Pushover's own products and services, and no opt-out is given. It says it
-      uses no third-party advertising or tracking services.
+    statement: Used to send you updates about Pushover's own products and services, and no opt-out is given. It says it uses
+      no third-party advertising or tracking services.
     source: https://pushover.net/privacy
   ai_training:
     answer: not_stated
@@ -91,8 +92,8 @@ answers:
     source: https://pushover.net/privacy
   access:
     answer: 'yes'
-    statement: Download a copy with Export Account Data in the Settings of your account. A wider right of access depends
-      on where you live.
+    statement: Download a copy with Export Account Data in the Settings of your account. A wider right of access depends on
+      where you live.
     source: https://pushover.net/privacy
   correction:
     answer: some
@@ -115,6 +116,6 @@ answers:
     statement: Not stated in the policy.
     source: https://pushover.net/privacy
   requests:
-    statement: Use Settings in your account to export or delete your data. For other rights, email support@pushover.net.
-      It replies within 30 days, or within the time the law sets.
+    statement: Use Settings in your account to export or delete your data. For other rights, email support@pushover.net. It
+      replies within 30 days, or within the time the law sets.
     source: https://pushover.net/privacy

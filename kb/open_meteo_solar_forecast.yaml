@@ -4,6 +4,7 @@ name: Open-Meteo Solar Forecast (custom)
 vendor: Open-Meteo
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -45,8 +46,8 @@ retention:
   source: https://open-meteo.com/en/terms
 answers:
   purposes:
-    statement: 'Free API: maintain servers, prevent misuse and fix problems. Paid API: take payment, provide and support
-      the service, and monitor use. Newsletter: send it to you.'
+    statement: 'Free API: maintain servers, prevent misuse and fix problems. Paid API: take payment, provide and support the
+      service, and monitor use. Newsletter: send it to you.'
     source: https://open-meteo.com/en/terms
   sold:
     answer: 'no'

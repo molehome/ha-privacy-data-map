@@ -56,8 +56,8 @@ policies:
       section: B.IV.8 Withdrawal of consent
       from: If you have given consent to the
     answers.automated_decisions:
-      section: B.II
-      from: We do not process your personal data for
+      section: D.I.6 Data processing for personalised advertising and communication
+      from: Audi creates an individual customer
     answers.access:
       section: B.IV.2 Access
       from: You have the right to obtain

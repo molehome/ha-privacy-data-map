@@ -4,6 +4,7 @@ name: Tailscale
 vendor: Tailscale
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,8 +26,8 @@ stated_data:
   source: https://tailscale.com/privacy-policy
 recipients:
   statement: Suppliers for billing, marketing, analytics, support, storage and hosting; its group companies; your organisation;
-    ad networks such as Google, from website visits; authorities; a buyer of the business; services you connect; and AI
-    providers you choose if you use Aperture.
+    ad networks such as Google, from website visits; authorities; a buyer of the business; services you connect; and AI providers
+    you choose if you use Aperture.
   source: https://tailscale.com/privacy-policy
 regions:
   statement: Canada, Germany, the United States and the United Kingdom, and possibly other countries.
@@ -62,8 +63,8 @@ answers:
     source: https://tailscale.com/privacy-policy
   ai_processing:
     answer: some
-    statement: 'Only in Aperture, Tailscale''s AI gateway: prompts and answers pass through it to and from AI models. AI
-      isn''t mentioned for the VPN.'
+    statement: 'Only in Aperture, Tailscale''s AI gateway: prompts and answers pass through it to and from AI models. AI isn''t
+      mentioned for the VPN.'
     source: https://tailscale.com/privacy-policy
   ai_companies:
     answer: some
@@ -101,8 +102,7 @@ answers:
     source: https://tailscale.com/privacy-policy
   complain:
     answer: 'yes'
-    statement: To the data protection authority in your country, or through the courts. It asks you to contact Tailscale
-      first.
+    statement: To the data protection authority in your country, or through the courts. It asks you to contact Tailscale first.
     source: https://tailscale.com/privacy-policy
   requests:
     statement: Email privacy@tailscale.com. It may ask you to confirm who you are. If your account belongs to an organisation,

@@ -4,6 +4,7 @@ name: Honeywell evohome
 vendor: Resideo
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,8 +23,8 @@ controllers:
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 stated_data:
   statement: Name, email, phone, address, account name and password; payment and order details; marketing choices and feedback;
-    nationality for export checks; IP address, browser and use of its sites and apps; phone location if you agree; data
-    from others, such as social media.
+    nationality for export checks; IP address, browser and use of its sites and apps; phone location if you agree; data from
+    others, such as social media.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 recipients:
   statement: Group companies; suppliers; distributors and business partners, who may send you marketing; banks, authorities
@@ -31,8 +32,8 @@ recipients:
     the law allows; and a buyer of the business.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 regions:
-  statement: It may be collected in, sent to and accessed from countries outside your own, including the United States,
-    Mexico and India. It doesn't say where data is stored.
+  statement: It may be collected in, sent to and accessed from countries outside your own, including the United States, Mexico
+    and India. It doesn't say where data is stored.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 transfers:
   statement: Safeguards for data leaving the EEA, typically the EU Standard Contractual Clauses. For everyone, it says it
@@ -89,13 +90,13 @@ answers:
     source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
   correction:
     answer: some
-    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. Sometimes you can do it on
-      the page where you gave the data.
+    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. Sometimes you can do it on the
+      page where you gave the data.
     source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
   deletion:
     answer: some
-    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. An example is data that is
-      no longer needed.
+    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. An example is data that is no
+      longer needed.
     source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
   object_or_limit:
     answer: some
@@ -113,8 +114,8 @@ answers:
       it as well.
     source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
   requests:
-    statement: Use the request form linked from the policy, email ResideoPrivacy@Resideo.com, or write to its address in
-      Wilmington, Delaware. It may check who you are, and may charge a fee where the law allows.
+    statement: Use the request form linked from the policy, email ResideoPrivacy@Resideo.com, or write to its address in Wilmington,
+      Delaware. It may check who you are, and may charge a fee where the law allows.
     source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 user_controls:
 - statement: Location is collected only if you agree. You can change that in your phone's location settings.
@@ -122,6 +123,6 @@ user_controls:
 notes:
 - This integration reads and controls your evohome heating zones through Resideo's Total Connect Comfort cloud.
 gaps:
-- The statement covers Resideo's websites and apps that link to it, and says other products and apps may have their own.
-  It doesn't say what the thermostats or Total Connect Comfort collect, and no separate statement for them has been read.
+- The statement covers Resideo's websites and apps that link to it, and says other products and apps may have their own. It
+  doesn't say what the thermostats or Total Connect Comfort collect, and no separate statement for them has been read.
 - The California supplementary privacy statement is a separate page that has not been read.

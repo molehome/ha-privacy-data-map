@@ -4,6 +4,7 @@ name: Ring
 vendor: Ring (Amazon)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -40,8 +41,8 @@ regions:
   statement: Not stated in the policy.
   source: https://ring.com/eu/en/privacy-notice
 transfers:
-  statement: 'For transfers to the US and elsewhere: European Commission adequacy decisions, its standard contracts and
-    similar UK measures. Ring is also certified under the EU-US and Swiss-US Data Privacy Frameworks and the UK Extension.'
+  statement: 'For transfers to the US and elsewhere: European Commission adequacy decisions, its standard contracts and similar
+    UK measures. Ring is also certified under the EU-US and Swiss-US Data Privacy Frameworks and the UK Extension.'
   source: https://ring.com/eu/en/privacy-notice
 retention:
 - data: Personal information
@@ -53,8 +54,8 @@ retention:
 answers:
   purposes:
     statement: Provide and personalise products and services, manage accounts and orders, support, offers and advertising,
-      analytics and research, security, connect other services, recruitment, improve and develop products, prevent fraud
-      and follow the law.
+      analytics and research, security, connect other services, recruitment, improve and develop products, prevent fraud and
+      follow the law.
     source: https://ring.com/eu/en/privacy-notice
   sold:
     answer: 'no'
@@ -84,13 +85,13 @@ answers:
     source: https://ring.com/eu/en/privacy-notice
   automated_decisions:
     answer: some
-    statement: 'Only profiling for adverts: ad networks track what people do online and build a profile of it to
-      choose adverts. No other automated decisions are mentioned.'
+    statement: 'Only profiling for adverts: ad networks track what people do online and build a profile of it to choose adverts.
+      No other automated decisions are mentioned.'
     source: https://ring.com/eu/en/privacy-notice
   access:
     answer: 'yes'
-    statement: You may see certain data it holds about you, as the law requires. It may check who you are and, where the
-      law allows, charge for a copy.
+    statement: You may see certain data it holds about you, as the law requires. It may check who you are and, where the law
+      allows, charge for a copy.
     source: https://ring.com/eu/en/privacy-notice
   correction:
     answer: 'yes'
@@ -145,17 +146,16 @@ by_region:
         video, audio, images, motion, temperature and light.'
       source: https://en-uk.ring.com/pages/privacy-notice
     recipients:
-      statement: Affiliates; suppliers, such as for orders, analytics and storage; business partners, and companies you
-        connect through Works With Ring; authorities where the law requires, or to prevent harm or loss; a buyer of the
-        business; others with your consent.
+      statement: Affiliates; suppliers, such as for orders, analytics and storage; business partners, and companies you connect
+        through Works With Ring; authorities where the law requires, or to prevent harm or loss; a buyer of the business;
+        others with your consent.
       source: https://en-uk.ring.com/pages/privacy-notice
     regions:
       statement: Not stated in the policy.
       source: https://en-uk.ring.com/pages/privacy-notice
     transfers:
-      statement: 'For transfers to the US and elsewhere: European Commission adequacy decisions, its standard contracts
-        and similar UK measures. Ring is also certified under the EU-US and Swiss-US Data Privacy Frameworks and the UK
-        Extension.'
+      statement: 'For transfers to the US and elsewhere: European Commission adequacy decisions, its standard contracts and
+        similar UK measures. Ring is also certified under the EU-US and Swiss-US Data Privacy Frameworks and the UK Extension.'
       source: https://en-uk.ring.com/pages/privacy-notice
     retention:
     - data: Personal information
@@ -177,8 +177,8 @@ by_region:
         source: https://en-uk.ring.com/pages/privacy-notice
       advertising:
         answer: 'yes'
-        statement: Used for offers and for adverts based on your interests; ad networks track activity on its sites and
-          others. You can unsubscribe from promotions, object, and use opt-out sites for ad networks.
+        statement: Used for offers and for adverts based on your interests; ad networks track activity on its sites and others.
+          You can unsubscribe from promotions, object, and use opt-out sites for ad networks.
         source: https://en-uk.ring.com/pages/privacy-notice
       ai_training:
         answer: not_stated
@@ -203,8 +203,8 @@ by_region:
         source: https://en-uk.ring.com/pages/privacy-notice
       access:
         answer: 'yes'
-        statement: You may see certain data it holds about you, as the law requires. It may check who you are and, where
-          the law allows, charge for a copy.
+        statement: You may see certain data it holds about you, as the law requires. It may check who you are and, where the
+          law allows, charge for a copy.
         source: https://en-uk.ring.com/pages/privacy-notice
       correction:
         answer: 'yes'
@@ -238,6 +238,7 @@ by_region:
       source: https://en-uk.ring.com/pages/privacy-notice
     - statement: Your phone's location is collected only if you agree.
       source: https://en-uk.ring.com/pages/privacy-notice
+    settled: '2026-12-30'
   US:
     policies:
     - title: Ring Privacy Notice (US)
@@ -250,28 +251,28 @@ by_region:
       source: https://ring.com/privacy-notice
     stated_data:
       statement: Contact, account and payment details (last four card digits); location of your phone or some Ring devices
-        with consent; where devices are installed, settings and Wi-Fi details; app use and IP address; data from linked
-        services; video, audio, images, motion, temperature and light.
+        with consent; where devices are installed, settings and Wi-Fi details; app use and IP address; data from linked services;
+        video, audio, images, motion, temperature and light.
       source: https://ring.com/privacy-notice
     recipients:
       statement: Affiliates; suppliers, such as for marketing, support, orders, analytics and storage; business partners,
-        including Works With Ring, payment and fraud prevention firms; authorities where the law requires, or to prevent
-        harm or loss; a buyer of the business; others with consent.
+        including Works With Ring, payment and fraud prevention firms; authorities where the law requires, or to prevent harm
+        or loss; a buyer of the business; others with consent.
       source: https://ring.com/privacy-notice
     regions:
       statement: Not stated in the policy.
       source: https://ring.com/privacy-notice
     transfers:
-      statement: Takes part in the EU-US and Swiss-US Data Privacy Frameworks and the UK Extension. It says nothing else
-        about transfers.
+      statement: Takes part in the EU-US and Swiss-US Data Privacy Frameworks and the UK Extension. It says nothing else about
+        transfers.
       source: https://ring.com/privacy-notice
     retention:
     - data: Personal information
       period: Not stated in the policy.
       source: https://ring.com/privacy-notice
     - data: Recordings
-      period: During your recording subscription, unless you delete them sooner. Recordings you share on Ring Neighbors
-        are kept whether or not you subscribe
+      period: During your recording subscription, unless you delete them sooner. Recordings you share on Ring Neighbors are
+        kept whether or not you subscribe
       source: https://ring.com/privacy-notice
     answers:
       purposes:
@@ -286,8 +287,8 @@ by_region:
         source: https://ring.com/privacy-notice
       advertising:
         answer: 'yes'
-        statement: Used for offers and for adverts based on your interests; ad networks track activity on its sites and
-          others. You can unsubscribe from promotions and use opt-out sites for ad networks.
+        statement: Used for offers and for adverts based on your interests; ad networks track activity on its sites and others.
+          You can unsubscribe from promotions and use opt-out sites for ad networks.
         source: https://ring.com/privacy-notice
       ai_training:
         answer: not_stated
@@ -320,13 +321,13 @@ by_region:
         source: https://ring.com/privacy-notice
       deletion:
         answer: some
-        statement: Anyone can delete recordings in their account at any time. Other data only where the law that applies
-          to you gives that right.
+        statement: Anyone can delete recordings in their account at any time. Other data only where the law that applies to
+          you gives that right.
         source: https://ring.com/privacy-notice
       object_or_limit:
         answer: some
-        statement: 'Only for adverts and promotions: unsubscribe from promotional messages and opt out of ad networks''
-          adverts based on your interests.'
+        statement: 'Only for adverts and promotions: unsubscribe from promotional messages and opt out of ad networks'' adverts
+          based on your interests.'
         source: https://ring.com/privacy-notice
       withdraw_consent:
         answer: not_stated
@@ -346,9 +347,10 @@ by_region:
       source: https://ring.com/privacy-notice
     - statement: Location is collected only if you agree. Features such as Geofence can then collect it in the background.
       source: https://ring.com/privacy-notice
+    settled: '2026-12-30'
 notes:
-- In the EU and UK notices, you are the controller for recordings and Ring is the processor. The US notice doesn't make
-  that distinction.
+- In the EU and UK notices, you are the controller for recordings and Ring is the processor. The US notice doesn't make that
+  distinction.
 gaps:
 - The US notice links to a Generative AI Development Disclosure and to US State Law Disclosures, which have not been read.
   They may answer the AI, sale and rights questions for the US.

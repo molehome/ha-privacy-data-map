@@ -25,6 +25,9 @@ policies:
     answers.advertising:
       section: How we use your information
       from: Send you marketing material in line with your
+    answers.ai_companies:
+      section: How We Share Information
+      from: If you choose to benefit from
     answers.access:
       section: Your Rights
       from: You have the right as an individual
@@ -80,6 +83,10 @@ policies:
     answers.ai_processing:
       section: Our Use of Personal Information
       from: In addition, when we process data we collect
+    answers.ai_companies:
+      section: Our Use of Personal Information
+      from: To support our Products, we may
+      to: which may be provided by vendors
     answers.automated_decisions:
       section: Our Use of Personal Information
       from: In addition, when we process data we collect

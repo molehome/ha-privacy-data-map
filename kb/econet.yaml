@@ -4,6 +4,7 @@ name: Rheem EcoNet
 vendor: Rheem
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -22,8 +23,8 @@ controllers:
   source: https://www.rheem.com/legal/
 stated_data:
   statement: 'In the app: name, phone, email, IP address, geolocation and account name; from connected products, internal
-    and surrounding temperature, usage history, how they work and other statistics. Also product registration, purchase,
-    warranty and payment details, call recordings and website use.'
+    and surrounding temperature, usage history, how they work and other statistics. Also product registration, purchase, warranty
+    and payment details, call recordings and website use.'
   source: https://www.rheem.com/legal/
 recipients:
   statement: Affiliates; service providers; contractors and plumbers; financing and rebate companies you ask about; companies
@@ -51,9 +52,9 @@ retention:
   source: https://www.rheem.com/legal/
 answers:
   purposes:
-    statement: Run your app account and connected products, send fault alerts and status updates, set your home location
-      and save energy when you're away, handle registration and warranties, answer you, improve and develop products, show
-      you adverts, prevent fraud and follow the law.
+    statement: Run your app account and connected products, send fault alerts and status updates, set your home location and
+      save energy when you're away, handle registration and warranties, answer you, improve and develop products, show you
+      adverts, prevent fraud and follow the law.
     source: https://www.rheem.com/legal/
   sold:
     answer: 'no'
@@ -94,8 +95,7 @@ answers:
     source: https://www.rheem.com/legal/
   correction:
     answer: some
-    statement: Depending on where you live, you may be able to have inaccurate or incomplete data removed, corrected or
-      completed.
+    statement: Depending on where you live, you may be able to have inaccurate or incomplete data removed, corrected or completed.
     source: https://www.rheem.com/legal/
   deletion:
     answer: some
@@ -119,8 +119,8 @@ answers:
     source: https://www.rheem.com/legal/
   requests:
     statement: Use the web form, email compliancemanager@rheem.com, call (770) 351-3000 or write to the Chief Privacy Officer
-      in Atlanta. You must verify your identity, and an agent can ask for you. Answers take 30 to 90 days, depending on
-      where you live.
+      in Atlanta. You must verify your identity, and an agent can ask for you. Answers take 30 to 90 days, depending on where
+      you live.
     source: https://www.rheem.com/legal/
 user_controls:
 - statement: Location is used to save energy when you're away from home. This is optional and is controlled in the app.

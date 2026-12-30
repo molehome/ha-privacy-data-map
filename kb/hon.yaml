@@ -4,6 +4,7 @@ name: hOn
 vendor: Haier Europe (Candy, Hoover, Haier)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -63,9 +64,8 @@ answers:
     source: https://go.he.services/privacy/V3/en_GB/privacy.html
   advertising:
     answer: 'yes'
-    statement: 'With consent: its own promotions, and giving data to partners in insurance, finance, energy and more for
-      their marketing. Without asking: emails about similar products and sorting customers into groups. You can object to
-      both.'
+    statement: 'With consent: its own promotions, and giving data to partners in insurance, finance, energy and more for their
+      marketing. Without asking: emails about similar products and sorting customers into groups. You can object to both.'
     source: https://go.he.services/privacy/V3/en_GB/privacy.html
   ai_training:
     answer: not_stated

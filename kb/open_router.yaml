@@ -4,6 +4,7 @@ name: OpenRouter
 vendor: OpenRouter
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,9 +20,9 @@ controllers:
   role: controller
   source: https://openrouter.ai/privacy
 stated_data:
-  statement: Name, address, email, phone and account details; what you send to AI models, including text, images, audio
-    and video; files you store; purchases; searches; survey answers; messages to it; IP address, device and browser details,
-    pages visited, and general or, if you give it, precise location.
+  statement: Name, address, email, phone and account details; what you send to AI models, including text, images, audio and
+    video; files you store; purchases; searches; survey answers; messages to it; IP address, device and browser details, pages
+    visited, and general or, if you give it, precise location.
   source: https://openrouter.ai/privacy
 recipients:
   statement: The AI model providers you or automatic routing choose; suppliers; affiliates and partners; Google, Meta, LinkedIn
@@ -61,8 +62,7 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used for marketing emails and targeted adverts, with hashed email, site activity and purchases shared with
-      ad platforms. Opt out with Your Privacy Choices, Global Privacy Control or account settings, and unsubscribe from
-      emails.
+      ad platforms. Opt out with Your Privacy Choices, Global Privacy Control or account settings, and unsubscribe from emails.
     source: https://openrouter.ai/privacy
   ai_training:
     answer: some
@@ -75,8 +75,8 @@ answers:
     source: https://openrouter.ai/privacy
   ai_companies:
     answer: 'yes'
-    statement: To the model providers you or automatic routing choose. They may keep and use what you send and get back
-      under their own terms. The policy links to a list instead of naming them.
+    statement: To the model providers you or automatic routing choose. They may keep and use what you send and get back under
+      their own terms. The policy links to a list instead of naming them.
     source: https://openrouter.ai/privacy
   ai_opt_out:
     answer: some
@@ -89,13 +89,12 @@ answers:
     source: https://openrouter.ai/privacy
   access:
     answer: 'yes'
-    statement: Review your data on your profile page or ask for it by email. A right to a full copy depends on where you
-      live.
+    statement: Review your data on your profile page or ask for it by email. A right to a full copy depends on where you live.
     source: https://openrouter.ai/privacy
   correction:
     answer: 'yes'
-    statement: Change your data on your profile page or ask by email. It may refuse if the change would break the law or
-      make the data wrong.
+    statement: Change your data on your profile page or ask by email. It may refuse if the change would break the law or make
+      the data wrong.
     source: https://openrouter.ai/privacy
   deletion:
     answer: 'yes'

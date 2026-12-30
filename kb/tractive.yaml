@@ -4,6 +4,7 @@ name: Tractive
 vendor: Tractive
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -51,8 +52,8 @@ answers:
     source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
   sold:
     answer: 'no'
-    statement: A summary beside the policy says it doesn't sell your data. The policy calls these summaries not legally
-      binding, and the main text doesn't mention selling.
+    statement: A summary beside the policy says it doesn't sell your data. The policy calls these summaries not legally binding,
+      and the main text doesn't mention selling.
     source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
   advertising:
     answer: 'yes'
@@ -106,9 +107,9 @@ answers:
       Commissioner''s Office.'
     source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
   requests:
-    statement: Use your account settings, email privacy@tractive.com or write to Tractive in Pasching, Austria. The data
-      protection officer is at dataprotectionofficer@tractive.com. California requests are checked against your account
-      and may need ID.
+    statement: Use your account settings, email privacy@tractive.com or write to Tractive in Pasching, Austria. The data protection
+      officer is at dataprotectionofficer@tractive.com. California requests are checked against your account and may need
+      ID.
     source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 user_controls:
 - statement: Unlink Strava in the app at any time. Walks already sent stay on Strava.

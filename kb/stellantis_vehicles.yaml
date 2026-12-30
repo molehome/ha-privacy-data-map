@@ -4,6 +4,7 @@ name: Stellantis Vehicles
 vendor: Stellantis (Peugeot, Citroën, DS, Opel, Fiat, Jeep and others)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -21,14 +22,13 @@ controllers:
   role: controller
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 stated_data:
-  statement: What you give it; data from your browser, device and the app; what it infers from your activity; location,
-    if you share it; data from partners and public sources; and vehicle data such as location, speed, distances, engine
-    times and diagnostics.
+  statement: What you give it; data from your browser, device and the app; what it infers from your activity; location, if
+    you share it; data from partners and public sources; and vehicle data such as location, speed, distances, engine times
+    and diagnostics.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 recipients:
   statement: Its staff and suppliers; its dealer network and car makers; authorities; and, only with your consent, selected
-    partners for their own marketing and profiling, which can include vehicle data. Partners include banks, insurers and
-    retailers.
+    partners for their own marketing and profiling, which can include vehicle data. Partners include banks, insurers and retailers.
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 regions:
   statement: May be stored and processed outside your country, including in the European Union, the United States and any
@@ -52,9 +52,8 @@ retention:
   source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
 answers:
   purposes:
-    statement: Provide services; keep data correct; detect faults; send promotions; analyse preferences and personalise;
-      improve services; share with partners for their marketing and profiling; meet legal and tax duties; and protect its
-      interests.
+    statement: Provide services; keep data correct; detect faults; send promotions; analyse preferences and personalise; improve
+      services; share with partners for their marketing and profiling; meet legal and tax duties; and protect its interests.
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   sold:
     answer: not_stated
@@ -62,8 +61,8 @@ answers:
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   advertising:
     answer: some
-    statement: 'Only with consent: promotions, personalised adverts, and sharing with partners for their own
-      marketing. Withdraw consent or object on its privacy portal.'
+    statement: 'Only with consent: promotions, personalised adverts, and sharing with partners for their own marketing. Withdraw
+      consent or object on its privacy portal.'
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   ai_training:
     answer: not_stated
@@ -108,8 +107,8 @@ answers:
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   complain:
     answer: 'yes'
-    statement: To the competent supervisory authority. It says the Italian one, the Garante, is currently competent for
-      Stellantis Europe. No UK regulator is named.
+    statement: To the competent supervisory authority. It says the Italian one, the Garante, is currently competent for Stellantis
+      Europe. No UK regulator is named.
     source: https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB
   requests:
     statement: Use privacyportal.stellantis.com or email the data protection officer at dataprotectionofficer@stellantis.com.

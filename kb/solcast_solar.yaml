@@ -4,6 +4,7 @@ name: Solcast PV Forecast (custom)
 vendor: Solcast
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -37,13 +38,13 @@ transfers:
   source: https://solcast.com/privacy-policy
 retention:
 - data: Personal information
-  period: As long as its purposes need, and no longer than you have an account, unless the law requires or allows more.
-    Some may be kept after closure to prevent fraud, fix problems or enforce terms
+  period: As long as its purposes need, and no longer than you have an account, unless the law requires or allows more. Some
+    may be kept after closure to prevent fraud, fix problems or enforce terms
   source: https://solcast.com/privacy-policy
 answers:
   purposes:
-    statement: Run your account, provide and secure the service, answer you, send notices and marketing, analyse use, do
-      research to develop its technology, prevent fraud and follow the law.
+    statement: Run your account, provide and secure the service, answer you, send notices and marketing, analyse use, do research
+      to develop its technology, prevent fraud and follow the law.
     source: https://solcast.com/privacy-policy
   sold:
     answer: 'no'

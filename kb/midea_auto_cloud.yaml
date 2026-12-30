@@ -4,6 +4,7 @@ name: Midea Auto Cloud
 vendor: Midea SmartHome (MSmartHome)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,8 +28,8 @@ stated_data:
   source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
 recipients:
   statement: Midea staff and global branches; suppliers for cloud, video, IT, support and moderation; Zendesk, for survey
-    chats; advertising partners (US state section); apps you link; others with your consent; authorities; and a buyer of
-    the business.
+    chats; advertising partners (US state section); apps you link; others with your consent; authorities; and a buyer of the
+    business.
   source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
 regions:
   statement: Data centres are in the US, Germany, Russia and Singapore. EEA data is kept in Germany, Russian data in Russia,
@@ -58,8 +59,8 @@ retention:
   source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
 answers:
   purposes:
-    statement: Run your account, control and update devices, find faults, give support, suggest device settings, analyse
-      and improve products, send marketing, prevent fraud and follow the law.
+    statement: Run your account, control and update devices, find faults, give support, suggest device settings, analyse and
+      improve products, send marketing, prevent fraud and follow the law.
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   sold:
     answer: some
@@ -69,8 +70,8 @@ answers:
   advertising:
     answer: 'yes'
     statement: App notifications about products, based on your devices and app use, which you can turn off; and marketing
-      emails if you agree, with an unsubscribe link. The US state section says advertising partners get data, and gives
-      a right to opt out.
+      emails if you agree, with an unsubscribe link. The US state section says advertising partners get data, and gives a
+      right to opt out.
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   ai_training:
     answer: 'no'
@@ -97,8 +98,8 @@ answers:
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   access:
     answer: 'yes'
-    statement: Ask for a copy, or export your personal information from Account and Security in the app's settings. You
-      can also ask for the data your appliances produce.
+    statement: Ask for a copy, or export your personal information from Account and Security in the app's settings. You can
+      also ask for the data your appliances produce.
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   correction:
     answer: 'yes'
@@ -106,13 +107,13 @@ answers:
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   deletion:
     answer: 'yes'
-    statement: Delete your account in the app's settings, or ask for your account or data to be deleted. Records the law
-      requires are kept.
+    statement: Delete your account in the app's settings, or ask for your account or data to be deleted. Records the law requires
+      are kept.
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: ask to restrict use if you dispute that your data is accurate or lawfully used, and refuse its use
-      for profiling, automated decisions and direct marketing. Services may then stop working normally.'
+    statement: 'Both: ask to restrict use if you dispute that your data is accurate or lawfully used, and refuse its use for
+      profiling, automated decisions and direct marketing. Services may then stop working normally.'
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   withdraw_consent:
     answer: 'yes'
@@ -124,8 +125,8 @@ answers:
     statement: To the authority where you live, or in the EU member state where your data is used.
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
   requests:
-    statement: Email mideadpo@midea.com, or mideaDPOMAC@midea.com in the United States, where there is also a web form.
-      It aims to answer within a month. It may refuse if the law where you live doesn't give you the right.
+    statement: Email mideadpo@midea.com, or mideaDPOMAC@midea.com in the United States, where there is also a web form. It
+      aims to answer within a month. It may refuse if the law where you live doesn't give you the right.
     source: https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html
 user_controls:
 - statement: Turn off marketing notifications and research messages in the app's settings.

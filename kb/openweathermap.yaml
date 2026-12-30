@@ -4,6 +4,7 @@ name: OpenWeatherMap
 vendor: OpenWeather
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,9 +26,9 @@ stated_data:
     payments. On the website: IP address, device and use.'
   source: https://openweather.co.uk/privacy-policy
 recipients:
-  statement: Group companies in Latvia and the USA; professional advisers in the USA; UK tax and other authorities; and
-    possible investors or buyers of the business. Other companies get it for marketing only if you opt in. API usage isn't
-    shared with outside companies.
+  statement: Group companies in Latvia and the USA; professional advisers in the USA; UK tax and other authorities; and possible
+    investors or buyers of the business. Other companies get it for marketing only if you opt in. API usage isn't shared with
+    outside companies.
   source: https://openweather.co.uk/privacy-policy
 regions:
   statement: Not stated in the policy.
@@ -58,8 +59,7 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used to choose and send offers if you opted in, and other companies need your opt-in. Your company name and
-      business contact details may appear in its promotional material unless you opt out. You can stop marketing at any
-      time.
+      business contact details may appear in its promotional material unless you opt out. You can stop marketing at any time.
     source: https://openweather.co.uk/privacy-policy
   ai_training:
     answer: not_stated
@@ -83,8 +83,8 @@ answers:
     source: https://openweather.co.uk/privacy-policy
   access:
     answer: 'yes'
-    statement: Ask for a copy, usually free, or have it sent to you or another company in a machine-readable format. It
-      says rights apply "under certain circumstances".
+    statement: Ask for a copy, usually free, or have it sent to you or another company in a machine-readable format. It says
+      rights apply "under certain circumstances".
     source: https://openweather.co.uk/privacy-policy
   correction:
     answer: 'yes'
@@ -97,8 +97,8 @@ answers:
     source: https://openweather.co.uk/privacy-policy
   object_or_limit:
     answer: 'yes'
-    statement: 'Both: object to direct marketing, or to use based on legitimate interest because of your situation, and
-      ask for use to be suspended in set cases.'
+    statement: 'Both: object to direct marketing, or to use based on legitimate interest because of your situation, and ask
+      for use to be suspended in set cases.'
     source: https://openweather.co.uk/privacy-policy
   withdraw_consent:
     answer: 'yes'
@@ -110,8 +110,8 @@ answers:
     statement: At any time, to the UK's Information Commissioner's Office. OpenWeather asks to hear from you first.
     source: https://openweather.co.uk/privacy-policy
   requests:
-    statement: Contact OpenWeather, for example at info@openweathermap.org or by post in London. It may ask you to prove
-      who you are, and tries to answer within a month.
+    statement: Contact OpenWeather, for example at info@openweathermap.org or by post in London. It may ask you to prove who
+      you are, and tries to answer within a month.
     source: https://openweather.co.uk/privacy-policy
 notes:
 - The integration sends your home's coordinates with your API key.

@@ -139,10 +139,21 @@ def test_only_our_own_entry_is_marked_as_ours() -> None:
     assert own == {"privacy_data_map"}
 
 
-def test_unknown_or_missing_medal_is_needs_review() -> None:
-    entry = _entries()["hive"]
+def test_unknown_or_missing_medal() -> None:
+    entry = {k: v for k, v in _entries()["hive"].items() if k != "settled"}
     assert kb.summarise(entry)["medal"] == "none"
     assert kb.summarise({**entry, "_medal": {"medal": "platinum"}})["medal"] == "none"
+
+
+def test_bronze_is_in_the_entry_and_people_come_first() -> None:
+    entry = {**_entries()["hive"], "settled": "2026-12-30"}
+    assert kb.summarise(entry)["medal"] == "bronze"
+    for medal in ("silver", "gold", "disputed"):
+        assert kb.summarise({**entry, "_medal": {"medal": medal}})["medal"] == medal
+    # Each region's policy is read by itself.
+    region = {**_regional_entry(), "settled": "2026-12-30"}
+    assert kb.summarise(region, region="GB")["medal"] == "bronze"
+    assert kb.summarise(region, region="US")["medal"] == "none"
 
 
 def test_no_policy_list_matches_incomplete_entries() -> None:
@@ -222,16 +233,16 @@ def test_regional_block_has_its_own_medal_and_review_page() -> None:
     entry = {
         **_regional_entry(),
         "_medal": {"medal": "gold", "as_of": "2026-12-01"},
-        "_medal_regions": {"US": {"medal": "bronze", "as_of": "2026-12-01"}},
+        "_medal_regions": {"US": {"medal": "silver", "as_of": "2026-12-01"}},
     }
     us = kb.summarise(entry, region="US")
-    assert us["medal"] == "bronze"
+    assert us["medal"] == "silver"
     assert us["review_url"].endswith("/review/x/us/")
     gb = kb.summarise(entry, region="GB")
     assert gb["medal"] == "gold"
     assert gb["review_url"].endswith("/review/x/")
-    live = {"as_of": "2026-12-20T00:00:00Z", "entries": {"x@us": {"medal": "silver"}}}
-    assert kb.summarise(entry, region="US", live=live)["medal"] == "silver"
+    live = {"as_of": "2026-12-20T00:00:00Z", "entries": {"x@us": {"medal": "gold"}}}
+    assert kb.summarise(entry, region="US", live=live)["medal"] == "gold"
 
 
 def test_regional_block_never_inherits_another_regions_statements() -> None:

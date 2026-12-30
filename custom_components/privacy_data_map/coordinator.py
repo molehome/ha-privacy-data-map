@@ -511,7 +511,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         return exposures_view(self.data, self.baseline["accepted"])
 
     def needs_review(self) -> list[dict[str, Any]]:
-        """Integrations here that send data out, whose entry nobody has reviewed.
+        """Integrations here that send data out, whose entry no person has reviewed.
 
         From the medals already on this system: nothing is looked up. Empty once the
         user closed it, until there is one that wasn't on the list then.
@@ -527,7 +527,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             if record.kb
             and record.connection == CONNECTION_CLOUD
             and record.leaves_home is not False
-            and record.kb["medal"] == "none"
+            and record.kb["medal"] in {"none", "bronze"}
             and record.kb["review_url"]
         ]
         if {row["domain"] for row in rows} <= set(self.baseline["reviews_closed"]):

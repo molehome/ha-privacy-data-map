@@ -4,6 +4,7 @@ name: Renault (My Renault)
 vendor: Renault
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,13 +30,13 @@ controllers:
   source: https://www.renault.co.uk/data-privacy.html
 stated_data:
   statement: VIN, mileage, range, tyre pressure, battery level, connection status and charging history; charging schedule;
-    position at the end of each trip; app and service logs. Other services also use destinations, driving style, voice,
-    contact details and vehicle faults.
+    position at the end of each trip; app and service logs. Other services also use destinations, driving style, voice, contact
+    details and vehicle faults.
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 recipients:
   statement: Dealers; Renault group companies, including its finance arm; IT, payment, breakdown and marketing suppliers;
-    insurers; credit, fraud and debt agencies; Facebook, Google and other advertising partners; partners such as Bosch,
-    Cerence and data brokers; a buyer of the business; authorities.
+    insurers; credit, fraud and debt agencies; Facebook, Google and other advertising partners; partners such as Bosch, Cerence
+    and data brokers; a buyer of the business; authorities.
   source: https://www.renault.co.uk/data-privacy.html
 regions:
   statement: On secure servers. Data is processed in the European Economic Area whenever possible, but some suppliers are
@@ -68,8 +69,8 @@ retention:
   period: 180 days by Renault and 5 years by the partner insurer, depending on the country
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 - data: Reno avatar
-  period: Connection data while your profile is active; location and usage data for 4 weeks. No separate period is given
-    for voice
+  period: Connection data while your profile is active; location and usage data for 4 weeks. No separate period is given for
+    voice
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 - data: Data used to improve products, with your consent
   period: 8 years; location data 3 years
@@ -84,14 +85,14 @@ retention:
   period: 12 months after it's collected
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 - data: Other data
-  period: As long as needed for the contract, request, account or law. An account counts as inactive after 3 years. Some
-    data is archived for legal claims
+  period: As long as needed for the contract, request, account or law. An account counts as inactive after 3 years. Some data
+    is archived for legal claims
   source: https://www.renault.co.uk/data-privacy.html
 answers:
   purposes:
-    statement: Run connected services, navigation, driving aids, battery and maintenance services; handle enquiries,
-      orders, contracts, repairs, recalls and accounts; security and legal duties; surveys and studies; improve products,
-      including partners' with your consent; marketing and profiling.
+    statement: Run connected services, navigation, driving aids, battery and maintenance services; handle enquiries, orders,
+      contracts, repairs, recalls and accounts; security and legal duties; surveys and studies; improve products, including
+      partners' with your consent; marketing and profiling.
     source: https://www.renault.co.uk/data-privacy.html
   sold:
     answer: not_stated
@@ -99,8 +100,8 @@ answers:
     source: https://www.renault.co.uk/data-privacy.html
   advertising:
     answer: 'yes'
-    statement: Shared with Facebook, Google and other partners for personalised adverts without asking first. Marketing
-      emails and texts only if you agree. Unsubscribe, change preferences in My Renault, or object to marketing and profiling.
+    statement: Shared with Facebook, Google and other partners for personalised adverts without asking first. Marketing emails
+      and texts only if you agree. Unsubscribe, change preferences in My Renault, or object to marketing and profiling.
     source: https://www.renault.co.uk/data-privacy.html
   ai_training:
     answer: not_stated
@@ -114,9 +115,9 @@ answers:
     source: https://www.renault.co.uk/renault-connect/connected-services-data.html
   ai_companies:
     answer: some
-    statement: 'If you use the Reno avatar: Cerence, whose Chat Pro tool relies on sources including ChatGPT. The page
-      doesn''t say what data they receive. Cars with Google built in can use Google Assistant for voice commands, which
-      it doesn''t call AI.'
+    statement: 'If you use the Reno avatar: Cerence, whose Chat Pro tool relies on sources including ChatGPT. The page doesn''t
+      say what data they receive. Cars with Google built in can use Google Assistant for voice commands, which it doesn''t
+      call AI.'
     source: https://www.renault.co.uk/renault-connect/connected-services-data.html
   ai_opt_out:
     answer: not_stated
@@ -134,8 +135,7 @@ answers:
     source: https://www.renault.co.uk/data-privacy.html
   correction:
     answer: 'yes'
-    statement: You can correct data that is inaccurate or incomplete. Contact details can be changed in your My Renault
-      account.
+    statement: You can correct data that is inaccurate or incomplete. Contact details can be changed in your My Renault account.
     source: https://www.renault.co.uk/data-privacy.html
   deletion:
     answer: 'yes'
@@ -148,8 +148,7 @@ answers:
     source: https://www.renault.co.uk/data-privacy.html
   withdraw_consent:
     answer: 'yes'
-    statement: At any time, for anything based on your consent. Without location data, some connected services may stop
-      working.
+    statement: At any time, for anything based on your consent. Without location data, some connected services may stop working.
     source: https://www.renault.co.uk/data-privacy.html
   complain:
     answer: 'yes'
@@ -170,8 +169,8 @@ notes:
 - The privacy notice also lists family and work situation, payment and transaction data, contracts and order history, contacts
   with Renault, vehicle preferences, and use of its websites, apps and messages.
 - For Google built-in, the page refers to Google's own privacy policy.
-- Only the connected-services page covers what each service collects and keeps, and the use of ChatGPT. Only the privacy
-  notice covers who is responsible, advertising, transfers and your rights.
+- Only the connected-services page covers what each service collects and keeps, and the use of ChatGPT. Only the privacy notice
+  covers who is responsible, advertising, transfers and your rights.
 - For navigation, the connected-services page says Google and TomTom get a temporary technical ID, not the VIN.
 - With your consent, location, technical and vehicle use data is used to improve products of Renault and its partners. The
   partner types listed include data brokers. The notice doesn't say whether data is sold.

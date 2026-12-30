@@ -4,6 +4,7 @@ name: MeteoAlarm
 vendor: MeteoAlarm (EUMETNET)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -27,8 +28,8 @@ recipients:
   statement: EUMETNET staff; representatives of its member weather services; and its web companies, Celad and NFRANCE.
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 regions:
-  statement: The website is on servers in France. Emails and contact forms are kept in EUMETNET's own email systems; it
-    doesn't say where those are.
+  statement: The website is on servers in France. Emails and contact forms are kept in EUMETNET's own email systems; it doesn't
+    say where those are.
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 transfers:
   statement: Data may be shared with members in Montenegro, North Macedonia, the UK, Serbia or Switzerland where necessary.
@@ -52,8 +53,8 @@ answers:
     source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
   advertising:
     answer: some
-    statement: It says data is never used for unrelated commercial marketing. It may occasionally contact you about its
-      own activities, events or surveys, and you can ask it not to.
+    statement: It says data is never used for unrelated commercial marketing. It may occasionally contact you about its own
+      activities, events or surveys, and you can ask it not to.
     source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
   ai_training:
     answer: not_stated

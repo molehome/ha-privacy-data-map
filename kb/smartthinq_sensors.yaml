@@ -4,6 +4,7 @@ name: SmartThinQ LGE Sensors (custom)
 vendor: LG Electronics
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -29,9 +30,9 @@ controllers:
   role: joint controller with the local LG company for profiling
   source: https://www.lg.com/uk/privacy/
 stated_data:
-  statement: Account details; home name and address; appliance settings, history, faults and power use; network details
-    and IP address; location; voice recordings and voiceprints; photos and video from appliance cameras; air conditioner
-    presence sensing; vacuum maps; data brokers' data.
+  statement: Account details; home name and address; appliance settings, history, faults and power use; network details and
+    IP address; location; voice recordings and voiceprints; photos and video from appliance cameras; air conditioner presence
+    sensing; vacuum maps; data brokers' data.
   source: https://www.lg.com/uk/privacy/
 recipients:
   statement: LG companies; suppliers, including outside AI services; makers of devices you connect; resellers; social networks
@@ -42,13 +43,13 @@ regions:
   statement: Inside and outside your own country, in particular South Korea and the United States.
   source: https://www.lg.com/uk/privacy/
 transfers:
-  statement: South Korea is recognised as protecting data adequately. For countries that aren't, measures include model
-    clauses approved by the EU, UK and Switzerland, or sometimes your explicit consent. You can ask for a copy.
+  statement: South Korea is recognised as protecting data adequately. For countries that aren't, measures include model clauses
+    approved by the EU, UK and Switzerland, or sometimes your explicit consent. You can ask for a copy.
   source: https://www.lg.com/uk/privacy/
 retention:
 - data: Personal information
-  period: 'No fixed period: at least while it''s used for the services, and as long as its purpose, a contract, the law
-    or a dispute needs, or longer for statistics once anonymised'
+  period: 'No fixed period: at least while it''s used for the services, and as long as its purpose, a contract, the law or
+    a dispute needs, or longer for statistics once anonymised'
   source: https://www.lg.com/uk/privacy/
 - data: Your data after you delete your whole LG Account
   period: Three months, unless the law requires otherwise
@@ -59,8 +60,8 @@ retention:
 answers:
   purposes:
     statement: Provide and personalise services, including AI features; orders and support; marketing, adverts and profiles;
-      improve products and study usage; energy saving and carbon credit programmes; security, fraud prevention, running
-      the business and the law.
+      improve products and study usage; energy saving and carbon credit programmes; security, fraud prevention, running the
+      business and the law.
     source: https://www.lg.com/uk/privacy/
   sold:
     answer: not_stated
@@ -91,8 +92,8 @@ answers:
     source: https://www.lg.com/uk/privacy/
   automated_decisions:
     answer: some
-    statement: It uses automated decision-making to personalise and improve products, but says AI makes no decision with
-      legal or similarly significant effects without human oversight. You can ask for human review where the law allows.
+    statement: It uses automated decision-making to personalise and improve products, but says AI makes no decision with legal
+      or similarly significant effects without human oversight. You can ask for human review where the law allows.
     source: https://www.lg.com/uk/privacy/
   access:
     answer: 'yes'

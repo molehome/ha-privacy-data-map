@@ -66,7 +66,8 @@ def main() -> int:
     entries = {
         d: {"medal": v["medal"]}
         for d, v in sorted(data.items())
-        if v["medal"] != "none"
+        # Bronze comes from AI alone, and is in the entry itself.
+        if v["medal"] not in {"none", "bronze"}
     }
     current = json.loads(OUT.read_text()) if OUT.exists() else {"entries": None}
     if current.get("entries") == entries:

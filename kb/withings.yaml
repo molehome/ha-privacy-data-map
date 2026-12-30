@@ -4,6 +4,7 @@ name: Withings
 vendor: Withings
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,8 +26,8 @@ controllers:
   source: https://www.withings.com/eu/en/privacy-policy
 stated_data:
   statement: Name, email, phone, address, date of birth, height, weight, country, payment details; health and activity measurements,
-    which can include sex life; location if you allow it; IP and MAC addresses, phone details, app use; support requests
-    and research answers.
+    which can include sex life; location if you allow it; IP and MAC addresses, phone details, app use; support requests and
+    research answers.
   source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 recipients:
   statement: Withings' subsidiaries; suppliers on a separate list; apps you connect; advertising platforms (no health data);
@@ -97,8 +98,8 @@ answers:
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   ai_opt_out:
     answer: 'yes'
-    statement: AI personalisation is based on your consent, at least for health data. You can withdraw it at any time by
-      turning the feature off in the app settings.
+    statement: AI personalisation is based on your consent, at least for health data. You can withdraw it at any time by turning
+      the feature off in the app settings.
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   automated_decisions:
     answer: some
@@ -107,8 +108,8 @@ answers:
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   access:
     answer: 'yes'
-    statement: See it in your account or through customer support. You can also ask for your data in order to pass it to
-      another company.
+    statement: See it in your account or through customer support. You can also ask for your data in order to pass it to another
+      company.
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   correction:
     answer: 'yes'
@@ -116,8 +117,8 @@ answers:
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   deletion:
     answer: 'yes'
-    statement: Delete it through your account or customer support. Withings asks its suppliers to delete it too. Backups
-      already made aren't changed.
+    statement: Delete it through your account or customer support. Withings asks its suppliers to delete it too. Backups already
+      made aren't changed.
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   object_or_limit:
     answer: 'yes'
@@ -126,16 +127,16 @@ answers:
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   withdraw_consent:
     answer: 'yes'
-    statement: At any time, for each use based on consent, mostly in the app settings. For health data, by deleting your
-      account. It only affects future use.
+    statement: At any time, for each use based on consent, mostly in the app settings. For health data, by deleting your account.
+      It only affects future use.
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   complain:
     answer: 'yes'
     statement: To the French data protection authority, CNIL.
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
   requests:
-    statement: Email privacy@withings.com or write to the DPO, 2 rue Maurice Hartmann, 92130 Issy-les-Moulineaux. Access
-      and deletion also work through your account or customer support. It may ask for proof of identity.
+    statement: Email privacy@withings.com or write to the DPO, 2 rue Maurice Hartmann, 92130 Issy-les-Moulineaux. Access and
+      deletion also work through your account or customer support. It may ask for proof of identity.
     source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 user_controls:
 - statement: Turn off the AI personalisation feature in the app settings.
@@ -145,8 +146,8 @@ user_controls:
 notes:
 - The policy says it applies to everyone. People in the United States have a separate policy from Withings Inc., in force
   since 5 January 2026, which has not been read.
-- The policy says pseudonymised data is used to improve products, including how well its algorithms perform. It doesn't
-  say this trains AI.
+- The policy says pseudonymised data is used to improve products, including how well its algorithms perform. It doesn't say
+  this trains AI.
 - The policy says it does no profiling, but also describes grouping users by interests to choose messages and adverts.
 - Connected apps become responsible for the data they receive. Withings can't make sure they delete it.
 gaps:

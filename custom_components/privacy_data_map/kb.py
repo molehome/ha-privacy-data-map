@@ -28,7 +28,7 @@ OVERDUE_DAYS = 365
 # Links the panel shows. The integration contacts this site only if the user
 # turns on live medal updates (off by default; see live_medals.py).
 SITE = "https://privacydatamap.org"
-MEDALS = ("gold", "silver", "bronze", "disputed")
+PEOPLE_MEDALS = ("gold", "silver", "disputed")
 # Regions an entry can carry its own policy for. EU covers the EU and EEA.
 REGIONS = ("EU", "GB", "US", "CA", "AU")
 EEA = frozenset(
@@ -109,6 +109,10 @@ def merge_region(entry: dict[str, Any], block: dict[str, Any]) -> dict[str, Any]
     policy; otherwise another region's statements would be shown as this one's.
     """
     base = dict(entry)
+    # Each region's policy is read by itself.
+    base.pop("settled", None)
+    if "settled" in block:
+        base["settled"] = block["settled"]
     if "global" not in (entry.get("scope") or []):
         for key in REGIONAL_FIELDS:
             base.pop(key, None)
@@ -220,6 +224,9 @@ def effective_medal(
 ) -> tuple[str, str | None, str]:
     """Medal level, its date and where it came from (release or live).
 
+    Silver, Gold and Disputed come from people's reviews. Without one, an entry whose
+    two AI readings were settled is Bronze: that is in the entry, never in a download.
+
     Live medals (only when the user turned them on) win when they are at least
     as new as the snapshot bundled with the release.
     """
@@ -232,7 +239,9 @@ def effective_medal(
     if live and str(live.get("as_of") or "")[:10] >= str(as_of or ""):
         medal = (live.get("entries", {}).get(key) or {}).get("medal")
         as_of, source = str(live["as_of"])[:10], "live"
-    return (medal if medal in MEDALS else "none"), as_of, source
+    if medal in PEOPLE_MEDALS:
+        return medal, as_of, source
+    return ("bronze" if entry.get("settled") else "none"), as_of, source
 
 
 def summarise(

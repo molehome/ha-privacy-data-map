@@ -4,6 +4,7 @@ name: Zaptec
 vendor: Zaptec
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -31,8 +32,8 @@ recipients:
     advisers and possible buyers. None are named.
   source: https://www.zaptec.com/policies/privacy-policy
 regions:
-  statement: On Zaptec's cloud servers. It doesn't say where they are. Some suppliers and partners are outside the EEA,
-    the UK or Switzerland, or handle data from there; no countries are named.
+  statement: On Zaptec's cloud servers. It doesn't say where they are. Some suppliers and partners are outside the EEA, the
+    UK or Switzerland, or handle data from there; no countries are named.
   source: https://www.zaptec.com/policies/privacy-policy
 transfers:
   statement: EU Standard Contractual Clauses, the UK International Data Transfer Addendum, contract terms that meet Swiss
@@ -43,8 +44,8 @@ retention:
   period: While active, then deleted or anonymised after a limited time that isn't given
   source: https://www.zaptec.com/policies/privacy-policy
 - data: Charging history
-  period: While the account is active, plus backup and claims periods. Records with the link to you removed may be kept
-    for good
+  period: While the account is active, plus backup and claims periods. Records with the link to you removed may be kept for
+    good
   source: https://www.zaptec.com/policies/privacy-policy
 - data: Web server logs
   period: A limited period that isn't given
@@ -54,8 +55,8 @@ retention:
   source: https://www.zaptec.com/policies/privacy-policy
 answers:
   purposes:
-    statement: Run chargers and cloud features, handle orders, payments and warranty, give support, find faults, improve
-      products, produce statistics, run flex and rewards programmes, secure its website and send marketing.
+    statement: Run chargers and cloud features, handle orders, payments and warranty, give support, find faults, improve products,
+      produce statistics, run flex and rewards programmes, secure its website and send marketing.
     source: https://www.zaptec.com/policies/privacy-policy
   sold:
     answer: not_stated
@@ -84,13 +85,13 @@ answers:
     source: https://www.zaptec.com/policies/privacy-policy
   automated_decisions:
     answer: 'no'
-    statement: It says it doesn't currently make decisions by automated means alone that have legal or
-      similarly significant effects on you.
+    statement: It says it doesn't currently make decisions by automated means alone that have legal or similarly significant
+      effects on you.
     source: https://www.zaptec.com/policies/privacy-policy
   access:
     answer: 'yes'
-    statement: Ask whether it holds data about you and see it. A portable copy covers data used by consent or contract.
-      Charging data is also in the Zaptec Portal and apps.
+    statement: Ask whether it holds data about you and see it. A portable copy covers data used by consent or contract. Charging
+      data is also in the Zaptec Portal and apps.
     source: https://www.zaptec.com/policies/privacy-policy
   correction:
     answer: 'yes'
@@ -110,8 +111,8 @@ answers:
     source: https://www.zaptec.com/policies/privacy-policy
   complain:
     answer: 'yes'
-    statement: Norway's Datatilsynet, the UK's ICO, Switzerland's FDPIC, your local authority in the EU or EEA, or your
-      local regulator elsewhere.
+    statement: Norway's Datatilsynet, the UK's ICO, Switzerland's FDPIC, your local authority in the EU or EEA, or your local
+      regulator elsewhere.
     source: https://www.zaptec.com/policies/privacy-policy
   requests:
     statement: Email gdpr@zaptec.com or write to its postal address in Norway. It may check who you are.

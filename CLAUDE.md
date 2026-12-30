@@ -51,6 +51,7 @@ ruff check . && ruff format --check .
 python scripts/build_kb.py --check
 python scripts/build_endpoints.py --check
 python scripts/review_file.py check
+python scripts/readings.py check
 python site/build.py
 node --test site/test/*.test.mjs
 (cd manage && npm ci --ignore-scripts --omit=dev && python build_data.py && node --test test/*.test.mjs)
@@ -65,6 +66,8 @@ Changes to `dns_source.py` or `adapters.py` need more: see [CONTRIBUTING.md](CON
 - **No new network calls**, and nothing sent that the user hasn't turned on and can't see.
 - **Unknown is never shown as "none".** Say what couldn't be worked out.
 - **This repository is public.** Nothing about the maintainer's home, network or accounts goes in it, commit messages included.
+- **Bronze needs everything in [docs/AI-REVIEW.md](docs/AI-REVIEW.md)**, and a record made with `scripts/readings.py`. Never write `settled` by hand. If you change
+  what an entry says without two new readings, drop it.
 - Every knowledge-base statement needs a link to the vendor's own source and a check date. "Not stated" means the whole policy
   was read. See [kb/README.md](kb/README.md).
 

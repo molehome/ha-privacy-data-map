@@ -4,6 +4,7 @@ name: Verisure
 vendor: Verisure
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -98,8 +99,8 @@ answers:
     source: https://www.verisure.co.uk/privacy-notice
   object_or_limit:
     answer: 'yes'
-    statement: Both, under certain conditions. Objecting has to relate to your own situation and covers uses based on a
-      legitimate interest.
+    statement: Both, under certain conditions. Objecting has to relate to your own situation and covers uses based on a legitimate
+      interest.
     source: https://www.verisure.co.uk/privacy-notice
   withdraw_consent:
     answer: 'yes'
@@ -110,8 +111,8 @@ answers:
     statement: To Verisure, which confirms receipt within 30 days, or to the Information Commissioner's Office (ICO).
     source: https://www.verisure.co.uk/privacy-notice
   requests:
-    statement: Email, or use the online form linked from the notice. The data protection officer can also be reached by
-      post in Newcastle upon Tyne. It checks who you are.
+    statement: Email, or use the online form linked from the notice. The data protection officer can also be reached by post
+      in Newcastle upon Tyne. It checks who you are.
     source: https://www.verisure.co.uk/privacy-notice
 user_controls:
 - statement: Turn off location for the app in your phone's settings. Some features then stop working.
@@ -119,8 +120,8 @@ user_controls:
 - statement: Turn off push notifications in your phone's settings.
   source: https://www.verisure.co.uk/privacy-notice
 notes:
-- In Comfort Mode, camera images are kept in the customer's own Amazon Web Services account or SD card, which the notice
-  says Verisure can't access.
+- In Comfort Mode, camera images are kept in the customer's own Amazon Web Services account or SD card, which the notice says
+  Verisure can't access.
 gaps:
 - Read through a web reader on 30 December 2026, not from a saved copy.
 - The notice points to separate notices for residential customers, visitors and businesses, which have not been read.

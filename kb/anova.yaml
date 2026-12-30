@@ -4,6 +4,7 @@ name: Anova
 vendor: Anova Culinary
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
 policies:
@@ -19,9 +20,9 @@ controllers:
   role: named as the contact for the policy; role not stated
   source: https://anovaculinary.com/pages/privacy-policy
 stated_data:
-  statement: Name, address, email, phone; how products, including connected appliances, are used and perform; purchases,
-    reviews; browsing and activity on its website, apps and adverts; rough location from your IP address; recordings of
-    support calls. It may also buy contact details from others.
+  statement: Name, address, email, phone; how products, including connected appliances, are used and perform; purchases, reviews;
+    browsing and activity on its website, apps and adverts; rough location from your IP address; recordings of support calls.
+    It may also buy contact details from others.
   source: https://anovaculinary.com/pages/privacy-policy
 recipients:
   statement: Affiliates; suppliers for repairs, delivery, warranties, payments, email and call centres; marketing partners
@@ -54,8 +55,7 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used for promotions, marketing and targeted adverts, and shared with advertising partners. Opt out through
-      "Your privacy choices", separately on each browser and device. Marketing emails and texts are sent only if you opt
-      in.
+      "Your privacy choices", separately on each browser and device. Marketing emails and texts are sent only if you opt in.
     source: https://anovaculinary.com/pages/privacy-policy
   ai_training:
     answer: not_stated
@@ -88,8 +88,8 @@ answers:
     source: https://anovaculinary.com/pages/privacy-policy
   deletion:
     answer: some
-    statement: Anyone covered by the policy can ask. Anova may refuse where the law doesn't require it to answer, or for
-      reasons such as security, fraud and legal duties.
+    statement: Anyone covered by the policy can ask. Anova may refuse where the law doesn't require it to answer, or for reasons
+      such as security, fraud and legal duties.
     source: https://anovaculinary.com/pages/privacy-policy
   object_or_limit:
     answer: some
@@ -109,8 +109,7 @@ answers:
       you are, usually answers within 45 days, and you can appeal by email.
     source: https://anovaculinary.com/pages/privacy-policy
 notes:
-- Support call recordings are used "for training purposes"; the policy doesn't say whether that means staff or something
-  else.
+- Support call recordings are used "for training purposes"; the policy doesn't say whether that means staff or something else.
 gaps:
 - The policy sends people outside the United States to the Electrolux Group privacy statement (https://www.electroluxgroup.com/privacy/en/),
   which could not be opened for this check, so no other region is covered here.

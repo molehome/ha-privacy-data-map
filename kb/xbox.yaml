@@ -4,6 +4,7 @@ name: Xbox
 vendor: Microsoft
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -63,8 +64,8 @@ answers:
   advertising:
     answer: 'yes'
     statement: Used for promotions and personalised adverts, with data going to partners such as Yahoo, Facebook and Trade
-      Desk. Emails, personal chats and files aren't used to target adverts, but Copilot chats can be. You can opt out of
-      personalised adverts, partner sharing and promotions.
+      Desk. Emails, personal chats and files aren't used to target adverts, but Copilot chats can be. You can opt out of personalised
+      adverts, partner sharing and promotions.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   ai_training:
     answer: 'yes'
@@ -81,8 +82,8 @@ answers:
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   ai_opt_out:
     answer: some
-    statement: Xbox's AI features are optional, and some have their own privacy settings. The statement gives no way to
-      opt out of AI training.
+    statement: Xbox's AI features are optional, and some have their own privacy settings. The statement gives no way to opt
+      out of AI training.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   automated_decisions:
     answer: some
@@ -91,8 +92,8 @@ answers:
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   access:
     answer: 'yes'
-    statement: 'Wherever you live: see it in My Xbox or on the privacy dashboard, or ask Microsoft. You can also take a
-      copy elsewhere. The law may limit this in some cases.'
+    statement: 'Wherever you live: see it in My Xbox or on the privacy dashboard, or ask Microsoft. You can also take a copy
+      elsewhere. The law may limit this in some cases.'
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   correction:
     answer: 'yes'
@@ -117,8 +118,8 @@ answers:
     statement: To a data protection authority or another official with jurisdiction.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
   requests:
-    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests
-      page. You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
+    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests page.
+      You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
     source: https://www.microsoft.com/en-gb/privacy/privacystatement
 user_controls:
 - statement: Limit who sees your activity and presence in the Xbox privacy settings. Your gamertag and leaderboard scores
@@ -136,7 +137,7 @@ notes:
   app launches: https://www.home-assistant.io/integrations/xbox/'
 - The Data collection summary for Xbox adds that a console sends about 8 MB of diagnostic data a day on average, and that
   optional data includes websites visited in Edge on the console. It covers Xbox One and Xbox Series X and S.
-- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either
-  way for anyone else.
+- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either way
+  for anyone else.
 gaps:
 - The pages the statement links to on how AI models are trained, and the US State Data Privacy Notice, have not been read.

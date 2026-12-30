@@ -4,6 +4,7 @@ name: Cloudflare (DNS updater)
 vendor: Cloudflare
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -25,9 +26,9 @@ stated_data:
     about traffic on its network.'
   source: https://www.cloudflare.com/privacypolicy/
 recipients:
-  statement: Suppliers, for example for support, payments and marketing; Cloudflare group companies; resellers and sales
-    partners; marketing and advertising partners; developers of apps you install; a buyer; authorities, and others where
-    needed against crime or threats to safety; others you agree to.
+  statement: Suppliers, for example for support, payments and marketing; Cloudflare group companies; resellers and sales partners;
+    marketing and advertising partners; developers of apps you install; a buyer; authorities, and others where needed against
+    crime or threats to safety; others you agree to.
   source: https://www.cloudflare.com/privacypolicy/
 regions:
   statement: Mainly in the United States and the European Economic Area. It may be accessed from other countries where Cloudflare's
@@ -44,20 +45,19 @@ retention:
   source: https://www.cloudflare.com/privacypolicy/
 answers:
   purposes:
-    statement: Provide, run, improve and promote its websites and services, handle payments, give support, send notices
-      and marketing, analyse use, personalise services, prevent fraud and unauthorised access, and follow the law.
+    statement: Provide, run, improve and promote its websites and services, handle payments, give support, send notices and
+      marketing, analyse use, personalise services, prevent fraud and unauthorised access, and follow the law.
     source: https://www.cloudflare.com/privacypolicy/
   sold:
     answer: some
     statement: It says it won't sell or rent personal information. But it lets companies that deliver interest-based adverts
-      have data such as online identifiers or browsing activity, which it says may count as a "sale" or "sharing" under
-      California law.
+      have data such as online identifiers or browsing activity, which it says may count as a "sale" or "sharing" under California
+      law.
     source: https://www.cloudflare.com/privacypolicy/
   advertising:
     answer: 'yes'
-    statement: Used for marketing, and marketing and advertising partners may get your email address or limited account
-      information. Opt out of that sharing at sar@cloudflare.com, and of marketing emails through account settings or the
-      unsubscribe link.
+    statement: Used for marketing, and marketing and advertising partners may get your email address or limited account information.
+      Opt out of that sharing at sar@cloudflare.com, and of marketing emails through account settings or the unsubscribe link.
     source: https://www.cloudflare.com/privacypolicy/
   ai_training:
     answer: not_stated
@@ -97,17 +97,17 @@ answers:
     source: https://www.cloudflare.com/privacypolicy/
   withdraw_consent:
     answer: some
-    statement: At any time where it relies on consent, in the notice for people in the EEA, UK and Switzerland. It isn't
-      mentioned for people elsewhere.
+    statement: At any time where it relies on consent, in the notice for people in the EEA, UK and Switzerland. It isn't mentioned
+      for people elsewhere.
     source: https://www.cloudflare.com/privacypolicy/
   complain:
     answer: some
-    statement: To a data protection authority, in the EEA, UK and Switzerland. Anyone can take an unresolved concern to
-      TRUSTe, a dispute service in the US, for free.
+    statement: To a data protection authority, in the EEA, UK and Switzerland. Anyone can take an unresolved concern to TRUSTe,
+      a dispute service in the US, for free.
     source: https://www.cloudflare.com/privacypolicy/
   requests:
-    statement: Email sar@cloudflare.com. It replies within 30 days, after checking your identity. You can also edit your
-      profile on its website. In Virginia and Colorado you can appeal a refusal.
+    statement: Email sar@cloudflare.com. It replies within 30 days, after checking your identity. You can also edit your profile
+      on its website. In Virginia and Colorado you can appeal a refusal.
     source: https://www.cloudflare.com/privacypolicy/
 notes:
 - The integration updates DNS records in your Cloudflare account with your home's public IP address.

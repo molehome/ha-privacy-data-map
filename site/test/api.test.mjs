@@ -106,7 +106,7 @@ test("an email review counts once confirmed, and stores no address", async () =>
   assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
   assert.equal(await medal("entry0"), "none");
   await confirm(sent[0]);
-  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry0"), "silver");
   assert.ok(!JSON.stringify(db.prepare("SELECT * FROM reviews").all()).includes("example.com"));
   await confirm(sent[0]);
   assert.equal(rows("status = 'confirmed'"), 1, "a link works once");
@@ -126,7 +126,7 @@ test("a review whose dispute was fixed counts, and its notes go with it", async 
   await confirm(sent[0]);
   assert.equal(await medal("entry0"), "disputed");
   db.exec("UPDATE reviews SET answers = replace(answers, '\"no\"', '\"fixed\"')");
-  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry0"), "silver");
   db.exec("INSERT INTO dispute_analysis (review_id, review_at, entry_hash, analysis, written_at) VALUES ('gone', 1, 'h0', '{}', 1)");
   await worker.scheduled({ scheduledTime: Date.now() }, env, { waitUntil: (p) => waiting.push(p) });
   await Promise.all(waiting);
@@ -162,7 +162,7 @@ test("one person confirming two links at the same moment counts once", async () 
   await review("bob@example.com", "203.0.113.1");
   await Promise.all(sent.map(confirm));
   assert.equal(rows("status = 'confirmed'"), 1);
-  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry0"), "silver");
 });
 
 test("two people on one network at the same moment: one counts, one is held", async () => {
@@ -298,7 +298,7 @@ test("a carried review counts as before, and says so", async () => {
     await confirm(sent[1]);
   });
   const got = await entry0();
-  assert.deepEqual([got.medal, got.points, got.carried], ["bronze", 1, true], "the dispute stays behind");
+  assert.deepEqual([got.medal, got.points, got.carried], ["silver", 1, true], "the dispute stays behind");
   carry("entry0", NEW, OLD);
   assert.equal(rows(`entry_hash = '${NEW}'`), 1, "once only");
   await review("c@example.com", "192.0.2.1");
@@ -317,7 +317,7 @@ test("the same person's new review replaces the carried one, by email", async ()
   assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
   await Promise.all(sent.slice(1).map(confirm));
   const got = await entry0();
-  assert.deepEqual([got.medal, got.points, got.reviewers, got.carried], ["bronze", 1, 1, undefined]);
+  assert.deepEqual([got.medal, got.points, got.reviewers, got.carried], ["silver", 1, 1, undefined]);
   assert.equal(rows("held_reason IS NOT NULL"), 0, "not held because of their own older review");
   assert.equal((await review("a@example.com", "198.51.100.1")).status, 409, "and only once");
 });
@@ -449,4 +449,23 @@ test("deleting the file withdraws the review", async () => {
   assert.equal(await file(7, "entry0"), "rejected", "but not after a maintainer withdrew it");
   assert.equal(await github(5, 7, "entry0", true), "rejected", "nor as an issue");
   assert.equal(await file(8, "entry0"), "counted", "someone else still can");
+});
+
+test("Bronze needs no review, gives way to people's, and stays out of what installed versions download", async () => {
+  const before = JSON.stringify(KB);
+  KB.entry0.settled = true;
+  FILES["/data/kb.json"] = JSON.stringify(KB);
+  await again();
+  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry1"), "none");
+  assert.equal((await entry0()).points, 0);
+  await review("a@example.com", "198.51.100.1", "entry0", "no");
+  await confirm(sent[0]);
+  assert.equal(await medal("entry0"), "disputed");
+  await review("b@example.com", "203.0.113.1", "entry2");
+  await confirm(sent[1]);
+  assert.equal(await medal("entry2"), "silver", "a person's review doesn't have to wait for Bronze");
+  FILES["/data/kb.json"] = before;
+  delete KB.entry0.settled;
+  await again();
 });

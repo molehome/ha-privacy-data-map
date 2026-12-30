@@ -159,7 +159,7 @@ function effect(d) {
     servers: "Any answer lets the review count. “Doesn’t fit” needs a second person to agree. It is kept here: the website doesn’t show it.",
     first_pr: "Approve: it is merged at the next run, if it holds only the sender’s own review files, nothing was pushed since and every check passed. Until merging by itself is turned on, it comes back saying that someone can merge it on GitHub.",
     changed_answer: `Accept: the wording above ${later}. The entry’s reviews stop counting.`, overruled: `Accept: the wording above ${later}.`,
-    new_entry: `Publish: the entry ${later}, marked “Needs review”.`,
+    new_entry: `Publish: the entry ${later}, without a medal until it has been read twice.`,
   }[item.kind];
   const needsEntry = ["dispute", "comment", "changed_answer", "overruled"].includes(item.kind);
   return text + (needsEntry && !current ? " Accept is off: the website shows another version of this entry than we have here, or didn’t answer. Try again in a few minutes." : "");
@@ -273,7 +273,7 @@ function historyList(rows, data, names = {}, user = null) {
 }
 
 // ---------------------------------------------------------------- Knowledge base
-const MEDAL = { gold: "Gold", silver: "Silver", bronze: "Bronze", disputed: "Disputed", none: "Needs review" };
+const MEDAL = { gold: "Gold", silver: "Silver", bronze: "Bronze", disputed: "Disputed", none: "No medal yet" };
 const MEDAL_RANK = ["none", "bronze", "silver", "gold"];
 export async function knowledge(env, user, url) {
   const data = await kbData(env);
@@ -292,13 +292,13 @@ export async function knowledge(env, user, url) {
   for (const w of work) own(byDomain, baseDomain(w.domain))?.work.push(w);
   const all = Object.values(byDomain).sort((a, b) => (b.installs || 0) - (a.installs || 0) || a.name.localeCompare(b.name));
   const top = all.slice(0, 20);
-  const has = (r) => MEDAL_RANK.indexOf(r.medal) > 0;
+  const has = (r) => MEDAL_RANK.indexOf(r.medal) > 1; // checked by a person: Bronze is AI alone
   const state = (r) => (has(r) ? "m" : r.asked === r.policies ? "r" : "t");
   const n = { m: 0, r: 0, t: 0 };
   top.forEach((r) => { n[state(r)] += 1; });
   const FILTER = {
     used: ["Most used", () => true], unasked: ["Not asked yet", (r) => r.asked < r.policies], asked: ["Asked", (r) => r.asked === r.policies], gaps: ["Couldn’t check", (r) => r.gaps.length || r.incomplete],
-    changed: ["Answer changed", (r) => r.work.some((w) => w.kind === "changed_answer")], disputed: ["Disputed", (r) => r.medal === "disputed"], medal: ["With a medal", has],
+    changed: ["Answer changed", (r) => r.work.some((w) => w.kind === "changed_answer")], disputed: ["Disputed", (r) => r.medal === "disputed"], medal: ["Checked by a person", has],
   };
   const f = own(FILTER, url.searchParams.get("f")) ? url.searchParams.get("f") : "used";
   const q = (url.searchParams.get("q") || "").trim().slice(0, 60);
@@ -306,9 +306,9 @@ export async function knowledge(env, user, url) {
   const shown = url.searchParams.get("all") ? match : match.slice(0, 25);
   const query = (more) => `/kb?${new URLSearchParams({ ...(q ? { q } : {}), ...more })}`;
   const house = (r) => `<svg class="house ${state(r)}" viewBox="0 0 146 180" aria-hidden="true"><path d="M73 6 138 78V166A8 8 0 0 1 130 174H16A8 8 0 0 1 8 166V78ZM53 174V120A20 20 0 0 1 93 120V174Z" fill-rule="evenodd" stroke-width="8"/></svg>`;
-  return `<header class="top"><h1>${medals ? `${n.m} of the top 20 ${n.m === 1 ? "has" : "have"} a medal` : "Knowledge base"}</h1></header>${medals ? "" : '<p class="note bad">The website didn’t answer, so medals can’t be shown right now.</p>'}
+  return `<header class="top"><h1>${medals ? `${n.m} of the top 20 ${n.m === 1 ? "has" : "have"} been checked by a person` : "Knowledge base"}</h1></header>${medals ? "" : '<p class="note bad">The website didn’t answer, so medals can’t be shown right now.</p>'}
 <section class="card" aria-label="Top 20 progress"><div class="houses" role="img" aria-label="One house for each of the 20 most used integrations">${top.map(house).join("")}</div>
-<ul class="key"><li><i class="m"></i>${n.m} ${n.m === 1 ? "has" : "have"} a medal</li><li><i class="r"></i>${n.r} asked every question, waiting for a reviewer</li><li><i class="t"></i>${n.t} still to ask</li></ul></section>
+<ul class="key"><li><i class="m"></i>${n.m} ${n.m === 1 ? "has" : "have"} been checked by a person</li><li><i class="r"></i>${n.r} asked every question, waiting for a reviewer</li><li><i class="t"></i>${n.t} still to ask</li></ul></section>
 <form class="find" method="get" action="/kb"><label>Find an integration<input type="search" name="q" value="${esc(q)}" maxlength="60"></label>${hidden("f", f)}<button class="btn">Find</button></form>
 <div class="chips" role="group" aria-label="Show">${Object.entries(FILTER).map(([k, [t]]) => `<a class="chip" href="${esc(query({ f: k }))}"${k === f ? ' aria-current="true"' : ""}>${t}</a>`).join("")}</div>
 <div class="scroll"><table class="wide"><thead><tr><th scope="col">Integration</th><th scope="col">Installs</th><th scope="col">Policies</th><th scope="col">21 questions</th><th scope="col">Couldn’t check</th><th scope="col">In the queue</th><th scope="col">Medal</th></tr></thead><tbody>
@@ -392,7 +392,7 @@ export async function health(env, user, now = Date.now()) {
   const figs = [
     fig("Waiting for a decision", num(open), open ? `The oldest came ${ago(oldest, now).toLowerCase()}` : "Nothing"), fig("Waiting to be published", num((state.approved?.n || 0) + (state.publishing?.n || 0)), "GitHub fetches these every hour"),
     fig("Couldn’t be published", num(state.failed?.n), "Three tries, then a person looks", state.failed?.n > 0), fig("Reviews counted", num(reviews.n), `${num(reviews.recent)} in the last 7 days`),
-    fig("Policies with a medal", m ? num(m.filter((e) => ["gold", "silver", "bronze"].includes(e.medal)).length) : "Unknown", m ? `of ${num(m.length)}; ${num(m.filter((e) => e.disputed).length)} disputed` : "The website didn’t answer"),
+    fig("Policies checked by a person", m ? num(m.filter((e) => ["gold", "silver"].includes(e.medal)).length) : "Unknown", m ? `of ${num(m.length)}; ${num(m.filter((e) => e.disputed).length)} disputed` : "The website didn’t answer"),
     fig("Entries that differ from the website", behind === null ? "Unknown" : num(behind), behind ? "Those can’t be changed until both are up to date" : behind === 0 ? "Both show the same versions" : "The website didn’t answer", behind !== 0),
     ranFig("ran_tick", "Ten-minute job", 60 * 60000), ranFig("ran_nightly", "Nightly check", 2 * DAY), ranFig("ran_publish", "GitHub asked for work", 6 * 60 * 60000), ranFig("ran_webhook", "GitHub sent a message", 90 * DAY),
     fig("Claude", ai.provider === "none" ? "Off" : `$${(spent.cost / 1e6).toFixed(2)}`, ai.provider === "none" ? "People do every job" : `of $${(ai.limit / 1e6).toFixed(2)} this month, ${num(spent.n)} questions`),

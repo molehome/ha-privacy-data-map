@@ -4,6 +4,7 @@ name: Carbon Intensity (custom integration)
 vendor: NESO (Carbon Intensity API)
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -23,8 +24,8 @@ controllers:
   source: https://github.com/carbon-intensity/terms
 stated_data:
   statement: NESO's general notice lists names, contact details, meter point and vehicle registration numbers, CCTV, voice
-    recordings and job applications, plus website and data portal accounts. It doesn't mention the Carbon Intensity API
-    or IP addresses.
+    recordings and job applications, plus website and data portal accounts. It doesn't mention the Carbon Intensity API or
+    IP addresses.
   source: https://www.neso.energy/privacy-notice
 recipients:
   statement: Contractors and consultants; suppliers; National Grid plc, for its Warwick site; the energy department (DESNZ),
@@ -106,8 +107,8 @@ answers:
     statement: To NESO's data protection officer first, then the Information Commissioner's Office (ICO).
     source: https://www.neso.energy/privacy-notice
   requests:
-    statement: Contact the data protection officer by email or by post in Warwick. It may check who you are, and answers
-      within one month. The first request is free.
+    statement: Contact the data protection officer by email or by post in Warwick. It may check who you are, and answers within
+      one month. The first request is free.
     source: https://www.neso.energy/privacy-notice
 notes:
 - 'Public, unauthenticated API: the only personal data is your IP address on each request.'

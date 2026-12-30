@@ -4,6 +4,7 @@ name: Telegram bot
 vendor: Telegram
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -19,9 +20,9 @@ controllers:
   role: controller; outside the EEA, with an EEA representative (EDPO, Brussels)
   source: https://telegram.org/privacy
 stated_data:
-  statement: Phone number, profile name and picture; messages, photos, videos and files in cloud chats; contacts if you
-    sync them; location you share; email for login codes; IP address, devices and username history. Bots get the public
-    profile, messages and language of people who use them.
+  statement: Phone number, profile name and picture; messages, photos, videos and files in cloud chats; contacts if you sync
+    them; location you share; email for login codes; IP address, devices and username history. Bots get the public profile,
+    messages and language of people who use them.
   source: https://telegram.org/privacy
 recipients:
   statement: People you message and the developers of bots you use; group companies in the British Virgin Islands and Dubai;
@@ -33,8 +34,8 @@ regions:
     say where other people's data is kept.
   source: https://telegram.org/privacy
 transfers:
-  statement: For its group companies, standard contract clauses approved by the European Commission. Messages also go to
-    the people you write to, who may be outside the EEA.
+  statement: For its group companies, standard contract clauses approved by the European Commission. Messages also go to the
+    people you write to, who may be outside the EEA.
   source: https://telegram.org/privacy
 retention:
 - data: Personal data in general
@@ -61,8 +62,8 @@ answers:
   advertising:
     answer: 'yes'
     statement: Adverts in public channels, bots and search may use your approximate country and city and the channels you
-      follow. Private chats and contacts aren't used, and nothing goes to advertisers. Premium users see no adverts; no
-      other opt-out is given.
+      follow. Private chats and contacts aren't used, and nothing goes to advertisers. Premium users see no adverts; no other
+      opt-out is given.
     source: https://telegram.org/privacy
   ai_training:
     answer: not_stated
@@ -87,8 +88,8 @@ answers:
     source: https://telegram.org/privacy
   access:
     answer: some
-    statement: Ask for a copy of all the data it stores, where data protection law gives you that right. It doesn't say
-      which countries.
+    statement: Ask for a copy of all the data it stores, where data protection law gives you that right. It doesn't say which
+      countries.
     source: https://telegram.org/privacy
   correction:
     answer: some
@@ -97,8 +98,8 @@ answers:
     source: https://telegram.org/privacy
   deletion:
     answer: 'yes'
-    statement: Anyone can delete their account, which removes all messages, media and contacts from the cloud. A message
-      deleted only for yourself stays in the other person's history.
+    statement: Anyone can delete their account, which removes all messages, media and contacts from the cloud. A message deleted
+      only for yourself stays in the other person's history.
     source: https://telegram.org/privacy
   object_or_limit:
     answer: some
@@ -125,5 +126,5 @@ user_controls:
 - statement: Choose how long your account can be inactive before it is deleted.
   source: https://telegram.org/privacy
 notes:
-- Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and
-  calls are end-to-end encrypted.
+- Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls
+  are end-to-end encrypted.
