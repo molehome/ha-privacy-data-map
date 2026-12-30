@@ -492,7 +492,8 @@ def checked_html(x: dict, v: dict) -> str:
     return (
         f'<p class="checked"><span data-checked="{e(v["key"])}" data-says="{e(says)}" data-day="{e(day)}">'
         f"{e(says)}. No person has reviewed it yet.</span>"
-        f"{f' {e(credit[:1].upper() + credit[1:])}.' if credit else ''}</p>"
+        f"{f' {e(credit[:1].upper() + credit[1:])}.' if credit else ''}"
+        ' <a href="/reviews/#medals">A medal isn\'t a guarantee</a>.</p>'
     )
 
 
@@ -1341,7 +1342,7 @@ Then people check the answers.</p>
 </table>
 <p>Where we can, a source link opens the policy at the right passage and says which section it is in. Some browsers open the top of the page
 instead: look for the section by name.</p>
-<h2>Medals</h2>
+<h2 id="medals">Medals</h2>
 <table class="medal-table">
   <thead><tr><th scope="col">Medal</th><th scope="col">Points from people</th><th scope="col">What it means</th></tr></thead>
   <tbody>
