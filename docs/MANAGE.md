@@ -19,6 +19,7 @@ nightly check       ─┘          └─> a person decides ──────�
 | Worker: routes and the one place that checks origin, session and role | `manage/worker/index.js` |
 | Who may do what, conflicts, our own policy | `manage/worker/roles.js` |
 | Invitations, passkeys, sessions | `manage/worker/auth.js`, with `@simplewebauthn/server` 14.2.1 |
+| Authenticator app and emailed codes | `manage/worker/codes.js`, `manage/worker/totp.js` |
 | The queue, claims, leases, tries | `manage/worker/queue.js` |
 | Decisions, two-person rule, undo, overruling | `manage/worker/decide.js` |
 | GitHub's messages | `manage/worker/github.js` |
@@ -66,14 +67,40 @@ way. The queue compares fingerprints, in the page and again inside the database 
 Companies people work for are compared with the entry's companies, name and domain. People can add one for themselves. Only the owner can take one off.
 Only the owner and that person see it.
 
+## Signing in
+
+**There are no passwords, and two factors are mandatory for everyone, the owner too.** There are two ways in, and each is two factors by itself:
+
+| Way in | First factor | Second factor |
+| --- | --- | --- |
+| **Passkey** (recommended) | Something you have: your device, or a password manager such as 1Password | Your fingerprint, face or PIN. A passkey made or used without it is refused |
+| **Authenticator app** | An eight-digit code we email you: one browser, ten minutes, one use | The six digits from an app, such as 1Password. Each works once |
+
+- This isn't a setting. The server looks at every request, not only when you sign in: someone with neither a passkey nor an app gets nothing, whatever cookie they have.
+- A passkey is safer, because a fake website can't use it. Codes can be typed into a fake website. That is why the passkey comes first on every page.
+- Keep two ways in. The last one can't be removed. Removing one signs you out everywhere else.
+- Team, keys and settings ask again after 15 minutes: the passkey, or the app's six digits.
+- Codes go only to the address someone was invited with, or one they proved is theirs. An address typed in under "Your own reviews" never gets one.
+- The app's secret is encrypted in the database. The key is the Worker's secret `TOTP_KEY`. Without that secret, this way in is off and passkeys go on working.
+- "You" shows your last sign-ins and wrong codes. They are deleted after 90 days.
+
+If `TOTP_KEY` is lost or changed, every app stops working: people sign in with a passkey, or get a new link.
+
+**A second lock, if you want one:** Cloudflare Access can stand in front of the whole address, so that a stranger never even sees our sign-in page. Two paths must stay
+open for machines, `/hooks/github` and `/api/publish/*`; both check a signature themselves. Not set up: it means signing in twice, and keeping the list of people in two places.
+
 ## Threats, and what stops them
 
 | Threat | What stops it |
 | --- | --- |
-| Someone guesses or steals a password | There are none. Passkeys, with fingerprint, face or PIN required, bound to this address |
+| Someone guesses or steals a password | There are none. See [Signing in](#signing-in) |
+| Someone reads a member's email | They have one factor. They also need the app's six digits: five wrong ones in an hour, and codes stop for that person for an hour. The person and the owner see the count |
+| Someone knows a member's address | The page says the same for every address. They can't lock anyone out: wrong tries count only with the emailed code. They can cause five emails in ten minutes, twenty a day; passkeys go on working |
+| A code is seen or copied | The emailed one works only in the browser that asked. The app's works once. **A fake website that passes both on at once still works**: only a passkey stops that |
+| Someone reads the database | Sessions, invitations and emailed codes are hashes, app secrets are encrypted, passkeys are only the public part |
 | An invitation is read by someone else | Works once, for three days; only a hash is stored. Opening the link does nothing, so mail scanners don't use it up. **Whoever uses it first is in**: the owner sees "joined" in the history |
 | A copied passkey | A sign count that doesn't go up is refused. Passkeys that sync always say 0, so this can't help there |
-| A stolen session | Cookie is `__Host-`, HttpOnly, Secure, SameSite=Strict; an hour unused or 12 hours in all. Team, keys and settings need the passkey again after 15 minutes. Removing someone ends theirs at once |
+| A stolen session | Cookie is `__Host-`, HttpOnly, Secure, SameSite=Strict; an hour unused or 12 hours in all. Team, keys and settings need the passkey or the app again after 15 minutes. Removing someone ends theirs at once |
 | Another site presses our buttons | Exact `Origin` on every POST, `Sec-Fetch-Site`, SameSite=Strict. A link never changes anything |
 | Hostile text in a review, issue or page | Always escaped; CSP allows only our own script and style files, none inline; links only if https |
 | A page or review tells Claude what to do | Kept apart from the instructions and marked as information. Claude has no tools. Its answer has to pass the checks: its quotes must be on the page we fetched. A person decides |
@@ -99,7 +126,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | 3 | You | Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
 | 4 | Claude, with your yes | Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
 | 5 | Claude, with your yes | Deploy the site's Worker with `MANAGE_HOOK` `"on"` in `site/wrangler.jsonc`, but without the binding `MANAGE`. Then make the Worker `privacydatamap-manage`: root `manage`, build `pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0 && npm ci && python3 build_data.py`, deploy `npx wrangler deploy`, from `main` | `manage.privacydatamap.org/signin` opens |
-| 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey. Then on "You": add a second passkey on another device, your email addresses and your GitHub name. **Delete the secret** | You see "Needs you" |
+| 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, if anyone will use an authenticator app: a second random code, as Secret `TOTP_KEY`. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
 | 7 | Claude, with your yes | Add the binding `MANAGE` (service `privacydatamap-manage`, entrypoint `intake`) to the site's Worker. Run the nightly check once | Health: "Nightly check" today. The queue shows the same reviews as the old page |
 | 8 | You | GitHub → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, type `application/json`, a new random secret, only "Issues" and "Pull requests". Put the same secret in Cloudflare as `WEBHOOK_SECRET` | GitHub shows a green tick |
 | 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish | It is on the website and says "done" here |
@@ -132,7 +159,7 @@ It has to change before step 5. In short, for `site/src/privacy.html`:
 
 - Reviews are read by a small team, not only the maintainer. They see answers, comments and pasted text, and the GitHub name for GitHub reviews. Never an email address.
 - If Claude is on: a review's answers, comment and pasted text, our entry and the policy's page are sent to Anthropic's API to prepare an analysis. No fingerprint, address or GitHub name is sent. Say where Anthropic processes it and how long it keeps it, from its current terms.
-- Team members: name, role, passkey (public part), companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
+- Team members: name, role, passkey (public part), the authenticator app's secret (encrypted), sign-ins and wrong codes for 90 days, companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
 
 ### Moving from the old page
 
@@ -164,7 +191,7 @@ With Claude off, analyses stop when the daily task does. People can settle every
 | The site misbehaves | Set `MANAGE_HOOK` to `"off"`. The site works as before |
 | Someone shouldn't be in | Team → Remove. At once |
 | Everything | `PDM_MANAGE_ENABLED` `false`, `MANAGE_HOOK` `"off"`, start the daily task again, use the old page. It finds analyses and accepted wording where it expects them. Things accepted here but not published are published by the daily task. Leave the tables |
-| You lost every passkey | Another owner sends you a link. If there is none: Claude, with your yes, deletes the setting `bootstrap_used` and your row in `people`, and you do step 6 again |
+| You lost every way in | Another owner sends you a link. If there is none: Claude, with your yes, deletes the setting `bootstrap_used`, sets your row in `people` to `removed`, and deletes your rows in `passkeys`, `totp`, `sessions` and `person_identities`. Then you do step 6 again, with a new `BOOTSTRAP_TOKEN`. That is why Cloudflare itself needs strong two-factor sign-in: whoever gets in there gets in here |
 
 ## Not built
 

@@ -22,7 +22,7 @@ const people = {
   owner: await addPerson(env, "owner", "Olive Owner"), editor: await addPerson(env, "editor", "Eddie Editor"), helper: await addPerson(env, "helper", "Hetty Helper"),
 };
 insert(env, "people", { id: uuid(), name: "Ned Newcomer", role: "helper", status: "invited", created_at: now });
-insert(env, "invitations", { token_hash: "x", person_id: env.DB.raw.prepare("SELECT id FROM people WHERE status = 'invited'").get().id, replaces: 0, created_at: now, expires_at: now + 2 * DAY });
+insert(env, "invitations", { token_hash: "x", person_id: env.DB.raw.prepare("SELECT id FROM people WHERE status = 'invited'").get().id, replaces: 0, email_hash: "x", created_at: now, expires_at: now + 2 * DAY });
 insert(env, "person_conflicts", { person_id: people.editor.id, company: "Example Lighting Ltd", added_at: now });
 
 const keys = Object.keys(entries).filter((k) => entry(k).statements.some((s) => s.id === "recipients") && k !== "privacy_data_map");

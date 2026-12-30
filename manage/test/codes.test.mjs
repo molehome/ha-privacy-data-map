@@ -304,10 +304,15 @@ test("thousands of people starting to sign in don't stop the next one", async ()
   assert.equal((await new Browser(env).send("/auth/signin/options", {})).status, 200);
 });
 
-test("the setup page is only there while there is nobody", async () => {
+test("the setup page is only there while there is no owner", async () => {
   assert.equal((await call(env, "/setup")).status, 200);
-  await addPerson(env, "owner");
+  const owner = await addPerson(env, "owner");
   assert.equal((await call(env, "/setup")).status, 404);
+  await addPerson(env, "editor");
+  run("UPDATE people SET status = 'removed' WHERE id = ?", owner.id);
+  assert.equal((await call(env, "/setup")).status, 200, "the owner lost everything: other people don't stand in the way");
+  insert(env, "settings", { key: "bootstrap_used", value: "1" });
+  assert.equal((await call(env, "/setup")).status, 404, "but never by itself");
   env = makeEnv({ BOOTSTRAP_TOKEN: undefined });
   assert.equal((await call(env, "/setup")).status, 404);
 });

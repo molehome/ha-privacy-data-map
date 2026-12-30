@@ -178,7 +178,7 @@ td form { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; min
 /* Ways to sign in */
 .way { border-top: 2px solid var(--ink, #161d2f); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
 .way h2 { margin: 0; font-size: 1.25rem; } .way p { margin: 0; } .way .btn { align-self: flex-start; }
-.outside form[hidden], [data-secret][hidden] { display: none; }
+[hidden] { display: none !important; }
 [data-secret] { display: flex; flex-direction: column; gap: 14px; }
 .or { color: var(--muted); }
 .qr svg { width: 220px; height: 220px; background: #fff; border: 1px solid #c8d0da; display: block; } .qr path { fill: #000; }

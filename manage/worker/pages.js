@@ -60,7 +60,7 @@ ${has.app ? `${has.passkey ? '<p class="or">or</p>' : ""}<form data-code="again"
 <section class="way"><h2>Passkey</h2><p>Your device or password manager, and your fingerprint, face or PIN.</p>${key}</section>
 ${codes ? `<section class="way"><h2>Authenticator app</h2><p>A code we email you, and the six digits from your app, such as 1Password.</p>
 <form data-code="start"><label>Your email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button class="btn">Email me a code</button></form>
-<form data-code="verify" hidden><p role="status">If that address is on the team and uses an authenticator app, a code is on its way.</p>${eight}${six}<button class="btn go">Sign in</button></form></section>` : ""}
+<form data-code="verify" hidden><p role="status">If that address is on the team and uses an authenticator app, a code is on its way.</p>${eight}${six}<button class="btn go">Sign in</button><p><a href="/signin">Start again with a new code</a></p></form></section>` : ""}
 <p class="muted">Lost your way in? Ask the owner for a new link.</p>`);
 }
 

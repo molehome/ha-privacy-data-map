@@ -85,8 +85,8 @@ async function takeChallenge(request, env, response, purpose, now) {
 
 // ---------------------------------------------------------------- the first owner, once
 async function checkBootstrap(env, token) {
-  // Any person at all, even a removed one, means that this has been used.
-  const used = (await setting(env, "bootstrap_used")) || (await env.DB.prepare("SELECT 1 FROM people WHERE status <> 'invited' LIMIT 1").first());
+  // Only while there is no owner, and never twice: starting again takes a change in the database by hand (docs/MANAGE.md, "Going back").
+  const used = (await setting(env, "bootstrap_used")) || (await env.DB.prepare("SELECT 1 FROM people WHERE status = 'active' AND role = 'owner' LIMIT 1").first());
   if (used || !env.BOOTSTRAP_TOKEN || String(env.BOOTSTRAP_TOKEN).length < 32 || !(await sameSecret(token, env.BOOTSTRAP_TOKEN)))
     throw new Refused("That code doesn't work, or was used already.", 403);
 }
@@ -98,7 +98,7 @@ const findInvitation = async (env, token, now) =>
 export const invitation = findInvitation;
 // Whether the page for the first owner should exist at all.
 export const setupOpen = async (env) => String(env.BOOTSTRAP_TOKEN || "").length >= 32 && !(await setting(env, "bootstrap_used"))
-  && !(await env.DB.prepare("SELECT 1 FROM people WHERE status <> 'invited' LIMIT 1").first());
+  && !(await env.DB.prepare("SELECT 1 FROM people WHERE status = 'active' AND role = 'owner' LIMIT 1").first());
 
 // ---------------------------------------------------------------- making a passkey
 export async function registerOptions(request, env, user, body, now = Date.now()) {
@@ -167,7 +167,7 @@ export async function registerVerify(request, env, user, body, now = Date.now())
     // One statement decides: the first owner exists only if nobody did.
     first.push(
       DB.prepare(`INSERT INTO people (id, name, role, status, created_at, last_at) SELECT ?1, ?2, 'owner', 'active', ?3, ?3
-        WHERE NOT EXISTS (SELECT 1 FROM people WHERE status <> 'invited') AND NOT EXISTS (SELECT 1 FROM settings WHERE key = 'bootstrap_used')`).bind(c.person_id, c.name, now),
+        WHERE NOT EXISTS (SELECT 1 FROM people WHERE status = 'active' AND role = 'owner') AND NOT EXISTS (SELECT 1 FROM settings WHERE key = 'bootstrap_used')`).bind(c.person_id, c.name, now),
       DB.prepare("INSERT INTO settings (key, value) SELECT 'bootstrap_used', ?2 WHERE EXISTS (SELECT 1 FROM people WHERE id = ?1) ON CONFLICT(key) DO NOTHING").bind(c.person_id, String(now)),
     );
   } else if (c.via !== "signed-in") {
