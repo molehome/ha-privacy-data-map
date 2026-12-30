@@ -171,6 +171,10 @@ starts every hour, or from Actions → Publish decisions → Run workflow.
 
 It has to change before step 5. In short, for `site/src/privacy.html`:
 
+**Keep the two groups clearly apart** (maintainer, 30 December 2026): visitors and public reviewers on one side, people invited to the dashboard on the other. The team gets a section
+of its own, which opens by saying who it is for and that it doesn't apply to anyone else. The visitors' part never mentions passkeys, sign-in logs or stored addresses as if they were theirs.
+In the list below, the first three points are for visitors and reviewers, the rest for the team.
+
 - Reviews are read by a small team, not only the maintainer. They see answers, comments and pasted text, and the GitHub name for GitHub reviews. Never an email address.
 - When a dispute about our own policy is turned down, the reviewer's fingerprint is kept for up to 90 days with that decision, so that they can't be the one to overrule it.
 - If Claude is on: a review's answers, comment and pasted text, our entry and the policy's page are sent to Anthropic's API to prepare an analysis. No fingerprint, address or GitHub name is sent. Say where Anthropic processes it and how long it keeps it, from its current terms.
