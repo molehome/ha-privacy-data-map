@@ -23,6 +23,7 @@ export const ACTIONS = {
 // A helper's claim keeps other helpers away, never someone who can decide.
 export const HELPERS_CLAIM = "EXISTS (SELECT 1 FROM people h WHERE h.id = work_items.claimed_by AND h.role = 'helper')";
 const MAX_DECISION = 60000; // bytes as GitHub gets them: a bigger one couldn't be handed over, and would hold up the rest
+const TOO_LONG = "Nothing was decided: that’s too long to publish. Make the texts shorter.";
 const OPEN_ITEM = `id = ?1 AND version = ?3 AND state IN ${DECIDABLE} AND (claimed_by IS NULL OR claimed_by = ?2 OR lease_until <= ?4 OR ${HELPERS_CLAIM}) AND ${MAY_DECIDE}`;
 const REVIEW_THERE = "EXISTS (SELECT 1 FROM reviews r WHERE r.id = work_items.ref AND r.confirmed_at = work_items.version)";
 
@@ -157,6 +158,7 @@ export async function decide(env, user, id, form, now = Date.now()) {
     // With no change the dispute would stand, unless the entry was corrected since the review.
     if (!Object.keys(wording).length && !(item.kind === "dispute" && review.entry_hash !== d.entry.hash))
       throw new Refused("Nothing was accepted: the wording is the same as now. Change it first, or choose something else.");
+    if (asciiSize(JSON.stringify({ wording, reply })) > MAX_DECISION) throw new Refused(TOO_LONG);
     state = "approved";
     if (item.source === "review") {
       const analysis = d.work || {
@@ -227,7 +229,7 @@ export async function decide(env, user, id, form, now = Date.now()) {
 
   const first = item.kind === "servers" && action === "doesnt_fit" && state === "needs_decision";
   const text = JSON.stringify(result);
-  if (asciiSize(text) > MAX_DECISION) throw new Refused("Nothing was decided: that’s too long to publish. Make the texts shorter.");
+  if (asciiSize(text) > MAX_DECISION) throw new Refused(TOO_LONG);
   // Who sent a dispute about our own policy that the owner turned down: kept with the item, so that they can't be the one to overrule it.
   const args = [item.id, user.id, item.version, now, state, op, text, first ? user.id : null, state === "approved" ? user.id : null, result.own ? review.reviewer_hash : null];
   // For "doesn't fit": the first and second person can't be the same one, even in two tabs.

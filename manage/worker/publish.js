@@ -24,6 +24,9 @@ export async function fromWorkflow(request, env, now = Date.now()) {
 export async function claimApproved(env, now = Date.now()) {
   const lease = newId();
   const { DB } = env;
+  // Whoever left while theirs was being published, and that failed: it came back as approved after takeBack() had looked.
+  const { results: gone } = await DB.prepare("SELECT DISTINCT decided_by AS id FROM work_items WHERE state = 'approved' AND decided_by IS NOT NULL AND decided_by NOT IN (SELECT id FROM people WHERE status = 'active' AND role IN ('editor', 'owner'))").all();
+  for (const g of gone) await DB.batch(takeBack(env, g.id, "NOT EXISTS (SELECT 1 FROM people WHERE id = ?1 AND status = 'active' AND role IN ('editor', 'owner'))"));
   await DB.prepare(`UPDATE work_items SET state = 'failed', problem = 'It couldn''t be published after three tries.' WHERE state = 'approved' AND attempts >= ?`).bind(MAX_ATTEMPTS).run();
   await DB.prepare(`UPDATE work_items SET state = 'publishing', lease = ?1, lease_until = ?2, attempts = attempts + 1
     WHERE id IN (SELECT id FROM work_items WHERE state = 'approved' ORDER BY updated_at LIMIT ${AT_ONCE})`).bind(lease, now + PUBLISH_LEASE_MS).run();

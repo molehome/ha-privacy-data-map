@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS sessions (
   person_id  TEXT NOT NULL,
   created_at INTEGER NOT NULL,              -- ends 12 hours after this
   seen_at    INTEGER NOT NULL,              -- ends an hour after this
-  auth_at    INTEGER NOT NULL,              -- last time the passkey or a code was used: some actions need it to be recent
+  auth_at    INTEGER NOT NULL,              -- last time the passkey or a code was used
   change_hash  TEXT,                        -- SHA-256 of a second cookie, given only after checking again: needed to change ways in
   change_until INTEGER NOT NULL DEFAULT 0
 );

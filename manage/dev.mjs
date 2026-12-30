@@ -72,7 +72,7 @@ insert(env, "share_totals", { week: monday, field: "homes", value: "", n: 3 });
 createServer(async (req, res) => {
   const url = new URL(req.url, env.ORIGIN);
   const as = /^\/dev\/(owner|editor|helper)$/.exec(url.pathname)?.[1];
-  if (as) return res.writeHead(303, { location: "/", "set-cookie": `${people[as].cookie}; Path=/; HttpOnly; Secure; SameSite=Strict` }).end();
+  if (as) return res.writeHead(303, { location: "/", "set-cookie": people[as].cookie.split("; ").map((c) => `${c}; Path=/; HttpOnly; Secure; SameSite=Strict`) }).end();
   if (url.pathname === "/dev") return res.writeHead(200, { "content-type": "text/html" }).end(["owner", "editor", "helper"].map((r) => `<p><a href="/dev/${r}">Sign in as the ${r}</a></p>`).join(""));
   const chunks = [];
   for await (const x of req) chunks.push(x);

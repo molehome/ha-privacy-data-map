@@ -13,7 +13,7 @@ const WAIT = "(CASE WHEN fails_all <= 5 THEN 3600000 WHEN fails_all <= 10 THEN 1
 const MAX_PROOFS = 10; // codes one person can have sent to addresses they say are theirs, in a day
 const MAX_MAILS = 5; // to one person, in ten minutes
 const MAX_MAILS_DAY = 20; // so that knowing someone's address isn't enough to fill their inbox. A passkey still works then
-const wrong = () => new Refused("One of those codes isn’t right, or was used already. Check both and try again. After five wrong ones, codes stop working for an hour or longer.", 403);
+const wrong = () => new Refused("One of those codes isn’t right, is too old, or was used already. Check both, or start again. After five wrong ones, codes stop working for an hour or longer.", 403);
 const off = () => new Refused("Codes aren’t set up on this site yet. Use a passkey.", 503);
 
 // Takes one try from a flow, before anything is compared: many tries at once can't get more than their share.
@@ -22,7 +22,8 @@ async function useTry(request, env, purpose, now) {
   const row = flow && (await env.DB.prepare(
     "UPDATE challenges SET tries = tries + 1 WHERE flow_hash = ?1 AND purpose = ?2 AND tries < ?3 AND expires_at > ?4 RETURNING *",
   ).bind(await sha256(flow), purpose, TRIES, now).first());
-  if (!row) throw new Refused("That took too long, or there were too many tries. Start again.", 403);
+  // Signing in: the same words as for a wrong code. "Too long" would say that no code was ever sent to that address.
+  if (!row) throw purpose === "code" ? wrong() : new Refused("That took too long, or there were too many tries. Start again.", 403);
   return { ...row, flow };
 }
 
@@ -171,6 +172,8 @@ export async function enrolVerify(request, env, user, body, now = Date.now()) {
   const signedIn = c.via === "signed-in";
   if (signedIn && (!user || user.id !== c.person_id || !user.change)) throw new Refused("Check it’s you again first.", 403);
   if (signedIn && !(await sameSecret(await mailHash(env, c.flow, digits(body.mail, 8) || ""), c.mail_hash))) throw wrong();
+  // Someone who was invited there, and hasn't joined yet, comes first.
+  if (signedIn && (await env.DB.prepare("SELECT 1 FROM invitations WHERE login_hash = ? AND person_id <> ? AND expires_at > ?").bind(c.login_hash, c.person_id, now).first())) throw new Refused("Someone else on the team has that address.", 409);
   const typed = digits(body.code, 6);
   const step = typed && (await stepOf(await unlock(env, c.person_id, c.secret), typed, now));
   if (!step) throw wrong();

@@ -87,8 +87,7 @@ Trust never makes a review count for more, and has nothing to do with medals. It
 - This isn't a setting. The server looks at every request, not only when you sign in: someone with neither a passkey nor an app gets nothing, whatever cookie they have.
 - A passkey is safer, because a fake website can't use it. Codes can be typed into a fake website. That is why the passkey comes first on every page.
 - Keep two ways in. The last one can't be removed. Removing one signs you out everywhere else.
-- Team, keys and settings ask again after 15 minutes: the passkey, or the app's six digits.
-- Adding or removing a way in always asks again, whenever you signed in, and gives that browser a second cookie for ten minutes. A copied session cookie isn't enough.
+- Changing people, ways in or settings always asks again, whenever you signed in: the passkey, or the app's six digits. That browser then has a second cookie for ten minutes. A copied session cookie isn't enough.
 - Sign-in codes go only to the exact address someone was invited with, or one they proved is theirs. `hal+x@` isn't `hal@` here. No two people can share one.
 - An address under "Your own reviews" is proven with a code too. Otherwise anyone on the team could type in someone's address and see which reviews are theirs.
 - The app's secret is encrypted in the database. The key is the Worker's secret `TOTP_KEY`. Without that secret, this way in is off, addresses can't be proven, and passkeys go on working.
@@ -104,17 +103,17 @@ open for machines, `/hooks/github` and `/api/publish/*`; both check a signature 
 | Threat | What stops it |
 | --- | --- |
 | Someone guesses or steals a password | There are none. See [Signing in](#signing-in) |
-| Someone reads a member's email | They have one factor. They also need the app's six digits: after five wrong ones codes stop for an hour, after ten for four hours, then for a day at a time. The person and the owner see the count |
+| Someone reads a member's email | They have one factor. They also need the app's six digits. They can keep an app-only member out by typing wrong ones, so everyone should have a passkey too: after five wrong ones codes stop for an hour, after ten for four hours, then for a day at a time. The person and the owner see the count |
 | Someone knows a member's address | The page says the same for every address. They can't lock anyone out: wrong tries count only with the emailed code. They can cause five emails in ten minutes, twenty a day. A browser that someone has signed in with before has its own allowance, so they still get theirs. Only someone who has no passkey and is on a new browser has to wait |
 | A code is seen or copied | The emailed one works only in the browser that asked. The app's works once. **A fake website that passes both on at once still works**: only a passkey stops that |
 | Someone reads the database | Sessions and invitations are hashes, emailed codes are keyed with a secret that isn't there, app secrets are encrypted, passkeys are only the public part |
-| Someone has a copy of a session cookie | They can do what that person can for up to 12 hours, but not change ways in. After 15 minutes, not people or settings either. "Sign out other browsers" ends it |
-| An editor turns bad | Remove them, or make them a helper: whatever they approved and isn't published yet goes back to the queue. What is being published at that moment still goes out. Check who they trusted on Reviewers |
-| A helper claims everything | Five at once, for a day, not longer. Editors can take over a helper's claim |
+| Someone has a copy of a session cookie | They can do what that person can for up to 12 hours, but not change people, ways in or settings. With wrong codes they can stop that person's app from working: a passkey still does. "Sign out other browsers" ends it |
+| An editor turns bad | Remove them, or make them a helper: whatever they approved and isn't published yet goes back to the queue. What is being published at that moment can still go out. Check who they trusted on Reviewers |
+| A helper claims everything | Five at once, for a day at a time. Editors can take over a helper's claim |
 | One enormous decision blocks the rest | A decision has a largest size, and a run takes only what fits |
 | An invitation is read by someone else | Works once, for three days; only a hash is stored. Opening the link does nothing, so mail scanners don't use it up. **Whoever uses it first is in**: the owner sees "joined" in the history |
 | A copied passkey | A sign count that doesn't go up is refused. Passkeys that sync always say 0, so this can't help there |
-| A stolen session | Cookie is `__Host-`, HttpOnly, Secure, SameSite=Strict; an hour unused or 12 hours in all. Team, keys and settings need the passkey or the app again after 15 minutes. Removing someone ends theirs at once |
+| A stolen session | Cookie is `__Host-`, HttpOnly, Secure, SameSite=Strict; an hour unused or 12 hours in all. People, ways in and settings need the passkey or the app again, every time. Removing someone ends theirs at once |
 | Another site presses our buttons | Exact `Origin` on every POST, `Sec-Fetch-Site`, SameSite=Strict. A link never changes anything |
 | Hostile text in a review, issue or page | Always escaped; CSP allows only our own script and style files, none inline; links only if https |
 | A page or review tells Claude what to do | Kept apart from the instructions and marked as information. Claude has no tools. Its answer has to pass the checks: its quotes must be on the page we fetched. A person decides |

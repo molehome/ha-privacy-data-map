@@ -265,7 +265,7 @@ test("adding an app later needs a recent check, the emailed code and the app's",
 test("checking again with a code: fresh for a while, with a new cookie", async () => {
   const { b, key, id } = await member();
   run("UPDATE people SET role = 'owner' WHERE id = ?", id);
-  run("UPDATE sessions SET auth_at = 1 WHERE person_id = ?", id);
+  run("UPDATE sessions SET change_until = 1 WHERE person_id = ?", id);
   const old = b.cookie;
   assert.equal((await post(env, b, "/settings", {})).headers.get("location"), "/signin?again=/health");
   assert.equal((await b.send("/auth/code/again", { code: wrongOf(await appCode(key)) })).status, 403);

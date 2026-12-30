@@ -107,11 +107,13 @@ function withoutTags(html) {
     if (open < 0) break;
     out.push(html.slice(at, open));
     if (html.startsWith("<!--", open) && !missing.has("--")) {
+      const empty = /^<!---?>/.exec(html.slice(open, open + 6)); // browsers take these for a whole comment
+      if (empty) { out.push(" "); at = open + empty[0].length; continue; }
       const end = html.indexOf("-->", open + 4);
       if (end >= 0) { out.push(" "); at = end + 3; continue; }
       missing.add("--");
     }
-    const name = /^<([a-z][a-z0-9]*)\b/i.exec(html.slice(open, open + 24))?.[1].toLowerCase();
+    const name = /^<([a-z][a-z0-9]*)(?=[\s/>])/i.exec(html.slice(open, open + 24))?.[1].toLowerCase();
     if (SKIP.has(name) && !missing.has(name)) {
       const close = new RegExp(`</${name}\\s{0,20}>`, "gi");
       close.lastIndex = open;

@@ -5,7 +5,6 @@ import { normaliseEmail } from "../../site/worker/index.js";
 
 export const IDLE_MS = 60 * 60 * 1000;
 export const ABSOLUTE_MS = 12 * 60 * 60 * 1000;
-export const FRESH_MS = 15 * 60 * 1000; // managing people, keys and settings needs the passkey again after this
 const CHALLENGE_MS = 5 * 60 * 1000;
 export const INVITE_MS = 72 * 60 * 60 * 1000;
 const MAX_INVITES_PER_DAY = 20;
@@ -44,7 +43,7 @@ export async function whoIs(request, env, now = Date.now()) {
   if (!token || !/^[\w-]{43}$/.test(token)) return null;
   const hash = await sha256(token);
   const row = await env.DB.prepare(
-    `SELECT p.id, p.name, p.role, s.seen_at, s.auth_at, s.change_hash, s.change_until FROM sessions s JOIN people p ON p.id = s.person_id
+    `SELECT p.id, p.name, p.role, s.seen_at, s.change_hash, s.change_until FROM sessions s JOIN people p ON p.id = s.person_id
      WHERE s.hash = ?1 AND p.status = 'active' AND s.seen_at > ?2 AND s.created_at > ?3
        AND ${HAS_SECOND_FACTOR}`,
   ).bind(hash, now - IDLE_MS, now - ABSOLUTE_MS).first();
@@ -57,13 +56,13 @@ export async function whoIs(request, env, now = Date.now()) {
   }
   const change = cookie(request, CHANGE);
   return {
-    id: row.id, name: row.name, role: row.role, session: hash, fresh: now - row.auth_at < FRESH_MS,
+    id: row.id, name: row.name, role: row.role, session: hash, 
     change: Boolean(change && row.change_hash && row.change_until > now && (await sha256(change)) === row.change_hash),
   };
 }
 
-// Adding or removing a way in needs more than a session: a second cookie, given only when someone has just joined, or has just used
-// their passkey or app again. So a copied session cookie can never be turned into a way in of the thief's own.
+// Changing ways in, people or settings needs more than a session: a second cookie, given only when someone has just joined, or has just used
+// their passkey or app again. So a copied session cookie can never be turned into a way in of the thief's own, by a new link or invitation either.
 export async function newChange(now) {
   const token = randomToken();
   return { hash: await sha256(token), until: now + CHANGE_MS, cookie: `${CHANGE}=${token}; Max-Age=${CHANGE_MS / 1000}; ${COOKIE}` };

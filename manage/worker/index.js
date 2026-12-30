@@ -151,8 +151,8 @@ async function decided(c) {
 }
 
 // ---------------------------------------------------------------- the routes
-// needs: public, helper, editor, owner, or editor-only. fresh: the passkey or a code was used in the last 15 minutes.
-// change: it was used again for this, in this browser (auth.js, newChange).
+// needs: public, helper, editor, owner, or editor-only. change: the passkey or
+// app was used again for this, in this browser, in the last ten minutes (auth.js, newChange).
 // body: how a POST is read. A POST with `machine` comes from another service, which proves itself in its handler.
 const R = (method, path, needs, run, more = {}) => ({ method, path, needs, run, body: "form", ...more });
 export const ROUTES = [
@@ -228,12 +228,12 @@ export const ROUTES = [
   R("POST", "/team/invite", "owner", async (c) => {
     await auth.invite(c.env, c.user, { name: c.form.get("name"), email: c.form.get("email"), role: String(c.form.get("role")) });
     return go("/team?done=invited");
-  }, { fresh: "/team" }),
-  R("POST", "/team/:id/role", "owner", people.role, { fresh: "/team" }),
-  R("POST", "/team/:id/company", "owner", async (c) => { await people.company(c); return go("/team?done=saved"); }, { fresh: "/team" }),
-  R("POST", "/team/:id/link", "owner", async (c) => { await auth.invite(c.env, c.user, { email: c.form.get("email"), person: c.id }); return go("/team?done=sent"); }, { fresh: "/team" }),
-  R("POST", "/team/:id/remove", "owner", people.remove, { fresh: "/team" }),
-  R("POST", "/settings", "owner", settings, { fresh: "/health" }),
+  }, { change: "/team" }),
+  R("POST", "/team/:id/role", "owner", people.role, { change: "/team" }),
+  R("POST", "/team/:id/company", "owner", async (c) => { await people.company(c); return go("/team?done=saved"); }, { change: "/team" }),
+  R("POST", "/team/:id/link", "owner", async (c) => { await auth.invite(c.env, c.user, { email: c.form.get("email"), person: c.id }); return go("/team?done=sent"); }, { change: "/team" }),
+  R("POST", "/team/:id/remove", "owner", people.remove, { change: "/team" }),
+  R("POST", "/settings", "owner", settings, { change: "/health" }),
 ];
 const UUID = "([0-9a-f-]{36})";
 const MATCH = ROUTES.map((r) => ({ ...r, re: new RegExp(`^${r.path.replace(":id", UUID)}$`) }));
@@ -286,7 +286,6 @@ export async function handle(request, env, ctx) {
     // Fails closed: without the counters, nobody signs in or changes anything.
     const [limiter, key] = route.limit === "signin" ? [env.SIGNIN_LIMIT, connectionKey(request.headers.get("cf-connecting-ip")) || "unknown"] : [env.WRITE_LIMIT, user.id];
     if (!limiter || !(await limiter.limit({ key })).success) return refuse("Too many tries. Wait a minute.", 429);
-    if (route.fresh && !user.fresh) return go(`/signin?again=${route.fresh}`);
     if (route.change && !user.change) return go(`/signin?again=${route.change}`);
   }
   try {
