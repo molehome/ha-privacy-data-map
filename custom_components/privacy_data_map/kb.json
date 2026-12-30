@@ -2827,7 +2827,7 @@
     }
    ],
    "domain": "discord",
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-30",
    "name": "Discord",
    "notes": [
     "The integration sends notifications from Home Assistant to the Discord channels or users you choose."
@@ -2841,7 +2841,7 @@
    ],
    "recipients": {
     "source": "https://discord.com/privacy",
-    "statement": "Vendors, including those that host its systems; related companies; other platforms you use it with; law enforcement and child safety organisations where needed; and a buyer of the business."
+    "statement": "People who can see the spaces you post in; linked services and server bots; vendors for hosting, security, contact and age checks, and payments; advertising platforms (limited information); analytics partners, if you engage with sponsored content; related companies; law enforcement, child safety groups, gaming platforms, and parents or guardians, in some cases; and a buyer of the business."
    },
    "regions": {
     "source": "https://discord.com/privacy",
