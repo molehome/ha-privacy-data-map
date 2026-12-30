@@ -62,7 +62,7 @@ test("a pull request counts for every entry it is about", async () => {
   await withFiles(["reviews/other/main/bob.yaml", "reviews/privacy_data_map/main/bob.yaml"], () => hook(env, { action: "opened", pull_request: PR }));
   const it = item(env, "7");
   assert.equal(it.domain, "privacy_data_map");
-  assert.equal((await dec(env, owner, it, "approve_trust")).status, 403);
+  assert.equal((await dec(env, owner, it, "approve")).status, 403);
   insert(env, "person_conflicts", { person_id: ed.id, company: "other", added_at: 1 });
   assert.equal((await dec(env, ed, it, "approve")).status, 403, "works for the other one");
 });
@@ -72,16 +72,26 @@ test("a pull request with unknown files can only be closed", async () => {
   assert.equal((await dec(env, ed, item(env, "7"), "approve")).status, 409);
   assert.equal((await dec(env, ed, item(env, "7"), "reject")).status, 303);
 });
-test("taking back 'approve, and trust' takes the trust back too, and nobody else's", async () => {
-  const { env, ed, eve } = await setup();
-  await withFiles(["reviews/thing/main/bob.yaml"], () => hook(env, { action: "opened", pull_request: PR }));
-  await dec(env, ed, item(env, "7"), "approve_trust");
-  assert.ok(one(env, "SELECT 1 FROM trusted_reviewers"));
-  assert.equal((await dec(env, eve, item(env, "7"), "undo")).status, 303);
-  assert.equal(one(env, "SELECT 1 FROM trusted_reviewers"), undefined);
-  insert(env, "trusted_reviewers", { hash: item(env, "7").subject_hash, login: "bob", trusted_by: eve.id, at: 5 });
-  await dec(env, ed, item(env, "7"), "approve_trust"); await dec(env, eve, item(env, "7"), "undo");
-  assert.ok(one(env, "SELECT 1 FROM trusted_reviewers"), "trusted before that");
+test("nobody is trusted on a first impression, and trust ends with a bad review", async () => {
+  const { env, ed } = await setup(); const hash = finger("github:9");
+  const sent = (n) => addReview(env, { source: "github", reviewer_hash: hash, ref: `github:reviews/e${n}/main/bob.yaml`, domain: `e${n}`, answers: JSON.stringify({ recipients: "yes" }) });
+  const trust = () => post(env, ed, "/reviewers/trust", { hash, login: "bob", reason: "Careful work" });
+  sent(1); sent(2);
+  addReview(env, { source: "github", reviewer_hash: hash, ref: "github:reviews/e3/main/bob.yaml", domain: "e3" }); // still disputed
+  assert.equal((await trust()).status, 409);
+  assert.ok(!(await (await get(env, ed, "/reviewers")).text()).includes("Trust them"));
+  sent(4);
+  assert.ok((await (await get(env, ed, "/reviewers")).text()).includes("Trust them"));
+  assert.equal((await trust()).status, 303);
+  insert(env, "settings", { key: "trusted_go_ahead", value: "on" });
+  const open = (number) => withFiles(["reviews/thing/main/bob.yaml"], () => hook(env, { action: "opened", pull_request: { ...PR, number } }));
+  await open(7);
+  assert.equal(item(env, "7").state, "approved");
+  await open(8); env.DB.raw.prepare("UPDATE work_items SET state = 'needs_decision' WHERE ref = '8'").run();
+  assert.equal((await dec(env, ed, item(env, "8"), "approve_trust")).status, 400, "that button is gone");
+  assert.equal((await dec(env, ed, item(env, "8"), "reject")).status, 303);
+  await open(10);
+  assert.equal(item(env, "10").state, "new", "we look again");
 });
 test("a helper can't keep work away from those who decide", async () => {
   const { env, ed, hal } = await setup(); const its = [];

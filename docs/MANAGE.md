@@ -42,7 +42,7 @@ and going back safe. **But never let both publish:** see step 9.
 | --- | --- | --- | --- |
 | See the queue, claim, add notes, recommend with wording | Yes | Yes | Yes |
 | Settle disputes, comments, held reviews, new entries | No | Yes | Yes |
-| Approve first pull requests, trust reviewers | No | Yes | Yes |
+| Approve first pull requests, trust reviewers with a good record | No | Yes | Yes |
 | Say that servers don't fit a policy | No | Two different people | Two different people |
 | Disputes about our own policy | No | Yes | Only while there is no editor |
 | Overrule the owner on our own policy | No | Yes | No |
@@ -66,6 +66,14 @@ way. The queue compares fingerprints, in the page and again inside the database 
 
 Companies people work for are compared with the entry's companies, name and domain. People can add one for themselves. Only the owner can take one off.
 Only the owner and that person see it.
+
+### Trusting a reviewer
+
+We know only their public GitHub name and what they have sent. So trust is offered on Reviewers, never on a pull request, and only after three accepted reviews with none
+turned down. An open dispute doesn't count yet. If something of theirs is turned down later, we look at everything of theirs again.
+
+Trust never makes a review count for more, and has nothing to do with medals. It puts "trusted reviewer" on their pull requests. With Health → "Trusted reviewers' files" on
+(it is off), their own review files are approved without waiting for a person, once every check has passed.
 
 ## Signing in
 

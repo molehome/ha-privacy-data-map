@@ -104,6 +104,7 @@ test("when GitHub doesn't say which files, it is queued and says so", async () =
 
 test("a trusted reviewer goes ahead only if the owner said so, and only with their own files", async () => {
   insert(env, "trusted_reviewers", { hash: finger("github:77"), login: "Rita", trusted_by: "x", at: 1 });
+  for (const domain of ["a", "b", "c"]) addReview(env, { source: "github", reviewer_hash: finger("github:77"), domain, answers: JSON.stringify({ recipients: "yes" }) });
   await hook(pull());
   assert.equal(rows("SELECT state FROM work_items")[0].state, "new");
   insert(env, "settings", { key: "trusted_go_ahead", value: "on" });

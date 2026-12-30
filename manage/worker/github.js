@@ -1,5 +1,5 @@
 // What GitHub tells us: issues and pull requests. Signed with a secret that only GitHub and this Worker have.
-import { intake } from "./queue.js";
+import { intake, recordOf } from "./queue.js";
 import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, REPO, setting, sha256 } from "./util.js";
 import { DOMAIN_RE, readText } from "../../site/worker/index.js";
 
@@ -94,7 +94,8 @@ async function pull(env, event, at, now) {
   // Every entry it is about. Our own comes first, so that its stricter rule applies to the whole pull request.
   const domains = [...new Set((files || []).map(entryOf).filter(Boolean))].sort((a, b) => isOwn(b) - isOwn(a));
   const subject = await fingerprint(env, `github:${Number(pr.user.id)}`);
-  const trusted = await env.DB.prepare("SELECT 1 FROM trusted_reviewers WHERE hash = ?").bind(subject).first();
+  // Something turned down since then, and we look again.
+  const trusted = (await env.DB.prepare("SELECT 1 FROM trusted_reviewers WHERE hash = ?").bind(subject).first()) && (await recordOf(env, subject)).enough;
   const queued = await intake(env, {
     kind: "first_pr", source: "pull", ref, version: at, subject, domain: domains[0] || "",
     payload: { pr: Number(pr.number), title: line(pr.title, 200), login: pr.user.login, head: pr.head.sha, files: files && files.slice(0, 30), domains, trusted: Boolean(trusted) },

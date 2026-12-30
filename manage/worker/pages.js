@@ -1,7 +1,7 @@
 // The pages. Everything from outside goes through esc(), and the CSP allows no script or style but our own files.
 import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
 import { ACTIONS, editable, loadItem, MAX_REASON, whyBlocked } from "./decide.js";
-import { disputed, serversOf } from "./queue.js";
+import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
 import { aiSettings, MODELS } from "./ai.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
 
@@ -169,7 +169,7 @@ ${String(review.comment || "").trim() ? `<h4>Their comment</h4><blockquote class
 const SAY = {
   accept: { dispute: "Accept", comment: "Accept", held: "Accept", changed_answer: "Accept", overruled: "Accept", new_entry: "Publish this entry" },
   release: "Release", dismiss: "Dismiss comment", reject: { changed_answer: "Leave it as it is", overruled: "Leave it as it is", first_pr: "Close it", new_entry: "No entry" },
-  approve: "Approve", approve_trust: "Approve, and trust this reviewer", fits: "Fits", doesnt_fit: "Doesn’t fit", cant_tell: "Can’t tell",
+  approve: "Approve", fits: "Fits", doesnt_fit: "Doesn’t fit", cant_tell: "Can’t tell",
 };
 const sayAction = (action, kind) => (typeof SAY[action] === "string" ? SAY[action] : own(SAY[action], kind) || "Reject");
 function effect(d) {
@@ -280,7 +280,7 @@ ${area("d:about", x.about, "What the integration does, in a sentence or two", 60
 // ---------------------------------------------------------------- history
 const DID = {
   claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to",
-  approve: "approved", approve_trust: "approved, and trusted the sender of,", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
+  approve: "approved", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
   overruled: "overruled the owner on", published: "Published", prepared: "Claude prepared", trusted_reviewer: "Approved, from a trusted reviewer:", policy_link: "added the policy’s link for",
   invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", passkey_removed: "removed one of their passkeys", totp_added: "added an authenticator app", totp_removed: "removed their authenticator app", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",
   trusted: "trusted reviewer", untrusted: "stopped trusting reviewer", settings: "changed the settings",
@@ -345,14 +345,13 @@ ${shown.length < match.length ? `<p><a class="more" href="${esc(query({ f, all: 
 // ---------------------------------------------------------------- Reviewers
 export async function reviewers(env, user) {
   const { DB } = env;
-  const [seen, trusted, withdrawn, mail] = await Promise.all([
+  const [seen, trusted, mail] = await Promise.all([
     DB.prepare(`SELECT reviewer_hash AS hash, ref, answers, status, confirmed_at FROM reviews WHERE source = 'github' AND status IN ('confirmed', 'held') ORDER BY confirmed_at`).all(),
     DB.prepare("SELECT t.*, p.name FROM trusted_reviewers t LEFT JOIN people p ON p.id = t.trusted_by").all(),
-    DB.prepare("SELECT reviewer_hash AS hash, COUNT(*) AS n FROM withdrawn WHERE by_maintainer = 1 GROUP BY reviewer_hash").all(),
     DB.prepare("SELECT COUNT(DISTINCT reviewer_hash) AS people, COUNT(*) AS n FROM reviews WHERE source = 'email' AND status = 'confirmed'").first(),
   ]);
   const by = {};
-  const get = (hash) => (by[hash] ||= { hash, login: "", reviews: 0, disputes: 0, fixed: 0, rejected: 0, last: 0, trust: null });
+  const get = (hash) => (by[hash] ||= { hash, login: "", reviews: 0, disputes: 0, fixed: 0, last: 0, trust: null });
   for (const r of seen.results) {
     const x = get(r.hash);
     x.login ||= /^github:reviews\/.*\/([a-z0-9-]+)\.yaml$/.exec(r.ref || "")?.[1] || "";
@@ -362,15 +361,15 @@ export async function reviewers(env, user) {
     if (disputed(answers).length) x.disputes += 1;
     if (Object.values(answers).includes("fixed")) x.fixed += 1;
   }
-  for (const w of withdrawn.results) if (own(by, w.hash)) by[w.hash].rejected = w.n;
   for (const t of trusted.results) Object.assign(get(t.hash), { login: t.login, trust: t });
   const rows = Object.values(by).sort((a, b) => Boolean(b.trust) - Boolean(a.trust) || b.reviews - a.reviews);
   const decides = user.role !== "helper";
+  const records = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.hash, await recordOf(env, r.hash)])));
   const goAhead = (await setting(env, "trusted_go_ahead", "off")) === "on";
-  return `<header class="top"><h1>Reviewers</h1></header><p class="lede">People who review on GitHub. ${goAhead ? "A trusted person’s review files are merged without waiting for us, once every check has passed." : "Everyone’s pull requests are looked at first, trusted or not. The owner can change that on the Health page."}</p>
+  return `<header class="top"><h1>Reviewers</h1></header><p class="lede">People who review on GitHub. ${goAhead ? "A trusted person’s review files are merged without waiting for us, once every check has passed." : "Everyone’s pull requests are looked at first, trusted or not. The owner can change that on the Health page."} You can trust someone after ${TRUST_AFTER} accepted reviews, with none turned down. It never makes their reviews count for more.</p>
 <div class="scroll"><table class="wide"><thead><tr><th scope="col">Reviewer</th><th scope="col">Reviews</th><th scope="col">Led to a correction</th><th scope="col">Open disputes</th><th scope="col">Rejected</th><th scope="col">Last review</th><th scope="col">Trusted</th></tr></thead><tbody>
-${rows.map((r) => `<tr><th scope="row">${r.login ? link(`https://github.com/${r.login}`, r.login) : '<span class="muted">Reviewed by issue: see GitHub</span>'}</th><td>${r.reviews}</td><td>${r.fixed}</td><td>${r.disputes}</td><td>${r.rejected}</td><td>${esc(ago(r.last))}</td>
-<td>${r.trust ? `Yes, by ${esc(r.trust.name || "someone who left")}` : "No"}${decides && r.login ? `<details><summary>${r.trust ? "Stop" : "Trust"}…</summary><form method="post" action="/reviewers/${r.trust ? "untrust" : "trust"}">${hidden("hash", r.hash)}${hidden("login", r.login)}${area("reason", "", "Your reason", MAX_REASON)}${button(r.trust ? "Stop trusting" : "Trust them", { cls: r.trust ? "no" : "go" })}</form></details>` : ""}</td></tr>`).join("") || '<tr><td colspan="7">Nobody has reviewed on GitHub yet.</td></tr>'}</tbody></table></div>
+${rows.map((r) => `<tr><th scope="row">${r.login ? link(`https://github.com/${r.login}`, r.login) : '<span class="muted">Reviewed by issue: see GitHub</span>'}</th><td>${r.reviews}</td><td>${r.fixed}</td><td>${r.disputes}</td><td>${records[r.hash].rejected}</td><td>${esc(ago(r.last))}</td>
+<td>${r.trust ? `Yes, by ${esc(r.trust.name || "someone who left")}` : "No"}${decides && r.login && (r.trust || records[r.hash].enough) ? `<details><summary>${r.trust ? "Stop" : "Trust"}…</summary><form method="post" action="/reviewers/${r.trust ? "untrust" : "trust"}">${hidden("hash", r.hash)}${hidden("login", r.login)}${area("reason", "", "Your reason", MAX_REASON)}${button(r.trust ? "Stop trusting" : "Trust them", { cls: r.trust ? "no" : "go" })}</form></details>` : ""}</td></tr>`).join("") || '<tr><td colspan="7">Nobody has reviewed on GitHub yet.</td></tr>'}</tbody></table></div>
 <p>Another ${many(mail.people, "person has", "people have")} sent ${many(mail.n, "review", "reviews")} by email. We don’t know who they are, so they can’t be trusted or listed.</p>`;
 }
 
@@ -445,7 +444,7 @@ ${env.ANTHROPIC_API_KEY ? "" : '<p class="muted">There is no API key yet, so thi
 
 // ---------------------------------------------------------------- Team
 const CAN = [
-  ["See the queue, claim items, add notes and recommend", "Yes", "Yes", "Yes"], ["Settle disputes and changed answers", "No", "Yes", "Yes"], ["Approve first pull requests and trust reviewers", "No", "Yes", "Yes"],
+  ["See the queue, claim items, add notes and recommend", "Yes", "Yes", "Yes"], ["Settle disputes and changed answers", "No", "Yes", "Yes"], ["Approve first pull requests. Trust reviewers with a good record", "No", "Yes", "Yes"],
   ["Say that servers don’t fit a policy", "No", "With a second person", "With a second person"], ["Decide disputes about our own policy", "No", "Yes", "Only if there’s no editor"], ["Overrule the owner on our own policy", "No", "Yes", "No"],
   ["See how many homes share data", "No", "No", "Yes"], ["Manage the team and settings", "No", "No", "Yes"],
 ];

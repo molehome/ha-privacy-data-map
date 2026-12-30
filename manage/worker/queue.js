@@ -17,6 +17,17 @@ export const DECIDABLE = "('new', 'preparing', 'needs_decision', 'failed')";
 const DOMAIN_KEY = /^[a-z0-9_]{1,64}(@(eu|gb|us|ca|au))?$/;
 
 export const disputed = (answers) => Object.keys(answers).filter((id) => answers[id] === "no" || answers[id] === "missing");
+// Trust comes from what someone has sent, not from who they say they are: three reviews that stand, and nothing turned down.
+export const TRUST_AFTER = 3;
+export async function recordOf(env, hash) {
+  const [sent, no] = await Promise.all([
+    env.DB.prepare("SELECT answers FROM reviews WHERE reviewer_hash = ? AND source = 'github' AND status = 'confirmed'").bind(hash).all(),
+    env.DB.prepare(`SELECT (SELECT COUNT(*) FROM withdrawn WHERE by_maintainer = 1 AND reviewer_hash = ?1)
+      + (SELECT COUNT(*) FROM work_items WHERE kind = 'first_pr' AND subject_hash = ?1 AND json_extract(result, '$.action') = 'reject') AS n`).bind(hash).first(),
+  ]);
+  const accepted = sent.results.filter((r) => !disputed(parse(r.answers)).length).length;
+  return { accepted, rejected: no.n, enough: accepted >= TRUST_AFTER && no.n === 0 };
+}
 export const serversOf = (review) => parse(review.servers, null); // the column comes with reviews by pull request
 
 // Adds one thing to do, or starts it again if it is newer than what we have. Anything else changes nothing.

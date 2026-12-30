@@ -11,7 +11,7 @@ import { webhook } from "./github.js";
 import * as pages from "./pages.js";
 import { claimApproved, fromWorkflow, report, startPublishing } from "./publish.js";
 import { takeBack } from "./publish.js";
-import { claim, expireLeases, passOn, reconcile, syncReview } from "./queue.js";
+import { claim, expireLeases, passOn, reconcile, recordOf, syncReview, TRUST_AFTER } from "./queue.js";
 import { allows } from "./roles.js";
 import { fingerprint, isHttps, line, logStatement, Refused, saveSetting } from "./util.js";
 
@@ -119,6 +119,7 @@ async function trust({ env, user, form }, on) {
   // The name has to be the one that this account's own review files carry.
   const theirs = on && (await env.DB.prepare("SELECT 1 FROM reviews WHERE reviewer_hash = ? AND ref LIKE ?").bind(hash, `github:reviews/%/${login.toLowerCase()}.yaml`).first());
   if (on && !theirs) throw new Refused("That reviewer isn’t known.");
+  if (on && !(await recordOf(env, hash)).enough) throw new Refused(`Someone can be trusted after ${TRUST_AFTER} accepted reviews, with none turned down.`, 409);
   await env.DB.batch([
     on ? env.DB.prepare("INSERT INTO trusted_reviewers (hash, login, trusted_by, at) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(hash, login, user.id, Date.now())
       : env.DB.prepare("DELETE FROM trusted_reviewers WHERE hash = ?").bind(hash),

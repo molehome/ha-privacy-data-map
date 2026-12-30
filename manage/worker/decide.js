@@ -15,7 +15,7 @@ export const ACTIONS = {
   comment: ["accept", "dismiss"],
   held: ["accept", "reject"],
   servers: ["cant_tell", "fits", "doesnt_fit"],
-  first_pr: ["approve", "approve_trust", "reject"],
+  first_pr: ["approve", "reject"],
   changed_answer: ["accept", "reject"],
   overruled: ["accept", "reject"],
   new_entry: ["accept", "reject"],
@@ -212,11 +212,6 @@ export async function decide(env, user, id, form, now = Date.now()) {
     if (action !== "reject" && !d.payload.files) throw new Refused("GitHub didn’t say which files this changes, so it can’t be approved here. Decide on GitHub.", 409);
     state = "approved";
     result = { ...result, action: action === "reject" ? "reject" : "approve", head: d.payload.head };
-    if (action === "approve_trust") {
-      if (!item.subject_hash || !d.payload.login) throw new Refused("We don't know who sent this, so they can't be trusted yet.");
-      also.push(DB.prepare(`INSERT INTO trusted_reviewers (hash, login, trusted_by, at) SELECT ?2, ?3, ?4, ?5 WHERE ${ifDone} ON CONFLICT(hash) DO NOTHING`)
-        .bind(op, item.subject_hash, d.payload.login, user.id, now));
-    }
   } else if (item.kind === "new_entry") {
     if (action === "accept") {
       const { questions } = await kbData(env);
@@ -257,8 +252,6 @@ async function undo(env, user, item, reason, now) {
   await env.DB.batch([
     env.DB.prepare(`UPDATE work_items SET state = 'needs_decision', op = ?3, decided_by = NULL, updated_at = ?4 WHERE id = ?1 AND state = 'approved' AND ${MAY_DECIDE}`).bind(item.id, user.id, op, now),
     env.DB.prepare("UPDATE dispute_analysis SET wording = NULL, accepted_at = NULL WHERE review_id = ?2 AND EXISTS (SELECT 1 FROM work_items WHERE op = ?1 AND source = 'review')").bind(op, item.ref),
-    // "Approve, and trust" is one decision, so the trust goes too. Not if they were trusted before it.
-    env.DB.prepare("DELETE FROM trusted_reviewers WHERE hash = ?2 AND at = ?3 AND EXISTS (SELECT 1 FROM work_items WHERE op = ?1 AND kind = 'first_pr')").bind(op, item.subject_hash || "", item.updated_at),
     logStatement(env, { person: user.id, item: item.id, kind: item.kind, domain: item.domain, action: "undone", reason, op, at: now }),
   ]);
   if (!(await env.DB.prepare("SELECT 1 FROM work_items WHERE op = ?").bind(op).first())) throw new Refused("That can't be undone now.", 409);
