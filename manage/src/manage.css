@@ -174,3 +174,13 @@ td form { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; min
   .link-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) { .btn, .chip, .row { transition: background-color 0.12s, border-color 0.12s; } }
+
+/* Ways to sign in */
+.way { border-top: 2px solid var(--ink, #161d2f); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.way h2 { margin: 0; font-size: 1.25rem; } .way p { margin: 0; } .way .btn { align-self: flex-start; }
+.outside form[hidden], [data-secret][hidden] { display: none; }
+[data-secret] { display: flex; flex-direction: column; gap: 14px; }
+.or { color: var(--muted); }
+.qr svg { width: 220px; height: 220px; background: #fff; border: 1px solid #c8d0da; display: block; } .qr path { fill: #000; }
+[data-key] { font-family: ui-monospace, monospace; letter-spacing: 0.04em; }
+.ways { list-style: none; margin: 0 0 12px; padding: 0; } .ways li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #dfe5ec; }

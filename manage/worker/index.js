@@ -4,6 +4,8 @@
 import { readText } from "../../site/worker/index.js";
 import { DEFAULT_MODEL, MODELS, runOne } from "./ai.js";
 import * as auth from "./auth.js";
+import * as codes from "./codes.js";
+import { codesOn } from "./totp.js";
 import { decide, loadItem, overrule, recommend, setPolicy, whyBlocked } from "./decide.js";
 import { webhook } from "./github.js";
 import * as pages from "./pages.js";
@@ -43,6 +45,7 @@ const go = (to, cookies = []) => {
 const NOTES = {
   accept: "Accepted. It’s published at the next run.", counted: "Accepted. The review counts now.", release: "Released. It stays here until it’s settled.", reject: "Rejected.", dismiss: "Comment dismissed. The review stays as it was.",
   undo: "Taken back. Nothing was published.", approve: "Approved. It’s merged at the next run.", first: "Noted. It needs a second person who agrees.", settled: "Settled.", claimed: "It’s yours for a day.", passed: "Passed on. Anyone can take it.",
+  way: "Removed. You were signed out everywhere else.", app: "Your authenticator app is ready.", others: "You’re signed out everywhere else.",
   taken: "Someone else was quicker.", noted: "Added.", link: "Link saved.", invited: "Invitation sent.", sent: "New link sent.", role: "Role changed.", removed: "Removed. They were signed out everywhere.", saved: "Saved.", trusted: "Trusted.", untrusted: "No longer trusted.", overruled: "It’s back in the queue, and your reason is published.",
 };
 const note = (url) => (Object.hasOwn(NOTES, url.searchParams.get("done") || "") ? NOTES[url.searchParams.get("done")] : "");
@@ -68,7 +71,7 @@ const people = {
     const gone = "EXISTS (SELECT 1 FROM people WHERE id = ?1 AND status = 'removed')";
     const [first] = await DB.batch([
       DB.prepare(`UPDATE people SET status = 'removed' WHERE id = ?1 AND status <> 'removed' AND (role <> 'owner' OR EXISTS (SELECT 1 FROM people WHERE role = 'owner' AND status = 'active' AND id <> ?1))`).bind(id),
-      ...["sessions", "passkeys", "invitations", "challenges", "person_identities", "person_conflicts"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE person_id = ?1 AND ${gone}`).bind(id)),
+      ...["sessions", "passkeys", "totp", "signins", "invitations", "challenges", "person_identities", "person_conflicts"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE person_id = ?1 AND ${gone}`).bind(id)),
       DB.prepare(`UPDATE work_items SET claimed_by = NULL, lease_until = NULL WHERE claimed_by = ?1 AND ${gone}`).bind(id),
       // Half of a two-person decision doesn't outlive the person.
       DB.prepare(`UPDATE work_items SET first_by = NULL WHERE first_by = ?1 AND state <> 'done' AND ${gone}`).bind(id),
@@ -153,20 +156,26 @@ async function decided(c) {
 }
 
 // ---------------------------------------------------------------- the routes
-// needs: public, helper, editor, owner, or editor-only. fresh: the passkey was used in the last 15 minutes.
+// needs: public, helper, editor, owner, or editor-only. fresh: the passkey or a code was used in the last 15 minutes.
 // body: how a POST is read. A POST with `machine` comes from another service, which proves itself in its handler.
 const R = (method, path, needs, run, more = {}) => ({ method, path, needs, run, body: "form", ...more });
 export const ROUTES = [
-  R("GET", "/signin", "public", async ({ url, user }) => {
+  R("GET", "/signin", "public", async ({ env, url, user }) => {
     const again = ["/account", "/team", "/health"].includes(url.searchParams.get("again")) ? url.searchParams.get("again") : "";
-    return user && !again ? go("/") : html(pages.signinPage(again));
+    if (user && !again) return go("/");
+    return html(pages.signinPage({ again: user ? again : "", codes: codesOn(env), has: user ? await pages.waysOf(env, user.id) : null }));
   }),
-  R("GET", "/join", "public", async ({ env, url }) => { const t = url.searchParams.get("t") || ""; return html(pages.joinPage(await auth.invitation(env, t, Date.now()), t)); }),
-  R("GET", "/setup", "public", async () => html(pages.setupPage())),
+  R("GET", "/join", "public", async ({ env, url }) => { const t = url.searchParams.get("t") || ""; return html(pages.joinPage(await auth.invitation(env, t, Date.now()), t, codesOn(env))); }),
+  R("GET", "/setup", "public", async ({ env }) => ((await auth.setupOpen(env)) ? html(pages.setupPage()) : html(pages.messagePage("Not here", "That page doesn’t exist."), 404))),
   R("POST", "/auth/signin/options", "public", auth_((c) => auth.signinOptions(c.request, c.env)), { body: "json", limit: "signin" }),
   R("POST", "/auth/signin/verify", "public", auth_((c) => auth.signinVerify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/auth/register/options", "public", auth_((c) => auth.registerOptions(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/auth/register/verify", "public", auth_((c) => auth.registerVerify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/code/start", "public", auth_((c) => codes.start(c.request, c.env, c.ctx, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/code/verify", "public", auth_((c) => codes.verify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/code/again", "helper", auth_((c) => codes.again(c.env, c.user, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/totp/start", "public", auth_((c) => codes.enrolStart(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/totp/verify", "public", auth_((c) => codes.enrolVerify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/hooks/github", "public", async (c) => {
     const res = await webhook(c.request, c.env);
     if (res.ok) await saveSetting(c.env, "ran_webhook", Date.now()).run();
@@ -189,7 +198,7 @@ export const ROUTES = [
   R("GET", "/requests", "helper", page("Requests", "/requests", (c) => pages.requests(c.env))),
   R("GET", "/health", "helper", page("Health", "/health", (c) => pages.health(c.env, c.user))),
   R("GET", "/team", "helper", page("Team", "/team", (c) => pages.team(c.env, c.user))),
-  R("GET", "/account", "helper", page("You", "/account", (c) => pages.account(c.env, c.user))),
+  R("GET", "/account", "helper", page("You", "/account", (c) => pages.account(c.env, c.user, codesOn(c.env)))),
   R("POST", "/signout", "helper", async (c) => { await auth.signOut(c.env, c.user); return go("/signin", [auth.clearCookie]); }),
 
   R("POST", "/items/:id/claim", "helper", async (c) => {
@@ -213,6 +222,9 @@ export const ROUTES = [
   R("POST", "/reviewers/trust", "editor", (c) => trust(c, true)),
   R("POST", "/reviewers/untrust", "editor", (c) => trust(c, false)),
   R("POST", "/account/identity", "helper", addIdentity),
+  R("POST", "/account/passkey/remove", "helper", async (c) => { await auth.removeWay(c.env, c.user, { passkey: String(c.form.get("key") || "none") }); return go("/account?done=way"); }, { fresh: "/account" }),
+  R("POST", "/account/app/remove", "helper", async (c) => { await auth.removeWay(c.env, c.user, {}); return go("/account?done=way"); }, { fresh: "/account" }),
+  R("POST", "/account/signout-others", "helper", async (c) => { await auth.signOutElsewhere(c.env, c.user); return go("/account?done=others"); }),
   R("POST", "/account/company", "helper", async (c) => { c.form.delete("do"); await people.company({ ...c, id: c.user.id }); return go("/account?done=saved"); }),
 
   R("POST", "/team/invite", "owner", async (c) => {

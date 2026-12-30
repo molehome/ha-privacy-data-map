@@ -98,6 +98,7 @@ async function cleanup(env, now) {
   await DB.batch([
     DB.prepare("DELETE FROM sessions WHERE created_at < ? OR seen_at < ?").bind(now - DAY, now - DAY),
     DB.prepare("DELETE FROM challenges WHERE expires_at < ?").bind(now),
+    DB.prepare("DELETE FROM signins WHERE at < ?").bind(now - 90 * DAY),
     DB.prepare("DELETE FROM invitations WHERE expires_at < ?").bind(now - 7 * DAY),
     DB.prepare("DELETE FROM webhook_seen WHERE at < ?").bind(now - 30 * DAY),
     // The history keeps what was decided. The rest goes, notes included, 90 days after it is done.

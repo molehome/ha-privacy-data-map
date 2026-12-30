@@ -42,14 +42,38 @@ export async function shell(env, user, { title, path, body, note = "" }) {
 <main id="main">${note ? `<p class="note" role="status">${esc(note)}</p>` : ""}${labelled(body)}</main></div></body></html>`;
 }
 
-const outside = (title, body) => `${HEAD(title)}<body class="outside"><main id="main"><div class="brand dark">${LOGO}<div>Privacy Data Map<br><span>Management</span></div></div>${body}<p class="note bad" id="problem" role="alert" hidden></p><noscript><p class="note bad">This needs JavaScript, because passkeys do.</p></noscript></main></body></html>`;
+const outside = (title, body) => `${HEAD(title)}<body class="outside"><main id="main"><div class="brand dark">${LOGO}<div>Privacy Data Map<br><span>Management</span></div></div>${body}<p class="note bad" id="problem" role="alert" hidden></p><noscript><p class="note bad">Signing in needs JavaScript.</p></noscript></main></body></html>`;
 
-export const signinPage = (again) => outside("Sign in", `<h1>${again ? "Check it’s you" : "Sign in"}</h1><p>${again ? "Use your passkey again to change people, keys or settings." : "Use the passkey you made when you joined."}</p>
-<button class="btn go" data-passkey="signin"${again ? ` data-next="${esc(again)}"` : ""}>Use my passkey</button><p class="muted">Lost it? Ask the owner for a new link.</p>`);
-export const joinPage = (inv, token) => outside("Join", inv
-  ? `<h1>Hello ${esc(inv.name)}</h1><p>${inv.replaces ? "Make a new passkey here. Your old ones stop working." : `You’re invited as ${inv.role === "helper" ? "a helper" : inv.role === "editor" ? "an editor" : "an owner"}. Make a passkey to join. There is no password.`}</p>
-<p class="muted">A passkey is kept by this device or your password manager, and opened with your fingerprint, face or PIN. We never see those.</p>
-<button class="btn go" data-passkey="register" data-invite="${esc(token)}">Make my passkey</button>`
+// Which ways in someone has. Never shown to anyone who isn't signed in.
+export async function waysOf(env, id) {
+  const r = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM passkeys WHERE person_id = ?1) AS keys, (SELECT COUNT(*) FROM totp WHERE person_id = ?1) AS app").bind(id).first();
+  return { passkey: r.keys > 0, app: r.app > 0 };
+}
+const six = '<label>Six-digit code from your authenticator app<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>';
+const eight = '<label>Eight-digit code from the email<input name="mail" inputmode="numeric" autocomplete="off" maxlength="9" required></label>';
+
+export function signinPage({ again = "", codes = false, has = null }) {
+  const key = `<button class="btn go" data-passkey="signin"${again ? ` data-next="${esc(again)}"` : ""}>Use my passkey</button>`;
+  if (again) return outside("Sign in", `<h1>Check it’s you</h1><p>You’re about to change people, ways to sign in, or settings.</p>${has.passkey ? key : ""}
+${has.app ? `${has.passkey ? '<p class="or">or</p>' : ""}<form data-code="again" data-next="${esc(again)}">${six}<button class="btn${has.passkey ? "" : " go"}">Use this code</button></form>` : ""}`);
+  return outside("Sign in", `<h1>Sign in</h1><p>There is no password. You always need two things, whichever way you choose.</p>
+<section class="way"><h2>Passkey</h2><p>Your device or password manager, and your fingerprint, face or PIN.</p>${key}</section>
+${codes ? `<section class="way"><h2>Authenticator app</h2><p>A code we email you, and the six digits from your app, such as 1Password.</p>
+<form data-code="start"><label>Your email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button class="btn">Email me a code</button></form>
+<form data-code="verify" hidden><p role="status">If that address is on the team and uses an authenticator app, a code is on its way.</p>${eight}${six}<button class="btn go">Sign in</button></form></section>` : ""}
+<p class="muted">Lost your way in? Ask the owner for a new link.</p>`);
+}
+
+// The secret arrives by script, after a press, so that it is never part of a page that could be saved or cached.
+const appSetup = (mailed) => `<div data-secret hidden><p><strong>Scan this with your authenticator app</strong>, or paste the key into it. In 1Password: edit an item, add “one-time password”.</p>
+<div class="qr" data-qr></div><label>Or copy this key<input data-key readonly autocomplete="off" spellcheck="false"></label>
+<form data-code="enrol">${mailed ? eight : ""}${six}<button class="btn go">Finish</button></form></div>`;
+export const joinPage = (inv, token, codes = false) => outside("Join", inv
+  ? `<h1>Hello ${esc(inv.name)}</h1><p>${inv.replaces ? "Make a new way in here. Your old passkeys and authenticator app stop working." : `You’re invited as ${inv.role === "helper" ? "a helper" : inv.role === "editor" ? "an editor" : "an owner"}.`} There is no password. Choose how you’ll sign in: you can add the other later.</p>
+<section class="way"><h2>Passkey <span class="muted">recommended</span></h2><p>Kept by this device or your password manager, and opened with your fingerprint, face or PIN. We never see those. A fake website can’t use it.</p>
+<button class="btn go" data-passkey="register" data-invite="${esc(token)}">Make my passkey</button></section>
+${codes ? `<section class="way"><h2>Authenticator app</h2><p>Each time you sign in, we email you a code, and you type the six digits from your app as well.</p>
+<button class="btn" data-enrol data-invite="${esc(token)}">Set up my app</button>${appSetup(false)}</section>` : ""}`
   : '<h1>That link has expired</h1><p>It works once, for three days. Ask the owner for a new one.</p>');
 export const setupPage = () => outside("Set up", `<h1>Set up the first owner</h1><p>This works once. You need the setup code.</p><form id="setup"><label>Your name<input name="name" maxlength="60" autocomplete="name" required></label>
 <label>Setup code<input name="setup" type="password" autocomplete="off" required></label><button class="btn go">Make my passkey</button></form>`);
@@ -258,7 +282,7 @@ const DID = {
   claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to",
   approve: "approved", approve_trust: "approved, and trusted the sender of,", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
   overruled: "overruled the owner on", published: "Published", prepared: "Claude prepared", trusted_reviewer: "Approved, from a trusted reviewer:", policy_link: "added the policy’s link for",
-  invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",
+  invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", passkey_removed: "removed one of their passkeys", totp_added: "added an authenticator app", totp_removed: "removed their authenticator app", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",
   trusted: "trusted reviewer", untrusted: "stopped trusting reviewer", settings: "changed the settings",
 };
 function historyList(rows, data, names = {}, user = null) {
@@ -431,7 +455,8 @@ export async function team(env, user, now = Date.now()) {
   const owner = user.role === "owner";
   const [people, companies, log] = await Promise.all([
     env.DB.prepare(`SELECT p.*, (SELECT COUNT(DISTINCT item_id) FROM decisions d WHERE d.person_id = p.id AND d.at > ?1 AND d.kind NOT IN ('team', 'settings') AND d.action NOT IN ('claimed', 'passed_on', 'noted', 'recommended', 'policy_link')) AS decided,
-      (SELECT COUNT(DISTINCT item_id) FROM decisions d WHERE d.person_id = p.id AND d.at > ?1 AND d.action = 'recommended') AS prepared, (SELECT MAX(expires_at) FROM invitations i WHERE i.person_id = p.id) AS invite
+      (SELECT COUNT(DISTINCT item_id) FROM decisions d WHERE d.person_id = p.id AND d.at > ?1 AND d.action = 'recommended') AS prepared, (SELECT MAX(expires_at) FROM invitations i WHERE i.person_id = p.id) AS invite,
+      (SELECT COUNT(*) FROM passkeys k WHERE k.person_id = p.id) AS keys, (SELECT COUNT(*) FROM totp t WHERE t.person_id = p.id) AS app, (SELECT COUNT(*) FROM signins s WHERE s.person_id = p.id AND s.how = 'code_refused' AND s.at > ?1) AS refused
       FROM people p WHERE p.status <> 'removed' ORDER BY CASE p.role WHEN 'owner' THEN 0 WHEN 'editor' THEN 1 ELSE 2 END, p.created_at`).bind(now - 30 * DAY).all(),
     owner ? env.DB.prepare("SELECT * FROM person_conflicts ORDER BY company").all() : { results: [] },
     env.DB.prepare(`SELECT d.*, p.name, p.role FROM decisions d LEFT JOIN people p ON p.id = d.person_id ${owner ? "" : "WHERE d.kind <> 'settings' AND d.action NOT LIKE 'company_%'"} ORDER BY d.at DESC, d.id LIMIT 60`).all(),
@@ -442,26 +467,38 @@ export async function team(env, user, now = Date.now()) {
 <form method="post" action="/team/${esc(p.id)}/role">${roleSelect(p.role)}${button("Change role")}</form>
 <form method="post" action="/team/${esc(p.id)}/company">${box("company", "", "Works for (a company’s name)", 100)}${button("Add", { value: "add", name: "do" })}</form>
 ${works(p.id).map((c) => `<form method="post" action="/team/${esc(p.id)}/company">${hidden("company", c.company)}${button(`Take ${c.company} off the list`, { value: "remove", name: "do" })}</form>`).join("")}
-<form method="post" action="/team/${esc(p.id)}/link">${box("email", "", "Lost their passkey? Email address", 254)}${button("Send a new link")}</form>
+<form method="post" action="/team/${esc(p.id)}/link">${box("email", "", "Lost their way in? Email address", 254)}${button("Send a new link")}</form>
 <form method="post" action="/team/${esc(p.id)}/remove">${p.id === user.id ? "" : button(`Remove ${p.name} now`, { cls: "no" })}</form></div></details>`;
   return `<header class="top"><h1>Team</h1></header>${owner ? `<details class="card invite"><summary class="btn go">Invite someone</summary><form method="post" action="/team/invite" class="stack">${box("name", "", "Their name, as the team will see it", 60)}<label>Email address<input name="email" type="email" maxlength="254" required></label>${roleSelect("helper")}
 <p class="muted">They get a link that works once, for three days. We don’t keep the address, only a fingerprint of it, so that they can’t decide on their own reviews.</p>${button("Send the invitation", { cls: "go" })}</form></details>` : ""}
-<div class="scroll"><table class="wide"><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Last active</th><th scope="col">Decisions, 30 days</th>${owner ? '<th scope="col">Works for</th><th scope="col">Access</th>' : ""}</tr></thead><tbody>
-${people.results.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${ROLE[p.role]}</td><td>${p.status === "invited" ? (p.invite > now ? "Invited, not signed in" : "Invitation expired") : p.id === user.id ? "Now" : esc(ago(p.last_at, now))}</td><td>${p.role === "helper" ? `Prepared ${p.prepared}` : p.decided}</td>${owner ? `<td>${works(p.id).map((c) => esc(c.company)).join(", ") || '<span class="muted">None given</span>'}</td><td>${manage(p)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+<div class="scroll"><table class="wide"><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Last active</th>${owner ? '<th scope="col">Signs in with</th>' : ""}<th scope="col">Decisions, 30 days</th>${owner ? '<th scope="col">Works for</th><th scope="col">Access</th>' : ""}</tr></thead><tbody>
+${people.results.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${ROLE[p.role]}</td><td>${p.status === "invited" ? (p.invite > now ? "Invited, not signed in" : "Invitation expired") : p.id === user.id ? "Now" : esc(ago(p.last_at, now))}</td>${owner ? `<td>${[p.keys ? many(p.keys, "passkey", "passkeys") : "", p.app ? "app" : ""].filter(Boolean).join(", ") || "Nothing yet"}${p.refused ? `<br><strong class="red">${many(p.refused, "wrong code", "wrong codes")}, 30 days</strong>` : ""}</td>` : ""}<td>${p.role === "helper" ? `Prepared ${p.prepared}` : p.decided}</td>${owner ? `<td>${works(p.id).map((c) => esc(c.company)).join(", ") || '<span class="muted">None given</span>'}</td><td>${manage(p)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
 <section><h2>What each role can do</h2><div class="scroll"><table class="wide"><thead><tr><th scope="col">Task</th><th scope="col">Helper</th><th scope="col">Editor</th><th scope="col">Owner</th></tr></thead><tbody>${CAN.map(([t, ...c]) => `<tr><th scope="row">${esc(t)}</th>${c.map((x) => `<td${x === "No" ? ' class="muted"' : ""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
 <p>Nobody decides on their own review, or on a company they work for.</p></section>
 <section><h2>History</h2>${historyList(log.results, data, Object.fromEntries(names.map((n) => [n.id, n.name])), user)}</section>`;
 }
 
-export async function account(env, user) {
-  const [keys, ids, companies] = await Promise.all([
+const HOW = { passkey: "With a passkey", code: "With an emailed code and the app", code_refused: "Refused: a wrong code from the app" };
+export async function account(env, user, codes = false) {
+  const [keys, app, signins, others, ids, companies] = await Promise.all([
     env.DB.prepare("SELECT id, created_at, used_at FROM passkeys WHERE person_id = ? ORDER BY created_at").bind(user.id).all(),
+    env.DB.prepare("SELECT created_at, used_at FROM totp WHERE person_id = ?").bind(user.id).first(),
+    env.DB.prepare("SELECT at, how FROM signins WHERE person_id = ? ORDER BY at DESC LIMIT 10").bind(user.id).all(),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE person_id = ? AND hash <> ? AND seen_at > ?").bind(user.id, user.session, Date.now() - 3600000).first(),
     env.DB.prepare("SELECT kind, COUNT(*) AS n FROM person_identities WHERE person_id = ? GROUP BY kind").bind(user.id).all(),
     env.DB.prepare("SELECT company FROM person_conflicts WHERE person_id = ? ORDER BY company").bind(user.id).all(),
   ]);
   const n = Object.fromEntries(ids.results.map((i) => [i.kind, i.n]));
-  return `<header class="top"><h1>You</h1></header><section class="card"><h2>Your passkeys</h2><ul>${keys.results.map((k) => `<li>Made ${esc(when(k.created_at))}${k.used_at ? `, last used ${esc(when(k.used_at))}` : ""}</li>`).join("")}</ul>${user.fresh ? '<button class="btn" data-passkey="register">Add another passkey</button><p class="note bad" id="problem" role="alert" hidden></p>' : '<a class="btn" href="/signin?again=/account">Add another passkey</a>'}
-<p class="muted">Add one on a second device, so that losing the first doesn’t lock you out.</p></section>
+  const many2 = keys.results.length + (app ? 1 : 0) > 1;
+  const again = (text) => `<a class="btn" href="/signin?again=/account">${text}</a>`;
+  return `<header class="top"><h1>You</h1></header><section class="card"><h2>How you sign in</h2><p>You always need two things. Keep at least two ways in, so that losing one doesn’t lock you out.</p>
+<h3>Passkeys</h3><ul class="ways">${keys.results.map((k) => `<li><span>Made ${esc(when(k.created_at))}${k.used_at ? `, last used ${esc(when(k.used_at))}` : ""}</span>${many2 ? `<form method="post" action="/account/passkey/remove">${hidden("key", k.id)}${button("Remove", { cls: "no" })}</form>` : ""}</li>`).join("") || "<li>None yet.</li>"}</ul>
+${user.fresh ? '<button class="btn" data-passkey="register">Add a passkey</button>' : again("Add a passkey")}
+${codes || app ? `<h3>Authenticator app</h3><ul class="ways"><li><span>${app ? `Set up ${esc(when(app.created_at))}${app.used_at ? `, last used ${esc(when(app.used_at))}` : ""}` : "None yet."}</span>${app && many2 ? `<form method="post" action="/account/app/remove">${button("Remove", { cls: "no" })}</form>` : ""}</li></ul>
+${!codes ? "" : user.fresh ? `<form data-enrol-mail class="stack">${box("email", "", "The address your sign-in codes should go to", 254)}<button class="btn">${app ? "Replace my app" : "Add an authenticator app"}</button></form><p class="muted">We email it a code now, to check that it’s yours. We keep only its fingerprint.</p>${appSetup(true)}` : again(app ? "Replace my app" : "Add an authenticator app")}` : ""}
+<p class="note bad" id="problem" role="alert" hidden></p></section>
+<section class="card"><h2>Your last sign-ins</h2><ul class="ways">${signins.results.map((x) => `<li${x.how === "code_refused" ? ' class="red"' : ""}>${esc(when(x.at))}: ${HOW[x.how]}</li>`).join("") || "<li>None yet.</li>"}</ul>
+<p class="muted">Something you don’t recognise? Remove that way in, and tell the owner.</p>${others.n ? `<form method="post" action="/account/signout-others">${button(`Sign out ${many(others.n, "other browser", "other browsers")}`)}</form>` : ""}</section>
 <section class="card"><h2>Your own reviews</h2><p>You can’t decide on reviews you sent. We recognise them by a fingerprint of the address or account they came from: ${many(n.email || 0, "email address", "email addresses")} and ${many(n.github || 0, "GitHub account", "GitHub accounts")} so far. Add every one you review with. We keep only the fingerprint.</p>
 <form method="post" action="/account/identity" class="stack">${box("who", "", "An email address, or your GitHub user name", 254)}${button("Add")}</form></section>
 <section class="card"><h2>Companies you work for</h2><p>${companies.results.map((c) => esc(c.company)).join(", ") || "None given."}</p><form method="post" action="/account/company" class="stack">${box("company", "", "A company’s name", 100)}${button("Add")}</form><p class="muted">You won’t be able to decide about it. Only the owner can take one off the list.</p></section>`;

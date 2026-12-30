@@ -61,7 +61,7 @@ export function makeEnv(more = {}) {
   const sent = [];
   const env = {
     DB, ORIGIN, SITE_ORIGIN: "https://privacydatamap.org", FROM_ADDRESS: "review@privacydatamap.org", sent,
-    BOOTSTRAP_TOKEN: "b".repeat(43), WEBHOOK_SECRET: "w".repeat(40), data: DATA,
+    BOOTSTRAP_TOKEN: "b".repeat(43), TOTP_KEY: "t".repeat(43), WEBHOOK_SECRET: "w".repeat(40), data: DATA,
     EMAIL: { send: async (m) => { sent.push(m); } },
     SIGNIN_LIMIT: { limit: async () => ({ success: true }) }, WRITE_LIMIT: { limit: async () => ({ success: true }) },
     FINGERPRINT: { fetch: async (_, { body }) => new Response(finger(body)) },
@@ -100,12 +100,13 @@ export function addReview(env, more = {}) {
   return id;
 }
 
-export async function addPerson(env, role, name = role, { fresh = true } = {}) {
+export async function addPerson(env, role, name = role, { fresh = true, way = true } = {}) {
   const id = uuid();
   const token = randomBytes(32).toString("base64url");
   const now = Date.now();
   insert(env, "people", { id, name, role, status: "active", created_at: now, last_at: now });
   const hash = Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))).toString("hex");
+  if (way) insert(env, "passkeys", { id: `key-${id}`, person_id: id, public_key: "", counter: 0, created_at: now });
   insert(env, "sessions", { hash, person_id: id, created_at: now, seen_at: now, auth_at: fresh ? now : now - DAY / 24 });
   return { id, name, role, token, cookie: `__Host-pdm=${token}` };
 }

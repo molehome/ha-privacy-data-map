@@ -35,6 +35,8 @@
   "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false } }
   // Secrets, set by the maintainer at launch and never in this repository:
   //   BOOTSTRAP_TOKEN  makes the first owner, once. Delete it afterwards
+  //   TOTP_KEY         encrypts the secrets of authenticator apps. 40 random characters or more. Without it that way in is off. Never change it:
+  //                    everyone would have to set up their app again
   //   WEBHOOK_SECRET   the same text as in the GitHub webhook
   //   ANTHROPIC_API_KEY (optional) for Claude's work
 }

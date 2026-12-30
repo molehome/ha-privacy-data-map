@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS person_identities (
   person_id TEXT NOT NULL,
   hash      TEXT NOT NULL,                  -- HMAC of "email:<normalised>" or "github:<id>", made by the site's Worker
   kind      TEXT NOT NULL CHECK (kind IN ('email', 'github')),
+  login     INTEGER NOT NULL DEFAULT 0,     -- 1: the one address that codes for signing in are sent to. Proven, never just typed in
   PRIMARY KEY (person_id, hash)
 ) WITHOUT ROWID;
 -- Companies they work for: no decisions about those. Deleted when they leave.
@@ -28,7 +29,8 @@ CREATE TABLE IF NOT EXISTS person_conflicts (
 CREATE TABLE IF NOT EXISTS invitations (
   token_hash TEXT PRIMARY KEY,              -- SHA-256 of the token in the link
   person_id  TEXT NOT NULL,
-  replaces   INTEGER NOT NULL DEFAULT 0,    -- 1: a lost passkey. Using it removes the old ones
+  replaces   INTEGER NOT NULL DEFAULT 0,    -- 1: they lost their way in. Using it removes every old passkey and the authenticator app
+  email_hash TEXT NOT NULL,                 -- fingerprint of the address it went to: it becomes the one for signing in
   created_at INTEGER NOT NULL,
   expires_at INTEGER NOT NULL
 );
@@ -44,14 +46,37 @@ CREATE TABLE IF NOT EXISTS passkeys (
   used_at    INTEGER
 );
 CREATE INDEX IF NOT EXISTS passkeys_person ON passkeys (person_id);
--- Each is used once, within five minutes, by the browser it was given to.
+-- An authenticator app, such as 1Password. One for each person.
+CREATE TABLE IF NOT EXISTS totp (
+  person_id  TEXT PRIMARY KEY,
+  secret     TEXT NOT NULL,                 -- encrypted (AES-GCM) with TOTP_KEY, which only the Worker has
+  last_step  INTEGER NOT NULL,              -- the half-minute of the last code used: a code works once
+  created_at INTEGER NOT NULL,
+  used_at    INTEGER,
+  fails      INTEGER NOT NULL DEFAULT 0,    -- wrong codes since fails_from: five in an hour stop codes for that hour
+  fails_from INTEGER NOT NULL DEFAULT 0,
+  mails      INTEGER NOT NULL DEFAULT 0,    -- codes emailed since mails_from: twenty a day at most
+  mails_from INTEGER NOT NULL DEFAULT 0
+) WITHOUT ROWID;
+-- Who signed in, when and how, for that person and the owner. Deleted after 90 days.
+CREATE TABLE IF NOT EXISTS signins (
+  person_id TEXT NOT NULL,
+  at        INTEGER NOT NULL,
+  how       TEXT NOT NULL CHECK (how IN ('passkey', 'code', 'code_refused'))
+);
+CREATE INDEX IF NOT EXISTS signins_person ON signins (person_id, at);
+-- Each is used once, within minutes, by the browser it was given to.
 CREATE TABLE IF NOT EXISTS challenges (
-  hash       TEXT PRIMARY KEY,              -- SHA-256 of the challenge
+  hash       TEXT PRIMARY KEY,              -- SHA-256 of the challenge, or of something random
   flow_hash  TEXT NOT NULL,                 -- SHA-256 of the browser's flow cookie
-  purpose    TEXT NOT NULL CHECK (purpose IN ('register', 'signin')),
+  purpose    TEXT NOT NULL CHECK (purpose IN ('register', 'signin', 'code', 'totp')),
   person_id  TEXT,                          -- who is registering
   via        TEXT,                          -- invitation hash, 'setup' or 'signed-in'
   name       TEXT,                          -- the first owner's name, for 'setup'
+  secret     TEXT,                          -- 'totp': the new secret, encrypted, until its first code proves that it arrived
+  mail_hash  TEXT,                          -- SHA-256 of the flow cookie and the emailed code
+  email_hash TEXT,                          -- 'totp': fingerprint of the address being proven
+  tries      INTEGER NOT NULL DEFAULT 0,
   expires_at INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS sessions (
@@ -59,7 +84,7 @@ CREATE TABLE IF NOT EXISTS sessions (
   person_id  TEXT NOT NULL,
   created_at INTEGER NOT NULL,              -- ends 12 hours after this
   seen_at    INTEGER NOT NULL,              -- ends an hour after this
-  auth_at    INTEGER NOT NULL               -- last time the passkey was used: some actions need it to be recent
+  auth_at    INTEGER NOT NULL               -- last time the passkey or a code was used: some actions need it to be recent
 );
 CREATE INDEX IF NOT EXISTS sessions_person ON sessions (person_id);
 

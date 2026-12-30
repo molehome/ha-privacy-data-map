@@ -13,6 +13,9 @@ beforeEach(() => { env = makeEnv(); console.warn = () => {}; console.error = () 
 //                                 nobody helper editor owner
 const TABLE = {
   "GET /signin":                  "yes yes yes yes", "GET /join": "yes yes yes yes", "GET /setup": "yes yes yes yes",
+  "POST /auth/code/start":       "yes yes yes yes", "POST /auth/code/verify": "yes yes yes yes", "POST /auth/code/again": "no yes yes yes",
+  "POST /auth/totp/start":       "yes yes yes yes", "POST /auth/totp/verify": "yes yes yes yes",
+  "POST /account/passkey/remove": "no yes yes yes", "POST /account/app/remove": "no yes yes yes", "POST /account/signout-others": "no yes yes yes",
   "POST /auth/signin/options":    "yes yes yes yes", "POST /auth/signin/verify": "yes yes yes yes",
   "POST /auth/register/options":  "yes yes yes yes", "POST /auth/register/verify": "yes yes yes yes",
   "POST /hooks/github":           "machine", "POST /api/publish/claim": "machine", "POST /api/publish/report": "machine",
@@ -46,7 +49,7 @@ for (const [route, allowed] of Object.entries(TABLE)) {
       const who = ROLES[i] === "nobody" ? null : await addPerson(env, ROLES[i]);
       const res = await call(env, real, { method, cookie: who?.cookie, ...(path.startsWith("/auth/") ? { json: { x: 1 } } : method === "POST" ? { form: { x: "1" } } : {}) });
       const text = await res.text();
-      const denied = res.status === 401 && text.includes("Sign in first") && ROLES[i] === "nobody" && !path.startsWith("/auth/")
+      const denied = res.status === 401 && text.includes("Sign in first") && ROLES[i] === "nobody" && (!path.startsWith("/auth/") || answer === "no")
         || res.status === 403 && text.includes("Your role doesn’t allow that") || (res.status === 303 && res.headers.get("location") === "/signin" && path !== "/signout");
       assert.equal(denied, answer === "no", `${ROLES[i]}: ${res.status}`);
       assert.notEqual(res.status, 500, `${ROLES[i]}: ${text.slice(0, 200)}`);

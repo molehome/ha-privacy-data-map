@@ -1,4 +1,4 @@
-// Passkeys, and small comforts. Every page works without the rest.
+// Passkeys, codes, and small comforts. Every page works without the rest.
 const problem = document.getElementById("problem");
 const say = (text) => { if (problem) { problem.textContent = text; problem.hidden = false; problem.focus?.(); } };
 
@@ -38,6 +38,58 @@ setup?.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = new FormData(setup);
   run(setup.querySelector("button"), "register", { setup: form.get("setup"), name: form.get("name") });
+});
+
+// Codes. Each form is one step; the answer to one shows the next.
+const show = (el, on = true) => { if (el) el.hidden = !on; };
+async function step(form, path, body, then) {
+  const press = form.querySelector("button") || form;
+  press.disabled = true;
+  if (problem) problem.hidden = true;
+  try {
+    await then(await post(path, body));
+  } catch (err) {
+    say(err.message);
+    form.querySelector?.('[name="code"]')?.select();
+  }
+  press.disabled = false;
+}
+const values = (form) => Object.fromEntries(new FormData(form));
+function secret({ key, picture }) {
+  const [box, qr] = [document.querySelector("[data-secret]"), document.querySelector("[data-qr]")];
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${picture.size} ${picture.size}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "QR code for your authenticator app. The key below does the same.");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", picture.path);
+  svg.append(path);
+  qr.replaceChildren(svg);
+  document.querySelector("[data-key]").value = key;
+  show(box);
+  box.querySelector("form input").focus();
+}
+for (const form of document.querySelectorAll("form[data-code]")) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const kind = form.dataset.code;
+    if (kind === "start") step(form, "/auth/code/start", values(form), () => {
+      show(form, false);
+      const next = document.querySelector('[data-code="verify"]');
+      show(next);
+      next.querySelector("input").focus();
+    });
+    else step(form, kind === "enrol" ? "/auth/totp/verify" : `/auth/code/${kind}`, values(form), (done) => location.assign(form.dataset.next || done.next));
+  });
+}
+document.querySelector("button[data-enrol]")?.addEventListener("click", (event) => {
+  const b = event.currentTarget;
+  step(b, "/auth/totp/start", { invite: b.dataset.invite }, (done) => { show(b, false); secret(done); });
+});
+document.querySelector("form[data-enrol-mail]")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  step(form, "/auth/totp/start", values(form), (done) => { show(form, false); secret(done); });
 });
 
 // On a phone the menu scrolls sideways: show where we are.
