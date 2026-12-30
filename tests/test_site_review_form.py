@@ -130,3 +130,23 @@ def test_a_dispute_asks_for_the_text() -> None:
     assert "data-ask-yes=" not in silent
     worker = (Path(__file__).parents[1] / "site/worker/index.js").read_text()
     assert f"const MAX_QUOTE = {build.MAX_QUOTE};" in worker
+
+
+def test_our_own_policy_can_be_reviewed() -> None:
+    """The notice leads to its review form, and only our entry says it is ours."""
+    entries = {x["domain"]: x for x in build.load()}
+    own = entries[build.OWN_DOMAIN]
+    assert f'href="{own["_views"][0]["review_path"]}"' in build.privacy()
+    for domain, entry in entries.items():
+        for page in (build.entry_page(entry), build.review_page(entry)):
+            assert ("This is us." in page) == (domain == build.OWN_DOMAIN), domain
+
+
+def test_our_own_entry_matches_the_notice() -> None:
+    """Same version as the notice, and every source is a section that exists."""
+    own = next(x for x in build.load() if x["domain"] == build.OWN_DOMAIN)
+    notice = build.privacy()
+    dated = re.search(r"Last updated \d+ \w+ \d{4}", notice).group()
+    assert own["policies"][0]["version"] == dated
+    for s in own["_views"][0]["statements"]:
+        assert f'id="{s["source"].partition("#")[2]}"' in notice, s["id"]

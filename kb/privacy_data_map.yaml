@@ -1,53 +1,60 @@
 # AI-drafted entry. Not reviewed. Each statement links to its source.
+# This is the project's own entry: we wrote the policy and the summary of it. The panel and the site say so.
+# Whenever site/src/privacy.html changes what it says about Home Assistant, check this entry again.
 # Applies only while live medal updates or DNS community sharing is turned on in
 # Privacy Data Map's options (all off by default). Otherwise it sends nothing anywhere.
 domain: privacy_data_map
 name: Privacy Data Map (optional updates and sharing)
 vendor: Privacy Data Map project (privacydatamap.org)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: privacydatamap.org Privacy notice
   url: https://privacydatamap.org/privacy/
-  version: Last updated 24 December 2026
+  version: Last updated 27 December 2026
 scope:
 - global
 controllers:
 - name: Oliver Bell (maintainer of Privacy Data Map)
-  country: GB
+  country: Not stated
   role: controller
-  source: https://privacydatamap.org/privacy/
+  source: https://privacydatamap.org/privacy/#who-we-are
 - name: Cloudflare
-  country: US
+  country: Not stated
   role: processor (hosting)
-  source: https://privacydatamap.org/privacy/
+  source: https://privacydatamap.org/privacy/#processors
 categories: []
 stated_data:
-  statement: Only what you turn on. Live medal updates fetch one file and say nothing about your home.
-    DNS community sharing says once a week, in totals, how well DNS lookups work, and sends a hash of one address and one
-    integration you use, or their names once ten networks agree. No identifier, country or list of integrations.
+  statement: Only what you turn on. Live medal updates fetch one file and say nothing about your home. DNS community
+    sharing sends a weekly report on how well DNS lookups work, and codes, each made from one domain and one integration
+    you use, with their names once ten networks have sent the same code. No list of integrations, country or identifier.
   source: https://privacydatamap.org/privacy/#sharing
 recipients:
-  statement: Cloudflare hosts the site as processor. Nobody else receives it.
-  source: https://privacydatamap.org/privacy/
+  statement: Cloudflare, which hosts the site as processor. What Home Assistant sends goes to nobody else, but a domain and
+    integration that ten networks agree on become public, without saying who sent them. (Reviews written on the site
+    can also be read by Claude, Anthropic's AI assistant.)
+  source: https://privacydatamap.org/privacy/#processors
 regions:
   statement: What is kept is stored in the EU, in a database Cloudflare restricts to the EU. On the way there, and for
     page delivery, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location is.
-  source: https://privacydatamap.org/privacy/
+  source: https://privacydatamap.org/privacy/#processors
 retention:
 - data: Live medal download requests
   period: Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file.
   source: https://privacydatamap.org/privacy/#live-medals
 - data: Weekly reports on DNS lookups (if turned on)
-  period: Never stored. Weekly totals are kept for 400 days, and a keyed network fingerprint for 8 days.
+  period: Never stored. They add to weekly totals, kept for 400 days. A keyed network fingerprint is kept for 8 days.
   source: https://privacydatamap.org/privacy/#sharing
 - data: What a home has learned (if turned on)
   period: 100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful.
   source: https://privacydatamap.org/privacy/#sharing
+- data: Network fingerprint for the daily sending limit (if sharing is turned on)
+  period: Up to 2 days.
+  source: https://privacydatamap.org/privacy/#sharing
 user_controls:
-- statement: Off by default; turn live medal updates off in the integration's options and the requests stop.
+- statement: Live medal updates are off by default. Turn the setting off and the requests stop.
   source: https://privacydatamap.org/privacy/#live-medals
 - statement: DNS community sharing is off by default. Turning it off stops anything more, but what was sent can't be
     deleted, because nothing says which home it came from.

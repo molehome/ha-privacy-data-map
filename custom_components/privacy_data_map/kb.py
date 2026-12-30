@@ -18,6 +18,8 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 
+from .const import DOMAIN
+
 _LOGGER = logging.getLogger(__name__)
 
 KB_FILE = Path(__file__).parent / "kb.json"
@@ -239,6 +241,8 @@ def summarise(
     first_policy = policies[0] if policies else {}
     return {
         "vendor": entry.get("vendor"),
+        # This project's own entry: the panel says who wrote the policy.
+        "own": domain == DOMAIN,
         "status": entry.get("status"),
         "medal": medal,
         "medal_as_of": medal_as_of,

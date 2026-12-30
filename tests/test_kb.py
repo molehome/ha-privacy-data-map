@@ -133,6 +133,12 @@ def test_medals_from_the_bundled_snapshot(tmp_path, monkeypatch) -> None:
     assert summary["entry_url"] == "https://privacydatamap.org/kb/hive/"
 
 
+def test_only_our_own_entry_is_marked_as_ours() -> None:
+    """The panel says who wrote the policy when it is this project's."""
+    own = {d for d, entry in _entries().items() if kb.summarise(entry)["own"]}
+    assert own == {"privacy_data_map"}
+
+
 def test_unknown_or_missing_medal_is_needs_review() -> None:
     entry = _entries()["hive"]
     assert kb.summarise(entry)["medal"] == "none"

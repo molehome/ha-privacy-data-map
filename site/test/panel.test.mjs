@@ -52,3 +52,18 @@ test("names are escaped", () => {
   const html = Panel.prototype._renderDnsSummary.call({ _open: new Set() }, learning, [row("<b>.example", "likely", ["<i>"])]);
   assert.doesNotMatch(html, /<b>|<i>/);
 });
+
+// kbCell isn't exported, so load the file again with it exported.
+const { kbCell } = await import(`data:text/javascript;base64,${Buffer.from(`${source}\nexport { kbCell };`).toString("base64")}`);
+const kb = { vendor: "Acme", last_checked: "2026-06-01", policy: { url: "https://acme.example/privacy" }, review_url: "https://privacydatamap.org/review/acme/" };
+
+test("every entry has a visible link to its review form, beside its policy", () => {
+  for (const medal of ["none", "bronze", "disputed"])
+    assert.match(kbCell({ ...kb, medal }), /href="https:\/\/acme\.example\/privacy"[^>]*>Policy<\/a> · <a href="https:\/\/privacydatamap\.org\/review\/acme\/"[^>]*>Review this<\/a>/);
+  assert.doesNotMatch(kbCell({ ...kb, review_url: null }), /Review this/);
+});
+
+test("only our own entry says it is ours", () => {
+  assert.match(kbCell({ ...kb, own: true }), /This is us:/);
+  assert.doesNotMatch(kbCell(kb), /This is us/);
+});

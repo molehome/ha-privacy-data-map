@@ -9746,20 +9746,20 @@
    "checked_by": "Claude (AI draft)",
    "controllers": [
     {
-     "country": "GB",
+     "country": "Not stated",
      "name": "Oliver Bell (maintainer of Privacy Data Map)",
      "role": "controller",
-     "source": "https://privacydatamap.org/privacy/"
+     "source": "https://privacydatamap.org/privacy/#who-we-are"
     },
     {
-     "country": "US",
+     "country": "Not stated",
      "name": "Cloudflare",
      "role": "processor (hosting)",
-     "source": "https://privacydatamap.org/privacy/"
+     "source": "https://privacydatamap.org/privacy/#processors"
     }
    ],
    "domain": "privacy_data_map",
-   "last_checked": "2026-12-24",
+   "last_checked": "2026-12-30",
    "name": "Privacy Data Map (optional updates and sharing)",
    "notes": [
     "Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups are read from your own server, on your local network.",
@@ -9769,15 +9769,15 @@
     {
      "title": "privacydatamap.org Privacy notice",
      "url": "https://privacydatamap.org/privacy/",
-     "version": "Last updated 24 December 2026"
+     "version": "Last updated 27 December 2026"
     }
    ],
    "recipients": {
-    "source": "https://privacydatamap.org/privacy/",
-    "statement": "Cloudflare hosts the site as processor. Nobody else receives it."
+    "source": "https://privacydatamap.org/privacy/#processors",
+    "statement": "Cloudflare, which hosts the site as processor. What Home Assistant sends goes to nobody else, but a domain and integration that ten networks agree on become public, without saying who sent them. (Reviews written on the site can also be read by Claude, Anthropic's AI assistant.)"
    },
    "regions": {
-    "source": "https://privacydatamap.org/privacy/",
+    "source": "https://privacydatamap.org/privacy/#processors",
     "statement": "What is kept is stored in the EU, in a database Cloudflare restricts to the EU. On the way there, and for page delivery, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location is."
    },
    "retention": [
@@ -9788,12 +9788,17 @@
     },
     {
      "data": "Weekly reports on DNS lookups (if turned on)",
-     "period": "Never stored. Weekly totals are kept for 400 days, and a keyed network fingerprint for 8 days.",
+     "period": "Never stored. They add to weekly totals, kept for 400 days. A keyed network fingerprint is kept for 8 days.",
      "source": "https://privacydatamap.org/privacy/#sharing"
     },
     {
      "data": "What a home has learned (if turned on)",
      "period": "100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful.",
+     "source": "https://privacydatamap.org/privacy/#sharing"
+    },
+    {
+     "data": "Network fingerprint for the daily sending limit (if sharing is turned on)",
+     "period": "Up to 2 days.",
      "source": "https://privacydatamap.org/privacy/#sharing"
     }
    ],
@@ -9803,13 +9808,13 @@
    ],
    "stated_data": {
     "source": "https://privacydatamap.org/privacy/#sharing",
-    "statement": "Only what you turn on. Live medal updates fetch one file and say nothing about your home. DNS community sharing says once a week, in totals, how well DNS lookups work, and sends a hash of one address and one integration you use, or their names once ten networks agree. No identifier, country or list of integrations."
+    "statement": "Only what you turn on. Live medal updates fetch one file and say nothing about your home. DNS community sharing sends a weekly report on how well DNS lookups work, and codes, each made from one domain and one integration you use, with their names once ten networks have sent the same code. No list of integrations, country or identifier."
    },
    "status": "draft",
    "user_controls": [
     {
      "source": "https://privacydatamap.org/privacy/#live-medals",
-     "statement": "Off by default; turn live medal updates off in the integration's options and the requests stop."
+     "statement": "Live medal updates are off by default. Turn the setting off and the requests stop."
     },
     {
      "source": "https://privacydatamap.org/privacy/#sharing",

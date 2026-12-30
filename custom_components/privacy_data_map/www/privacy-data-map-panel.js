@@ -130,13 +130,19 @@ function kbCell(kb) {
   const link = kb.policy && kb.policy.url
     ? ` · <a href="${esc(kb.policy.url)}" target="_blank" rel="noopener noreferrer">Policy</a>`
     : "";
+  // The pill goes there too, but doesn't look like a link.
+  const review = kb.review_url
+    ? ` · <a href="${esc(kb.review_url)}" target="_blank" rel="noopener noreferrer"
+      aria-label="${esc(`Review the entry for ${kb.vendor} on privacydatamap.org`)}">Review this</a>`
+    : "";
   return `<div class="name">${esc(kb.vendor)}</div>
     ${controller ? `<div class="small">${esc(clip(controller.name, 80))}${
       controller.country && controller.country !== "Not stated" ? ` (${esc(controller.country)})` : ""
     }</div>` : ""}
     <div class="small">${esc(where)}</div>
     ${kb.region ? `<div class="small muted">${esc(regionNote(kb))}</div>` : ""}
-    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}</div>`;
+    <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}${review}</div>
+    ${kb.own ? `<div class="small"><strong>This is us:</strong> we wrote both the policy and this summary, so please check it.</div>` : ""}`;
 }
 
 function kbText(kb) {

@@ -96,7 +96,7 @@ Requires Home Assistant 2026.10 or later.
 
 ## Reviews and medals
 
-The knowledge base was drafted from vendors' policies, with AI help, and people are checking it. Until someone has, an entry says **Needs review**. Anyone can check one at [privacydatamap.org](https://privacydatamap.org), or with a [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) on GitHub.
+The knowledge base was drafted from vendors' policies, with AI help, and people are checking it. Until someone has, an entry says **Needs review**. Anyone can check one at [privacydatamap.org](https://privacydatamap.org), or with a [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) on GitHub. That includes [our own privacy policy](https://privacydatamap.org/review/privacy_data_map/).
 
 | Medal | Points | Meaning |
 | --- | --- | --- |

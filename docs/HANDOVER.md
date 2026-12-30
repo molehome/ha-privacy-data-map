@@ -84,6 +84,7 @@ and queue; this page has what you need first.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
 - **Never settle a dispute, or change wording the maintainer accepted.** Claude analyses, he decides. See [DISPUTES.md](DISPUTES.md).
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
+- **Changed the privacy notice? Check `kb/privacy_data_map.yaml` against it.** It is our own entry, and people review it. A test compares the dates.
 - **A new `kb/<domain>.yaml` needs a paragraph in `kb/_about.yaml`**, saying what the integration does. A test fails without it.
 - `main` deploys the website by itself. A website change needs no release.
 

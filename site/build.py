@@ -636,6 +636,20 @@ def load_about() -> dict[str, dict]:
     return yaml.safe_load((KB / "_about.yaml").read_text()) or {}
 
 
+# The project's own entry. We wrote the policy as well as the summary, and say so.
+OWN_DOMAIN = "privacy_data_map"
+
+
+def own_notice(domain: str) -> str:
+    """Says that an entry is about this project, on its page and its review form."""
+    if domain != OWN_DOMAIN:
+        return ""
+    return (
+        '<p class="notice"><strong>This is us.</strong> We wrote both this policy and the summary of it, so we '
+        "can't vouch for it ourselves. Please check it as strictly as you would anyone else's.</p>"
+    )
+
+
 def about_html(item: dict | None) -> str:
     """The paragraph under an entry's name. It isn't part of the entry, so it isn't reviewed."""
     if not item:
@@ -695,6 +709,7 @@ def entry_page(
       its general settings.</p>
     </div>
   </header>
+  {own_notice(x["domain"])}
   {picker}
   {f'<p class="notice">{e(status_note)}</p>' if status_note else ""}
   {no_policy_notice(x["domain"]) if x["domain"] in (no_policy or {}) else ""}
@@ -785,6 +800,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
   <p class="crumbs"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a></p>
   <h1>Review {e(x["name"])}</h1>
   <p class="region-tag">Policy for {e(v["label"])}</p>
+  {own_notice(x["domain"])}
   <p class="lede">Open each source and check that it says what we say it says. It takes about five minutes.
   You don't need to be a privacy expert. Review the policy for the region you live in: it's the one you can best
   judge, and each region's policy earns its own medal.</p>
