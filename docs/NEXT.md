@@ -8,11 +8,11 @@ Last updated: 2026-12-30. v0.1.2 is the latest release; 0.2.0b27 is the latest b
 **The website, the fixed questions and the new medals went live on 30 December 2026.** Ten reviews were carried across (nine, and Discord's), all Silver. Rollback
 points: Worker version `85579ee2`, and D1 time travel to just before 20:16 UTC that day. The detailed history is in the branch `next`; `main` takes no merge commits.
 
-Still to do, in this order:
+Still to do, in this order, with the detail in [HANDOVER.md](HANDOVER.md#what-to-do-next):
 
 1. **The management dashboard**, with publishing and Claude off: [launch steps](MANAGE.md#launch).
 2. **One real review by pull request** from a second account.
-3. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again.
+3. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again (`scripts/upgrade_versions.py`), and decide whether to put out a beta 28 first.
 
 Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 

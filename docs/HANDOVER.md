@@ -8,31 +8,78 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | v0.1.2 (29 December): v0.1.1 with new install steps in its README, nothing else. v0.1.1 (same day) was the privacy and safety fixes, on v0.1.0's code. Both made from a temporary branch, because `main` holds 0.2.0 |
-| Next release | **0.2.0, possibly within days. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
+| Next release | **0.2.0, in early January. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
 | Latest beta | v0.2.0b27 (b26 plus the 21 fixed questions, AI-read Bronze, and what still needs a review in the panel). Before it, b26 (b25 plus an end-of-learning card that lists its findings by name, and says when an integration that isn't installed was removed), 0.2.0 but for its number (feature freeze from b18 to 30 December: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
 
 ## What to do next
 
-**First: [what is waiting for the maintainer](NEXT.md#waiting-for-the-maintainer)**, in that order.
+Written on the evening of 30 December 2026. The website, the 21 questions, the new medals and 0.2.0b27 went out that day.
 
-1. **0.2.0 is the maintainer's to release.** Learning ended on 29 December with nothing unidentified. The maintainer decides after
-   b24 has run and some alerts have been seen. Look for false alerts and for 5 or more unidentified domains first. Automatic data releases start after it.
-2. **Watch the trial (step 3d).** Learning needs 14 days with at least 12 hours read. It ends with a summary in the panel and a
-   notification.
-3. **Turn every unidentified domain into a data fix.** Read the panel's "Not identified" section, find the cause in the
-   integration's code, and add it to `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`. Then run
-   `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`, and push.
-4. **Record how often "Likely" and "Possibly" are right.** If "Possibly" is mostly wrong, drop the timing step.
-   For learning from reloads, read `timing_check` in the diagnostics (0.2.0b8 started it again from zero). To give it something to judge, let Home
-   Assistant run for a few hours, then reload integrations one at a time, five minutes apart, three times each.
-   No more than three evenly spaced rounds, or it takes them for an integration reloading itself.
-5. **Find someone who runs AdGuard Home, and someone who runs Pi-hole.** Both readers pass against the real servers
-   (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
-6. **To build 0.2.0, when the maintainer says so:** set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
+### 1. 31 December: the management dashboard goes live
+
+Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launch): do 2 to 8, and stop before 9. Checked on 30 December: nothing of it is live. There is no Worker
+`privacydatamap-manage`, no address and none of its tables.
+
+1. **Start with the privacy notice.** Draft the whole text with the changes marked, and wait for the maintainer's yes. What it has to say: [here](MANAGE.md#privacy-notice). He asked for:
+   - visitors and public reviewers **clearly apart** from people invited to the dashboard. The team gets one section of its own;
+   - the encrypted address for the [morning email](MANAGE.md#morning-email), which he agreed to;
+   - nothing yet about Claude's API, because Claude is off. That text comes before Claude is turned on.
+2. **The approval step for feature releases.** He makes the two environments on GitHub. A Claude session may not be able to see or make them.
+3. **Tables, Workers, first sign-in, webhook**, in that order. He has agreed to launching the dashboard this way, but each step that touches the live database, Cloudflare or a secret gets its own yes.
+4. **Secrets:** he types them into Cloudflare himself. Never in a chat.
+5. Afterwards, compare its queue with the old page, and look at it on a phone and on a computer. Before anyone is invited, check the live site again for security.
+6. It is a new project part: update the project register in the maintainer's private repository, by that repository's own rules.
+
+### Also waiting: entries that can't be reviewed
+
+The maintainer found these on 30 December. Not started, except where it says so.
+
+- **`waste_collection_schedule`**: hundreds of providers in about 30 countries, so there is no policy to review. Rewritten on 30 December to say that, and an example that named one council is gone.
+  Suggested, waiting for his yes: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `afvalbeheer`. Older versions link to its page, so the page has to go on answering.
+- **`openai_conversation`**: its only policy is a developer guide. OpenAI's privacy policies say that they don't cover what is sent through the API, and that customer agreements do.
+  So read the services agreement and the data processing addendum, with the guide beside them, and the privacy policy for the account. Then two readings, as [AI-REVIEW.md](AI-REVIEW.md) says.
+- **Look at the others whose only source is documentation or code**: `analytics`, `dnsip`, `feedparser`, `ios`, `mobile_app`, `national_grid`, `radio_browser`, `smtp`.
+  For each: is there a real policy, or is it a provider the user chooses? They shouldn't ask people for a review that can't be done.
+- **No example in an entry may come from the maintainer's own setup**, even as an example. Use none, or an invented one.
+- **The "top 20" on the website uses figures from 21 December** (`site/data/integrations.json`), and nothing refreshes them. `sonoff` has more installs than most of the 20 but no entry, because its manifest says
+  it is local. Its own documentation says it uses eWeLink's cloud too. It needs a look, and so does the rule that trusts the manifest.
+
+### 2. The week after
+
+- Use both pages side by side. The old page doesn't show the analysis of a review held for its servers, and gives the wrong reason. The new one does it properly.
+- Build the [morning email](MANAGE.md#morning-email), ready before the switch.
+- Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on. Claude comes later, with a monthly limit and the notice changed first.
+
+### 3. Before 0.2.0
+
+1. **Small beta 28?** Suggested on 30 December, not decided. `main` has one code change that no beta had (old medal downloads, [below](#known-and-expected)). A beta with it means that what is released is what was tested.
+2. **The latest beta runs well** on the maintainer's own system. Look for false alerts.
+3. **Upgrade from every published version again**: `python scripts/upgrade_versions.py /tmp/upgrades`. Also on Home Assistant 2027.1 once it is out, with `scripts/demo_home.py`.
+4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
+5. **Build it only when the maintainer says so**, in early January. Set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
    the README, and "which isn't out yet" out of the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
    runs Actions → Release. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
+
+### 4. After 0.2.0
+
+- Automatic data releases start by themselves.
+- The dashboard [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep).
+- What else the dashboard can't do yet: [Not built](MANAGE.md#not-built).
+- Find someone who runs AdGuard Home, and someone who runs Pi-hole. Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
+- Turn every unidentified domain into a data fix: `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`, then `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`.
+- Delete the branch `next`, with the maintainer's yes. It only holds the detailed history of 30 December.
+
+### Scheduled Claude tasks
+
+They run in the maintainer's Claude account. The instructions are in the tasks, not here.
+
+| Task | When | State |
+| --- | --- | --- |
+| Disputed reviews | Daily, 19:23 UK | Updated 30 December: also finds reviews held for their servers |
+| Learning results and 0.2.0 readiness | Daily, 10:10 UK | Reads and reports only. Its last open question is settled: ten homes. Switch it off after 0.2.0 |
+| Fortnightly sweep | Saturdays, 09:47 UK | Rewritten 30 December for the 21 questions and two readings, and **not run since**. 2 January only checks access; the first real run is 9 January. Read its report |
 
 ## Known, and expected
 
@@ -86,8 +133,9 @@ and queue; this page has what you need first.
 - **Only `live_medals.py`, `dns_source.py` and `sharing.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
 - **Changing what a `kb/<domain>.yaml` entry says resets its medal.** A new check date, or files in `kb/endpoints/`, don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
-- **`reviews.carried_from` has to be added to the live database by hand** before the Worker that reads it is pushed: `schema.sql` can't add a column.
-  Then carry the medals across, once. See [site/README.md](../site/README.md#carried-reviews).
+- **`schema.sql` can't add a column to a live table.** Add it by hand first, as was done for `servers` and `carried_from` on 30 December.
+- **`main` takes no merge commits.** Rebase, or put the work on top as ordinary commits. Never force-push.
+- **Start a workflow once, and wait.** Two "Refresh medals" runs at the same moment: one fails, and the maintainer gets an email.
 - **`scripts/evidence.py` may need nothing but PyYAML.** Cloudflare builds the site with it.
 - **Never settle a dispute, or change wording the maintainer accepted.** Claude analyses, he decides. See [DISPUTES.md](DISPUTES.md).
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back. For a review file, delete the file on `main`.
@@ -107,9 +155,7 @@ Built on 30 December for 0.2.0. People review with Claude Code, Codex or by hand
 - `scripts/review_file.py` shows the questions, makes the file and checks it. It decides what is valid, here and on GitHub.
 - `review-pr.yml` checks a pull request and comments. A person merges. Merging by itself waits for 0.3.0 ([what it needs](DISPUTES.md#merging-by-itself)).
 - `review-merged.yml` sends merged files to the site. If it fails, run it again.
-- **Before the Worker code goes live**, add the column to the live database: `ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';`.
-  Without it, both kinds of GitHub review fail.
-- The maintainer's dashboard has to show `reviews.servers`, and reviews held for `servers`.
+- Live since 30 December, with the columns it needs. No real pull request has been through it yet.
 - Try one real pull request from a second account before telling people. GitHub has to give a fork's files through this repository's API: the tests can't show that.
 - The issue form stays until the maintainer retires it.
 
@@ -122,7 +168,7 @@ before the release, change it too. The release workflow uses the file named afte
 
 Standing instructions for Claude are in [CLAUDE.md](../CLAUDE.md). Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
 `docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release. It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
-version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
+version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. `scripts/upgrade_versions.py` updates an invented home from every published version, and back: run it before a normal release. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.
 
