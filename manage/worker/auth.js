@@ -9,18 +9,23 @@ export const FRESH_MS = 15 * 60 * 1000; // managing people, keys and settings ne
 const CHALLENGE_MS = 5 * 60 * 1000;
 export const INVITE_MS = 72 * 60 * 60 * 1000;
 const MAX_INVITES_PER_DAY = 20;
-const MAX_OPEN_CHALLENGES = 50000; // only so that the table can't grow for ever. A few computers must not be able to fill it
+const CHANGE_MS = 10 * 60 * 1000;
+export const KNOWN_MS = 180 * 86400000;
 const ALGORITHMS = [-7, -257]; // ES256 and RS256
 const SESSION = "__Host-pdm";
 export const FLOW = "__Host-pdm-flow";
+const CHANGE = "__Host-pdm-change";
+export const KNOWN = "__Host-pdm-known";
 export const COOKIE = "Path=/; HttpOnly; Secure; SameSite=Strict";
 
 const rpId = (env) => new URL(env.ORIGIN).hostname;
 
+const bare = (s) => s.replace(/^[ \t]+/, "").replace(/[ \t]+$/, "");
 export function cookie(request, name) {
   for (const part of (request.headers.get("cookie") || "").split(";")) {
     const at = part.indexOf("=");
-    if (at > 0 && part.slice(0, at).trim() === name) return part.slice(at + 1).trim();
+    // Only spaces and tabs: trim() also takes off characters that would get a cookie past the browser's rules for "__Host-".
+    if (at > 0 && bare(part.slice(0, at)) === name) return bare(part.slice(at + 1));
   }
   return null;
 }
@@ -39,7 +44,7 @@ export async function whoIs(request, env, now = Date.now()) {
   if (!token || !/^[\w-]{43}$/.test(token)) return null;
   const hash = await sha256(token);
   const row = await env.DB.prepare(
-    `SELECT p.id, p.name, p.role, s.seen_at, s.auth_at FROM sessions s JOIN people p ON p.id = s.person_id
+    `SELECT p.id, p.name, p.role, s.seen_at, s.auth_at, s.change_hash, s.change_until FROM sessions s JOIN people p ON p.id = s.person_id
      WHERE s.hash = ?1 AND p.status = 'active' AND s.seen_at > ?2 AND s.created_at > ?3
        AND ${HAS_SECOND_FACTOR}`,
   ).bind(hash, now - IDLE_MS, now - ABSOLUTE_MS).first();
@@ -50,22 +55,41 @@ export async function whoIs(request, env, now = Date.now()) {
       env.DB.prepare("UPDATE people SET last_at = ? WHERE id = ?").bind(now, row.id),
     ]);
   }
-  return { id: row.id, name: row.name, role: row.role, session: hash, fresh: now - row.auth_at < FRESH_MS };
+  const change = cookie(request, CHANGE);
+  return {
+    id: row.id, name: row.name, role: row.role, session: hash, fresh: now - row.auth_at < FRESH_MS,
+    change: Boolean(change && row.change_hash && row.change_until > now && (await sha256(change)) === row.change_hash),
+  };
+}
+
+// Adding or removing a way in needs more than a session: a second cookie, given only when someone has just joined, or has just used
+// their passkey or app again. So a copied session cookie can never be turned into a way in of the thief's own.
+export async function newChange(now) {
+  const token = randomToken();
+  return { hash: await sha256(token), until: now + CHANGE_MS, cookie: `${CHANGE}=${token}; Max-Age=${CHANGE_MS / 1000}; ${COOKIE}` };
+}
+// Remembers the browser, for its own allowance of emailed codes.
+export async function rememberBrowser(env, request, person, now) {
+  const old = cookie(request, KNOWN);
+  if (old && (await env.DB.prepare("SELECT 1 FROM known_browsers WHERE hash = ? AND person_id = ? AND created_at > ?").bind(await sha256(old), person, now - KNOWN_MS / 2).first())) return [];
+  const token = randomToken();
+  await env.DB.prepare("INSERT INTO known_browsers (hash, person_id, created_at) VALUES (?, ?, ?)").bind(await sha256(token), person, now).run();
+  return [`${KNOWN}=${token}; Max-Age=${KNOWN_MS / 1000}; ${COOKIE}`];
 }
 
 export const signOut = (env, user) => env.DB.prepare("DELETE FROM sessions WHERE hash = ?").bind(user.session).run();
 
 // ---------------------------------------------------------------- challenges
-export async function startFlow(env, { challenge, purpose, person = null, via = null, name = null, flow = randomToken(), secret = null, mail = null, email = null, ms = CHALLENGE_MS }, now) {
-  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM challenges WHERE expires_at > ?").bind(now).first();
-  if (n >= MAX_OPEN_CHALLENGES) throw new Refused("Too many people are signing in right now. Try again in five minutes.", 429);
+export async function startFlow(env, { challenge, purpose, person = null, via = null, name = null, flow = randomToken(), secret = null, mail = null, email = null, login = null, ms = CHALLENGE_MS }, now) {
+  // No limit for everybody together: one computer could fill it and keep everyone out. Each connection has its own (index.js).
   await env.DB.batch([
     env.DB.prepare("DELETE FROM challenges WHERE expires_at <= ?").bind(now),
-    env.DB.prepare("INSERT INTO challenges (hash, flow_hash, purpose, person_id, via, name, secret, mail_hash, email_hash, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(await sha256(challenge), await sha256(flow), purpose, person, via, name, secret, mail, email, now + ms),
+    env.DB.prepare("INSERT INTO challenges (hash, flow_hash, purpose, person_id, via, name, secret, mail_hash, email_hash, login_hash, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(await sha256(challenge), await sha256(flow), purpose, person, via, name, secret, mail, email, login, now + ms),
   ]);
-  return `${FLOW}=${flow}; Max-Age=${ms / 1000}; ${COOKIE}`;
+  return flowCookie(flow, ms);
 }
+export const flowCookie = (flow, ms) => `${FLOW}=${flow}; Max-Age=${ms / 1000}; ${COOKIE}`;
 
 // Takes a challenge out of the database, whatever happens next: it can't be tried twice.
 async function takeChallenge(request, env, response, purpose, now) {
@@ -113,7 +137,7 @@ export async function registerOptions(request, env, user, body, now = Date.now()
     if (!found) throw new Refused("This invitation has expired or was used already. Ask for a new one.", 403);
     who = { person: found.person_id, name: found.name, via: found.token_hash };
   } else if (user) {
-    if (!user.fresh) throw new Refused("Check it’s you again first.", 403);
+    if (!user.change) throw new Refused("Check it’s you again first.", 403);
     who = { person: user.id, name: user.name, via: "signed-in" };
   } else throw new Refused("Sign in first.", 401);
 
@@ -131,21 +155,30 @@ export async function registerOptions(request, env, user, body, now = Date.now()
 // What using an invitation does, whichever way in the person chooses. Goes in the same transaction as saving that way in.
 export async function joinSteps(env, c, now) {
   const { DB } = env;
-  const inv = await DB.prepare("SELECT replaces, email_hash FROM invitations WHERE token_hash = ? AND expires_at > ?").bind(c.via, now).first();
+  const inv = await DB.prepare("SELECT replaces, login_hash FROM invitations WHERE token_hash = ? AND expires_at > ?").bind(c.via, now).first();
   if (!inv) throw new Refused("This invitation has expired or was used already. Ask for a new one.", 403);
   const still = "EXISTS (SELECT 1 FROM invitations WHERE token_hash = ?2)";
-  const steps = inv.replaces ? ["passkeys", "totp", "sessions"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE person_id = ?1 AND ${still}`).bind(c.person_id, c.via)) : [];
+  const steps = inv.replaces ? ["passkeys", "totp", "sessions", "known_browsers"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE person_id = ?1 AND ${still}`).bind(c.person_id, c.via)) : [];
   // They opened the link, so the address is theirs: codes for signing in may go there, and nowhere else.
   steps.push(
-    DB.prepare(`UPDATE person_identities SET login = (hash = ?3) WHERE person_id = ?1 AND ${still}`).bind(c.person_id, c.via, inv.email_hash),
-    DB.prepare(`UPDATE people SET status = 'active', last_at = ?3 WHERE id = ?1 AND status <> 'removed' AND ${still}`).bind(c.person_id, c.via, now),
+    DB.prepare(`UPDATE people SET status = 'active', last_at = ?3, login_hash = ?4 WHERE id = ?1 AND status <> 'removed' AND ${still}`).bind(c.person_id, c.via, now, inv.login_hash),
   );
   return steps;
 }
 
+// Two people can't sign in with one address: a code for one would be a code for the other.
+export async function saveWay(env, steps) {
+  try {
+    return await env.DB.batch(steps);
+  } catch (err) {
+    if (/UNIQUE constraint failed.*login_hash/i.test(String(err && err.message))) throw new Refused("Someone else on the team signs in with that address.", 409);
+    throw err;
+  }
+}
+
 export async function registerVerify(request, env, user, body, now = Date.now()) {
   const c = await takeChallenge(request, env, body, "register", now);
-  if (c.via === "signed-in" && (!user || user.id !== c.person_id)) throw new Refused("Sign in first.", 401);
+  if (c.via === "signed-in" && (!user || user.id !== c.person_id || !user.change)) throw new Refused("Sign in first.", 401);
   let info;
   try {
     const done = await verifyRegistrationResponse({
@@ -177,20 +210,21 @@ export async function registerVerify(request, env, user, body, now = Date.now())
   const allowed = c.via === "signed-in" ? "p.status = 'active'" : c.via === "setup" ? "p.status = 'active' AND p.role = 'owner'"
     : "p.status = 'active' AND EXISTS (SELECT 1 FROM invitations WHERE token_hash = ?7)";
   const args = [key.id, c.person_id, b64url(key.publicKey), key.counter, JSON.stringify(key.transports || []), now];
-  await DB.batch([
+  const change = await newChange(now);
+  await saveWay(env, [
     ...first,
     DB.prepare(`INSERT INTO passkeys (id, person_id, public_key, counter, transports, created_at)
       SELECT ?1, p.id, ?3, ?4, ?5, ?6 FROM people p WHERE p.id = ?2 AND ${allowed}`).bind(...args, ...(allowed.includes("?7") ? [c.via] : [])),
     ...(c.via === "signed-in" ? [] : [
-      DB.prepare(`INSERT INTO sessions (hash, person_id, created_at, seen_at, auth_at) SELECT ?1, person_id, ?3, ?3, ?3 FROM passkeys WHERE id = ?2 AND person_id = ?4 AND created_at = ?3`)
-        .bind(marker, key.id, now, c.person_id),
+      DB.prepare(`INSERT INTO sessions (hash, person_id, created_at, seen_at, auth_at, change_hash, change_until) SELECT ?1, person_id, ?3, ?3, ?3, ?5, ?6 FROM passkeys WHERE id = ?2 AND person_id = ?4 AND created_at = ?3`)
+        .bind(marker, key.id, now, c.person_id, change.hash, change.until),
       DB.prepare("DELETE FROM invitations WHERE token_hash = ? OR person_id = ?").bind(c.via, c.person_id),
     ]),
   ]);
   const made = await DB.prepare("SELECT 1 FROM passkeys WHERE id = ? AND person_id = ?").bind(key.id, c.person_id).first();
   if (!made) throw new Refused("This invitation has expired or was used already. Ask for a new one.", 403);
   await logStatement(env, { person: c.person_id, kind: "team", action: c.via === "setup" ? "set_up" : c.via === "signed-in" ? "passkey_added" : "joined", at: now }).run();
-  return { body: { ok: true, next: c.via === "signed-in" ? "/account" : "/" }, cookies: c.via === "signed-in" ? [] : [sessionCookie(token)] };
+  return { body: { ok: true, next: c.via === "signed-in" ? "/account" : "/" }, cookies: c.via === "signed-in" ? [] : [sessionCookie(token), change.cookie, ...(await rememberBrowser(env, request, c.person_id, now))] };
 }
 
 // ---------------------------------------------------------------- signing in
@@ -225,18 +259,24 @@ export async function signinVerify(request, env, user, body, now = Date.now()) {
   // Two sign-ins at the same moment can't both use one count.
   const used = await env.DB.prepare("UPDATE passkeys SET counter = ?2, used_at = ?3 WHERE id = ?1 AND (counter < ?2 OR (counter = 0 AND ?2 = 0))").bind(key.id, info.newCounter, now).run();
   if (!used.meta.changes) throw no();
-  await env.DB.batch(await openSession(env, user, key.person_id, token, "passkey", now));
-  return { body: { ok: true, next: "/" }, cookies: [sessionCookie(token)] };
+  // Someone who was signed in and used it again is about to change something.
+  const change = user?.id === key.person_id ? await newChange(now) : null;
+  const opened = await env.DB.batch(await openSession(env, user, key.person_id, token, "passkey", now, change, { sql: "EXISTS (SELECT 1 FROM passkeys WHERE person_id = ?2 AND id = ?4)", value: key.id }));
+  if (!opened[1].meta.changes) throw no();
+  return { body: { ok: true, next: "/" }, cookies: [sessionCookie(token), ...(change ? [change.cookie] : []), ...(await rememberBrowser(env, request, key.person_id, now))] };
 }
 
-export async function openSession(env, user, person, token, how, now) {
+// `way`: the passkey or app that was used still has to be there at this very moment. It may just have been removed.
+export async function openSession(env, user, person, token, how, now, change, way) {
   const { DB } = env;
+  const hash = await sha256(token);
   return [
     // Signing in again replaces this browser's session, so an old cookie stops working.
     DB.prepare("DELETE FROM sessions WHERE hash = ?").bind(user ? user.session : ""),
-    DB.prepare("INSERT INTO sessions (hash, person_id, created_at, seen_at, auth_at) SELECT ?1, id, ?3, ?3, ?3 FROM people WHERE id = ?2 AND status = 'active'").bind(await sha256(token), person, now),
+    DB.prepare(`INSERT INTO sessions (hash, person_id, created_at, seen_at, auth_at, change_hash, change_until) SELECT ?1, id, ?3, ?3, ?3, ?5, ?6 FROM people WHERE id = ?2 AND status = 'active' AND ${way.sql}`)
+      .bind(hash, person, now, way.value, change?.hash || null, change?.until || 0),
     DB.prepare("UPDATE people SET last_at = ? WHERE id = ?").bind(now, person),
-    DB.prepare("INSERT INTO signins (person_id, at, how) VALUES (?, ?, ?)").bind(person, now, how),
+    DB.prepare("INSERT INTO signins (person_id, at, how) SELECT person_id, ?2, ?3 FROM sessions WHERE hash = ?1").bind(hash, now, how),
   ];
 }
 
@@ -245,27 +285,42 @@ export async function openSession(env, user, person, token, how, now) {
 const WAYS = "(SELECT COUNT(*) FROM passkeys WHERE person_id = ?1) + (SELECT COUNT(*) FROM totp WHERE person_id = ?1)";
 export async function removeWay(env, user, { passkey = null }, now = Date.now()) {
   const { DB } = env;
+  // All in one: whoever is signing in with it at this moment either comes before this, and is signed out, or finds it gone.
+  const left = passkey ? "NOT EXISTS (SELECT 1 FROM passkeys WHERE person_id = ?1 AND id = ?2)" : "NOT EXISTS (SELECT 1 FROM totp WHERE person_id = ?1)";
+  const args = passkey ? [user.id, passkey] : [user.id];
+  const at = `?${args.length + 1}`;
   const [gone] = await DB.batch([
     passkey ? DB.prepare(`DELETE FROM passkeys WHERE person_id = ?1 AND id = ?2 AND ${WAYS} > 1`).bind(user.id, passkey)
       : DB.prepare(`DELETE FROM totp WHERE person_id = ?1 AND ${WAYS} > 1`).bind(user.id),
+    DB.prepare(`DELETE FROM sessions WHERE person_id = ?1 AND hash <> ${at} AND ${left}`).bind(...args, user.session),
+    DB.prepare(`DELETE FROM challenges WHERE person_id = ?1 AND ${left}`).bind(...args),
   ]);
   if (!gone.meta.changes) throw new Refused("That’s your only way in. Add another one first.", 409);
-  await DB.batch([
-    DB.prepare("DELETE FROM sessions WHERE person_id = ? AND hash <> ?").bind(user.id, user.session),
-    DB.prepare("DELETE FROM challenges WHERE person_id = ?").bind(user.id),
-    logStatement(env, { person: user.id, kind: "team", action: passkey ? "passkey_removed" : "totp_removed", at: now }),
-  ]);
+  await logStatement(env, { person: user.id, kind: "team", action: passkey ? "passkey_removed" : "totp_removed", at: now }).run();
 }
 export const signOutElsewhere = (env, user) => env.DB.prepare("DELETE FROM sessions WHERE person_id = ? AND hash <> ?").bind(user.id, user.session).run();
 
+// ---------------------------------------------------------------- addresses
+// Only plain letters: some others turn into them, and would then be someone else's address.
+export function readAddress(text) {
+  const typed = String(text ?? "").trim().slice(0, 254);
+  const address = /^[\x21-\x7e]+$/.test(typed) ? normaliseEmail(typed) : null;
+  if (!address) throw new Refused("That doesn’t look like an email address.");
+  return address;
+}
+// For signing in, the exact address counts. "hal+x@" is the same reviewer as "hal@", but it can be another mailbox.
+export const loginHash = (env, address) => fingerprint(env, `login:${address.address.toLowerCase()}`);
+
 // ---------------------------------------------------------------- invitations
 export async function invite(env, by, { name, email, role, person = null }, now = Date.now()) {
-  const address = normaliseEmail(email || "");
-  if (!address) throw new Refused("That doesn't look like an email address.");
+  const address = readAddress(email);
   const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM decisions WHERE kind = 'team' AND action IN ('invited', 'new_link') AND at > ?").bind(now - 86400000).first();
   if (n >= MAX_INVITES_PER_DAY) throw new Refused("That's enough invitations for one day.", 429);
   // So that they can't decide on a review sent from this address. Only the fingerprint is kept.
   const hash = await fingerprint(env, `email:${address.normalised}`);
+  const login = await loginHash(env, address);
+  if (await env.DB.prepare("SELECT 1 FROM people WHERE login_hash = ?1 AND id <> ?2 UNION SELECT 1 FROM invitations WHERE login_hash = ?1 AND person_id <> ?2 AND expires_at > ?3").bind(login, person || "", now).first())
+    throw new Refused("Someone else on the team has that address.", 409);
   const token = randomToken();
   const { DB } = env;
   const id = person || newId();
@@ -285,7 +340,7 @@ export async function invite(env, by, { name, email, role, person = null }, now 
     ...steps,
     DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, 'email') ON CONFLICT DO NOTHING").bind(id, hash),
     DB.prepare("DELETE FROM invitations WHERE person_id = ?").bind(id),
-    DB.prepare("INSERT INTO invitations (token_hash, person_id, replaces, email_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)").bind(await sha256(token), id, person ? 1 : 0, hash, now, now + INVITE_MS),
+    DB.prepare("INSERT INTO invitations (token_hash, person_id, replaces, login_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)").bind(await sha256(token), id, person ? 1 : 0, login, now, now + INVITE_MS),
     logStatement(env, { person: by.id, kind: "team", action: person ? "new_link" : "invited", detail: { who: id, ...(person ? {} : { role }) }, at: now }),
   ]);
   const link = `${env.ORIGIN}/join?t=${token}`;

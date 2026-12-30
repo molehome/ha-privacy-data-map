@@ -248,7 +248,7 @@ def test_replies_once_and_mentions_nobody(script, monkeypatch) -> None:
         if args[0] == "api" and "--paginate" in args:
             return "\n".join(said)
         if args[0] == "api":
-            return json.dumps({"state": "open"})
+            return json.dumps({"state": "open", "labels": [{"name": "kb-review"}]})
         if args[:2] == ("issue", "comment"):
             said.append(stdin)
         return ""
@@ -265,6 +265,60 @@ def test_replies_once_and_mentions_nobody(script, monkeypatch) -> None:
     script.settle_issue(decision, "someone/thing")
     assert len(said) == 1
     assert "@everyone" not in said[0]
+
+
+@pytest.mark.parametrize("labels", [[], ["bug"], ["knowledge-base", "Security"]])
+def test_never_touches_other_issues(script, monkeypatch, labels) -> None:
+    """Even if the dashboard asks: a bug or a security report isn't its business."""
+    calls = []
+
+    def gh(*args, stdin=None):
+        calls.append(args)
+        return json.dumps({"state": "open", "labels": [{"name": n} for n in labels]})
+
+    monkeypatch.setattr(script, "gh", gh)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "someone/thing")
+    one = {"id": ID.format(1), "kind": "new_entry", "action": "reject", "issue": 5}
+    work = {"decisions": [{**one, "reply": "Look at https://example.com"}]}
+    [out] = script.github(work, [{"id": ID.format(1), "ok": True}])
+    assert not out["ok"]
+    assert all(a[0] == "api" for a in calls)
+    # Something that was published stays published.
+    [out] = script.github(
+        work, [{"id": ID.format(1), "ok": True, "new_hash": "a" * 16}]
+    )
+    assert out["ok"]
+
+
+@pytest.mark.parametrize("path", ["README.md", "custom_components/x.py", "kbx/a.yaml"])
+def test_never_closes_other_pull_requests(script, monkeypatch, path) -> None:
+    calls = []
+    files = [{"path": "reviews/thing/main/bob.yaml"}, {"path": path}]
+
+    def gh(*args, stdin=None):
+        calls.append(args)
+        return json.dumps(
+            {"state": "OPEN", "files": files, "changedFiles": 2, "labels": []}
+        )
+
+    monkeypatch.setattr(script, "gh", gh)
+    decision = {"id": ID.format(1), "action": "reject", "pr": 9, "reply": ""}
+    with pytest.raises(script.Problem):
+        script.settle_pull(decision, "someone/thing")
+    files.pop()
+    with pytest.raises(script.Problem):
+        script.settle_pull(decision, "someone/thing")  # one file wasn't listed
+    assert not any(a[:2] == ("pr", "close") for a in calls)
+
+
+def test_malformed_wording_goes_back(script, repo: Path, target) -> None:
+    bad = {"id": ID.format(1), "kind": "dispute", "action": "accept", "issue": None}
+    bad |= {"key": target[0], "entry_hash": "a" * 16, "reply": ""}
+    work = {
+        "decisions": [{**bad, "wording": w} for w in (["x"], {"a": 1}, {"a": {"b": 2}})]
+    }
+    assert [r["ok"] for r in script.apply(work)] == [False] * 3
+    assert repo / "kb" / "readings.json" in script.snapshot()
 
 
 def test_a_failed_job_hands_everything_back(script, monkeypatch) -> None:

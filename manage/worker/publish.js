@@ -1,11 +1,13 @@
 // Handing decisions to .github/workflows/publish-decisions.yml, and hearing back. The workflow proves who it is with
 // GitHub's OIDC, so there is no secret, and nothing here can write to GitHub.
 import { verifyGithubToken, readText } from "../../site/worker/index.js";
+import { asciiSize } from "./decide.js";
 import { MAX_ATTEMPTS, PUBLISH_LEASE_MS } from "./queue.js";
 import { logStatement, newId, own, parse, REPO, siteJson } from "./util.js";
 
 export const PUBLISH_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${REPO}/.github/workflows/publish-decisions.yml@refs/heads/main` };
 const AT_ONCE = 20;
+const MAX_WORK = 90000; // bytes: the workflow hands it on in one variable, and Linux allows 131072
 const MAX_REPORT = 256 * 1024;
 
 export async function fromWorkflow(request, env, now = Date.now()) {
@@ -47,7 +49,23 @@ export async function claimApproved(env, now = Date.now()) {
     else if (w.kind === "new_entry") out.push({ ...base, issue: payload.issue || null, title: payload.title || "", draft: result.draft || null });
     else out.push({ ...base, wording: result.wording, entry_hash: result.entry_hash, issue: null });
   }
-  return { lease, decisions: out };
+  // What doesn't fit waits for the next run. The first always fits: decide.js limits each.
+  let size = 0;
+  const now_ = out.filter((d, i) => { size += asciiSize(JSON.stringify(d)) * 1.1; return i === 0 || size <= MAX_WORK; });
+  const later = out.filter((d) => !now_.includes(d)).map((d) => d.id);
+  if (later.length) await DB.prepare("UPDATE work_items SET state = 'approved', lease = NULL, lease_until = NULL, attempts = attempts - 1 WHERE lease = ?1 AND id IN (SELECT value FROM json_each(?2))").bind(lease, JSON.stringify(later)).run();
+  return { lease, decisions: now_ };
+}
+
+// When someone leaves or can no longer decide: nothing of theirs is published after that. A rejected review is gone already, so only its
+// issue is still closed.
+export function takeBack(env, id, when) {
+  const theirs = "decided_by = ?1 AND state = 'approved' AND NOT (source = 'review' AND json_extract(result, '$.action') = 'reject')";
+  return [
+    env.DB.prepare(`UPDATE dispute_analysis SET wording = NULL, accepted_at = NULL WHERE review_id IN (SELECT ref FROM work_items WHERE source = 'review' AND ${theirs}) AND ${when}`).bind(id),
+    env.DB.prepare(`UPDATE work_items SET state = 'needs_decision', op = NULL, decided_by = NULL, problem = 'Whoever approved this can''t decide any more. Look again.' WHERE ${theirs} AND ${when}`).bind(id),
+    env.DB.prepare(`UPDATE work_items SET first_by = NULL WHERE first_by = ?1 AND state <> 'done' AND ${when}`).bind(id),
+  ];
 }
 const issueOf = (ref) => Number(/^github:#(\d+)$/.exec(ref || "")?.[1]) || null;
 

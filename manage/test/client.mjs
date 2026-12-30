@@ -26,5 +26,5 @@ export class Browser {
     return options.status === 200 ? this.send("/auth/register/verify", key.create(options.body)) : options;
   }
   async signin(key) { return this.send("/auth/signin/verify", key.get((await this.send("/auth/signin/options", {})).body)); }
-  get cookie() { return `__Host-pdm=${this.jar["__Host-pdm"]}`; }
+  get cookie() { return Object.entries(this.jar).map(([k, v]) => `${k}=${v}`).join("; "); }
 }

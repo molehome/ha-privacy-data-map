@@ -1,7 +1,7 @@
 // manage.privacydatamap.org: where the team runs Privacy Data Map. NOT DEPLOYED: docs/MANAGE.md.
 //
 // Every request goes through handle(): one table of routes, one place that checks the origin, the session and the role.
-import { readText } from "../../site/worker/index.js";
+import { connectionKey, readText } from "../../site/worker/index.js";
 import { DEFAULT_MODEL, MODELS, runOne } from "./ai.js";
 import * as auth from "./auth.js";
 import * as codes from "./codes.js";
@@ -10,10 +10,10 @@ import { decide, loadItem, overrule, recommend, setPolicy, whyBlocked } from "./
 import { webhook } from "./github.js";
 import * as pages from "./pages.js";
 import { claimApproved, fromWorkflow, report, startPublishing } from "./publish.js";
+import { takeBack } from "./publish.js";
 import { claim, expireLeases, passOn, reconcile, syncReview } from "./queue.js";
 import { allows } from "./roles.js";
 import { fingerprint, isHttps, line, logStatement, Refused, saveSetting } from "./util.js";
-import { normaliseEmail } from "../../site/worker/index.js";
 
 const MAX_FORM = 256 * 1024;
 const HEADERS = {
@@ -58,8 +58,10 @@ const people = {
     const role = String(form.get("role"));
     if (!["helper", "editor", "owner"].includes(role)) throw new Refused("Choose a role.");
     // There is always an owner left.
-    const done = await env.DB.prepare(`UPDATE people SET role = ?2 WHERE id = ?1 AND status <> 'removed' AND role <> ?2
-      AND (role <> 'owner' OR EXISTS (SELECT 1 FROM people WHERE role = 'owner' AND status = 'active' AND id <> ?1))`).bind(id, role).run();
+    const [done] = await env.DB.batch([env.DB.prepare(`UPDATE people SET role = ?2 WHERE id = ?1 AND status <> 'removed' AND role <> ?2
+      AND (role <> 'owner' OR EXISTS (SELECT 1 FROM people WHERE role = 'owner' AND status = 'active' AND id <> ?1))`).bind(id, role),
+      // A helper can't decide: what they approved and isn't published goes back, and so does half of a two-person decision.
+      ...takeBack(env, id, "EXISTS (SELECT 1 FROM people WHERE id = ?1 AND role = 'helper')")]);
     if (!done.meta.changes) throw new Refused("Nothing changed. There has to be an owner.", 409);
     await logStatement(env, { person: user.id, kind: "team", action: "role", detail: { who: id, role } }).run();
     return go("/team?done=role");
@@ -70,11 +72,10 @@ const people = {
     // All at once: from here on their cookie finds nothing, and what they had claimed is free again.
     const gone = "EXISTS (SELECT 1 FROM people WHERE id = ?1 AND status = 'removed')";
     const [first] = await DB.batch([
-      DB.prepare(`UPDATE people SET status = 'removed' WHERE id = ?1 AND status <> 'removed' AND (role <> 'owner' OR EXISTS (SELECT 1 FROM people WHERE role = 'owner' AND status = 'active' AND id <> ?1))`).bind(id),
-      ...["sessions", "passkeys", "totp", "signins", "invitations", "challenges", "person_identities", "person_conflicts"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE person_id = ?1 AND ${gone}`).bind(id)),
+      DB.prepare(`UPDATE people SET status = 'removed', login_hash = NULL WHERE id = ?1 AND status <> 'removed' AND (role <> 'owner' OR EXISTS (SELECT 1 FROM people WHERE role = 'owner' AND status = 'active' AND id <> ?1))`).bind(id),
+      ...["sessions", "passkeys", "totp", "known_browsers", "signins", "invitations", "challenges", "person_identities", "person_conflicts"].map((t) => DB.prepare(`DELETE FROM ${t} WHERE person_id = ?1 AND ${gone}`).bind(id)),
       DB.prepare(`UPDATE work_items SET claimed_by = NULL, lease_until = NULL WHERE claimed_by = ?1 AND ${gone}`).bind(id),
-      // Half of a two-person decision doesn't outlive the person.
-      DB.prepare(`UPDATE work_items SET first_by = NULL WHERE first_by = ?1 AND state <> 'done' AND ${gone}`).bind(id),
+      ...takeBack(env, id, gone),
     ]);
     if (!first.meta.changes) throw new Refused("Nobody was removed. There has to be an owner.", 409);
     await logStatement(env, { person: user.id, kind: "team", action: "removed", detail: { who: id } }).run();
@@ -95,23 +96,16 @@ const people = {
 
 async function addIdentity({ env, user, form }) {
   const who = line(form.get("who"), 254);
-  let text;
-  if (who.includes("@") && !who.startsWith("@")) {
-    const email = normaliseEmail(who);
-    if (!email) throw new Refused("That doesn’t look like an email address.");
-    text = `email:${email.normalised}`;
-  } else {
-    const login = who.replace(/^@/, "");
-    if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Refused("That doesn’t look like a GitHub user name.");
-    // Fingerprints are of the account's number, which stays the same when the name changes.
-    const res = await fetch(`https://api.github.com/users/${login}`, { headers: { accept: "application/vnd.github+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(8000) }).catch(() => null);
-    const found = res?.ok ? await res.json() : null;
-    if (!Number.isInteger(found?.id)) throw new Refused("GitHub didn’t find that name, or didn’t answer. Try again later.", 502);
-    text = `github:${found.id}`;
-  }
-  const hash = await fingerprint(env, text);
+  // Email addresses are proven with a code instead (codes.js). A GitHub name isn't: reviews from GitHub show it to everyone anyway.
+  const login = who.replace(/^@/, "");
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Refused("That doesn’t look like a GitHub user name.");
+  // Fingerprints are of the account's number, which stays the same when the name changes.
+  const res = await fetch(`https://api.github.com/users/${login}`, { headers: { accept: "application/vnd.github+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(8000) }).catch(() => null);
+  const found = res?.ok ? await res.json() : null;
+  if (!Number.isInteger(found?.id)) throw new Refused("GitHub didn’t find that name, or didn’t answer. Try again later.", 502);
+  const hash = await fingerprint(env, `github:${found.id}`);
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, hash, text.split(":")[0]),
+    env.DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, hash, "github"),
     logStatement(env, { person: user.id, kind: "team", action: "identity_added" }),
   ]);
   return go("/account?done=saved");
@@ -157,6 +151,7 @@ async function decided(c) {
 
 // ---------------------------------------------------------------- the routes
 // needs: public, helper, editor, owner, or editor-only. fresh: the passkey or a code was used in the last 15 minutes.
+// change: it was used again for this, in this browser (auth.js, newChange).
 // body: how a POST is read. A POST with `machine` comes from another service, which proves itself in its handler.
 const R = (method, path, needs, run, more = {}) => ({ method, path, needs, run, body: "form", ...more });
 export const ROUTES = [
@@ -174,6 +169,8 @@ export const ROUTES = [
   R("POST", "/auth/code/start", "public", auth_((c) => codes.start(c.request, c.env, c.ctx, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/auth/code/verify", "public", auth_((c) => codes.verify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/auth/code/again", "helper", auth_((c) => codes.again(c.env, c.user, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/address/start", "helper", auth_((c) => codes.addressStart(c.env, c.user, c.json)), { body: "json", limit: "signin" }),
+  R("POST", "/auth/address/verify", "helper", auth_((c) => codes.addressVerify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/auth/totp/start", "public", auth_((c) => codes.enrolStart(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/auth/totp/verify", "public", auth_((c) => codes.enrolVerify(c.request, c.env, c.user, c.json)), { body: "json", limit: "signin" }),
   R("POST", "/hooks/github", "public", async (c) => {
@@ -222,8 +219,8 @@ export const ROUTES = [
   R("POST", "/reviewers/trust", "editor", (c) => trust(c, true)),
   R("POST", "/reviewers/untrust", "editor", (c) => trust(c, false)),
   R("POST", "/account/identity", "helper", addIdentity),
-  R("POST", "/account/passkey/remove", "helper", async (c) => { await auth.removeWay(c.env, c.user, { passkey: String(c.form.get("key") || "none") }); return go("/account?done=way"); }, { fresh: "/account" }),
-  R("POST", "/account/app/remove", "helper", async (c) => { await auth.removeWay(c.env, c.user, {}); return go("/account?done=way"); }, { fresh: "/account" }),
+  R("POST", "/account/passkey/remove", "helper", async (c) => { await auth.removeWay(c.env, c.user, { passkey: String(c.form.get("key") || "none") }); return go("/account?done=way"); }, { change: "/account" }),
+  R("POST", "/account/app/remove", "helper", async (c) => { await auth.removeWay(c.env, c.user, {}); return go("/account?done=way"); }, { change: "/account" }),
   R("POST", "/account/signout-others", "helper", async (c) => { await auth.signOutElsewhere(c.env, c.user); return go("/account?done=others"); }),
   R("POST", "/account/company", "helper", async (c) => { c.form.delete("do"); await people.company({ ...c, id: c.user.id }); return go("/account?done=saved"); }),
 
@@ -286,9 +283,10 @@ export async function handle(request, env, ctx) {
   }
   if (route.method === "POST") {
     // Fails closed: without the counters, nobody signs in or changes anything.
-    const [limiter, key] = route.limit === "signin" ? [env.SIGNIN_LIMIT, request.headers.get("cf-connecting-ip") || "unknown"] : [env.WRITE_LIMIT, user.id];
+    const [limiter, key] = route.limit === "signin" ? [env.SIGNIN_LIMIT, connectionKey(request.headers.get("cf-connecting-ip")) || "unknown"] : [env.WRITE_LIMIT, user.id];
     if (!limiter || !(await limiter.limit({ key })).success) return refuse("Too many tries. Wait a minute.", 429);
     if (route.fresh && !user.fresh) return go(`/signin?again=${route.fresh}`);
+    if (route.change && !user.change) return go(`/signin?again=${route.change}`);
   }
   try {
     const id = route.re.exec(url.pathname)[1];

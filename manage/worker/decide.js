@@ -20,12 +20,15 @@ export const ACTIONS = {
   overruled: ["accept", "reject"],
   new_entry: ["accept", "reject"],
 };
-const OPEN_ITEM = `id = ?1 AND version = ?3 AND state IN ${DECIDABLE} AND (claimed_by IS NULL OR claimed_by = ?2 OR lease_until <= ?4) AND ${MAY_DECIDE}`;
+// A helper's claim keeps other helpers away, never someone who can decide.
+export const HELPERS_CLAIM = "EXISTS (SELECT 1 FROM people h WHERE h.id = work_items.claimed_by AND h.role = 'helper')";
+const MAX_DECISION = 60000; // bytes as GitHub gets them: a bigger one couldn't be handed over, and would hold up the rest
+const OPEN_ITEM = `id = ?1 AND version = ?3 AND state IN ${DECIDABLE} AND (claimed_by IS NULL OR claimed_by = ?2 OR lease_until <= ?4 OR ${HELPERS_CLAIM}) AND ${MAY_DECIDE}`;
 const REVIEW_THERE = "EXISTS (SELECT 1 FROM reviews r WHERE r.id = work_items.ref AND r.confirmed_at = work_items.version)";
 
 // Everything known about one item.
 export async function loadItem(env, id) {
-  const item = await env.DB.prepare("SELECT w.*, p.name AS claimed_name, f.name AS first_name FROM work_items w LEFT JOIN people p ON p.id = w.claimed_by LEFT JOIN people f ON f.id = w.first_by WHERE w.id = ?").bind(id).first();
+  const item = await env.DB.prepare("SELECT w.*, p.name AS claimed_name, p.role AS claimed_role, f.name AS first_name FROM work_items w LEFT JOIN people p ON p.id = w.claimed_by LEFT JOIN people f ON f.id = w.first_by WHERE w.id = ?").bind(id).first();
   if (!item) return null;
   const { entries } = await kbData(env);
   const entry = own(entries, item.domain) || null;
@@ -52,7 +55,10 @@ export async function loadItem(env, id) {
   };
 }
 
-export const whyBlocked = (env, user, d) => blocked(env, user, d.item, d.sender, d.entry);
+export async function whyBlocked(env, user, d) {
+  const { entries } = await kbData(env);
+  return blocked(env, user, d.item, d.sender, d.entry, (d.payload.domains || []).map((key) => ({ key, entry: own(entries, key) || null })));
+}
 
 // The statements a person can edit: those Claude looked at, or without its analysis, those in question.
 export function editable(d) {
@@ -109,6 +115,9 @@ export function draftFrom(form, questions) {
   }
   return draft;
 }
+
+// As JSON with everything but plain letters written as \uXXXX, which is how the workflow carries it.
+export const asciiSize = (text) => text.replace(/[^\x00-\x7f]/g, "\\u0000").length;
 
 export async function decide(env, user, id, form, now = Date.now()) {
   const d = await loadItem(env, id);
@@ -199,6 +208,8 @@ export async function decide(env, user, id, form, now = Date.now()) {
       also.push(DB.prepare(`UPDATE reviews SET status = 'confirmed', held_reason = NULL WHERE id = ?2 AND status = 'held' AND held_reason = 'servers' AND ${ifDone}`).bind(op, item.ref));
     }
   } else if (item.kind === "first_pr") {
+    // Without the list we can't tell whose review it is, or whether it is about our own policy.
+    if (action !== "reject" && !d.payload.files) throw new Refused("GitHub didn’t say which files this changes, so it can’t be approved here. Decide on GitHub.", 409);
     state = "approved";
     result = { ...result, action: action === "reject" ? "reject" : "approve", head: d.payload.head };
     if (action === "approve_trust") {
@@ -220,11 +231,14 @@ export async function decide(env, user, id, form, now = Date.now()) {
   }
 
   const first = item.kind === "servers" && action === "doesnt_fit" && state === "needs_decision";
-  const args = [item.id, user.id, item.version, now, state, op, JSON.stringify(result), first ? user.id : null];
+  const text = JSON.stringify(result);
+  if (asciiSize(text) > MAX_DECISION) throw new Refused("Nothing was decided: that’s too long to publish. Make the texts shorter.");
+  // Who sent a dispute about our own policy that the owner turned down: kept with the item, so that they can't be the one to overrule it.
+  const args = [item.id, user.id, item.version, now, state, op, text, first ? user.id : null, state === "approved" ? user.id : null, result.own ? review.reviewer_hash : null];
   // For "doesn't fit": the first and second person can't be the same one, even in two tabs.
   if (item.kind === "servers") where += first ? " AND first_by IS NULL" : action === "doesnt_fit" ? " AND first_by IS NOT NULL AND first_by <> ?2" : "";
   await DB.batch([
-    DB.prepare(`UPDATE work_items SET state = ?5, op = ?6, result = ?7, first_by = ?8, claimed_by = NULL, lease_until = NULL, lease = NULL, attempts = 0, problem = NULL, updated_at = ?4
+    DB.prepare(`UPDATE work_items SET state = ?5, op = ?6, result = ?7, first_by = ?8, decided_by = ?9, subject_hash = COALESCE(?10, subject_hash), claimed_by = NULL, lease_until = NULL, lease = NULL, attempts = 0, problem = NULL, updated_at = ?4
       WHERE ${OPEN_ITEM}${where}`).bind(...args),
     ...also,
     logStatement(env, { person: user.id, item: item.id, kind: item.kind, domain: item.domain, action: first ? "doesnt_fit_first" : action, reason, op, at: now,
@@ -241,8 +255,10 @@ async function undo(env, user, item, reason, now) {
   if (item.state !== "approved" || parse(item.result).action === "reject") throw new Refused("That can't be undone now.", 409);
   const op = newId();
   await env.DB.batch([
-    env.DB.prepare(`UPDATE work_items SET state = 'needs_decision', op = ?3, updated_at = ?4 WHERE id = ?1 AND state = 'approved' AND ${MAY_DECIDE}`).bind(item.id, user.id, op, now),
+    env.DB.prepare(`UPDATE work_items SET state = 'needs_decision', op = ?3, decided_by = NULL, updated_at = ?4 WHERE id = ?1 AND state = 'approved' AND ${MAY_DECIDE}`).bind(item.id, user.id, op, now),
     env.DB.prepare("UPDATE dispute_analysis SET wording = NULL, accepted_at = NULL WHERE review_id = ?2 AND EXISTS (SELECT 1 FROM work_items WHERE op = ?1 AND source = 'review')").bind(op, item.ref),
+    // "Approve, and trust" is one decision, so the trust goes too. Not if they were trusted before it.
+    env.DB.prepare("DELETE FROM trusted_reviewers WHERE hash = ?2 AND at = ?3 AND EXISTS (SELECT 1 FROM work_items WHERE op = ?1 AND kind = 'first_pr')").bind(op, item.subject_hash || "", item.updated_at),
     logStatement(env, { person: user.id, item: item.id, kind: item.kind, domain: item.domain, action: "undone", reason, op, at: now }),
   ]);
   if (!(await env.DB.prepare("SELECT 1 FROM work_items WHERE op = ?").bind(op).first())) throw new Refused("That can't be undone now.", 409);
@@ -257,14 +273,19 @@ export async function overrule(env, user, decisionId, reason, now = Date.now()) 
   if (!row || row.role !== "owner") throw new Refused("Only the owner's decisions about our own policy can be overruled.", 404);
   const text = line(reason, MAX_REASON);
   if (text.length < MIN_OWN_REASON) throw new Refused("Your reason is published, so write a sentence or two.");
+  // The one who sent the dispute can't be the one who brings it back. After 90 days we no longer know who that was.
+  const old = await env.DB.prepare("SELECT subject_hash FROM work_items WHERE id = ?").bind(row.item_id).first();
+  if (!old?.subject_hash) throw new Refused("This was too long ago. Ask the reviewer to send it again.", 409);
+  if (await env.DB.prepare("SELECT 1 FROM person_identities WHERE person_id = ? AND hash = ?").bind(user.id, old.subject_hash).first())
+    throw new Refused("You sent this yourself, so someone else decides.", 403);
   const statements = parse(row.detail).own || [];
   const id = newId();
   const op = newId();
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO work_items (id, kind, source, ref, version, domain, state, created_at, updated_at, op, payload)
-      SELECT ?1, 'overruled', 'overrule', ?2, ?3, ?4, 'needs_decision', ?3, ?3, ?5, ?6
+    env.DB.prepare(`INSERT INTO work_items (id, kind, source, ref, version, domain, state, created_at, updated_at, op, payload, subject_hash)
+      SELECT ?1, 'overruled', 'overrule', ?2, ?3, ?4, 'needs_decision', ?3, ?3, ?5, ?6, ?8
       WHERE EXISTS (SELECT 1 FROM people WHERE id = ?7 AND role = 'editor' AND status = 'active') ON CONFLICT(source, ref) DO NOTHING`)
-      .bind(id, decisionId, now, row.domain, op, JSON.stringify({ statements }), user.id),
+      .bind(id, decisionId, now, row.domain, op, JSON.stringify({ statements }), user.id, old.subject_hash),
     env.DB.prepare("INSERT INTO own_decisions (day, statements, reason) SELECT ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM work_items WHERE op = ?1)")
       .bind(op, new Date(now).toISOString().slice(0, 10), JSON.stringify(statements), `Overruled by an editor: ${text}`),
     logStatement(env, { person: user.id, item: id, kind: "overruled", domain: row.domain, action: "overruled", reason: text, op, at: now }),

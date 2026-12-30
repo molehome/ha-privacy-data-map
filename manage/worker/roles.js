@@ -24,14 +24,16 @@ export const editorsNow = async (env) =>
   (await env.DB.prepare("SELECT COUNT(*) AS n FROM people WHERE role = 'editor' AND status = 'active'").first()).n;
 
 // Why this person can't decide, recommend or claim, in words, or null.
-export async function blocked(env, user, item, senderHash, entry) {
+export async function blocked(env, user, item, senderHash, entry, more = []) {
   const [mine, companies] = await Promise.all([
     senderHash ? env.DB.prepare("SELECT 1 FROM person_identities WHERE person_id = ? AND hash = ?").bind(user.id, senderHash).first() : null,
     env.DB.prepare("SELECT company FROM person_conflicts WHERE person_id = ?").bind(user.id).all(),
   ]);
   if (mine) return "You sent this yourself, so someone else decides.";
-  if (worksFor(companies.results.map((r) => r.company), item.domain, entry)) return "You work for this company, so someone else decides.";
-  if (isOwn(item.domain) && user.role === "owner" && (await editorsNow(env)) > 0) return "This is about our own policy, so an editor decides.";
+  // `more`: a pull request can be about several entries, and one of them is enough.
+  const mineToo = companies.results.map((r) => r.company);
+  if (worksFor(mineToo, item.domain, entry) || more.some((m) => worksFor(mineToo, m.key, m.entry))) return "You work for this company, so someone else decides.";
+  if ((isOwn(item.domain) || more.some((m) => isOwn(m.key))) && user.role === "owner" && (await editorsNow(env)) > 0) return "This is about our own policy, so an editor decides.";
   return null;
 }
 

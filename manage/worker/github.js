@@ -1,6 +1,6 @@
 // What GitHub tells us: issues and pull requests. Signed with a secret that only GitHub and this Worker have.
 import { intake } from "./queue.js";
-import { DAY, fingerprint, hmacHex, isHttps, line, logStatement, newId, REPO, setting, sha256 } from "./util.js";
+import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, REPO, setting, sha256 } from "./util.js";
 import { DOMAIN_RE, readText } from "../../site/worker/index.js";
 
 const MAX_BODY = 1024 * 1024;
@@ -62,7 +62,7 @@ async function issue(env, event, at, now) {
   const it = event.issue;
   const names = labels(it);
   const ref = String(Number(it.number));
-  if (event.action === "closed" || event.action === "deleted" || names.some((l) => NEVER.test(l))) {
+  if (event.action === "deleted" || it.state === "closed" || event.action === "closed" || names.some((l) => NEVER.test(l))) {
     await close(env, "issue", ref, now); // also when a "bug" label is added later
     return false;
   }
@@ -91,12 +91,13 @@ async function pull(env, event, at, now) {
   const files = await changedFiles(ref);
   // A pull request that changes code is looked at on GitHub. If GitHub didn't answer, it is queued and says so.
   if (files && !files.some((f) => /^(reviews|kb)\//.test(f))) return false;
-  const review = files && /^reviews\/([a-z0-9_]+)\/(main|eu|gb|us|ca|au)\/[a-z0-9-]+\.yaml$/.exec(files[0]);
+  // Every entry it is about. Our own comes first, so that its stricter rule applies to the whole pull request.
+  const domains = [...new Set((files || []).map(entryOf).filter(Boolean))].sort((a, b) => isOwn(b) - isOwn(a));
   const subject = await fingerprint(env, `github:${Number(pr.user.id)}`);
   const trusted = await env.DB.prepare("SELECT 1 FROM trusted_reviewers WHERE hash = ?").bind(subject).first();
   const queued = await intake(env, {
-    kind: "first_pr", source: "pull", ref, version: at, subject, domain: review ? (review[2] === "main" ? review[1] : `${review[1]}@${review[2]}`) : "",
-    payload: { pr: Number(pr.number), title: line(pr.title, 200), login: pr.user.login, head: pr.head.sha, files: files && files.slice(0, 30), trusted: Boolean(trusted) },
+    kind: "first_pr", source: "pull", ref, version: at, subject, domain: domains[0] || "",
+    payload: { pr: Number(pr.number), title: line(pr.title, 200), login: pr.user.login, head: pr.head.sha, files: files && files.slice(0, 30), domains, trusted: Boolean(trusted) },
   }, now);
   // Off unless the owner turns it on. publish-decisions.yml still checks the files, the commit and the checks.
   if (queued && trusted && files?.every((f) => reviewOf(f, pr.user.login)) && (await setting(env, "trusted_go_ahead", "off")) === "on") {
@@ -107,6 +108,11 @@ async function pull(env, event, at, now) {
     ]);
   }
   return queued;
+}
+function entryOf(path) {
+  const review = /^reviews\/([a-z0-9_]{1,64})\/(main|eu|gb|us|ca|au)\//.exec(path);
+  if (review) return review[2] === "main" ? review[1] : `${review[1]}@${review[2]}`;
+  return /^kb\/(?:evidence\/|endpoints\/)?([a-z0-9][a-z0-9_]{0,63})\.yaml$/.exec(path)?.[1] || null;
 }
 export const reviewOf = (path, login) => new RegExp(`^reviews/[a-z0-9_]+/(main|eu|gb|us|ca|au)/${login.toLowerCase()}\\.yaml$`).test(path);
 

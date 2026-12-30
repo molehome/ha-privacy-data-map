@@ -80,8 +80,10 @@ Only the owner and that person see it.
 - A passkey is safer, because a fake website can't use it. Codes can be typed into a fake website. That is why the passkey comes first on every page.
 - Keep two ways in. The last one can't be removed. Removing one signs you out everywhere else.
 - Team, keys and settings ask again after 15 minutes: the passkey, or the app's six digits.
-- Codes go only to the address someone was invited with, or one they proved is theirs. An address typed in under "Your own reviews" never gets one.
-- The app's secret is encrypted in the database. The key is the Worker's secret `TOTP_KEY`. Without that secret, this way in is off and passkeys go on working.
+- Adding or removing a way in always asks again, whenever you signed in, and gives that browser a second cookie for ten minutes. A copied session cookie isn't enough.
+- Sign-in codes go only to the exact address someone was invited with, or one they proved is theirs. `hal+x@` isn't `hal@` here. No two people can share one.
+- An address under "Your own reviews" is proven with a code too. Otherwise anyone on the team could type in someone's address and see which reviews are theirs.
+- The app's secret is encrypted in the database. The key is the Worker's secret `TOTP_KEY`. Without that secret, this way in is off, addresses can't be proven, and passkeys go on working.
 - "You" shows your last sign-ins and wrong codes. They are deleted after 90 days.
 
 If `TOTP_KEY` is lost or changed, every app stops working: people sign in with a passkey, or get a new link.
@@ -94,10 +96,14 @@ open for machines, `/hooks/github` and `/api/publish/*`; both check a signature 
 | Threat | What stops it |
 | --- | --- |
 | Someone guesses or steals a password | There are none. See [Signing in](#signing-in) |
-| Someone reads a member's email | They have one factor. They also need the app's six digits: five wrong ones in an hour, and codes stop for that person for an hour. The person and the owner see the count |
-| Someone knows a member's address | The page says the same for every address. They can't lock anyone out: wrong tries count only with the emailed code. They can cause five emails in ten minutes, twenty a day; passkeys go on working |
+| Someone reads a member's email | They have one factor. They also need the app's six digits: after five wrong ones codes stop for an hour, after ten for four hours, then for a day at a time. The person and the owner see the count |
+| Someone knows a member's address | The page says the same for every address. They can't lock anyone out: wrong tries count only with the emailed code. They can cause five emails in ten minutes, twenty a day. A browser that someone has signed in with before has its own allowance, so they still get theirs. Only someone who has no passkey and is on a new browser has to wait |
 | A code is seen or copied | The emailed one works only in the browser that asked. The app's works once. **A fake website that passes both on at once still works**: only a passkey stops that |
-| Someone reads the database | Sessions, invitations and emailed codes are hashes, app secrets are encrypted, passkeys are only the public part |
+| Someone reads the database | Sessions and invitations are hashes, emailed codes are keyed with a secret that isn't there, app secrets are encrypted, passkeys are only the public part |
+| Someone has a copy of a session cookie | They can do what that person can for up to 12 hours, but not change ways in. After 15 minutes, not people or settings either. "Sign out other browsers" ends it |
+| An editor turns bad | Remove them, or make them a helper: whatever they approved and isn't published yet goes back to the queue. What is being published at that moment still goes out. Check who they trusted on Reviewers |
+| A helper claims everything | Five at once, for a day, not longer. Editors can take over a helper's claim |
+| One enormous decision blocks the rest | A decision has a largest size, and a run takes only what fits |
 | An invitation is read by someone else | Works once, for three days; only a hash is stored. Opening the link does nothing, so mail scanners don't use it up. **Whoever uses it first is in**: the owner sees "joined" in the history |
 | A copied passkey | A sign count that doesn't go up is refused. Passkeys that sync always say 0, so this can't help there |
 | A stolen session | Cookie is `__Host-`, HttpOnly, Secure, SameSite=Strict; an hour unused or 12 hours in all. Team, keys and settings need the passkey or the app again after 15 minutes. Removing someone ends theirs at once |
@@ -109,10 +115,10 @@ open for machines, `/hooks/github` and `/api/publish/*`; both check a signature 
 | False or repeated GitHub messages | HMAC signature; a copy is recognised by its body; nothing older than 7 days; an older version never replaces a newer one |
 | Something else asks for the decisions, or reports | GitHub's OIDC token, only from `publish-decisions.yml` on `main` |
 | A pull request changes after approval | The approved commit is given to GitHub, and only the sender's own review files are allowed |
-| The dashboard is taken over | The worst it can do is wrong wording in `kb/`, which is public, in git and can be reverted. It has no GitHub write access, can't release, and sees no email address |
+| The dashboard is taken over | Wrong wording in `kb/`, which is public, in git and can be reverted. **That wording also reaches homes, with the next automatic data release.** It could reply on and close issues labelled `knowledge-base` or `kb-review`, and close pull requests that change only `reviews/` and `kb/`: the workflow checks that itself. It can't write to GitHub, touch bugs or security reports, or start a feature release. It would see addresses while someone types them in |
 | Publishing starts a feature release | No job in the workflow has `actions: write`. See also step 2 |
 
-**Not solved:** the owner can invite a second account for themselves and be "two people"; the history shows it. Someone with Cloudflare access to
+**Not solved:** the owner can invite a second account for themselves and be "two people", or make every editor a helper and then decide about our own policy; the history shows both. Someone with Cloudflare access to
 the account can read and change everything. The per-connection limits are approximate, by Cloudflare's design.
 
 ## Launch
@@ -126,7 +132,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | 3 | You | Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
 | 4 | Claude, with your yes | Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
 | 5 | Claude, with your yes | Deploy the site's Worker with `MANAGE_HOOK` `"on"` in `site/wrangler.jsonc`, but without the binding `MANAGE`. Then make the Worker `privacydatamap-manage`: root `manage`, build `pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0 && npm ci && python3 build_data.py`, deploy `npx wrangler deploy`, from `main` | `manage.privacydatamap.org/signin` opens |
-| 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, if anyone will use an authenticator app: a second random code, as Secret `TOTP_KEY`. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
+| 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, a second random code as Secret `TOTP_KEY`. It is needed for authenticator apps and for proving addresses. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
 | 7 | Claude, with your yes | Add the binding `MANAGE` (service `privacydatamap-manage`, entrypoint `intake`) to the site's Worker. Run the nightly check once | Health: "Nightly check" today. The queue shows the same reviews as the old page |
 | 8 | You | GitHub → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, type `application/json`, a new random secret, only "Issues" and "Pull requests". Put the same secret in Cloudflare as `WEBHOOK_SECRET` | GitHub shows a green tick |
 | 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish | It is on the website and says "done" here |
@@ -158,8 +164,9 @@ starts every hour, or from Actions → Publish decisions → Run workflow.
 It has to change before step 5. In short, for `site/src/privacy.html`:
 
 - Reviews are read by a small team, not only the maintainer. They see answers, comments and pasted text, and the GitHub name for GitHub reviews. Never an email address.
+- When a dispute about our own policy is turned down, the reviewer's fingerprint is kept for up to 90 days with that decision, so that they can't be the one to overrule it.
 - If Claude is on: a review's answers, comment and pasted text, our entry and the policy's page are sent to Anthropic's API to prepare an analysis. No fingerprint, address or GitHub name is sent. Say where Anthropic processes it and how long it keeps it, from its current terms.
-- Team members: name, role, passkey (public part), the authenticator app's secret (encrypted), sign-ins and wrong codes for 90 days, companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
+- Team members: name, role, passkey (public part), the authenticator app's secret (encrypted), sign-ins and wrong codes for 90 days, a cookie that recognises their browser for 180 days, companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
 
 ### Moving from the old page
 

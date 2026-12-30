@@ -95,10 +95,40 @@ export async function ask(env, { job, item, system, message, schema }, now = Dat
 // ---------------------------------------------------------------- pages
 const publicHost = (host) => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host) && !/(^|\.)(localhost|local|internal|test|invalid|example)$/i.test(host);
 
+// Goes through the page once, so a hostile one can't make it slow: patterns with "anything up to" start again at every "<".
+const SKIP = new Set(["script", "style", "noscript", "svg", "template", "head"]);
+const BREAK = /^(br|p|div|li|h[1-6]|tr|section|article|td|th)$/;
+function withoutTags(html) {
+  const out = [];
+  const missing = new Set(); // an end that isn't there after one place isn't there after a later one
+  let at = 0;
+  for (;;) {
+    const open = html.indexOf("<", at);
+    if (open < 0) break;
+    out.push(html.slice(at, open));
+    if (html.startsWith("<!--", open) && !missing.has("--")) {
+      const end = html.indexOf("-->", open + 4);
+      if (end >= 0) { out.push(" "); at = end + 3; continue; }
+      missing.add("--");
+    }
+    const name = /^<([a-z][a-z0-9]*)\b/i.exec(html.slice(open, open + 24))?.[1].toLowerCase();
+    if (SKIP.has(name) && !missing.has(name)) {
+      const close = new RegExp(`</${name}\\s{0,20}>`, "gi");
+      close.lastIndex = open;
+      if (close.exec(html)) { out.push(" "); at = close.lastIndex; continue; }
+      missing.add(name);
+    }
+    const end = html.indexOf(">", open);
+    if (end < 0) { at = open; break; } // no tag ends after this: the rest is text
+    out.push(BREAK.test(name || "") ? "\n" : " ");
+    at = end + 1;
+  }
+  out.push(html.slice(at));
+  return out.join("");
+}
+
 export function pageText(html) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg|template|head)\b[\s\S]*?<\/\1\s*>/gi, " ")
-    .replace(/<(br|p|div|li|h[1-6]|tr|section|article|td|th)\b[^>]*>/gi, "\n").replace(/<[^>]*>/g, " ")
+  return withoutTags(html)
     .replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&(?:apos|rsquo|lsquo);/g, "'").replace(/&[lr]dquo;/g, '"')
     .replace(/&#(x[0-9a-f]+|\d+);/gi, (m, n) => { const c = n[0] === "x" || n[0] === "X" ? parseInt(n.slice(1), 16) : Number(n); return c > 0 && c < 0x110000 ? String.fromCodePoint(c) : " "; })
     .replace(/&amp;/g, "&").replace(/[ \t\r\f\v]+/g, " ").replace(/ *\n\s*/g, "\n").trim();
@@ -191,6 +221,8 @@ const analyse = async (env, d, read, now) => {
 };
 
 const draft = async (env, d, read, now) => {
+  // A link to a policy of an entry we have: a person looks at it, and nothing is spent on a new entry.
+  if (d.entry) throw new AiError("There is an entry for this already", true);
   const { questions } = await kbData(env);
   const url = d.payload.url;
   const page = await read(url);

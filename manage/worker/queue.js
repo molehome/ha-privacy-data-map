@@ -26,7 +26,7 @@ export async function intake(env, { kind, source, ref, version, domain = "", sub
     `INSERT INTO work_items (id, kind, source, ref, version, domain, state, created_at, updated_at, subject_hash, payload)
      VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'new', ?7, ?7, ?8, ?9)
      ON CONFLICT(source, ref) DO UPDATE SET kind = excluded.kind, version = excluded.version, domain = excluded.domain, state = 'new', updated_at = excluded.updated_at,
-       claimed_by = NULL, lease = NULL, lease_until = NULL, attempts = 0, op = NULL, first_by = NULL, problem = NULL, result = '{}',
+       claimed_by = NULL, lease = NULL, lease_until = NULL, attempts = 0, op = NULL, first_by = NULL, decided_by = NULL, problem = NULL, result = '{}',
        subject_hash = excluded.subject_hash, payload = excluded.payload
      WHERE excluded.version > work_items.version OR (excluded.version = work_items.version AND excluded.kind <> work_items.kind)`,
   ).bind(newId(), kind, source, ref, version, domain, now, subject, JSON.stringify(payload)).run();
@@ -99,6 +99,7 @@ async function cleanup(env, now) {
     DB.prepare("DELETE FROM sessions WHERE created_at < ? OR seen_at < ?").bind(now - DAY, now - DAY),
     DB.prepare("DELETE FROM challenges WHERE expires_at < ?").bind(now),
     DB.prepare("DELETE FROM signins WHERE at < ?").bind(now - 90 * DAY),
+    DB.prepare("DELETE FROM known_browsers WHERE created_at < ?").bind(now - 180 * DAY),
     DB.prepare("DELETE FROM invitations WHERE expires_at < ?").bind(now - 7 * DAY),
     DB.prepare("DELETE FROM webhook_seen WHERE at < ?").bind(now - 30 * DAY),
     // The history keeps what was decided. The rest goes, notes included, 90 days after it is done.
@@ -124,8 +125,12 @@ export async function expireLeases(env, now = Date.now()) {
 }
 
 // ---------------------------------------------------------------- people
+const MAX_HELPER_CLAIMS = 5;
 export async function claim(env, user, id, now = Date.now()) {
-  const done = await env.DB.prepare(`UPDATE work_items SET claimed_by = ?2, lease_until = ?3 WHERE id = ?1 AND state IN ('new', 'needs_decision', 'failed') AND (claimed_by IS NULL OR claimed_by = ?2 OR lease_until <= ?4)`)
+  const over = user.role === "helper" ? `AND (SELECT COUNT(*) FROM work_items o WHERE o.claimed_by = ?2 AND o.lease_until > ?4 AND o.id <> ?1) < ${MAX_HELPER_CLAIMS} AND (claimed_by IS NULL OR claimed_by <> ?2)`
+    : "";
+  const helpers = user.role === "helper" ? "" : "OR EXISTS (SELECT 1 FROM people h WHERE h.id = work_items.claimed_by AND h.role = 'helper')";
+  const done = await env.DB.prepare(`UPDATE work_items SET claimed_by = ?2, lease_until = ?3 WHERE id = ?1 AND state IN ('new', 'needs_decision', 'failed') AND (claimed_by IS NULL OR claimed_by = ?2 OR lease_until <= ?4 ${helpers}) ${over}`)
     .bind(id, user.id, now + CLAIM_MS, now).run();
   if (done.meta.changes) await logItem(env, user, id, "claimed", "", now);
   return done.meta.changes > 0;

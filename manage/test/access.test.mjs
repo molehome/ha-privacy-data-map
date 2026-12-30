@@ -22,7 +22,7 @@ const TABLE = {
   "GET /":                        "no yes yes yes", "GET /kb": "no yes yes yes", "GET /reviewers": "no yes yes yes", "GET /requests": "no yes yes yes",
   "GET /health":                  "no yes yes yes", "GET /team": "no yes yes yes", "GET /account": "no yes yes yes", "POST /signout": "no yes yes yes",
   "POST /items/:id/claim":        "no yes yes yes", "POST /items/:id/pass": "no yes yes yes", "POST /items/:id/note": "no yes yes yes",
-  "POST /items/:id/recommend":    "no yes yes yes", "POST /items/:id/policy": "no yes yes yes", "POST /account/identity": "no yes yes yes", "POST /account/company": "no yes yes yes",
+  "POST /items/:id/recommend":    "no yes yes yes", "POST /items/:id/policy": "no yes yes yes", "POST /auth/address/start": "no yes yes yes", "POST /auth/address/verify": "no yes yes yes", "POST /account/identity": "no yes yes yes", "POST /account/company": "no yes yes yes",
   "POST /items/:id/decide":       "no no yes yes", "POST /reviewers/trust": "no no yes yes", "POST /reviewers/untrust": "no no yes yes",
   "POST /decisions/:id/overrule": "no no yes no",
   "POST /team/invite":            "no no no yes", "POST /team/:id/role": "no no no yes", "POST /team/:id/company": "no no no yes", "POST /team/:id/link": "no no no yes",

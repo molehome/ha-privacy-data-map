@@ -1,5 +1,5 @@
 // Stand-ins for what Cloudflare gives the Worker, over a real SQLite with both schemas. Also used by dev.mjs. All data is invented.
-import { createHmac, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
@@ -107,6 +107,7 @@ export async function addPerson(env, role, name = role, { fresh = true, way = tr
   insert(env, "people", { id, name, role, status: "active", created_at: now, last_at: now });
   const hash = Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))).toString("hex");
   if (way) insert(env, "passkeys", { id: `key-${id}`, person_id: id, public_key: "", counter: 0, created_at: now });
-  insert(env, "sessions", { hash, person_id: id, created_at: now, seen_at: now, auth_at: fresh ? now : now - DAY / 24 });
-  return { id, name, role, token, cookie: `__Host-pdm=${token}` };
+  const change = randomBytes(32).toString("base64url");
+  insert(env, "sessions", { hash, person_id: id, created_at: now, seen_at: now, auth_at: fresh ? now : now - DAY / 24, change_hash: createHash("sha256").update(change).digest("hex"), change_until: fresh ? now + 600000 : 0 });
+  return { id, name, role, token, change, cookie: `__Host-pdm=${token}; __Host-pdm-change=${change}` };
 }

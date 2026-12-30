@@ -91,7 +91,7 @@ test("a session without a second factor behind it opens nothing", async () => {
 test("nobody can tell from outside who is on the team", async () => {
   await member();
   const passkeyOnly = await addPerson(env, "editor");
-  insert(env, "person_identities", { person_id: passkeyOnly.id, hash: finger("email:key@example.com"), kind: "email", login: 1 });
+  run("UPDATE people SET login_hash = ? WHERE id = ?", finger("login:key@example.com"), passkeyOnly.id);
   const before = env.sent.length;
   const said = [];
   for (const email of ["nobody@example.com", "key@example.com", "hal@example.com"]) {
@@ -104,13 +104,17 @@ test("nobody can tell from outside who is on the team", async () => {
   assert.equal((await new Browser(env).send("/auth/code/start", { email: "hal@example.com" })).status, 200, "not even when the email fails");
 });
 
-test("an address someone only typed in never gets sign-in codes", async () => {
+test("an address they only review with never gets sign-in codes", async () => {
   const { b, key, id } = await member();
-  await post(env, b, "/account/identity", { who: "other@example.com" });
+  assert.equal((await post(env, b, "/account/identity", { who: "other@example.com" })).status, 400, "an address has to be proven");
+  await b.send("/auth/address/start", { email: "other@example.com" });
+  assert.equal((await b.send("/auth/address/verify", { mail: "00000000" })).status, 403);
+  assert.equal((await b.send("/auth/address/verify", { mail: mailed() })).status, 200);
   const before = env.sent.length;
   await new Browser(env).send("/auth/code/start", { email: "other@example.com" });
   assert.equal(env.sent.length, before);
-  assert.deepEqual(rows("SELECT login FROM person_identities WHERE person_id = ? ORDER BY login", id).map((r) => r.login), [0, 1]);
+  assert.equal(rows("SELECT 1 FROM person_identities WHERE person_id = ?", id).length, 2);
+  assert.equal(rows("SELECT login_hash FROM people WHERE id = ?", id)[0].login_hash, finger("login:hal@example.com"));
   assert.ok(key);
 });
 
@@ -230,7 +234,7 @@ test("a new link takes every old way in away, and moves sign-in codes to the new
   assert.equal((await c.register(new Authenticator(), { invite })).status, 200);
   assert.equal((await get(env, b, "/")).status, 303);
   assert.equal(rows("SELECT 1 FROM totp").length, 0);
-  assert.deepEqual(rows("SELECT hash FROM person_identities WHERE login = 1").map((r) => r.hash), [finger("email:new@example.com")]);
+  assert.deepEqual(rows("SELECT login_hash FROM people WHERE id = ?", id).map((r) => r.login_hash), [finger("login:new@example.com")]);
 });
 
 test("adding an app later needs a recent check, the emailed code and the app's", async () => {
@@ -241,6 +245,8 @@ test("adding an app later needs a recent check, the emailed code and the app's",
   const elsewhere = `__Host-pdm=${who.token}`;
   const key0 = new Authenticator();
   b.jar["__Host-pdm"] = who.token;
+  assert.equal((await b.register(key0, {})).status, 403, "a session alone can't add a way in");
+  b.jar["__Host-pdm-change"] = who.change;
   assert.equal((await b.register(key0, {})).status, 200);
   await b.signin(key0);
   assert.equal((await get(env, { cookie: elsewhere }, "/")).status, 303, "signing in again replaced it");
@@ -248,9 +254,12 @@ test("adding an app later needs a recent check, the emailed code and the app's",
   assert.equal((await b.send("/auth/totp/verify", { code: await appCode(key) })).status, 403, "without the emailed code");
   assert.equal((await b.send("/auth/totp/verify", { code: await appCode(key), mail: "00000000" })).status, 403);
   assert.equal((await b.send("/auth/totp/verify", { code: await appCode(key), mail: mailed() })).status, 200);
-  assert.equal(rows("SELECT hash FROM person_identities WHERE person_id = ? AND login = 1", who.id)[0].hash, finger("email:eve@example.com"));
+  assert.equal(rows("SELECT login_hash FROM people WHERE id = ?", who.id)[0].login_hash, finger("login:eve@example.com"));
   const other = await addPerson(env, "helper", "Mallory");
-  assert.equal((await call(env, "/auth/totp/start", { method: "POST", cookie: other.cookie, json: { email: "eve@example.com" } })).status, 400, "someone else's address");
+  const m = new Browser(env);
+  [m.jar["__Host-pdm"], m.jar["__Host-pdm-change"]] = [other.token, other.change];
+  const theirs = (await m.send("/auth/totp/start", { email: "eve@example.com" })).body.key;
+  assert.equal((await m.send("/auth/totp/verify", { code: await appCode(theirs), mail: mailed() })).status, 409, "someone else's address, even with its code");
 });
 
 test("checking again with a code: fresh for a while, with a new cookie", async () => {

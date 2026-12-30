@@ -1,6 +1,6 @@
 // Six-digit codes from an authenticator app such as 1Password: RFC 6238, SHA-1, 6 digits, 30 seconds, as every app expects.
 import qrcode from "qrcode-generator";
-import { b64url, sha256, unb64url } from "./util.js";
+import { b64url, hmacHex, unb64url } from "./util.js";
 
 const enc = new TextEncoder();
 const STEP_MS = 30000;
@@ -76,11 +76,12 @@ export function picture(text) {
   return { size: n + 8, path };
 }
 
-// Eight digits for an email. The hash includes the browser's flow cookie, which isn't in the database.
+// Eight digits for an email. What we keep needs the browser's flow cookie and our key: with the database alone, or the cookie
+// as well, the code can't be found by trying all of them.
 export function mailCode() {
   const n = new Uint32Array(1);
   do crypto.getRandomValues(n); while (n[0] >= 4200000000); // so that every number is as likely
   return String(n[0] % 100000000).padStart(8, "0");
 }
-export const mailHash = (flow, code) => sha256(`mail:${flow}:${code}`);
+export const mailHash = (env, flow, code) => hmacHex(env.TOTP_KEY, enc.encode(`emailed code v1:${flow}:${code}`));
 export const digits = (value, n) => { const s = String(value ?? "").replace(/[\s-]/g, ""); return new RegExp(`^\\d{${n}}$`).test(s) ? s : null; };

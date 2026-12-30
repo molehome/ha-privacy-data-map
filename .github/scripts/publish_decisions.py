@@ -33,6 +33,12 @@ ID_RE = re.compile(r"[0-9a-f-]{36}")
 HASH_RE = re.compile(r"[0-9a-f]{16}")
 NOT_STATED = "Not stated in the policy."
 WAIT_SECONDS = 20 * 60
+MAX_DECISIONS = 20
+MAX_REPLY = 1000
+# This job can write to every issue and pull request. So it checks for itself that one is about the knowledge
+# base: if someone took over the dashboard, bugs and security reports would still be out of their reach.
+ISSUE_LABELS = {"knowledge-base", "kb-review"}
+NEVER = re.compile(r"bug|security|vulnerab", re.IGNORECASE)
 # What a merged review file can be, and nothing else. Its author's own.
 REVIEW_FILE = r"reviews/[a-z0-9_]+/(main|eu|gb|us|ca|au)/{}\.yaml"
 
@@ -72,7 +78,7 @@ def claim() -> dict:
         for d in work["decisions"]
         if ID_RE.fullmatch(d["id"]) and (not d["key"] or KEY_RE.fullmatch(d["key"]))
     ]
-    return {"lease": work["lease"], "decisions": good}
+    return {"lease": work["lease"], "decisions": good[:MAX_DECISIONS]}
 
 
 # ---------------------------------------------------------------- the knowledge base
@@ -81,8 +87,9 @@ def snapshot() -> dict[Path, bytes]:
         *KB.glob("*.yaml"),
         *(KB / "evidence").glob("*.yaml"),
         *(KB / "endpoints").glob("*.yaml"),
+        KB / "readings.json",
     ]
-    return {p: p.read_bytes() for p in paths}
+    return {p: p.read_bytes() for p in paths if p.exists()}
 
 
 def restore(before: dict[Path, bytes]) -> None:
@@ -97,6 +104,12 @@ def restore(before: dict[Path, bytes]) -> None:
 def correct(decision: dict, disputes) -> str:
     """Put accepted wording into an entry. Returns its new version."""
     key, wording = decision["key"], decision["wording"]
+    if not isinstance(wording, dict) or not all(
+        isinstance(fields, dict)
+        and all(isinstance(text, str) for text in fields.values())
+        for fields in wording.values()
+    ):
+        raise Problem("The wording couldn't be read.")
     try:
         view = disputes.load(key)[2]
         if view["hash"] != decision["entry_hash"]:
@@ -213,7 +226,7 @@ def apply(work: dict) -> list[dict]:
         except Problem as err:
             restore(before)
             result = {"id": d["id"], "ok": False, "problem": str(err)[:300]}
-        except (SystemExit, KeyError, TypeError, ValueError) as err:
+        except (SystemExit, AttributeError, KeyError, TypeError, ValueError) as err:
             restore(before)
             result = {"id": d["id"], "ok": False, "problem": f"Checks: {err}"[:300]}
         out.append(result)
@@ -247,12 +260,28 @@ STANDARD = {
 }
 
 
+def reply(d: dict, usual: str) -> str:
+    """What to say. @ is broken up, so that it never sends anyone a notification by accident."""
+    return (str(d["reply"] or "")[:MAX_REPLY] or STANDARD[usual]).replace(
+        "@", "@\u200b"
+    )
+
+
 def settle_issue(d: dict, repo: str) -> None:
     """Reply once, then close. Safe to run again."""
     number = str(int(d["issue"]))
     issue = json.loads(gh("api", f"repos/{repo}/issues/{number}"))
     if issue["state"] == "closed":
         return
+    labels = {str(label["name"]) for label in issue["labels"]}
+    if (
+        "pull_request" in issue
+        or not labels & ISSUE_LABELS
+        or any(NEVER.search(label) for label in labels)
+    ):
+        raise Problem(
+            "That issue isn't about the knowledge base, so it was left alone."
+        )
     marker = f"<!-- decision:{d['id']} -->"
     comments = gh(
         "api", "--paginate", f"repos/{repo}/issues/{number}/comments", "-q", ".[].body"
@@ -263,8 +292,7 @@ def settle_issue(d: dict, repo: str) -> None:
             if d["kind"] == "new_entry" and d["action"] == "accept"
             else d["action"]
         )
-        # @ is broken up, so that a reply never sends anyone a notification by accident.
-        text = (d["reply"] or STANDARD[usual]).replace("@", "@\u200b")
+        text = reply(d, usual)
         gh(
             "issue",
             "comment",
@@ -317,12 +345,27 @@ PR_FIELDS = (
 def settle_pull(d: dict, repo: str) -> dict:
     number = str(int(d["pr"]))
     if d["action"] == "reject":
-        text = (d["reply"] or STANDARD["reject"]).replace("@", "@\u200b")
+        fields = "state,files,changedFiles,labels"
+        pr = json.loads(gh("pr", "view", number, "-R", repo, "--json", fields))
+        if pr["state"] != "OPEN":
+            return {"id": d["id"], "ok": True}
+        files = [f["path"] for f in pr["files"]]
         if (
-            json.loads(gh("pr", "view", number, "-R", repo, "--json", "state"))["state"]
-            == "OPEN"
+            not files
+            or len(files) != pr["changedFiles"]
+            or not all(f.startswith(("reviews/", "kb/")) for f in files)
+            or any(NEVER.search(str(label["name"])) for label in pr["labels"])
         ):
-            gh("pr", "close", number, "-R", repo, "--comment", text)
+            raise Problem("It changes more than reviews and entries: decide on GitHub.")
+        gh(
+            "pr",
+            "close",
+            number,
+            "-R",
+            repo,
+            "--comment",
+            reply(d, "reject"),
+        )
         return {"id": d["id"], "ok": True}
     pr = json.loads(gh("pr", "view", number, "-R", repo, "--json", PR_FIELDS))
     if pr["state"] == "MERGED":
@@ -358,6 +401,12 @@ def github(work: dict, results: list[dict]) -> list[dict]:
                 done[d["id"]] = settle_pull(d, repo)
             elif d.get("issue"):
                 settle_issue(d, repo)
+        except Problem as err:
+            # What was published stays published: only the reply is left out.
+            if done[d["id"]].get("new_hash"):
+                print(f"{d['id']}: {err}", file=sys.stderr)
+            else:
+                done[d["id"]] = {"id": d["id"], "ok": False, "problem": str(err)}
         except (
             subprocess.CalledProcessError,
             KeyError,

@@ -198,7 +198,7 @@ async function itemArticle(env, user, d, data) {
     env.DB.prepare("SELECT d.*, p.name FROM decisions d LEFT JOIN people p ON p.id = d.person_id WHERE d.item_id = ? ORDER BY d.at DESC LIMIT 20").bind(item.id).all(),
   ]);
   const open = ["new", "preparing", "needs_decision", "failed"].includes(item.state);
-  const others = item.claimed_by && item.claimed_by !== user.id && item.lease_until > Date.now();
+  const others = item.claimed_by && item.claimed_by !== user.id && item.lease_until > Date.now() && (item.claimed_role !== "helper" || user.role === "helper");
   const can = open && !no && !others;
   const decides = user.role !== "helper";
   const used = notes.results.filter((r) => r.version === item.version && r.wording).at(-1);
@@ -493,13 +493,15 @@ export async function account(env, user, codes = false) {
   const again = (text) => `<a class="btn" href="/signin?again=/account">${text}</a>`;
   return `<header class="top"><h1>You</h1></header><section class="card"><h2>How you sign in</h2><p>You always need two things. Keep at least two ways in, so that losing one doesn’t lock you out.</p>
 <h3>Passkeys</h3><ul class="ways">${keys.results.map((k) => `<li><span>Made ${esc(when(k.created_at))}${k.used_at ? `, last used ${esc(when(k.used_at))}` : ""}</span>${many2 ? `<form method="post" action="/account/passkey/remove">${hidden("key", k.id)}${button("Remove", { cls: "no" })}</form>` : ""}</li>`).join("") || "<li>None yet.</li>"}</ul>
-${user.fresh ? '<button class="btn" data-passkey="register">Add a passkey</button>' : again("Add a passkey")}
+${user.change ? '<button class="btn" data-passkey="register">Add a passkey</button>' : again("Add a passkey")}
 ${codes || app ? `<h3>Authenticator app</h3><ul class="ways"><li><span>${app ? `Set up ${esc(when(app.created_at))}${app.used_at ? `, last used ${esc(when(app.used_at))}` : ""}` : "None yet."}</span>${app && many2 ? `<form method="post" action="/account/app/remove">${button("Remove", { cls: "no" })}</form>` : ""}</li></ul>
-${!codes ? "" : user.fresh ? `<form data-enrol-mail class="stack">${box("email", "", "The address your sign-in codes should go to", 254)}<button class="btn">${app ? "Replace my app" : "Add an authenticator app"}</button></form><p class="muted">We email it a code now, to check that it’s yours. We keep only its fingerprint.</p>${appSetup(true)}` : again(app ? "Replace my app" : "Add an authenticator app")}` : ""}
+${!codes ? "" : user.change ? `<form data-enrol-mail class="stack">${box("email", "", "The address your sign-in codes should go to", 254)}<button class="btn">${app ? "Replace my app" : "Add an authenticator app"}</button></form><p class="muted">We email it a code now, to check that it’s yours. We keep only its fingerprint.</p>${appSetup(true)}` : again(app ? "Replace my app" : "Add an authenticator app")}` : ""}
 <p class="note bad" id="problem" role="alert" hidden></p></section>
 <section class="card"><h2>Your last sign-ins</h2><ul class="ways">${signins.results.map((x) => `<li${x.how === "code_refused" ? ' class="red"' : ""}>${esc(when(x.at))}: ${HOW[x.how]}</li>`).join("") || "<li>None yet.</li>"}</ul>
 <p class="muted">Something you don’t recognise? Remove that way in, and tell the owner.</p>${others.n ? `<form method="post" action="/account/signout-others">${button(`Sign out ${many(others.n, "other browser", "other browsers")}`)}</form>` : ""}</section>
 <section class="card"><h2>Your own reviews</h2><p>You can’t decide on reviews you sent. We recognise them by a fingerprint of the address or account they came from: ${many(n.email || 0, "email address", "email addresses")} and ${many(n.github || 0, "GitHub account", "GitHub accounts")} so far. Add every one you review with. We keep only the fingerprint.</p>
-<form method="post" action="/account/identity" class="stack">${box("who", "", "An email address, or your GitHub user name", 254)}${button("Add")}</form></section>
+${codes ? `<form data-prove class="stack">${box("email", "", "An email address you review with", 254)}<button class="btn">Email me a code</button></form>
+<form data-code="address" class="stack" hidden>${eight}<button class="btn go">Add this address</button></form>` : ""}
+<form method="post" action="/account/identity" class="stack">${box("who", "", "Your GitHub user name", 40)}${button("Add")}</form></section>
 <section class="card"><h2>Companies you work for</h2><p>${companies.results.map((c) => esc(c.company)).join(", ") || "None given."}</p><form method="post" action="/account/company" class="stack">${box("company", "", "A company’s name", 100)}${button("Add")}</form><p class="muted">You won’t be able to decide about it. Only the owner can take one off the list.</p></section>`;
 }

@@ -79,12 +79,22 @@ for (const form of document.querySelectorAll("form[data-code]")) {
       show(next);
       next.querySelector("input").focus();
     });
-    else step(form, kind === "enrol" ? "/auth/totp/verify" : `/auth/code/${kind}`, values(form), (done) => location.assign(form.dataset.next || done.next));
+    else step(form, { enrol: "/auth/totp/verify", address: "/auth/address/verify" }[kind] || `/auth/code/${kind}`, values(form), (done) => location.assign(form.dataset.next || done.next));
   });
 }
 document.querySelector("button[data-enrol]")?.addEventListener("click", (event) => {
   const b = event.currentTarget;
   step(b, "/auth/totp/start", { invite: b.dataset.invite }, (done) => { show(b, false); secret(done); });
+});
+document.querySelector("form[data-prove]")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  step(form, "/auth/address/start", values(form), () => {
+    show(form, false);
+    const next = document.querySelector('[data-code="address"]');
+    show(next);
+    next.querySelector("input").focus();
+  });
 });
 document.querySelector("form[data-enrol-mail]")?.addEventListener("submit", (event) => {
   event.preventDefault();

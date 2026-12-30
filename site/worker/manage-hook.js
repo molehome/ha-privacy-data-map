@@ -23,7 +23,7 @@ export const makeFingerprint = (hmac) => ({
   async fetch(request, env) {
     if (!isOn(env)) return new Response(null, { status: 503 });
     const text = await request.text();
-    if (text.length > 300 || !/^(email:[^\s@]+@[^\s@]+|github:[1-9]\d{0,15})$/.test(text)) return new Response(null, { status: 400 });
+    if (text.length > 300 || !/^((?:email|login):[^\s@]+@[^\s@]+|github:[1-9]\d{0,15})$/.test(text)) return new Response(null, { status: 400 });
     return new Response(await hmac(env.PEPPER, text));
   },
 });
