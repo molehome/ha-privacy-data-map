@@ -282,7 +282,7 @@ test("the last way in can't be removed, and removing one signs out everywhere el
   assert.equal((await b.register(key, {})).status, 200);
   const other = new Browser(env);
   await other.signin(key);
-  const [x, y] = await Promise.all([post(env, b, "/account/app/remove"), post(env, b, "/account/passkey/remove", { key: rows("SELECT id FROM passkeys")[0].id })]);
+  const [x, y] = await Promise.all([post(env, b, "/account/app/remove"), post(env, b, "/account/passkey/remove", { key: rows("SELECT id FROM passkeys WHERE person_id = ?", id)[0].id })]);
   assert.deepEqual([x.status, y.status].sort(), [303, 409], "both at once: one stays");
   assert.equal((await get(env, other, "/")).status, 303);
   assert.equal(rows("SELECT (SELECT COUNT(*) FROM passkeys WHERE person_id = ?1) + (SELECT COUNT(*) FROM totp WHERE person_id = ?1) AS n", id)[0].n, 1);

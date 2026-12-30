@@ -97,7 +97,7 @@ for (const how of ["passkey", "code"]) test(`H removing a ${how} beats a sign-in
   if (how === "code") await thief.send("/auth/code/start", { email: "hal@example.com" });
   const opts = how === "passkey" ? (await thief.send("/auth/signin/options", {})).body : null;
   armed = true;
-  env.DB.batch = async (l) => { if (armed && l.length > 2) { armed = false; const r = await post(env, b, how === "passkey" ? "/account/passkey/remove" : "/account/app/remove", how === "passkey" ? { key: rows("SELECT id FROM passkeys")[0].id } : {}); assert.equal(r.headers.get("location"), "/account?done=way"); } return orig(l); };
+  env.DB.batch = async (l) => { if (armed && l.length > 2) { armed = false; const r = await post(env, b, how === "passkey" ? "/account/passkey/remove" : "/account/app/remove", how === "passkey" ? { key: rows("SELECT id FROM passkeys WHERE person_id = ?", id)[0].id } : {}); assert.equal(r.headers.get("location"), "/account?done=way"); } return orig(l); };
   if (how === "passkey") await thief.send("/auth/signin/verify", pk.get(opts)); else await thief.send("/auth/code/verify", { mail: mailed(), code: await appCode(key) });
   env.DB.batch = orig;
   assert.equal((await get(env, thief, "/")).status, 303, "the removed way in still has a session"); assert.ok(id);
