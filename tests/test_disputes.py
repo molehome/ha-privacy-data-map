@@ -13,6 +13,7 @@ _SPEC = importlib.util.spec_from_file_location(
 disputes = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(disputes)
 
+FIXTURES = Path(__file__).parent / "fixtures" / "kb"
 URL = "https://vendor.example/privacy"
 ENTRY = {
     "domain": "thing",
@@ -225,3 +226,96 @@ def test_every_real_entry_survives_being_saved(tmp_path, monkeypatch) -> None:
             continue
         assert yaml.safe_load(copy.read_text()) == entry, path.name
         assert json.dumps(yaml.safe_load(copy.read_text())) == json.dumps(entry)
+
+
+@pytest.fixture
+def asked(kb) -> Path:
+    """An invented entry with answers to the fixed questions."""
+    path = kb / "asked.yaml"
+    path.write_text((FIXTURES / "asked.yaml").read_text())
+    return path
+
+
+def test_an_answer_to_a_fixed_question_can_be_corrected(asked) -> None:
+    new = {
+        "answer": "some",
+        "statement": "It may share data in a way a law calls a sale.",
+    }
+    old = yaml.safe_load(asked.read_text())
+    [done] = disputes.apply(
+        [
+            accepted(
+                "asked",
+                {
+                    "answers.sold": new,
+                    "answers.requests": {"statement": "Through a web form."},
+                },
+            )
+        ]
+    )
+    assert done["new_hash"] == version("asked")
+    entry = yaml.safe_load(asked.read_text())
+    assert entry["answers"]["sold"] == {**old["answers"]["sold"], **new}
+    assert entry["answers"]["requests"]["statement"] == "Through a web form."
+    assert entry["by_region"] == old["by_region"]
+    for name in entry["answers"].keys() - {"sold", "requests"}:
+        assert entry["answers"][name] == old["answers"][name]
+
+
+@pytest.mark.parametrize(
+    ("key", "wording"),
+    [
+        ("asked", {"answers.sold": {"statement": "No answer given."}}),
+        ("asked", {"answers.sold": {"answer": "maybe", "statement": "x"}}),
+        ("asked", {"answers.sold": {"answer": "not_applicable", "statement": "x"}}),
+        ("asked", {"answers.sold": {"answer": "not_stated", "statement": "x"}}),
+        (
+            "asked",
+            {
+                "answers.sold": {
+                    "answer": "no",
+                    "statement": "Not stated in the policy.",
+                }
+            },
+        ),
+        ("asked", {"answers.purposes": {"answer": "yes", "statement": "x"}}),
+        ("asked", {"answers.nonsense": {"answer": "yes", "statement": "x"}}),
+        # The opt-out "doesn't apply" only while the policy rules out all use of AI.
+        ("asked", {"answers.ai_training": {"answer": "yes", "statement": "It does."}}),
+        ("asked", {"training": {"statement": "The older field."}}),
+        # Not asked of these policies yet.
+        ("asked@us", {"answers.sold": {"answer": "yes", "statement": "It does."}}),
+        ("thing", {"answers.sold": {"answer": "yes", "statement": "It does."}}),
+    ],
+)
+def test_a_bad_answer_changes_nothing(kb, asked, key, wording) -> None:
+    before = {p: p.read_text() for p in kb.glob("*.yaml")}
+    with pytest.raises(disputes.Refused):
+        disputes.apply([accepted(key, wording)])
+    assert {p: p.read_text() for p in kb.glob("*.yaml")} == before
+
+
+def test_an_analysis_of_an_answer(asked) -> None:
+    said = {"answer": "no", "statement": "It says it doesn't sell personal data."}
+    good = {
+        **analysis(
+            id="answers.sold",
+            current=said,
+            proposed={"answer": "some", "statement": "In California, yes."},
+        ),
+        "key": "asked",
+        "entry_hash": version("asked"),
+        "review_hash": version("asked"),
+        "answers": {"answers.sold": "no"},
+    }
+    disputes.check(good)
+    good["statements"][0]["proposed"] = {"answer": "not_stated", "statement": "Hm."}
+    with pytest.raises(disputes.Refused, match="go together"):
+        disputes.check(good)
+
+
+def test_fields_show_what_could_not_be_checked_too(asked, capsys) -> None:
+    assert disputes.main(["fields", "asked"]) == 0
+    shown = {s["id"]: s for s in json.loads(capsys.readouterr().out)["statements"]}
+    assert shown["answers.sold"]["current"]["answer"] == "no"
+    assert shown["answers.complain"]["current"]["answer"] == "not_checked"

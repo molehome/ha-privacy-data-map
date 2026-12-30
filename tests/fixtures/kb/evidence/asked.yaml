@@ -1,0 +1,23 @@
+domain: asked
+policies:
+  main:
+    controllers.0: {section: Who we are, from: Lumenfold Ltd is the, to: of your data}
+    stated_data: {section: What we collect, from: We collect your account, to: switched on}
+    recipients: {section: Sharing, from: We share data with, to: by law}
+    regions: {section: Where we keep it, from: Our servers are}
+    retention.0: {section: How long, from: We delete account data}
+    retention.1: {section: Usage, from: Usage is kept for}
+    answers.purposes: {section: Why we use it, from: We use your data, to: find faults}
+    answers.sold: {section: Sharing, from: We do not sell, to: to third-party buyers}
+    answers.advertising: {section: Marketing, from: If you agree we}
+    answers.ai_training: {section: AI, from: We never train}
+    answers.ai_processing: {section: AI, from: No artificial intelligence}
+    answers.ai_companies: {section: AI, from: Nothing is sent to}
+    answers.access: {section: Your rights, from: You can ask for a}
+    answers.correction: {section: Your rights, from: You can change}
+    answers.deletion: {section: Your rights, from: When you close}
+    answers.withdraw_consent: {section: Your rights, from: You can withdraw}
+    answers.requests: {section: Contact, from: Email our privacy team}
+    # Nothing to open: the answer is that the policy is silent.
+    transfers: {section: Nowhere, from: should never be linked}
+  US: {}

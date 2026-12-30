@@ -45,6 +45,34 @@ or "Not stated in the policy." so the form recognises it.
 An answer that disputes a statement opens a box asking for the source's own words (optional, up to `MAX_QUOTE` characters), kept in
 `reviews.quotes`. `fixed` in `reviews.answers` means disputed, then corrected: it counts like `yes`, and the form can't send it.
 
+An entry with a block `answers` is asked about in the order and words of `../kb/_questions.yaml`: ids `answers.<id>`. "Couldn't check" is shown
+but not asked about, so it isn't in `data/kb.json`. An entry without `answers` keeps the statements it had, and its version: a test compares both with
+the code from before.
+
+## Evidence
+
+`../kb/evidence/<domain>.yaml` gives the passage behind each statement. `build.py` loads `../scripts/evidence.py` by path, so that file must
+need nothing but PyYAML. Links use text fragments (`#:~:text=`). PDFs, and sources with an anchor of their own, open as they are.
+
+## Order of the knowledge base
+
+`/kb/` is sorted by the opt-in installs in `data/integrations.json`. `app.js` colours in the top 20 houses and works out "Most used, needs review"
+from `/api/medals`. A policy of any region with a medal counts.
+
+## Carried reviews
+
+When entries were rewritten for the fixed questions, their medals were carried across once. `reviews.carried_from` holds the old version. Such a review
+counts as before, and `/api/medals` says `carried: true` when a policy's medal rests on carried reviews alone. When the same person reviews the
+new version, the carried one is deleted in the same transaction, even if the new one is held. `/api/live-medals` doesn't change.
+
+`python scripts/carry_reviews.py list.json` prints the SQL for a list of `{key, old_hash, new_hash}` and runs nothing. The column has to exist first:
+
+```sh
+npx wrangler d1 execute privacydatamap-reviews-eu --remote --command "ALTER TABLE reviews ADD COLUMN carried_from TEXT"
+```
+
+`schema.sql` can't add it to a database that already has the table. **Add it before pushing the Worker that reads it**, or every medal request fails.
+
 ## Our own entry
 
 `privacy_data_map` is this project's own entry. `GET /api/own-decisions` lists the disputes about it that were turned down, from D1
@@ -88,6 +116,7 @@ author edits the open issue.
 | Confirmation emails, one network block (IPv4 /24, IPv6 /48) | 20 per 24 h | `MAX_EMAILS_PER_NET_PER_DAY` |
 | Reviews by email, one connection (IPv4 address, IPv6 /64) | 10 per hour | `MAX_PER_IP_PER_HOUR` |
 | Disputes counted, one reviewer or network block | 5 per 24 h, the rest held | `MAX_DISPUTES_PER_DAY` |
+| Size of one review | 128 KB | `MAX_BODY` |
 | Minimum time on the form | 60 s | `MIN_REVIEW_MS` |
 | Networks needed for Gold (without GitHub) | 3 | `GOLD_MIN_NETWORKS` |
 | Network fingerprint kept | 90 days | `NET_TTL_MS` |

@@ -25,9 +25,16 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 KB = ROOT / "kb"
 
-_SPEC = importlib.util.spec_from_file_location("site_build", ROOT / "site" / "build.py")
-build = importlib.util.module_from_spec(_SPEC)
-_SPEC.loader.exec_module(build)
+
+def _module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+build = _module("site_build", ROOT / "site" / "build.py")
+build_kb = _module("build_kb", ROOT / "scripts" / "build_kb.py")
 
 VIEWS = {"reviewer_right", "partly", "entry_right", "cant_tell"}
 SURE = {"high", "medium", "low"}
@@ -39,6 +46,14 @@ LISTS = {
     "user_controls": ("statement",),
 }
 SINGLE = tuple(build.FIELD_LABELS)
+# The fixed questions kept in the block "answers", by name, with what can be edited.
+ANSWERS = {
+    q["field"].partition(".")[2]: ("statement",)
+    if q["kind"] == "facts"
+    else ("answer", "statement")
+    for q in build.QUESTIONS
+    if q["field"].startswith("answers.")
+}
 
 
 class Refused(Exception):
@@ -46,8 +61,13 @@ class Refused(Exception):
 
 
 def parts(sid: str) -> tuple[str, str | None]:
-    """A statement id as (field, position). Position is None for a single statement."""
+    """A statement id as (field, position). Position is None for a single statement.
+
+    For one of the fixed questions, "answers.sold", it is the question's name.
+    """
     field, _, position = sid.partition(".")
+    if field == "answers" and position in ANSWERS:
+        return field, position
     if field in SINGLE and not position:
         return field, None
     if field in LISTS and (position.isdecimal() or re.fullmatch(r"new\d*", position)):
@@ -57,7 +77,24 @@ def parts(sid: str) -> tuple[str, str | None]:
 
 def names(sid: str) -> tuple[str, ...]:
     """The parts of a statement that can be edited."""
-    return LISTS.get(parts(sid)[0], ("statement",))
+    field, position = parts(sid)
+    if field == "answers":
+        return ANSWERS[position]
+    return LISTS.get(field, ("statement",))
+
+
+def check_answer(sid: str, fields: dict[str, str]) -> None:
+    """Refuse an answer that isn't one of the fixed ones, or says two things."""
+    if "answer" not in fields:
+        return
+    allowed = set(build.ANSWER_LABELS)
+    if sid != "answers.ai_opt_out":
+        allowed.discard("not_applicable")
+    if fields["answer"] not in allowed:
+        raise Refused(f"{sid}: the answer must be one of {', '.join(sorted(allowed))}")
+    silent = fields["statement"].strip() == build_kb.NOT_STATED
+    if silent != (fields["answer"] == "not_stated"):
+        raise Refused(f'{sid}: "not_stated" and "{build_kb.NOT_STATED}" go together')
 
 
 def load(key: str) -> tuple[Path, dict, dict]:
@@ -79,7 +116,9 @@ def current(view: dict, sid: str) -> dict | None:
     """What the entry says now, as fields, or None if it has no such statement."""
     field, position = parts(sid)
     value = view["data"].get(field)
-    if position is not None:
+    if field == "answers":
+        value = (value or {}).get(position)
+    elif position is not None:
         if not position.isdecimal():
             return None
         items = value or []
@@ -119,6 +158,7 @@ def check_statement(s: dict, view: dict, corrected: bool) -> None:
         raise Refused(f"{sid}: current isn't what the entry says")
     if set(s["proposed"]) != set(names(sid)):
         raise Refused(f"{sid}: proposed needs {', '.join(names(sid))}")
+    check_answer(sid, s["proposed"])
     right = s["view"] in {"reviewer_right", "partly"}
     # The entry may have been corrected since the review was sent.
     if right and s["proposed"] == s["current"] and not corrected:
@@ -173,6 +213,7 @@ def change(key: str, wording: dict[str, dict[str, str]]) -> str:
         block = entry["by_region"][key.partition("@")[2].upper()]
     old = view["hash"]
     source = view["data"]["policies"][0]["url"]
+    before = build_kb.question_problems(entry)
     for sid, fields in wording.items():
         field, position = parts(sid)
         if set(fields) != set(names(sid)) or not all(
@@ -180,6 +221,13 @@ def change(key: str, wording: dict[str, dict[str, str]]) -> str:
         ):
             raise Refused(f"{key} {sid}: needs {', '.join(names(sid))}")
         new = {n: v.strip() for n, v in fields.items()}
+        check_answer(sid, new)
+        if field == "answers":
+            # All the questions are asked of a policy, or none, and each region has its own.
+            if not block.get("answers"):
+                raise Refused(f"{key} {sid}: this policy hasn't been asked that yet")
+            block["answers"][position].update(new)
+            continue
         # A regional block may be showing the worldwide text: write its own copy.
         if field not in block and field in view["data"]:
             block[field] = copy.deepcopy(view["data"][field])
@@ -195,6 +243,10 @@ def change(key: str, wording: dict[str, dict[str, str]]) -> str:
             block[field][int(position)].update(new)
         else:
             block.setdefault(field, []).append({**new, "source": source})
+    if new_problems := [
+        p for p in build_kb.question_problems(entry) if p not in before
+    ]:
+        raise Refused(f"{key}: {'; '.join(new_problems)}")
     entry["last_checked"] = datetime.now(UTC).date().isoformat()
     write(path, entry)
     version = load(key)[2]["hash"]
@@ -218,7 +270,7 @@ def apply(accepted: list[dict]) -> list[dict]:
         merged.setdefault(key, {})
         for sid, fields in item["wording"].items():
             slot = sid
-            if parts(sid)[1] and not parts(sid)[1].isdecimal():
+            if (parts(sid)[1] or "").startswith("new"):
                 slot = f"{parts(sid)[0]}.new{len(merged[key])}"
             if merged[key].setdefault(slot, fields) != fields:
                 raise Refused(
@@ -251,7 +303,7 @@ def main(args: list[str]) -> int:
                     "entry_hash": view["hash"],
                     "statements": [
                         {**s, "current": current(view, s["id"])}
-                        for s in view["statements"]
+                        for s in build.every_statement(view["data"])
                     ],
                 }
                 print(json.dumps(out, indent=1, ensure_ascii=False))

@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import date
 import hashlib
 from html import escape
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -27,12 +28,44 @@ SITE_URL = "https://privacydatamap.org"
 # Public Turnstile site key for privacydatamap.org (not a secret). Override for local testing.
 TURNSTILE_SITEKEY = os.environ.get("TURNSTILE_SITEKEY", "0x4AAAAAAG5cTpVDQUUmz3c9")
 
+
+def _script(name: str):
+    """A module from scripts/, by path: Cloudflare builds this from inside site/."""
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+evidence = _script("evidence")
+
+# The fixed questions. An entry with a block "answers" has been asked all of them.
+QUESTIONS = yaml.safe_load((KB / "_questions.yaml").read_text())
+SETTINGS = "Product settings"
+# Yes and no are never good or bad here: we don't rate what a policy says.
+ANSWER_LABELS = {
+    "yes": "Yes",
+    "no": "No",
+    "some": "Only in some cases",
+    "not_stated": "Not stated",
+    "not_checked": "Couldn't check",
+    "not_applicable": "Doesn't apply",
+}
+NOT_ASKED = "Not yet asked"
+
+# Labels for entries that haven't been asked the fixed questions yet.
 FIELD_LABELS = {
     "stated_data": "What is collected",
     "recipients": "Who else receives it",
     "regions": "Where it is kept",
     "transfers": "Transfers abroad",
     "training": "Use for AI training",
+}
+# The parts of an entry that hold a list, by the start of a statement's id.
+LIST_LABELS = {
+    "controllers": "Company responsible",
+    "retention": "How long it is kept",
+    "user_controls": "Your controls",
 }
 CATEGORY_LABELS = {
     "location": "Location",
@@ -74,50 +107,104 @@ def is_silent(text: str) -> bool:
     return SILENT.fullmatch(text.strip()) is not None
 
 
-def statements(entry: dict) -> list[dict]:
-    """Every checkable statement, with a stable id."""
-    out = []
-    for i, c in enumerate(entry.get("controllers") or []):
-        out.append(
+def field_statements(entry: dict, field: str, label: str) -> list[dict]:
+    """What an entry says in one field, as statements with stable ids."""
+    if field == "controllers":
+        return [
             {
                 "id": f"controllers.{i}",
-                "label": "Company responsible",
+                "label": label,
                 "text": f"{c['name']} ({c['country']}): {c['role']}",
                 "source": c["source"],
             }
-        )
-    for key, label in FIELD_LABELS.items():
-        item = entry.get(key)
-        if item:
-            out.append(
-                {
-                    "id": key,
-                    "label": label,
-                    "text": item["statement"],
-                    "source": item["source"],
-                    "silent": is_silent(item["statement"]),
-                }
-            )
-    for i, r in enumerate(entry.get("retention") or []):
-        out.append(
+            for i, c in enumerate(entry.get("controllers") or [])
+        ]
+    if field == "retention":
+        return [
             {
                 "id": f"retention.{i}",
-                "label": "How long it is kept",
+                "label": label,
                 "text": f"{r['data']}: {r['period']}",
                 "source": r["source"],
                 "silent": is_silent(r["period"]),
             }
-        )
-    for i, u in enumerate(entry.get("user_controls") or []):
-        out.append(
+            for i, r in enumerate(entry.get("retention") or [])
+        ]
+    if field == "user_controls":
+        return [
             {
                 "id": f"user_controls.{i}",
-                "label": "Your controls",
+                "label": label,
                 "text": u["statement"],
                 "source": u["source"],
             }
+            for i, u in enumerate(entry.get("user_controls") or [])
+        ]
+    block, _, key = field.rpartition(".")
+    item = (entry.get(block) or {}).get(key) if block else entry.get(key)
+    if not item:
+        return []
+    answer = item.get("answer")
+    text = item["statement"]
+    if answer and answer != "not_stated":
+        text = f"{ANSWER_LABELS[answer]}. {text}"
+    return [
+        {
+            "id": field,
+            "label": label,
+            "text": text,
+            "source": item["source"],
+            "silent": answer == "not_stated" or is_silent(item["statement"]),
+            **({"answer": answer, "statement": item["statement"]} if answer else {}),
+        }
+    ]
+
+
+def every_statement(entry: dict) -> list[dict]:
+    """Everything an entry says, in order, including what couldn't be checked."""
+    if entry.get("answers"):
+        fields = {q["field"]: q["question"] for q in QUESTIONS}
+        fields["user_controls"] = SETTINGS
+    else:
+        # As before the fixed questions, so that nobody's review is lost.
+        fields = {
+            "controllers": LIST_LABELS["controllers"],
+            **FIELD_LABELS,
+            "retention": LIST_LABELS["retention"],
+            "user_controls": LIST_LABELS["user_controls"],
+        }
+    return [
+        s
+        for field, label in fields.items()
+        for s in field_statements(entry, field, label)
+    ]
+
+
+def statements(entry: dict) -> list[dict]:
+    """Every statement a reviewer can check. "Couldn't check" isn't one of them."""
+    return [s for s in every_statement(entry) if s.get("answer") != "not_checked"]
+
+
+def sections(entry: dict) -> list[dict]:
+    """The fixed questions by group, each with what the entry says.
+
+    A question without statements hasn't been asked of this entry yet.
+    """
+    said: dict[str, list[dict]] = {}
+    for s in every_statement(entry):
+        field = s["id"] if s["id"].startswith("answers.") else s["id"].split(".")[0]
+        said.setdefault(field, []).append(s)
+    # The older field for the same question.
+    said.setdefault("answers.ai_training", said.pop("training", []))
+    out: dict[str, list[dict]] = {}
+    for q in QUESTIONS:
+        out.setdefault(q["group"], []).append(
+            {"question": q["question"], "statements": said.get(q["field"], [])}
         )
-    return out
+    if controls := said.get("user_controls"):
+        label = controls[0]["label"]
+        out[label] = [{"question": label, "statements": controls}]
+    return [{"group": g, "questions": qs} for g, qs in out.items()]
 
 
 REGION_NAMES = {
@@ -138,6 +225,7 @@ REGIONAL_FIELDS = (
     "training",
     "retention",
     "user_controls",
+    "answers",
     "notes",
     "gaps",
 )
@@ -182,15 +270,49 @@ def views(entry: dict) -> list[dict]:
             content = {
                 k: v["data"].get(k)
                 for k in ("policies", *REGIONAL_FIELDS, "categories")
+                # Naming a block that isn't there would make it a new version.
+                if k != "answers" or k in v["data"]
             }
             v["hash"] = entry_hash(
                 {"domain": domain, "regions": v["regions"], **content}
             )
         v["statements"] = statements(v["data"])
+        v["evidence"] = {}
         v["review_path"] = f"/review/{domain}/" + (
             "" if v["key"] == domain else f"{v['regions'][0].lower()}/"
         )
     return out
+
+
+def add_evidence(entry: dict) -> None:
+    """Give each view the places in its policy that its statements come from."""
+    path = KB / "evidence" / f"{entry['domain']}.yaml"
+    if not path.exists():
+        return
+    policies = yaml.safe_load(path.read_text())["policies"]
+    main = policies.get("main") or {}
+    for i, v in enumerate(entry["_views"]):
+        if i == 0:
+            v["evidence"] = main
+            continue
+        region = v["regions"][0]
+        block = entry["by_region"][region]
+        # What it takes from the worldwide policy is found in the worldwide policy.
+        taken = {k: item for k, item in main.items() if k.split(".")[0] not in block}
+        v["evidence"] = {**taken, **(policies.get(region) or {})}
+
+
+def place(v: dict, s: dict) -> tuple[str, str]:
+    """Where a statement's source link goes, and what to say about it."""
+    item = v["evidence"].get(s["id"])
+    if not item or s.get("silent") or s.get("answer") in evidence.NOTHING_TO_POINT_AT:
+        return s["source"], ""
+    url = evidence.link(s["source"], item)
+    if not item.get("section"):
+        return url, ""
+    # A PDF opens at its first page.
+    says = "Opens at" if "#" in url else "Look under"
+    return url, f"{says}: {item['section']}"
 
 
 def load() -> list[dict]:
@@ -200,6 +322,7 @@ def load() -> list[dict]:
             continue
         entry = yaml.safe_load(path.read_text())
         entry["_views"] = views(entry)
+        add_evidence(entry)
         entry["_hash"] = entry["_views"][0]["hash"]
         entry["_statements"] = entry["_views"][0]["statements"]
         entries.append(entry)
@@ -312,11 +435,32 @@ MARK = """<svg class="mark" viewBox="0 0 256 256" aria-hidden="true" focusable="
 </svg>"""
 
 
-def medal_html(domain: str) -> str:
-    """Placeholder the page script fills from /api/medals; renders 'Needs review' without script."""
+def medal_html(*keys: str) -> str:
+    """Placeholder the page script fills from /api/medals; renders 'Needs review' without script.
+
+    With several keys, one for each region's policy, it shows the best of them.
+    """
     return (
-        f'<span class="medal medal-none" data-medal="{e(domain)}" '
+        f'<span class="medal medal-none" data-medal="{e(" ".join(keys))}" '
         f'title="No person has checked this entry yet.">Needs review</span>'
+    )
+
+
+def long_date(day: str) -> str:
+    d = date.fromisoformat(day)
+    return f"{d.day} {d:%B %Y}"
+
+
+def checked_html(x: dict, v: dict) -> str:
+    """Who checked a policy. The page script changes it once a person has."""
+    who, _, credit = str(x["checked_by"]).partition(", ")
+    day = long_date(x["last_checked"])
+    by_ai = "(ai" in who.lower()
+    says = f"AI checked {day}" if by_ai else f"Checked {day} by {who}"
+    return (
+        f'<p class="checked"><span data-checked="{e(v["key"])}" data-says="{e(says)}" data-day="{e(day)}">'
+        f"{e(says)}. No person has reviewed it yet.</span>"
+        f"{f' {e(credit[:1].upper() + credit[1:])}.' if credit else ''}</p>"
     )
 
 
@@ -558,20 +702,79 @@ def home(entries: list[dict]) -> str:
     )
 
 
-def kb_index(entries: list[dict], no_policy: dict[str, dict] | None = None) -> str:
+# The house of the logo (MARK), by itself.
+HOUSE = (
+    '<svg class="house" viewBox="0 64 146 190" aria-hidden="true" focusable="false">'
+    '<path d="M73 72 140 145.9V240A8 8 0 0 1 132 248H14A8 8 0 0 1 6 240V145.9Z"/>'
+    '<path class="door" d="M53 248V186A20 20 0 0 1 93 186V248Z"/></svg>'
+)
+TOP = 20
+NEXT_UP = 6
+
+
+def by_use(entries: list[dict], installs: dict[str, list]) -> list[tuple[dict, int]]:
+    """Entries with their installs, most used first. Those with no figure (0) come last."""
+    used = [(x, (installs.get(x["domain"]) or ["", 0])[1] or 0) for x in entries]
+    return sorted(used, key=lambda pair: (-pair[1], pair[0]["name"].lower()))
+
+
+def installs_html(count: int) -> str:
+    return f"{count:,}" if count else "no figure"
+
+
+def top_html(ranked: list[tuple[dict, int]]) -> str:
+    """The most used integrations as a street of houses, and what to review next.
+
+    app.js colours a house in, and works out the list, from /api/medals. Without it, the
+    list is the most used integrations.
+    """
+    houses = "".join(
+        f"""<li><a href="/kb/{e(x["domain"])}/" data-house="{e(" ".join(v["key"] for v in x["_views"]))}">
+{HOUSE}<span class="house-name">{e(re.sub(r" \(.*\)$", "", x["name"]))}</span><span class="sr" data-house-state></span></a></li>"""
+        for x, _ in ranked[:TOP]
+    )
+    todo = "".join(
+        f"""<li><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a> <span class="fine">{installs_html(n)}</span></li>"""
+        for x, n in ranked[:NEXT_UP]
+    )
+    return f"""
+<section class="wrap top" aria-labelledby="top-h">
+  <div class="top-head">
+    <h2 id="top-h">The top {TOP}</h2>
+    <p class="top-says" data-top-says role="status">The most used integrations in the knowledge base.</p>
+  </div>
+  <ol class="street" data-street>{houses}</ol>
+  <p class="fine top-key" data-top-key hidden>{HOUSE} Reviewed by a person, for at least one region.</p>
+  <div class="next-up">
+    <h3>Most used, needs review</h3>
+    <ol data-next-up data-count="{NEXT_UP}">{todo}</ol>
+  </div>
+  <p class="fine">Most used means installs counted by <a href="https://analytics.home-assistant.io/">Home Assistant
+  analytics</a>. Homes choose whether to be counted, and most aren't, so read the figures as a ranking, not a total.</p>
+</section>"""
+
+
+def kb_index(
+    entries: list[dict],
+    no_policy: dict[str, dict] | None = None,
+    installs: dict[str, list] | None = None,
+) -> str:
+    ranked = by_use(entries, installs or {})
     rows = []
-    for x in entries:
+    for x, count in ranked:
         regions = (x.get("regions") or {}).get("statement", "Not stated in the policy.")
         cats = (
             ", ".join(CATEGORY_LABELS.get(c, c) for c in x.get("categories") or [])
             or "Depends on your setup"
         )
-        rows.append(f"""<tr data-search="{e((x["name"] + " " + x["vendor"] + " " + x["domain"]).lower())}">
-  <th scope="row"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a><span class="dom">{e(x["domain"])}</span></th>
-  <td>{e(x["vendor"])}</td>
-  <td>{e(short(regions))}</td>
-  <td>{e(cats)}</td>
-  <td>{medal_html(x["domain"])}</td>
+        keys = [v["key"] for v in x["_views"]]
+        rows.append(f"""<tr role="row" data-search="{e((x["name"] + " " + x["vendor"] + " " + x["domain"]).lower())}" data-name="{e(x["name"])}" data-domain="{e(x["domain"])}">
+  <th scope="row" role="rowheader"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a><span class="dom">{e(x["domain"])}</span></th>
+  <td role="cell" class="used">{installs_html(count)}</td>
+  <td role="cell">{e(x["vendor"])}</td>
+  <td role="cell" class="kept">{e(short(regions))}</td>
+  <td role="cell" class="cats">{e(cats)}</td>
+  <td role="cell" class="state">{medal_html(*keys)}</td>
 </tr>""")
     body = f"""
 <section class="wrap page-head">
@@ -579,13 +782,22 @@ def kb_index(entries: list[dict], no_policy: dict[str, dict] | None = None) -> s
   <p class="lede">What {len(entries)} companies say happens to data from their Home Assistant integrations.
   Every statement links to its source.</p>
   {no_policy_banner(no_policy or {})}
-  <label class="search"><span>Find an integration</span>
-    <input type="search" data-filter placeholder="Hive, Ring, Tesla…" autocomplete="off"></label>
 </section>
-<section class="wrap">
+{top_html(ranked)}
+<section class="wrap all" aria-labelledby="all-h">
+  <h2 id="all-h">All integrations</h2>
+  <div class="find">
+    <label class="search"><span>Find an integration</span>
+      <input type="search" data-filter placeholder="Hive, Ring, Tesla…" autocomplete="off"></label>
+    <fieldset class="sort" data-sort hidden>
+      <legend>Order</legend>
+      <label><input type="radio" name="order" value="used" checked> <span>Most used</span></label>
+      <label><input type="radio" name="order" value="name"> <span>A to Z</span></label>
+    </fieldset>
+  </div>
   <div class="table-scroll">
-  <table class="register">
-    <thead><tr><th scope="col">Integration</th><th scope="col">Company</th><th scope="col">Where it says data is kept</th><th scope="col">Personal data</th><th scope="col">Status</th></tr></thead>
+  <table class="register kb-register" role="table">
+    <thead><tr><th scope="col">Integration</th><th scope="col" class="used">Installs</th><th scope="col">Company</th><th scope="col">Where it says data is kept</th><th scope="col" class="cats">Personal data</th><th scope="col">Status</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
   </div>
@@ -602,14 +814,60 @@ def kb_index(entries: list[dict], no_policy: dict[str, dict] | None = None) -> s
     )
 
 
+NOT_STATED_NOTE = (
+    "“Not stated” means the policy doesn't say. It doesn't mean you lack the right: "
+    "the law where you live may give it to you anyway."
+)
+
+
+def said_html(s: dict) -> str:
+    """A statement, with its plain answer first if it has one."""
+    if s.get("answer") in {None, "not_stated"}:
+        return e(s["text"])
+    return f'<strong class="ans">{e(ANSWER_LABELS[s["answer"]])}</strong> {e(s["statement"])}'
+
+
+def source_html(v: dict, s: dict, label: str, attrs: str = "") -> str:
+    url, says = place(v, s)
+    opens = f' <span class="opens">{e(says)}</span>' if says else ""
+    return (
+        f'<a class="src" href="{e(url)}"{attrs} rel="noopener noreferrer">'
+        f"{label} {e(host(s['source']))}</a>{opens}"
+    )
+
+
+def group_html(v: dict, section: dict) -> str:
+    """One group of questions with what the policy says to each."""
+    rows = []
+    for q in section["questions"]:
+        if not q["statements"]:
+            continue
+        facts = "".join(
+            f'<div class="fact"><p>{said_html(s)}</p>{source_html(v, s, "Source:")}</div>'
+            for s in q["statements"]
+        )
+        rows.append(
+            f'<div class="stmt"><dt>{e(q["question"])}</dt><dd>{facts}</dd></div>'
+        )
+    waiting = [q["question"] for q in section["questions"] if not q["statements"]]
+    if waiting:
+        items = "".join(f"<li>{e(q)}</li>" for q in waiting)
+        rows.append(
+            f'<div class="stmt unasked"><dt>{NOT_ASKED}</dt><dd><ul>{items}</ul></dd></div>'
+        )
+    note = (
+        f'<p class="fine">{NOT_STATED_NOTE}</p>'
+        if section["group"] == "Your rights" and v["data"].get("answers")
+        else ""
+    )
+    return f"""<h3 class="group">{e(section["group"])}</h3>{note}
+    <dl class="ledger">{"".join(rows)}</dl>"""
+
+
 def view_panel(x: dict, v: dict) -> str:
     """One region's statements, policies, medal and review button."""
     d = v["data"]
-    rows = "".join(
-        f"""<div class="stmt"><dt>{e(st["label"])}</dt><dd><p>{e(st["text"])}</p>
-<a class="src" href="{e(st["source"])}" rel="noopener noreferrer">Source: {e(host(st["source"]))}</a></dd></div>"""
-        for st in v["statements"]
-    )
+    groups = "".join(group_html(v, g) for g in sections(d))
     policies = "".join(
         f'<li><a href="{e(p["url"])}" rel="noopener noreferrer">{e(p["title"])}</a><span>{e(p["version"])}</span></li>'
         for p in d.get("policies") or []
@@ -620,11 +878,11 @@ def view_panel(x: dict, v: dict) -> str:
   <section class="view" data-view="{e(v["key"])}" data-regions="{e(" ".join(v["regions"]))}"
     aria-label="Policy for {e(v["label"])}">
     <div class="view-head">
-      <h2>Policy for {e(v["label"])}</h2>
+      <div><h2>Policy for {e(v["label"])}</h2>{checked_html(x, v)}</div>
       <div class="entry-medal">{medal_html(v["key"])}
         <a class="btn primary" href="{e(v["review_path"])}">Review this policy</a></div>
     </div>
-    <dl class="ledger">{rows or "<p>No statements yet.</p>"}</dl>
+    {groups}
     {f'<h3>Notes</h3><ul class="notes">{notes}</ul>' if notes else ""}
     {f'<h3>What could not be checked</h3><ul class="notes gaps">{gaps}</ul>' if gaps else ""}
     <h3>Policies used</h3><ul class="policies">{policies}</ul>
@@ -651,19 +909,16 @@ def own_notice(domain: str) -> str:
     )
 
 
-# The parts of an entry that hold a list, by the start of a statement's id.
-LIST_LABELS = {
-    "controllers": "Company responsible",
-    "retention": "How long it is kept",
-    "user_controls": "Your controls",
-}
-
-
 def own_decisions(domain: str) -> str:
     """Where our own entry lists the disputes about it that were turned down (app.js fills it)."""
     if domain != OWN_DOMAIN:
         return ""
-    labels = {**FIELD_LABELS, **LIST_LABELS, "github": "the entry as a whole"}
+    labels = {
+        **FIELD_LABELS,
+        **LIST_LABELS,
+        **{q["field"]: q["question"] for q in QUESTIONS if "." in q["field"]},
+        "github": "the entry as a whole",
+    }
     return f"""
   <section id="turned-down" data-own-decisions data-labels="{e(json.dumps(labels))}">
     <h2>Disputes we turned down</h2>
@@ -726,7 +981,7 @@ def entry_page(
       <h1>{e(x["name"])}</h1>
       <p class="lede">{e(x["vendor"])}</p>
       {about_html((about or {}).get(x["domain"]))}
-      <p class="meta"><code>{e(x["domain"])}</code> Checked {e(x["last_checked"])} by {e(x["checked_by"])}</p>
+      <p class="meta"><code>{e(x["domain"])}</code></p>
       <p class="meta">Policies in this entry: {e(", ".join(v["label"] for v in vs))}.
       Medals are earned separately for each region's policy. Home Assistant shows the one for the country set in
       its general settings.</p>
@@ -765,7 +1020,7 @@ def quote_box(s: dict) -> str:
     asks = {"no": "Paste the text that shows this"}
     if s.get("silent"):
         asks["no"] = "Paste the text where the page says so"
-    else:
+    elif s.get("answer") != "not_applicable":
         asks["missing"] = "Where did you look? (optional)"
     data = " ".join(f'data-ask-{k}="{e(v)}"' for k, v in asks.items())
     return f"""<label class="quote" {data} hidden><span></span>
@@ -780,6 +1035,10 @@ def review_options(s: dict) -> str:
             ("yes", "Yes, the page doesn't say"),
             ("no", "No, the page does say"),
         )
+    elif s.get("answer") == "not_applicable":
+        # Nothing on the page to find: it follows from the answers before it.
+        hint = '<p class="fine">This follows from the answers about AI above. Is that right?</p>'
+        options = (("yes", "Yes, that's right"), ("no", "No, it does apply"))
     else:
         hint = ""
         options = (
@@ -793,9 +1052,33 @@ def review_options(s: dict) -> str:
         for value, text in options
     )
     return f"""{hint}
-  <div class="opts" role="radiogroup">
+  <div class="opts">
     {labels}
   </div>"""
+
+
+def review_group(v: dict, section: dict) -> str:
+    """One group of questions on the review form: a fieldset for each statement."""
+    items = []
+    for q in section["questions"]:
+        for s in q["statements"]:
+            if s.get("answer") == "not_checked":
+                items.append(
+                    f'<p class="unchecked"><span class="what">{e(q["question"])}</span>{said_html(s)} '
+                    '<span class="fine">Nothing to review here.</span></p>'
+                )
+                continue
+            new_tab = ' target="_blank"'
+            items.append(f"""<fieldset class="check" data-statement="{e(s["id"])}">
+  <legend><span class="what">{e(q["question"])}</span>{said_html(s)}</legend>
+  <div class="where">{source_html(v, s, "Open the source on", new_tab)}</div>
+  {review_options(s)}
+  {quote_box(s)}
+</fieldset>""")
+    if not items:
+        return ""
+    return f"""<h2 class="group">{e(section["group"])}</h2>
+    {"".join(items)}"""
 
 
 def review_page(x: dict, v: dict | None = None) -> str:
@@ -810,27 +1093,21 @@ def review_page(x: dict, v: dict | None = None) -> str:
         if others
         else ""
     )
-    items = []
-    for s in v["statements"]:
-        sid = e(s["id"])
-        items.append(f"""<fieldset class="check" data-statement="{sid}">
-  <legend><span class="what">{e(s["label"])}</span>{e(s["text"])}</legend>
-  <a class="src" href="{e(s["source"])}" target="_blank" rel="noopener noreferrer">Open the source on {e(host(s["source"]))}</a>
-  {review_options(s)}
-  {quote_box(s)}
-</fieldset>""")
+    items = "".join(review_group(v, g) for g in sections(v["data"]))
+    count = len(v["statements"])
+    minutes = "ten" if count > 15 else "five"
     body = f"""
 <article class="wrap review">
   <p class="crumbs"><a href="/kb/{e(x["domain"])}/">{e(x["name"])}</a></p>
   <h1>Review {e(x["name"])}</h1>
   <p class="region-tag">Policy for {e(v["label"])}</p>
   {own_notice(x["domain"])}
-  <p class="lede">Open each source and check that it says what we say it says. It takes about five minutes.
+  <p class="lede">Open each source and check that it says what we say it says. It takes about {minutes} minutes.
   You don't need to be a privacy expert. Review the policy for the region you live in: it's the one you can best
   judge, and each region's policy earns its own medal.</p>
   {other_regions}
   <form class="review-form" data-review data-domain="{e(v["key"])}" data-hash="{e(v["hash"])}" novalidate>
-    {"".join(items) if items else "<p>This entry has no statements to check yet.</p>"}
+    {items or "<p>This entry has no statements to check yet.</p>"}
     <fieldset class="check">
       <legend><span class="what">Anything else</span>Optional: what's wrong or missing?</legend>
       <p class="fine" id="comment-help">Write as much as you need. Paste the source's own words where you can: it helps us check our reading against yours.</p>
@@ -847,6 +1124,10 @@ def review_page(x: dict, v: dict | None = None) -> str:
     </fieldset>
     <p class="form-msg" role="status" aria-live="polite" data-msg></p>
     <button class="btn primary" type="submit">Send my review</button>
+    <div class="progress" data-progress hidden>
+      <span data-progress-text role="status"></span>
+      <button class="btn small" type="button" data-next>Next unanswered</button>
+    </div>
   </form>
   <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(v["key"])}">Review it on GitHub</a>
   (integration domain: <code>{e(v["key"])}</code>).
@@ -988,6 +1269,17 @@ def simple(title: str, inner: str, path: str, description: str) -> str:
     )
 
 
+def questions_html() -> str:
+    """The fixed questions, by group."""
+    groups: dict[str, list[str]] = {}
+    for q in QUESTIONS:
+        groups.setdefault(q["group"], []).append(q["question"])
+    return "".join(
+        f"<li><h3>{e(g)}</h3><ul>{''.join(f'<li>{e(q)}</li>' for q in qs)}</ul></li>"
+        for g, qs in groups.items()
+    )
+
+
 REVIEWS = f"""
 <h1>How reviews work</h1>
 <p class="lede">Anyone can review an entry. Each review checks every statement against the page it came from.</p>
@@ -997,6 +1289,23 @@ REVIEWS = f"""
   <li><h3>Open each source</h3><p>For every statement, say whether it matches the source, the source says something different, or you can't find it. Where we say "Not stated", say whether the page really is silent.</p></li>
   <li><h3>Confirm</h3><p>Click the link we email you, or review on GitHub instead.</p></li>
 </ol>
+<h2 id="questions">The same {len(QUESTIONS)} questions for every policy</h2>
+<p>We ask every privacy policy the same questions, so that you can compare companies and nothing is left out because a page
+doesn't mention it.</p>
+<ul class="questions">{questions_html()}</ul>
+<p>AI reads the policy first and answers each one. That is what "AI checked" and a date mean. Then people check the answers.</p>
+<table class="medal-table">
+  <thead><tr><th scope="col">Answer</th><th scope="col">What it means</th></tr></thead>
+  <tbody>
+    <tr><td>Yes, No, Only in some cases</td><td>The policy says so. The line after it says what, in our own words.</td></tr>
+    <tr><td>Not stated</td><td>We read the whole policy and it doesn't say. It doesn't mean you lack a right: the law where you live may give it to you anyway.</td></tr>
+    <tr><td>Couldn't check</td><td>The page couldn't be read. You aren't asked to review it.</td></tr>
+    <tr><td>Doesn't apply</td><td>There is nothing to opt out of, because the policy rules out all use of AI.</td></tr>
+    <tr><td>Not yet asked</td><td>We wrote the entry before these questions, and haven't gone back to it yet.</td></tr>
+  </tbody>
+</table>
+<p>Where we can, a source link opens the policy at the right passage and says which section it is in. Some browsers open the top of the page
+instead: look for the section by name.</p>
 <h2>Medals</h2>
 <table class="medal-table">
   <thead><tr><th scope="col">Status</th><th scope="col">Points</th><th scope="col">What it means</th></tr></thead>
@@ -1038,7 +1347,9 @@ Home Assistant. <strong>It happens only if you choose it.</strong></p>
   <li>That includes us. <a href="/review/{OWN_DOMAIN}/">Our own policy</a> is reviewed like any other, its maintainer's GitHub account is refused, and
   <a href="/kb/{OWN_DOMAIN}/#turned-down">if we turn down a dispute about it, we publish why</a>.</li>
   <li>A review only counts if every statement is answered.</li>
-  <li>When an entry changes, for example because the company updated its policy, its medal starts again. Reviews of old wording don't vouch for new wording.</li>
+  <li>When an entry changes, for example because the company updated its policy, its medal starts again. Reviews of old wording don't vouch for new wording.
+  There is one exception. When we added the fixed questions, we carried medals across once, so that nobody's work was lost. Those say
+  "Reviewed before the new questions" until someone reviews the entry again. If you review it again yourself, your new review replaces your old one.</li>
   <li>Only one review of an entry counts from each household or office network. Others wait for a person to look at them.</li>
   <li>Reviews sent within a minute, or without opening any source, also wait for a person.</li>
   <li>Bursts of reviews from one connection are held too.</li>
@@ -1120,8 +1431,9 @@ def main() -> None:
     write(".well-known/security.txt", SECURITY_TXT)
     no_policy = load_no_policy()
     about = load_about()
+    installs = json.loads((SITE / "data" / "integrations.json").read_text())
     write("index.html", home(entries))
-    write("kb/index.html", kb_index(entries, no_policy))
+    write("kb/index.html", kb_index(entries, no_policy, installs))
     for x in entries:
         write(f"kb/{x['domain']}/index.html", entry_page(x, no_policy, about))
         for v in x["_views"]:

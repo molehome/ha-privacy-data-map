@@ -1,0 +1,47 @@
+# An invented entry that has been asked the fixed questions, for the tests.
+domain: asked
+name: Lumenfold
+vendor: Lumenfold Ltd
+status: draft
+last_checked: '2026-12-30'
+checked_by: Claude (AI draft)
+reviewed_by: null
+scope: [EU, GB]
+policies:
+- {title: Lumenfold privacy policy, url: 'https://lumenfold.example/privacy', version: Last updated 1 December 2026}
+controllers:
+- {name: Lumenfold Ltd, country: GB, role: controller, source: 'https://lumenfold.example/privacy'}
+categories: [occupancy, energy]
+stated_data: {statement: 'Account details, lamp usage and the times each lamp is switched.', source: 'https://lumenfold.example/privacy'}
+recipients: {statement: 'Hosting and support companies that work for it, and the authorities if the law requires it.', source: 'https://lumenfold.example/privacy'}
+regions: {statement: 'Servers in Ireland and Germany.', source: 'https://lumenfold.example/privacy'}
+transfers: {statement: Not stated in the policy., source: 'https://lumenfold.example/privacy'}
+retention:
+- {data: Account data, period: Until 30 days after the account is closed, source: 'https://lumenfold.example/privacy'}
+- {data: Lamp usage, period: 13 months, source: 'https://lumenfold.example/retention.pdf'}
+user_controls:
+- {statement: Usage history can be switched off in the app., source: 'https://lumenfold.example/privacy'}
+answers:
+  purposes: {statement: 'To run the service, answer support questions and find faults.', source: 'https://lumenfold.example/privacy'}
+  sold: {answer: 'no', statement: It says it doesn't sell personal data., source: 'https://lumenfold.example/privacy'}
+  advertising: {answer: some, statement: 'Its own newsletter, only if you agree. Every email has an unsubscribe link.', source: 'https://lumenfold.example/privacy'}
+  ai_training: {answer: 'no', statement: It says it doesn't train AI models on customer data., source: 'https://lumenfold.example/privacy'}
+  ai_processing: {answer: 'no', statement: It says no AI is used., source: 'https://lumenfold.example/privacy'}
+  ai_companies: {answer: 'no', statement: It says nothing is sent to AI companies., source: 'https://lumenfold.example/privacy'}
+  ai_opt_out: {answer: not_applicable, statement: The policy rules out any use of AI., source: 'https://lumenfold.example/privacy'}
+  automated_decisions: {answer: not_stated, statement: Not stated in the policy., source: 'https://lumenfold.example/privacy'}
+  access: {answer: 'yes', statement: You can ask for a copy., source: 'https://lumenfold.example/privacy'}
+  correction: {answer: 'yes', statement: You can change your details in the app or ask for it., source: 'https://lumenfold.example/privacy'}
+  deletion: {answer: 'yes', statement: Closing the account deletes everything after 30 days., source: 'https://lumenfold.example/privacy'}
+  object_or_limit: {answer: not_stated, statement: Not stated in the policy., source: 'https://lumenfold.example/privacy'}
+  withdraw_consent: {answer: 'yes', statement: At any time for the newsletter., source: 'https://lumenfold.example/privacy'}
+  complain: {answer: not_checked, statement: The page about complaints didn't load., source: 'https://lumenfold.example/complaints'}
+  requests: {statement: By email to its privacy team. It answers within a month., source: 'https://lumenfold.example/privacy'}
+gaps: [The page about complaints didn't load.]
+by_region:
+  US:
+    policies:
+    - {title: Lumenfold US privacy policy, url: 'https://lumenfold.example/us/privacy', version: Last updated 1 December 2026}
+    controllers:
+    - {name: Lumenfold Inc, country: US, role: controller, source: 'https://lumenfold.example/us/privacy'}
+    stated_data: {statement: Account details and lamp usage., source: 'https://lumenfold.example/us/privacy'}

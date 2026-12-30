@@ -75,7 +75,9 @@ Read only these columns: the fingerprints are not needed. No rows: stop.
    `python scripts/disputes.py apply accepted.json`. It changes only those statements, or nothing. It prints each entry's new version.
 3. Publish the wording exactly as accepted. If something in it is plainly wrong (a name, a number), don't fix it: treat it as a
    problem (step 6).
-4. If a file changed, run `python scripts/build_kb.py` and every check in [CLAUDE.md](../CLAUDE.md#checks). Pull, then push to `main`.
+4. If the entry has `answers`, bring `kb/evidence/<domain>.yaml` in line for every statement you changed: a new passage, or none if the answer is now
+   `not_stated`. Check with `python scripts/evidence.py check <domain>`. It isn't part of the entry's version.
+   If a file changed, run `python scripts/build_kb.py` and every check in [CLAUDE.md](../CLAUDE.md#checks). Pull, then push to `main`.
    Commit as `Corrections from reviews: <domains>`. Never mention a reviewer.
 5. Wait until `https://privacydatamap.org/data/kb.json` shows the new version for that key. Only then move the review, in one batch:
 
@@ -130,7 +132,12 @@ Also look again at a `cant_tell` that is over a week old.
 }
 ```
 
-- Fields: `statement` for most; `name`, `country`, `role` for `controllers.N`; `data`, `period` for `retention.N`.
+- Fields: `answer` and `statement` for the fixed questions with a standard answer, such as `answers.sold`. `answer` is `yes`, `no`, `some`,
+  `not_stated` or `not_checked` (`not_applicable` for `answers.ai_opt_out` only). `not_stated` and `Not stated in the policy.` go together.
+  [READING-POLICIES.md](READING-POLICIES.md) says when to use each.
+- Fields: `statement` for the rest, `answers.purposes` and `answers.requests` included; `name`, `country`, `role` for `controllers.N`; `data`, `period` for `retention.N`.
+- The fixed questions can't be added one at a time: a policy is asked all of them or none. If a dispute needs one that hasn't been asked,
+  say so in the summary.
 - An addition has the id `user_controls.new1` (or `retention.new1`) and `current` null.
 - `proposed` equals `current` when the entry is right, when you can't tell, or when it has been corrected since the review.
 - For a comment on a review that agrees: only what the comment raises. `statements` can be empty when nothing needs to change, and the

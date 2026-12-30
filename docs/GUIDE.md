@@ -57,6 +57,13 @@ country set in **Settings → System → General**. It reads that setting locall
 | No label | The vendor publishes one policy worldwide, or the knowledge base has the policy for your region |
 | **Not your region** | The knowledge base doesn't have this vendor's policy for your region yet. The entry shows the policy it does have, labelled with the region it covers, so you can tell it may not apply to you |
 
+**Selling, AI and your rights** under a company opens what its policy for your region says: whether data is sold or used for advertising, how AI is used, and
+what you can ask for. "Not stated" means the policy doesn't say. It doesn't mean you lack the right: the law where you live may give it to you anyway.
+"Not yet asked" means we haven't put that question to this policy yet.
+
+A card above the record lists the integrations you use that nobody has reviewed, those with the most entities first. It is worked out on your Home Assistant from the medals it
+already has. **Not now** closes it until there is one that wasn't on the list.
+
 To check an entry against its policy, choose **Review this** beside it. That includes our own, which says "This is us".
 
 Entries on [privacydatamap.org](https://privacydatamap.org) have a tab for each region, and reviews count per region.

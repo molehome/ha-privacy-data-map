@@ -4,6 +4,8 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import worker, { connectionKey } from "../worker/index.js";
 
 const SITE = "https://privacydatamap.org";
@@ -16,6 +18,7 @@ const FILES = { "/data/kb.json": JSON.stringify(KB), "/data/disposable-domains.t
 
 const tick = () => new Promise((r) => setTimeout(r, 2)); // D1 is a network call: let requests interleave
 let db, sent, queries, env, cached, waiting;
+let api = worker;
 function d1() {
   const bound = (sql, args) => {
     const go = (how) => {
@@ -70,7 +73,7 @@ beforeEach(() => {
 });
 
 async function call(path, body, headers = {}) {
-  const res = await worker.fetch(new Request(SITE + path, {
+  const res = await api.fetch(new Request(SITE + path, {
     method: body === undefined ? "GET" : "POST", headers: { origin: SITE, "content-type": "application/json", ...headers },
     body: body === undefined || typeof body === "string" ? body : JSON.stringify(body),
   }), env, { waitUntil: (p) => waiting.push(p) });
@@ -89,7 +92,7 @@ const medal = async (domain) => { cached.clear(); return (await call("/api/medal
 const rows = (where) => db.prepare(`SELECT COUNT(*) AS n FROM reviews WHERE ${where}`).get().n;
 
 test("a body over the limit is refused without being read to its end", async () => {
-  for (const [path, limit] of [["/api/reviews", 65536], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
+  for (const [path, limit] of [["/api/reviews", 131072], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
     let pulled = 0;
     const body = new ReadableStream({ pull(c) { pulled += 1024; c.enqueue(new Uint8Array(1024).fill(97)); if (pulled > 5e6) c.close(); } });
     const res = await worker.fetch(new Request(SITE + path, { method: "POST", body, duplex: "half", headers: { origin: SITE, "content-type": "application/json" } }), env, { waitUntil() {} });
@@ -260,4 +263,76 @@ test("the daily clean-up runs against the schema", async () => {
   await worker.scheduled({}, env, { waitUntil: (p) => waiting.push(p) });
   await Promise.all(waiting);
   assert.equal(rows("1"), 1);
+});
+
+// What scripts/carry_reviews.py prints for one entry, run here against the real schema.
+const carry = (key, oldHash, newHash) => {
+  const sql = execFileSync("python3", [fileURLToPath(new URL("../../scripts/carry_reviews.py", import.meta.url)), "-"],
+    { input: JSON.stringify([{ key, old_hash: oldHash, new_hash: newHash }]), encoding: "utf8" });
+  db.exec(sql);
+};
+const OLD = "0123456789abcdef";
+const NEW = "fedcba9876543210";
+const publish = (hash) => { KB.entry0.hash = hash; FILES["/data/kb.json"] = JSON.stringify(KB); };
+const entry0 = async () => { cached.clear(); return (await call("/api/medals")).body.entries.entry0; };
+// A worker with its own copy of the knowledge base: it reads the file once.
+const again = async () => { api = (await import(`../worker/index.js?v=${(copies += 1)}`)).default; };
+let copies = 0;
+
+async function afterCarrying(before) {
+  publish(OLD);
+  await again();
+  await before();
+  publish(NEW);
+  await again();
+  assert.equal((await entry0()).medal, "none", "a new version starts again");
+  carry("entry0", OLD, NEW);
+}
+
+test("a carried review counts as before, and says so", async () => {
+  await afterCarrying(async () => {
+    await review("a@example.com", "198.51.100.1");
+    await confirm(sent[0]);
+    await review("b@example.com", "203.0.113.1", "entry0", "no");
+    await confirm(sent[1]);
+  });
+  const got = await entry0();
+  assert.deepEqual([got.medal, got.points, got.carried], ["bronze", 1, true], "the dispute stays behind");
+  carry("entry0", NEW, OLD);
+  assert.equal(rows(`entry_hash = '${NEW}'`), 1, "once only");
+  await review("c@example.com", "192.0.2.1");
+  await confirm(sent.at(-1));
+  const now = await entry0();
+  assert.deepEqual([now.medal, now.points, now.carried], ["silver", 2, undefined]);
+});
+
+test("the same person's new review replaces the carried one, by email", async () => {
+  await afterCarrying(async () => {
+    await review("a@example.com", "198.51.100.1");
+    await confirm(sent[0]);
+  });
+  assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
+  assert.equal((await entry0()).points, 1, "still the carried one until the link is clicked");
+  assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
+  await Promise.all(sent.slice(1).map(confirm));
+  const got = await entry0();
+  assert.deepEqual([got.medal, got.points, got.reviewers, got.carried], ["bronze", 1, 1, undefined]);
+  assert.equal(rows("held_reason IS NOT NULL"), 0, "not held because of their own older review");
+  assert.equal((await review("a@example.com", "198.51.100.1")).status, 409, "and only once");
+});
+
+test("the same account's new review replaces the carried one, on GitHub", async () => {
+  await afterCarrying(() => github(1, 7, "entry0", true));
+  assert.equal((await entry0()).carried, true);
+  assert.equal(await github(2, 7, "entry0", true), "counted", "from a new issue");
+  assert.deepEqual([(await entry0()).points, (await entry0()).carried], [2, undefined]);
+  assert.equal(await github(3, 7, "entry0", true), "rejected");
+  assert.equal(rows("1"), 1);
+});
+
+test("editing the old issue reviews the new version", async () => {
+  await afterCarrying(() => github(1, 7, "entry0", true));
+  assert.equal(await github(1, 7, "entry0", false), "disputed");
+  const got = await entry0();
+  assert.deepEqual([got.medal, got.carried, rows("1")], ["disputed", undefined, 1]);
 });

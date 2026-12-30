@@ -83,6 +83,7 @@ REGIONAL_FIELDS = (
     "training",
     "retention",
     "user_controls",
+    "answers",
     "notes",
     "gaps",
 )
@@ -195,6 +196,23 @@ def _statement(entry: dict[str, Any], key: str) -> dict[str, Any] | None:
     }
 
 
+def _answers(entry: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """What the policy says to the fixed questions. One that is missing wasn't asked yet.
+
+    What the data is for is left out: the panel links to the whole entry.
+    """
+    answers = entry.get("answers")
+    if not isinstance(answers, dict):
+        # The older field asked one of them.
+        training = _statement(entry, "training")
+        return {"ai_training": {"answer": None, **training}} if training else {}
+    return {
+        key: {"answer": answers[key].get("answer"), **said}
+        for key in answers
+        if key != "purposes" and (said := _statement(answers, key))
+    }
+
+
 def effective_medal(
     entry: dict[str, Any],
     live: dict[str, Any] | None = None,
@@ -273,7 +291,9 @@ def summarise(
         "regions": _statement(entry, "regions"),
         "transfers": _statement(entry, "transfers"),
         "recipients": _statement(entry, "recipients"),
-        "training": _statement(entry, "training"),
+        "training": _statement(entry, "training")
+        or _statement(entry.get("answers") or {}, "ai_training"),
+        "answers": _answers(entry),
         "retention": [
             {"data": r.get("data"), "period": r.get("period")}
             for r in entry.get("retention") or []

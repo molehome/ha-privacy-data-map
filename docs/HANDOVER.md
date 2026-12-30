@@ -82,6 +82,9 @@ and queue; this page has what you need first.
 - **Only `live_medals.py`, `dns_source.py` and `sharing.py` may open a connection.** `tests/test_privacy_guarantees.py` enforces it.
 - **Changing what a `kb/<domain>.yaml` entry says resets its medal.** A new check date, or files in `kb/endpoints/`, don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
+- **`reviews.carried_from` has to be added to the live database by hand** before the Worker that reads it is pushed: `schema.sql` can't add a column.
+  Then carry the medals across, once. See [site/README.md](../site/README.md#carried-reviews).
+- **`scripts/evidence.py` may need nothing but PyYAML.** Cloudflare builds the site with it.
 - **Never settle a dispute, or change wording the maintainer accepted.** Claude analyses, he decides. See [DISPUTES.md](DISPUTES.md).
 - **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
 - **Never remove a dispute about our own entry without a published reason.** See [DISPUTES.md](DISPUTES.md#disputes-about-our-own-policy).
