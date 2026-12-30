@@ -135,5 +135,6 @@ Also look again at a `cant_tell` that is over a week old.
 - `proposed` equals `current` when the entry is right, when you can't tell, or when it has been corrected since the review.
 - For a comment on a review that agrees: only what the comment raises. `statements` can be empty when nothing needs to change, and the
   summary says why. Correcting an entry costs it its other reviews, so say in the summary when a change is only a nicety.
+- A proposed `statement` can have at most 400 characters, the most an entry can hold. The check refuses a longer one.
 - Proposed wording follows [kb/README.md](../kb/README.md#rules): only what the policy says, in our own words.
 - Notes are for the maintainer only. They are deleted with the review, or once it is settled.

@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-30 | **The analysis check refuses proposed wording that is too long for an entry** (400 characters, read from `kb/schema.json`) | Maintainer agreed. Such wording could be accepted, and was only refused when it was being published |
 | 2026-12-30 | **The medal refresh counts 14 days, not even week numbers.** Counted from Monday 21 December 2026, so the next is 4 January | 2026 has a week 53, so two odd weeks followed each other and the refresh would have waited three weeks, until 11 January |
 | 2026-12-30 | **Turning down a dispute about our own policy needs a reason, and the reason is published** on our entry, without the reviewer or their words. Other entries stay as they were | Maintainer. He is the judge of his own policy there, and a rejected email review left no trace |
 | 2026-12-30 | **Nobody reviews their own work, by email either.** The form asks reviewers to confirm that they didn't write the entry or the policy, and the maintainer's GitHub account can't review our own entry | The site already promised that authors' reviews are worth nothing. The check compared the login with "Claude (AI draft)", so it never matched. By email it is a promise, not proof: we don't know who an address belongs to |
