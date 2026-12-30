@@ -316,10 +316,14 @@
  },
  "discord": {
   "agreed": 13,
+  "kept": {
+   "day": "2026-12-30",
+   "why": "Recipients now use the wording that a review led to and the maintainer accepted, as published on 30 December 2026."
+  },
   "of": 13,
   "read": "saved",
   "settled": "2026-12-30",
-  "version": "31e37628b04cb5c1"
+  "version": "23bbe322470707d6"
  },
  "dreame_vacuum": {
   "agreed": 13,

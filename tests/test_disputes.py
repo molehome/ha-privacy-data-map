@@ -200,6 +200,13 @@ def test_an_analysis_has_to_make_its_case() -> None:
             disputes.check(analysis(**bad))
 
 
+def test_proposed_wording_has_to_fit_in_an_entry() -> None:
+    longest = disputes.LONGEST
+    disputes.check(analysis(proposed={"statement": "x" * longest}))
+    with pytest.raises(disputes.Refused, match=f"{longest + 1} characters"):
+        disputes.check(analysis(proposed={"statement": "x" * (longest + 1)}))
+
+
 def test_a_comment_can_need_no_change() -> None:
     nothing = {**analysis(), "statements": []}
     with pytest.raises(disputes.Refused):

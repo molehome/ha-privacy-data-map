@@ -29,9 +29,10 @@ stated_data:
     accounts, advertisers and data providers.
   source: https://discord.com/privacy
 recipients:
-  statement: Other users, servers, bots and services you connect; suppliers for hosting, security, payments and age checks;
-    advertising platforms and measurement partners; related companies; authorities; gaming platforms and child safety groups
-    to enforce its rules; and a buyer of the business.
+  statement: People who can see the spaces you post in; linked services and server bots; vendors for hosting, security,
+    contact and age checks, and payments; advertising platforms (limited information); analytics partners, if you
+    engage with sponsored content; related companies; law enforcement, child safety groups, gaming platforms, and
+    parents or guardians, in some cases; and a buyer of the business.
   source: https://discord.com/privacy
 regions:
   statement: Servers in the United States, and possibly in other countries, which aren't named.

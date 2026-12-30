@@ -54,6 +54,10 @@ ANSWERS = {
     for q in build.QUESTIONS
     if q["field"].startswith("answers.")
 }
+# The longest statement an entry can hold. The builder refuses anything longer.
+LONGEST = json.loads((KB / "schema.json").read_text())["$defs"]["sourced"][
+    "properties"
+]["statement"]["maxLength"]
 
 
 class Refused(Exception):
@@ -159,6 +163,8 @@ def check_statement(s: dict, view: dict, corrected: bool) -> None:
     if set(s["proposed"]) != set(names(sid)):
         raise Refused(f"{sid}: proposed needs {', '.join(names(sid))}")
     check_answer(sid, s["proposed"])
+    if (length := len(s["proposed"].get("statement") or "")) > LONGEST:
+        raise Refused(f"{sid}: proposed is {length} characters, the most is {LONGEST}")
     right = s["view"] in {"reviewer_right", "partly"}
     # The entry may have been corrected since the review was sent.
     if right and s["proposed"] == s["current"] and not corrected:
