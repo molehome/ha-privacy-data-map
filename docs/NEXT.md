@@ -10,9 +10,9 @@ each with his yes:
 
 1. **`discord`:** the dispute is settled. The daily run publishes the correction on `main` in the old format. Merge `main`, and make the same correction
    in the new entry by hand. Its review moves to the version on `main`, so it is carried across with the rest.
-1. **The maintainer confirms what the new privacy notice says about him:** model training is off in the Claude account that reads reviews, he deletes those
-   sessions, he answers within a month, and he reads corrections sent by email himself. If one isn't true, change the notice and `kb/privacy_data_map.yaml` first.
-   If it goes live on another day, change "Last updated" in both.
+1. **Done, 30 December:** the maintainer confirmed what the new privacy notice promises. Model training is off in the Claude account that reads reviews, he
+   deletes those sessions, answers requests within a month, and reads corrections sent by email himself. If one stops being true, change the notice and
+   `kb/privacy_data_map.yaml`. If the notice goes live on another day, change "Last updated" in both.
 2. **Read what changed on the entries people had confirmed**: `aarlo`, `airthings`, `aladdin_connect`, `alexa_devices`, `anthropic`, `cloud`,
    `dnsip`, `overkiz` and `alarmdotcom@eu`. Compare with `git diff 8aceb21 -- kb/<domain>.yaml`.
 3. **Live database, first:** `ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';` and
