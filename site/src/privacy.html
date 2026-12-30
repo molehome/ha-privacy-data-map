@@ -90,10 +90,22 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
 <p>Unconfirmed reviews are deleted by a daily clean-up once they are 24 hours old, so within two days. The other periods
 on this page end the same way, at the next daily clean-up. We never publish your email address or its fingerprint, and we never
 send you anything except the one confirmation email you asked for.</p>
-<p>If you review on GitHub instead, your GitHub username is shown on the review, as it is for anything you post there. We
-store your answers and a one-way, keyed fingerprint of your GitHub account number, not your username. If the review is
-withdrawn we delete it, and keep the fingerprint, the issue number and which entry it was for up to a year, so that a
-withdrawn review can't be brought back by editing it.</p>
+<h3 id="github-reviews">Reviewing on GitHub</h3>
+<p>If you review on GitHub instead, <strong>your review is public, with your GitHub username</strong>, as is anything you post there.
+A review sent as a pull request is a file in our public repository. It holds your username, the date, your answers and notes, what you said about
+the servers, and the tool you used. Your commits also show the name and email address you set in git.
+<strong>All of this stays in the repository's public history for good</strong>, even after the file is deleted, and others may have copies.</p>
+<p><strong>To withdraw a review</strong>, delete its file with a pull request, or email
+<a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a> and we'll do it. It then stops counting, and we delete it from our database.
+<strong>To ask for your name to be removed from the history too</strong>, email the same address. We look at every request, but
+we can't promise to erase it everywhere: GitHub and other people's copies are outside our control. To review
+without showing who you are, use the form on this site.</p>
+<p>In our own database we store your answers and notes, a one-way, keyed fingerprint of your GitHub account number, and where the review is:
+its issue number, or its file name, which has your username in it. If the review is
+withdrawn we delete it, and keep the fingerprint, that number or file name, and which entry it was for up to a year, so that a
+withdrawn review can't be brought back by editing it. The AI assistant described above may read the file too.
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>
+covers what GitHub does with what you post there.</p>
 
 <h2 id="requests">Requesting an integration</h2>
 <table class="data-table">
@@ -204,4 +216,4 @@ tell us the entry you reviewed and the address you used. We'll recompute the fin
 also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 30 December 2026 (if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>
+<p>We'll update this page if anything changes. Last updated 30 December 2026 (what a review on GitHub makes public, and how to ask for its removal; if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>

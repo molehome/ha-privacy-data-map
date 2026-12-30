@@ -1,5 +1,12 @@
 # Working on Privacy Data Map
 
+## Are you here to review an entry?
+
+If someone asked you to review an entry or a privacy policy, for example "review ring for the UK": **follow
+[reviews/PROMPT.md](reviews/PROMPT.md) and nothing below.** The rest of this page is for the maintainer's own sessions.
+
+## About this page
+
 Instructions for Claude. Project state isn't kept here, so this page doesn't go stale.
 
 **Read [docs/HANDOVER.md](docs/HANDOVER.md) first, every time**, including "Rules that are easy to break". Then, as needed:
@@ -43,6 +50,7 @@ Before every push that touches code, data or the site:
 ruff check . && ruff format --check .
 python scripts/build_kb.py --check
 python scripts/build_endpoints.py --check
+python scripts/review_file.py check
 python site/build.py
 node --test site/test/*.test.mjs
 timeout 900 pytest -q </dev/null

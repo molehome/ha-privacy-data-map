@@ -61,6 +61,7 @@ A confirmed review is stored with status `held`, and doesn't count, when `held_r
 | `burst` | Several reviews from one connection within the burst window |
 | `quick` | Sent less than 60 seconds after the form opened |
 | `no_sources` | Sent without opening any source link |
+| `servers` | A review file says the servers in the code don't fit the policy, and disputes nothing. The public issue only says that a person has to look |
 | `disputes` | The reviewer (or, by email, their network) already has 5 disputes counted in the last 24 h. Applies to GitHub reviews too |
 
 `held-reviews.yml` opens a GitHub issue ("Reviews waiting for you", label `held-reviews`) when any exist and closes it
@@ -109,6 +110,13 @@ issue (in Python, never in a shell) and posts it to `POST /api/github-review` wi
 and requires this repository, `refs/heads/main`, the `issues` event and that exact workflow file. It stores the review
 with `source='github'`, `ref='github:#<issue>'` and `reviewer_hash` = HMAC of `github:<user id>`, then the workflow
 comments the result on the issue. Editing the open issue updates the review; closing it as "not planned" withdraws it.
+This is the older way.
+
+**Review files** ([reviews/](../reviews/README.md)) come from `.github/workflows/review-merged.yml`, after a merge. A message with a `path` has to carry
+that workflow's token (`push` event), and one without can't. It holds the version reviewed and an answer to every statement (`yes`, `no`, `missing`).
+`ref` is `github:reviews/<path>`. The answer `stale` means the site has another version of the entry: nothing is stored, and the workflow tries again
+for ten minutes. A file sent twice unchanged changes nothing. A deleted file withdraws the review. If someone other than its author deleted it, that person
+can't review the same version again, unless the row in `withdrawn` is removed. `reviews.servers` holds the servers verdict and is never sent out.
 
 A withdrawn review stays withdrawn. The workflow ignores edits to a closed issue, and D1 `withdrawn` remembers the issue, so
 only reopening it brings the review back. GitHub doesn't let authors reopen an issue a maintainer closed. If someone other
@@ -137,7 +145,7 @@ If the site sends anything but entry names and the five medal levels, the run st
   moment, withdrawals, the dispute limit, caching and malformed input.
 
 `schema.sql` can be run again safely. Apply a change to it before pushing Worker code that needs it, because `main` deploys itself:
-`npx wrangler d1 execute privacydatamap-reviews-eu --remote --file schema.sql`.
+`npx wrangler d1 execute privacydatamap-reviews-eu --remote --file schema.sql`. A new column in an existing table needs its `ALTER TABLE` too: the file only makes tables that aren't there.
 
 ## Integration requests
 

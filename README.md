@@ -96,7 +96,7 @@ Requires Home Assistant 2026.10 or later.
 
 ## Reviews and medals
 
-The knowledge base was drafted from vendors' policies, with AI help, and people are checking it. Until someone has, an entry says **Needs review**. Anyone can check one at [privacydatamap.org](https://privacydatamap.org), or with a [review issue](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_review.yml) on GitHub. That includes [our own privacy policy](https://privacydatamap.org/review/privacy_data_map/).
+The knowledge base was drafted from vendors' policies, with AI help, and people are checking it. Until someone has, an entry says **Needs review**. Anyone can check one at [privacydatamap.org](https://privacydatamap.org), or [with a pull request](reviews/README.md) on GitHub, where Claude Code or Codex can do the reading and you confirm each answer. That includes [our own privacy policy](https://privacydatamap.org/review/privacy_data_map/).
 
 | Medal | Points | Meaning |
 | --- | --- | --- |
@@ -165,7 +165,7 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 | For | |
 | --- | --- |
 | Users | [User guide](docs/GUIDE.md) · [Privacy notice](https://privacydatamap.org/privacy/) for the website and anything you turn on |
-| Contributors | [Contributing](CONTRIBUTING.md) · [Knowledge base](kb/README.md) · [Writing a privacy policy for your integration](https://privacydatamap.org/policy-guide/) |
+| Contributors | [Contributing](CONTRIBUTING.md) · [Reviewing with an AI tool or by hand](reviews/README.md) · [Knowledge base](kb/README.md) · [Writing a privacy policy for your integration](https://privacydatamap.org/policy-guide/) |
 | Developers | [Design](docs/DESIGN.md) · [DNS lookups design](docs/DNS-INTEGRATION.md) · [Sharing](docs/SHARING.md) · [Decision log](docs/DECISIONS.md) · [Review site](site/README.md) · [Handover](docs/HANDOVER.md) and [status](docs/NEXT.md) |
 
 ## Licence

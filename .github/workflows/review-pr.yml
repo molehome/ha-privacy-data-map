@@ -1,0 +1,66 @@
+name: Review check
+
+# pull_request_target runs with this repository's rights, on something a stranger sent. That is safe only as
+# long as nothing from the pull request is checked out, imported or run. Both jobs check out main, and read
+# the pull request through GitHub's API as data. Never add a checkout of the pull request here, never put
+# anything from it into a "run" line, and never give the first job the right to write.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths: ["reviews/**"]
+
+permissions: {}
+
+concurrency:
+  group: review-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Read and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read        # main's own code and entries
+      pull-requests: read   # the list of files
+    outputs:
+      report: ${{ steps.check.outputs.report }}
+      superseded: ${{ steps.check.outputs.superseded }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}   # under pull_request_target, the newest commit on main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/review-requirements.txt
+      - id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python .github/scripts/review_pr.py check
+
+  comment:
+    name: Result
+    needs: check
+    if: ${{ !cancelled() && needs.check.outputs.superseded != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read         # main's own code
+      pull-requests: write   # one comment, changed on every push
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      # Installs nothing and opens no page: this is the job that can write. Fails if the review has a problem.
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.check.outputs.report }}
+        run: python3 .github/scripts/review_pr.py comment
+
+  # 0.3.0: merging reviews by itself goes here, as a third job that needs both. What it has to check first is
+  # in docs/DISPUTES.md, "Merging by itself". Until then a person merges every review.

@@ -83,11 +83,28 @@ and queue; this page has what you need first.
 - **Changing what a `kb/<domain>.yaml` entry says resets its medal.** A new check date, or files in `kb/endpoints/`, don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
 - **Never settle a dispute, or change wording the maintainer accepted.** Claude analyses, he decides. See [DISPUTES.md](DISPUTES.md).
-- **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back.
+- **Never delete a held GitHub review from the database.** Close its issue as "not planned", or an edit brings it back. For a review file, delete the file on `main`.
 - **Never remove a dispute about our own entry without a published reason.** See [DISPUTES.md](DISPUTES.md#disputes-about-our-own-policy).
 - **Changed the privacy notice? Check `kb/privacy_data_map.yaml` against it.** It is our own entry, and people review it. A test compares the dates.
 - **A new `kb/<domain>.yaml` needs a paragraph in `kb/_about.yaml`**, saying what the integration does. A test fails without it.
 - `main` deploys the website by itself. A website change needs no release.
+
+- **Never check out, import or run anything from a pull request in `review-pr.yml`.** It runs with this repository's rights. Never give its first job the right to write.
+- **Never rename `review-merged.yml`.** The site trusts only that file, as with `kb-review.yml` and `share-leads.yml`.
+- **Never publish what a reviewer said about the servers**, on the site, in an issue or in a workflow's log. It is for the maintainer.
+
+## Reviews by pull request
+
+Built on 30 December for 0.2.0. People review with Claude Code, Codex or by hand, and send one file: [reviews/README.md](../reviews/README.md).
+
+- `scripts/review_file.py` shows the questions, makes the file and checks it. It decides what is valid, here and on GitHub.
+- `review-pr.yml` checks a pull request and comments. A person merges. Merging by itself waits for 0.3.0 ([what it needs](DISPUTES.md#merging-by-itself)).
+- `review-merged.yml` sends merged files to the site. If it fails, run it again.
+- **Before the Worker code goes live**, add the column to the live database: `ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';`.
+  Without it, both kinds of GitHub review fail.
+- The maintainer's dashboard has to show `reviews.servers`, and reviews held for `servers`.
+- Try one real pull request from a second account before telling people. GitHub has to give a fork's files through this repository's API: the tests can't show that.
+- The issue form stays until the maintainer retires it.
 
 ## Release notes for 0.2.0
 
@@ -114,6 +131,7 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | Sharing: what is sent and why it is safe | [SHARING.md](SHARING.md), `sharing.py`, `site/worker/share.js` |
 | Which integration was it | `endpoints.py`, `code_search.py` |
 | The panel | `www/privacy-data-map-panel.js` |
+| Reviews by pull request | [reviews/README.md](../reviews/README.md), `scripts/review_file.py`, `.github/scripts/review_pr.py`, `review_merged.py` |
 | Disputed reviews, and the daily run that publishes corrections | [DISPUTES.md](DISPUTES.md), `scripts/disputes.py` |
 | Why something is the way it is | [DECISIONS.md](DECISIONS.md) |
 | The website, including the [privacy policy guide](https://privacydatamap.org/policy-guide/) | [site/README.md](../site/README.md) |
