@@ -38,6 +38,7 @@ retention:
   source: https://www.bom.gov.au/privacy
 answers:
   purposes:
+    answer: not_checked
     statement: Only the start of the page could be read on 30 December 2026.
     source: https://www.bom.gov.au/privacy
   sold:
@@ -93,11 +94,11 @@ answers:
     statement: Only the start of the page could be read on 30 December 2026.
     source: https://www.bom.gov.au/privacy
   requests:
+    answer: not_checked
     statement: Only the start of the page could be read on 30 December 2026.
     source: https://www.bom.gov.au/privacy
 notes:
-- The integration fetches public forecasts and observations for your configured location; the bureau's notice covers its
-  website.
+- The integration fetches public forecasts and observations for your configured location; the bureau's notice covers its website.
 gaps:
 - 'Only the start of the page could be read on 30 December 2026: the text stopped early in the privacy policy, before sharing,
   storage and rights. The facts shown are from the check on 24 December 2026.'

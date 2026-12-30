@@ -182,7 +182,11 @@ def every_statement(entry: dict) -> list[dict]:
 
 def statements(entry: dict) -> list[dict]:
     """Every statement a reviewer can check. "Couldn't check" isn't one of them."""
-    return [s for s in every_statement(entry) if s.get("answer") != "not_checked"]
+    return [
+        s
+        for s in every_statement(entry)
+        if s.get("answer") != "not_checked" and "Not known. The" not in s["text"]
+    ]
 
 
 def sections(entry: dict) -> list[dict]:

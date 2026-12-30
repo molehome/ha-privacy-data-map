@@ -20,8 +20,8 @@ controllers:
   role: controller
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 stated_data:
-  statement: Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your location
-    from your IP address.
+  statement: Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your location from
+    your IP address.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 recipients:
   statement: Suppliers working for DPG Media; partners in purchases, prize draws and tools you use; advertising partners,
@@ -32,8 +32,8 @@ regions:
   statement: Not stated in the policy.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 transfers:
-  statement: Where suppliers process data outside the EEA, DPG uses standard contractual clauses unless the country has
-    a European Commission adequacy decision.
+  statement: Where suppliers process data outside the EEA, DPG uses standard contractual clauses unless the country has a
+    European Commission adequacy decision.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 retention:
 - data: Personal data
@@ -41,6 +41,7 @@ retention:
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
   sold:
@@ -96,6 +97,7 @@ answers:
     statement: The page couldn't be opened on 30 December 2026.
     source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
   requests:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 notes:

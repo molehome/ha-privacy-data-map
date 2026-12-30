@@ -38,6 +38,7 @@ retention:
   source: https://www.tomorrow.io/legal/app-privacy-policy/
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.tomorrow.io/legal/app-privacy-policy/
   sold:
@@ -93,13 +94,14 @@ answers:
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.tomorrow.io/legal/app-privacy-policy/
   requests:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.tomorrow.io/legal/app-privacy-policy/
 notes:
-- The integration sends your configured location to Tomorrow.io's weather API using your API key; this is the company's
-  consumer app policy, the closest published one.
-- At the check on 24 December 2026, the policy said Tomorrow.io does not rent, sell or share personal information except
-  as the policy describes.
+- The integration sends your configured location to Tomorrow.io's weather API using your API key; this is the company's consumer
+  app policy, the closest published one.
+- At the check on 24 December 2026, the policy said Tomorrow.io does not rent, sell or share personal information except as
+  the policy describes.
 gaps:
 - Tomorrow.io publishes no separate privacy policy for its weather API.
 - The policy couldn't be opened on 30 December 2026, because its site doesn't allow automated readers. The facts shown are

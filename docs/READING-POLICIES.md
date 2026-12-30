@@ -50,6 +50,8 @@ any other tool. What an entry looks like otherwise: [kb/README.md](../kb/README.
 - `user_controls` now holds product settings only, such as deleting voice history. Leave it out if there are none. "We don't sell your
   data" belongs in `sold`.
 - `training` is gone: use `answers.ai_training`.
+- `purposes` and `requests` are answered in words, with no `answer`. If the page couldn't be read, add `answer: not_checked`, so that
+  nobody is asked to review it.
 - `controllers`, `stated_data`, `recipients`, `regions`, `transfers` and `retention` are always filled in, with
   `Not stated in the policy.` where the policy is silent. In `retention`, that goes in `period`.
 

@@ -224,3 +224,12 @@ def test_builds_as_cloudflare_builds_it(tmp_path) -> None:
     )
     assert done.returncode == 0, done.stderr
     assert (tmp_path / "site/dist/kb/index.html").exists()
+
+
+def test_nobody_is_asked_to_review_an_unread_page() -> None:
+    """A page that couldn't be read is shown as "Couldn't check", and isn't a statement."""
+    entries = build.load()
+    for entry in entries:
+        for view in entry["_views"]:
+            for s in view["statements"]:
+                assert "couldn't be" not in s["text"], (entry["domain"], s["id"])

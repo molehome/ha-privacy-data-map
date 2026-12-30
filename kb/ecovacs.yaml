@@ -40,8 +40,8 @@ regions:
     address go to a server in China.
   source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 transfers:
-  statement: May be sent to or opened from China, where the company running the app and most service providers are, and
-    other countries. Uses Standard Contractual Clauses and additional safeguards.
+  statement: May be sent to or opened from China, where the company running the app and most service providers are, and other
+    countries. Uses Standard Contractual Clauses and additional safeguards.
   source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 retention:
 - data: Home maps
@@ -55,6 +55,7 @@ retention:
   source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
   sold:
@@ -110,6 +111,7 @@ answers:
     statement: The page couldn't be opened on 30 December 2026.
     source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
   requests:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 user_controls:
@@ -121,11 +123,11 @@ user_controls:
 - statement: Ask to see, correct, delete, restrict or receive your data, or object, by emailing data-privacy@ecovacs.com.
   source: https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT
 notes:
-- The app and the robots have this policy of their own, separate from the Ecovacs website policy. The UK and Irish texts
-  are identical.
+- The app and the robots have this policy of their own, separate from the Ecovacs website policy. The UK and Irish texts are
+  identical.
 gaps:
-- EU countries can get a version in their own language, not compared line by line here. The French, German, Italian and
-  Swedish ones are newer (effective 13 November 2026). The German one names the same storage places and kinds of recipient.
+- EU countries can get a version in their own language, not compared line by line here. The French, German, Italian and Swedish
+  ones are newer (effective 13 November 2026). The German one names the same storage places and kinds of recipient.
 - The policy couldn't be opened on 30 December 2026, because its site doesn't allow automated readers. The facts shown are
   from the check on 29 December 2026.
 by_region:
@@ -140,9 +142,9 @@ by_region:
       role: controller
       source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
     stated_data:
-      statement: Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model,
-        serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of
-        your home. Logs and home maps also feed advertising profiles.
+      statement: Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial
+        number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home.
+        Logs and home maps also feed advertising profiles.
       source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
     recipients:
       statement: Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and
@@ -169,6 +171,7 @@ by_region:
       source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
     answers:
       purposes:
+        answer: not_checked
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
       sold:
@@ -224,6 +227,7 @@ by_region:
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
       requests:
+        answer: not_checked
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT
     user_controls:
@@ -250,9 +254,9 @@ by_region:
       role: controller
       source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
     stated_data:
-      statement: Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model,
-        serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of
-        your home. Logs and home maps also feed advertising profiles.
+      statement: Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial
+        number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home.
+        Logs and home maps also feed advertising profiles.
       source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
     recipients:
       statement: Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and
@@ -279,6 +283,7 @@ by_region:
       source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
     answers:
       purposes:
+        answer: not_checked
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
       sold:
@@ -334,6 +339,7 @@ by_region:
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
       requests:
+        answer: not_checked
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT
     user_controls:
@@ -358,14 +364,14 @@ by_region:
       role: controller
       source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
     stated_data:
-      statement: Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model,
-        serial number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of
-        your home. Logs and home maps also feed advertising profiles.
+      statement: Email, password and Ecovacs ID; your phone's IDs and IP address; Wi-Fi name and password; robot model, serial
+        number, logs, commands and home maps; and, on models that have them, voice commands and photos or video of your home.
+        Logs and home maps also feed advertising profiles.
       source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
     recipients:
       statement: Ecovacs affiliates; Alibaba Cloud (storage and, in China, obstacle photos from DEEBOT T8 and T9 AIVI and
-        OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Salesforce (support); Apple and
-        Google (notifications); Sensors Data (analytics); advertising partners; authorities; and a buyer of the business.
+        OZMO 960); Microsoft and Google (voice); Baidu and AI Speech (noise reduction); Salesforce (support); Apple and Google
+        (notifications); Sensors Data (analytics); advertising partners; authorities; and a buyer of the business.
       source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
     regions:
       statement: Servers in Singapore and the United States. Customer service records are in Japan. Emails to its privacy
@@ -387,6 +393,7 @@ by_region:
       source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
     answers:
       purposes:
+        answer: not_checked
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
       sold:
@@ -442,6 +449,7 @@ by_region:
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
       requests:
+        answer: not_checked
         statement: The page couldn't be opened on 30 December 2026.
         source: https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT
     user_controls:

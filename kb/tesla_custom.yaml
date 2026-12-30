@@ -19,7 +19,7 @@ categories:
 - location
 - energy
 controllers:
-- name: 'Not identified: the notice couldn''t be read'
+- name: 'Not known. The notice couldn''t be read'
   country: Not stated
   role: Not stated
   source: https://www.tesla.com/en_ie/legal/privacy
@@ -44,6 +44,7 @@ retention:
   source: https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be read on 30 December 2026.
     source: https://www.tesla.com/en_ie/legal/privacy
   sold:
@@ -99,11 +100,12 @@ answers:
     statement: The page couldn't be read on 30 December 2026.
     source: https://www.tesla.com/en_ie/legal/privacy
   requests:
+    answer: not_checked
     statement: The page couldn't be read on 30 December 2026.
     source: https://www.tesla.com/en_ie/legal/privacy
 notes:
-- 'Custom integration (alandtse/tesla) covering vehicles and energy products (Powerwall, solar). Signs in with a refresh
-  token from a third-party token app; commands may go through the Tesla HTTP Proxy add-on: https://github.com/alandtse/tesla'
+- 'Custom integration (alandtse/tesla) covering vehicles and energy products (Powerwall, solar). Signs in with a refresh token
+  from a third-party token app; commands may go through the Tesla HTTP Proxy add-on: https://github.com/alandtse/tesla'
 - Fleet API access is account-linked, so data the integration fetches (location, charge, energy) is tied to your account.
 gaps:
 - Full notice did not render for automated reading; controller, regions and transfers need manual review.

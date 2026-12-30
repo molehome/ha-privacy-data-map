@@ -36,8 +36,8 @@ regions:
     to processing in the US and other jurisdictions.
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
 transfers:
-  statement: To the United States and other countries that may not have an adequacy decision; for the EU, EEA and UK it
-    uses the EU Standard Contractual Clauses.
+  statement: To the United States and other countries that may not have an adequacy decision; for the EU, EEA and UK it uses
+    the EU Standard Contractual Clauses.
   source: https://trust.weather.com/en-US/privacy/privacy-policy
 retention:
 - data: Personal data
@@ -46,6 +46,7 @@ retention:
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
 answers:
   purposes:
+    answer: not_checked
     statement: Only the start of the policy could be read on 30 December 2026.
     source: https://trust.weather.com/en-US/privacy/privacy-policy
   sold:
@@ -101,6 +102,7 @@ answers:
     statement: Only the start of the policy could be read on 30 December 2026.
     source: https://trust.weather.com/en-US/privacy/privacy-policy
   requests:
+    answer: not_checked
     statement: Only the start of the policy could be read on 30 December 2026.
     source: https://trust.weather.com/en-US/privacy/privacy-policy
 notes:
@@ -108,5 +110,5 @@ notes:
 - On 24 December 2026 the policy said data is used to improve its AI, including training its AI models. That has not been
   checked again.
 gaps:
-- 'Only the introduction and the headings could be read on 30 December 2026: the text under the headings, including AI,
-  storage and rights, did not come through. The facts shown are from the check on 24 December 2026.'
+- 'Only the introduction and the headings could be read on 30 December 2026: the text under the headings, including AI, storage
+  and rights, did not come through. The facts shown are from the check on 24 December 2026.'

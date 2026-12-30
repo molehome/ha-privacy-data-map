@@ -19,8 +19,8 @@ controllers:
   role: controller (German federal agency)
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 stated_data:
-  statement: When you use DWD's web services, the IP address of your device is processed, then anonymised and stored in
-    log files.
+  statement: When you use DWD's web services, the IP address of your device is processed, then anonymised and stored in log
+    files.
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 recipients:
   statement: Website access logs go to third parties only where the law requires it or to prosecute attacks on federal systems.
@@ -38,6 +38,7 @@ retention:
   source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
   sold:
@@ -93,6 +94,7 @@ answers:
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
   requests:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html
 notes:

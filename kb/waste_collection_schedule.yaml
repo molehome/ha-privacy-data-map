@@ -20,8 +20,8 @@ controllers:
   role: runs the site your source reads
   source: https://github.com/mampfes/hacs_waste_collection_schedule
 stated_data:
-  statement: 'Sent by the integration: each source queries the council''s own site. Example: the Elmbridge source sends
-    your property''s UPRN to elmbridge-self.achieveservice.com.'
+  statement: 'Sent by the integration: each source queries the council''s own site. Example: the Elmbridge source sends your
+    property''s UPRN to elmbridge-self.achieveservice.com.'
   source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
 recipients:
   statement: Your council.
@@ -38,6 +38,7 @@ retention:
   source: https://github.com/mampfes/hacs_waste_collection_schedule
 answers:
   purposes:
+    answer: not_checked
     statement: The project's documentation couldn't be read on 30 December 2026.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   sold:
@@ -93,6 +94,7 @@ answers:
     statement: The project's documentation couldn't be read on 30 December 2026.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   requests:
+    answer: not_checked
     statement: The project's documentation couldn't be read on 30 December 2026.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
 notes:

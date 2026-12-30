@@ -32,8 +32,8 @@ controllers:
   role: owner or operator of the website
   source: https://www.smartmetertexas.com/
 stated_data:
-  statement: Contact details such as name, address and email from registration; how you use the website, your IP address
-    and cookies. The site also holds daily, monthly and 15-minute readings from your smart meter.
+  statement: Contact details such as name, address and email from registration; how you use the website, your IP address and
+    cookies. The site also holds daily, monthly and 15-minute readings from your smart meter.
   source: https://www.smartmetertexas.com/
 recipients:
   statement: Contact details go to the utilities' own staff and support affiliates, your representatives, suppliers bound
@@ -58,6 +58,7 @@ retention:
   source: https://www.smartmetertexas.com/
 answers:
   purposes:
+    answer: not_checked
     statement: The terms couldn't be read on 30 December 2026.
     source: https://www.smartmetertexas.com/
   sold:
@@ -113,6 +114,7 @@ answers:
     statement: The terms couldn't be read on 30 December 2026.
     source: https://www.smartmetertexas.com/
   requests:
+    answer: not_checked
     statement: The terms couldn't be read on 30 December 2026.
     source: https://www.smartmetertexas.com/
 user_controls:

@@ -130,7 +130,7 @@
       "additionalProperties": false,
       "properties": {
         "purposes": {
-          "$ref": "#/$defs/sourced"
+          "$ref": "#/$defs/answer_in_words"
         },
         "sold": {
           "$ref": "#/$defs/answer"
@@ -172,9 +172,31 @@
           "$ref": "#/$defs/answer"
         },
         "requests": {
-          "$ref": "#/$defs/sourced"
+          "$ref": "#/$defs/answer_in_words"
         }
       }
+    },
+    "answer_in_words": {
+      "type": "object",
+      "required": [
+        "statement",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "const": "not_checked"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        }
+      },
+      "description": "An answer in words. \"answer\" is only there when the page could not be read."
     }
   },
   "properties": {

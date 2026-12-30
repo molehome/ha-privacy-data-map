@@ -37,6 +37,7 @@ retention:
   source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
   sold:
@@ -92,6 +93,7 @@ answers:
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
   requests:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html
 notes:

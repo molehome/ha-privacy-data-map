@@ -37,6 +37,7 @@ retention:
   source: https://data.rte-france.com/dcp
 answers:
   purposes:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://data.rte-france.com/dcp
   sold:
@@ -92,6 +93,7 @@ answers:
     statement: The page couldn't be opened on 30 December 2026.
     source: https://data.rte-france.com/dcp
   requests:
+    answer: not_checked
     statement: The page couldn't be opened on 30 December 2026.
     source: https://data.rte-france.com/dcp
 notes:
