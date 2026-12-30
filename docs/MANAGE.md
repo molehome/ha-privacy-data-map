@@ -130,7 +130,8 @@ the account can read and change everything. The per-connection limits are approx
 
 ## Launch
 
-In this order. "You" is the maintainer. Claude does the rest in a session and says when it is your turn. **Not before 0.2.0 is out.**
+In this order. "You" is the maintainer. Claude does the rest in a session and says when it is your turn. **The website with the fixed questions has to be live first.** 0.2.0 needn't be (maintainer,
+30 December): steps 1 to 8 can come before it, with publishing and Claude off. Step 9 waits until both pages have been used side by side for about a week.
 
 | # | Who | What | How you know it worked |
 | --- | --- | --- | --- |
@@ -190,7 +191,7 @@ One at a time. Pause, don't delete, for a month.
 | Task | When | Before you pause it |
 | --- | --- | --- |
 | Daily disputes | Step 9, **before** `PDM_MANAGE_ENABLED` | Look at the old page: nothing "accepted, waiting to be published". If there is, let the task run once more. If both publish, one of them fails safely, but an item can come back to you with "the entry has changed" |
-| Fortnightly sweep | Later. It also rescans servers, which nothing here does | The queue has handled new entries for a month. Keep the server part |
+| Fortnightly sweep | After 0.2.0, once [its replacement](#replacing-the-fortnightly-sweep) is built | Both have run side by side for a month |
 | `held-reviews.yml`, `kb-requests.yml`, `policy-submissions.yml` | They can stay | They only keep issues up to date |
 
 With Claude off, analyses stop when the daily task does. People can settle everything without one.
@@ -221,6 +222,21 @@ With Claude off, analyses stop when the daily task does. People can settle every
 - **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"
   until someone runs `scripts/readings.py`.
 - **No emails** about new work.
+
+## Replacing the fortnightly sweep
+
+**Agreed on 30 December 2026, not started. After 0.2.0**, so that the project doesn't depend on one person's Claude account. In this order:
+
+1. **Rescan of servers.** A scheduled GitHub workflow with the scripts we have (`scan_endpoints.py`, `curate_endpoints.py`, `build_endpoints.py`). The job that downloads
+   other people's code can't write to the repository, and never runs that code.
+2. **New servers to decide on.** A new kind of item in the queue. Claude suggests, a person confirms, and it is written to `endpoints/decisions.yaml`.
+3. **Finding a policy** when nobody sent a link: web search through the API, with checks that it is the right company, service and country.
+4. **Adding a region** to an entry that exists.
+5. **Bronze for new entries**: write the record that [AI-REVIEW.md](AI-REVIEW.md) asks for from the two readings.
+6. **"DNS lookup" issues**: reply and close, as for new entries.
+
+It changes two things. A person approves every new entry, which the sweep publishes by itself today. And it costs more of the API limit: each new policy is read twice.
+Search has its own price, so it goes under the same monthly limit.
 
 ## Working on it
 

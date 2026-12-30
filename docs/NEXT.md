@@ -22,7 +22,7 @@ each with his yes:
    `/data/kb.json` saved before and after, then `python scripts/carry_reviews.py list.json` and run what it prints. Between 4 and 5 those medals show
    Bronze. Check them on the site then run `refresh-medals.yml` by hand.
 6. **One real review by pull request** from a second account.
-7. Release 0.2.0.
+7. **0.2.0b27** straight after the website, for the maintainer's own home (agreed 30 December). Then 0.2.0 in early January. Before each, upgrade from every published version again.
 
 ## State
 
@@ -39,7 +39,7 @@ each with his yes:
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
 | Disputed reviews | A daily scheduled task analyses each one for the maintainer and publishes the corrections he accepts ([how](DISPUTES.md)), since 2026-12-25 |
-| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, **not live**: [launch steps and what isn't built](MANAGE.md#launch). After 0.2.0 |
+| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, **not live**: [launch steps and what isn't built](MANAGE.md#launch). After the website, with publishing off. After 0.2.0 it [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep) |
 | DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them). CodeQL scans everything except `tests/` and `site/test/` |
 
