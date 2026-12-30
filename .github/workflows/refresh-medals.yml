@@ -7,7 +7,7 @@ name: Refresh medals
 # live medal updates (off by default) also get changes within a day.
 on:
   schedule:
-    - cron: "41 5 * * 1" # Mondays; the job only proceeds in even ISO weeks
+    - cron: "41 5 * * 1" # Mondays; the job only proceeds every other week
   workflow_dispatch:
 
 permissions: {}
@@ -22,10 +22,12 @@ jobs:
       - name: Every other week
         id: fortnight
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( 10#$(date -u +%V) % 2 )) -eq 0 ]; then
+          # Whole weeks since Monday 21 December 2026. Week numbers don't alternate at new year: 53 is followed by 1.
+          weeks=$(( ($(date -u +%s) - 1797811200) / 604800 ))
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $(( weeks % 2 )) -eq 0 ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Odd week: skipping"
+            echo "Not this week: skipping"
           fi
       - if: steps.fortnight.outputs.run == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-30 | **The medal refresh counts 14 days, not even week numbers.** Counted from Monday 21 December 2026, so the next is 4 January | 2026 has a week 53, so two odd weeks followed each other and the refresh would have waited three weeks, until 11 January |
 | 2026-12-30 | **Our own privacy policy is reviewed like any other.** Every entry has a visible "Review this" link beside "Policy", the privacy notice links to its own review form, and our entry says "This is us". Our entry's countries are now "Not stated", because the notice doesn't give them | Maintainer: people have to be able to review our policy. The pill already led to the form, but didn't look like a link |
 | 2026-12-29 | **An address of an integration that isn't installed says why**: removed, and when, if Home Assistant has a record of it, and whether the lookups have stopped. Read from the entity registry when the panel is opened, not stored, and not put in the public report form | Maintainer: a finding from something that doesn't exist looks like a mistake in the detection. The lookups were real, but older than the removal |
 | 2026-12-29 | **The end-of-learning card lists its findings instead of counting them.** Drawn from the current results, so nothing more is stored, and homes that already finished see it too. The notification still gives totals only | Maintainer: counts such as "1 from integrations that aren't set up here" meant nothing without the names. The card is for administrators; notifications are not |

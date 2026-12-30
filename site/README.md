@@ -110,7 +110,7 @@ than the author closed it, a new issue from the same account for the same entry 
 
 ## Medals in the integration
 
-`.github/workflows/refresh-medals.yml` runs every other Monday (even ISO weeks) and on demand: it reads `/api/medals`
+`.github/workflows/refresh-medals.yml` runs every other Monday (counted from 21 December 2026) and on demand: it reads `/api/medals`
 and, only if an entry's medal level changed, rewrites `kb/medals.json`, rebuilds the bundle and commits. Points and
 reviewer counts are not copied, so a 20th review of a Gold entry creates no update.
 If the site sends anything but entry names and the five medal levels, the run stops before it commits.

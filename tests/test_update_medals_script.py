@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import UTC, date, datetime, time, timedelta
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 
 import pytest
+import yaml
 
 SPEC = importlib.util.spec_from_file_location(
     "update_medals", Path(__file__).parents[1] / "scripts" / "update_medals.py"
@@ -53,3 +56,34 @@ def test_bundle_is_what_the_full_build_writes() -> None:
     assert update_medals.bundle(text, snapshot) == whole
     workflow = (root / ".github" / "workflows" / "refresh-medals.yml").read_text()
     assert "pip install" not in workflow
+
+
+def test_the_refresh_runs_every_other_monday(tmp_path: Path) -> None:
+    """Also over new year, when week 53 is followed by week 1."""
+    root = Path(__file__).parents[1]
+    workflow = yaml.safe_load(
+        (root / ".github" / "workflows" / "refresh-medals.yml").read_text()
+    )
+    script = workflow["jobs"]["refresh"]["steps"][0]["run"]
+    script = script.replace("${{ github.event_name }}", "schedule")
+    assert "$(date -u +%s)" in script
+
+    def runs(monday: date) -> bool:
+        # GitHub often starts it hours late.
+        now = datetime.combine(monday, time(17), UTC)
+        output = tmp_path / monday.isoformat()
+        output.touch()
+        subprocess.run(
+            [
+                "bash",
+                "-ec",
+                script.replace("$(date -u +%s)", str(int(now.timestamp()))),
+            ],
+            check=True,
+            capture_output=True,
+            env={"GITHUB_OUTPUT": str(output)},
+        )
+        return "run=true" in output.read_text()
+
+    first = date(2026, 12, 21)
+    assert [runs(first + timedelta(weeks=n)) for n in range(60)] == [True, False] * 30
