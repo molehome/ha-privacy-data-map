@@ -13,6 +13,18 @@ One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), record
 - **Status:** `draft` (written, not yet checked by a person) or `incomplete` (the policy could not be read in full; see `gaps`). `reviewed` with `reviewed_by` still exists in the schema, but trust now comes from review medals (below).
 - Entries checked more than 12 months ago show "Check overdue".
 
+## The fixed questions
+
+Every policy is asked the same 21 questions, listed in [`_questions.yaml`](_questions.yaml). How to answer them:
+[docs/READING-POLICIES.md](../docs/READING-POLICIES.md).
+
+- Six use the fields that were there before: `controllers`, `stated_data`, `recipients`, `regions`, `transfers` and `retention`.
+- The other 15 are in the block `answers`. All of them, or none. Each regional block needs its own.
+- An entry without `answers` still works. The website and the panel show "Not yet asked" for what is missing.
+- Adding `answers` changes what the entry says, so it is a new version. Medals were carried across once, for the first rewrite.
+- `kb/evidence/<domain>.yaml` says where in the policy each answer is: the section, and the first and last few words. The website's source
+  links open there. It isn't part of the entry, so changing it never resets a medal.
+
 ## Regions
 
 Many vendors publish a different policy, with a different company responsible, for each part of the world.
@@ -48,8 +60,8 @@ To refresh it by hand: `python scripts/update_medals.py && python scripts/build_
 
 | Field | Use |
 | --- | --- |
-| `training` | Whether inputs are used to train models (AI services). |
-| `user_controls` | Settings the user can change, such as auto-delete. |
+| `training` | Only in entries without `answers`. Otherwise use `answers.ai_training`. |
+| `user_controls` | Product settings the user can change, such as auto-delete. |
 | `connection_override` | When the manifest's `iot_class` is wrong for some setups. `cloud_when_entry_data` lists config entry keys and values that mean data goes to the vendor's cloud (example: Overkiz with `api_type: cloud`). `cloud_when_entry_has` is a dotted path that has to hold a value (example: the Companion app's `app_data.push_url`). `entities_stay: true` says the vendor's cloud never gets what the integration's entities hold. |
 | `notes` | Context a reader needs, such as "custom integration" or "uses an unofficial API". |
 | `gaps` | What could not be checked, and why. |
@@ -57,7 +69,8 @@ To refresh it by hand: `python scripts/update_medals.py && python scripts/build_
 ## Adding or changing an entry
 
 1. Copy [`_template.yaml`](_template.yaml) to `kb/<domain>.yaml` (the file name must match `domain`).
-2. Fill in only what the vendor publishes, with a source for each statement.
+2. Read [docs/READING-POLICIES.md](../docs/READING-POLICIES.md). Fill in only what the vendor publishes, with a source for each statement, and write
+   where each answer is in `evidence/<domain>.yaml`. Check it with `python scripts/evidence.py check <domain>`.
 3. Run `python scripts/build_kb.py` to validate against [`schema.json`](schema.json) and rebuild `kb.json`.
 4. Add a paragraph to [`_about.yaml`](_about.yaml) saying what the integration does, in plain language, with a link to its own
    documentation. The website shows it under the name. It isn't part of the entry, so rewording it never resets a medal.

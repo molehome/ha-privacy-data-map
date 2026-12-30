@@ -60,7 +60,8 @@ def test_every_entry() -> None:
                 block = block.split("</fieldset>")[0]
                 quiet = s.get("silent", False)
                 silent += quiet
-                assert values(block) == ["yes", "no"] + ([] if quiet else ["missing"])
+                two = quiet or s.get("answer") == "not_applicable"
+                assert values(block) == ["yes", "no"] + ([] if two else ["missing"])
     assert silent > 100
 
 
@@ -155,10 +156,11 @@ def test_our_own_entry_matches_the_notice() -> None:
 def test_only_our_own_entry_lists_disputes_turned_down() -> None:
     """Every statement in it has a label there, and every form asks about authorship."""
     labels = {*build.FIELD_LABELS, *build.LIST_LABELS}
+    labels |= {q["field"] for q in build.QUESTIONS}
     for entry in build.load():
         own = entry["domain"] == build.OWN_DOMAIN
         assert ("data-own-decisions" in build.entry_page(entry)) == own
         assert 'name="not_author" required' in build.review_page(entry)
         if own:
-            ids = {s["id"].split(".")[0] for s in entry["_views"][0]["statements"]}
-            assert ids <= labels
+            for s in entry["_views"][0]["statements"]:
+                assert {s["id"], s["id"].split(".")[0]} & labels, s["id"]

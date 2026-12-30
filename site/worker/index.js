@@ -14,7 +14,7 @@ const MAX_PER_ADDRESS_PER_DAY = 3; // unclicked confirmation links to one addres
 const MAX_EMAILS_PER_DAY = 150; // site-wide, below Cloudflare's 200/day allowance
 const MIN_REVIEW_MS = 60 * 1000;
 const GOLD_MIN_NETWORKS = 3;
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 128 * 1024; // about 30 statements, each with MAX_QUOTE of pasted text
 const MAX_COMMENT = 5000; // Also in site/build.py.
 const MAX_QUOTE = 2000; // Also in site/build.py.
 const MAX_PER_IP_PER_HOUR = 10;
@@ -304,7 +304,7 @@ async function submitReview(request, env, ctx) {
       return json(429, { error: "Too many reviews from your network today. Please try again tomorrow." });
   }
   const dup = await env.DB.prepare(
-    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
+    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND carried_from IS NULL",
   ).bind(body.domain, entry.hash, reviewer).first();
   if (dup) return json(409, { error: "That email address has already reviewed this version of the entry. Thank you." });
 
@@ -390,7 +390,7 @@ async function confirmReview(request, env) {
   }
 
   const dup = await env.DB.prepare(
-    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
+    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND carried_from IS NULL",
   ).bind(row.domain, row.entry_hash, row.reviewer_hash).first();
   if (dup) {
     await env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(row.id).run();
@@ -399,6 +399,12 @@ async function confirmReview(request, env) {
   // Decide and record in one transaction, so links confirmed at the same moment can't both count.
   try {
     await env.DB.batch([
+      // This person's review of the old questions makes way for the one of the new questions, so that they never
+      // count twice. First, because the unique index allows one, and so that it doesn't hold its own successor.
+      env.DB.prepare(
+        `DELETE FROM reviews WHERE domain = ?2 AND entry_hash = ?3 AND reviewer_hash = ?4 AND carried_from IS NOT NULL
+           AND EXISTS (SELECT 1 FROM reviews p WHERE p.id = ?1 AND p.status = 'pending')`,
+      ).bind(row.id, row.domain, row.entry_hash, row.reviewer_hash),
       // One counted review per network per entry version: a second (a partner, an office) waits for a person.
       // So do bursts, and more disputes in a day than one person is likely to find.
       env.DB.prepare(
@@ -531,7 +537,7 @@ async function githubReview(request, env) {
   ).bind(reviewer, body.domain, entry.hash).first();
   if (blocked) return reject("A maintainer withdrew your earlier review of this version of the entry.");
   const other = await env.DB.prepare(
-    "SELECT ref FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND (ref IS NULL OR ref != ?)",
+    "SELECT ref FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND carried_from IS NULL AND (ref IS NULL OR ref != ?)",
   ).bind(body.domain, entry.hash, reviewer, ref).first();
   if (other) return reject("You've already reviewed this version of the entry.");
 
@@ -540,16 +546,22 @@ async function githubReview(request, env) {
     : { github: "no" };
   const now = Date.now();
   try {
-    await env.DB.prepare(
-      `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, held_reason, created_at, confirmed_at, ref)
-       SELECT ?1, ?2, ?3, 'github', ?4, ?5, ?6, CASE WHEN h.over THEN 'held' ELSE 'confirmed' END, CASE WHEN h.over THEN 'disputes' END, ?7, ?7, ?8
-       FROM (SELECT ?9 AND (SELECT COUNT(*) FROM reviews r WHERE r.reviewer_hash = ?4 AND r.status = 'confirmed' AND r.confirmed_at > ?10
-         AND ${isDispute("r")} AND r.ref IS NOT ?8) >= ?11 AS over) h
-       WHERE true ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
-         reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, status = excluded.status,
-         held_reason = excluded.held_reason, confirmed_at = excluded.confirmed_at`,
-    ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, MAX_COMMENT), now, ref,
-      body.all_match ? 0 : 1, now - DAY_MS, MAX_DISPUTES_PER_DAY).run();
+    await env.DB.batch([
+      // As for email: the same account's carried review makes way for this one.
+      env.DB.prepare(
+        "DELETE FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND carried_from IS NOT NULL AND ref IS NOT ?",
+      ).bind(body.domain, entry.hash, reviewer, ref),
+      env.DB.prepare(
+        `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, held_reason, created_at, confirmed_at, ref)
+         SELECT ?1, ?2, ?3, 'github', ?4, ?5, ?6, CASE WHEN h.over THEN 'held' ELSE 'confirmed' END, CASE WHEN h.over THEN 'disputes' END, ?7, ?7, ?8
+         FROM (SELECT ?9 AND (SELECT COUNT(*) FROM reviews r WHERE r.reviewer_hash = ?4 AND r.status = 'confirmed' AND r.confirmed_at > ?10
+           AND ${isDispute("r")} AND r.ref IS NOT ?8) >= ?11 AS over) h
+         WHERE true ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
+           reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, status = excluded.status,
+           held_reason = excluded.held_reason, confirmed_at = excluded.confirmed_at, carried_from = NULL`,
+      ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, MAX_COMMENT), now, ref,
+        body.all_match ? 0 : 1, now - DAY_MS, MAX_DISPUTES_PER_DAY),
+    ]);
   } catch (err) {
     if (!isUniqueError(err)) throw err;
     return reject("You've already reviewed this version of the entry.");
@@ -571,13 +583,13 @@ export function medalFor(points, disputed, broad = true) {
 async function medalsData(env) {
   const entries = await kb(env, env.SITE_ORIGIN);
   const { results } = await env.DB.prepare(
-    "SELECT id, domain, entry_hash, source, answers, net_hash FROM reviews WHERE status = 'confirmed'",
+    "SELECT id, domain, entry_hash, source, answers, net_hash, carried_from FROM reviews WHERE status = 'confirmed'",
   ).all();
   const held = (await env.DB.prepare("SELECT domain, COUNT(*) AS n FROM reviews WHERE status = 'held' GROUP BY domain").all()).results;
   const out = {};
   const nets = {};
   for (const [domain] of Object.entries(entries)) {
-    out[domain] = { points: 0, reviewers: 0, disputed: false, held: 0, github: false };
+    out[domain] = { points: 0, reviewers: 0, disputed: false, held: 0, github: false, carried: 0 };
     nets[domain] = new Set();
   }
   for (const h of held) if (out[h.domain]) out[h.domain].held = h.n;
@@ -592,6 +604,7 @@ async function medalsData(env) {
     }
     o.points += POINTS[r.source] || 0;
     o.reviewers += 1;
+    if (r.carried_from) o.carried += 1;
     if (r.source === "github") o.github = true;
     else nets[r.domain].add(r.net_hash || r.id); // hashes older than 90 days are cleared: count each as its own network
   }
@@ -618,6 +631,8 @@ async function medals(env) {
   // Public view: the held count and GitHub flag stay private.
   for (const [domain, o] of Object.entries(await medalsData(env))) {
     entries[domain] = { medal: o.medal, points: o.points, reviewers: o.reviewers, networks: o.networks, disputed: o.disputed };
+    // Every review behind this medal was of the entry before the fixed questions.
+    if (!o.disputed && o.reviewers && o.carried === o.reviewers) entries[domain].carried = true;
   }
   return { generated: new Date().toISOString(), entries };
 }

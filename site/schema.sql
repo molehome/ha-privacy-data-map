@@ -15,8 +15,11 @@ CREATE TABLE IF NOT EXISTS reviews (
   ref           TEXT,                       -- github:#<issue> for GitHub reviews
   net_hash      TEXT,                       -- HMAC of the network block (IPv4 /24, IPv6 /48), cleared after 90 days
   held_reason   TEXT,                       -- network | burst | quick | no_sources | disputes, when held
-  quotes        TEXT NOT NULL DEFAULT ''    -- JSON: disputed statement id -> what the reviewer pasted from the source
+  quotes        TEXT NOT NULL DEFAULT '',   -- JSON: disputed statement id -> what the reviewer pasted from the source
+  carried_from  TEXT                        -- the old version, if this review was carried across to the fixed questions
 );
+-- Added 30 December 2026. A database from before needs this once, by hand, before the Worker that reads it:
+--   ALTER TABLE reviews ADD COLUMN carried_from TEXT;
 CREATE INDEX IF NOT EXISTS reviews_token ON reviews (token_hash);
 CREATE INDEX IF NOT EXISTS reviews_entry ON reviews (domain, entry_hash, status);
 CREATE INDEX IF NOT EXISTS reviews_ip ON reviews (ip_hash, created_at);

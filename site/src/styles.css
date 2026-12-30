@@ -239,3 +239,95 @@ textarea { min-height: 13rem; max-height: 44rem; line-height: 1.5; resize: verti
 .region-tag { font-weight: 600; margin: 0; }
 .tick { display: flex; gap: 0.6rem; align-items: flex-start; cursor: pointer; margin: 1rem 0; max-width: var(--measure); }
 .tick input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--sky); flex: none; }
+
+/* Answers to the fixed questions, by group */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2.group, h3.group { font: 700 1.35rem/1.2 var(--display); margin: 2.4rem 0 0.8rem; }
+h3.group + .fine { margin: -0.4rem 0 0.9rem; }
+.view .stmt { grid-template-columns: 17rem minmax(0, 1fr); }
+.fact + .fact { margin-top: 0.9rem; }
+.ans { font: 700 1rem/1.5 var(--display); margin-right: 0.3rem; }
+.ans::after { content: "."; }
+.fact .src, .check .where .src { margin-right: 0.7rem; }
+.opens { display: inline-block; font-size: 0.9rem; color: var(--muted); }
+.ledger + h3:not(.group) { margin-top: 2rem; }
+.unasked dt, .unasked dd { color: var(--muted); }
+.unasked ul { margin: 0; padding: 0; list-style: none; }
+.view-head h2 { margin-bottom: 0.2rem; }
+.checked { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.medal-extra { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+.entry-medal .medal-extra { margin-top: -0.6rem; }
+
+/* Knowledge base: the most used, as a street of the logo's houses */
+.top { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.top-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.2rem; }
+.top-head h2 { margin: 0; }
+.top-says { margin: 0; font-size: 1.1rem; color: var(--ink-2); }
+.street { list-style: none; padding: 0; margin: 1.4rem 0 0.8rem; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 1.2rem; }
+.street a { display: block; padding: 0 0.35rem; text-align: center; color: var(--ink-2); text-decoration: none; }
+.street a:hover .house-name { text-decoration: underline; }
+.house { display: block; width: 3.4rem; margin-inline: auto; fill: var(--surface); stroke: var(--silver); stroke-width: 7; stroke-linejoin: round; overflow: visible; }
+.reviewed .house, .top-key .house { fill: var(--sky); stroke: var(--sky); }
+.reviewed .door, .top-key .door { fill: var(--amber); stroke: none; }
+.house-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 0.55rem; padding-top: 0.5rem; font-size: 0.86rem; line-height: 1.25; overflow-wrap: break-word; }
+.street li { position: relative; }
+/* The ground they stand on. */
+.street li::before { content: ""; position: absolute; left: 0; right: 0; top: 4.43rem; border-top: 2px solid var(--ink); }
+.top-key { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+.top-key[hidden] { display: none; }
+.top-key .house { width: 1rem; margin: 0; }
+.next-up { margin: 1.8rem 0 1rem; }
+.next-up h3 { margin-bottom: 0.4rem; }
+.next-up ol { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; }
+.next-up li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.55rem; border-top: 1px solid var(--rule); max-width: none; }
+.next-up li a { font-weight: 700; }
+.find { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.4rem; }
+.find .search { flex: 1 1 18rem; margin-top: 0; }
+.sort { border: 0; margin: 0; padding: 0; display: flex; gap: 0.5rem; }
+.sort[hidden] { display: none; }
+.sort legend { font-weight: 700; padding: 0; margin-bottom: 0.35rem; }
+.sort label { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.85rem; border: 1.5px solid var(--rule); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.sort label:has(input:checked) { border-color: var(--sky); background: var(--sky-wash); }
+.sort input { accent-color: var(--sky); margin: 0; width: 1.05rem; height: 1.05rem; }
+.kb-register .used { text-align: right; padding-right: 1.8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.register.kb-register td:nth-child(3) { color: inherit; min-width: 0; }
+.register.kb-register td.kept { color: var(--ink-2); min-width: 16rem; }
+
+/* Review form: progress stays in sight */
+.where { margin: 0.45rem 0 0.75rem; }
+
+.unchecked { border-top: 1px solid var(--rule); margin: 0; padding: 1.2rem 0; }
+.unchecked .what { display: block; font: 700 0.95rem var(--display); color: var(--ink-2); margin-bottom: 0.25rem; }
+.check { scroll-margin-top: 1rem; }
+.progress { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: 0.7rem 0; background: var(--paper); border-top: 2px solid var(--ink); font-weight: 700; }
+.progress[hidden] { display: none; }
+.btn.small { padding: 0.6rem 0.9rem; font-size: 0.92rem; }
+html:has(.progress) { scroll-padding-bottom: 5rem; }
+
+@media (max-width: 860px) {
+  .view .stmt { grid-template-columns: minmax(0, 1fr); }
+  .street { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .next-up ol { grid-template-columns: 1fr; }
+  .register.kb-register thead th:nth-child(4), .register.kb-register td:nth-child(4) { display: table-cell; }
+  .register.kb-register .cats { display: none; }
+}
+@media (max-width: 600px) {
+  .street { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .street a { padding-inline: 0.1rem; }
+  .house-name { font-size: 0.8rem; }
+  /* One card for each integration: a table this wide doesn't fit. */
+  .kb-register thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kb-register tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .kb-register tbody tr[hidden] { display: none; }
+  .register.kb-register tbody th, .register.kb-register tbody td { display: block; padding: 0; border: 0; min-width: 0; }
+  .register.kb-register tbody td.cats { display: none; }
+  .register.kb-register td.kept { grid-column: 1 / -1; }
+  .register.kb-register td.used { padding: 0; grid-column: 2; grid-row: 1; }
+  .register.kb-register td.state { grid-column: 1 / -1; margin-top: 0.4rem; }
+}
+
+/* How reviews work: the fixed questions */
+.questions { list-style: none; padding: 0; margin: 1.2rem 0; columns: 2 20rem; column-gap: 3rem; }
+.questions > li { break-inside: avoid; border-top: 2px solid var(--ink); padding: 0.7rem 0 1rem; }
+.questions h3 { margin-bottom: 0.3rem; }
+.questions ul { padding-left: 1.1rem; margin: 0; }
