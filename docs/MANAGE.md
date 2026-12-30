@@ -175,6 +175,7 @@ It has to change before step 5. In short, for `site/src/privacy.html`:
 - When a dispute about our own policy is turned down, the reviewer's fingerprint is kept for up to 90 days with that decision, so that they can't be the one to overrule it.
 - If Claude is on: a review's answers, comment and pasted text, our entry and the policy's page are sent to Anthropic's API to prepare an analysis. No fingerprint, address or GitHub name is sent. Say where Anthropic processes it and how long it keeps it, from its current terms.
 - Team members: name, role, passkey (public part), the authenticator app's secret (encrypted), sign-ins and wrong codes for 90 days, a cookie that recognises their browser for 180 days, companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
+- Team members who turn on the [morning email](#morning-email): their email address, encrypted, until they turn it off or leave. Say that it is only for the team, and that no reviewer's address is kept.
 
 ### Moving from the old page
 
@@ -230,15 +231,16 @@ With Claude off, analyses stop when the daily task does. People can settle every
 What was asked:
 
 - An email in the morning if something in the queue is waiting for that person. Nothing waiting, no email.
-- Everyone with access can turn their own on and off.
+- Everyone with access can turn their own on and off. Only people invited to the dashboard, never public reviewers.
+- **Agreed the same day:** the dashboard may keep an encrypted address for each person who turns it on, and the privacy notice says so.
 
-Proposed, still to agree:
+How, as proposed to the maintainer:
 
 - **What counts as waiting:** what that person may decide or has claimed, by the rules in `roles.js`. Not what someone else has claimed, their own submissions, or companies they work for.
 - **What it says:** how many of each kind, the oldest one's age, and a link to the dashboard. No reviewer's words, no names, and no link that signs anyone in.
 - **When:** once a day, about 07:30 UK time, summer and winter. Never twice for one day, and one failed email doesn't stop the others.
 - **Off until someone turns it on**, on "You". Only an owner sees who has it on, and nobody can turn it on for someone else.
-- **It needs an address, and today none is kept**, only fingerprints. So: keep one proven address per person who turns it on, encrypted, and delete it when they turn it off or leave. The [privacy notice](#privacy-notice) has to say so first.
+- **It needs an address, and today none is kept**, only fingerprints. So: keep one proven address per person who turns it on, encrypted, and delete it when they turn it off or leave. The [privacy notice](#privacy-notice) has to say so first. For public reviewers nothing changes: only a fingerprint is kept.
 - Turning it on, or changing the address, needs the second check, as other changes to an account do. The email says how to turn it off.
 
 ## Replacing the fortnightly sweep
