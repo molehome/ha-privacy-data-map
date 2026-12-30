@@ -34835,77 +34835,77 @@
     "access": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "advertising": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "ai_companies": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "ai_opt_out": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "ai_processing": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "ai_training": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "automated_decisions": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "complain": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "correction": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "deletion": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "object_or_limit": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "purposes": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "requests": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "sold": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     },
     "withdraw_consent": {
      "answer": "not_checked",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-     "statement": "The project's documentation couldn't be read on 30 December 2026."
+     "statement": "There is no single policy. It depends on the provider you choose."
     }
    },
    "categories": [
@@ -34915,39 +34915,39 @@
    "controllers": [
     {
      "country": "Not stated",
-     "name": "Your local council",
-     "role": "runs the site your source reads",
+     "name": "The council or waste company you choose",
+     "role": "runs the website the dates come from",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule"
     }
    ],
    "domain": "waste_collection_schedule",
    "gaps": [
-    "The project's documentation and the Elmbridge source code couldn't be read on 30 December 2026. The facts shown are from the check on 20 December 2026. Your council's own privacy policy isn't covered."
+    "Each provider has its own privacy policy, and none is covered here. The only source is the project's documentation, so this entry can't answer the questions."
    ],
-   "last_checked": "2026-12-20",
+   "last_checked": "2026-12-30",
    "name": "Waste Collection Schedule (custom integration)",
    "notes": [
-    "A UPRN identifies your exact address. The council is the recipient; check its privacy notice."
+    "What is sent differs by provider. It can be enough to identify your home, such as an address. Look for the privacy notice of the one you use."
    ],
    "policies": [
     {
-     "title": "Waste Collection Schedule project",
+     "title": "Waste Collection Schedule project (documentation, not a privacy policy)",
      "url": "https://github.com/mampfes/hacs_waste_collection_schedule",
      "version": "Not dated"
     }
    ],
    "recipients": {
     "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-    "statement": "Your council."
+    "statement": "The provider you choose, from a long list in about 30 countries."
    },
    "regions": {
-    "source": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py",
-    "statement": "Depends on the council and its web platform."
+    "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
+    "statement": "There is no single policy. It depends on the provider you choose."
    },
    "retention": [
     {
      "data": "Personal data",
-     "period": "Not known. The project's documentation couldn't be read on 30 December 2026.",
+     "period": "There is no single policy. It depends on the provider you choose.",
      "source": "https://github.com/mampfes/hacs_waste_collection_schedule"
     }
    ],
@@ -34956,15 +34956,15 @@
     "global"
    ],
    "stated_data": {
-    "source": "https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py",
-    "statement": "Sent by the integration: each source queries the council's own site. Example: the Elmbridge source sends your property's UPRN to elmbridge-self.achieveservice.com."
+    "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
+    "statement": "Sent by the integration: requests for your collection dates, to the website of the provider you choose, with the details you entered to find them."
    },
    "status": "incomplete",
    "transfers": {
     "source": "https://github.com/mampfes/hacs_waste_collection_schedule",
-    "statement": "Not known. The project's documentation couldn't be read on 30 December 2026."
+    "statement": "There is no single policy. It depends on the provider you choose."
    },
-   "vendor": "Your local council (varies by source)"
+   "vendor": "The waste provider you choose"
   },
   "waze_travel_time": {
    "answers": {

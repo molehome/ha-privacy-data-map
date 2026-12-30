@@ -1,13 +1,13 @@
 # AI-drafted entry. Not reviewed. Each statement links to its source.
 domain: waste_collection_schedule
 name: Waste Collection Schedule (custom integration)
-vendor: Your local council (varies by source)
+vendor: The waste provider you choose
 status: incomplete
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Waste Collection Schedule project
+- title: Waste Collection Schedule project (documentation, not a privacy policy)
   url: https://github.com/mampfes/hacs_waste_collection_schedule
   version: Not dated
 scope:
@@ -15,90 +15,88 @@ scope:
 categories:
 - location
 controllers:
-- name: Your local council
+- name: The council or waste company you choose
   country: Not stated
-  role: runs the site your source reads
+  role: runs the website the dates come from
   source: https://github.com/mampfes/hacs_waste_collection_schedule
 stated_data:
-  statement: 'Sent by the integration: each source queries the council''s own site. Example: the Elmbridge source sends your
-    property''s UPRN to elmbridge-self.achieveservice.com.'
-  source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
+  statement: 'Sent by the integration: requests for your collection dates, to the website of the provider you choose, with the details you entered to find them.'
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
 recipients:
-  statement: Your council.
+  statement: The provider you choose, from a long list in about 30 countries.
   source: https://github.com/mampfes/hacs_waste_collection_schedule
 regions:
-  statement: Depends on the council and its web platform.
-  source: https://github.com/mampfes/hacs_waste_collection_schedule/blob/master/custom_components/waste_collection_schedule/waste_collection_schedule/source/elmbridge_gov_uk.py
+  statement: There is no single policy. It depends on the provider you choose.
+  source: https://github.com/mampfes/hacs_waste_collection_schedule
 transfers:
-  statement: Not known. The project's documentation couldn't be read on 30 December 2026.
+  statement: There is no single policy. It depends on the provider you choose.
   source: https://github.com/mampfes/hacs_waste_collection_schedule
 retention:
 - data: Personal data
-  period: Not known. The project's documentation couldn't be read on 30 December 2026.
+  period: There is no single policy. It depends on the provider you choose.
   source: https://github.com/mampfes/hacs_waste_collection_schedule
 answers:
   purposes:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   sold:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   advertising:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   ai_training:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   ai_processing:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   ai_companies:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   ai_opt_out:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   automated_decisions:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   access:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   correction:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   deletion:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   object_or_limit:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   withdraw_consent:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   complain:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
   requests:
     answer: not_checked
-    statement: The project's documentation couldn't be read on 30 December 2026.
+    statement: There is no single policy. It depends on the provider you choose.
     source: https://github.com/mampfes/hacs_waste_collection_schedule
 notes:
-- A UPRN identifies your exact address. The council is the recipient; check its privacy notice.
+- What is sent differs by provider. It can be enough to identify your home, such as an address. Look for the privacy notice of the one you use.
 gaps:
-- The project's documentation and the Elmbridge source code couldn't be read on 30 December 2026. The facts shown are from
-  the check on 20 December 2026. Your council's own privacy policy isn't covered.
+- Each provider has its own privacy policy, and none is covered here. The only source is the project's documentation, so this entry can't answer the questions.
