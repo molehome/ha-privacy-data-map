@@ -11,8 +11,11 @@ points: Worker version `85579ee2`, and D1 time travel to just before 20:16 UTC t
 Still to do, in this order, with the detail in [HANDOVER.md](HANDOVER.md#what-to-do-next):
 
 1. **The management dashboard**, with publishing and Claude off: [launch steps](MANAGE.md#launch).
-2. **One real review by pull request** from a second account.
-3. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again (`scripts/upgrade_versions.py`), and decide whether to put out a beta 28 first.
+2. **[Every entry with no medal](HANDOVER.md#go-back-through-every-entry-with-no-medal)**, checked again: did we do the right thing?
+3. **One real review by pull request** from a second account.
+4. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again (`scripts/upgrade_versions.py`), and decide whether to put out a beta 28 first.
+
+Also asked for: [sending a missing region's policy on this site](HANDOVER.md#also-asked-for-a-missing-regions-policy-without-github), not only on GitHub.
 
 Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 

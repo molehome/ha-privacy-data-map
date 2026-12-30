@@ -32,26 +32,33 @@ Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launc
 5. Afterwards, compare its queue with the old page, and look at it on a phone and on a computer. Before anyone is invited, check the live site again for security.
 6. It is a new project part: update the project register in the maintainer's private repository, by that repository's own rules.
 
-### Also waiting: entries that can't be reviewed
+### Go back through every entry with no medal
 
-The maintainer found these on 30 December. Not started, except where it says so.
+Asked for by the maintainer on 30 December: "make sure we did the right thing". He found that some can't be reviewed, some cite documentation or code instead of a policy, and some say "Couldn't check" when
+the policy is fine and our reader wasn't. 30 policies have no medal. Not started, except where it says so. **Agree the approach for each group with him first.**
 
-- **`waste_collection_schedule`**: hundreds of providers in about 30 countries, so there is no policy to review. Rewritten on 30 December to say that, and an example that named one council is gone.
-  Suggested, waiting for his yes: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `afvalbeheer`. Older versions link to its page, so the page has to go on answering.
-- **`openai_conversation`**: its only policy is a developer guide. OpenAI's privacy policies say that they don't cover what is sent through the API, and that customer agreements do.
-  So read the services agreement and the data processing addendum, with the guide beside them, and the privacy policy for the account. Then two readings, as [AI-REVIEW.md](AI-REVIEW.md) says.
-- **`anthropic` and `google_generative_ai_conversation`** have the same problem as OpenAI: API terms or a help article, with the privacy policy not read.
-- **Policies that our reader couldn't open, but a browser can.** They say "Couldn't check", as if the company were at fault. On 30 December an ordinary cloud browser showed the full text for
-  `tesla_fleet` and `tesla_custom` (tesla.com), `ecovacs` (Ireland's; the US, Canadian and Australian links weren't tried) and `nina` (bbk.bund.de). `bureau_of_meteorology` opens too, with its text in sections that have to be clicked open.
-  Not tried yet: `buienradar`, the four `dwd` entries, `rtetempo`, `smart_meter_texas`, `tomorrowio`, `wundergroundpws`.
-  For each: read all of it in the browser, save the text, two separate readings, `readings.py record`. Decline cookies. If a site refuses the browser as well, stop there and say so.
-  The scheduled sweep may already use a browser for this, but only for entries it works on.
-- **Say it better on the page.** "Couldn't check" should make clear that we couldn't open the page, not that the policy is silent. And an entry in that state shouldn't ask people for a review of answers it doesn't have.
-- **Look at the others whose only source is documentation or code**: `analytics`, `dnsip`, `feedparser`, `ios`, `mobile_app`, `national_grid`, `radio_browser`, `smtp`.
-  For each: is there a real policy, or is it a provider the user chooses? They shouldn't ask people for a review that can't be done.
-- **No example in an entry may come from the maintainer's own setup**, even as an example. Use none, or an invented one.
-- **The "top 20" on the website uses figures from 21 December** (`site/data/integrations.json`), and nothing refreshes them. `sonoff` has more installs than most of the 20 but no entry, because its manifest says
-  it is local. Its own documentation says it uses eWeLink's cloud too. It needs a look, and so does the rule that trusts the manifest.
+| Group | Entries | What to do |
+| --- | --- | --- |
+| **The user chooses the provider**, so there is no one policy | `waste_collection_schedule`, `feedparser`, `smtp` | Suggested: take the entry out and list it in `docs/kb-no-vendor.yaml`, like `afvalwijzer` and `imap`. Older versions link to these pages, so each address has to go on answering |
+| **Terms or documentation where a policy should be** | `openai_conversation`, `google_generative_ai_conversation`, `national_grid`, `analytics` | Find the documents that really apply, and read those. For OpenAI: its privacy policies say they don't cover what is sent through the API, and that customer agreements do. So the services agreement and the data processing addendum, and the privacy policy for the account |
+| **The page needs a real browser** | `tesla_fleet`, `tesla_custom`, `bureau_of_meteorology`; try `wundergroundpws`, `buienradar`, `tomorrowio`, `smart_meter_texas` | On 30 December Tesla's (Ireland) and the bureau's opened in full in an ordinary browser. The bureau's text is in sections that have to be clicked open. Read all of it, save the text, two separate readings, `readings.py record` |
+| **The site doesn't allow automated readers** | `dwd`, `dwd_pollenflug`, `dwd_weather`, `dwd_weather_warnings`, `ecovacs` (all four policies), `nina`, `rtetempo` | **Never with a browser that a program drives**: that is another way into a page that refuses ([AI-REVIEW.md](AI-REVIEW.md#before-reading)). A person has to open and read it. Ask the maintainer how: he, or a reviewer, or leave it and say so |
+| **No policy exists that we could find** | `aemet`, `radio_browser`, `dwains_dashboard`, `ios`, `mobile_app` | Search once more. If there is still none, the page should say "publishes no privacy policy", which is a finding, and not ask for a review of answers it doesn't have |
+| **Never gets Bronze** | `privacy_data_map` | Right as it is. Only people can check our own |
+
+Also check `anthropic` (Silver, but based on a help article; its privacy policy and commercial terms weren't read) and `dnsip` (Silver, documentation only).
+
+For all of them:
+
+- **GitHub or a manual is never shown as if it were a policy.** If that is all there is, say so at the top.
+- **"Couldn't check" has to say whose problem it is:** we couldn't open it, or the site refuses automated readers. Never leave it looking as if the company were silent.
+- **No example may come from the maintainer's own setup.** One entry named a real council as its example. Taken out on 30 December, and the entry rewritten to say that there is no single policy. It is still in git history and in released versions.
+- A person's review of an entry like these can't mean much. Decide with him whether the review button stays.
+
+On 30 December a session opened two of the refusing sites (Ecovacs and BBK) in a cloud browser by mistake, before reading the notes in the entries. Nothing from them was saved or used. **Read an entry's `gaps` before opening its policy.**
+
+**The "top 20" on the website** uses figures from 21 December (`site/data/integrations.json`), and nothing refreshes them. `sonoff` has more installs than most of the 20 but no entry, because its manifest says
+it is local. Its own documentation says it uses eWeLink's cloud too. It needs a look, and so does the rule that trusts the manifest.
 
 ### Also asked for: a missing region's policy, without GitHub
 
