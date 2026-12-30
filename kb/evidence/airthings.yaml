@@ -1,0 +1,71 @@
+domain: airthings
+policies:
+  main:
+    controllers.0:
+      section: Contact information
+      from: 'Address: Wergelandsveien 7, 0167 Oslo'
+      to: 'Organisation number: 993 092 045'
+    stated_data:
+      section: 1. The purposes of our data collection
+      from: We also may receive or collect data
+      to: information with your account information
+    recipients:
+      section: 2. Disclosure of personal data to others
+      from: if you purchase a Device from a reseller
+      to: sensor data collected by the Devices
+    transfers:
+      section: 2. Disclosure of personal data to others
+      from: Transfer to third countries will be protected
+      to: approved by the European Commission
+    retention.0:
+      section: 3. Storage, Retention period
+      from: Personal data related to your user account
+      to: stored for up to five years
+    retention.1:
+      section: 3. Storage, Retention period
+      from: personal data collection based on your consent
+      to: under applicable law
+    retention.2:
+      section: 3. Storage, Retention period
+      from: Personal data related to shipment of packages
+      to: stored for up to five years
+    retention.3:
+      section: 3. Storage, Retention period
+      from: We only store your personal data
+      to: data was collected for
+    answers.purposes:
+      section: 1. The purposes of our data collection
+      from: we collect sensor data via the Device
+      to: such as Radon Map
+    answers.advertising:
+      section: 1. The purposes of our data collection
+      from: We will use the data to show
+      to: based on audiences
+    answers.access:
+      section: 4. Your rights when we process your personal data
+      from: about the processing of your data free
+      to: a copy of your personal data
+    answers.correction:
+      section: 4. Your rights when we process your personal data
+      from: Should your personal data be incomplete
+      to: right to complete the data
+    answers.deletion:
+      section: 4. Your rights when we process your personal data
+      from: Reasons for the existence of a cancellation
+      to: personal data were processed unlawfully
+    answers.object_or_limit:
+      section: 4. Your rights when we process your personal data
+      from: of your data, inclusive of objecting
+      to: subsequently authorized by you
+    answers.withdraw_consent:
+      section: 4. Your rights when we process your personal data
+      from: You can always withdraw your consent
+      to: consent is to contact us through
+    answers.complain:
+      section: 7. Complaint and legal processes
+      from: you can file a complaint
+      to: Norwegian Data Protection Authority (Datatilsynet)
+    answers.requests:
+      section: 4. Your rights when we process your personal data
+      from: To assert your rights, we ask that
+      to: no later than 30 days

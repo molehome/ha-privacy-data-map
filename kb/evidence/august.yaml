@@ -1,0 +1,71 @@
+domain: august
+policies:
+  main:
+    controllers.0:
+      section: 'Products & Services: 6. Contact Us'
+      from: is responsible for the processing of your
+      to: Oak Creek, WI 53154
+    stated_data:
+      section: 'Products & Services: 1. What Personal Information do we collect?'
+      from: usage data about how and when you
+      to: those who lock/unlock your Products
+    recipients:
+      section: 'Products & Services: 3. Who and where will your Personal Information be transferred to?'
+      from: To service providers to perform services
+      to: As required by law
+    regions:
+      section: 'Websites: International Transfer'
+      from: August is based in the United States
+      to: website and other collected information
+    transfers:
+      section: 'Websites: International Transfer'
+      from: we use a variety of legal mechanisms
+      to: approved by the European Commission
+    retention.0:
+      section: 'Products & Services: Information Retention'
+      from: Lock activity is stored alongside your account
+      to: ninety (90) days following account deletion
+    retention.1:
+      section: 'Products & Services: Information Retention'
+      from: Doorbell camera photos and videos are available
+      to: valid law enforcement obligation
+    retention.2:
+      section: 'Products & Services: Information Retention'
+      from: We may store collected information for as
+      to: internal record retention schedule
+    answers.purposes:
+      section: 'Products & Services: 2. How and why will we use your Personal Information?'
+      from: To provide you with the Services, including
+      to: mandatory disclosures and/or law enforcement
+    answers.sold:
+      section: 'Products & Services: 4. Exercising Your Choices or Rights'
+      from: Our vendors use cookies on our websites
+      to: constitute a “sale” under applicable law
+    answers.advertising:
+      section: 'Products & Services: 2. How and why will we use your Personal Information?'
+      from: To send you communications and contents about
+      to: your consent to do so
+    answers.access:
+      section: 'Products & Services: 4. Exercising Your Choices or Rights'
+      from: You have the right to request access
+      to: the purpose of the processing
+    answers.correction:
+      section: 'Products & Services: 4. Exercising Your Choices or Rights'
+      from: you may change your phone number or
+      to: within the mobile application
+    answers.deletion:
+      section: 'Products & Services: 4. Exercising Your Choices or Rights'
+      from: You may request that your personal information
+      to: be deleted in certain circumstances
+    answers.object_or_limit:
+      section: 'Websites: 4. Exercising Your Choices or Rights'
+      from: Ask us to stop processing your personal
+      to: restrict how we process it
+    answers.withdraw_consent:
+      section: 'Websites: 4. Exercising Your Choices or Rights'
+      from: Withdraw your consent to us processing your
+      to: requested at any time
+    answers.requests:
+      section: 'Products & Services: 6. Contact Us'
+      from: requests to exercise your rights as stated
+      to: (800) 308-9244

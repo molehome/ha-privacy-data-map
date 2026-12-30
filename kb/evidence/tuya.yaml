@@ -1,0 +1,75 @@
+domain: tuya
+policies:
+  main:
+    controllers.0:
+      section: Scope
+      from: Tuya Global Inc., its affiliates and subsidiaries
+      to: engaged us and Tuya has
+    controllers.1:
+      section: Scope
+      from: Tuya GmbH, in its role as
+      to: Düsseldorf, Germany
+    stated_data:
+      section: What Personal Data Do We Collect
+      from: When you register an account with us
+      to: logs may be uploaded to backend
+    recipients:
+      section: Who do We Share Personal Data with?
+      from: To our third-party service providers
+      to: fraudulent, deceptive or malicious activities
+    regions:
+      section: Tuya Global Data Center
+      from: As of June 2025, Tuya has seven
+      to: India (AWS Mumbai)
+    transfers:
+      section: Data Transfer
+      from: Where Personal Data of users in
+      to: Commission's standard contractual clauses
+    retention.0:
+      section: Data Retention
+      from: We process your Personal Data for
+      to: further such use of your Personal Data
+    answers.purposes:
+      section: Purpose and Legal Basis for Processing Personal Data
+      from: To Provide Our Services to You
+      to: we believe may be of interest
+    answers.sold:
+      section: We Never Sell Customer Data or Service Data
+      from: We will never sell customer data
+      to: to third parties
+    answers.advertising:
+      section: Data Subject Rights
+      from: You may opt-out from receiving marketing-related
+      to: continue to receive generic ads
+    answers.automated_decisions:
+      section: Purpose and Legal Basis for Processing Personal Data
+      from: we do not use automated decision-making
+      to: process your Personal Data
+    answers.access:
+      section: Data Subject Rights
+      from: Request access to the Personal Data
+      to: a contract with you
+    answers.correction:
+      section: Data Subject Rights
+      from: Request that we correct inaccurate
+      to: Personal Data about you
+    answers.deletion:
+      section: Data Subject Rights
+      from: Request deletion of Personal Data
+      to: about you
+    answers.object_or_limit:
+      section: Data Subject Rights
+      from: Request restrictions, temporarily or permanently
+      to: consent or our legitimate interests
+    answers.withdraw_consent:
+      section: Data Subject Rights
+      from: You may at any time withdraw
+      to: contacting us via email
+    answers.complain:
+      section: If you are in India
+      from: you have the right to escalate
+      to: Data Protection Board of India
+    answers.requests:
+      section: Data Subject Rights
+      from: You may exercise any of the
+      to: within 30 calendar days

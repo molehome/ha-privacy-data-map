@@ -1,0 +1,79 @@
+domain: govee
+policies:
+  main:
+    controllers.0:
+      section: 1. Scope of Application
+      from: applies to the Govee website services provided
+      to: Govee Moments Trading Limited
+    stated_data:
+      section: 2.1 Core Features and Services Provided for You
+      from: your email, login password, nickname, and profile picture
+      to: third-party account profile
+    recipients:
+      section: 3. Information Sharing
+      from: We may share your personal information with the
+      to: limited to what is necessary
+    regions:
+      section: 4. Information Security and Storage
+      from: your personal data may be processed or transferred
+      to: where you reside
+    transfers:
+      section: 7.7 Cross-Border Transfers of Personal Data
+      from: For transfers of personal data from the EEA
+      to: encryption and access control
+    retention.0:
+      section: 4. Information Security and Storage
+      from: We will retain the information necessary to ensure
+      to: account's validity period
+    retention.1:
+      section: 4. Information Security and Storage
+      from: The retention period for personal data will be
+      to: such legal requirements
+    retention.2:
+      section: 5.2 Processing and Cooling-off Period Mechanism
+      from: Your personal information will be permanently deleted from
+      to: which the process begins
+    answers.purposes:
+      section: Appendix
+      from: Create a user account
+      to: Accept and process orders
+    answers.sold:
+      section: 7.3 Your California Privacy Rights
+      from: We undertake not to sell your personal information
+      to: for targeted advertising purposes
+    answers.advertising:
+      section: 3.5 Marketing Automation and Ad Attribution
+      from: we may provide your email addresses to advertising
+      to: optimizing advertising delivery
+    answers.ai_processing:
+      section: 2.1 (4) Feedback and product reviews
+      from: If you use the AI chatbot service provided
+      to: your name and email address
+    answers.access:
+      section: 5. Your Data Subject Rights
+      from: Under applicable laws, you have certain rights
+      to: for specific purposes
+    answers.correction:
+      section: 5. Your Data Subject Rights
+      from: Under applicable laws, you have certain rights
+      to: for specific purposes
+    answers.deletion:
+      section: 5. Your Data Subject Rights
+      from: If you want to cancel your account and
+      to: on the Govee website
+    answers.object_or_limit:
+      section: 5. Your Data Subject Rights
+      from: the right to object to the use of
+      to: for specific purposes
+    answers.withdraw_consent:
+      section: 7.6 Lawful Basis for Data Processing
+      from: You have the right to withdraw your consent
+      to: before the withdrawal
+    answers.complain:
+      section: 9. Contact Us
+      from: you have the right to lodge complaints and
+      to: relevant regulatory authorities
+    answers.requests:
+      section: 9. Contact Us
+      from: If you have any questions or comments regarding
+      to: 5:00 p.m. (EST)

@@ -3,7 +3,7 @@ domain: tado
 name: tado°
 vendor: tado
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,32 +12,106 @@ policies:
   version: No version date shown
 scope:
 - global
+categories:
+- occupancy
+- location
 controllers:
 - name: tado GmbH
   country: DE
   role: controller
   source: https://tado.com/all-en/privacy-policy
-categories:
-- occupancy
-- location
 stated_data:
-  statement: Room temperatures, settings, heating schedules, boiler bus data; location when the user shares it (for
-    geofencing).
+  statement: Contact, account, order, payment and installation details; room temperatures, settings, heating schedules and
+    boiler data; phone and device details, IP address; app and website use; support messages and recorded calls; surveys;
+    and your exact location if you share it.
   source: https://tado.com/all-en/privacy-policy
 recipients:
-  statement: Other companies' apps and products, installers, delivery companies, service providers. The security
-    section says tado uses ISO 27001-certified Amazon Web Services data centres.
+  statement: Apps and products of other companies; installers; delivery companies; suppliers for IT, analysis, payments,
+    messages and advice; market researchers; partners that bundled your product; authorities and police; and a buyer of
+    the business. It uses Amazon Web Services data centres.
   source: https://tado.com/all-en/privacy-policy
 regions:
-  statement: 'May be stored in countries outside the EU; no countries are named.'
+  statement: May be stored in countries outside the EU, which aren't named.
   source: https://tado.com/all-en/privacy-policy
 transfers:
-  statement: May be transferred to and stored in countries outside the EU.
+  statement: It says it takes all reasonable steps to have data used only as its policy and European data protection law
+    allow, and kept secure. It names no legal mechanism, and says protection may be weaker in some countries.
   source: https://tado.com/all-en/privacy-policy
 retention:
-- data: Account data
-  period: While the account exists, then 'a reasonable period'
+- data: Personal information
+  period: While you have an account, then for "a reasonable period" for its records and legal obligations
   source: https://tado.com/all-en/privacy-policy
-- data: Location data
-  period: Deleted automatically after 2 weeks
+- data: Location and other sensitive data
+  period: Deleted automatically after 2 weeks, even while your account is active
   source: https://tado.com/all-en/privacy-policy
+answers:
+  purposes:
+    statement: Provide its products and services, installation and support, send notifications and marketing, and ask for
+      feedback. Anonymised, combined data is used for testing, research, analysis, and improving and developing products.
+    source: https://tado.com/all-en/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used to send you marketing, following your preferences. Unsubscribe in emails or write to support@tado.com.
+      Its agencies show tado adverts elsewhere using anonymised data. It says it gives no data for advertising to anyone
+      it hasn't listed.
+    source: https://tado.com/all-en/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see the personal information it holds about you.
+    source: https://tado.com/all-en/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask for inaccurate information to be corrected.
+    source: https://tado.com/all-en/privacy-policy
+  deletion:
+    answer: some
+    statement: You can ask for deletion where the use of your data breaks data protection law. No wider right to deletion
+      is given.
+    source: https://tado.com/all-en/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: You can opt out of direct marketing and of sharing with a partner that bundled your product, and have data
+      blocked where its use breaks data protection law. No general right to object is given.
+    source: https://tado.com/all-en/privacy-policy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tado.com/all-en/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the data protection regulator in your country. tado asks you to contact it first.
+    source: https://tado.com/all-en/privacy-policy
+  requests:
+    statement: Email the data protection officer at privacy@tado.com or write to tado GmbH in Munich. It answers within
+      one month, or up to two months more if it has many requests.
+    source: https://tado.com/all-en/privacy-policy
+user_controls:
+- statement: Choose whether to share your phone's location, which is needed to turn heating off when you're out.
+  source: https://tado.com/all-en/privacy-policy
+notes:
+- If you bought a tado° product through a partner that bundled it, registering opts you in to sharing data with that partner.
+  You can opt out at any time, but the partner's features may stop working.

@@ -3,7 +3,7 @@ domain: schlage
 name: Schlage
 vendor: Schlage (Allegion)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,37 +12,111 @@ policies:
   version: Last updated 24 November 2025
 scope:
 - global
-controllers:
-- name: Allegion plc, subsidiaries and affiliates (the responsible entity depends on your location and the service)
-  country: IE
-  role: controller
-  source: https://www.schlage.com/en/home/privacy-policy.html
 categories:
 - security
 - occupancy
+controllers:
+- name: Allegion Plc., its subsidiaries and affiliates (which one is responsible depends on your location and the service)
+  country: Not stated
+  role: controller; for some services a processor
+  source: https://www.schlage.com/en/home/privacy-policy.html
 stated_data:
-  statement: Personal information from Allegion's websites and from its software applications on computers, mobile
-    devices and connected devices, unless a separate statement covers them.
+  statement: Contact, account and payment details, purchases; device type, IDs and IP address; how you use connected products;
+    location, including precise location; photos, audio, video and call recordings; age, income and other demographics; social
+    media data; and insights it infers about you.
   source: https://www.schlage.com/en/home/privacy-policy.html
 recipients:
-  statement: 'Allegion affiliates; service providers; wholesalers, distributors and promotional partners, who may use
-    data for their own marketing; and others for legal reasons or in a sale. Says it does not sell personal
-    information.'
+  statement: Affiliates; suppliers; wholesalers, distributors and promotional partners, who may use data for their own marketing
+    where the law or your consent allows; Google, if you use map features; authorities; and others in a sale of the business.
   source: https://www.schlage.com/en/home/privacy-policy.html
 regions:
-  statement: 'May be stored in the United States and other countries where Allegion does business.'
+  statement: May be stored in the United States and other countries, which aren't named. Suppliers are in the United States
+    and other places where Allegion does business.
   source: https://www.schlage.com/en/home/privacy-policy.html
 transfers:
-  statement: Information may be used, processed and stored outside the country where it was collected, such as in
-    the United States.
-  source: https://www.schlage.com/en/home/privacy-policy.html
-training:
-  statement: Not stated in the policy.
+  statement: 'For UK and EEA data: a country with adequate protection, or measures such as standard contractual clauses from
+    the European Commission or the UK Information Commissioner''s Office. It asks for consent where the law needs it or no
+    safeguard is possible.'
   source: https://www.schlage.com/en/home/privacy-policy.html
 retention:
 - data: Personal information
-  period: As long as needed for its purpose and for legal, regulatory, tax and accounting requirements
+  period: As long as needed for its purpose, including legal, regulatory, tax, accounting and reporting requirements. No fixed
+    periods are given
   source: https://www.schlage.com/en/home/privacy-policy.html
+answers:
+  purposes:
+    statement: Handle orders, support and accounts; run and improve its services; research; marketing; location features you
+      turn on; security and fraud prevention; recruitment; business sales; and follow the law.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  sold:
+    answer: some
+    statement: It says it doesn't and won't sell personal information, and doesn't sell it for money, but it does give some
+      to partners for advertising.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  advertising:
+    answer: 'yes'
+    statement: Used for its own marketing, and shared with partners for adverts and their own marketing where the law or your
+      consent allows. Opt out with the link in each email or by contacting it; US consumers can opt out of targeted advertising.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  automated_decisions:
+    answer: 'no'
+    statement: In its section for US consumers, it says it doesn't currently profile people for decisions with legal or similarly
+      significant effects. It doesn't say so for other countries.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  access:
+    answer: some
+    statement: Depends on the law where you live; US states, California included, and Mexico are covered in their own sections.
+      Includes a copy in a portable format.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  correction:
+    answer: some
+    statement: Depends on the law where you live; US states, California included, and Mexico are covered in their own sections.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  deletion:
+    answer: some
+    statement: Depends on the law where you live; US states, California included, and Mexico are covered in their own sections.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  object_or_limit:
+    answer: some
+    statement: Both, depending on the law where you live. US consumers are told they can opt out of targeted advertising and
+      sale. Anyone can opt out of marketing emails.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, through your account, on its websites or by email. Earlier use stays lawful, and the law may require
+      some use to continue.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  complain:
+    answer: some
+    statement: To a data protection authority, depending on the law where you live. In the US, if an appeal is refused, it
+      tells you how to contact the state authority.
+    source: https://www.schlage.com/en/home/privacy-policy.html
+  requests:
+    statement: Use the Submit DSR link on the page or email dataprivacy@allegion.com. US consumers can also call 1-877-671-7011.
+      It checks your identity, and you may be able to appeal a refusal.
+    source: https://www.schlage.com/en/home/privacy-policy.html
 user_controls:
-- statement: Allegion says it does not and will not sell personal information to third parties.
+- statement: Some apps have location features. You choose whether to turn them on when you install the app, and can change
+    it on your device.
   source: https://www.schlage.com/en/home/privacy-policy.html
+gaps:
+- The statement doesn't cover apps that have a privacy statement of their own. Whether the Schlage Home app has one wasn't
+  checked.
+- The list of Allegion companies that act as controllers and the Cookie Policy have not been read.
+- The statement doesn't say what a smart lock records, such as who unlocks it and when.

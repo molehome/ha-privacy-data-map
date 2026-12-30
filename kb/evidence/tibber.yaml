@@ -1,0 +1,71 @@
+domain: tibber
+policies:
+  main:
+    controllers.0:
+      section: Controller
+      from: TAS is the controller and responsible for
+      to: Hafstadvegen 38, 6800 Førde
+    controllers.1:
+      section: Privacy notice Tibber AS
+      from: each local Tibber company is responsible for
+      to: that relate to those relations
+    stated_data:
+      section: Provide Tibber-owned hardware
+      from: Through these devices we may process personal
+      to: Technical data
+    recipients:
+      section: Provide customer API
+      from: actively using your authentication details for your
+      to: the service you have requested from them
+    regions:
+      section: Where do we process your data?
+      from: our central IT system only uses cloud
+      to: personal data outside the EU/EEA
+    transfers:
+      section: Where do we process your data?
+      from: we rely on adequacy decisions from the
+      to: Art. 46(2)(c) GDPR
+    retention.0:
+      section: Provide Tibber-owned hardware
+      from: As long as you use the product
+      to: delivery according to contract
+    retention.1:
+      section: To conduct market surveys
+      from: The data will be stored for a
+      to: the end of the survey
+    retention.2:
+      section: Maintain, protect and develop our IT-systems
+      from: Personal data in log files related to
+      to: depending on the type of problem
+    retention.3:
+      section: Handle and meet legal claims
+      from: Relevant personal data is stored as long
+      to: closure of a legal process
+    retention.4:
+      section: To conduct market surveys
+      from: Anonymized and aggregated data, no longer possible
+      to: stored for the time being
+    answers.purposes:
+      section: Provide customer API
+      from: Through our API you get access to
+      to: the service you want
+    answers.advertising:
+      section: Provide possibility to register interest
+      from: If you want us to contact you
+      to: you can register your interest
+    answers.access:
+      section: Rights related to personal data
+      from: the right to have access to your
+      to: your personal data
+    answers.correction:
+      section: Rights related to personal data
+      from: the right to have your personal data
+      to: corrected
+    answers.withdraw_consent:
+      section: Provide possibility to register interest
+      from: As long as the purpose is applicable
+      to: until you withdraw your consent
+    answers.requests:
+      section: Controller
+      from: Questions regarding Tibber AS's processing of personal
+      to: can be reached by e-mail at

@@ -1,0 +1,79 @@
+domain: yale
+policies:
+  main:
+    controllers.0:
+      section: Yale Smart Products - Privacy Notice
+      from: Yale Smart products and services are offered
+      to: processing of your personal data
+    stated_data:
+      section: What personal data do we collect for Yale Home products/Services?
+      from: Usage data about how and when you
+      to: in the activity feed in the App
+    recipients:
+      section: Who and where will your personal data be transferred to?
+      from: To other organisations of the ASSA ABLOY
+      to: As required by law
+    regions:
+      section: Who and where is your personal data transferred to?
+      from: Some recipients are located in countries outside
+      to: European Economic Area
+    transfers:
+      section: Who and where is your personal data transferred to?
+      from: we use standard contractual clauses approved by
+      to: ‘Contact us’ section below
+    retention.0:
+      section: How long will we store your personal data?
+      from: For the Yale Home App, activity logs
+      to: stored for 30 days
+    retention.1:
+      section: How long will we store your personal data?
+      from: If a recording is viewed in the
+      to: retain it for 3 days
+    retention.2:
+      section: How long will we store your personal data?
+      from: Stored by Yale for 7 days
+      to: Stored by Yale for 1 day
+    retention.3:
+      section: How long will we store your personal data?
+      from: We store personal data for as long
+      to: internal record retention schedule
+    answers.purposes:
+      section: How and why we use your personal data?
+      from: To provide you with the service you
+      to: set up and manage your account
+    answers.sold:
+      section: Who and where is your personal data transferred to?
+      from: We do not sell or rent your
+      to: data to third parties
+    answers.advertising:
+      section: How and why we use your personal data?
+      from: We may send you communications about products
+      to: object to receiving all direct marketing
+    answers.access:
+      section: Your rights
+      from: Request a copy of your personal data
+      to: from our records
+    answers.correction:
+      section: Your rights
+      from: Ask that we correct or erase your
+      to: that your account expires
+    answers.deletion:
+      section: Your rights
+      from: Ask that we correct or erase your
+      to: that your account expires
+    answers.object_or_limit:
+      section: Your rights
+      from: Ask us to stop processing your personal
+      to: deem the data to be incorrect
+    answers.withdraw_consent:
+      section: Your rights
+      from: Withdraw your consent where you have consented
+      to: your data at any time
+    answers.complain:
+      section: Your rights
+      from: you are entitled to report this to
+      to: refer to the list of regulators
+    answers.requests:
+      section: Contact Us
+      from: please contact us at privacy@yale.co.uk
+      to: dpo@istormsolutions.co.uk

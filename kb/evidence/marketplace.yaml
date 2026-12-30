@@ -1,0 +1,18 @@
+domain: marketplace
+policies:
+  main:
+    controllers.0:
+      section: Download source
+      from: run by GitHub and the Open Home Foundation
+    stated_data:
+      section: Connecting GitHub
+      from: The connection does not request access to
+      to: available without signing in
+    recipients:
+      section: Download source
+      from: With a relay as the download source
+      to: content you install
+    answers.purposes:
+      section: Connecting GitHub
+      from: The Marketplace reads them directly from GitHub
+      to: GitHub connection provides a higher limit

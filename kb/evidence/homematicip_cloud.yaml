@@ -1,0 +1,73 @@
+domain: homematicip_cloud
+policies:
+  main:
+    controllers.0:
+      section: I. Name and address of the responsible party
+      from: eQ-3 AG, Maiburger Str. 29
+      to: 26789 Leer, Germany
+    stated_data:
+      section: III.2. Use of the App
+      from: ID of the anonymously managed usage account
+      to: the end device operating the app
+    recipients:
+      section: III.1. Download of the app
+      from: the necessary information is transmitted to the respective
+      to: individual device identification number
+    regions:
+      section: III.2. Use of the App
+      from: This data is stored in the Homematic IP
+      to: Homematic IP Cloud
+    retention.0:
+      section: II.3. Data deletion and period of storage
+      from: The user's personal data will be deleted or
+      to: performance of a contract
+    retention.1:
+      section: III.2. Use of the App
+      from: The ID is marked as deleted as soon
+      to: function in the app
+    retention.2:
+      section: III.2. Use of the App
+      from: The access point data stored in the cloud
+      to: resetting the access point
+    retention.3:
+      section: III.2. Use of the App
+      from: The IP addresses are kept and stored transiently
+      to: use of the app
+    retention.4:
+      section: III.2. Use of the App
+      from: purely technical log data stored in the pre-system
+      to: reasonable period of time
+    retention.5:
+      section: III.3. Use and collection of location data
+      from: The data will be deleted as soon as
+      to: rights to use the data
+    answers.purposes:
+      section: III.2. Use of the App
+      from: The collection of the above data is technically
+      to: ensure stability and security
+    answers.access:
+      section: II.4. Your rights
+      from: Right to information
+      to: Right to data portability
+    answers.correction:
+      section: II.4. Your rights
+      from: Right to correction or deletion
+    answers.deletion:
+      section: II.4. Your rights
+      from: Right to correction or deletion
+    answers.object_or_limit:
+      section: II.4. Your rights
+      from: Right to restriction of processing
+      to: Right to object to processing
+    answers.withdraw_consent:
+      section: II.4. Your rights
+      from: You have the right to revoke your declaration
+      to: until the revocation
+    answers.complain:
+      section: II.4. Your rights
+      from: You also have the right to complain to
+      to: data protection supervisory authority
+    answers.requests:
+      section: II.4. Your rights
+      from: Please direct all requests for information
+      to: address given in I. above

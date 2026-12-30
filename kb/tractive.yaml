@@ -3,42 +3,117 @@ domain: tractive
 name: Tractive
 vendor: Tractive
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Tractive Privacy Policy (PDF)
   url: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
-  version: Not dated
+  version: Effective 1 May 2023
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Tractive GmbH
   country: AT
-  role: controller
+  role: controller; but for account data it says you are the controller and it is your processor
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
-categories:
-- location
 stated_data:
-  statement: Account and pet details (such as photos and a pet chip ID), the GPS location of your phone, and data
-    from the GPS and activity tracking of your pet under a Tractive subscription.
+  statement: Name, email, password, birth date, photos, pet chip ID; payment details; phone location; IP address, device,
+    usage and crash data; support messages; Facebook friend IDs if you agree. It covers GPS and activity tracking of your
+    pet, but doesn't list what that data is.
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 recipients:
-  statement: 'Service providers for hosting, payments, delivery, support, email and surveys, including Amazon Web
-    Services, Hetzner, Google and Zendesk; advertising companies including Meta and Microsoft; Strava, if
-    you connect it; its UK insurance company; and others for legal reasons or in a sale.'
+  statement: Suppliers for hosting (Amazon Web Services, Hetzner), payments, delivery, support (Zendesk, Mavenoid), email
+    and surveys; Google; advertisers including Microsoft, Meta and Sklik; Strava, if you link it; Tractive Pet UK Ltd (insurance);
+    authorities; and a buyer of the business.
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 regions:
-  statement: Not stated in the policy.
+  statement: Data may go outside the EEA. Google's analytics data usually goes to a server in the USA. It doesn't say where
+    the rest is kept.
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 transfers:
-  statement: Personal data may go to countries outside the EEA under a data processing contract with the EU standard
-    contractual clauses.
-  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
-training:
-  statement: Not stated in the policy.
+  statement: For countries outside the EEA, a data processing contract with the European Commission's standard contractual
+    clauses.
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
 retention:
 - data: Account data
-  period: As long as needed to provide the Tractive services, or as law requires
+  period: Follows your instructions and the law. Some subscriptions let you change how long it's kept
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+- data: Other information
+  period: As long as needed for its purposes, which can be after you close your account
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+answers:
+  purposes:
+    statement: Provide, tailor, maintain and secure the service, analyse usage, answer you, send service and marketing messages,
+      handle billing, prevent abuse and follow the law.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  sold:
+    answer: 'no'
+    statement: A summary beside the policy says it doesn't sell your data. The policy calls these summaries not legally
+      binding, and the main text doesn't mention selling.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing messages, and for adverts on other sites through Google, Microsoft, Meta and Sklik. You
+      can refuse marketing messages. Where EU or UK law applies, you can object to direct marketing at any time.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  access:
+    answer: some
+    statement: In certain countries, including the EEA and the UK, and in California. Use your account settings, or ask.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  correction:
+    answer: some
+    statement: In certain countries, including the EEA and the UK. Use your account settings, or ask.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  deletion:
+    answer: some
+    statement: In certain countries, including the EEA and the UK, and in California. Use your account settings, or ask.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  object_or_limit:
+    answer: some
+    statement: 'Limit: where the law allows, and not for account data. Object: to direct marketing where EU or UK law applies,
+      and to use of your data in California.'
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  withdraw_consent:
+    answer: some
+    statement: It mentions this only for the newsletter, marketing texts in the US and app crash reports.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  complain:
+    answer: 'yes'
+    statement: To your local data protection authority or Austria's, where the law allows. In the UK, to the Information
+      Commissioner's Office.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+  requests:
+    statement: Use your account settings, email privacy@tractive.com or write to Tractive in Pasching, Austria. The data
+      protection officer is at dataprotectionofficer@tractive.com. California requests are checked against your account
+      and may need ID.
+    source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+user_controls:
+- statement: Unlink Strava in the app at any time. Walks already sent stay on Strava.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+- statement: Turn off crash reports in your phone's or app's settings.
+  source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf
+- statement: Some subscriptions let you change how long account data is kept.
   source: https://assets.tractive.com/static/legal/en/privacy-policy.pdf

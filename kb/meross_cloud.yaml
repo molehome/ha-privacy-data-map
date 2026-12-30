@@ -3,43 +3,116 @@ domain: meross_cloud
 name: Meross Cloud (custom)
 vendor: Meross
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Meross Privacy Policy
   url: https://www.meross.com/en-gc/privacy-policy
-  version: Not dated
+  version: Updated 9 January 2026
 scope:
 - global
-controllers:
-- name: Chengdu Meross Technology Co., Ltd. and affiliates
-  country: CN
-  role: controller
-  source: https://www.meross.com/en-gc/privacy-policy
 categories:
 - energy
 - occupancy
+controllers:
+- name: Chengdu Meross Technology Co., Ltd. and its affiliates and subsidiaries
+  country: CN
+  role: controller
+  source: https://www.meross.com/en-gc/privacy-policy
 stated_data:
-  statement: Connected devices automatically report information to Meross's servers, including set-up details, and
-    Meross collects data from your apps and devices.
+  statement: Email, password, user name, birthday, phone number; precise location and geofence; device names, settings,
+    online times and connection drops; IP and MAC address, advertising ID and app use; interests; images you upload; and
+    data from accounts you link, such as name, gender or age.
   source: https://www.meross.com/en-gc/privacy-policy
 recipients:
-  statement: 'Companies and people working for Meross, including message delivery providers; affiliated businesses
-    that sell or provide services through it; authorities where the law requires; and advertisers and
-    partners, who get aggregate information that doesn''t identify you.'
+  statement: Companies working for Meross, such as those that send texts and voice alerts; partner businesses whose terms
+    you accept; a buyer of the business; authorities; firms that help with fraud and credit risk. Advertisers and partners
+    get combined data that doesn't identify you.
   source: https://www.meross.com/en-gc/privacy-policy
 regions:
-  statement: 'May be processed and stored outside your country.'
+  statement: It may be processed and stored outside your country. The countries aren't named.
   source: https://www.meross.com/en-gc/privacy-policy
 transfers:
-  statement: For the EEA, Meross says it meets legal requirements for adequate safeguards on transfers to other
-    countries.
-  source: https://www.meross.com/en-gc/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: 'For the EEA: contracts such as the European Commission''s Standard Contractual Clauses. Everyone else agrees
+    to transfers by using the service, where the law allows.'
   source: https://www.meross.com/en-gc/privacy-policy
 retention:
 - data: Personal data
-  period: Only as long as needed for the purposes collected, or as law permits
+  period: 'No fixed period: as long as its purposes need, for legitimate business reasons or as the law allows, then deleted
+    or anonymised. Some may stay on record after you delete your account'
   source: https://www.meross.com/en-gc/privacy-policy
+answers:
+  purposes:
+    statement: Set up your account and devices, provide and personalise the service, send alerts and support, improve its
+      products, analyse use, run marketing, giveaways and beta tests, keep data secure, and follow the law.
+    source: https://www.meross.com/en-gc/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Marketing emails if you subscribe; you can unsubscribe. Combined data that doesn't identify you helps advertisers
+      choose who sees adverts, such as by city. It promises an opt-out from targeted adverts but describes only cookie settings.
+    source: https://www.meross.com/en-gc/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  access:
+    answer: some
+    statement: 'Through your account you may be able to see some of what you gave it: user name, email, location, group,
+      device, profile and app information. Email it with questions about the rest.'
+    source: https://www.meross.com/en-gc/privacy-policy
+  correction:
+    answer: some
+    statement: You may be able to update some of it in the app under User > Account. Meross may keep a copy of the old version.
+    source: https://www.meross.com/en-gc/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Delete some data in the app, or email to have your account deleted. Some information may stay in its records
+      for business, regulatory or retention reasons.
+    source: https://www.meross.com/en-gc/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'Only marketing: anyone can unsubscribe from emails, and people in California can ask it not to share data
+      with other companies for their marketing. There''s no general right to object or limit.'
+    source: https://www.meross.com/en-gc/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: 'For marketing emails, and for phone permissions such as location or camera: turning one off stops that collection,
+      and features may stop working. Earlier use isn''t affected.'
+    source: https://www.meross.com/en-gc/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.meross.com/en-gc/privacy-policy
+  requests:
+    statement: Email privacy@meross.com, or use User > Account in the app. For California marketing requests, write to its
+      address in Chengdu, China.
+    source: https://www.meross.com/en-gc/privacy-policy
+user_controls:
+- statement: Turn marketing emails on or off in the Meross app under User > Subscribe marketing email.
+  source: https://www.meross.com/en-gc/privacy-policy
+- statement: Turn off phone permissions such as location, camera and notifications. Features that need them may stop working.
+  source: https://www.meross.com/en-gc/privacy-policy
+notes:
+- Forum posts, nicknames and avatars are treated as public, and the policy doesn't cover them.
+- The policy says phone numbers are used for account matters and the text or voice alerts you set up, not for marketing.

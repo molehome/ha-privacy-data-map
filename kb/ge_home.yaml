@@ -3,7 +3,7 @@ domain: ge_home
 name: GE Home (SmartHQ)
 vendor: GE Appliances (Haier)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,36 +13,118 @@ policies:
 scope:
 - US
 - CA
-controllers:
-- name: GE Appliances, a Haier company (Louisville, Kentucky)
-  country: US
-  role: controller
-  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 categories:
 - occupancy
 - location
+controllers:
+- name: Haier U.S. Appliance Solutions, Inc., trading as GE Appliances (Louisville, Kentucky)
+  country: US
+  role: responsible for GE Appliances customers
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+- name: Fisher & Paykel Appliances Limited (Auckland)
+  country: NZ
+  role: responsible for its own customers in the US and Canada
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+- name: Mabe, S.A. de C.V. (Mexico City)
+  country: MX
+  role: responsible for its own customers
+  source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 stated_data:
-  statement: Real-time appliance usage, such as how often an appliance is turned on or off, the cycles and modes
-    used, and its installation date, plus location and communication information.
+  statement: Name, address, phone, email; appliance model, serial number, settings, faults, use, energy, water and gas;
+    phone GPS or geofence location; IP and MAC addresses, Wi-Fi name; images and video from appliances with cameras; voice
+    recordings; food and recipe choices; data from partners and social media.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 recipients:
-  statement: 'Service providers for delivery, repairs, payments, surveys and marketing analysis; other companies that
-    may send you marketing; platforms you connect, such as Instacart; authorities where the law requires;
-    and a buyer of the business.'
+  statement: Suppliers for delivery, repair, payments and marketing analysis; companies that send you marketing; extended
+    service contract sellers; GE Appliances Canada, for Canadians; platforms you connect, such as Instacart; authorities;
+    and a buyer of the business. None goes to its parent, Haier Smart Home.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 regions:
-  statement: 'Any country where it has facilities or uses service providers, including the United States.'
+  statement: Appliance data goes to servers in the United States. Fisher & Paykel's may also go to New Zealand and Mabe's
+    to Mexico. Other data may be kept in any country where it has facilities or suppliers. None is accessible from China.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 transfers:
-  statement: Access to consumers' personal data from countries of concern defined by the U.S. Department of Justice,
-    including China, is prohibited.
+  statement: Measures such as the European Commission's Standard Contractual Clauses. Using the service counts as consent
+    to transfers. Access from countries of concern named by the US Department of Justice, including China, is prohibited.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: 'As long as its purposes need or allow: while you have an account or other relationship, to complete transactions,
+    and as the law or legal claims require. No separate period is given for appliance data, images or voice'
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+answers:
+  purposes:
+    statement: Run your account and appliances, give support and safety notices, handle orders, personalise offers, send
+      marketing, improve and develop products, research and analytics, prevent fraud, and follow the law.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  sold:
+    answer: some
+    statement: GE Appliances says it may sell the details you give when you register a product to sellers of extended service
+      contracts. Fisher & Paykel says it sold none in the past 12 months. It doesn't say whether appliance data is sold.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and tailored offers, and appliance data may go to others so they can send you marketing.
+      You can opt out of marketing emails, calls and post, and of sharing with affiliates and other companies for their
+      marketing.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  automated_decisions:
+    answer: 'no'
+    statement: It says it makes no automated decisions, and builds no profile, with legal, financial or other significant
+      effects. It may profile you to recommend products.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  access:
+    answer: 'yes'
+    statement: Ask to review the information you gave it. California residents can ask for what was collected in the past
+      12 months.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong or incomplete information to be corrected or updated.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  deletion:
+    answer: some
+    statement: Where the law where you live gives you that right, California included. Some records may be kept, and leftover
+      data may stay in its databases.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  object_or_limit:
+    answer: 'yes'
+    statement: You can ask it to restrict use of your data, and object where the law where you live allows. California residents
+      can opt out of sale. It may still contact you about safety problems with your appliance.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: 'For appliance data: at any time, by removing the appliance from your account or deleting the account.'
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  complain:
+    answer: 'yes'
+    statement: At any time, to the supervisory authority for your country or region.
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
+  requests:
+    statement: 'GE Appliances: the online form linked from the policy; in Canada, servicerequest@mabe.ca or (888) 561-3344;
+      California requests, 1-833-524-9055. Fisher & Paykel: privacy@fisherpaykel.com. Mabe: serviciomabe@mabe.com.mx. It
+      may check your identity.'
+    source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 user_controls:
-- statement: GE Appliances may sell product-registration details to extended-service-contract providers; you can
-    opt out with its Do Not Sell or Share link.
+- statement: Remove an appliance from your account, or delete the account, to stop its data being collected.
   source: https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html
 notes:
 - Fisher & Paykel and Haier customers in the UK and EU have their own SmartHQ statements.
+- The policy has extra sections for California, Mexico, Colombia, Costa Rica and Peru. California's also lists education
+  information, and conclusions drawn about you, among what is collected.

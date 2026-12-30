@@ -3,50 +3,109 @@ domain: energyzero
 name: EnergyZero
 vendor: EnergyZero (The Sharing Group)
 status: draft
-last_checked: '2026-12-29'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: "EnergyZero privacybeleid (PDF, in Dutch)"
+- title: EnergyZero privacybeleid (PDF, in Dutch)
   url: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
-  version: "01/2026, in force from 1 January 2026"
+  version: 01/2026, in force from 1 January 2026
 scope:
 - EU
-controllers:
-- name: "EnergyZero B.V."
-  country: NL
-  role: "Publishes the policy; role not stated"
-  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 categories:
 - energy
+controllers:
+- name: EnergyZero B.V.
+  country: NL
+  role: Publishes the policy; role not stated
+  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 stated_data:
-  statement: "For customers: name, email, address and meter code (EAN), quarter-hour meter readings and energy use, and messages. For visitors to its website and customer portal: web requests, IP address, browser, date and time, and cookies."
+  statement: 'For customers: name, email, address and meter code (EAN), quarter-hour meter readings and energy use, and messages.
+    For visitors to its website and customer portal: web requests, IP address, browser, date and time, and cookies.'
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 recipients:
-  statement: "Not shared unless you agree or your supply contract needs it. Processors under contract; authorities or others where the law requires. Your grid operator may give all market parties an anonymised monthly report."
+  statement: Not shared unless you agree or your supply contract needs it. Processors under contract; authorities or others
+    where the law requires. Your grid operator may give all market parties an anonymised monthly report.
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 regions:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 transfers:
-  statement: "Not stated in the policy."
-  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
-training:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 retention:
-- data: "Quarter-hour meter readings and energy use"
-  period: "At most 2 months"
+- data: Quarter-hour meter readings and energy use
+  period: At most 2 months
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
-- data: "Meter readings on the first of each month"
-  period: "At most 5 years"
+- data: Meter readings on the first of each month
+  period: At most 5 years
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
-- data: "Other personal data"
-  period: "As the law requires; no period given"
+- data: Other personal data
+  period: As the law requires; no period given
   source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
-user_controls:
-- statement: "Ask to see, correct, delete or receive your data, object, or withdraw consent, by emailing support@energyzero.nl."
-  source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+answers:
+  purposes:
+    statement: Identify you, show and explain your energy use, work out your standard yearly use, answer messages, send messages
+      about the customer portal, and improve the service and the portal.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  sold:
+    answer: 'no'
+    statement: It says personal data is never sold to others without your permission.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  access:
+    answer: 'yes'
+    statement: Ask to see your data, or to have it transferred.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  correction:
+    answer: 'yes'
+    statement: Ask for it to be corrected.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  deletion:
+    answer: 'yes'
+    statement: Ask for it to be deleted.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Object only: you can object to the use of your data. Limiting its use isn''t mentioned.'
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where you gave consent, you can withdraw it.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  complain:
+    answer: 'yes'
+    statement: To the Dutch data protection authority, the Autoriteit Persoonsgegevens.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
+  requests:
+    statement: Email support@energyzero.nl.
+    source: https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf
 notes:
-- "The integration only asks for public energy prices and uses no account, so EnergyZero sees your IP address but no meter data (https://www.home-assistant.io/integrations/energyzero/). The policy covers all its products and services but does not mention the price service."
-- "EnergyZero links this PDF from its terms page (https://www.energyzero.nl/algemene-voorwaarden). Its address may change when a new version is published."
+- The integration only asks for public energy prices and uses no account, so EnergyZero sees your IP address but no meter
+  data (https://www.home-assistant.io/integrations/energyzero/). The policy covers all its products and services but does
+  not mention the price service.
+- EnergyZero links this PDF from its terms page (https://www.energyzero.nl/algemene-voorwaarden). Its address may change when
+  a new version is published.

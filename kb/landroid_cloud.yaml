@@ -3,7 +3,7 @@ domain: landroid_cloud
 name: Landroid Cloud
 vendor: Worx (Positec)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,40 +12,111 @@ policies:
   version: Not dated
 scope:
 - global
-controllers:
-- name: Positec
-  country: CN
-  role: controller
-  source: https://id.worx.com/documents/en/privacy-notice
 categories:
 - location
 - images
+controllers:
+- name: Positec
+  country: Not stated
+  role: controller; its contact address is Positec Germany GmbH, Köln
+  source: https://id.worx.com/documents/en/privacy-notice
 stated_data:
-  statement: Information gathered by the Landroid mower, including GPS data and, on models that capture them, images
-    of your garden and surroundings.
+  statement: Name, address, email, IP address, the mower's MAC address and GPS data; on models with cameras, images of your
+    garden and surroundings; and what you tell its service team.
   source: https://id.worx.com/documents/en/privacy-notice
 recipients:
-  statement: 'Customer and after-sales service companies; software and product developers; website, app and server
-    operators; and delivery companies.'
+  statement: Customer and after-sales service companies; software and product developers; operators of websites, apps and
+    servers; delivery companies; Positec affiliates in China and the US. Suppliers can't use the data for their own purposes.
   source: https://id.worx.com/documents/en/privacy-notice
 regions:
-  statement: Images go first to Positec's servers in Europe (AWS) and are then uploaded to Positec's own servers
-    in China.
+  statement: Images go first to servers in Europe (AWS), then to Positec's own servers in China. Other data may be stored
+    outside the EEA, including with Positec affiliates in China or the US.
   source: https://id.worx.com/documents/en/privacy-notice
 transfers:
-  statement: Data may be transferred outside the EEA, under standard contractual clauses with Positec's Chinese
-    and US affiliates.
-  source: https://id.worx.com/documents/en/privacy-notice
-training:
-  statement: 'Photos from mowers with cameras may be used for AI learning after faces, number plates and house
-    numbers are blurred; you can opt out in the app.'
+  statement: Standard contractual clauses with Positec's Chinese and US affiliates. You can ask for details and copies.
   source: https://id.worx.com/documents/en/privacy-notice
 retention:
 - data: Collected information
   period: Until no longer useful for assessing and improving the mower, then deleted
   source: https://id.worx.com/documents/en/privacy-notice
-- data: Personal information in images (faces, number plates, house numbers)
-  period: Blurred before upload; not retained
+- data: Photos from the mower
+  period: Intends 2 to 3 years, longer if they stay useful for this or similar projects
+  source: https://id.worx.com/documents/en/privacy-notice
+- data: Faces, number plates and house numbers in photos
+  period: 'Not kept: blurred before the photos are sent abroad'
+  source: https://id.worx.com/documents/en/privacy-notice
+answers:
+  purposes:
+    statement: Assess and improve the mower and its vision technology, give service and troubleshooting, keep records, and
+      follow the law.
+    source: https://id.worx.com/documents/en/privacy-notice
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://id.worx.com/documents/en/privacy-notice
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://id.worx.com/documents/en/privacy-notice
+  ai_training:
+    answer: some
+    statement: Photos from mowers with cameras may be used for AI learning. Faces, number plates and house numbers are blurred
+      before photos are sent abroad, and photos used for this aren't linked to you.
+    source: https://id.worx.com/documents/en/privacy-notice
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://id.worx.com/documents/en/privacy-notice
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://id.worx.com/documents/en/privacy-notice
+  ai_opt_out:
+    answer: 'yes'
+    statement: You can opt out of sharing images for AI learning in the Landroid app.
+    source: https://id.worx.com/documents/en/privacy-notice
+  automated_decisions:
+    answer: 'no'
+    statement: It says you won't be subject to automated decision-making.
+    source: https://id.worx.com/documents/en/privacy-notice
+  access:
+    answer: some
+    statement: For people in the EU, or in a country with an equivalent law, such as the UK. You can also get it in a machine-readable
+      format.
+    source: https://id.worx.com/documents/en/privacy-notice
+  correction:
+    answer: some
+    statement: For people in the EU, or in a country with an equivalent law, such as the UK. Have wrong data corrected.
+    source: https://id.worx.com/documents/en/privacy-notice
+  deletion:
+    answer: some
+    statement: For people in the EU, or in a country with an equivalent law, such as the UK. It applies in certain circumstances.
+    source: https://id.worx.com/documents/en/privacy-notice
+  object_or_limit:
+    answer: some
+    statement: 'For people in the EU, or in a country with an equivalent law, such as the UK. Both: restrict use in certain
+      circumstances, or object to it.'
+    source: https://id.worx.com/documents/en/privacy-notice
+  withdraw_consent:
+    answer: some
+    statement: For people in the EU, or in a country with an equivalent law, such as the UK. At any time, by email, where
+      your data is used with your consent.
+    source: https://id.worx.com/documents/en/privacy-notice
+  complain:
+    answer: some
+    statement: To the supervisory authority in the EU country where you live or work, or your own country's authority.
+    source: https://id.worx.com/documents/en/privacy-notice
+  requests:
+    statement: Email Positec, or write to Positec Germany GmbH, Schanzenstrasse 22, 51063 Köln. It tries to answer within
+      a month, usually free, and may check who you are.
+    source: https://id.worx.com/documents/en/privacy-notice
+user_controls:
+- statement: Turn off sharing of images for AI learning in the Landroid app.
   source: https://id.worx.com/documents/en/privacy-notice
 notes:
-- This supplement is read together with Positec's general privacy policy.
+- This supplement applies to people in the EU and in countries with an equivalent law, such as the UK. It is read together
+  with Positec's general privacy policy, and wins where the two differ.
+- If you return a mower, you can ask Positec not to upload the photos still on it.
+gaps:
+- Positec's general privacy policy has not been read. It may cover selling, advertising and account data, which this supplement
+  doesn't mention.

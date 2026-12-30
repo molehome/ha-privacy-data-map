@@ -3,26 +3,28 @@ domain: knmi
 name: KNMI
 vendor: KNMI (Royal Netherlands Meteorological Institute)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: KNMI privacyverklaring
   url: https://www.knmi.nl/privacy
-  version: Not dated
+  version: Last revised December 2025
 scope:
 - global
+categories: []
 controllers:
 - name: Koninklijk Nederlands Meteorologisch Instituut (KNMI)
   country: NL
   role: controller
   source: https://www.knmi.nl/privacy
-categories: []
 stated_data:
-  statement: KNMI uses personal data only for the purpose you gave it for, such as a contact form.
+  statement: What you enter in a form, such as name, address and email; recordings of calls to the weather room; and, in
+    the KNMI app, a rough location if you agree, of which only a grid number is sent to KNMI. It doesn't mention the open-data
+    API or its keys.
   source: https://www.knmi.nl/privacy
 recipients:
-  statement: KNMI does not share your data with third parties, except where needed to meet a legal obligation.
+  statement: Nobody, except where needed to meet a legal obligation. App location is never shared.
   source: https://www.knmi.nl/privacy
 regions:
   statement: Not stated in the policy.
@@ -30,16 +32,81 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://www.knmi.nl/privacy
-training:
-  statement: Not stated in the policy.
-  source: https://www.knmi.nl/privacy
 retention:
 - data: Personal data
   period: Deleted when no longer needed
   source: https://www.knmi.nl/privacy
 - data: Recorded calls to the weather room
-  period: 100 days
+  period: 100 days, then destroyed
+  source: https://www.knmi.nl/privacy
+answers:
+  purposes:
+    statement: Only what you gave it for, such as answering a question or sending a brochure, unless the form says otherwise.
+      App location is used for local warnings and forecasts. Calls are recorded for a legal duty, quality and training.
+    source: https://www.knmi.nl/privacy
+  sold:
+    answer: 'no'
+    statement: App location is never sold or shared. Other data isn't given to anyone else unless the law requires it.
+    source: https://www.knmi.nl/privacy
+  advertising:
+    answer: 'no'
+    statement: App location is never shared for advertising. Other data is used only for the purpose you gave it for, such
+      as a newsletter you asked for.
+    source: https://www.knmi.nl/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.knmi.nl/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.knmi.nl/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.knmi.nl/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.knmi.nl/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.knmi.nl/privacy
+  access:
+    answer: 'yes'
+    statement: See the data KNMI uses about you, or ask for it to be sent to you as a computer file.
+    source: https://www.knmi.nl/privacy
+  correction:
+    answer: 'yes'
+    statement: Ask KNMI to correct it.
+    source: https://www.knmi.nl/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask KNMI to delete it.
+    source: https://www.knmi.nl/privacy
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.knmi.nl/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where you gave consent. For the app's location, change it in your phone's settings at any time.
+    source: https://www.knmi.nl/privacy
+  complain:
+    answer: 'yes'
+    statement: To the Dutch data protection authority, the Autoriteit Persoonsgegevens.
+    source: https://www.knmi.nl/privacy
+  requests:
+    statement: Send a letter or use the contact form, choosing the subject "KNMI Algemeen". Questions go to KNMI's privacy
+      coordinator through the same form.
+    source: https://www.knmi.nl/privacy
+user_controls:
+- statement: In the KNMI app, location is used only if you agree. You can change that in your phone's settings at any time.
   source: https://www.knmi.nl/privacy
 notes:
-- The integration fetches public weather data for your configured location; KNMI's statement covers its website
-  and app rather than its open-data API.
+- The integration fetches public weather data for your configured location; KNMI's statement covers its website and app
+  rather than its open-data API.
+gaps:
+- For a full explanation of your rights, the statement sends you to the Autoriteit Persoonsgegevens' website, which isn't
+  covered here.

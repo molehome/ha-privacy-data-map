@@ -3,39 +3,131 @@ domain: lg_thinq
 name: LG ThinQ
 vendor: LG Electronics
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: LG Electronics UK Privacy Policy (covers the ThinQ app)
   url: https://www.lg.com/uk/privacy/
-  version: Not dated
+  version: Last updated 23 December 2026
 scope:
 - GB
-controllers:
-- name: LG Electronics Inc.
-  country: KR
-  role: controller
-  source: https://www.lg.com/uk/privacy/
 categories:
 - occupancy
 - energy
+controllers:
+- name: LG Electronics Inc.
+  country: KR
+  role: responsible for ThinQ and other services apart from the LG websites
+  source: https://www.lg.com/uk/privacy/
+- name: LG Electronics U.K. Ltd.
+  country: GB
+  role: controller for the UK website and data you give it directly; joint controller for profiling
+  source: https://www.lg.com/uk/privacy/
+- name: LG Electronics Deutschland GmbH
+  country: DE
+  role: joint controller with the local LG company for profiling
+  source: https://www.lg.com/uk/privacy/
 stated_data:
-  statement: Data from LG Group services including SmartHome services in the ThinQ app; some LG products and features
-    may collect biometric information such as voiceprints.
+  statement: Account details; home name and address; appliance settings, history, faults and power use; network details
+    and IP address; location; voice recordings and voiceprints; photos and video from appliance cameras; air conditioner
+    presence sensing; vacuum maps; data brokers' data.
   source: https://www.lg.com/uk/privacy/
 recipients:
-  statement: Carefully selected service providers, for example IT, security and hosting providers, and LG Group
-    companies.
+  statement: LG companies; suppliers, including outside AI services; makers of devices you connect; resellers; social networks
+    and advertising partners; other partners; advisers; authorities where the law requires; a buyer of the business; others
+    with your consent.
   source: https://www.lg.com/uk/privacy/
 regions:
-  statement: Processed within and outside your country of residence.
+  statement: Inside and outside your own country, in particular South Korea and the United States.
   source: https://www.lg.com/uk/privacy/
 transfers:
-  statement: Your personal information will be transferred to the Republic of Korea and the United States, among
-    others.
+  statement: South Korea is recognised as protecting data adequately. For countries that aren't, measures include model
+    clauses approved by the EU, UK and Switzerland, or sometimes your explicit consent. You can ask for a copy.
   source: https://www.lg.com/uk/privacy/
-training:
-  statement: 'Uses AI and machine learning to analyse data such as device usage, voice commands and surroundings to
-    improve its products and personalise them. It doesn''t say whether your data trains AI models.'
+retention:
+- data: Personal information
+  period: 'No fixed period: at least while it''s used for the services, and as long as its purpose, a contract, the law
+    or a dispute needs, or longer for statistics once anonymised'
   source: https://www.lg.com/uk/privacy/
+- data: Your data after you delete your whole LG Account
+  period: Three months, unless the law requires otherwise
+  source: https://www.lg.com/uk/privacy/
+- data: Your request not to receive direct marketing or have data used
+  period: Indefinitely, so it can respect the request
+  source: https://www.lg.com/uk/privacy/
+answers:
+  purposes:
+    statement: Provide and personalise services, including AI features; orders and support; marketing, adverts and profiles;
+      improve products and study usage; energy saving and carbon credit programmes; security, fraud prevention, running
+      the business and the law.
+    source: https://www.lg.com/uk/privacy/
+  sold:
+    answer: some
+    statement: Says it won't sell biometric data, such as voiceprints. It doesn't say whether it sells other data.
+    source: https://www.lg.com/uk/privacy/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing, profiles and adverts, and shared with social networks and advertising partners. You can
+      object to direct marketing at any time, unsubscribe or contact LG. Biometric data isn't used for this.
+    source: https://www.lg.com/uk/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.lg.com/uk/privacy/
+  ai_processing:
+    answer: 'yes'
+    statement: AI and machine learning may analyse device usage, voice commands and surroundings to personalise and improve
+      products. AI cooking features use your photos and text, and other AI services use images, text and voice.
+    source: https://www.lg.com/uk/privacy/
+  ai_companies:
+    answer: 'yes'
+    statement: Its suppliers include AI service providers and third-party models that process your text prompts, images
+      and voice for AI features. They aren't named.
+    source: https://www.lg.com/uk/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.lg.com/uk/privacy/
+  automated_decisions:
+    answer: some
+    statement: It uses automated decision-making to personalise and improve products, but says AI makes no decision with
+      legal or similarly significant effects without human oversight. You can ask for human review where the law allows.
+    source: https://www.lg.com/uk/privacy/
+  access:
+    answer: 'yes'
+    statement: Ask for a copy, as the law provides. Data you gave for a contract or with consent can come in a machine-readable
+      format or go to another company.
+    source: https://www.lg.com/uk/privacy/
+  correction:
+    answer: 'yes'
+    statement: Ask it to correct anything inaccurate, as the law provides.
+    source: https://www.lg.com/uk/privacy/
+  deletion:
+    answer: 'yes'
+    statement: Ask it to delete your data, as the law provides. It may keep what the law requires or what it has compelling
+      reasons to keep.
+    source: https://www.lg.com/uk/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: ask it to limit use, and object in some circumstances, as the law provides. You can object to direct
+      marketing, and profiling for it, at any time.'
+    source: https://www.lg.com/uk/privacy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://www.lg.com/uk/privacy/
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority where you live or work, or where you think the law was broken.
+    source: https://www.lg.com/uk/privacy/
+  requests:
+    statement: Use privacy.lg.com. For ThinQ, the policy lists thinq@lge.com; the data protection officer is at dpo-eu@lge.com.
+    source: https://www.lg.com/uk/privacy/
+user_controls:
+- statement: You can leave the energy saving and carbon credit programmes at any time in the ThinQ app.
+  source: https://www.lg.com/uk/privacy/
+notes:
+- LG smart TVs and LG home cameras have their own privacy policies, which aren't covered here.
+gaps:
+- The UK policy is the only one covered. LG's policies for other regions have not been read.

@@ -3,7 +3,7 @@ domain: openai_conversation
 name: OpenAI
 vendor: OpenAI
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,32 +12,114 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: OpenAI (entity not stated on the page)
+  country: Not stated
+  role: Not stated
+  source: https://developers.openai.com/api/docs/guides/your-data
 stated_data:
-  statement: 'Sent by the integration: prompts and responses; with Assist control on, the names and states of entities
-    exposed to Assist.'
-  source: https://www.home-assistant.io/integrations/openai_conversation/
+  statement: Prompts and responses, and data worked out from them such as classifier results; and, if you use those features,
+    saved requests and responses, audio, images and files.
+  source: https://developers.openai.com/api/docs/guides/your-data
 recipients:
-  statement: Not stated in the policy.
+  statement: Only services reached through optional tools, such as remote MCP servers, are mentioned. Their own retention
+    rules apply to what they receive.
   source: https://developers.openai.com/api/docs/guides/your-data
 regions:
-  statement: 'Not stated on the page, which points to a separate guide to regional storage options for eligible
-    customers.'
+  statement: Not stated on this page. It points to a separate guide to regional storage and processing, and who can use it.
   source: https://developers.openai.com/api/docs/guides/your-data
 transfers:
   statement: Not stated in the policy.
   source: https://developers.openai.com/api/docs/guides/your-data
 retention:
-- data: Abuse monitoring logs
-  period: Up to 30 days by default; zero data retention available with OpenAI's approval
+- data: Abuse monitoring logs, which may hold prompts and responses
+  period: Up to 30 days, longer if the law or protection from harm requires. Approved customers can have their content left
+    out
   source: https://developers.openai.com/api/docs/guides/your-data
-- data: Responses API application state
-  period: 30 days by default, or when store=true
+- data: Saved requests and responses (Responses API)
+  period: At least 30 days if storage is on, which is the API's default
   source: https://developers.openai.com/api/docs/guides/your-data
-training:
-  statement: Data sent to the API has not been used to train models since 1 March 2023 unless the customer opts
-    in.
+- data: Prompt cache
+  period: Up to 24 hours
   source: https://developers.openai.com/api/docs/guides/your-data
+- data: Audio sent for speech-to-text
+  period: None kept
+  source: https://developers.openai.com/api/docs/guides/your-data
+- data: Images and files that may show child sexual abuse
+  period: Images are kept for manual review; no period given
+  source: https://developers.openai.com/api/docs/guides/your-data
+answers:
+  purposes:
+    statement: Carry out your requests, and enforce its usage policies and reduce harmful use of AI.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  ai_training:
+    answer: 'no'
+    statement: Data sent to the API hasn't been used to train or improve its models since 1 March 2023, unless you choose
+      to share it for that.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  ai_processing:
+    answer: 'yes'
+    statement: 'OpenAI''s models process what you send: conversations, AI tasks, speech-to-text and text-to-speech.'
+    source: https://www.home-assistant.io/integrations/openai_conversation/
+  ai_companies:
+    answer: 'yes'
+    statement: 'OpenAI is the AI company: the integration sends your requests straight to its API.'
+    source: https://www.home-assistant.io/integrations/openai_conversation/
+  ai_opt_out:
+    answer: some
+    statement: Training is off unless you opt in. AI processing is the service itself, and the page gives no way to refuse
+      it.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  access:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  deletion:
+    answer: some
+    statement: Files and some other stored data can be deleted through the API or dashboard. No way to delete abuse monitoring
+      logs is given.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+  requests:
+    statement: Not stated in the policy.
+    source: https://developers.openai.com/api/docs/guides/your-data
+user_controls:
+- statement: '"Store requests and responses in OpenAI" in the integration''s options is off by default.'
+  source: https://www.home-assistant.io/integrations/openai_conversation/
+- statement: Choose which entities the AI can see on the exposed entities page.
+  source: https://www.home-assistant.io/integrations/openai_conversation/
+notes:
+- The page is OpenAI's developer documentation for its API, not a privacy policy, so it says little about rights.
+- The integration sends what you say or type and, with device control on, the devices and entities you expose to Assist. It
+  uses your own API key (https://www.home-assistant.io/integrations/openai_conversation/).
 gaps:
 - Controller entity for UK users not captured.
+- OpenAI's privacy policies, its data processing agreement and the data residency guide have not been read.

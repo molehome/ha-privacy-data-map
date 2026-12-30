@@ -3,7 +3,7 @@ domain: robovac_mqtt
 name: Eufy RoboVac MQTT (custom)
 vendor: Anker (eufy)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,34 +12,142 @@ policies:
   version: Last updated 15 November 2026
 scope:
 - global
-controllers:
-- name: Anker Innovations (controller depends on your region)
-  country: Not stated
-  role: controller
-  source: https://www.eufy.com/policies/privacy-policy
 categories:
 - occupancy
+controllers:
+- name: Power Mobile Life LLC
+  country: US
+  role: controller for the United States
+  source: https://www.eufy.com/policies/privacy-policy
+- name: Anker Innovations Deutschland GmbH
+  country: DE
+  role: controller for the European Union
+  source: https://www.eufy.com/policies/privacy-policy
+- name: Anker Technology (UK) Ltd.
+  country: GB
+  role: controller for the United Kingdom
+  source: https://www.eufy.com/policies/privacy-policy
+- name: Anker Innovations Canada Co., Ltd.
+  country: CA
+  role: controller for Canada
+  source: https://www.eufy.com/policies/privacy-policy
+- name: Anker Innovation Australia Pty. Ltd.
+  country: AU
+  role: controller for Australia
+  source: https://www.eufy.com/policies/privacy-policy
+- name: Anker Technology (SG) Pte., Ltd.
+  country: SG
+  role: controller for Singapore and for regions with no Anker company of their own
+  source: https://www.eufy.com/policies/privacy-policy
+- name: Anker Innovations Limited
+  country: HK
+  role: controller for Hong Kong; joint controller with the regional company for some connected product activities
+  source: https://www.eufy.com/policies/privacy-policy
 stated_data:
-  statement: Device data for cloud features, for example event recordings and images for cloud backup and thumbnails
-    briefly stored for push notifications; retention per feature is set out in the notice's Annex 1.
+  statement: Email, phone, password, profile; device IDs, Wi-Fi name, IP address, logs; cleaning history, home maps, floor
+    types, objects and dirt found; navigation images or video, processed on the device; voice commands passed to Alexa or
+    Google Assistant; phone location; support messages.
   source: https://www.eufy.com/policies/privacy-policy
 recipients:
-  statement: Third-party contractors and service providers, such as email and marketing providers, under confidentiality
-    terms.
+  statement: Anker companies; suppliers for storage, notifications, payments, delivery, marketing, AI and analytics; ad
+    networks; business partners; Riskified (fraud checks); smart home platforms you connect; people you share a device with;
+    advisers; authorities; and a buyer of the business.
   source: https://www.eufy.com/policies/privacy-policy
 regions:
-  statement: 'Depending on your region and the Anker company you deal with: the United States, Germany, Ireland,
-    Singapore and other countries where its service providers operate.'
+  statement: 'Depending on your region and the Anker company you deal with: the United States, Germany, Ireland, Singapore
+    and other countries where its service providers operate.'
   source: https://www.eufy.com/policies/privacy-policy
 transfers:
-  statement: Transfers go to countries with an adequacy decision or rely on other safeguards in the notice.
+  statement: Sent only to countries with an adequacy decision or under safeguards such as the EU's Standard Contractual
+    Clauses or the UK's transfer agreement. This includes transfers to Anker Innovations Technology Co., Ltd. in China.
   source: https://www.eufy.com/policies/privacy-policy
-training:
-  statement: Anker says your personal data is not used to train AI models; any such use would need your separate
-    explicit consent.
+retention:
+- data: Personal data
+  period: 'As long as its purposes need, or longer if the law requires. For possible legal claims: until the time limit
+    for a claim ends, plus 12 months'
   source: https://www.eufy.com/policies/privacy-policy
+answers:
+  purposes:
+    statement: Provide, maintain and improve products, fulfil orders, give support, secure accounts and services, find faults,
+      prevent fraud, send marketing, target adverts, run surveys and tests, and follow the law.
+    source: https://www.eufy.com/policies/privacy-policy
+  sold:
+    answer: some
+    statement: Identifiers, hashed contact details, purchases, online activity and inferences go to ad networks, which US
+      state laws may call a "sale" or "sharing". Sensitive data, such as biometrics, health and precise location, isn't
+      sold, except where law and any required consent allow.
+    source: https://www.eufy.com/policies/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email, phone, text, post and in the app, and shared with ad networks for adverts on
+      other sites and devices. You can unsubscribe or ask support to stop marketing, and in the US opt out of sale, sharing
+      and targeted adverts.
+    source: https://www.eufy.com/policies/privacy-policy
+  ai_training:
+    answer: some
+    statement: Only recordings, images, device data or other material you choose to give to an improvement programme or
+      product test, with your consent. eufy Clean programmes are named.
+    source: https://www.eufy.com/policies/privacy-policy
+  ai_processing:
+    answer: some
+    statement: AI sorts support requests and drafts replies. The vacuum's navigation and obstacle avoidance run on the device,
+      and that data isn't stored or uploaded unless you separately consent.
+    source: https://www.eufy.com/policies/privacy-policy
+  ai_companies:
+    answer: 'yes'
+    statement: Its suppliers include outside companies that provide AI models. It names OpenAI, Google and Jina AI, but
+      only for its eufyMake design tools.
+    source: https://www.eufy.com/policies/privacy-policy
+  ai_opt_out:
+    answer: some
+    statement: Giving data to train AI is voluntary and needs your consent, and you can ask for a person instead of AI support.
+      No general opt-out is given.
+    source: https://www.eufy.com/policies/privacy-policy
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't make decisions with legal or similarly significant effects by automated means alone. You
+      can ask for a person to review AI-assisted support.
+    source: https://www.eufy.com/policies/privacy-policy
+  access:
+    answer: some
+    statement: Where your local law gives this right. It names US states, the EEA, UK, Switzerland, South Korea, Canada,
+      Turkey, Saudi Arabia, the UAE, Brazil and Mexico.
+    source: https://www.eufy.com/policies/privacy-policy
+  correction:
+    answer: some
+    statement: Where your local law gives this right. It names US states, the EEA, UK, Switzerland, South Korea, Canada,
+      Turkey, Saudi Arabia, the UAE, Brazil and Mexico.
+    source: https://www.eufy.com/policies/privacy-policy
+  deletion:
+    answer: some
+    statement: Where your local law gives this right, in certain circumstances. It names US states, the EEA, UK, Switzerland,
+      South Korea, Quebec, Turkey, Saudi Arabia, the UAE, Brazil and Mexico.
+    source: https://www.eufy.com/policies/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Both, where your local law gives the right. In US states, you may be able to opt out of sale, sharing, targeted
+      adverts and some profiling, and limit the use of sensitive data. Anyone can opt out of marketing messages.
+    source: https://www.eufy.com/policies/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://www.eufy.com/policies/privacy-policy
+  complain:
+    answer: some
+    statement: 'EEA, UK and Switzerland: your data protection authority. Australia, Canada, South Korea, Brazil and Mexico:
+      the bodies it lists. US: your state attorney general or regulator, if your appeal is refused.'
+    source: https://www.eufy.com/policies/privacy-policy
+  requests:
+    statement: Email dpo@anker.com. In the US you can also use passport.eufy.com/privacy-request. It may check who you are,
+      and US residents can appeal a refusal.
+    source: https://www.eufy.com/policies/privacy-policy
 user_controls:
-- statement: Anker says personal data is not sold or used for advertising.
+- statement: Turn the optional sharing of usage data on or off with Share App Analytics and Share Device Analytics.
   source: https://www.eufy.com/policies/privacy-policy
 notes:
 - This custom integration controls eufy robot vacuums through eufy's cloud MQTT service with your eufy account.
+- South Korea, the United Arab Emirates, Brazil and Mexico have their own Anker companies as controllers.
+- 'The section for South Korea gives more detail: it names Amazon Web Services in Germany and the United States and Microsoft
+  in Ireland, and fixed periods for some records.'
+gaps:
+- The separate Consumer Health Data Privacy Notice, Cookie Notices and notice for Japan have not been read.

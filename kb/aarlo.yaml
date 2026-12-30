@@ -3,7 +3,7 @@ domain: aarlo
 name: Arlo (aarlo, custom)
 vendor: Arlo
 status: draft
-last_checked: '2026-12-25'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,38 +12,111 @@ policies:
   version: Last updated 2 September 2024
 scope:
 - US
+categories:
+- images
+- occupancy
+- audio
 controllers:
 - name: Arlo Technologies, Inc.
   country: US
   role: controller
   source: https://us.arlo.com/pages/privacy-notice
-categories:
-- images
-- occupancy
-- audio
 stated_data:
-  statement: Video, audio and photos from your cameras, account and billing details, and device and usage data including
-    advertising IDs. If you turn on the features, also precise location, face images and face prints, driving and
-    crash data, and emergency profiles, which can include family members' medical conditions and your contacts'
-    names and phone numbers.
+  statement: 'Video, audio and photos; account and billing details; device and usage data, including advertising IDs. If you
+    turn on the features: precise location, face images and prints, crash and motion data, and emergency profiles, which can
+    include family medical conditions and contacts'' phone numbers.'
   source: https://us.arlo.com/pages/privacy-notice
 recipients:
-  statement: Arlo affiliates; service providers, including emergency dispatch; advertising and analytics companies;
-    products you connect; people you share with; law enforcement and government; fraud and security partners; and
-    a buyer of the business.
+  statement: Arlo affiliates; service providers, including emergency dispatch; advertising and analytics companies; products
+    you connect; people you share with; law enforcement and government; fraud and security partners; and a buyer of the business.
   source: https://us.arlo.com/pages/privacy-notice
 regions:
   statement: May be processed and stored in the United States, and possibly in other countries outside your own.
   source: https://us.arlo.com/pages/privacy-notice
 transfers:
-  statement: Says transfers from Europe to the United States are subject to appropriate safeguards, without naming
-    them.
-  source: https://us.arlo.com/pages/privacy-notice
-training:
-  statement: Videos you choose to donate, picked one by one, may be viewed by Arlo and used to train its AI. Separately,
-    AI may process camera video to provide alerts.
+  statement: Says transfers from Europe to the United States are subject to appropriate safeguards, without naming them.
   source: https://us.arlo.com/pages/privacy-notice
 retention:
 - data: Account information
   period: While your account is active, and as needed for the purposes in the notice or by law
+  source: https://us.arlo.com/pages/privacy-notice
+- data: Videos
+  period: Various periods, depending on your subscription plan and settings; none is given
+  source: https://us.arlo.com/pages/privacy-notice
+answers:
+  purposes:
+    statement: Provide and set up the service, send alerts, support emergency response, answer you, improve services, market
+      its own and some other companies' products, prevent fraud and protect accounts.
+    source: https://us.arlo.com/pages/privacy-notice
+  sold:
+    answer: some
+    statement: It doesn't believe it sells data, but says its behavioural advertising may count as a "sale" under some state
+      laws. It doesn't sell the data of under-16s.
+    source: https://us.arlo.com/pages/privacy-notice
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and shared with ad networks. Unsubscribe from emails. Arlo Secure subscribers are opted
+      out of interest-based in-app adverts automatically; others can opt out in the Privacy Center or by contacting Arlo.
+    source: https://us.arlo.com/pages/privacy-notice
+  ai_training:
+    answer: some
+    statement: Only videos you choose to donate, picked one by one. Arlo may view them and use them for research and to train
+      its AI.
+    source: https://us.arlo.com/pages/privacy-notice
+  ai_processing:
+    answer: some
+    statement: AI may process some camera video to monitor your surroundings and send alerts. If you turn on Person Recognition,
+      AI may analyse faces and face prints.
+    source: https://us.arlo.com/pages/privacy-notice
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.arlo.com/pages/privacy-notice
+  ai_opt_out:
+    answer: some
+    statement: Donating videos for training is your choice, and you control whether facial recognition is on. It gives no
+      opt-out for the AI that processes video for alerts.
+    source: https://us.arlo.com/pages/privacy-notice
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.arlo.com/pages/privacy-notice
+  access:
+    answer: some
+    statement: Anyone can review certain account data in their account. A right to know and get a copy applies only in listed
+      states, California included, and places with similar laws.
+    source: https://us.arlo.com/pages/privacy-notice
+  correction:
+    answer: some
+    statement: Anyone can change certain account data in their account. A right to correction applies only in listed states,
+      California included, and places with similar laws.
+    source: https://us.arlo.com/pages/privacy-notice
+  deletion:
+    answer: some
+    statement: Anyone can delete video and audio recordings in their account. A right to deletion applies only in listed states,
+      California included, and places with similar laws. Arlo keeps what it believes the law requires.
+    source: https://us.arlo.com/pages/privacy-notice
+  object_or_limit:
+    answer: some
+    statement: Opt out of targeted advertising, sale, and profiling for decisions with legal or similar effects. In listed
+      states and places with similar laws, you may in some cases limit or object to other uses.
+    source: https://us.arlo.com/pages/privacy-notice
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent.
+    source: https://us.arlo.com/pages/privacy-notice
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.arlo.com/pages/privacy-notice
+  requests:
+    statement: Use your account settings and the Privacy Center, the mobile app, or email or write to Arlo in Carlsbad, California.
+      You don't need an account. It checks who you are, and an agent can ask for you.
+    source: https://us.arlo.com/pages/privacy-notice
+user_controls:
+- statement: Turn Person Recognition on or off on your camera.
+  source: https://us.arlo.com/pages/privacy-notice
+- statement: Turn off location services and push notifications on your phone.
+  source: https://us.arlo.com/pages/privacy-notice
+- statement: Change what video and audio is captured, or delete recordings, in your account.
   source: https://us.arlo.com/pages/privacy-notice

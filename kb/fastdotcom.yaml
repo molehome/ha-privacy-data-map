@@ -3,37 +3,113 @@ domain: fastdotcom
 name: Fast.com
 vendor: Netflix
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Netflix Privacy Statement (fast.com links here)
   url: https://help.netflix.com/legal/privacy
-  version: Not dated
+  version: Last updated 10 April 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Netflix (the responsible entity depends on your country)
   country: Not stated
   role: controller
   source: https://help.netflix.com/legal/privacy
-categories: []
 stated_data:
-  statement: Personal information Netflix collects when you interact with its services, as set out in the statement.
+  statement: IP address, general location worked out from it, device and network details, unique IDs, performance data and
+    cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs,
+    messages to support, and advertising data and likely interests.
   source: https://help.netflix.com/legal/privacy
 recipients:
-  statement: 'Netflix group companies; service providers; partners you have a relationship with; marketing providers;
-    advertising companies; and others where needed for legal or safety reasons.'
+  statement: Netflix companies; suppliers; partners such as TV makers, internet providers and mobile carriers; marketing
+    providers; advertising companies; partners in offers; a buyer in a merger or sale; and others for safety, fraud prevention
+    or legal reasons.
   source: https://help.netflix.com/legal/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: No storage place is given. Netflix, its suppliers and partners work from various countries, and data may be
+    moved to countries other than yours.
   source: https://help.netflix.com/legal/privacy
 transfers:
-  statement: 'May be transferred to other countries; transfers from the EEA use Standard Contractual Clauses, and
-    from the UK the International Data Transfer Agreement or Addendum.'
+  statement: Contractual, technical and organisational measures, including data protection agreements and challenging unlawful
+    or excessive government requests. It links to a separate page for the details.
   source: https://help.netflix.com/legal/privacy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: 'No fixed period: as long as its purposes and the law need, judged by your relationship with Netflix, the kind
+    of data and legal claims. It is then destroyed or de-identified'
   source: https://help.netflix.com/legal/privacy
+answers:
+  purposes:
+    statement: Provide and personalise its service, run the business, research and improve it, work with partners, send
+      marketing, support adverts, keep things secure, prevent fraud and follow the law.
+    source: https://help.netflix.com/legal/privacy
+  sold:
+    answer: some
+    statement: It says using identifiers for its own marketing and for adverts based on your behaviour may count as a "sale"
+      or "sharing" under some US state laws. US residents can opt out.
+    source: https://help.netflix.com/legal/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used for Netflix marketing and for adverts, some based on your behaviour, with data shared with advertising
+      companies. You can unsubscribe from messages and turn off adverts based on your behaviour in account settings, where
+      offered.
+    source: https://help.netflix.com/legal/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.netflix.com/legal/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.netflix.com/legal/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.netflix.com/legal/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.netflix.com/legal/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.netflix.com/legal/privacy
+  access:
+    answer: 'yes'
+    statement: Get or download a copy of your personal information, and see account details on the account page.
+    source: https://help.netflix.com/legal/privacy
+  correction:
+    answer: 'yes'
+    statement: Correct or update wrong or old information, including on the account page.
+    source: https://help.netflix.com/legal/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask Netflix to delete the personal information it holds about you.
+    source: https://help.netflix.com/legal/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object to its use or ask Netflix to restrict it. You may also have a right not to face solely
+      automated decisions with legal or similarly significant effects.'
+    source: https://help.netflix.com/legal/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://help.netflix.com/legal/privacy
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority. Netflix asks you to contact it first.
+    source: https://help.netflix.com/legal/privacy
+  requests:
+    statement: Email privacy@netflix.com, or use netflix.com/account/getmyinfo for a copy. The US section says it can't
+      verify requests from people without an account to the standard those state laws require.
+    source: https://help.netflix.com/legal/privacy
 notes:
 - The integration runs a speed test against Netflix's fast.com servers, which see your IP address.
+- The policy covers all of Netflix and doesn't mention fast.com. Most of the data it lists comes from having a Netflix account,
+  which the speed test doesn't use.
+gaps:
+- The linked Netflix pages on international transfers, retention, deletion and which Netflix company is responsible have
+  not been read.

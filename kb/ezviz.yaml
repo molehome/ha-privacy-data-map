@@ -3,7 +3,7 @@ domain: ezviz
 name: EZVIZ
 vendor: EZVIZ
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,35 +12,102 @@ policies:
   version: Last updated 19 November 2026
 scope:
 - GB
+categories:
+- images
+- occupancy
+- audio
 controllers:
 - name: EZVIZ
   country: Not stated
   role: controller for ezviz.com/uk services
   source: https://www.ezviz.com/uk/legal/privacy-policy
-categories:
-- images
-- occupancy
-- audio
 stated_data:
-  statement: Information you provide and information collected automatically from your device, including marketplace
-    activity.
+  statement: 'For its UK online shop: name, address, phone, email, payment and order details, complaints, account details,
+    survey answers, IP address, device type and ID, rough location, browsing and what it infers from that. It doesn''t mention
+    camera video, sound or alerts.'
   source: https://www.ezviz.com/uk/legal/privacy-policy
 recipients:
-  statement: Third-party partners, service providers and affiliates that help provide services.
+  statement: EZVIZ group companies and their suppliers; payment, delivery, cloud hosting and customer service companies;
+    professional advisers, insurers, police, government and regulators; and others if you agree. Ask EZVIZ for the list.
   source: https://www.ezviz.com/uk/legal/privacy-policy
 regions:
-  statement: Stored on EZVIZ's servers, which run on third-party servers; locations are not given.
+  statement: On EZVIZ's servers, which run on other companies' servers. Those may be outside the UK but in the EEA. No country
+    is named.
   source: https://www.ezviz.com/uk/legal/privacy-policy
 transfers:
-  statement: 'Servers run by its storage providers may be outside the UK but within the EEA.'
-  source: https://www.ezviz.com/uk/legal/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: It says it follows the law and takes care to keep data secure when storage is outside the UK, in the EEA. No
+    specific safeguard is named.
   source: https://www.ezviz.com/uk/legal/privacy-policy
 retention:
 - data: Your information
-  period: Until you delete or edit it, or while your account exists or EZVIZ needs it
+  period: Until you delete or edit it, or while your account exists or EZVIZ needs it for the service, or longer if the
+    law requires or allows
   source: https://www.ezviz.com/uk/legal/privacy-policy
+answers:
+  purposes:
+    statement: Take and deliver orders, handle payments, warranty and support, contact you, run and improve the shop, prevent
+      fraud and abuse, follow the law, and, with consent, send marketing and analyse device data to improve services.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Marketing about its products and services, with your consent where the law requires it. You can opt out,
+      and object to direct marketing at any time.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Get information about how your data is used. Where it's used by consent or contract, you can also have it
+      in a machine-readable format.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Have wrong or incomplete data corrected.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: As data protection law sets out, for example after you withdraw the consent it was based on.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object, unless EZVIZ has stronger grounds, and to direct marketing at any time; and restrict use in
+      set cases, such as while a correction is checked.'
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time and free of charge. Earlier use stays lawful, and some services may stop working.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To EZVIZ's Data Protection Officer, or to the data protection authority where you live.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
+  requests:
+    statement: Email the Data Protection Officer at support.uk@ezviz.com with your name or nickname, your country, how to
+      contact you and the details of your request.
+    source: https://www.ezviz.com/uk/legal/privacy-policy
 gaps:
-- This policy covers ezviz.com; it points to separate policies for EZVIZ services such as the camera app, which
-  were not located.
+- This policy covers the online shop at ezviz.com/uk only. It says nothing about the cameras, the EZVIZ app or cloud recordings,
+  and no separate policy for them has been read.
+- The policy names only "EZVIZ" as controller, not a company or a country. The page footer names EZVIZ Europe B.V.

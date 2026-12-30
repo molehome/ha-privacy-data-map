@@ -1,0 +1,74 @@
+domain: emporia_vue
+policies:
+  main:
+    controllers.0:
+      section: Who We Are
+      from: processing your Personal Data subject to this
+      to: is Emporia Corp
+    stated_data:
+      section: Categories of Personal Data We Process
+      from: Information relating to electrical storage
+      to: metering, and consumption
+    recipients:
+      section: Sharing and Disclosure of Personal Data
+      from: we may share Personal Data with processors
+      to: payment processors, analytics, and SMS delivery providers
+    regions:
+      section: International Transfers
+      from: processed in the United States, or other
+      to: Sub processors process Personal Data
+    transfers:
+      section: 'Additional Rights and Disclosures: EU/EEA/Switzerland: International Transfers'
+      from: we will put in place appropriate safeguards
+      to: Binding Corporate Rules
+    retention.0:
+      section: Data Retention
+      from: we retain Personal Data for so long
+      to: as is required by law
+    retention.1:
+      section: Data Retention
+      from: We delete or anonymize other SMS message
+      to: legal, or compliance purposes
+    retention.2:
+      section: Data Retention
+      from: We retain your mobile number
+      to: to honor your STOP
+    answers.purposes:
+      section: Business Purposes of Processing Personal Data
+      from: Provide our Products and Services, fulfill orders
+      to: based on your interactions
+    answers.sold:
+      section: Categories of Personal Data Sold
+      from: your Personal Data, and have not done
+      to: since the inception of Emporia Corp
+    answers.advertising:
+      section: Marketing Communications
+      from: We may send you automated marketing
+      to: via push notification
+    answers.access:
+      section: Rights under US State Laws
+      from: Right to Know/Access; Portability
+      to: Right to Delete
+    answers.correction:
+      section: Rights under US State Laws
+      from: Right to Know/Access; Portability
+      to: Right to Delete
+    answers.deletion:
+      section: Rights under US State Laws
+      from: Right to Know/Access; Portability
+      to: Right to Delete
+    answers.object_or_limit:
+      section: 'Additional Rights and Disclosures: EU/EEA/Switzerland: EEA/UK/Swiss Privacy Rights'
+      from: Under the GDPR you may have rights
+      to: to contact regulators
+    answers.withdraw_consent:
+      section: Your Choices
+      from: you may withdraw your consent at any time
+    answers.complain:
+      section: 'Additional Rights and Disclosures: EU/EEA/Switzerland: EEA/UK/Swiss Privacy Rights'
+      from: Under the GDPR you may have rights
+      to: to contact regulators
+    answers.requests:
+      section: Your Rights
+      from: you may submit a request by emailing
+      to: RightsRequests@emporiaenergy.com

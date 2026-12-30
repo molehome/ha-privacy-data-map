@@ -1,0 +1,63 @@
+domain: openweathermap
+policies:
+  main:
+    controllers.0:
+      section: '1. Important information and who we are: Controller'
+      from: OpenWeather Ltd is the controller
+      to: responsible for your personal data
+    stated_data:
+      section: 2. The data we collect about you
+      from: includes how many API requests
+      to: not considered personal data in law
+    recipients:
+      section: '10. Glossary: Third Parties'
+      from: Other companies in the OpenWeather Ltd
+      to: non-disclosure and non-compete agreements
+    transfers:
+      section: 6. International Transfers
+      from: This will involve transferring your data
+      to: personal data by the European Commission
+    retention.0:
+      section: 8. Data Retention
+      from: basic information about our customers
+      to: years after they cease being customers
+    retention.1:
+      section: 8. Data Retention
+      from: we may anonymise your personal data
+      to: indefinitely without further notice to you
+    answers.purposes:
+      section: 4. How we use your personal data
+      from: To register you as a new
+      to: to inform our marketing strategy
+    answers.advertising:
+      section: '4. How we use your personal data: Marketing'
+      from: We may use your company name
+      to: by following the opt-out links
+    answers.access:
+      section: '10. Glossary: Your Legal Rights'
+      from: This enables you to receive a
+      to: we are lawfully processing it
+    answers.correction:
+      section: '10. Glossary: Your Legal Rights'
+      from: This enables you to have any
+      to: new data you provide to us
+    answers.deletion:
+      section: '10. Glossary: Your Legal Rights'
+      from: This enables you to ask us
+      to: continuing to process it
+    answers.object_or_limit:
+      section: '10. Glossary: Your Legal Rights'
+      from: where we are relying on a
+      to: the processing of your personal data
+    answers.withdraw_consent:
+      section: '10. Glossary: Your Legal Rights'
+      from: where we are relying on consent
+      to: before you withdraw your consent
+    answers.complain:
+      section: '1. Important information and who we are: Contact Details'
+      from: You have the right to make
+      to: supervisory authority for data protection issues
+    answers.requests:
+      section: 9. Your Legal Rights
+      from: If you wish to exercise any
+      to: within one month

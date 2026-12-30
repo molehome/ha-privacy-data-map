@@ -3,7 +3,7 @@ domain: yale
 name: Yale
 vendor: Yale (ASSA ABLOY)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,37 +13,118 @@ policies:
 scope:
 - EU
 - GB
-controllers:
-- name: Security & Risk Communications Limited (trading as Yale), Dublin
-  country: IE
-  role: controller
-  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 categories:
 - security
 - occupancy
+controllers:
+- name: Security & Risk Communications Limited (trading as Yale), Dublin
+  country: IE
+  role: controller for your account and use of the services; the ASSA ABLOY company in your country is controller for related
+    things such as support
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 stated_data:
-  statement: Device ID, IP address and activity logging for the smart products and app.
+  statement: Name, email, phone, password; who locks, unlocks or arms, and when; guests' names, contact details and PIN codes;
+    device, product and user IDs, IP address; app use; camera recordings viewed in the app and thumbnails. Fingerprints and
+    Auto-Unlock location stay on your devices.
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 recipients:
-  statement: 'ASSA ABLOY group companies; service providers including Amazon Web Services; monitoring partners, if
-    you subscribe; analytics and market research companies; guests you invite; and a buyer of the business.
-    Says it doesn''t sell or rent personal data.'
+  statement: ASSA ABLOY group companies; suppliers, including Amazon Web Services and SMS services; monitoring partners, if
+    you subscribe; analytics and market research companies; guests you invite; services you connect; a buyer of the business;
+    and where the law requires.
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 regions:
-  statement: 'Amazon Web Services may store data for Yale; some recipients are outside the UK, EU and EEA.'
+  statement: Doesn't say where data is kept. Amazon Web Services may store it for Yale, and some recipients are outside the
+    UK, EU and EEA.
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 transfers:
-  statement: Some recipients are outside the UK/EU/EEA; Yale uses standard contractual clauses for those transfers.
-  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
-training:
-  statement: Not stated in the policy.
+  statement: Standard contractual clauses approved by the UK government or the European Commission. You can ask for a copy.
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 retention:
-- data: Personal data
-  period: As long as needed for the purpose, under Yale's internal retention schedule
+- data: Activity feed logs in the Yale Home app
+  period: 30 days
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
-- data: Camera recordings viewed in the app
-  period: 3 days
+- data: Camera recordings viewed in the Yale Home app
+  period: 3 days. Other recordings stay on the camera until its memory is full
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+- data: Camera thumbnail images
+  period: 1 day for Yale Home, 7 days for Yale View; not stored for Yale Home View and Yale CCTV
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+- data: Other personal data
+  period: As long as its purpose needs, under an internal schedule. Anonymised statistics may be kept longer
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+answers:
+  purposes:
+    statement: Run your account, app and products, limit access to you and your guests, give support, record support calls,
+      keep things secure, improve the app, do market research, send marketing and follow the law.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell or rent personal data to third parties.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  advertising:
+    answer: 'yes'
+    statement: Used to tell you about products, with your consent or as a legitimate interest. Offers based on the products
+      you use need your consent. Unsubscribe in any email, change App Consents, or object to all direct marketing.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  access:
+    answer: 'yes'
+    statement: Ask for a copy of your data, including some of it in a machine-readable format you can move elsewhere.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  correction:
+    answer: 'yes'
+    statement: Ask for it to be corrected.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  deletion:
+    answer: 'yes'
+    statement: Ask for it to be erased, though your account may then end. Yale may refuse if it needs the data for the law
+      or a legal claim.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can ask Yale to stop using your data, for example to improve its products, or to restrict how it''s
+      used.'
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  complain:
+    answer: 'yes'
+    statement: 'UK: the Information Commissioner''s Office. Switzerland: the Federal Data Protection and Information Commissioner.
+      EU: your country''s data protection regulator.'
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+  requests:
+    statement: Email privacy@yale.co.uk, or the data protection officer, iSTORM, at dpo@istormsolutions.co.uk.
+    source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+user_controls:
+- statement: Agree to or stop offers based on your products, and app usage tracking, in App Consents in the app.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+- statement: Delete a stored fingerprint from the product at any time.
+  source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+- statement: Black out areas of a camera's view with the Privacy Zone feature.
   source: https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
 notes:
 - This is the European notice; other regions have their own versions on the same page.
+gaps:
+- The Yale Home Subscription Privacy Notice, which covers paid subscriptions, has not been read.
+- The notice of the ASSA ABLOY company in each country, which covers customer support, has not been read.

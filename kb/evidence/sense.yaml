@@ -1,0 +1,59 @@
+domain: sense
+policies:
+  main:
+    controllers.0:
+      section: Questions
+      from: Sense Labs, Inc.
+      to: Cambridge, MA 02139
+    stated_data:
+      section: Information Collected
+      from: The Sense system collects detailed data about
+      to: servers, where it is stored
+    recipients:
+      section: Disclosure of Personal Information
+      from: We do not disclose your personal information
+      to: assets to another company
+    regions:
+      section: Use of Information We Collect
+      from: Sense may store and process personal information
+      to: those of your country
+    retention.0:
+      section: Retention of your Personal Information
+      from: We retain your information for as long
+      to: our rights, property or products
+    answers.purposes:
+      section: Use of Information We Collect
+      from: To improve our Services. This includes
+      to: end users’ online activity
+    answers.sold:
+      section: 'California Residents: Your California Privacy Rights'
+      from: We do not currently sell and/or share
+      to: online advertising as set out below
+    answers.advertising:
+      section: Use of Information We Collect
+      from: To provide you with personalized promotions, offers
+      to: end users’ online activity
+    answers.automated_decisions:
+      section: Other U.S. Residents Privacy Rights
+      from: we do not engage in targeted advertising
+      to: or profiling activities
+    answers.access:
+      section: Questions
+      from: to access personal information we may have
+      to: please contact us at
+    answers.correction:
+      section: Your Information Choices and Changes
+      from: You may also send requests about your
+      to: changes to your information
+    answers.deletion:
+      section: Your Information Choices and Changes
+      from: If you terminate the Service and uninstall
+      to: collected for your Account
+    answers.object_or_limit:
+      section: Your Information Choices and Changes
+      from: requests to opt-out of sharing your personal
+      to: with third parties by emailing
+    answers.requests:
+      section: Questions
+      from: If you have any questions about this
+      to: Cambridge, MA 02139

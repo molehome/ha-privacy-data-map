@@ -1,0 +1,79 @@
+domain: pushover
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: Pushover, LLC ("Pushover"
+      to: provides online and mobile services
+    stated_data:
+      section: What Personal Information We Collect
+      from: you are required to provide an e-mail address
+      to: (collectively the "Registration Information")
+    recipients:
+      section: Disclosure to Third Parties
+      from: We share certain information with companies that may
+      to: sub-processors
+    regions:
+      section: International Data Transfers
+      from: Pushover is based in the United States
+      to: located in the United States
+    transfers:
+      section: International Data Transfers
+      from: this transfer is necessary for us
+      to: with users of the Service
+    retention.0:
+      section: Data Retention
+      from: Messages delivered to your devices are deleted
+      to: delivery has been verified
+    retention.1:
+      section: Data Retention
+      from: Messages that cannot be verified as delivered
+      to: deleted after 21 days
+    retention.2:
+      section: Data Retention
+      from: Web and API server logs containing
+      to: no longer than 21 days
+    retention.3:
+      section: Data Retention
+      from: Your Registration Information is retained for
+      to: duration of your account
+    retention.4:
+      section: Data Retention
+      from: These entries are retained for up
+      to: when your account is deleted
+    retention.5:
+      section: Your Rights Regarding Your Data
+      from: This data will be permanently deleted from
+      to: normal back-up expiration schedule
+    answers.purposes:
+      section: How We Use Your Personal Information
+      from: Provide you with the Service
+      to: Enforce the Pushover Terms of Use
+    answers.sold:
+      section: Disclosure to Third Parties
+      from: is not shared with or sold to
+      to: any person, company, or organization
+    answers.advertising:
+      section: How We Use Your Personal Information
+      from: Provide you with updates regarding Pushover
+      to: products and services
+    answers.access:
+      section: Your Rights Regarding Your Data
+      from: If you would like to download a copy
+      to: Export Account Data
+    answers.correction:
+      section: Your Rights Regarding Your Data
+      from: Depending on your location, you may also
+      to: Correct inaccurate personal information
+    answers.deletion:
+      section: Your Rights Regarding Your Data
+      from: If you would like to cancel your Pushover
+      to: Delete Account
+    answers.object_or_limit:
+      section: Your Rights Regarding Your Data
+      from: Restrict or object to certain processing
+      to: your personal information
+    answers.requests:
+      section: Your Rights Regarding Your Data
+      from: To exercise any of these rights, contact us
+      to: required by applicable law

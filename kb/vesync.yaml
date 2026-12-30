@@ -3,7 +3,7 @@ domain: vesync
 name: VeSync
 vendor: VeSync (Levoit, Cosori, Etekcity)
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,6 +12,9 @@ policies:
   version: Last modified and effective 31 August 2026
 scope:
 - global
+categories:
+- energy
+- occupancy
 controllers:
 - name: Vesync (US) Corporation, Vesync Technology Corporation and Arovast Corporation
   country: US
@@ -21,28 +24,104 @@ controllers:
   country: DE/GB
   role: representatives
   source: https://levoit.com/policies/privacy-policy
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: Device model, device ID, MAC and IP address, Wi-Fi name; history of device operation; precise location;
-    wellness data from compatible devices.
+  statement: Email, birth date, gender, orders, preferences; device model and ID, MAC and IP address, Wi-Fi name; history
+    of device use; precise location; support calls and messages; and wellness data, such as weight, heart rate and blood
+    pressure, if you sync or enter it.
   source: https://levoit.com/policies/privacy-policy
 recipients:
-  statement: Service providers (hosting, analytics, payments, IT, support, email), advertising and analytics providers,
-    VeSync group affiliates.
+  statement: VeSync companies; suppliers for hosting, analytics, payments, IT, support, email and marketing; advertisers,
+    social media and advertising platforms; apps you sync with; authorities; and a buyer of the business.
   source: https://levoit.com/policies/privacy-policy
 regions:
-  statement: Not named; wellness data is stored on the app's cloud server and processing may be subcontracted outside
-    your country.
+  statement: The country isn't named. Suppliers may process data outside your own country. Synced wellness data is stored
+    on the app's cloud server.
   source: https://levoit.com/policies/privacy-policy
 transfers:
-  statement: EU-US Data Privacy Framework, including the UK Extension.
+  statement: Certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework. Other transfers
+    follow this policy and the data protection laws that apply.
   source: https://levoit.com/policies/privacy-policy
 retention:
-- data: General
-  period: As long as reasonably necessary; backups may persist for a limited time after deletion
+- data: Personal data
+  period: 'No fixed period: as long as reasonably necessary, and longer for a complaint or likely legal case. After deletion,
+    copies may stay in backups for a limited time'
+  source: https://levoit.com/policies/privacy-policy
+answers:
+  purposes:
+    statement: Run your account, orders and devices, give support, recommend content and products, personalise features,
+      promote products, improve and develop products, prevent fraud and follow the law.
+    source: https://levoit.com/policies/privacy-policy
+  sold:
+    answer: some
+    statement: It says it doesn't sell data for money, but some advertising may count as a "sale" or "sharing" under US
+      state laws. That includes giving ad platforms your email address to find you and people like you.
+    source: https://levoit.com/policies/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for promotions and targeted adverts, and shared with ad platforms to reach you and similar people. Opt
+      out of that sharing under Settings > Privacy in the app, and unsubscribe from promotional emails.
+    source: https://levoit.com/policies/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://levoit.com/policies/privacy-policy
+  ai_processing:
+    answer: 'yes'
+    statement: AI may be used to analyse data, improve products or services and help with support. This may involve automated
+      processing of personal data.
+    source: https://levoit.com/policies/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://levoit.com/policies/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://levoit.com/policies/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://levoit.com/policies/privacy-policy
+  access:
+    answer: 'yes'
+    statement: See your data in your profile, download it in the app under Settings > Privacy, or ask for it.
+    source: https://levoit.com/policies/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Edit your profile and account settings, or ask for a correction.
+    source: https://levoit.com/policies/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Delete your account or data in the app under Settings > Account & Security, or ask. Data needed for legal,
+      tax or accounting reasons may be kept.
+    source: https://levoit.com/policies/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: In the EEA, UK and Switzerland you can do both. Elsewhere, only opt-outs from look-alike advertising and
+      promotional emails are given.
+    source: https://levoit.com/policies/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: In the EEA, UK and Switzerland, at any time, where your data is used with your consent. Some products or
+      services may then stop.
+    source: https://levoit.com/policies/privacy-policy
+  complain:
+    answer: some
+    statement: The section for the EEA, UK and Switzerland says you can complain to the data protection regulator.
+    source: https://levoit.com/policies/privacy-policy
+  requests:
+    statement: Use the app's privacy settings, the web form at vesync.com/legal/privacy/privacy-rights-request, or email
+      privacy@vesync.com. It checks who you are, and you can appeal a refusal.
+    source: https://levoit.com/policies/privacy-policy
+user_controls:
+- statement: Turn off "Data Sharing for Look-Alike Advertising" in the app, under Settings > Privacy.
+  source: https://levoit.com/policies/privacy-policy
+- statement: Turn off personalised recommendations in the app's privacy settings.
+  source: https://levoit.com/policies/privacy-policy
+- statement: Wellness data is collected only if you sync a compatible device, enter it or connect another health app.
   source: https://levoit.com/policies/privacy-policy
 notes:
 - 'The integration signs in with your VeSync email and password and polls the VeSync cloud every 60 seconds; two-factor
   authentication must be off: https://www.home-assistant.io/integrations/vesync/'
+gaps:
+- VeSync's children's privacy policy, its cookie policy and any separate notices for single products have not been read.

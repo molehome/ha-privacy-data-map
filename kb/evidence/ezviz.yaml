@@ -1,0 +1,63 @@
+domain: ezviz
+policies:
+  main:
+    controllers.0:
+      section: Data Controller
+      from: EZVIZ is the Controller in relation
+      to: services of ezviz.com/uk
+    stated_data:
+      section: What Information Do We Collect
+      from: 'Delivery information: name; delivery address; phone'
+      to: intend to purchase with; billing address
+    recipients:
+      section: Whom We Share Information with
+      from: EZVIZ group entities and affiliated companies
+      to: with your consent to the disclosure
+    regions:
+      section: Securing and Retention Your Information
+      from: we store your information on EZVIZ's
+      to: outside the UK (but in EEA)
+    transfers:
+      section: Securing and Retention Your Information
+      from: We will totally comply with all
+      to: ensure your information consistent security
+    retention.0:
+      section: Securing and Retention Your Information
+      from: until you delete or edit it
+      to: permitted by applicable laws
+    answers.purposes:
+      section: For What Purpose Do We Process Your Personal Information
+      from: to provide you with products and
+      to: by analyzing device data
+    answers.advertising:
+      section: For What Purpose Do We Process Your Personal Information
+      from: Sending you marketing materials relating to
+      to: for this marketing purpose
+    answers.access:
+      section: Your Rights
+      from: You shall have the right to
+      to: Process of your Personal Information
+    answers.correction:
+      section: Your Rights
+      from: right to demand that we correct
+      to: incorrect and/or incomplete
+    answers.deletion:
+      section: Your Rights
+      from: You shall have the right to
+      to: data protection laws and regulations
+    answers.object_or_limit:
+      section: Your Rights
+      from: right to restrict our Processing
+      to: it is related to such marketing
+    answers.withdraw_consent:
+      section: Your Rights
+      from: right to withdraw your consent at
+      to: consent before the withdrawal
+    answers.complain:
+      section: Your Rights
+      from: right to submit questions, suggestions or
+      to: responsible for data protection
+    answers.requests:
+      section: Contact Us
+      from: please do not hesitate to contact
+      to: website links or pages

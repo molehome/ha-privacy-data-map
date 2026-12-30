@@ -1,0 +1,83 @@
+domain: google_assistant_sdk
+policies:
+  main:
+    controllers.0:
+      section: When this policy applies
+      from: This Privacy Policy applies to all of
+      to: services offered by Google LLC
+    stated_data:
+      section: Media from your interactions
+      from: Google records your voice and audio
+      to: seconds before the activation
+    recipients:
+      section: For external processing
+      from: analyse and listen to samples of saved
+      to: audio recognition technologies
+    regions:
+      section: Data transfers
+      from: your information may be processed on servers
+      to: the country where you live
+    transfers:
+      section: Data transfers
+      from: Regardless of where your information is processed
+      to: protections described in this policy
+    retention.0:
+      section: Retaining your information
+      from: We’ll keep this data in your Google Account
+      to: choose to have it removed
+    retention.1:
+      section: Retaining your information
+      from: Other data is deleted or anonymised automatically
+      to: set period of time
+    retention.2:
+      section: Retaining your information
+      from: We keep some data until you delete
+      to: how often you use our services
+    retention.3:
+      section: Retaining your information
+      from: And some data we retain for longer
+      to: financial record-keeping
+    answers.purposes:
+      section: Why Google collects data
+      from: We use the information that we collect
+      to: for the following purposes
+    answers.advertising:
+      section: Provide personalised services, including content and ads
+      from: Depending on your settings, we may also
+      to: content from Google services
+    answers.ai_training:
+      section: publicly accessible sources
+      from: we may collect information that's publicly available
+      to: help train Google's AI models
+    answers.ai_processing:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: info in your Google Account
+    answers.ai_opt_out:
+      section: Provide personalised services, including content and ads
+      from: You may choose to allow certain Google
+      to: Workspace apps like Gmail and Drive
+    answers.access:
+      section: Exporting, removing & deleting your information
+      from: You can export a copy of content
+      to: a service outside of Google
+    answers.correction:
+      section: Managing, reviewing, and updating your information
+      from: you can always review and update information
+      to: visiting the services that you use
+    answers.deletion:
+      section: Exporting & deleting your information
+      from: To delete your information, you can
+      to: Delete your entire Google Account
+    answers.object_or_limit:
+      section: Personalisation and Activity controls
+      from: you can adjust history and personalisation controls
+      to: personalise your experience
+    answers.complain:
+      section: Data transfers
+      from: We work with the appropriate regulatory authorities
+      to: cannot resolve with you directly
+    answers.requests:
+      section: Ways to review & update your information
+      from: My Activity allows you to review and
+      to: using Google services

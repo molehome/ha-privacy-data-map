@@ -1,0 +1,61 @@
+domain: mypyllant
+policies:
+  main:
+    controllers.0:
+      section: Controller
+      from: The controller for the processing of your
+      to: Belper, Derbyshire, DE56 1JT
+    stated_data:
+      section: Personal data that you provide to Vaillant
+      from: We will ask for your first and
+      to: party installer will provide to you
+    recipients:
+      section: Transfers of personal data within the Vaillant Group
+      from: Subsidiary, parent or sister companies of Vaillant
+      to: such as Vaillant GmbH
+    regions:
+      section: Personal data that you provide to Vaillant
+      from: a duplicate is held in our Salesforce
+      to: Vaillant GmbH in Germany
+    transfers:
+      section: Personal Data transfers outside the UK
+      from: unless there is an adequacy decision by
+      to: with the UK IDTA Addendum
+    retention.0:
+      section: How Long we retain your Personal Data
+      from: We will retain your personal data in
+      to: your account in the App
+    retention.1:
+      section: How Long we retain your Personal Data
+      from: we retain this data for as long
+      to: lifetime of the Vaillant product
+    answers.purposes:
+      section: Our Lawful basis to process your Personal Data
+      from: To enable the management and monitoring of
+      to: ensuring the security of the app
+    answers.access:
+      section: Your Data Protection Rights
+      from: Access to your personal data
+    answers.correction:
+      section: Your Data Protection Rights
+      from: Correct any errors in your personal data
+    answers.deletion:
+      section: Your Data Protection Rights
+      from: Deletion of your personal data in certain
+      to: circumstances
+    answers.object_or_limit:
+      section: Your Data Protection Rights
+      from: Restrict how we use your personal data
+      to: process your personal data in certain
+    answers.withdraw_consent:
+      section: Your Data Protection Rights
+      from: you also have the right to withdraw
+      to: consent at any time
+    answers.complain:
+      section: Complaints
+      from: The competent supervisory authority in the UK
+      to: is the Data Protection Commission
+    answers.requests:
+      section: Your Data Protection Rights
+      from: You can contact our data protection officer
+      to: your data protection rights above

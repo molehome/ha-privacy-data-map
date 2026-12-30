@@ -1,0 +1,66 @@
+domain: pirateweather
+policies:
+  main:
+    controllers.0:
+      section: 13. How can you contact us about this notice?
+      from: Pirate Weather 108 Eastpark Dr
+      to: Ontario K1B 4C9 Canada
+    stated_data:
+      section: 1. What information do we collect?
+      from: Log and usage data is service-related
+      to: either precise or imprecise
+    recipients:
+      section: 4. When and with whom do we share your personal information?
+      from: We may share your data with third-party
+      to: our business to another company
+    retention.0:
+      section: 5. How long do we keep your information?
+      from: We will only keep your personal information
+      to: have an account with us
+    retention.1:
+      section: 10. CCPA Privacy Notice
+      from: 'Category G: 6 months'
+    retention.2:
+      section: 8. Account Information
+      from: Upon your request to terminate your account
+      to: comply with applicable legal requirements
+    answers.purposes:
+      section: 2. How do we process your information?
+      from: To facilitate account creation and authentication
+      to: such as to prevent harm
+    answers.sold:
+      section: 11. Virginia CDPA Privacy Notice
+      from: We have not sold any personal data
+      to: users, and other consumers
+    answers.advertising:
+      section: 2. How do we process your information?
+      from: To send administrative information to you
+      to: and other similar information
+    answers.access:
+      section: 14. How can you review, update, or delete the data we collect from you?
+      from: You have the right to request access
+      to: or delete it
+    answers.correction:
+      section: 14. How can you review, update, or delete the data we collect from you?
+      from: You have the right to request access
+      to: or delete it
+    answers.deletion:
+      section: 14. How can you review, update, or delete the data we collect from you?
+      from: You have the right to request access
+      to: or delete it
+    answers.object_or_limit:
+      section: 8. What are your privacy rights?
+      from: to restrict the processing of your personal
+      to: processing of your personal information
+    answers.withdraw_consent:
+      section: 8. What are your privacy rights?
+      from: If we are relying on your consent
+      to: lawful processing grounds other than consent
+    answers.complain:
+      section: 8. What are your privacy rights?
+      from: If you are located in the EEA
+      to: Data Protection and Information Commissioner
+    answers.requests:
+      section: 14. How can you review, update, or delete the data we collect from you?
+      from: To request to review, update, or delete
+      to: contact us at mail@pirateweather.net

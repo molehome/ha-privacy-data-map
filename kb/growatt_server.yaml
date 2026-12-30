@@ -3,45 +3,105 @@ domain: growatt_server
 name: Growatt
 vendor: Growatt
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Growatt privacy policy
+- title: Growatt Privacy Policy
   url: https://en.growatt.com/privacy-policy
-  version: Not dated
+  version: No date shown
 scope:
 - global
-controllers:
-- name: Growatt New Energy
-  country: Not stated
-  role: controller
-  source: https://en.growatt.com/privacy-policy
 categories:
 - energy
+controllers:
+- name: Growatt (the page footer says Growatt New Energy)
+  country: Not stated
+  role: Not stated
+  source: https://en.growatt.com/privacy-policy
 stated_data:
-  statement: To provide its online services, Growatt collects customer data, administrator data (given at registration)
-    and other supporting data.
+  statement: Name, gender, business name, address, email, phone, login details and password; messages to support; device
+    information, usage data and how you use its website and products; and data bought or taken from public and commercial
+    sources. Solar or battery readings aren't mentioned.
   source: https://en.growatt.com/privacy-policy
 recipients:
-  statement: Third parties such as distributors and installers who provide services like power station operations,
-    when needed.
+  statement: Group companies and partners; distributors and installers that provide services such as running power stations,
+    when a contract with you needs it; authorities and courts; a buyer of part of the business; and others with your consent.
   source: https://en.growatt.com/privacy-policy
 regions:
-  statement: 'May be processed in your country, or in other countries where Growatt, its affiliates, service
-    providers or partners operate.'
+  statement: Your own country, or other countries where Growatt, its affiliates, suppliers or partners are. None is named.
   source: https://en.growatt.com/privacy-policy
 transfers:
-  statement: 'Data from the EU may go to countries without an EU adequacy finding, using safeguards such as Standard
-    Contractual Clauses.'
-  source: https://en.growatt.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: 'For data from the EU: the European Commission''s standard contract terms, your consent, or making the data
+    anonymous first.'
   source: https://en.growatt.com/privacy-policy
 retention:
-- data: Corporate information
-  period: Deleted or anonymised when no longer needed for legal or industry purposes
+- data: Business information, as the policy calls it
+  period: As long as there is an ongoing, legitimate need, such as providing the service or meeting legal, tax and accounting
+    rules; then deleted or anonymised
   source: https://en.growatt.com/privacy-policy
+answers:
+  purposes:
+    statement: Provide its online services and support, understand devices and habits, analyse and improve its systems and
+      equipment, and, where the law allows, other purposes such as research and statistics.
+    source: https://en.growatt.com/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.growatt.com/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask for a copy of the information held about you.
+    source: https://en.growatt.com/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Have wrong or incomplete data corrected.
+    source: https://en.growatt.com/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: In some cases, you can ask for your data to be removed.
+    source: https://en.growatt.com/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to certain kinds of use, such as direct marketing, and restrict use under certain conditions.
+      It also lists a right about automated processing, in unclear wording.'
+    source: https://en.growatt.com/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time. Earlier use stays lawful, and Growatt may still use the data for another legal reason.
+    source: https://en.growatt.com/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority. It links to a list of the EU ones.
+    source: https://en.growatt.com/privacy-policy
+  requests:
+    statement: Email service@ginverter.com. You may have to put the request in writing, and it may refuse one it reasonably
+      thinks is deceptive, unenforceable or harmful to others' privacy.
+    source: https://en.growatt.com/privacy-policy
 gaps:
-- The policy describes Growatt's enterprise online services and says little about consumer inverter data, where
-  it is stored, or transfers.
+- The policy is written for business customers of Growatt's online services. It doesn't say how readings from home inverters
+  and batteries are treated.

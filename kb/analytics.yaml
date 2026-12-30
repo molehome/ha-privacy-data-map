@@ -3,7 +3,7 @@ domain: analytics
 name: Analytics
 vendor: Home Assistant (Open Home Foundation)
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,21 +12,103 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: Home Assistant project (Open Home Foundation)
+  country: Not stated
+  role: receives and processes the data; the page doesn't name a controller
+  source: https://www.home-assistant.io/integrations/analytics/
 stated_data:
-  statement: 'Basic: unique installation ID, version, installation type, country. Usage: integration names and custom
-    integration versions. Statistics: counts only. Diagnostics: crash reports.'
+  statement: 'Basic: unique installation ID, version, installation type, country (and US state) from your IP address. Usage:
+    names of integrations and apps, versions of custom ones, database. Statistics: counts of users, entities and automations.
+    Diagnostics: crash reports.'
   source: https://www.home-assistant.io/integrations/analytics/
 recipients:
-  statement: Home Assistant Analytics Receiver; diagnostics go to Sentry. Only aggregated totals are public.
+  statement: Home Assistant Analytics Receiver, stored with Cloudflare; crash reports go to Sentry and only Home Assistant
+    Core developers see them. Only anonymous totals are public.
   source: https://www.home-assistant.io/integrations/analytics/
 regions:
-  statement: Stored in Cloudflare's Key-Value store.
+  statement: Stored in Cloudflare's Key-Value store. No country is given.
+  source: https://www.home-assistant.io/integrations/analytics/
+transfers:
+  statement: Not stated in the policy.
   source: https://www.home-assistant.io/integrations/analytics/
 retention:
 - data: Analytics payloads
   period: Up to 60 days after the last update
   source: https://www.home-assistant.io/integrations/analytics/
+- data: Crash reports
+  period: Not stated in the policy.
+  source: https://www.home-assistant.io/integrations/analytics/
+answers:
+  purposes:
+    statement: Count installations, decide which integrations to work on, show manufacturers how many people use their devices,
+      help people discover integrations, and fix bugs from crash reports.
+    source: https://www.home-assistant.io/integrations/analytics/
+  sold:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  advertising:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  ai_training:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  ai_processing:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  ai_companies:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  ai_opt_out:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  automated_decisions:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  access:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  correction:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  deletion:
+    answer: some
+    statement: Your data is removed 60 days after the last update once you stop sharing. The page gives no way to have it
+      deleted sooner.
+    source: https://www.home-assistant.io/integrations/analytics/
+  object_or_limit:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  withdraw_consent:
+    answer: 'yes'
+    statement: Nothing is sent unless you opt in, and you can change what you share or turn it off at any time. It takes effect
+      immediately.
+    source: https://www.home-assistant.io/integrations/analytics/
+  complain:
+    answer: not_checked
+    statement: This documentation page doesn't say, and no privacy policy for analytics has been read.
+    source: https://www.home-assistant.io/integrations/analytics/
+  requests:
+    statement: Change or stop sharing in Settings > System > Analytics. The page gives no contact for requests about data
+      already sent.
+    source: https://www.home-assistant.io/integrations/analytics/
+user_controls:
+- statement: Choose basic, usage, statistics and diagnostics separately, or turn them all off, in Settings > System > Analytics.
+  source: https://www.home-assistant.io/integrations/analytics/
 notes:
 - Sends nothing unless sharing is turned on in Settings > System > Analytics; the panel shows which.
+- What was sent is also printed to your Home Assistant log.
+gaps:
+- The entry is based on the integration's documentation. The privacy notices linked at the foot of the Home Assistant site
+  have not been read.

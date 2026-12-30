@@ -1,0 +1,39 @@
+domain: analytics
+policies:
+  main:
+    controllers.0:
+      section: Analytics (introduction)
+      from: lets you voluntarily share usage information
+      to: with the Home Assistant project
+    stated_data:
+      section: What can be shared
+      from: A unique identifier for your installation
+      to: The Home Assistant installation type
+    recipients:
+      section: Data storage and processing
+      from: All data is received and processed by
+      to: Analytics Receiver
+    regions:
+      section: Data storage and processing
+      from: Your data is stored in
+      to: Key-Value store
+    retention.0:
+      section: Data storage and processing
+      from: for a maximum of 60 days
+      to: since the last update
+    answers.purposes:
+      section: Why share?
+      from: integration usage numbers help the Home Assistant team
+      to: help new users decide what to try
+    answers.deletion:
+      section: Changing or disabling analytics
+      from: Any data related to your installation is removed
+      to: 60 days without an update
+    answers.withdraw_consent:
+      section: Changing or disabling analytics
+      from: You can change which options you share
+      to: takes effect immediately
+    answers.requests:
+      section: Changing or disabling analytics
+      from: You can change which options you share
+      to: Disabling an option

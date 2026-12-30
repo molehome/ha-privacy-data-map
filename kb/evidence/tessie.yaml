@@ -1,0 +1,70 @@
+domain: tessie
+policies:
+  main:
+    controllers.0:
+      section: 1. Parties and scope
+      from: Where Customer processes its own personnel’s data
+      to: as Customer’s processor
+    stated_data:
+      section: Privacy
+      from: Tessie collects Vehicle Identification Numbers (VINs)
+      to: with an account
+    recipients:
+      section: Sub-processors
+      from: Google LLC
+      to: AppsFlyer Ltd
+    regions:
+      section: 3. International transfers
+      from: Tessie is established in the United States
+      to: shown in the Sub-processor List
+    transfers:
+      section: 3. International transfers
+      from: Tessie does not participate in the EU-U.S.
+      to: therefore made under the SCCs
+    retention.0:
+      section: Privacy
+      from: We will only keep your personal information
+      to: required or permitted by law
+    retention.1:
+      section: 2.8 Return and deletion
+      from: copies in backups, when those backups expire
+      to: within 30 days
+    answers.purposes:
+      section: Privacy
+      from: for the sole purpose of providing you
+    answers.sold:
+      section: Privacy
+      from: will never sell, rent, or share personal information
+      to: legally forced to share it
+    answers.advertising:
+      section: 2.2 Tessie’s own purposes
+      from: Tessie does not sell Personal Data
+      to: vehicle data for advertising
+    answers.access:
+      section: Privacy
+      from: You own all of your data
+      to: delete it at any time
+    answers.correction:
+      section: Privacy
+      from: You may review, change, or delete
+      to: at any time by visiting
+    answers.deletion:
+      section: Privacy
+      from: Upon your request to delete your account
+      to: comply with legal requirements
+    answers.object_or_limit:
+      section: 2.6 Assistance
+      from: in responding to data subject requests
+      to: portability, objection
+    answers.withdraw_consent:
+      section: Privacy
+      from: You agree to allow us to obtain
+      to: revoke your consent at anytime
+    answers.complain:
+      section: Privacy
+      from: If you are resident in the European
+      to: data protection supervisory authority
+    answers.requests:
+      section: Privacy
+      from: You may review, change, or delete
+      to: at any time by visiting

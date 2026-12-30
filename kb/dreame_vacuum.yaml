@@ -3,42 +3,115 @@ domain: dreame_vacuum
 name: Dreame Vacuum (custom)
 vendor: Dreame
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Dreame Privacy Policy
+- title: Dreame Privacy Policy (US website)
   url: https://www.dreametech.com/pages/privacy-policy
-  version: Not dated
+  version: Last updated 31 October 2023
 scope:
 - global
+categories:
+- images
+- occupancy
 controllers:
 - name: Dreame International (Hongkong) Limited and affiliates
   country: HK
   role: controller
   source: https://www.dreametech.com/pages/privacy-policy
-categories:
-- images
-- occupancy
 stated_data:
-  statement: Personal data collected through Dreame's products, apps and services, as described in the policy.
+  statement: Name, username, email, password; orders, delivery and billing details, phone; support messages and the products
+    you own; IP address, browser, operating system, language and visit times. It doesn't mention maps, camera images
+    or cleaning data from robots.
   source: https://www.dreametech.com/pages/privacy-policy
 recipients:
-  statement: 'Service providers for IT, support, email, login, payment and statistics; subsidiaries; third parties
-    you authorise; and a buyer of the business.'
+  statement: Suppliers for IT, support, email, login, payment, push messages and statistics; delivery companies; its
+    subsidiaries and affiliates; others you agree to; authorities; and a buyer of the business. Advertisers may get combined,
+    anonymous information.
   source: https://www.dreametech.com/pages/privacy-policy
 regions:
-  statement: Dreame runs data centres in the United States, Germany and Singapore, and stores your data on the server
-    for the region you live in.
+  statement: Data centres in the United States, Germany and Singapore, chosen by the region you live in. Data of EU users
+    is stored in Germany.
   source: https://www.dreametech.com/pages/privacy-policy
 transfers:
-  statement: 'May be transferred outside your country to affiliated companies and service providers, for example for
-    repairs and returns, in line with local law.'
-  source: https://www.dreametech.com/pages/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: Sent abroad only to provide products or services, such as repairs and returns, or as you agree. It says
+    appropriate safeguards are put in place but doesn't name them.
   source: https://www.dreametech.com/pages/privacy-policy
 retention:
 - data: Personal data
-  period: For the purposes in the policy, or as local law requires
+  period: 'No fixed period: until its purpose is met, you ask for deletion, or the product or service ends; longer where
+    the law, research or statistics need it'
   source: https://www.dreametech.com/pages/privacy-policy
+answers:
+  purposes:
+    statement: Show its products and services, run your account, handle and deliver orders, give support, and send marketing
+      if you agree.
+    source: https://www.dreametech.com/pages/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreametech.com/pages/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: With your consent, it uses your phone and email for marketing, and partners may show adverts based on
+      your browsing and interests. You can refuse marketing messages at any time.
+    source: https://www.dreametech.com/pages/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreametech.com/pages/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreametech.com/pages/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreametech.com/pages/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreametech.com/pages/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreametech.com/pages/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask by email to see your data, and for a record of it. The record is free where local law says so; other
+      requests may cost a reasonable fee.
+    source: https://www.dreametech.com/pages/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask by email to have wrong or incomplete data corrected or added to.
+    source: https://www.dreametech.com/pages/privacy-policy
+  deletion:
+    answer: some
+    statement: Where local law gives you the right, which it says includes the EU and California. Copies in backups may
+      take longer to go.
+    source: https://www.dreametech.com/pages/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'EU: you can have use of your data limited. California: you can opt out of certain uses and disclosures.
+      No general right to object is given.'
+    source: https://www.dreametech.com/pages/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: By email. It stops using your data within a reasonable time, and some services may stop working for you.
+      Earlier use stays valid.
+    source: https://www.dreametech.com/pages/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: If you're not happy with its reply, complain to the regulator where you live. It will tell you how if
+      you ask.
+    source: https://www.dreametech.com/pages/privacy-policy
+  requests:
+    statement: Email privacy@dreame.tech in writing, with enough detail to prove who you are. EU users can also contact
+      the data protection officer at dpo.sg@dreame.tech or the EU representative at representative.dreame@herrero.es.
+    source: https://www.dreametech.com/pages/privacy-policy
+notes:
+- custom integration
+gaps:
+- This policy says it applies when you use Dreame's websites. The Dreamehome app, which the robots use, may have its
+  own policy, which has not been read.

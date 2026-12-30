@@ -3,46 +3,112 @@ domain: melcloud
 name: MELCloud
 vendor: Mitsubishi Electric
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Mitsubishi Electric Europe Customer Privacy Policy (linked from MELCloud)
+- title: MEU Customer Privacy Policy, Mitsubishi Electric Europe (linked from MELCloud)
   url: https://europe.mitsubishielectric.com/en/privacy/
-  version: Not dated
+  version: Last updated 27 November 2024
 scope:
 - EU
 - GB
-controllers:
-- name: Mitsubishi Electric Europe B.V. and group members
-  country: NL
-  role: controller
-  source: https://europe.mitsubishielectric.com/en/privacy/
 categories:
 - occupancy
 - energy
+controllers:
+- name: Mitsubishi Electric Europe B.V. and members of its group (which branch is responsible depends on where you are)
+  country: Not stated
+  role: controller
+  source: https://europe.mitsubishielectric.com/en/privacy/
 stated_data:
-  statement: Personal data you give Mitsubishi Electric and data from your use of its websites and services, including
-    IP address and browser details.
+  statement: Name, address, email, phone, date of birth, interests; payment and purchase details; messages and survey answers;
+    IP address, browser, location and usage data from its websites; and data from public sources and third parties. Heating
+    and cooling data isn't mentioned.
   source: https://europe.mitsubishielectric.com/en/privacy/
 recipients:
-  statement: 'Service providers, contractors, agents and professional advisers; and other Mitsubishi Electric group
-    companies.'
+  statement: Suppliers, contractors, agents and advisers; other Mitsubishi Electric companies; business partners; a buyer
+    or merged business and its advisers; and courts, regulators and police.
   source: https://europe.mitsubishielectric.com/en/privacy/
 regions:
-  statement: Stored on Mitsubishi Electric's own servers or on secure servers run by vetted third-party service
-    providers.
+  statement: On its own servers or those of checked suppliers. It may be stored outside your country. No countries are named.
   source: https://europe.mitsubishielectric.com/en/privacy/
 transfers:
-  statement: Transfers from the EEA or UK to other countries may need extra safeguards, which the policy says it
-    applies.
-  source: https://europe.mitsubishielectric.com/en/privacy/
-training:
-  statement: Not stated in the policy.
+  statement: 'From the EEA or UK: an adequacy decision, including the EU-US Data Privacy Framework and its UK Extension; otherwise
+    EU or UK standard contractual clauses, a supplier''s Binding Corporate Rules or other legal grounds. You can ask for a
+    copy.'
   source: https://europe.mitsubishielectric.com/en/privacy/
 retention:
 - data: Personal data
-  period: As long as necessary for the processing purposes, based on business and legal needs
+  period: As long as needed for its purposes and related ones, such as until the time limit for claims ends. Then anonymised
+    or destroyed. No fixed periods are given
   source: https://europe.mitsubishielectric.com/en/privacy/
+answers:
+  purposes:
+    statement: Carry out contracts and answer you, marketing, research and product development, check service quality and
+      fraud, tell you about changes, show relevant website content, reorganise or sell the business, and follow the law.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  advertising:
+    answer: 'yes'
+    statement: Used to market its own and selected partners' products by post, email, SMS, phone and fax, with consent where
+      the law requires it. Opt out at any time with the link in electronic messages or the enquiry form.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  access:
+    answer: 'yes'
+    statement: Ask how your data is used and for a copy of what you gave it, under certain conditions.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong data to be updated, and tell it when your details change.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion of data it no longer has a lawful reason to use.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to use based on legitimate interests, unless its reasons outweigh yours, and to marketing at
+      any time; and limit use while a complaint is being looked into.'
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent, so that it stops that use.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority where you live or work, or where the breach happened. For the UK, the Information
+      Commissioner; for the Netherlands, the Autoriteit Persoonsgegevens.
+    source: https://europe.mitsubishielectric.com/en/privacy/
+  requests:
+    statement: Use the General Data Protection Enquiry form linked from the policy. It checks that you have the right, and
+      replies within a month in most cases.
+    source: https://europe.mitsubishielectric.com/en/privacy/
 notes:
 - MELCloud's 'Privacy' link opens this group-wide policy; it has no MELCloud-specific section.
+gaps:
+- The list of which branch is the controller in each country has not been read.
+- The policy doesn't say what heat pumps and air conditioners connected to MELCloud report.

@@ -1,0 +1,14 @@
+domain: radio_browser
+policies:
+  main:
+    controllers.0:
+      section: Radio Browser
+      from: The directory is free and community-maintained
+    stated_data:
+      section: Data updates
+      from: The station directory is fetched live
+      to: each time you browse it
+    answers.purposes:
+      section: Data updates
+      from: The station directory is fetched live
+      to: each time you browse it

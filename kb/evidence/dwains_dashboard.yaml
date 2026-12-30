@@ -1,0 +1,6 @@
+domain: dwains_dashboard
+policies:
+  main:
+    controllers.0:
+      section: Footer
+      from: is maintained by dwainscheeren

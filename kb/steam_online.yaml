@@ -3,40 +3,123 @@ domain: steam_online
 name: Steam
 vendor: Valve
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Steam Privacy Policy Agreement
   url: https://store.steampowered.com/privacy_agreement/
-  version: Not dated
+  version: Revised 14 February 2025
 scope:
 - global
+categories:
+- media
 controllers:
 - name: Valve Corporation
   country: US
   role: controller
   source: https://store.steampowered.com/privacy_agreement/
-categories:
-- media
 stated_data:
-  statement: Personal data that identifies you or can be connected to you, including data needed to detect and prevent
-    fraud and cheating.
+  statement: Email, country, user name, password, Steam ID; payment and card details with name and address; chats, posts
+    and support messages; browser, device and IP address details, crash data; games, playtime, progress and preferences;
+    and data used to detect fraud and cheating.
   source: https://store.steampowered.com/privacy_agreement/
 recipients:
-  statement: 'Valve subsidiaries; customer support, content delivery and game server providers; other players and
-    partners, who can see some account details; and a buyer of the business. Says it doesn''t sell personal
-    data.'
+  statement: Valve companies; payment, support, content delivery and game server providers; game developers and publishers;
+    authorities; and a buyer of the business. Anyone can look up your persona name, avatar, cheating bans and whatever your
+    profile makes public.
   source: https://store.steampowered.com/privacy_agreement/
 regions:
   statement: Not stated in the policy.
   source: https://store.steampowered.com/privacy_agreement/
 transfers:
-  statement: As a US company with a worldwide service, Valve may transfer data outside the EEA, UK or Switzerland,
-    with additional safeguards.
+  statement: 'For the EEA, UK and Switzerland: Standard Contractual Clauses approved by the European Commission and the
+    UK regulator, and the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.'
   source: https://store.steampowered.com/privacy_agreement/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: As long as its purposes need or the law requires, then deleted, blocked or anonymised
+  source: https://store.steampowered.com/privacy_agreement/
+- data: Transaction data
+  period: Up to 10 years where tax and commercial law requires
+  source: https://store.steampowered.com/privacy_agreement/
+- data: A deleted account
+  period: Can be restored for 30 days, then its data is deleted. Matches you played are kept but anonymised
+  source: https://store.steampowered.com/privacy_agreement/
+- data: Fraud and cheating data
+  period: The minimum time needed. If a violation is found, until the legal time limit or case ends
+  source: https://store.steampowered.com/privacy_agreement/
+answers:
+  purposes:
+    statement: Provide the gaming service, take payments, check you aren't a bot, recommend content, send marketing, analyse
+      and improve services, detect fraud and cheating, and follow the law.
+    source: https://store.steampowered.com/privacy_agreement/
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell personal data, and hasn't in the past 12 months.
+    source: https://store.steampowered.com/privacy_agreement/
+  advertising:
+    answer: 'yes'
+    statement: Used for recommendations and offers in Steam, and for marketing emails about similar products or with your
+      consent. Unsubscribe or choose email types at any time. Turn off recommendations in the Steam client's settings.
+    source: https://store.steampowered.com/privacy_agreement/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://store.steampowered.com/privacy_agreement/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://store.steampowered.com/privacy_agreement/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://store.steampowered.com/privacy_agreement/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://store.steampowered.com/privacy_agreement/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://store.steampowered.com/privacy_agreement/
+  access:
+    answer: 'yes'
+    statement: Everyone can use the Privacy Dashboard. In the EEA, UK and Switzerland you also have a right to a free copy,
+      and California residents can ask what is collected.
+    source: https://store.steampowered.com/privacy_agreement/
+  correction:
+    answer: 'yes'
+    statement: Everyone can change it in the Privacy Dashboard.
+    source: https://store.steampowered.com/privacy_agreement/
+  deletion:
+    answer: 'yes'
+    statement: Everyone can delete items in the Privacy Dashboard, or ask support to delete the account. Some data may be
+      kept, such as tax records.
+    source: https://store.steampowered.com/privacy_agreement/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Object: everyone, in the Privacy Dashboard. Limit: only in the EEA, UK and Switzerland.'
+    source: https://store.steampowered.com/privacy_agreement/
+  withdraw_consent:
+    answer: 'yes'
+    statement: Withdraw it for marketing emails at any time. Data collected only with your consent is deleted once you withdraw
+      it.
+    source: https://store.steampowered.com/privacy_agreement/
+  complain:
+    answer: some
+    statement: In the EEA, UK and Switzerland, to a supervisory authority.
+    source: https://store.steampowered.com/privacy_agreement/
+  requests:
+    statement: Log in at help.steampowered.com and open the data page for your account, called the Privacy Dashboard. You
+      can also use a web form or write to Valve's data protection officer. California residents can email questions@valvesoftware.com.
+    source: https://store.steampowered.com/privacy_agreement/
+user_controls:
+- statement: Choose what other people and apps can see on your Steam Community profile page.
+  source: https://store.steampowered.com/privacy_agreement/
+- statement: Turn off recommendations and notifications in the Interface section of the Steam client's settings.
+  source: https://store.steampowered.com/privacy_agreement/
+- statement: Choose which emails you get on the email settings page.
   source: https://store.steampowered.com/privacy_agreement/
 notes:
 - The integration reads the online status and current game of the Steam accounts you add.

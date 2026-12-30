@@ -3,50 +3,121 @@ domain: sleepiq
 name: SleepIQ
 vendor: Sleep Number
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Sleep Number Privacy Policy
   url: https://www.sleepnumber.com/pages/legal-privacy-policy
-  version: Not dated
+  version: Last updated 1 August 2026
 - title: Sleep Number Privacy Policy (printable version)
   url: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
   version: Last updated 1 August 2026
 scope:
 - US
-controllers:
-- name: Sleep Number Corporation
-  country: US
-  role: controller
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
 categories:
 - health
 - occupancy
+controllers:
+- name: SNBR Inc. and Sleep Number Retail Corporation (together "Sleep Number")
+  country: US
+  role: controller
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 stated_data:
-  statement: Sleep Health Data collected through the SleepIQ technology platform, used to provide your SleepIQ score
-    and insights about your sleep and biosignals.
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+  statement: Name, email, phone, birth year, gender, height, weight; health conditions and sleep habits you enter; heart rate,
+    breathing, movement, sleep and time in bed, body and bed temperature; bed settings, Wi-Fi, IP and MAC address, rough bed
+    location; purchases and online activity.
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 recipients:
-  statement: 'Affiliates; vendors and partners; government, law enforcement, insurers and courts where the law
-    requires; and a buyer of the business. Says Sleep Health Data isn''t sold or used for targeted
-    advertising; other personal information may go to advertising partners.'
+  statement: Its parent, subsidiaries and affiliates; suppliers and partners for support, delivery, finance and research;
+    advertising partners and social media platforms, but not for Sleep Health Data; authorities, insurers and courts where
+    the law requires; and a buyer of the business.
   source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 regions:
   statement: Not stated in the policy.
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 transfers:
-  statement: 'Data from EU visitors may be transferred and used outside the EU; no safeguards are named.'
+  statement: Products are offered only in the US. If you use the services from the EU, your data may be moved and used outside
+    it. No safeguard is named.
   source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
-training:
-  statement: Not stated in the policy.
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
 retention:
-- data: Sleep Health Data
-  period: Until you withdraw consent or send a verified deletion request
+- data: Personal information
+  period: As long as needed for the policy's purposes, unless the law requires or allows longer. No fixed periods are given
   source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+- data: Sleep Health Data
+  period: Until you withdraw consent, or say you've stopped using the services and send a verified deletion request
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+answers:
+  purposes:
+    statement: Give you sleep scores and insights, support, delivery and warranty; recommend products and features; marketing;
+      rewards; security and fraud checks; improve and develop products; and sleep research if you join a study.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  sold:
+    answer: some
+    statement: Not sold for money. Contact details, website activity, products considered and device identifiers go to advertising
+      partners, which some states' laws may call selling. It says Sleep Health Data isn't included.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  advertising:
+    answer: some
+    statement: Contact, purchase and browsing data is, and you can opt out of marketing and of targeted adverts. It says Sleep
+      Health Data isn't given to advertising partners, but it's used to recommend products and services to you.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  access:
+    answer: 'yes'
+    statement: Ask what it has collected, where from, why and who received it, and for the specific data. It comes in a portable
+      format where technically possible.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong data to be corrected. It checks that the data is wrong first.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion. It may keep what it needs for warranty, recalls, fraud prevention and other internal uses,
+      or remove what identifies you instead of deleting.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  object_or_limit:
+    answer: some
+    statement: You can opt out of marketing, and of sharing with advertising partners. Privacy Mode stops new sleep data being
+      sent. No general right to object or limit use is given.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  withdraw_consent:
+    answer: 'yes'
+    statement: 'For Sleep Health Data, at any time: call 1-800-554-0184 or delete your sleeper profile in the app. Some services
+      may then stop.'
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
+  requests:
+    statement: Use www.sleepnumber.com/privacy-form, call 1-800-554-0184 or go to a Sleep Number store. You must prove your
+      identity, and you can appeal if it doesn't act. An agent can email privacy@sleepnumber.com.
+    source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 user_controls:
-- statement: Sleep Number says it does not sell Sleep Health Data or use it for targeted advertising.
-  source: https://www.sleepnumber.com/pages/legal-privacy-policy
+- statement: Privacy Mode in the Sleep Number app stops new Sleep Health Data being sent. Data already collected is kept,
+    and features such as the SleepIQ score stop working.
+  source: https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf
 gaps:
 - The policy doesn't state where data is stored.
+- The separate Sleep Health Data Privacy Policy, which gives more detail on sleep data, has not been read.

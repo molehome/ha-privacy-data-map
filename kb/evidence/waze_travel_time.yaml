@@ -1,0 +1,83 @@
+domain: waze_travel_time
+policies:
+  main:
+    controllers.0:
+      section: Contact Waze - Privacy Concerns Reports
+      from: The data controller responsible for your information
+      to: Tel Aviv, Israel
+    stated_data:
+      section: Information that is being collected
+      from: Detailed location, travel and route information
+      to: even when you are not using the
+    recipients:
+      section: When Waze shares your information
+      from: Waze is a Google-owned entity and may
+      to: help us with customer service
+    regions:
+      section: Data Transfers
+      from: We store data on servers located around
+      to: country where you live
+    transfers:
+      section: Data Transfers
+      from: Regardless of where your information is processed
+      to: protections described in this policy
+    retention.0:
+      section: How Waze retains data we collect
+      from: Information retained until you remove it
+      to: remove it and/or update it
+    retention.1:
+      section: How Waze retains data we collect
+      from: Information retained until your Waze Account
+      to: reports you have submitted is also removed
+    retention.2:
+      section: How Waze retains data we collect
+      from: in some cases, you don’t need to
+      to: delete them after their occurrence
+    retention.3:
+      section: How Waze retains data we collect
+      from: Information retained for extended time periods
+      to: Direct communications with Waze
+    retention.4:
+      section: Deleting your information
+      from: This process generally takes around 2 months
+      to: deletion request was made
+    answers.purposes:
+      section: Why Waze collects data
+      from: We use your information to deliver our
+      to: develop new features or services
+    answers.sold:
+      section: When Waze shares your information
+      from: Waze does not sell, rent or lease
+      to: information to third parties
+    answers.advertising:
+      section: 'Ads on Waze: Personalized Ads'
+      from: Depending on your settings, you may also
+      to: not be personalized to you
+    answers.access:
+      section: Controlling your personal information
+      from: You can always review and update certain
+      to: function on the Waze website
+    answers.correction:
+      section: Controlling your personal information
+      from: You can always review and update certain
+      to: your home, work and favorites
+    answers.deletion:
+      section: Deleting your information
+      from: If you would like us to delete
+      to: from our back-up systems
+    answers.object_or_limit:
+      section: Data Subjects’ Rights
+      from: your right to request access to, review
+      to: object to the processing of your information
+    answers.withdraw_consent:
+      section: European Requirements
+      from: We ask for your agreement to process
+      to: withdraw your consent at any time
+    answers.complain:
+      section: Data Subjects’ Rights
+      from: you can contact your local data protection
+      to: rights under local law
+    answers.requests:
+      section: Data Subjects’ Rights
+      from: If you have questions or requests related
+      to: 'at: privacy@waze.com'

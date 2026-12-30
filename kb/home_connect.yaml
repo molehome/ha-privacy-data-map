@@ -3,45 +3,127 @@ domain: home_connect
 name: Home Connect
 vendor: Home Connect (BSH)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Home Connect app data protection information (GB)
   url: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
-  version: Not dated
+  version: As of August 2025
 scope:
 - GB
+categories:
+- energy
+- occupancy
 controllers:
 - name: Home Connect GmbH (Munich)
   country: DE
   role: controller
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: Account data and appliance usage data, including programme selection and progress, used for statistics
-    such as energy consumption; usage by other people you let use your appliances is stored too.
+  statement: Name, email, country, language; approximate location; appliance serial number, MAC address, settings, programmes,
+    status and faults; camera images; app use; service history; comments. Use by other people you give access to is stored
+    too.
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 recipients:
-  statement: 'Hosting, programming, AI and hotline service providers; companies affiliated with the operator; third-
-    party services where needed for a contract or with your consent; and authorities where the law
-    requires.'
+  statement: Companies in the BSH group; suppliers for hosting, programming, AI-supported services and hotlines; Adobe and
+    Optimizely, for app use; third-party services you use through the app; others with your consent or a legitimate interest;
+    and authorities where the law requires.
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 regions:
-  statement: 'App usage data collected with your permission is stored on servers in the EU; nothing is said about
-    other data.'
+  statement: Data on how you use the app is stored on Adobe's and Optimizely's servers in the EU. It doesn't say where appliance
+    or account data is stored.
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 transfers:
-  statement: Content such as recipes you create may be transferred to other BSH companies, including internationally,
-    for technical processing.
-  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
-training:
-  statement: Data may be used to improve the products and services of the operator and its affiliated companies,
-    especially the appliances; AI training is not mentioned.
+  statement: Data may go outside the EEA under an adequacy decision, EU standard contractual clauses or your consent. You
+    can ask for a list of recipients and a copy of the agreements.
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
 retention:
-- data: Appliance usage data
-  period: 30 days in personalised form, then pseudonymised
+- data: Account data
+  period: Until you delete your account
   source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+- data: Appliance usage data
+  period: 30 days in personalised form, then pseudonymised while there is a legitimate interest, then anonymised. It can still
+    be linked to you for maintenance and repair services
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+- data: Name, contact details and appliance data for product recalls
+  period: 30 years
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+- data: Survey answers
+  period: Anonymised after 12 months
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+answers:
+  purposes:
+    statement: Run the app, account and appliances, send updates and notices, handle recalls, maintenance and faults, improve
+      products and AI models, bill for use, compile anonymous statistics and, with consent, market and do market research.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  advertising:
+    answer: some
+    statement: Used for marketing and market research only if you agree. You can withdraw that and change your choices in
+      the account's Preference Centre.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  ai_training:
+    answer: 'yes'
+    statement: Appliance and app usage data is used to improve products, including AI models, for example to recognise how
+      full a fridge is or how brown food in the oven is.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  ai_processing:
+    answer: some
+    statement: AI first filters comments and feedback, for example on recipes, and a person checks doubtful cases. Some suppliers
+      also provide AI-supported services, which aren't described.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  ai_companies:
+    answer: 'yes'
+    statement: Suppliers of AI-supported services are among the companies that process data for it. None is named.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  ai_opt_out:
+    answer: some
+    statement: There's no choice about AI itself. In the app you can object to the use of appliance usage data that isn't
+      needed to control the appliance.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  access:
+    answer: 'yes'
+    statement: Ask what data is stored about you, and get certain data in a machine-readable format.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  correction:
+    answer: 'yes'
+    statement: Edit your details in the account, or ask for wrong data to be corrected or incomplete data completed.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  deletion:
+    answer: 'yes'
+    statement: Delete your account in the app, or ask for deletion. Some data is kept for a set period, for example where
+      the law requires or a contract needs it.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object at any time where the reason is a legitimate interest, or have data blocked in cases the law
+      sets out.'
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, usually with a setting in the app. Earlier use stays lawful.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  complain:
+    answer: 'yes'
+    statement: 'To the data protection authority where you live, or the one responsible for Home Connect: the Bavarian State
+      Office for Data Protection Supervision.'
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+  requests:
+    statement: Use the contact details in the app. UK residents can also email the data protection officer at Data-Protection-GB@bshg.com.
+    source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+user_controls:
+- statement: Disconnect an appliance from the Home Connect server or turn off its Wi-Fi. App control then stops.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+- statement: Turn off the analysis of how you use the app. It may be on by default, depending on your country.
+  source: https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection
+gaps:
+- Third-party services used through the app, and SingleKey ID sign-in (Robert Bosch GmbH), have their own policies, which
+  haven't been read.

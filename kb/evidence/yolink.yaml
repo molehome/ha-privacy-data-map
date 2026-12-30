@@ -1,0 +1,30 @@
+domain: yolink
+policies:
+  main:
+    controllers.0:
+      section: YoSmart Privacy Policy
+      from: YoSmart Inc
+      to: respect your concerns about privacy
+    stated_data:
+      section: 1. What information we collect
+      from: we collect information when you register an
+      to: browser type information
+    recipients:
+      section: 4. Information We Share
+      from: We may use or disclose your personal
+      to: federal government requirements
+    answers.purposes:
+      section: 2. How we use the information
+      from: To provide you with YoSmart and other
+      to: monitor and report compliance issues
+    answers.sold:
+      section: 4. Information We Share
+      from: Without your consent, we will not sell
+      to: for direct marketing purposes
+    answers.advertising:
+      section: 2. How we use the information
+      from: To provide marketing and promotion work
+    answers.requests:
+      section: 6. Contact us
+      from: 25172 Arctic Ocean Drive
+      to: service@yosmart.com

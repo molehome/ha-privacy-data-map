@@ -1,0 +1,79 @@
+domain: todoist
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: refers to Todoist Inc., a company registered
+      to: and this Policy applies
+    stated_data:
+      section: 1. Information We Collect
+      from: you will be asked to provide your name
+      to: searches you conduct
+    recipients:
+      section: 4. Who We Share Your Personal Information With
+      from: who we rely on for data storage
+      to: backend support for our Services
+    regions:
+      section: 7. Where We Store Your Information
+      from: Your Information will be processed by our
+      to: for storage and processing
+    transfers:
+      section: 7. Where We Store Your Information
+      from: based on European Commission-approved or UK Government-approved
+      to: data protection laws
+    retention.0:
+      section: 8. How Long We Store Your Information
+      from: is kept for as long as necessary
+      to: transaction records
+    retention.1:
+      section: 10. Your European rights
+      from: only an encrypted copy of your Information
+      to: for 90 days
+    answers.purposes:
+      section: 2. How We Use Your Personal Information
+      from: We will use your Information to perform
+      to: required by law
+    answers.advertising:
+      section: 2. How We Use Your Personal Information
+      from: We will send you emails with daily
+      to: at the bottom of each communication
+    answers.ai_training:
+      section: 2. How We Use Your Personal Information
+      from: we do not use information we collect
+      to: machine learning models
+    answers.ai_processing:
+      section: 1. Information We Collect
+      from: Our Services include features enabled by artificial
+      to: based on your Prompts
+    answers.ai_companies:
+      section: 4. Who We Share Your Personal Information With
+      from: We may disclose Information we receive to
+      to: backend support for our Services
+    answers.access:
+      section: 10. Your European rights
+      from: You have the right to access Information
+      to: who we share it with
+    answers.correction:
+      section: 10. Your European rights
+      from: You have the right to correct any
+      to: inaccurate
+    answers.deletion:
+      section: 10. Your European rights
+      from: You have the right to delete your
+      to: production systems
+    answers.object_or_limit:
+      section: 10. Your European rights
+      from: You may have the right to object
+      to: direct marketing purposes
+    answers.withdraw_consent:
+      section: 2. How We Use Your Personal Information
+      from: Your consent can be withdrawn at any
+      to: at the bottom of each communication
+    answers.complain:
+      section: 10. Your European rights
+      from: You have the right to lodge a
+      to: incident took place
+    answers.requests:
+      section: 11. Contact & complaints
+      from: You can also send an email to
+      to: doist@datarep.com

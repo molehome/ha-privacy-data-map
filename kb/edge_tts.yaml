@@ -3,45 +3,122 @@ domain: edge_tts
 name: Edge TTS (custom)
 vendor: Microsoft
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Microsoft Privacy Statement
   url: https://www.microsoft.com/en-gb/privacy/privacystatement
-  version: Not dated
+  version: Last updated November 2026
 scope:
 - global
-controllers:
-- name: Microsoft Ireland Operations Limited (EEA, UK, Switzerland); Microsoft Corporation elsewhere
-  country: IE/US
-  role: controller
-  source: https://www.microsoft.com/en-gb/privacy/privacystatement
 categories:
 - audio
+controllers:
+- name: Microsoft Corporation
+  country: US
+  role: controller
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+- name: Microsoft Ireland Operations Limited
+  country: IE
+  role: also a controller for people in the EEA, the UK and Switzerland
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
 stated_data:
-  statement: Data you provide and data from your use of Microsoft products, including content and Microsoft account
-    data such as device and usage data.
+  statement: Name and contact details, sign-in details, age, payment data; device and usage data, IP address, location;
+    searches, commands, voice, typed text and other content; interests it works out from your activity. Some comes from
+    data brokers and other companies.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 recipients:
-  statement: 'Microsoft affiliates and subsidiaries; vendors working for it; advertising partners, including Yahoo
-    and Facebook, for the ads it shows; others with your consent; and law enforcement where required.'
+  statement: Microsoft's affiliates and subsidiaries; suppliers working for it; advert partners such as Yahoo, Facebook
+    and Trade Desk; payment firms; others with your consent or at your request; a buyer in a merger or sale; and authorities
+    where the law requires, or to protect people, security or its rights.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 regions:
-  statement: 'Your region, the United States and any other country where Microsoft or its affiliates, subsidiaries or
-    service providers operate facilities.'
+  statement: Your region, the United States, and anywhere Microsoft, its affiliates, subsidiaries or suppliers have facilities.
+    Usually kept in your region or the US, often with a backup in another region. Its major data centres are in 19 places,
+    the UK and Ireland included.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 transfers:
-  statement: Microsoft transfers personal data to countries that may not offer the same protection, and complies
-    with the EU-US Data Privacy Framework, its UK extension and the Swiss-US framework.
-  source: https://www.microsoft.com/en-gb/privacy/privacystatement
-training:
-  statement: Microsoft may use your data to develop and train its AI models, as part of improving and developing
-    its products.
+  statement: Legal safeguards such as the European Commission's Standard Contractual Clauses. Microsoft Corporation is certified
+    under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 retention:
 - data: Personal data
-  period: As long as necessary to provide the products and services, and for other legitimate purposes
+  period: 'No fixed period: as long as needed for the products you use, and for other legitimate purposes such as security,
+    legal duties and improving products. Precise location is kept for less time'
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
+answers:
+  purposes:
+    statement: Provide, secure, update and support its products; personalise them; improve and develop products, AI models
+      included; advertise and market to you; run its business; do research; and follow the law.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  advertising:
+    answer: 'yes'
+    statement: Used for promotions and personalised adverts, with data going to partners such as Yahoo, Facebook and Trade
+      Desk. Emails, personal chats and files aren't used to target adverts, but Copilot chats can be. You can opt out of
+      personalised adverts, partner sharing and promotions.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_training:
+    answer: 'yes'
+    statement: It may use your data to develop, train and fine-tune its AI models, large language models included.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_processing:
+    answer: some
+    statement: Microsoft uses AI in many of its products, including Copilot in Edge. The statement doesn't mention the online
+      speech service this integration uses.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_opt_out:
+    answer: some
+    statement: You choose whether Copilot in Edge can see your browsing. The statement gives no way to opt out of AI training.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  automated_decisions:
+    answer: some
+    statement: Automated processes tailor products and adverts to you, using guesses about your interests, and help detect
+      fraud. It doesn't say whether they make decisions with legal or similar effects.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  access:
+    answer: 'yes'
+    statement: 'Wherever you live: see it on the privacy dashboard or in the product, or ask Microsoft. You can also take
+      a copy elsewhere. The law may limit this in some cases.'
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  correction:
+    answer: 'yes'
+    statement: 'Wherever you live: edit your profile in your Microsoft account, or ask Microsoft to update your data. The
+      law may limit this in some cases.'
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  deletion:
+    answer: 'yes'
+    statement: 'Wherever you live: delete data on the privacy dashboard or in the product, close your account, or ask Microsoft.
+      The law may limit this in some cases.'
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, wherever you live. You can object at any time to direct marketing and to use based on legitimate interests.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where Microsoft uses your data with your consent.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority or another official with jurisdiction.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  requests:
+    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests
+      page. You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
 notes:
 - This custom integration sends the text to be spoken to Microsoft Edge's online text-to-speech service.
+- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either
+  way for anyone else.
+gaps:
+- The statement doesn't mention Edge's online text-to-speech service, so these answers are Microsoft's general ones.
+- The pages the statement links to on how AI models are trained, and the US State Data Privacy Notice, have not been read.

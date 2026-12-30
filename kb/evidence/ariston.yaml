@@ -1,0 +1,322 @@
+domain: ariston
+policies:
+  main:
+    controllers.0:
+      section: Data Controller
+      from: The Data Controller is Ariston Spa
+      to: 60044 Fabriano (AN), Italy
+    stated_data:
+      section: Categories of personal data
+      from: name, surname
+      to: connection device in the initial configuration
+    recipients:
+      section: Data communication
+      from: authorities and supervisory bodies and, in general
+      to: Public relation companies
+    transfers:
+      section: Transfer of personal data to countries outside the European Union
+      from: The Data might be processed by Data
+      to: as provided for by art. 46(2)(c)
+    retention.0:
+      section: Data retention
+      from: will process your personal data until your
+      to: unsubscription request
+    retention.1:
+      section: Data retention
+      from: until the end of the contract and
+      to: thereafter, for two years
+    retention.2:
+      section: Data retention
+      from: data related to the direct marketing activities
+      to: for 24 months
+    retention.3:
+      section: Data retention
+      from: the data related to the profiling activities
+      to: will be retained for 14 months
+    retention.4:
+      section: Data retention
+      from: If the Data Controller exercises or defends
+      to: terms of the appeal have been exhausted
+    answers.purposes:
+      section: Purposes and legal basis of the Data Processing
+      from: Creation of an account on the App/WebApp
+      to: commercial offers that suit your needs
+    answers.advertising:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Direct marketing: sending of promotional and commercial'
+      to: unambiguous consent, expressed for each purpose
+    answers.automated_decisions:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Profiling: Analysis of your preferences, habits, interests'
+      to: commercial offers that suit your needs
+    answers.access:
+      section: Rights of the data subjects
+      from: for access to your data
+      to: to another data controller without hindrance
+    answers.correction:
+      section: Rights of the data subjects
+      from: for access to your data
+      to: their rectification
+    answers.deletion:
+      section: Rights of the data subjects
+      from: the user can delete his/her user account
+      to: deletion will be completed after 1 day
+    answers.object_or_limit:
+      section: Rights of the data subjects
+      from: limitation of the processing in the cases
+      to: legitimate interest of the Data Controller
+    answers.withdraw_consent:
+      section: Rights of the data subjects
+      from: right to withdraw at any time the consent
+      to: for marketing and/or profiling purposes
+    answers.complain:
+      section: Rights of the data subjects
+      from: right to lodge a complaint with the
+      to: where the alleged breach has occurred
+    answers.requests:
+      section: Rights of the data subjects
+      from: Contacting the Privacy Office by ordinary mail
+      to: Privacy.Ariston@ariston.com
+  US:
+    controllers.0:
+      section: Data Controllers
+      from: registered offices in Viale Aristide Merloni
+      to: in their capacity as independent Data Controllers
+    controllers.1:
+      section: Data Controllers
+      from: Ariston USA LLC with registered offices in
+      to: capacity as independent Data Controllers
+    stated_data:
+      section: Categories of personal data
+      from: name, surname
+      to: connection device in the initial configuration
+    recipients:
+      section: Data communication
+      from: authorities and supervisory bodies and, in general
+      to: Public relation companies
+    transfers:
+      section: Transfer of personal data to countries outside the European Union
+      from: Your Data might be processed, on behalf
+      to: art. 45 of the GDPR and/or applicable State
+    retention.0:
+      section: Data retention
+      from: will process your personal data until your
+      to: unsubscription request
+    retention.1:
+      section: Data retention
+      from: until the end of the contract and
+      to: thereafter, for two years
+    retention.2:
+      section: Data retention
+      from: data related to the direct marketing activities
+      to: for 24 months
+    retention.3:
+      section: Data retention
+      from: the data related to the profiling activities
+      to: will be retained for 14 months
+    retention.4:
+      section: Data retention
+      from: If the Data Controllers exercise or defend
+      to: terms of the appeal have been exhausted
+    answers.purposes:
+      section: Purposes and legal basis of the Data Processing
+      from: by GDPR and/or applicable State and Federal
+      to: commercial offers that suit your needs
+    answers.advertising:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Direct marketing: sending of promotional and commercial'
+      to: unambiguous consent, expressed for each purpose
+    answers.automated_decisions:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Profiling: Analysis of your preferences, habits, interests'
+      to: commercial offers that suit your needs
+    answers.access:
+      section: Rights of the data subjects
+      from: info.connectivity@aristonthermo.us, you can ask the Company
+      to: for access to your data
+    answers.correction:
+      section: Rights of the data subjects
+      from: info.connectivity@aristonthermo.us, you can ask the Company
+      to: their rectification
+    answers.deletion:
+      section: Rights of the data subjects
+      from: the user can delete his/her user account
+      to: deletion will be completed after 1 day
+    answers.object_or_limit:
+      section: Rights of the data subjects
+      from: by art. 18 GDPR and/or applicable State
+      to: in the hypothesis of legitimate interest
+    answers.withdraw_consent:
+      section: Rights of the data subjects
+      from: right to withdraw at any time the consent
+      to: for marketing and/or profiling purposes
+    answers.complain:
+      section: Rights of the data subjects
+      from: right to lodge a complaint with the
+      to: where the alleged breach has occurred
+    answers.requests:
+      section: Rights of the data subjects
+      from: info.connectivity@aristonthermo.us, you can ask the Company
+      to: as Data Controller
+  CA:
+    controllers.0:
+      section: Data Controllers
+      from: registered offices in Viale Aristide Merloni
+      to: in their capacity as independent Data Controllers
+    controllers.1:
+      section: Data Controllers
+      from: in 272 Duchaine Boulevard, New Bedford, Massachusetts
+      to: capacity as independent Data Controllers
+    stated_data:
+      section: Categories of personal data
+      from: name, surname
+      to: connection device in the initial configuration
+    recipients:
+      section: Data communication
+      from: authorities and supervisory bodies and, in general
+      to: Public relation companies
+    transfers:
+      section: Transfer of personal data to countries outside the European Union
+      from: processed, on behalf of the Company or HTP
+      to: of the GDPR, if and as applicable
+    retention.0:
+      section: Data retention
+      from: The Company and/or HTP, in relation to
+      to: or if required by law
+    retention.1:
+      section: Data retention
+      from: until the end of the contract and
+      to: thereafter, for two years
+    retention.2:
+      section: Data retention
+      from: data related to the direct marketing activities
+      to: for 24 months
+    retention.3:
+      section: Data retention
+      from: the data related to the profiling activities
+      to: will be retained for 14 months
+    retention.4:
+      section: Data retention
+      from: If the Data Controllers exercise or defend
+      to: terms of the appeal have been exhausted
+    answers.purposes:
+      section: Purposes and legal basis of the Data Processing
+      from: in order to create an account on the
+      to: commercial offers that suit your needs
+    answers.advertising:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Direct marketing: sending of promotional and commercial'
+      to: unambiguous consent, expressed for each purpose
+    answers.automated_decisions:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Profiling: Analysis of your preferences, habits, interests'
+      to: commercial offers that suit your needs
+    answers.access:
+      section: Rights of the data subjects
+      from: info.connectivity@aristonthermo.us, you can ask the Company
+      to: for access to your data
+    answers.correction:
+      section: Rights of the data subjects
+      from: info.connectivity@aristonthermo.us, you can ask the Company
+      to: their rectification
+    answers.deletion:
+      section: Rights of the data subjects
+      from: the user can delete his/her user account
+      to: deletion will be completed after 1 day
+    answers.object_or_limit:
+      section: Rights of the data subjects
+      from: limitation of the processing in the cases
+      to: in the hypothesis of legitimate interest
+    answers.withdraw_consent:
+      section: Rights of the data subjects
+      from: right to withdraw at any time the consent
+      to: for marketing and/or profiling purposes
+    answers.complain:
+      section: Rights of the data subjects
+      from: right to lodge a complaint with the
+      to: where the alleged breach has occurred
+    answers.requests:
+      section: Rights of the data subjects
+      from: Inquiries for HTP can be directed to
+      to: info.connectivity@aristonthermo.us
+  AU:
+    controllers.0:
+      section: Data Controllers
+      from: registered offices in Viale Aristide Merloni
+      to: in their capacity as independent Data Controllers
+    controllers.1:
+      section: Data Controllers
+      from: CHROMAGEN AUSTRALIA Pty Ltd, with registered offices
+      to: capacity as independent Data Controllers
+    stated_data:
+      section: Categories of personal data
+      from: name, surname
+      to: connection device in the initial configuration
+    recipients:
+      section: Data communication
+      from: authorities and supervisory bodies and, in general
+      to: Public relation companies
+    transfers:
+      section: Transfer of personal data to countries outside the European Union
+      from: provides substantially similar protections to the Privacy
+      to: such recipients are located may include Italy
+    retention.0:
+      section: Data retention
+      from: will process your personal data until your
+      to: unsubscription request
+    retention.1:
+      section: Data retention
+      from: until the end of the contract and
+      to: thereafter, for two years
+    retention.2:
+      section: Data retention
+      from: data related to the direct marketing activities
+      to: for 24 months
+    retention.3:
+      section: Data retention
+      from: the data related to the profiling activities
+      to: will be retained for 14 months
+    retention.4:
+      section: Data retention
+      from: If the Data Controllers exercise or defend
+      to: until all avenues of appeal have been exhausted
+    answers.purposes:
+      section: Purposes and legal basis of the Data Processing
+      from: by GDPR, the Privacy Act and the APP
+      to: commercial offers that suit your needs
+    answers.advertising:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Direct marketing: sending of promotional and commercial'
+      to: unambiguous consent, expressed for each purpose
+    answers.automated_decisions:
+      section: Purposes and legal basis of the Data Processing
+      from: 'Profiling: Analysis of your preferences, habits, interests'
+      to: commercial offers that suit your needs
+    answers.access:
+      section: Rights of the data subjects
+      from: for access to your personal data, including
+      to: rectification or cancellation
+    answers.correction:
+      section: Rights of the data subjects
+      from: for access to your personal data, including
+      to: rectification or cancellation
+    answers.deletion:
+      section: Rights of the data subjects
+      from: the user can delete his/her user account
+      to: deletion will be completed after 1 day
+    answers.object_or_limit:
+      section: Rights of the data subjects
+      from: for the limitation of the
+      to: in the hypothesis of legitimate interest
+    answers.withdraw_consent:
+      section: Rights of the data subjects
+      from: right to withdraw at any time the consent
+      to: for marketing and/or profiling purposes
+    answers.complain:
+      section: Rights of the data subjects
+      from: right to lodge a complaint with the
+      to: notify the DPO about the nature
+    answers.requests:
+      section: Rights of the data subjects
+      from: Privacy.Ariston@ariston.com, you can ask the Company
+      to: for access to your personal data

@@ -3,7 +3,7 @@ domain: myuplink
 name: myUplink
 vendor: myUpTech (NIBE Group)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,29 +12,96 @@ policies:
   version: Effective and last updated 25 February 2021
 scope:
 - global
+categories:
+- energy
+- occupancy
 controllers:
 - name: myUpTech AB (NIBE Group)
   country: SE
   role: controller
   source: https://myuplink.com/legal/privacy-policy
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: Personal data processed when you use and access myUplink, for delivering the service, marketing, troubleshooting,
-    optimisation and shopping.
+  statement: Name, phone, address, email; location if you choose; IP address and details that identify your browser or device;
+    information from your connected product, including settings and energy use; and messages you send to your technician.
   source: https://myuplink.com/legal/privacy-policy
 recipients:
-  statement: Data stored in myUplink may be shared with other application suppliers you choose, such as smart home
-    solutions, and with NIBE Group companies.
+  statement: Your installer or technician, if you agree; NIBE Group companies, for the service, marketing, fixing problems
+    and shopping; and suppliers of other apps you connect, such as smart home systems.
   source: https://myuplink.com/legal/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://myuplink.com/legal/privacy-policy
 transfers:
-  statement: Data may be transferred outside the EU or EEA or your country of residence, under standard contractual
-    clauses with the NIBE company concerned.
+  statement: Data may go to NIBE Group companies outside the EU, the EEA or your country, under standard contractual clauses
+    with the company concerned.
   source: https://myuplink.com/legal/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: While you have a user account; erased when you remove the account
   source: https://myuplink.com/legal/privacy-policy
+answers:
+  purposes:
+    statement: Run your account and the service, let your technician change settings, send offers, fix problems and improve
+      the service and product, compare your use with others if you agree, and fill in your details in its shop.
+    source: https://myuplink.com/legal/privacy-policy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell personal data to third parties.
+    source: https://myuplink.com/legal/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Your name, address and email are used to send offers for related products and services, and NIBE Group companies
+      may get data for marketing. You can object to use of your data; no separate marketing opt-out is described.
+    source: https://myuplink.com/legal/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://myuplink.com/legal/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://myuplink.com/legal/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://myuplink.com/legal/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://myuplink.com/legal/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://myuplink.com/legal/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask for information about the data being used. In some cases you can have it in a machine-readable format
+      or sent elsewhere.
+    source: https://myuplink.com/legal/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask to have it corrected.
+    source: https://myuplink.com/legal/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Remove your account, which erases your data, or ask for it to be erased.
+    source: https://myuplink.com/legal/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object to use of your data and ask for it to be restricted.'
+    source: https://myuplink.com/legal/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where the use is based on consent. Earlier use isn't affected.
+    source: https://myuplink.com/legal/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority in your country.
+    source: https://myuplink.com/legal/privacy-policy
+  requests:
+    statement: Email gdpr@myuplink.com or fill in the form in the myUplink app.
+    source: https://myuplink.com/legal/privacy-policy
+notes:
+- The same page has a separate section for myUplink PRO, the version for professionals.
+gaps:
+- The separate privacy policy for the online shop has not been read.

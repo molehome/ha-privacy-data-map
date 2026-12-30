@@ -3,42 +3,117 @@ domain: mypyllant
 name: myPyllant
 vendor: Vaillant
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: My Vaillant app privacy notice (UK)
+- title: My Vaillant app privacy notice (UK and Ireland)
   url: https://my-vaillant.web.app/vaillant-pp.html
-  version: Not dated
+  version: Published July 2026
 scope:
 - GB
+categories:
+- energy
+- occupancy
 controllers:
 - name: Vaillant Group UK Limited
   country: GB
   role: controller
   source: https://my-vaillant.web.app/vaillant-pp.html
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: Appliance and home conditions such as current temperatures and event settings, and energy consumption
-    and savings.
+  statement: 'Name, email, phone, your address and the product''s, serial numbers; temperatures, settings, timers, operating
+    times, energy use and savings, fault events, user profiles and actions. With energyPLUS: location, solar, battery,
+    car charger and tariff details.'
   source: https://my-vaillant.web.app/vaillant-pp.html
 recipients:
-  statement: Some processing is carried out for Vaillant UK by its head office, Vaillant GmbH in Germany.
+  statement: Vaillant GmbH and other group companies; enercast GmbH (Germany) for energyPLUS; service companies you choose
+    to connect; regulators and authorities, including Gas Safe and HM Revenue & Customs; lawyers, banks, auditors and
+    insurers; and a buyer of the business.
   source: https://my-vaillant.web.app/vaillant-pp.html
 regions:
-  statement: Not stated in the policy.
+  statement: A copy of your registration details is in a Salesforce database managed by Vaillant GmbH in Germany. Where
+    the rest is stored isn't stated.
   source: https://my-vaillant.web.app/vaillant-pp.html
 transfers:
-  statement: Transfers outside the UK to a country without a UK adequacy decision use agreed safeguards.
-  source: https://my-vaillant.web.app/vaillant-pp.html
-training:
-  statement: Not stated in the policy.
+  statement: 'Outside the UK: a UK adequacy decision, as for all EU countries, or the UK International Data Transfer
+    Agreement or the EU''s 2021 standard contractual clauses with the UK addendum.'
   source: https://my-vaillant.web.app/vaillant-pp.html
 retention:
 - data: Personal data in the app
-  period: Until you delete your account in the app
+  period: Until you delete your account in the app. Deleting only the app from your phone doesn't do this
+  source: https://my-vaillant.web.app/vaillant-pp.html
+- data: Your record in the Salesforce database
+  period: As long as you have a product registered, or for the lifetime of the product if longer
+  source: https://my-vaillant.web.app/vaillant-pp.html
+answers:
+  purposes:
+    statement: Provide the app and control your heating, pass data to service companies you choose, manage your customer
+      record, check your details, make statistics, research and improve products, fix faults and keep the app secure.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  access:
+    answer: 'yes'
+    statement: You can see your data and have it moved elsewhere. It's free, and it answers within one month unless it
+      tells you otherwise.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  correction:
+    answer: 'yes'
+    statement: You can have errors in your data corrected.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  deletion:
+    answer: 'yes'
+    statement: You can delete your account in the app, and ask for your data to be deleted in certain circumstances.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, in certain circumstances.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office in the UK, or the Data Protection Commission in Ireland.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+  requests:
+    statement: Email the data protection officer at DataProtectionUK@Vaillant-Group.com, or write to Vaillant Group UK
+      Limited in Belper, Derbyshire.
+    source: https://my-vaillant.web.app/vaillant-pp.html
+user_controls:
+- statement: Turn push notifications on or off in the app settings.
+  source: https://my-vaillant.web.app/vaillant-pp.html
+- statement: Approve or ignore requests from service companies to see your app data. To end access later, delete your
+    account or end your contract with them.
   source: https://my-vaillant.web.app/vaillant-pp.html
 notes:
-- This is the UK notice; other countries' myVAILLANT apps name their local Vaillant company.
+- This is the notice for the UK and Ireland; other countries' myVAILLANT apps name their local Vaillant company.
+gaps:
+- Vaillant's main UK privacy and cookie notice, which covers customers outside the app, has not been read.

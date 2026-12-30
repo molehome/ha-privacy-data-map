@@ -1,0 +1,79 @@
+domain: elevenlabs
+policies:
+  main:
+    controllers.0:
+      section: 12. Contact Us
+      from: please contact our Data Protection Officer
+      to: New York, NY 10016
+    stated_data:
+      section: 2. Personal Information We Process
+      from: When you set up an account
+      to: your account and contact preferences
+    recipients:
+      section: 4. Data Recipients
+      from: We may share your personal information with
+      to: others involved in the deal
+    regions:
+      section: 5. International Data Transfers
+      from: Our affiliates, partners, and service providers
+      to: to the United States for storage
+    transfers:
+      section: 5. International Data Transfers
+      from: We may send it only to countries
+      to: ground such as your consent
+    retention.0:
+      section: 6. Data Retention
+      from: We keep your personal information only
+      to: as long as the law requires
+    retention.1:
+      section: 6. Data Retention
+      from: We won't keep data we generate
+      to: law requires or allows otherwise
+    answers.purposes:
+      section: 3. How We Use Your Personal Information and Our Legal Basis
+      from: We use your personal information to provide
+      to: In inputs in order to create outputs
+    answers.advertising:
+      section: 3. How We Use Your Personal Information and Our Legal Basis
+      from: to serve you with more relevant marketing
+      to: voice data to target individuals
+    answers.ai_training:
+      section: 3. How We Use Your Personal Information and Our Legal Basis
+      from: We use your personal information to research
+      to: patterns in speech and audio
+    answers.ai_processing:
+      section: 3. How We Use Your Personal Information and Our Legal Basis
+      from: our AI analyzes how you speak
+      to: audio that sounds like you
+    answers.ai_opt_out:
+      section: 8. Your Rights
+      from: you can opt out of our use
+      to: for training after you opt-out
+    answers.access:
+      section: 8. Your Rights
+      from: you can access and correct some
+      to: via your account
+    answers.correction:
+      section: 8. Your Rights
+      from: you can access and correct some
+      to: via your account
+    answers.deletion:
+      section: 8. Your Rights
+      from: you can access and correct some
+      to: delete your account
+    answers.object_or_limit:
+      section: 8. Your Rights
+      from: To ask us to restrict
+      to: To object to some uses of your information
+    answers.withdraw_consent:
+      section: 8. Your Rights
+      from: To withdraw your consent
+      to: that is based on your consent
+    answers.complain:
+      section: 8. Your Rights
+      from: To complain to your local data protection
+      to: but you do not have to
+    answers.requests:
+      section: 8. Your Rights
+      from: you can exercise any of these rights
+      to: country you reside in

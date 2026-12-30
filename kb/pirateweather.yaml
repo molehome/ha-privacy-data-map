@@ -3,51 +3,117 @@ domain: pirateweather
 name: Pirate Weather
 vendor: Pirate Weather
 status: draft
-last_checked: '2026-12-29'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: "Pirate Weather privacy policy"
+- title: Pirate Weather privacy policy
   url: https://pirate-weather.apiable.io/privacy
-  version: "Last updated 23 September 2024"
+  version: Last updated 23 September 2024
 scope:
 - global
-controllers:
-- name: "Pirate Weather, Ottawa"
-  country: CA
-  role: "Publishes the policy; role not stated"
-  source: https://pirate-weather.apiable.io/privacy
 categories:
 - location
+controllers:
+- name: Pirate Weather, Ottawa
+  country: CA
+  role: Publishes the policy; role not stated
+  source: https://pirate-weather.apiable.io/privacy
 stated_data:
-  statement: "Name, email address and password when you register; payment details if you buy a plan; log, usage and device data, including your IP address; and precise or rough device location. It says it processes no sensitive information."
+  statement: Name, email address and password when you register; payment details if you buy a plan; log, usage and device
+    data, including your IP address; and precise or rough device location. California's section also lists purchase history.
+    It says it processes no sensitive information.
   source: https://pirate-weather.apiable.io/privacy
 recipients:
-  statement: "Apiable, for registration; Stripe, which stores payment data; other service providers under contract; and another company in a merger or sale. It says it sold or shared nothing with third parties for a business or commercial purpose in the 12 months before the policy."
+  statement: Apiable, for registration; Stripe, which stores payment data; other suppliers under contract; and another company
+    in a merger, financing or sale.
   source: https://pirate-weather.apiable.io/privacy
 regions:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://pirate-weather.apiable.io/privacy
 transfers:
-  statement: "Not stated in the policy."
-  source: https://pirate-weather.apiable.io/privacy
-training:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://pirate-weather.apiable.io/privacy
 retention:
-- data: "Personal information in general"
-  period: "As long as needed for the stated purposes, and no longer than you have an account, unless the law requires more"
+- data: Personal information in general
+  period: As long as needed for the stated purposes, and no longer than you have an account, unless the law requires more
   source: https://pirate-weather.apiable.io/privacy
-- data: "Geolocation data (California section, \"Category G\")"
-  period: "6 months"
+- data: Geolocation data (California section, "Category G")
+  period: 6 months
   source: https://pirate-weather.apiable.io/privacy
-- data: "After you close your account"
-  period: "Removed from active databases; some may be kept to prevent fraud, solve problems or meet legal duties"
+- data: After you close your account
+  period: Removed from active databases; some may be kept to prevent fraud, solve problems or meet legal duties
   source: https://pirate-weather.apiable.io/privacy
+answers:
+  purposes:
+    statement: Run your account, provide and improve the service, give support, send notices and details of its products,
+      ask for feedback, protect the service against fraud, protect someone's vital interests, and follow the law.
+    source: https://pirate-weather.apiable.io/privacy
+  sold:
+    answer: 'no'
+    statement: It says it hasn't sold personal data, and Virginia's section adds that it won't in future. California's section
+      says none was sold or shared for a business or commercial purpose in the past 12 months.
+    source: https://pirate-weather.apiable.io/privacy
+  advertising:
+    answer: some
+    statement: Used to send you details of its products and services, which it calls administrative messages. No opt-out
+      from those is given. It doesn't say your data is used for adverts.
+    source: https://pirate-weather.apiable.io/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pirate-weather.apiable.io/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pirate-weather.apiable.io/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pirate-weather.apiable.io/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pirate-weather.apiable.io/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pirate-weather.apiable.io/privacy
+  access:
+    answer: 'yes'
+    statement: Anyone can ask to see the data collected from them. A right to a copy is mentioned for places such as the
+      EEA, UK, Canada and Virginia.
+    source: https://pirate-weather.apiable.io/privacy
+  correction:
+    answer: 'yes'
+    statement: Change it in your account settings or ask by email.
+    source: https://pirate-weather.apiable.io/privacy
+  deletion:
+    answer: 'yes'
+    statement: Close your account or ask by email. Some information may be kept to prevent fraud, fix problems or follow
+      the law.
+    source: https://pirate-weather.apiable.io/privacy
+  object_or_limit:
+    answer: some
+    statement: 'EEA, UK and Canada: restrict, and in some circumstances object. California: object or restrict. Virginia:
+      only opt out of targeted adverts, sale and profiling for significant decisions.'
+    source: https://pirate-weather.apiable.io/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://pirate-weather.apiable.io/privacy
+  complain:
+    answer: some
+    statement: 'EEA and UK: your data protection authority. Switzerland: the Federal Data Protection and Information Commissioner.
+      Virginia: the Attorney General, if an appeal is refused.'
+    source: https://pirate-weather.apiable.io/privacy
+  requests:
+    statement: Email mail@pirateweather.net or write to its address in Ottawa, Canada. It checks your identity. Virginia
+      requests are answered within 45 days, and you can appeal a refusal.
+    source: https://pirate-weather.apiable.io/privacy
 user_controls:
-- statement: "Ask to see, correct or delete your data by emailing mail@pirateweather.net. Rights depend on where you live; the policy has sections for the EEA, UK, Canada, California and Virginia."
-  source: https://pirate-weather.apiable.io/privacy
-- statement: "Change your details or close your account in your account settings."
+- statement: Turn off location on your device to stop it being collected; some parts of the service may then not work.
   source: https://pirate-weather.apiable.io/privacy
 notes:
-- "The integration sends the location you set up and your Pirate Weather API key (https://github.com/Pirate-Weather/pirate-weather-ha). The policy does not say how it treats locations in forecast requests."
+- The integration sends the location you set up and your Pirate Weather API key (https://github.com/Pirate-Weather/pirate-weather-ha).
+  The policy does not say how it treats locations in forecast requests.

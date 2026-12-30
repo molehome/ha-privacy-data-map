@@ -3,50 +3,140 @@ domain: alexa_media
 name: Alexa Media Player (custom integration)
 vendor: Amazon
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Amazon.co.uk Privacy Notice
   url: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
-  version: Last updated 1 August 2024
+  version: Last updated 16 December 2026
 - title: Alexa, Echo Devices and Your Privacy
   url: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
   version: Not dated
 scope:
 - GB
+categories:
+- audio
+- media
+- occupancy
 controllers:
 - name: Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital UK Limited
   country: LU/GB
   role: controller
   source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
-categories:
-- audio
-- media
-- occupancy
 stated_data:
-  statement: Alexa voice recordings and transcripts, device and service interactions.
-  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+  statement: Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa;
+    images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked to Alexa;
+    credit history.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
 recipients:
-  statement: Amazon.com, Inc. and subsidiaries it controls, as described in the notice.
+  statement: Amazon.com, Inc. and companies it controls; sellers, Alexa skill makers and others you deal with through Amazon;
+    service providers; ad companies (an identifier, not your name); a buyer or seller in a business deal; and others for legal,
+    fraud and credit risk reasons.
   source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
 regions:
   statement: Not stated in the policy.
   source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
 transfers:
-  statement: Outside the UK/EEA under adequacy decisions or standard contractual clauses; Amazon.com, Inc. and certain
-    US affiliates participate in the EU-US Data Privacy Framework.
+  statement: Outside the UK and EEA under European Commission adequacy decisions or standard contracts, and similar UK measures.
+    Amazon.com, Inc. and some US affiliates take part in the EU-US Data Privacy Framework, its UK Extension and the Swiss-US
+    framework.
   source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
 retention:
-- data: Voice recordings
-  period: 'User choice: delete automatically after 3 or 18 months, or don''t save recordings at all'
+- data: Personal information
+  period: As long as its purposes or the law need, then deleted after you close your account, except what's needed for legal
+    duties, legal claims, fraud prevention or security
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+- data: Order records
+  period: Normally 10 years
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+- data: Alexa voice recordings, transcripts and typed requests
+  period: You can have them deleted automatically after 3 or 18 months. If you choose not to save recordings, transcripts
+    and typed requests are kept for 30 days
   source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+- data: Alexa voice ID and visual ID
+  period: Deleted if your voice or face isn't recognised for 18 months
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+answers:
+  purposes:
+    statement: Handle orders, provide services, answer voice requests, fix and improve services, develop AI, recommend and
+      personalise, show adverts, contact you, prevent fraud, assess credit risk and follow the law.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  sold:
+    answer: 'no'
+    statement: Says it isn't in the business of selling customers' personal information. If it buys or sells a business, customer
+      data is usually part of the deal.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  advertising:
+    answer: 'yes'
+    statement: Your use of Amazon is used for interest-based adverts, and ad companies get an identifier, not your name. Change
+      this on the Advertising Privacy and Preferences page, and marketing messages in Customer Communication Preferences.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  ai_training:
+    answer: 'yes'
+    statement: Your Alexa interactions help train Amazon's machine learning models, and people review a very small sample
+      of them. Systems trained on your data may be kept after you delete it.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+  ai_processing:
+    answer: 'yes'
+    statement: Machine learning and artificial intelligence support and improve the customer experience across its products
+      and services.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  ai_opt_out:
+    answer: some
+    statement: In the Alexa Privacy settings you can manage whether your voice recordings are used to improve services and
+      develop features. No choice is described for transcripts or other data.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+  automated_decisions:
+    answer: some
+    statement: It may make fully automated decisions that have a legal or similarly significant effect on you, and says it
+      will tell you if it does.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  access:
+    answer: 'yes'
+    statement: Ask for a copy on the Request Your Personal Information page in your account. You can download it in a machine-readable
+      format.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  correction:
+    answer: 'yes'
+    statement: Change your name, payment details and addresses in Your Account. Customer Service handles other corrections.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  deletion:
+    answer: 'yes'
+    statement: Use the page for closing your account and deleting your personal information. Some data is kept for legal duties,
+      legal claims, fraud prevention or security.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: contact Customer Service to object to the use of your data or have it restricted.'
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, through Customer Service. Amazon then stops using your data for that purpose.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  complain:
+    answer: 'yes'
+    statement: To the UK's Information Commissioner, Luxembourg's data protection authority (its main one), or another local
+      authority.
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
+  requests:
+    statement: 'Use the request pages in your Amazon account, or Customer Service: choose Account settings and data privacy,
+      then Data Privacy Queries. The data protection officer is at eu-privacy@amazon.co.uk.'
+    source: https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ
 user_controls:
-- statement: Review and delete voice history; choose automatic deletion after 3 or 18 months.
+- statement: Review and delete Alexa voice recordings, transcripts and typed requests, or have them deleted automatically
+    after 3 or 18 months.
   source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
-notes:
-- Unofficial integration using the Alexa app's API; Amazon does not document this use.
-- amazon.co.uk help pages block automated reading; sources are the same pages on Amazon's own help mirror.
+- statement: Choose not to save voice recordings.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+- statement: Turn off the microphones with the button on an Echo device.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
+- statement: Delete your voice ID or visual ID.
+  source: https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V
 by_region:
   EU:
     policies:
@@ -54,20 +144,109 @@ by_region:
       url: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
       version: Last updated 28 October 2026
     controllers:
-    - name: Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital Germany
-        GmbH
+    - name: Amazon Europe Core SARL, Amazon EU SARL, Amazon Media EU SARL (Luxembourg) and Amazon Digital Germany GmbH
       country: LU/DE
       role: controller
       source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     stated_data:
-      statement: Personal information from Amazon Services, including Alexa voice requests used to respond to you,
-        provide the service and improve services.
+      statement: Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa;
+        images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked
+        to Alexa; credit history.
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    recipients:
+      statement: Amazon.com, Inc. and companies it controls; sellers, Alexa skill makers and others you deal with through
+        Amazon; service providers; ad companies (an identifier, not your name); a buyer or seller in a business deal; and
+        others for legal, fraud and credit risk reasons.
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    regions:
+      statement: Not stated in the policy.
       source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     transfers:
-      statement: The notice includes a section on the EU-US and Swiss-US Data Privacy Framework.
+      statement: Outside the EEA under European Commission adequacy decisions or standard contracts, which you can ask for.
+        Amazon.com, Inc. and some US affiliates take part in the EU-US Data Privacy Framework, its UK Extension and the Swiss-US
+        framework.
       source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    retention:
+    - data: Personal information
+      period: As long as its purposes or the law need, then deleted after you close your account, except what's needed for
+        legal duties, legal claims, fraud prevention or security. No separate period is given for voice recordings
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    - data: Order records
+      period: Normally 10 years
+      source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    answers:
+      purposes:
+        statement: Handle orders, provide services, answer voice requests, fix and improve services, develop AI, recommend
+          and personalise, show adverts, contact you, prevent fraud, assess credit risk and follow the law.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      sold:
+        answer: 'no'
+        statement: Says it isn't in the business of selling customers' personal information. If it buys or sells a business,
+          customer data is usually part of the deal.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      advertising:
+        answer: 'yes'
+        statement: Your use of Amazon is used for interest-based adverts, and ad companies get an identifier, not your name.
+          Change this on the Cookies and Advertising Choices page, and marketing messages in Customer Communication Preferences.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_training:
+        answer: 'yes'
+        statement: Data is used to develop or run its generative AI models and services. More is on a separate page, the Generative
+          AI Development Disclosure.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_processing:
+        answer: 'yes'
+        statement: Machine learning and artificial intelligence support and improve the customer experience across its products
+          and services.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      automated_decisions:
+        answer: some
+        statement: It may make fully automated decisions that have a legal or similarly significant effect on you, and says
+          it will tell you if it does.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      access:
+        answer: 'yes'
+        statement: Ask for a copy on the Request Your Personal Information page in your account. You can download it in a
+          machine-readable format.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      correction:
+        answer: 'yes'
+        statement: Change your name, payment details and addresses in Your Account. Customer Service handles other corrections.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      deletion:
+        answer: 'yes'
+        statement: Use the page for closing your account and deleting your personal information. Some data is kept for legal
+          duties, legal claims, fraud prevention or security.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: contact Customer Service to object to the use of your data or have it restricted.'
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, through Customer Service. Amazon then stops using your data for that purpose.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      complain:
+        answer: 'yes'
+        statement: To Luxembourg's data protection authority (its main one) or a local authority.
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      requests:
+        statement: 'Use the request pages in your Amazon account, or Customer Service: choose Account settings and data privacy,
+          then Data Privacy Queries. The data protection officer is at eu-privacy@amazon.de.'
+        source: https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     notes:
     - Each EU Amazon store publishes its own notice; this is Amazon.de's English version.
+    gaps:
+    - 'Linked pages that haven''t been read: the Alexa privacy page for this store, Interest-Based Ads notice and Generative
+      AI Development Disclosure.'
   US:
     policies:
     - title: Amazon.com Privacy Notice
@@ -79,9 +258,96 @@ by_region:
       role: controller
       source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     stated_data:
-      statement: Personal information from Amazon services, including Alexa voice requests used to respond to you,
-        provide the service and improve services.
+      statement: Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa;
+        images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked
+        to Alexa; credit history.
       source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    recipients:
+      statement: Amazon.com, Inc. and companies it controls; sellers, Alexa skill makers and others you deal with through
+        Amazon; service providers; ad companies (an identifier, not your name); a buyer or seller in a business deal; and
+        others for legal, fraud and credit risk reasons.
+      source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    regions:
+      statement: Not stated in the policy.
+      source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    transfers:
+      statement: Amazon.com, Inc. takes part in the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
+      source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    retention:
+    - data: Personal information
+      period: Not stated in the policy.
+      source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    answers:
+      purposes:
+        statement: Handle orders, provide services, answer voice requests, fix, develop and improve services, develop AI,
+          recommend and personalise, show adverts, contact you, prevent fraud, assess credit risk and follow the law.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      sold:
+        answer: 'no'
+        statement: Says it isn't in the business of selling customers' personal information. If it buys or sells a business,
+          customer data is usually part of the deal.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      advertising:
+        answer: 'yes'
+        statement: Used for interest-based adverts, and ad companies get an identifier, not your name. You can opt out at
+          Your Ads Privacy Choices, and change marketing messages in Customer Communication Preferences.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_training:
+        answer: 'yes'
+        statement: Data is used to develop or run its generative AI models and services. More is on a separate page, the Generative
+          AI Development Disclosure.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_processing:
+        answer: 'yes'
+        statement: Machine learning and artificial intelligence support and improve the customer experience across its products
+          and services.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      automated_decisions:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      access:
+        answer: some
+        statement: You can see your account details, orders and Alexa voice recordings in your account. A right to ask for
+          access applies where the law requires it.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      correction:
+        answer: some
+        statement: You can add or update some information in your account. Amazon usually keeps the earlier version. No wider
+          right is given.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      deletion:
+        answer: some
+        statement: Where the law requires it, through Data Privacy Queries. Some services may then be limited or unavailable.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      object_or_limit:
+        answer: some
+        statement: 'Only adverts and messages: you can opt out of interest-based adverts and choose which communications you
+          get. Some services have more settings. No general right to object or limit is given.'
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      withdraw_consent:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      requests:
+        statement: Go to Data Privacy Queries to ask for access or deletion. Customer Service answers questions about how
+          your data is used.
+        source: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    gaps:
+    - 'Linked pages that haven''t been read: the Additional State-Specific Privacy Disclosures, Alexa privacy page for this
+      store, Interest-Based Ads notice and Generative AI Development Disclosure.'
   CA:
     policies:
     - title: Amazon.ca Privacy Notice
@@ -93,13 +359,97 @@ by_region:
       role: controller
       source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     stated_data:
-      statement: Personal information from Amazon services, including Alexa voice requests used to respond to you,
-        provide the service and improve services.
+      statement: Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa;
+        images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked
+        to Alexa; credit history.
+      source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    recipients:
+      statement: Amazon.com, Inc. and companies it controls; sellers, Alexa skill makers and others you deal with through
+        Amazon; service providers; ad companies (an identifier, not your name); a buyer or seller in a business deal; and
+        others for legal, fraud and credit risk reasons.
+      source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    regions:
+      statement: Not stated in the policy.
       source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     transfers:
-      statement: Transfers outside your province or territory, or outside Canada, follow the notice and applicable
-        law.
+      statement: Data sent outside your province or territory, or outside Canada, is handled as the notice describes and as
+        data protection law allows. No specific safeguard is named.
       source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    retention:
+    - data: Personal information
+      period: Not stated in the policy.
+      source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    answers:
+      purposes:
+        statement: Handle orders, provide services, answer voice requests, fix, develop and improve services, using AI, recommend
+          and personalise, show adverts, contact you, prevent fraud, assess credit risk and follow the law.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      sold:
+        answer: 'no'
+        statement: Says it isn't in the business of selling customers' personal information. If it buys or sells a business,
+          customer data is usually part of the deal.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      advertising:
+        answer: 'yes'
+        statement: Used for interest-based adverts, and ad companies get an identifier, not your name. You can opt out at
+          Advertising Preferences, and change marketing messages in Customer Communication Preferences.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_processing:
+        answer: 'yes'
+        statement: Machine learning and artificial intelligence support and improve the customer experience across its products
+          and services.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      automated_decisions:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      access:
+        answer: 'yes'
+        statement: You can see your account details, orders and Alexa voice recordings in your account. You can also ask for
+          access, as far as the law requires.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      correction:
+        answer: 'yes'
+        statement: Update some information in your account, or ask for a correction, as far as the law requires. Amazon usually
+          keeps the earlier version of what you update.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      deletion:
+        answer: 'yes'
+        statement: You can ask for deletion, as far as the law requires. Some services may be limited or unavailable, depending
+          on your choices and province.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      object_or_limit:
+        answer: some
+        statement: 'Only adverts and messages: you can opt out of interest-based adverts and choose which communications you
+          get. Some services have more settings. No general right to object or limit is given.'
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used for a purpose you agreed to. Amazon then stops using it for that purpose.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      requests:
+        statement: Go to Request My Personal Information or contact Customer Service. The Amazon Canada Privacy Officer is
+          at canada-privacy-officer@amazon.com or 120 Bremner Blvd, Toronto.
+        source: https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    gaps:
+    - 'Linked pages that haven''t been read: the Alexa privacy page for this store, Interest-Based Ads notice and Generative
+      AI Development Disclosure.'
   AU:
     policies:
     - title: Amazon.com.au Privacy Notice
@@ -111,10 +461,102 @@ by_region:
       role: controller
       source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     stated_data:
-      statement: Personal information from Amazon services, including Alexa voice requests used to respond to you,
-        provide the service and improve services.
+      statement: Name, address, phone, age, payment details; IP address and location; voice recordings when you speak to Alexa;
+        images and video; contacts; device settings, use and logs; purchases and what you view; smart home devices linked
+        to Alexa; credit history.
+      source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    recipients:
+      statement: Amazon.com, Inc. and companies it controls; sellers, Alexa skill makers and others you deal with through
+        Amazon; service providers; ad companies (an identifier, not your name); a buyer or seller in a business deal; and
+        others for legal, fraud and credit risk reasons.
+      source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    regions:
+      statement: Not stated in the policy.
       source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
     transfers:
-      statement: Amazon entities and service providers that receive personal information may be located in other
-        countries.
+      statement: Amazon companies, service providers and other third parties that get your data may be in other countries,
+        which aren't named. No specific safeguard is named.
       source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    retention:
+    - data: Personal information
+      period: Not stated in the policy.
+      source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    answers:
+      purposes:
+        statement: Handle orders, provide services, answer voice requests, fix, develop and improve services, recommend and
+          personalise, show adverts, contact you, prevent fraud, assess credit risk and follow the law.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      sold:
+        answer: 'no'
+        statement: Says it isn't in the business of selling customers' personal information. If it buys or sells a business,
+          customer data is usually part of the deal.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      advertising:
+        answer: 'yes'
+        statement: Used for interest-based adverts, and ad companies get an identifier, not your name. You can opt out at
+          Advertising Preferences, and change marketing messages in Customer Communication Preferences.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      automated_decisions:
+        answer: some
+        statement: It may use your data to make, or help make, decisions with automated decision-making technology. A separate
+          notice describes them.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      access:
+        answer: 'yes'
+        statement: You can see your account details, orders and Alexa voice recordings in your account. You may also ask for
+          access, as far as the law requires.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      correction:
+        answer: 'yes'
+        statement: Update some information in your account, or ask for a correction, as far as the law requires. Amazon usually
+          keeps the earlier version of what you update.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      deletion:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      object_or_limit:
+        answer: some
+        statement: 'Only adverts and messages: you can opt out of interest-based adverts and choose which communications you
+          get. Some services have more settings. No general right to object or limit is given.'
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      withdraw_consent:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+      requests:
+        statement: Use the request page linked from the notice, or contact Customer Service.
+        source: https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+    gaps:
+    - 'Linked pages that haven''t been read: the Alexa privacy page for this store, Interest-Based Ads notice and Automated
+      Decision-Making Technology Notice.'
+notes:
+- Unofficial integration using the Alexa app's API; Amazon does not document this use.
+- amazon.co.uk help pages block automated reading; sources are the same pages on Amazon's own help mirror.
+- The UK Privacy Notice also says data is used to develop or run Amazon's generative AI models and services.
+- 'The UK Alexa page adds: text transcripts and typed requests; smart home devices'' type, features and status; contacts and
+  messages if you use Alexa Communication; voice ID and visual ID if you agree. Skills get the content of your requests, not
+  the recordings.'
+gaps:
+- 'Linked pages that haven''t been read: Interest-Based Ads notice, Generative AI Development Disclosure, and the lists of
+  data controllers, third parties and legal bases.'

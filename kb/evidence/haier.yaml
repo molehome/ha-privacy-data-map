@@ -1,0 +1,89 @@
+domain: haier
+policies:
+  main:
+    controllers.0:
+      section: 海尔智家生态平台个人信息保护政策
+      from: 青岛海尔科技有限公司
+      to: 注册地址位于山东省青岛市崂山区海尔工业园内
+    stated_data:
+      section: 二、我们如何收集和使用您的个人信息：5.激活/绑定、控制设备
+      from: （2）智能家电设备信息
+      to: 设备网关IP
+    recipients:
+      section: 四、我们如何委托处理、共享、转让、公开披露您的个人信息
+      from: 海尔关联公司
+      to: 第三方卖家
+    regions:
+      section: 九、您的个人信息的存储地点和出境情况
+      from: 我们在中华人民共和国境内收集和产生的个人信息
+      to: 仅在中华人民共和国境内处理
+    transfers:
+      section: 九、您的个人信息的存储地点和出境情况
+      from: 并不会出境
+    retention.0:
+      section: 五、您个人信息的一般储存期限
+      from: 您的商品和服务信息
+      to: 保存时间为十年至三十年不等
+    retention.1:
+      section: 五、您个人信息的一般储存期限
+      from: 您的网络日志信息保存时间自您最后一次登录之日起
+      to: 不得少于六个月
+    retention.2:
+      section: 二、我们如何收集和使用您的个人信息：8.安防设备录制视频
+      from: 存储时间会根据需求的不同分别为3天
+      to: 30天
+    retention.3:
+      section: 五、您个人信息的一般储存期限（六）智能家电设备日志
+      from: 为实现设备运行
+      to: 产品质量改进及合规审计所必需的期间内保存
+    retention.4:
+      section: 五、您个人信息的一般储存期限
+      from: 我们只会在本个人信息保护政策所述目的所必需且最短的期限内保留您的个人信息
+    answers.purposes:
+      section: 二、我们如何收集和使用您的个人信息：5.激活/绑定、控制设备
+      from: 我们各种智能设备集于统一平台
+      to: 我们可能会收集以下信息
+    answers.advertising:
+      section: 二、我们如何收集和使用您的个人信息：17.营销推广
+      from: 为向您推荐我们的相关服务
+      to: 我们不会将您的个人信息传送给我们的商业伙伴用于直接推广
+    answers.ai_training:
+      section: 二、我们如何收集和使用您的个人信息：12.小优助手知识问答
+      from: 我们可能会将您的前述信息进行脱敏或去除用户ID
+      to: 问答服务失败分析
+    answers.ai_processing:
+      section: 二、我们如何收集和使用您的个人信息：12.小优助手知识问答
+      from: 为向您提供知识问答相关服务
+      to: 网信算备370212313608001240011号
+    answers.ai_opt_out:
+      section: 二、我们如何收集和使用您的个人信息：12.小优助手知识问答
+      from: 如果您不同意我们将您的前述信息用于我们的算法优化
+      to: 就您的前述信息进行删除或撤回您的使用授权
+    answers.access:
+      section: 七、您拥有的个人信息权利及其行使方式
+      from: 您有权访问您的个人信息
+      to: 可以通过以下方式自行访问
+    answers.correction:
+      section: 七、您拥有的个人信息权利及其行使方式
+      from: 当您发现我们处理的关于您的个人信息有错误时
+      to: 您有权自行或要求我们做出更正
+    answers.deletion:
+      section: 七、您拥有的个人信息权利及其行使方式
+      from: 在以下情形中
+      to: 向我们提出删除个人信息的请求
+    answers.object_or_limit:
+      section: 七、您拥有的个人信息权利及其行使方式
+      from: 选择开启
+      to: 关闭个性化推荐功能
+    answers.withdraw_consent:
+      section: 七、您拥有的个人信息权利及其行使方式
+      from: 当您撤回同意后
+      to: 不会影响此前基于您的授权而开展的个人信息处理
+    answers.complain:
+      section: 七、您拥有的个人信息权利及其行使方式
+      from: 如果您对我们的回复不满意
+      to: 公安及工商等监管部门进行投诉或举报
+    answers.requests:
+      section: 十二、联系我们
+      from: 用户隐私保护中心
+      to: 我们将在15个工作日内回复

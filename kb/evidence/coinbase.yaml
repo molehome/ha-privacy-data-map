@@ -1,0 +1,241 @@
+domain: coinbase
+policies:
+  main:
+    controllers.0:
+      section: 12. Our Relationship With You
+      from: Digital Asset Services, Fiat Wallet services
+      to: Los Angeles, California 90017
+    controllers.1:
+      section: 12. Our Relationship With You
+      from: Coinbase Canada, Inc.
+      to: Toronto ON M5J 2P1
+    controllers.2:
+      section: 12. Our Relationship With You
+      from: Coinbase Australia Pty Ltd
+      to: Sydney NSW 2000 Australia
+    controllers.3:
+      section: 12. Our Relationship With You
+      from: Singapore, New Zealand, Taiwan, Philippines, Hong Kong
+      to: Coinbase Singapore Pte. Ltd
+    stated_data:
+      section: 1. What Information We Collect
+      from: Basic Customer Information Name Address Date of birth
+      to: you use our Services
+    recipients:
+      section: 3. How and Why We Share Your Information
+      from: We work with third-party service providers to help
+      to: groups like Stand With Crypto
+    regions:
+      section: 7. International Transfers
+      from: may transfer, store, and process your personal
+      to: the US, and the Philippines
+    transfers:
+      section: 7. International Transfers
+      from: We rely primarily on the Standard Contractual Clauses
+      to: Coinbase, Inc. in the United States
+    retention.0:
+      section: 5. How Long We Retain Your Personal Information
+      from: We retain your information as needed to
+      to: information preservation requirements
+    retention.1:
+      section: 5. How Long We Retain Your Personal Information
+      from: We retain biometric information
+      to: applicable notices/policies
+    retention.2:
+      section: 5. How Long We Retain Your Personal Information
+      from: We may keep pseudonymised personal information
+      to: improve our services
+    answers.purposes:
+      section: 2. How We Use Your Information
+      from: We use your personal information to deliver, personalize
+      to: and anti-fraud purposes
+    answers.advertising:
+      section: 3. How and Why We Share Your Information
+      from: conversion data, including IP address, with advertisers
+      to: who have interacted with us
+    answers.automated_decisions:
+      section: '2. How We Use Your Information: safety, security and integrity'
+      from: We may utilize automated decision-making for fulfilling
+      to: preventing account takeovers
+    answers.access:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request that we provide you a
+      to: request via our Support Portal
+    answers.correction:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request us to rectify or update
+      to: or by emailing dpo@coinbase.com
+    answers.deletion:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request to erase your personal information
+      to: subject to applicable law
+    answers.object_or_limit:
+      section: 8. Your Privacy Rights and Choices
+      from: You may have the right to restrict or
+      to: or for direct marketing
+    answers.withdraw_consent:
+      section: 8. Your Privacy Rights and Choices
+      from: you may withdraw your consent at any time
+      to: will not be affected by such withdrawal
+    answers.complain:
+      section: 8. Your Privacy Rights and Choices
+      from: If you reside in Australia, the Philippines, or
+      to: supervisory authority of your country
+    answers.requests:
+      section: 8. Your Privacy Rights and Choices
+      from: requests relating to your personal information can be
+      to: contacting our Data Protection Officer at dpo@coinbase.com
+  EU:
+    controllers.0:
+      section: 12. Our Relationship With You
+      from: If you reside in the EEA, Coinbase Ireland
+      to: joint controller with primary responsibility
+    controllers.1:
+      section: 12. Our Relationship With You
+      from: Coinbase Europe Limited and Coinbase Germany GmbH
+      to: act as joint controllers
+    controllers.2:
+      section: 12. Our Relationship With You
+      from: Coinbase Germany GmbH currently act as joint
+      to: your personal information
+    stated_data:
+      section: 1. What Information We Collect
+      from: Basic Customer Information Name Address Date of birth
+      to: you use our Services
+    recipients:
+      section: 3. How and Why We Share Your Information
+      from: We work with third-party service providers to help
+      to: groups like Stand With Crypto
+    regions:
+      section: 7. International Transfers
+      from: may transfer, store, and process your personal
+      to: the US, and the Philippines
+    transfers:
+      section: 7. International Transfers
+      from: We rely primarily on the European Commission
+      to: adequacy decisions
+    retention.0:
+      section: 5. How Long We Retain Your Personal Information
+      from: We retain your information as needed to
+      to: information preservation requirements
+    retention.1:
+      section: 5. How Long We Retain Your Personal Information
+      from: We retain biometric information
+      to: applicable notices/policies
+    retention.2:
+      section: 5. How Long We Retain Your Personal Information
+      from: We may keep pseudonymised personal information
+      to: improve our services
+    answers.purposes:
+      section: 2. How We Use Your Information
+      from: We use your personal information to deliver, personalize
+      to: and anti-fraud purposes
+    answers.advertising:
+      section: 3. How and Why We Share Your Information
+      from: conversion data, including IP address, with advertisers
+      to: who have interacted with us
+    answers.automated_decisions:
+      section: '2. How We Use Your Information: safety, security and integrity'
+      from: We may utilize automated decision-making for fulfilling
+      to: preventing account takeovers
+    answers.access:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request that we provide you a
+      to: request via our Support Portal
+    answers.correction:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request us to rectify or update
+      to: or by emailing dpo@coinbase.com
+    answers.deletion:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request to erase your personal information
+      to: subject to applicable law
+    answers.object_or_limit:
+      section: 8. Your Privacy Rights and Choices
+      from: You may have the right to restrict or
+      to: or for direct marketing
+    answers.withdraw_consent:
+      section: 8. Your Privacy Rights and Choices
+      from: you may withdraw your consent at any time
+      to: will not be affected by such withdrawal
+    answers.complain:
+      section: 8. Your Privacy Rights and Choices
+      from: If you reside in the EEA, Switzerland
+      to: supervisory authority of your country or state
+    answers.requests:
+      section: 8. Your Privacy Rights and Choices
+      from: requests relating to your personal information can be
+      to: contacting our Data Protection Officer at dpo@coinbase.com
+  GB:
+    controllers.0:
+      section: 12. Our Relationship With You
+      from: CB Payments, Ltd
+      to: United Kingdom, EC3M 7AF
+    stated_data:
+      section: 1. What Information We Collect
+      from: Basic Customer Information Name Address Date of birth
+      to: you use our Services
+    recipients:
+      section: 3. How and Why We Share Your Information
+      from: We work with third-party service providers to help
+      to: groups like Stand With Crypto
+    regions:
+      section: 7. International Transfers
+      from: may transfer, store, and process your personal
+      to: the US, and the Philippines
+    transfers:
+      section: 7. International Transfers
+      from: We rely primarily on the European Commission
+      to: adequacy decisions
+    retention.0:
+      section: 5. How Long We Retain Your Personal Information
+      from: We retain your information as needed to
+      to: information preservation requirements
+    retention.1:
+      section: 5. How Long We Retain Your Personal Information
+      from: We retain biometric information
+      to: applicable notices/policies
+    retention.2:
+      section: 5. How Long We Retain Your Personal Information
+      from: We may keep pseudonymised personal information
+      to: improve our services
+    answers.purposes:
+      section: 2. How We Use Your Information
+      from: We use your personal information to deliver, personalize
+      to: and anti-fraud purposes
+    answers.advertising:
+      section: 3. How and Why We Share Your Information
+      from: conversion data, including IP address, with advertisers
+      to: who have interacted with us
+    answers.automated_decisions:
+      section: '2. How We Use Your Information: safety, security and integrity'
+      from: We may utilize automated decision-making for fulfilling
+      to: preventing account takeovers
+    answers.access:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request that we provide you a
+      to: request via our Support Portal
+    answers.correction:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request us to rectify or update
+      to: or by emailing dpo@coinbase.com
+    answers.deletion:
+      section: 8. Your Privacy Rights and Choices
+      from: You may request to erase your personal information
+      to: subject to applicable law
+    answers.object_or_limit:
+      section: 8. Your Privacy Rights and Choices
+      from: You may have the right to restrict or
+      to: or for direct marketing
+    answers.withdraw_consent:
+      section: 8. Your Privacy Rights and Choices
+      from: you may withdraw your consent at any time
+      to: will not be affected by such withdrawal
+    answers.complain:
+      section: 8. Your Privacy Rights and Choices
+      from: In the UK, the relevant data protection
+      to: Information Commissioner's Office
+    answers.requests:
+      section: 8. Your Privacy Rights and Choices
+      from: requests relating to your personal information can be
+      to: contacting our Data Protection Officer at dpo@coinbase.com

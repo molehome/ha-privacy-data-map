@@ -3,37 +3,113 @@ domain: bhyve
 name: Orbit B-hyve (custom)
 vendor: Orbit
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Orbit privacy policy (covers B-hyve)
   url: https://www.orbitonline.com/policies/privacy-policy
-  version: Not dated
+  version: Updated 31 October 2026
 scope:
 - global
+categories:
+- location
 controllers:
-- name: Orbit Irrigation Products (the Company)
+- name: Orbit Inc., an affiliate of Husqvarna AB
   country: US
   role: controller
   source: https://www.orbitonline.com/policies/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Information collected through Orbit's website, apps and products.
+  statement: Name, birth date or age, gender, address, email, phone; purchases; username and password; product identifiers,
+    location, and actions triggered by linked services; device type, IP address and app use; your interactions with adverts;
+    messages and reviews.
   source: https://www.orbitonline.com/policies/privacy-policy
 recipients:
-  statement: 'Service providers; and advertisers, search providers and ad networks. Aggregated, anonymous information
-    may go to other companies.'
+  statement: Payment, shipping and other suppliers; dealers and distributors; marketing firms; advertisers, search providers
+    and ad networks; Google Analytics; Bazaarvoice, for reviews; fraud and credit risk checks; authorities; and a buyer.
+    It says geolocation isn't shared.
   source: https://www.orbitonline.com/policies/privacy-policy
 regions:
-  statement: Orbit is headquartered in the US, and the personal information it collects is retained and stored in
-    Canada and the United States.
+  statement: Kept in Canada and the United States. Suppliers may also store it in other countries, which aren't named.
   source: https://www.orbitonline.com/policies/privacy-policy
 transfers:
-  statement: 'Transferred to and stored in the United States and other countries; giving your information counts as
-    agreement.'
+  statement: No specific legal safeguard is named. It says it takes steps to protect data under the laws that apply and
+    this policy, and that by giving your data you agree to it going to the United States and other countries.
   source: https://www.orbitonline.com/policies/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: 'No fixed period: as long as its purpose needs, for example while you have an account, unless the law requires
+    otherwise. Then destroyed, erased or made anonymous'
   source: https://www.orbitonline.com/policies/privacy-policy
+answers:
+  purposes:
+    statement: Provide products, accounts and smart home connections, handle orders, warranties and support, tell you about
+      its own and other companies' products, run contests, personalise the site and app, show adverts and improve products.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  sold:
+    answer: some
+    statement: It says it doesn't directly sell personal data, but some sharing, or letting others collect it, may count
+      as a "sale" under some privacy laws. It says geolocation isn't shared.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used to market its own and others' products, and ad networks may build a profile of your interests. Unsubscribe
+      from emails, reply STOP to texts, and use the opt-out links for Facebook and Google targeted adverts.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  automated_decisions:
+    answer: some
+    statement: 'Only for adverts: it or its advertisers may combine data to build an interest profile of each user. It mentions
+      no other automated decisions.'
+    source: https://www.orbitonline.com/policies/privacy-policy
+  access:
+    answer: 'yes'
+    statement: See your information on your account profile page, or ask by email.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Update your information on your account profile page, or ask by email.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  deletion:
+    answer: some
+    statement: It says some places may give you a right to deletion, described in its separate state notices. It links to
+      notices for California and Virginia.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Some places may give you a right to opt out of sharing, described in its state notices. Anyone can opt out
+      of marketing emails and texts. No general right to object or limit is given.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, with reasonable written notice and within legal and contract limits. Some products or services
+      may then stop.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.orbitonline.com/policies/privacy-policy
+  requests:
+    statement: Email orbit.privacy@husqvarnagroup.com, or use your account profile page. EU residents with GDPR questions
+      can email privacy@husqvarnagroup.com.
+    source: https://www.orbitonline.com/policies/privacy-policy
+notes:
+- The policy says this site isn't meant to offer products or services outside the US or Canada. A separate EU Privacy Policy
+  covers apps and services from Orbit's affiliates in the EU.
+gaps:
+- The California and Virginia privacy notices, the EU Privacy Policy and the cookie policy have not been read.

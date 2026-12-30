@@ -3,7 +3,7 @@ domain: anova
 name: Anova
 vendor: Anova Culinary
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
 policies:
@@ -12,21 +12,21 @@ policies:
   version: Last reviewed and effective 5 November 2026
 scope:
 - US
+categories: []
 controllers:
 - name: Anova Applied Electronics, LLC
   country: US
-  role: Named as the contact for the policy; role not stated
+  role: named as the contact for the policy; role not stated
   source: https://anovaculinary.com/pages/privacy-policy
-categories: []
 stated_data:
-  statement: Name, address, email and phone number given when you register a product, set up a connected appliance
-    or open an account; how purchased products are used and perform, including connected appliances; activity on the
-    website, in apps and with adverts; rough location from your IP address on the website; customer service call recordings.
+  statement: Name, address, email, phone; how products, including connected appliances, are used and perform; purchases,
+    reviews; browsing and activity on its website, apps and adverts; rough location from your IP address; recordings of
+    support calls. It may also buy contact details from others.
   source: https://anovaculinary.com/pages/privacy-policy
 recipients:
-  statement: Affiliates and service providers for repairs, delivery, warranties, payments, email and marketing. Unless
-    you opt out, advertising and analytics partners get online activity, rough location and hashed contact details and
-    customer ID, which may count as a sale or sharing.
+  statement: Affiliates; suppliers for repairs, delivery, warranties, payments, email and call centres; marketing partners
+    and consultants. Unless you opt out, advertising and analytics partners get online activity, rough location and hashed
+    contact details.
   source: https://anovaculinary.com/pages/privacy-policy
 regions:
   statement: Not stated in the policy.
@@ -41,13 +41,76 @@ retention:
 - data: Everything else
   period: Not stated in the policy.
   source: https://anovaculinary.com/pages/privacy-policy
-user_controls:
-- statement: Ask to see, delete or correct your data, or appeal a decision, at anova.privacy@electrolux.com; requests
-    can also be made on (855) 421-8282.
-  source: https://anovaculinary.com/pages/privacy-policy
-- statement: Opt out of sale, sharing and targeted advertising through Your Privacy Choices. A Global Privacy Control
-    signal from your browser is treated as an opt-out.
-  source: https://anovaculinary.com/pages/privacy-policy
+answers:
+  purposes:
+    statement: Provide products, services and support, deliver orders, check for fraud, run promotions and marketing, show
+      targeted adverts, improve products and run the business.
+    source: https://anovaculinary.com/pages/privacy-policy
+  sold:
+    answer: some
+    statement: It says contact details aren't disclosed for money. Online activity, rough location and hashed contact details
+      go to advertising and analytics partners for ad help and other services, which may count as a "sale" or "sharing".
+    source: https://anovaculinary.com/pages/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for promotions, marketing and targeted adverts, and shared with advertising partners. Opt out through
+      "Your privacy choices", separately on each browser and device. Marketing emails and texts are sent only if you opt
+      in.
+    source: https://anovaculinary.com/pages/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://anovaculinary.com/pages/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://anovaculinary.com/pages/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://anovaculinary.com/pages/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://anovaculinary.com/pages/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://anovaculinary.com/pages/privacy-policy
+  access:
+    answer: some
+    statement: Anyone covered by the policy can ask, up to twice in 12 months. Anova may refuse where the law doesn't require
+      it to answer.
+    source: https://anovaculinary.com/pages/privacy-policy
+  correction:
+    answer: some
+    statement: Anyone covered by the policy can ask. Anova may refuse where the law doesn't require it to answer.
+    source: https://anovaculinary.com/pages/privacy-policy
+  deletion:
+    answer: some
+    statement: Anyone covered by the policy can ask. Anova may refuse where the law doesn't require it to answer, or for
+      reasons such as security, fraud and legal duties.
+    source: https://anovaculinary.com/pages/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Only opting out of sale, sharing and targeted advertising. No wider right to object or limit use is given.
+    source: https://anovaculinary.com/pages/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: Only mentioned for financial incentives, such as special prices, which you have to opt in to and can leave
+      at any time.
+    source: https://anovaculinary.com/pages/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://anovaculinary.com/pages/privacy-policy
+  requests:
+    statement: Email anova.privacy@electrolux.com or call (855) 421-8282 with your name, address and email. It checks who
+      you are, usually answers within 45 days, and you can appeal by email.
+    source: https://anovaculinary.com/pages/privacy-policy
+notes:
+- Support call recordings are used "for training purposes"; the policy doesn't say whether that means staff or something
+  else.
 gaps:
-- The policy sends people outside the United States to the Electrolux Group privacy statement
-  (https://www.electroluxgroup.com/privacy/en/), which doesn't name Anova, so no other region is covered here.
+- The policy sends people outside the United States to the Electrolux Group privacy statement (https://www.electroluxgroup.com/privacy/en/),
+  which could not be opened for this check, so no other region is covered here.

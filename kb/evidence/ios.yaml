@@ -1,0 +1,33 @@
+domain: ios
+policies:
+  main:
+    controllers.0:
+      section: Architecture
+      from: the app uses Google's Firebase cloud messaging
+    stated_data:
+      section: Privacy
+      from: No notification content is stored on remote
+      to: rate-limiting purposes) is kept
+    recipients:
+      section: Notifications
+      from: The app delivers them through Google's Firebase
+      to: in principle, read it
+    retention.0:
+      section: Privacy
+      from: No notification content is stored on remote
+      to: servers
+    retention.1:
+      section: Rate limiting
+      from: The rate limit resets at midnight UTC
+    answers.purposes:
+      section: Architecture
+      from: To provide the notification service
+      to: 500 push notifications per day per device
+    answers.advertising:
+      section: No advertising or usage tracking
+      from: The app does not show advertising
+      to: third-party usage analytics
+    answers.deletion:
+      section: Removing your data and disconnecting
+      from: To delete the data your instance has
+      to: removes its data from your device

@@ -3,7 +3,7 @@ domain: haier
 name: Haier (海尔智家)
 vendor: Haier Smart Home (China)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,33 +12,127 @@ policies:
   version: Updated 2 December 2026, effective 3 December 2026
 scope:
 - global
-controllers:
-- name: Haier Smart Home ecosystem platform (海尔智家生态平台)
-  country: CN
-  role: controller
-  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 categories:
 - occupancy
+controllers:
+- name: Qingdao Haier Technology Co., Ltd. (青岛海尔科技有限公司)
+  country: CN
+  role: Publishes the policy; role not stated
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 stated_data:
-  statement: Account information and smart appliance information when you activate or control Haier devices, such
-    as device MAC address, device ID, signal strength (RSSI) and Wi-Fi details.
+  statement: Phone number, name, birth date, address; appliance IDs, MAC and IP addresses, Wi-Fi names and passwords, logs,
+    commands; location; voice; security camera video; chats and calls; purchases; installed apps; and, for health features,
+    weight, blood pressure, sleep and medical history.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 recipients:
-  statement: 'Haier affiliates; suppliers acting for Haier; advertising and analytics partners; technical, telecoms,
-    support, legal and financial service providers; sellers you buy from; and authorities where the law
-    requires.'
+  statement: Haier companies; suppliers that process data for it; advertising and analytics partners; technical, telecoms,
+    support, risk, audit, legal and financial providers; online and offline shops; sellers you buy from; others you agree
+    to; and where the law requires.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 regions:
-  statement: Personal information collected and generated in the People's Republic of China is stored in China and
-    not transferred abroad.
+  statement: Data collected in China is stored and processed only in China.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 transfers:
-  statement: 'Says data is stored and processed only in mainland China and does not leave it.'
+  statement: It says this data doesn't leave China.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Orders and transactions
+  period: At least 3 years after they complete; tax and accounting records 10 to 30 years
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+- data: Network logs
+  period: At least 6 months after your last login
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+- data: Security camera video in the cloud
+  period: 3, 7 or 30 days, depending on what you need
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+- data: Appliance logs
+  period: As long as needed for operation, security, faults, repairs, quality and audits. After you unlink the appliance,
+    deleted, anonymised or no longer tied to you
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+- data: Account and other data
+  period: While you use the service, and only as long as its purposes need. After you close the account, deleted or anonymised,
+    or kept where the law, audits or disputes need it
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+answers:
+  purposes:
+    statement: Run accounts and appliances, homes and scenes, voice control, shop, support, security video and health features;
+      analyse use and fix faults; improve services; send notices, marketing and personal recommendations; and keep things
+      secure.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and personal recommendations, based on your appliances, purchases, clicks, age and gender.
+      Unsubscribe from messages, or turn recommendations off in settings. Not given to partners for their own marketing without
+      your consent.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  ai_training:
+    answer: some
+    statement: Questions, voice, pictures and video you give its assistant may be used, with identifiers removed or masked,
+      to tune and test the model behind it. Children's data isn't used. Appliance data isn't mentioned.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  ai_processing:
+    answer: some
+    statement: Its assistant answers questions with a registered algorithm that uses a model, and voice commands are turned
+      into text. The policy doesn't use the term AI.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  ai_opt_out:
+    answer: some
+    statement: 'You can refuse the use of your assistant data to improve the algorithm: contact Haier to delete it or withdraw
+      permission. You can also turn voice collection off on the product.'
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  access:
+    answer: 'yes'
+    statement: See most of it in the app. Ask for the rest, or for a copy, which it gives if that doesn't take too much effort.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  correction:
+    answer: 'yes'
+    statement: Correct your profile in the app, or ask Haier to correct other data.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  deletion:
+    answer: 'yes'
+    statement: Close your account in the app, or ask in set cases, such as unlawful use, no consent or a closed account. Data
+      the law requires is kept.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  object_or_limit:
+    answer: some
+    statement: 'Only for some uses: turn off personal recommendations and unsubscribe from marketing. No general right to
+      object or limit use is given.'
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: In the app's settings, by unlinking an appliance, or by contacting Haier. Some services may then stop. Earlier
+      use isn't affected.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  complain:
+    answer: 'yes'
+    statement: To the Chinese internet, telecoms, police or market authorities, if you're not satisfied with Haier's answer.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+  requests:
+    statement: Use the app's settings, email privacypolicy@haier.com or write to its user data centre in Qingdao. It normally
+      answers within 15 working days and may ask you to prove who you are.
+    source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+user_controls:
+- statement: Turn personal recommendations on or off in the app's settings.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+- statement: Turn security camera recording on or off in the camera's storage settings.
+  source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
+- statement: Turn off voice collection on products with voice control. Voice control then stops working.
   source: https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html
 notes:
-- This custom integration uses Haier's Chinese smart-home cloud (海尔智家 app), which is offered in China; the policy
-  is in Chinese.
+- This custom integration uses Haier's Chinese smart-home cloud (海尔智家 app), which is offered in China; the policy is in Chinese.
 - Haier's European appliances use the separate hOn service, which has its own entry.
+gaps:
+- The separate children's policy and the list of third-party code in the app have not been read.
+- Only the Chinese version was read.

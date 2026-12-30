@@ -1,0 +1,87 @@
+domain: ecobee
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: ecobee Technologies ULC, ecobee Ltd.
+      to: subsidiaries, affiliates
+    stated_data:
+      section: '3. Information We Collect: c. ecobee Product Users'
+      from: personal information like your name, home
+      to: occupancy sensing
+    recipients:
+      section: 8. Disclosure of Your Information
+      from: To our subsidiaries and affiliates
+      to: Program Administrators in relation to eco+
+    regions:
+      section: 13. Jurisdiction and Cross-Border Transfer
+      from: is processed in either the United
+      to: to a foreign country
+    transfers:
+      section: 13. Jurisdiction and Cross-Border Transfer
+      from: whenever we engage a service provider
+      to: all applicable privacy law
+    retention.0:
+      section: 7. Data Retention
+      from: We retain your personal information only
+      to: until you withdraw your consent
+    retention.1:
+      section: '3. Information We Collect: h. Video Services'
+      from: stored on the cloud for 30
+      to: erase that video from the cloud
+    answers.purposes:
+      section: 6. How We Use Information
+      from: To provide you with the ecobee
+      to: develop and improve the ecobee Services
+    answers.sold:
+      section: 17. Supplemental U.S. State Notice
+      from: We may be considered to be
+      to: for their own marketing purposes
+    answers.advertising:
+      section: 6. How We Use Information
+      from: To market to you, including providing
+      to: online activity and inferred interests
+    answers.ai_training:
+      section: 'Terms of Service: 8. Artificial Intelligence and Machine Learning'
+      from: Unless expressly disclosed in the applicable
+      to: feature Licensee has enabled
+    answers.ai_processing:
+      section: '3. Information We Collect: c. ecobee Product Users'
+      from: through machine learning with both on-device
+      to: when you are home or away
+    answers.ai_companies:
+      section: 'Terms of Service: 8. Artificial Intelligence and Machine Learning'
+      from: Company may engage service providers, subprocessors
+      to: process information on Company's behalf
+    answers.ai_opt_out:
+      section: 'Terms of Service: 8. Artificial Intelligence and Machine Learning'
+      from: Licensee may opt-out of features via
+      to: all members of the home
+    answers.access:
+      section: 10. Privacy Choices
+      from: You can review, change, and remove
+      to: or would be impractical
+    answers.correction:
+      section: 10. Privacy Choices
+      from: You can review, change, and remove
+      to: changed, corrected, or deleted
+    answers.deletion:
+      section: '3. Information We Collect: c. ecobee Product Users'
+      from: You can delete your ecobee account
+      to: directly through the ecobee Product
+    answers.object_or_limit:
+      section: 17. Supplemental U.S. State Notice
+      from: The right to opt-out of
+      to: disclosure of your sensitive personal information
+    answers.withdraw_consent:
+      section: 20. Notice for Canadian Residents
+      from: At any time, you may withdraw
+      to: disclosure of your personal information
+    answers.complain:
+      section: 20. Notice for Canadian Residents
+      from: If our Data Protection Officer is
+      to: of the Privacy Commissioner of Canada
+    answers.requests:
+      section: 16. How to Contact Us
+      from: To exercise your privacy rights, ask
+      to: Toronto ON, M5J 1A7, Canada

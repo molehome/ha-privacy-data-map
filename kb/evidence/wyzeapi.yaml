@@ -1,0 +1,99 @@
+domain: wyzeapi
+policies:
+  main:
+    controllers.0:
+      section: Notice to Users in the UK, EEA and Switzerland
+      from: Wyze Labs, Inc. is the data controller
+      to: and related Services
+    stated_data:
+      section: Collection of Personal Information
+      from: Our Services will collect video and images from
+      to: may include images or videos of individuals
+    recipients:
+      section: Disclosure of Information
+      from: With vendors, service providers, and contractors that need
+      to: marketing and advertising
+    regions:
+      section: Transfer of Information to the U.S. and Other Countries
+      from: we process and store information in the U.S.
+      to: and other countries
+    transfers:
+      section: Transfer of Information to the U.S. and Other Countries
+      from: such as by obtaining your consent, relying on
+      to: executing Standard Contractual Clauses
+    retention.0:
+      section: Data Retention
+      from: you close your account, we will
+      to: after three years of inactivity
+    retention.1:
+      section: Data Retention
+      from: we delete any Facial Data after
+      to: unless you resume your Friendly Faces service
+    retention.2:
+      section: 'Automatically Collected Information: Cameras'
+      from: Our Services will collect video and images from
+      to: your camera storage settings
+    retention.3:
+      section: 'Automatically Collected Information: Person Detection'
+      from: if you choose to voluntarily submit a video
+      to: the date you submitted the video
+    retention.4:
+      section: Data Retention
+      from: We store other personal data for as long
+      to: explained in this Privacy Policy
+    answers.purposes:
+      section: Use of Information
+      from: Process and fulfill your purchases
+      to: Comply with our legal and financial obligations
+    answers.sold:
+      section: Sale of Personal Information
+      from: Wyze “sells” Personal Information as described
+      to: section below
+    answers.advertising:
+      section: Use of Information
+      from: Target advertisements to you on third-party platforms
+      to: provided by our advertising partners
+    answers.ai_training:
+      section: Use of Information
+      from: including by using information to improve, train, develop
+      to: machine learning technologies
+    answers.ai_processing:
+      section: 'Automatically Collected Information: Descriptive Alert'
+      from: Descriptive Alert may derive and draw inferences
+      to: summary of the activity recorded
+    answers.ai_companies:
+      section: Disclosures of Personal Information for a Business Purpose
+      from: For applicable Services, Service providers that provide
+      to: intelligence models and technologies
+    answers.ai_opt_out:
+      section: 'Automatically Collected Information: Descriptive Alert'
+      from: If you consent to allow us to use
+      to: machine learning technologies
+    answers.access:
+      section: 'California and Other States Notice: Your Consumer Privacy Rights'
+      from: you may have the right to request (1)
+      to: access your personal information
+    answers.correction:
+      section: 'Your Privacy Rights and Choices: Account Information'
+      from: You may update and correct certain account information
+      to: your account on the Services
+    answers.deletion:
+      section: 'California and Other States Notice: Your Consumer Privacy Rights'
+      from: You can also access, correct, or
+      to: in the mobile app
+    answers.object_or_limit:
+      section: Consent, Objection, and Related Rights
+      from: you may have the right to object
+      to: restrict certain processing
+    answers.withdraw_consent:
+      section: Consent, Objection, and Related Rights
+      from: withdraw your consent where we process or
+      to: on that basis
+    answers.complain:
+      section: Notice to Users in the UK, EEA and Switzerland
+      from: You have the right to lodge a complaint
+      to: supervisory authority
+    answers.requests:
+      section: 'California and Other States Notice: Your Consumer Privacy Rights'
+      from: To request access, correction, or deletion
+      to: (844) 999-3226

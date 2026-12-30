@@ -1,0 +1,333 @@
+domain: alexa_devices
+policies:
+  main:
+    controllers.0:
+      section: Controllers of Personal Information
+      from: Amazon Europe Core SARL, Amazon EU SARL
+      to: used through Amazon Services
+    stated_data:
+      section: Examples of Information Collected
+      from: you might supply us with such information as
+      to: with your other Amazon devices
+    recipients:
+      section: Does Amazon Europe Share Your Personal Information?
+      from: Amazon Europe shares customers' personal information only
+      to: and providing customer service
+    transfers:
+      section: Does Amazon Europe Share Your Personal Information?
+      from: We rely on European Commission adequacy decisions
+      to: measures under UK laws for such transfers
+    retention.0:
+      section: Additional Information About Data Retention
+      from: After you close your Amazon account
+      to: preventing fraud/ensuring security
+    retention.1:
+      section: Additional Information About Data Retention
+      from: we normally retain transactional data
+      to: VAT for 10 years
+    retention.2:
+      section: 6. Can I choose to automatically delete my voice recordings, text transcripts, and typed requests to Alexa?
+      from: you can choose to automatically delete your
+      to: after they will automatically be deleted
+    retention.3:
+      section: 12. What other information could Alexa use?
+      from: If your voice is not recognised for
+      to: automatically delete your visual ID
+    answers.purposes:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: to take and handle orders
+      to: assess and manage credit risks
+    answers.sold:
+      section: Does Amazon Europe Share Your Personal Information?
+      from: we are not in the business of selling
+      to: personal information to others
+    answers.advertising:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: such as your interactions with Amazon sites
+      to: that might be of interest to you
+    answers.ai_training:
+      section: 9. How do my voice recordings, text transcripts, typed requests to Alexa, and other interactions with Alexa
+        improve Amazon's services?
+      from: we use your Alexa interactions to help
+      to: small sample of your Alexa interactions
+    answers.ai_processing:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: we use machine learning and artificial intelligence
+      to: across our products and services
+    answers.ai_opt_out:
+      section: 9. How do my voice recordings, text transcripts, typed requests to Alexa, and other interactions with Alexa
+        improve Amazon's services?
+      from: you can manage the use of your
+      to: Echo Show devices
+    answers.automated_decisions:
+      section: Data Use Purposes, Data Categories and Legal Bases
+      from: We may use your personal information to make
+      to: we will communicate this to you
+    answers.access:
+      section: What Rights Do I Have?
+      from: Access and portability
+      to: to enable portability
+    answers.correction:
+      section: What Rights Do I Have?
+      from: To correct your personal information, you can
+      to: Customer Service for other corrections
+    answers.deletion:
+      section: What Rights Do I Have?
+      from: To delete your personal information, log into
+      to: the Deletion of Your Personal Information
+    answers.object_or_limit:
+      section: What Rights Do I Have?
+      from: To object to or ask that we
+      to: contact Customer Service
+    answers.withdraw_consent:
+      section: What Rights Do I Have?
+      from: When you have given your consent
+      to: for that specific purpose
+    answers.complain:
+      section: How Can I Make a Complaint to a Supervisory Authority?
+      from: You can file a complaint with our
+      to: or with another local authority
+    answers.requests:
+      section: What Rights Do I Have?
+      from: exercise any of your rights
+      to: Data Privacy Queries
+  EU:
+    controllers.0:
+      section: Controllers of Personal Information
+      from: Amazon Europe Core SARL, Amazon EU SARL
+      to: used through Amazon Services
+    stated_data:
+      section: Examples of Information Collected
+      from: you might supply us with such information as
+      to: with your other Amazon devices
+    recipients:
+      section: Does Amazon Europe Share Your Personal Information?
+      from: Amazon Europe shares customers' personal information only
+      to: and providing customer service
+    transfers:
+      section: Does Amazon Europe Share Your Personal Information?
+      from: We rely on European Commission adequacy
+      to: for a copy of these
+    retention.0:
+      section: Additional Information About Data Retention
+      from: After you close your Amazon account
+      to: preventing fraud/ensuring security
+    retention.1:
+      section: Additional Information About Data Retention
+      from: we normally retain transactional data
+      to: VAT for 10 years
+    answers.purposes:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: to take and handle orders
+      to: assess and manage credit risks
+    answers.sold:
+      section: Does Amazon Europe Share Your Personal Information?
+      from: we are not in the business of selling
+      to: personal information to others
+    answers.advertising:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: such as your interactions with Amazon sites
+      to: that might be of interest to you
+    answers.ai_training:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: This includes using data to develop
+      to: generative AI models and services
+    answers.ai_processing:
+      section: For What Purposes Does Amazon Europe Use Your Personal Information?
+      from: we use machine learning and artificial intelligence
+      to: across our products and services
+    answers.automated_decisions:
+      section: Data Use Purposes, Data Categories and Legal Bases
+      from: We may use your personal information to make
+      to: we will communicate this to you
+    answers.access:
+      section: What Rights Do I Have?
+      from: Access and portability
+      to: to enable portability
+    answers.correction:
+      section: What Rights Do I Have?
+      from: To correct your personal information, you can
+      to: Customer Service for other corrections
+    answers.deletion:
+      section: What Rights Do I Have?
+      from: To delete your personal information, log into
+      to: the Deletion of Your Personal Information
+    answers.object_or_limit:
+      section: What Rights Do I Have?
+      from: To object to or ask that we
+      to: contact Customer Service
+    answers.withdraw_consent:
+      section: What Rights Do I Have?
+      from: When you have given your consent
+      to: for that specific purpose
+    answers.complain:
+      section: How Can I Make a Complaint to a Supervisory Authority?
+      from: You can file a complaint with our
+      to: or with a local authority
+    answers.requests:
+      section: What Rights Do I Have?
+      from: exercise any of your rights
+      to: Data Privacy Queries
+  US:
+    controllers.0:
+      section: Introduction
+      from: how Amazon.com and its affiliates
+      to: personal information through Amazon products
+    stated_data:
+      section: Examples of Information Collected
+      from: you might supply us with such information as
+      to: with your other Amazon devices
+    recipients:
+      section: Does Amazon Share Your Personal Information?
+      from: only as described below and with subsidiaries
+      to: and providing customer service
+    transfers:
+      section: EU-US Data Privacy Framework, UK Extension, and Swiss-US Data Privacy Framework
+      from: Amazon.com, Inc. participates in the EU-US
+      to: the Swiss-US Data Privacy Framework
+    answers.purposes:
+      section: For What Purposes Does Amazon Use Your Personal Information?
+      from: to take and handle orders
+      to: assess and manage credit risks
+    answers.sold:
+      section: Does Amazon Share Your Personal Information?
+      from: we are not in the business of selling
+      to: personal information to others
+    answers.advertising:
+      section: What About Advertising?
+      from: We provide ad companies with information that
+      to: Your Ads Privacy Choices
+    answers.ai_training:
+      section: For What Purposes Does Amazon Use Your Personal Information?
+      from: This includes using data to develop
+      to: generative AI models and services
+    answers.ai_processing:
+      section: For What Purposes Does Amazon Use Your Personal Information?
+      from: we use machine learning and artificial intelligence
+      to: across our products and services
+    answers.access:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: delete your personal information
+    answers.correction:
+      section: What Choices Do I Have?
+      from: You can add or update certain information
+      to: the prior version for our records
+    answers.deletion:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: may be limited or unavailable
+    answers.object_or_limit:
+      section: What Choices Do I Have?
+      from: You may adjust your personalized advertising preferences
+      to: Your Ads Privacy Choices
+    answers.requests:
+      section: What Choices Do I Have?
+      from: If you wish to do any of
+      to: Data Privacy Queries
+  CA:
+    controllers.0:
+      section: Introduction
+      from: how Amazon.com.ca ULC and its affiliates
+      to: personal information through Amazon websites
+    stated_data:
+      section: Examples of Information Collected
+      from: you might supply us with such information as
+      to: with your other Amazon devices
+    recipients:
+      section: Does Amazon Share Your Personal Information?
+      from: only as described below and with subsidiaries
+      to: and providing customer service
+    transfers:
+      section: Does Amazon Share Your Personal Information?
+      from: Whenever we transfer personal information outside
+      to: applicable laws on data protection
+    answers.purposes:
+      section: For What Purposes Does Amazon Process Your Personal Information?
+      from: to take and handle orders
+      to: assess and manage credit risks
+    answers.sold:
+      section: Does Amazon Share Your Personal Information?
+      from: we are not in the business of selling
+      to: personal information to others
+    answers.advertising:
+      section: What About Advertising?
+      from: We provide ad companies with information that
+      to: Advertising Preferences
+    answers.ai_processing:
+      section: For What Purposes Does Amazon Process Your Personal Information?
+      from: This includes using machine learning and artificial
+      to: across our products and services
+    answers.access:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: and delete your personal data
+    answers.correction:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: and delete your personal data
+    answers.deletion:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: may be limited or unavailable
+    answers.object_or_limit:
+      section: What Choices Do I Have?
+      from: If you do not want to see
+      to: Advertising Preferences
+    answers.withdraw_consent:
+      section: What Choices Do I Have?
+      from: When you consent to our processing
+      to: your data for that purpose
+    answers.requests:
+      section: What Choices Do I Have? (the officer is under Conditions of Use, Notices, and Revisions)
+      from: If you wish to do any of
+      to: Customer Service
+  AU:
+    controllers.0:
+      section: Introduction
+      from: how Amazon Commercial Services Pty Limited
+      to: personal information through Amazon websites
+    stated_data:
+      section: Examples of Information Collected
+      from: you might supply us with such information as
+      to: with your other Amazon devices
+    recipients:
+      section: Does Amazon Share Your Personal Information?
+      from: only as described below and with subsidiaries
+      to: and providing customer service
+    transfers:
+      section: Does Amazon Share Your Personal Information?
+      from: These Amazon entities may be located
+      to: service providers may be located in other countries
+    answers.purposes:
+      section: For What Purposes Does Amazon Use Your Personal Information?
+      from: to take and handle orders
+      to: assess and manage credit risks
+    answers.sold:
+      section: Does Amazon Share Your Personal Information?
+      from: we are not in the business of selling
+      to: personal information to others
+    answers.advertising:
+      section: What About Advertising?
+      from: We provide ad companies with information that
+      to: Advertising Preferences
+    answers.automated_decisions:
+      section: Automated Decision-Making Technology (ADMT)
+      from: We may use your personal information to make
+      to: decisions using ADMT
+    answers.access:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: correction of your personal data
+    answers.correction:
+      section: What Choices Do I Have?
+      from: to the extent required by applicable law
+      to: correction of your personal data
+    answers.object_or_limit:
+      section: What Choices Do I Have?
+      from: If you do not want to see
+      to: Advertising Preferences
+    answers.requests:
+      section: What Choices Do I Have?
+      from: If you wish to do any of
+      to: Customer Service

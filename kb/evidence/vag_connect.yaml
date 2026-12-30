@@ -1,0 +1,91 @@
+domain: vag_connect
+policies:
+  main:
+    controllers.0:
+      section: A. Data controller/responsible authority
+      from: The responsible authority for the app
+      to: 38440 Wolfsburg, Germany
+    controllers.1:
+      section: B.II.d. We Charge
+      from: Group Charging processes technical data under
+      to: for this specific data processing
+    controllers.2:
+      section: B.I.b. Data processing for the purposes of app provision
+      from: personal data collected is processed by CARIAD
+      to: according to our instructions
+    stated_data:
+      section: B.II.d. Electric Vehicle Route Planner
+      from: we process your address, your vehicle location
+      to: executing the contract
+    recipients:
+      section: B.II.d. VII. Sharing data
+      from: Depending on the function being used
+      to: Leopardstown, Dublin 18 D18 P521, IRELAND
+    regions:
+      section: B.I.b. Data processing for the purposes of app provision
+      from: exclusively processed on data servers
+      to: in the European Union
+    transfers:
+      section: B.II.d. VIII. Transfer to third countries
+      from: Should we transfer your personal data
+      to: encryption and additional contractual arrangements
+    retention.0:
+      section: B.I.b. Data processing for the purposes of app provision
+      from: If you log out of the app
+      to: in the app will be deleted
+    retention.1:
+      section: B.I.b. Data processing for the purposes of app provision
+      from: We process this performance data based
+      to: This data is saved for 30 days
+    retention.2:
+      section: B.II.d. IV. Charging history
+      from: We store your charging sessions for three
+      to: purposes of the charging history
+    retention.3:
+      section: B.II.d. V. Electric Vehicle Route Planner
+      from: We generally erase the data as soon
+      to: due to database back-ups
+    retention.4:
+      section: B.II.d. Smart Charging
+      from: we store your technical authentication
+      to: this data is deleted immediately
+    retention.5:
+      section: B.II.i. Service appointment booking
+      from: The data is stored for five years
+      to: and then deleted
+    answers.purposes:
+      section: B.I.b. Data processing for the purposes of app provision
+      from: For the purposes of app provision
+      to: functions or services you use
+    answers.advertising:
+      section: B.I.g. Processing for the purposes of advertising
+      from: If you have granted us your consent
+      to: from of the Volkswagen App
+    answers.access:
+      section: C. Your rights
+      from: You have the right to receive information
+      to: processing of your personal data
+    answers.correction:
+      section: C. Your rights
+      from: right to request that we rectify
+      to: incorrect or incomplete
+    answers.deletion:
+      section: C. Your rights
+      from: you may request the erasure
+      to: you withdraw this consent
+    answers.object_or_limit:
+      section: C. Your rights
+      from: You have the right to request the restriction
+      to: related to direct marketing
+    answers.withdraw_consent:
+      section: C. Your rights
+      from: you have the right to withdraw your consent
+      to: at any time, free of charge
+    answers.complain:
+      section: C. Your rights
+      from: right to lodge a complaint with
+      to: data protection officer for Lower Saxony
+    answers.requests:
+      section: D. Your points of contact
+      from: For information on the person to contact
+      to: please visit the following link

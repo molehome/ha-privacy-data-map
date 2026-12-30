@@ -1,0 +1,59 @@
+domain: forecast_solar
+policies:
+  main:
+    controllers.0:
+      section: I. Information about us as controllers of your data
+      from: The party responsible for this website
+      to: 06188 Landsberg
+    stated_data:
+      section: Server data
+      from: These server log files record the type
+      to: you visited our site
+    recipients:
+      section: Server data
+      from: the following data sent by your internet
+      to: our server provider will be collected
+    retention.0:
+      section: Server data
+      from: The data will be deleted within no
+      to: required for evidentiary purposes
+    retention.1:
+      section: Customer account/registration
+      from: The data previously collected will then be
+      to: under tax and commercial law
+    retention.2:
+      section: Contact
+      from: Your data will be deleted once we
+      to: obligation to store your data
+    answers.purposes:
+      section: Server data
+      from: Our legitimate interest lies in the improvement
+      to: security of our website
+    answers.access:
+      section: II. The rights of users and data subjects
+      from: to confirmation of whether data concerning them
+      to: copies of the data
+    answers.correction:
+      section: II. The rights of users and data subjects
+      from: to correct or complete incorrect or incomplete
+      to: data
+    answers.deletion:
+      section: II. The rights of users and data subjects
+      from: to the immediate deletion of data concerning
+      to: them
+    answers.object_or_limit:
+      section: II. The rights of users and data subjects
+      from: data subjects have the right to object
+      to: future processing of their data
+    answers.withdraw_consent:
+      section: Customer account/registration
+      from: You may revoke your prior consent to
+      to: with future effect
+    answers.complain:
+      section: II. The rights of users and data subjects
+      from: to file complaints with the supervisory authority
+      to: breach of data protection provisions
+    answers.requests:
+      section: I. Information about us as controllers of your data
+      from: The controller's data protection officer is
+      to: Knut Kohl

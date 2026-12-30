@@ -1,0 +1,63 @@
+domain: aladdin_connect
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: GMI Holdings, Inc., d/b/a The Genie
+      to: Mt. Hope, OH 44660
+    stated_data:
+      section: Mobile Device Applications
+      from: you may be asked to provide
+      to: door operation history
+    recipients:
+      section: Information Genie May Provide to Third Parties
+      from: Genie may share your information with
+      to: third parties rights, property, or safety
+    regions:
+      section: Your Consent
+      from: the Site may be hosted in
+      to: including the United States
+    transfers:
+      section: European Residents
+      from: your information will be transferred outside
+      to: Canada and the United States
+    retention.0:
+      section: Data Retention
+      from: for as long as your account
+      to: to the extent permitted by law
+    answers.purposes:
+      section: Genie's Collection of Information
+      from: to fulfill your requests, administer programs
+      to: send you marketing communications
+    answers.sold:
+      section: 'California Consumer Disclosure: Categories of Personal Information we sell'
+      from: We do not sell personal information
+      to: cookies with our website visitors
+    answers.advertising:
+      section: Marketing
+      from: You may elect to stop receiving
+      to: us at the address listed above
+    answers.access:
+      section: California Consumer Privacy Act Rights
+      from: have the right to request that
+      to: PI we have collected about you
+    answers.correction:
+      section: Genie's Collection of Information
+      from: At any time you may update
+      to: one of the methods listed above
+    answers.deletion:
+      section: Genie's Collection of Information
+      from: request that we delete your personally
+      to: one of the methods listed above
+    answers.object_or_limit:
+      section: Marketing
+      from: You may elect to stop receiving
+      to: communications at any time
+    answers.withdraw_consent:
+      section: Your Consent
+      from: you may withdraw your consent for
+      to: continued collection, use or disclosure
+    answers.requests:
+      section: California Resident Access Request
+      from: may submit a verifiable consumer request
+      to: a verifiable request within 45 days

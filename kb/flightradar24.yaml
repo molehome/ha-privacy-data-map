@@ -3,40 +3,110 @@ domain: flightradar24
 name: Flightradar24 (custom)
 vendor: Flightradar24
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Flightradar24 privacy policy
   url: https://www.flightradar24.com/privacy-policy
-  version: Not dated
+  version: Last updated 15 August 2024
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Flightradar24 AB (Stockholm)
   country: SE
   role: controller
   source: https://www.flightradar24.com/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Data from users of Flightradar24's website and apps.
+  statement: Email and password; name and country if you subscribe; company, address and VAT number for business plans;
+    profile data from a linked social account, with consent; phone location if you allow it; IP address, device ID, browser,
+    what you post and how you use the service.
   source: https://www.flightradar24.com/privacy-policy
 recipients:
-  statement: Third-party providers of system and sales performance services; other users only if you opt in.
+  statement: Suppliers for performance and sales monitoring and customer support; shipping companies, if it sends you hardware;
+    other users, only if you opt in. Anonymous information may go to partners and suppliers.
   source: https://www.flightradar24.com/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://www.flightradar24.com/privacy-policy
 transfers:
-  statement: 'Some service providers are in the United States; transfers to them use Standard Contractual Clauses.'
-  source: https://www.flightradar24.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: Some suppliers are in the United States; the European Commission's Standard Contractual Clauses cover transfers
+    to them. Other transfers outside the EU and EEA use a security mechanism that fits the law.
   source: https://www.flightradar24.com/privacy-policy
 retention:
-- data: Account data
-  period: During the relationship; deleted after 12 months of inactivity
+- data: Your data
+  period: While you are a user; deleted if it finds your account has been inactive for 12 months
+  source: https://www.flightradar24.com/privacy-policy
+answers:
+  purposes:
+    statement: Run your account, provide, personalise and improve the service, send alerts and marketing, analyse use, develop
+      new products, enforce its terms, protect people and property, and follow the law.
+    source: https://www.flightradar24.com/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.flightradar24.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for direct marketing, by email or otherwise, from Flightradar24 or other companies; you agree to it
+      when you set up an account. You have the right to refuse it.
+    source: https://www.flightradar24.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.flightradar24.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.flightradar24.com/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.flightradar24.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.flightradar24.com/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.flightradar24.com/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask in writing for information about the data it uses, free once per calendar year. You can also ask to have
+      your data moved.
+    source: https://www.flightradar24.com/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask in writing for your data to be corrected.
+    source: https://www.flightradar24.com/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask in writing for your data to be erased.
+    source: https://www.flightradar24.com/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object to the use of your data, including for direct marketing, and ask for it to be blocked.'
+    source: https://www.flightradar24.com/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, in the privacy preferences in the app and website settings. Consent covers sharing with other
+      users and data from linked accounts.
+    source: https://www.flightradar24.com/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the supervisory authority; it doesn't name one.
+    source: https://www.flightradar24.com/privacy-policy
+  requests:
+    statement: Write to Flightradar24 AB, Kungsgatan 12 9tr, 111 35 Stockholm, Sweden, with your full name, username and
+      registered email. A request for your data must be signed.
+    source: https://www.flightradar24.com/privacy-policy
+user_controls:
+- statement: Choose whether to share data with other users in the privacy preferences in the app and website settings.
   source: https://www.flightradar24.com/privacy-policy
 notes:
 - The integration sends the coordinates and radius you set to find flights nearby.
+gaps:
+- The page links to a separate privacy policy on flight tracking, which has not been read.

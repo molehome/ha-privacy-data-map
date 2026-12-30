@@ -1,0 +1,117 @@
+domain: eufy_security
+policies:
+  main:
+    controllers.0:
+      section: 10.1 Identifying Your Data Controller
+      from: Power Mobile Life LLC 10800 NE
+      to: Bellevue, WA 98004, United States
+    controllers.1:
+      section: 10.1 Identifying Your Data Controller
+      from: European Union Anker Innovations Deutschland GmbH
+      to: 40549 Düsseldorf
+    controllers.2:
+      section: 10.1 Identifying Your Data Controller
+      from: United Kingdom Anker Technology (UK) Ltd
+      to: Hertfordshire, WD17 1JA
+    controllers.3:
+      section: 10.1 Identifying Your Data Controller
+      from: Anker Innovations Canada Co., Ltd
+      to: Homer Street, Vancouver, BC
+    controllers.4:
+      section: 10.1 Identifying Your Data Controller
+      from: Anker Innovation Australia Pty. Ltd
+      to: Scoresby VIC 3179
+    controllers.5:
+      section: 10.1 Identifying Your Data Controller
+      from: If there is no Anker entity established
+      to: covered by this Notice
+    controllers.6:
+      section: 10.2 Intra-Group Processing and Joint Controllership
+      from: the applicable regional Controller and Anker Innovations
+      to: means of processing Personal Data
+    stated_data:
+      section: 'Annex 1: eufy security, Basic Operations'
+      from: Live streams, event recordings, continuous recordings
+      to: sensor-triggered alerts
+    recipients:
+      section: 2.7 Third-Party Services Integrated in Our Services
+      from: Monitoring service providers (such as Noonlight
+      to: to provide the monitoring service
+    regions:
+      section: 3. International Transfer of Personal Data (3.2)
+      from: Depending on your region of residence and
+      to: where our service providers operate
+    transfers:
+      section: 3. International Transfer of Personal Data (3.3)
+      from: In the event of a transfer by Anker
+      to: transfer impact assessments where required
+    retention.0:
+      section: 4. Data Retention (4.1)
+      from: We will retain Personal Data in a
+      to: end of such limitation period
+    retention.1:
+      section: 4.2 Biometric Data Retention Schedule
+      from: Where biometric data is processed on your
+      to: disable the feature
+    retention.2:
+      section: '4.2 Biometric Data Retention Schedule: (a) United States'
+      from: We permanently destroy biometric identifiers and
+      to: subject to applicable statutory exceptions
+    answers.purposes:
+      section: 1.1 Overview
+      from: to provide, maintain, and improve our products
+      to: comply with our legal obligations
+    answers.sold:
+      section: 9.1.3 Personal Data Disclosures, "Sales", and Targeted Advertising
+      from: We disclosed identifiers, contact details used for
+      to: do not necessarily involve payment
+    answers.advertising:
+      section: 2.4 Advertising Networks and Partners
+      from: To market our products and services, we
+      to: and across other devices
+    answers.ai_training:
+      section: 'Annex 1: Voluntary Data Contribution and Product or AI Improvement Programs'
+      from: materials you specifically choose to contribute
+      to: identified in the relevant program notice
+    answers.ai_processing:
+      section: 'Annex 1: AI Detection & Recognition'
+      from: 'General AI Detection: Detection events'
+      to: structured search indexes
+    answers.ai_companies:
+      section: 2.2 Data Processors
+      from: AI model and related processing service providers
+    answers.ai_opt_out:
+      section: 'Annex 1: Voluntary Data Contribution and Product or AI Improvement Programs'
+      from: Consent (for your voluntary contribution)
+    answers.automated_decisions:
+      section: 9.1.5 Automated Decision-Making and Profiling
+      from: We do not conduct solely automated processing
+      to: similarly significant effects on you
+    answers.access:
+      section: 5. Your Privacy Rights
+      from: the right to obtain confirmation as to
+      to: to access such data
+    answers.correction:
+      section: 5. Your Privacy Rights
+      from: the right to request correction of inaccurate
+      to: incomplete Personal Data
+    answers.deletion:
+      section: 5. Your Privacy Rights
+      from: the right to request deletion of your
+      to: in certain circumstances
+    answers.object_or_limit:
+      section: 5. Your Privacy Rights
+      from: the right to request restriction of processing
+      to: relating to your particular situation
+    answers.withdraw_consent:
+      section: Annex 1 Details of Processing
+      from: Where processing is based on consent, you
+      to: withdraw it at any time
+    answers.complain:
+      section: 9.2 EEA, Switzerland, or the United Kingdom
+      from: You have the right to lodge a
+      to: local data protection supervisory authority
+    answers.requests:
+      section: 9.1.7 Exercising Your Rights
+      from: Submitting a request through our online privacy
+      to: dpo@anker.com

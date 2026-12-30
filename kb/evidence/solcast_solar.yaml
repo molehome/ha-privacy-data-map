@@ -1,0 +1,67 @@
+domain: solcast_solar
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Solar and Storage Modelling Pty Ltd
+      to: doing business as Solcast
+    stated_data:
+      section: 1. What information do we collect?
+      from: The personal information we collect may include
+      to: email addresses
+    recipients:
+      section: 4. When and with whom do we share
+      from: When we use Google Maps Platform APIs
+      to: under common control with us
+    regions:
+      section: 6. Is your information transferred internationally?
+      from: Our servers are located in Australia
+      to: in Australia, and other countries
+    transfers:
+      section: 6. Is your information transferred internationally?
+      from: using the European Commission's Standard Contractual Clauses
+      to: between us and our third-party providers
+    retention.0:
+      section: 7. How long do we keep your information?
+      from: No purpose in this notice will require
+      to: have an account with us
+    answers.purposes:
+      section: 2. How do we process your information?
+      from: We process your information to provide, improve
+      to: to comply with law
+    answers.sold:
+      section: 12. California residents
+      from: has not disclosed or sold any personal
+      to: will not sell personal information in the future
+    answers.advertising:
+      section: 2. How do we process your information?
+      from: for our marketing purposes, if this is
+      to: our marketing emails at any time
+    answers.access:
+      section: 15. Review, update, or delete
+      from: You have the right to request access
+      to: that information, or delete it
+    answers.correction:
+      section: 15. Review, update, or delete
+      from: You have the right to request access
+      to: that information, or delete it
+    answers.deletion:
+      section: 15. Review, update, or delete
+      from: You have the right to request access
+      to: that information, or delete it
+    answers.object_or_limit:
+      section: 10. What are your privacy rights?
+      from: to restrict the processing of your personal
+      to: object to the processing
+    answers.withdraw_consent:
+      section: 10. What are your privacy rights?
+      from: you have the right to withdraw your consent
+      to: at any time
+    answers.complain:
+      section: 10. What are your privacy rights?
+      from: you also have the right to complain
+      to: local data protection supervisory authority
+    answers.requests:
+      section: 14. How can you contact us
+      from: you may email us at support@solcast.com
+      to: New South Wales 2040 Australia

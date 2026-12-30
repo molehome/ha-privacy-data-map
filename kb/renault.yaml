@@ -2,8 +2,8 @@
 domain: renault
 name: Renault (My Renault)
 vendor: Renault
-status: draft
-last_checked: '2026-12-24'
+status: incomplete
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,38 +12,124 @@ policies:
   version: Not dated
 scope:
 - GB
-controllers:
-- name: Not named on the connected-services page (refers to the Group Privacy Policy)
-  country: Not stated
-  role: controller
-  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 categories:
 - location
 - energy
+controllers:
+- name: Not named on the connected-services page (refers to the Group Privacy Policy)
+  country: Not stated
+  role: Not stated
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 stated_data:
-  statement: VIN, range, battery level, connection status and charging history (time, duration, start/end %, kWh);
-    total mileage and tyre pressure; vehicle geolocation at the end of each trip.
+  statement: VIN, mileage, range, tyre pressure, battery level, connection status and charging history; charging schedule;
+    position at the end of each trip; app and service logs. Other services also use destinations, driving style, voice,
+    contact details and vehicle faults.
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 recipients:
-  statement: For connected navigation, partners Google and TomTom receive a technical identifier, not the VIN. Processors
-    are not listed.
+  statement: Google and TomTom, for navigation, get a temporary technical ID but not the VIN. Emergency call centres, a
+    partner insurer, Renault dealers and garages, and Cerence (for the Reno avatar) have a part in other services. No full
+    list is given.
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 regions:
-  statement: Not stated in the policy.
+  statement: On Renault's servers. It doesn't say where they are.
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 transfers:
   statement: Not stated in the policy.
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 retention:
-- data: Vehicle usage data
-  period: 90 days
+- data: Vehicle usage data (battery, charging, range, mileage)
+  period: 90 days, or sooner once no service that needs it is active
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
-- data: Find my car position
-  period: Until a new position is recorded
+- data: Vehicle position
+  period: Until a new position is recorded. For door-to-door navigation, 6 months if none is
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
-- data: Find my car usage logs
+- data: Find my car, horn and lights use logs
   period: 6 months
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
-- data: VIN-to-account link
-  period: Until the vehicle is removed or paired to another account
+- data: Link between VIN and My Renault account
+  period: Until you delete the vehicle from your account or it's paired with another one
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Connected maintenance data, including driving style
+  period: 8 years
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Remote diagnostics
+  period: 3 years
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Calls to Renault Assistance
+  period: 180 days by Renault and 5 years by the partner insurer, depending on the country
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Reno avatar
+  period: Connection data while your profile is active; location and usage data for 4 weeks. No separate period is given
+    for voice
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+answers:
+  purposes:
+    statement: Show the car's status and position in the app, control charging, heating, horn and lights, plan routes, navigate,
+      update software and maps, warn of maintenance, run diagnostics, check the battery warranty and handle breakdown and
+      emergency calls.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  sold:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  advertising:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  ai_training:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  ai_processing:
+    answer: some
+    statement: In compatible electric cars, the Reno avatar answers requests and voice commands with a tool that draws on
+      ChatGPT. It uses your voice, driver details, car use and, for some questions, location. AI isn't mentioned for the
+      app's data.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  ai_companies:
+    answer: some
+    statement: 'Only for the Reno avatar: it uses Cerence''s Chat Pro tool, which relies on sources including ChatGPT. The
+      page doesn''t say what data they receive.'
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  ai_opt_out:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  automated_decisions:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  access:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  correction:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  deletion:
+    answer: some
+    statement: Deleting the car from your My Renault account ends the link between the two. This page mentions no wider
+      right; the Group Privacy Policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  object_or_limit:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  withdraw_consent:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  complain:
+    answer: not_checked
+    statement: Not on this page, which refers to Renault's Group Privacy Policy. That policy hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  requests:
+    statement: This page doesn't say how. It refers to Renault's Group Privacy Policy, which hasn't been read.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+notes:
+- This page describes each connected service. Which ones apply depends on the car's model, version and features.
+- For Google built-in, the page refers to Google's own privacy policy.
+gaps:
+- Renault's Group Privacy Policy, which this page refers to, has not been read. It may name the company responsible and
+  cover sharing, transfers, marketing and your rights.

@@ -3,44 +3,127 @@ domain: govee
 name: Govee (custom)
 vendor: Govee
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Govee privacy policy (US)
-  url: https://us.govee.com/pages/privacy-policy
-  version: Not dated
 - title: Govee Privacy Policy (website and shop)
   url: https://us.govee.com/policies/privacy-policy
+  version: Last revised 19 October 2026
+- title: Govee privacy policy (US, short version)
+  url: https://us.govee.com/pages/privacy-policy
   version: Not dated
 scope:
 - US
-controllers:
-- name: Govee Moments Trading Limited (website)
-  country: Not stated
-  role: controller
-  source: https://us.govee.com/policies/privacy-policy
 categories: []
+controllers:
+- name: Govee Moments Trading Limited
+  country: Not stated
+  role: provides the website services; the policy doesn't call it a controller
+  source: https://us.govee.com/policies/privacy-policy
 stated_data:
-  statement: Information collected through Govee's website, products and services.
-  source: https://us.govee.com/pages/privacy-policy
+  statement: 'For the website and shop: name, email, password, photo, birth date, phone, address; payment and orders; search
+    and browsing history; device and browser details; IP address and rough location; reviews, survey answers and support
+    chats; details from a Facebook or Google login.'
+  source: https://us.govee.com/policies/privacy-policy
 recipients:
-  statement: 'Govee group companies; payment and anti-fraud companies; insurers; and warehousing and delivery
-    companies. Covers its website and shop.'
+  statement: Govee companies; payment and anti-fraud firms (Riskified); an insurer (Seel); delivery firms; marketing and
+    ad tools, including Klaviyo, Google, Facebook/Meta, TikTok and Microsoft Clarity; Shopify; IT suppliers; authorities;
+    and a buyer of the business.
   source: https://us.govee.com/policies/privacy-policy
 regions:
-  statement: Not stated in the policy.
-  source: https://us.govee.com/pages/privacy-policy
-transfers:
-  statement: 'May be transferred to other countries; transfers from the EEA, Switzerland or the UK to US servers use
-    the EU-US Data Privacy Framework or another mechanism, such as Standard Contractual Clauses.'
+  statement: Data may be processed outside your country. The countries aren't listed, but it mentions servers in the US
+    for data from the EEA, Switzerland and the UK.
   source: https://us.govee.com/policies/privacy-policy
-training:
-  statement: Not stated in the policy.
-  source: https://us.govee.com/pages/privacy-policy
-user_controls:
-- statement: Govee says it will never sell, rent or share your information without your authorisation.
-  source: https://us.govee.com/pages/privacy-policy
+transfers:
+  statement: 'For the EEA, Switzerland and the UK: a framework such as the EU-US Data Privacy Framework, or another mechanism
+    such as Standard Contractual Clauses, plus encryption and access control. Nothing specific for other countries.'
+  source: https://us.govee.com/policies/privacy-policy
+retention:
+- data: Account information
+  period: For as long as you have the account
+  source: https://us.govee.com/policies/privacy-policy
+- data: Personal data
+  period: The shortest time its purpose needs, or longer where the law requires
+  source: https://us.govee.com/policies/privacy-policy
+- data: Data in a deleted account
+  period: Erased or anonymised within 14 business days, after a 10-day wait if you have placed orders. Financial records
+    stay as long as the law requires
+  source: https://us.govee.com/policies/privacy-policy
+answers:
+  purposes:
+    statement: Run your account and the shop, show and recommend products, handle orders, give support, run rewards and
+      surveys, send marketing, target and measure adverts, improve services, prevent fraud and follow the law.
+    source: https://us.govee.com/policies/privacy-policy
+  sold:
+    answer: some
+    statement: Says it has never sold customer information and won't. But it gives order, network and other data to partners
+      for targeted adverts, which it treats as sharing that people in California can opt out of.
+    source: https://us.govee.com/policies/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Emails may go to Google and Facebook to retarget you, and shop activity to Meta and TikTok to measure adverts.
+      Unsubscribe from marketing emails at any time. People in California, and maybe other states, can opt out of targeted
+      adverts.
+    source: https://us.govee.com/policies/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.govee.com/policies/privacy-policy
+  ai_processing:
+    answer: some
+    statement: The website's AI chatbot collects your chat, user ID and session ID, and sometimes your name and email. AI
+      isn't mentioned for anything else.
+    source: https://us.govee.com/policies/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.govee.com/policies/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.govee.com/policies/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://us.govee.com/policies/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see it, or to move it to another provider, under the laws that apply to you. California and other
+      US states with privacy laws have their own sections.
+    source: https://us.govee.com/policies/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask for it to be corrected, under the laws that apply to you.
+    source: https://us.govee.com/policies/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Delete your account on the website, or ask. This covers govee.com and goveelife.com, not community.govee.com.
+      Order records are anonymised, and some financial records are kept by law.
+    source: https://us.govee.com/policies/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: Object to use for specific purposes, under the laws that apply to you. In California you can also limit the
+      sharing of data for targeted adverts, and in some other states opt out of adverts, sale and profiling.
+    source: https://us.govee.com/policies/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: The section for the EEA lets you withdraw consent at any time. For everyone, it only mentions unsubscribing
+      from marketing emails.
+    source: https://us.govee.com/policies/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the regulator for your area. It doesn't name one.
+    source: https://us.govee.com/policies/privacy-policy
+  requests:
+    statement: Email support@govee.com, or the data protection officer at dpo@govee.com. In the US and Canada you can call
+      +1 (855) 925-3570. It checks who you are, and in California usually answers within 45 days.
+    source: https://us.govee.com/policies/privacy-policy
+notes:
+- The short version (https://us.govee.com/pages/privacy-policy) says Govee never sells, rents or shares your information
+  without your permission, and that you can change your details on the Edit Profile page.
+- For the EEA, Govee names GOVEE MOMENTS (DE) HANDEL GmbH in Germany as its representative.
 gaps:
-- Govee publishes two US policies. Neither describes data from its app or devices separately, and no UK or EU
-  policy was found.
+- Both policies cover Govee's website and shop. The longer one says its app and device control may have a separate privacy
+  policy, which has not been read.
+- No separate UK or EU policy was found. The longer US policy has a section for the EEA, Switzerland and the UK.

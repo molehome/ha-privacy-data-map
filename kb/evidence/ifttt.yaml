@@ -1,0 +1,67 @@
+domain: ifttt
+policies:
+  main:
+    controllers.0:
+      section: EU Residents
+      from: IFTTT will be the controller of your
+      to: in connection with the Service
+    stated_data:
+      section: What Personal Data Do We Collect From You?
+      from: First and last name
+      to: hardware and software information
+    recipients:
+      section: How and With Whom Do We Share Your Data?
+      from: We share Personal Data with vendors
+      to: party that is acquiring our assets
+    regions:
+      section: What Rights Do You Have Regarding Your Personal Data?
+      from: The Service is hosted and operated
+      to: and possibly other countries
+    transfers:
+      section: What Rights Do You Have Regarding Your Personal Data?
+      from: By using the Service, you acknowledge
+      to: and possibly other countries
+    retention.0:
+      section: How Long Do We Retain Your Personal Data?
+      from: We retain Personal Data about you
+      to: applicable law, rule or regulation
+    answers.purposes:
+      section: How Do We Use Your Personal Data?
+      from: We process Personal Data to operate
+      to: Enforce our Terms of Service
+    answers.sold:
+      section: Information You Provide to Us
+      from: IFTTT does not sell or rent
+      to: without your explicit consent
+    answers.advertising:
+      section: How and With Whom Do We Share Your Data?
+      from: Fraud prevention service providers
+      to: Analytics service providers
+    answers.access:
+      section: Take your data anywhere
+      from: You will now be able to
+      to: file with your IFTTT data
+    answers.correction:
+      section: Accessing, Reviewing and Changing Your Personal Information
+      from: You can change your email address
+      to: going to the settings page
+    answers.deletion:
+      section: Delete your account
+      from: Want to delete your data from IFTTT
+      to: delete your account using
+    answers.object_or_limit:
+      section: What Rights Do You Have Regarding Your Personal Data?
+      from: You can contact us to let us
+      to: processing of your Personal Data
+    answers.withdraw_consent:
+      section: What Rights Do You Have Regarding Your Personal Data?
+      from: you have the right to withdraw
+      to: your consent at any time
+    answers.complain:
+      section: What Rights Do You Have Regarding Your Personal Data?
+      from: You have the right to lodge
+      to: your country or EU Member State
+    answers.requests:
+      section: What Rights Do You Have Regarding Your Personal Data?
+      from: For more information about these rights
+      to: or to submit a request

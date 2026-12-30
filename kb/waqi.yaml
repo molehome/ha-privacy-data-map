@@ -3,7 +3,7 @@ domain: waqi
 name: World Air Quality Index (WAQI)
 vendor: World Air Quality Index project
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,19 +12,21 @@ policies:
   version: Not dated
 scope:
 - global
+categories:
+- location
 controllers:
 - name: World Air Quality Index project (WAQI)
   country: Not stated
-  role: controller
+  role: controller; Google is a separate controller for some advertising data
   source: https://aqicn.org/privacy/
-categories:
-- location
 stated_data:
-  statement: WAQI's servers receive technical data such as your IP address and browser type; approximate location
-    is derived from your IP address on WAQI's own servers.
+  statement: 'Every API request: IP address, time, address requested, browser type, languages and cookies. API token: name,
+    email, IP address, token and use. On its websites: rough location from your IP address, precise location if you allow
+    it, ad identifiers. Also messages, orders and donations.'
   source: https://aqicn.org/privacy/
 recipients:
-  statement: Error reports go to WAQI's own event server and to Bugsnag; WAQI says it does not use Google Analytics.
+  statement: Bugsnag (error reports from its map and shop pages), Google (adverts on its websites, and reCAPTCHA on the
+    API token form), Google's advertising partners, and Stripe (payments).
   source: https://aqicn.org/privacy/
 regions:
   statement: Not stated in the policy.
@@ -32,9 +34,78 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://aqicn.org/privacy/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: Not stated in the policy.
   source: https://aqicn.org/privacy/
+answers:
+  purposes:
+    statement: Answer website and API requests, limit and prevent abuse, fix faults, count traffic, show nearby stations,
+      issue and manage API tokens, reply to messages, send newsletters, handle orders and donations, and fund the websites
+      with adverts.
+    source: https://aqicn.org/privacy/
+  sold:
+    answer: some
+    statement: It says it doesn't sell personal data for money. Some US state laws may count the advertising cookies on
+      its websites as a "sale" or "sharing".
+    source: https://aqicn.org/privacy/
+  advertising:
+    answer: some
+    statement: On its websites, Google and its partners use cookies, IP address and rough location for adverts. It doesn't
+      mention adverts for API use, and precise location isn't used for them. Newsletters go only to people who sign up,
+      and can be stopped by unsubscribing.
+    source: https://aqicn.org/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't make decisions by automated means alone that have legal or similarly significant effects.
+    source: https://aqicn.org/privacy/
+  access:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  deletion:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Object only: at any time through the contact page, where the reason is a legitimate interest, such as handling
+      API requests. Limiting use isn''t mentioned.'
+    source: https://aqicn.org/privacy/
+  withdraw_consent:
+    answer: some
+    statement: For its mailing lists, at any time by unsubscribing. It doesn't list consent as the basis for API requests
+      or API tokens.
+    source: https://aqicn.org/privacy/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://aqicn.org/privacy/
+  requests:
+    statement: Use the contact page on its website.
+    source: https://aqicn.org/privacy/
 notes:
-- The policy is written for WAQI's websites; API use is not covered separately.
+- The policy covers the WAQI air quality API as well as the websites.
 - The integration sends the coordinates or station you configure, with your API token.
+gaps:
+- The API terms of service have not been read.

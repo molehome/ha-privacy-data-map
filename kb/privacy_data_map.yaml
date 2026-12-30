@@ -16,6 +16,7 @@ policies:
   version: Last updated 30 December 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Oliver Bell (maintainer of Privacy Data Map)
   country: Not stated
@@ -25,42 +26,125 @@ controllers:
   country: Not stated
   role: processor (hosting)
   source: https://privacydatamap.org/privacy/#processors
-categories: []
 stated_data:
-  statement: Only what you turn on. Live medal updates fetch one file and say nothing about your home. DNS community
-    sharing sends a weekly report on how well DNS lookups work, and codes, each made from one domain and one integration
-    you use, with their names once ten networks have sent the same code. No list of integrations, country or identifier.
+  statement: 'If you turn on sharing: a weekly report (version, DNS server type, errors, counts in bands), codes that say
+    your home uses an integration, later its name and domain, and network fingerprints. On the site: review answers, comments,
+    your email briefly, and page views with country.'
   source: https://privacydatamap.org/privacy/#sharing
 recipients:
-  statement: Cloudflare, which hosts the site as processor. What Home Assistant sends goes to nobody else, but a domain and
-    integration that ten networks agree on become public, without saying who sent them. (Reviews written on the site
-    can also be read by Claude, Anthropic's AI assistant.)
+  statement: Cloudflare, which hosts the site, and Anthropic, whose AI reads reviews that disagree or comment. A domain
+    and integration that ten networks agree on become public, without saying who sent them. So do review counts, requests
+    and policy links.
   source: https://privacydatamap.org/privacy/#processors
 regions:
-  statement: What is kept is stored in the EU, in a database Cloudflare restricts to the EU. On the way there, and for
-    page delivery, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location is.
+  statement: What is kept is in a Cloudflare database restricted to the EU. On the way there, and to deliver pages, Cloudflare
+    may process data in the UK, the EU, the US or wherever its nearest location is. It doesn't say where Anthropic processes
+    reviews.
+  source: https://privacydatamap.org/privacy/#processors
+transfers:
+  statement: Only Cloudflare's data processing terms are mentioned. No specific safeguard is named for data processed outside
+    the UK and EU, and nothing is said about Anthropic.
   source: https://privacydatamap.org/privacy/#processors
 retention:
 - data: Live medal download requests
-  period: Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file.
+  period: Not logged and not kept by the site; Cloudflare processes the IP address to deliver the file
   source: https://privacydatamap.org/privacy/#live-medals
 - data: Weekly reports on DNS lookups (if turned on)
-  period: Never stored. They add to weekly totals, kept for 400 days. A keyed network fingerprint is kept for 8 days.
+  period: Never stored. They add to weekly totals, kept for 400 days; while few homes report, a total can reflect a single
+    one. A keyed network fingerprint is kept for 8 days
   source: https://privacydatamap.org/privacy/#sharing
 - data: What a home has learned (if turned on)
-  period: 100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful.
+  period: 100 days, with a keyed network fingerprint. Names that ten networks agreed on are kept as long as they are useful
   source: https://privacydatamap.org/privacy/#sharing
 - data: Network fingerprint for the daily sending limit (if sharing is turned on)
-  period: Up to 2 days.
+  period: Up to 2 days
   source: https://privacydatamap.org/privacy/#sharing
+- data: Reviews on the site
+  period: As long as the entry exists. The email address is discarded once the confirmation is sent; its fingerprint stays
+    while the review counts. Network fingerprints last 30 or 90 days
+  source: https://privacydatamap.org/privacy/
+answers:
+  purposes:
+    statement: 'Find and fix DNS servers it can''t read, check what homes learn, count addresses homes can''t identify,
+      and add those ten homes agree on to public data. On the site: run reviews and requests, limit abuse and count page
+      loads.'
+    source: https://privacydatamap.org/privacy/#sharing
+  sold:
+    answer: 'no'
+    statement: It says it never sells what Home Assistant shares. It also says it never passes it on, though names that
+      ten networks agree on are published. For site data it says who receives it, without mentioning selling.
+    source: https://privacydatamap.org/privacy/#sharing
+  advertising:
+    answer: 'no'
+    statement: It says there is no advertising on the site and none from what Home Assistant shares, and that the only email
+      it sends is the confirmation you asked for.
+    source: https://privacydatamap.org/privacy/#sharing
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacydatamap.org/privacy/
+  ai_processing:
+    answer: some
+    statement: If you review an entry on the site and disagree or leave a comment, Claude compares your answers, comment
+      and pasted text with the policy and writes notes. AI isn't mentioned for data from Home Assistant.
+    source: https://privacydatamap.org/privacy/#processors
+  ai_companies:
+    answer: some
+    statement: Anthropic, for reviews on the site that disagree or have a comment. It isn't given your email address or
+      any fingerprint. Nothing from Home Assistant is said to go there.
+    source: https://privacydatamap.org/privacy/#processors
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacydatamap.org/privacy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacydatamap.org/privacy/
+  access:
+    answer: some
+    statement: For reviews on the site, you can email to ask what is held. What Home Assistant shared can't be found for
+      you, because nothing kept says which home it came from.
+    source: https://privacydatamap.org/privacy/
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacydatamap.org/privacy/
+  deletion:
+    answer: some
+    statement: For reviews on the site, by email. What Home Assistant already shared can't be found and deleted, though
+      most of it is deleted after set periods.
+    source: https://privacydatamap.org/privacy/
+  object_or_limit:
+    answer: some
+    statement: Object only, by email. The policy only explains how for a review on the site, and doesn't mention limiting
+      use. You can stop sharing from Home Assistant by turning it off.
+    source: https://privacydatamap.org/privacy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: Turn sharing off in Home Assistant at any time and nothing more is sent. What was already sent can't be found
+      and deleted, because it can't be traced to a home.
+    source: https://privacydatamap.org/privacy/#sharing
+  complain:
+    answer: 'yes'
+    statement: To the UK's Information Commissioner's Office. No authority elsewhere is mentioned, although the policy says
+      it follows EU law too.
+    source: https://privacydatamap.org/privacy/
+  requests:
+    statement: Email privacy@privacydatamap.org. For a review, give the entry and the email address you used, so the fingerprint
+      can be worked out again. No time limit for an answer is given.
+    source: https://privacydatamap.org/privacy/
 user_controls:
 - statement: Live medal updates are off by default. Turn the setting off and the requests stop.
   source: https://privacydatamap.org/privacy/#live-medals
-- statement: DNS community sharing is off by default. Turning it off stops anything more, but what was sent can't be
-    deleted, because nothing says which home it came from.
+- statement: DNS community sharing is off by default. Home Assistant shows what would be sent before you turn it on, and
+    its Sharing tab lists what was sent and has the switch to turn it off.
   source: https://privacydatamap.org/privacy/#sharing
 notes:
 - Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups
   are read from your own server, on your local network.
-- The downloaded file is signed; the integration ignores anything not signed by the project and can only change
-  medal levels.
+- The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels.
+- The shared codes can't be read directly, but the policy says someone who guessed a domain and integration could check
+  the guess against one.
+- If you review on GitHub instead of the site, your username is public there. If that review is withdrawn, a fingerprint
+  of your account number is kept for up to a year.

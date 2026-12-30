@@ -1,0 +1,71 @@
+domain: tractive
+policies:
+  main:
+    controllers.0:
+      section: XIII. Identifying the Data Controller and Processor
+      from: you are the controller of User Account Data
+      to: the controller of Other Information
+    stated_data:
+      section: II. Information We Collect and Receive
+      from: your first and last name, an email address
+      to: GPS location of your mobile device
+    recipients:
+      section: VI. Recipients of the Data
+      from: We may engage third party companies or individuals
+      to: support our common customers
+    regions:
+      section: VI. Recipients of the Data
+      from: such information is usually transmitted to a server
+      to: in the USA
+    transfers:
+      section: XI. International Data Transfers
+      from: is based on a data processing contract that
+      to: Commission of the European Union
+    retention.0:
+      section: V. Data Retention
+      from: We will retain User Account Data in accordance
+      to: customize retention settings
+    retention.1:
+      section: V. Data Retention
+      from: We may retain Other Information pertaining to you
+      to: and enforce our agreements
+    answers.purposes:
+      section: III. How We Use Information
+      from: provide, update, maintain and protect the Tractive Services
+      to: prevent security issues and abuse
+    answers.sold:
+      section: VI. Recipients of the Data
+      from: we don’t sell your data or share it
+      to: legally required to do so
+    answers.advertising:
+      section: VI. Recipients of the Data
+      from: We use retargeting technologies of the following services
+      to: on websites of our partners
+    answers.access:
+      section: XIV. Your Rights
+      from: Individuals located in certain countries, including the
+      to: delete or correct this Information
+    answers.correction:
+      section: XIV. Your Rights
+      from: Individuals located in certain countries, including the
+      to: delete or correct this Information
+    answers.deletion:
+      section: XIV. Your Rights
+      from: Individuals located in certain countries, including the
+      to: delete or correct this Information
+    answers.object_or_limit:
+      section: XVI. Data Protection Authority
+      from: restrict our use of Other Information that
+      to: Personal Data
+    answers.withdraw_consent:
+      section: II. Information We Collect and Receive
+      from: You may withdraw your consent to receive the
+      to: each newsletter
+    answers.complain:
+      section: XVI. Data Protection Authority
+      from: lodge a complaint with your local data protection
+      to: in the European Union
+    answers.requests:
+      section: XVII. Contact Information
+      from: You may contact us at privacy@tractive.com
+      to: 4061 Pasching, Österreich

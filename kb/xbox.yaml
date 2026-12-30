@@ -3,18 +3,21 @@ domain: xbox
 name: Xbox
 vendor: Microsoft
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Microsoft Privacy Statement
   url: https://www.microsoft.com/en-gb/privacy/privacystatement
-  version: Last updated September 2026
+  version: Last updated November 2026
 - title: Data collection summary for Xbox
   url: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
-  version: October 2026
+  version: Published October 2026
 scope:
 - global
+categories:
+- media
+- occupancy
 controllers:
 - name: Microsoft Corporation
   country: US
@@ -22,30 +25,118 @@ controllers:
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 - name: Microsoft Ireland Operations Limited
   country: IE
-  role: also a controller for EEA, UK and Swiss users
+  role: also a controller for people in the EEA, the UK and Switzerland
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
-categories:
-- media
-- occupancy
 stated_data:
-  statement: Name, age, gamertag and country; device settings and network configuration; actions in Xbox apps such
-    as content viewed, purchases and wish lists.
-  source: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
+  statement: Gamertag, account and device identifiers; sign-ins, purchases, games and apps used, play time and achievements;
+    console, network and error data; chats, friends, and pictures and video you share. Also account data such as name, age
+    and country. Some regions check age or identity.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
 recipients:
-  statement: May share information with game or app publishers.
-  source: https://www.microsoft.com/en-gb/privacy/data-collection-xbox
+  statement: Game and app publishers; other players, who can see your gamertag and activity; services you link; Microsoft's
+    affiliates and subsidiaries; suppliers working for it; advert partners such as Yahoo, Facebook and Trade Desk; payment
+    firms; a buyer; and authorities where the law requires.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
 regions:
-  statement: Your region, the US, or anywhere Microsoft, its affiliates or service providers have facilities; major
-    data centres in 19 countries including the UK and Ireland.
+  statement: Your region, the United States, and anywhere Microsoft, its affiliates, subsidiaries or suppliers have facilities.
+    Usually kept in your region or the US, often with a backup in another region. Its major data centres are in 19 places,
+    the UK and Ireland included.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 transfers:
-  statement: Standard contractual clauses; EU-US Data Privacy Framework, UK Extension and Swiss-US framework.
+  statement: Legal safeguards such as the European Commission's Standard Contractual Clauses. Microsoft Corporation is certified
+    under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 retention:
-- data: General
-  period: As long as needed; varies by data type (shorter for precise geolocation)
+- data: Personal data
+  period: 'No fixed period: as long as needed for the products you use, and for other legitimate purposes such as security,
+    legal duties and improving products. Precise location is kept for less time'
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+answers:
+  purposes:
+    statement: Provide, secure, update and support its products; personalise them; improve and develop products, AI models
+      included; advertise and market to you; run its business; do research; and follow the law.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  advertising:
+    answer: 'yes'
+    statement: Used for promotions and personalised adverts, with data going to partners such as Yahoo, Facebook and Trade
+      Desk. Emails, personal chats and files aren't used to target adverts, but Copilot chats can be. You can opt out of
+      personalised adverts, partner sharing and promotions.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_training:
+    answer: 'yes'
+    statement: It may use your data to develop, train and fine-tune its AI models, large language models included.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_processing:
+    answer: some
+    statement: Optional features such as Game assist and the support agents use AI on what you type or say and other relevant
+      data. Microsoft uses AI in many of its other products too.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  ai_opt_out:
+    answer: some
+    statement: Xbox's AI features are optional, and some have their own privacy settings. The statement gives no way to
+      opt out of AI training.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  automated_decisions:
+    answer: some
+    statement: Automated processes tailor products and adverts to you, using guesses about your interests, and help detect
+      fraud. It doesn't say whether they make decisions with legal or similar effects.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  access:
+    answer: 'yes'
+    statement: 'Wherever you live: see it in My Xbox or on the privacy dashboard, or ask Microsoft. You can also take a
+      copy elsewhere. The law may limit this in some cases.'
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  correction:
+    answer: 'yes'
+    statement: 'Wherever you live: edit it in My Xbox or your Microsoft account, or ask Microsoft. The law may limit this
+      in some cases.'
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  deletion:
+    answer: 'yes'
+    statement: 'Wherever you live: delete data on the privacy dashboard or in the product, close your account, or ask Microsoft.
+      The law may limit this in some cases.'
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, wherever you live. You can object at any time to direct marketing and to use based on legitimate interests.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where Microsoft uses your data with your consent.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority or another official with jurisdiction.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+  requests:
+    statement: Use the Microsoft privacy dashboard and the settings in each product, or the privacy support and requests
+      page. You can also write to or phone Microsoft in the US or Ireland. It answers within 30 days, or as the law requires.
+    source: https://www.microsoft.com/en-gb/privacy/privacystatement
+user_controls:
+- statement: Limit who sees your activity and presence in the Xbox privacy settings. Your gamertag and leaderboard scores
+    are always public.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+- statement: Choose whether the console sends optional diagnostic data. It is off for child accounts.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+- statement: Remove a publisher's games and apps from all your devices to stop sharing data with it.
+  source: https://www.microsoft.com/en-gb/privacy/privacystatement
+- statement: See, export or delete your Game assist chats on the Microsoft privacy dashboard.
   source: https://www.microsoft.com/en-gb/privacy/privacystatement
 notes:
 - 'Signs in through Home Assistant Link''s account-linking service (Nabu Casa) by default: https://www.home-assistant.io/integrations/xbox/'
-- 'Reads console status, what is playing, presence for you and friends, Gamerscore and storage; sends remote commands
-  and app launches: https://www.home-assistant.io/integrations/xbox/'
+- 'Reads console status, what is playing, presence for you and friends, Gamerscore and storage; sends remote commands and
+  app launches: https://www.home-assistant.io/integrations/xbox/'
+- The Data collection summary for Xbox adds that a console sends about 8 MB of diagnostic data a day on average, and that
+  optional data includes websites visited in Edge on the console. It covers Xbox One and Xbox Series X and S.
+- The statement says Microsoft doesn't sell or rent student data from products a school provides. It doesn't say either
+  way for anyone else.
+gaps:
+- The pages the statement links to on how AI models are trained, and the US State Data Privacy Notice, have not been read.

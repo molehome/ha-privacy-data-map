@@ -3,41 +3,108 @@ domain: metoffice
 name: Met Office
 vendor: Met Office
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Met Office privacy policy
   url: https://www.metoffice.gov.uk/policies/privacy
-  version: Not dated
+  version: Last reviewed 3 April 2024
 scope:
 - global
+categories:
+- location
 controllers:
-- name: Met Office, Exeter (on behalf of the Department for Business, Innovation, Science and Trade)
+- name: Met Office, Exeter, on behalf of the Department for Business, Innovation, Science and Trade
   country: GB
   role: controller
   source: https://www.metoffice.gov.uk/policies/privacy
-categories:
-- location
 stated_data:
-  statement: Personal information the Met Office collects through its services, as described in its privacy policy.
+  statement: 'What you give it: order and account details, forms and subscriptions, emails, letters and phone calls, feedback,
+    surveys and competitions. The policy doesn''t mention data from apps or the API, such as locations.'
   source: https://www.metoffice.gov.uk/policies/privacy
 recipients:
-  statement: 'Outside companies that process data for the Met Office, only on its instructions.'
+  statement: Outside companies that process data for the Met Office, such as technology providers, for set purposes and
+    on its instructions; and accredited market research companies that ask for feedback on its behalf.
   source: https://www.metoffice.gov.uk/policies/privacy
 regions:
-  statement: Not stated in the policy.
+  statement: The Met Office is based in the UK. Data goes outside the UK or EEA only with safeguards. It doesn't say where
+    it's stored.
   source: https://www.metoffice.gov.uk/policies/privacy
 transfers:
-  statement: Not transferred outside the UK or EEA unless suitable safeguards, such as Commission-approved contractual
-    clauses, are in place.
-  source: https://www.metoffice.gov.uk/policies/privacy
-training:
-  statement: Not stated in the policy.
+  statement: Outside the UK and EEA, only to countries the European Commission has found to protect data well enough, or
+    under contract terms the Commission approved.
   source: https://www.metoffice.gov.uk/policies/privacy
 retention:
 - data: Personal information
-  period: As long as necessary for its purposes, including legal and regulatory requirements
+  period: As long as its purposes need, including the time it provides services to you, its contracts and legal requirements.
+    No fixed period is given
   source: https://www.metoffice.gov.uk/policies/privacy
+answers:
+  purposes:
+    statement: Run your account and deliver services, carry out its public task, tell you about its offers, ask for feedback,
+      keep records, answer enquiries, see how services are used, improve and develop them, and meet legal duties.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell your personal information to any other organisation.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used to tell you about Met Office offers and services, with your consent or where it sees a legitimate interest.
+      Opt out by emailing opt-out@metoffice.gov.uk. It doesn't mention sharing data for others' advertising.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  access:
+    answer: 'yes'
+    statement: It lists a right of access and a right to move your data elsewhere.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  correction:
+    answer: 'yes'
+    statement: It lists a right to have your data corrected.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  deletion:
+    answer: 'yes'
+    statement: It lists a right to have your data erased.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. It also lists a right to prevent automated decisions and profiling, and you can stop direct marketing
+      at any time.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office. The Met Office asks you to complain to it first, and confirms it
+      has your complaint within 30 days.
+    source: https://www.metoffice.gov.uk/policies/privacy
+  requests:
+    statement: Email legal@metoffice.gov.uk. You may have to prove your identity. You can also contact the data protection
+      officer at the Department for Business, Innovation, Science and Trade.
+    source: https://www.metoffice.gov.uk/policies/privacy
 notes:
 - The integration sends your home's coordinates with your DataHub API key; the policy has no API-specific section.
+gaps:
+- The policy's contents list a "Met Office App" item, but its text isn't on the page.

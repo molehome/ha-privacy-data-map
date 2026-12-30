@@ -3,42 +3,114 @@ domain: cloudflare
 name: Cloudflare (DNS updater)
 vendor: Cloudflare
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Cloudflare Privacy Policy
   url: https://www.cloudflare.com/privacypolicy/
-  version: Not dated
+  version: Effective 4 November 2025; a new version takes effect on 15 January 2027
 scope:
 - global
+categories: []
 controllers:
 - name: Cloudflare, Inc.
   country: US
-  role: controller for customer and administrator data
+  role: controller for customer and administrator data; processor for customer logs, administrator audit logs, some account
+    settings and content on its network
   source: https://www.cloudflare.com/privacypolicy/
-categories: []
 stated_data:
-  statement: Personal information of Cloudflare's customers, administrators and end users, plus network data Cloudflare
-    derives from traffic and servers.
+  statement: 'For account holders: name, email, phone and addresses; how you set up your account and services; logs of what
+    administrators do; payment and billing details for paid plans; crash reports you choose to send. It also collects data
+    about traffic on its network.'
   source: https://www.cloudflare.com/privacypolicy/
 recipients:
-  statement: Cloudflare may aggregate data about customers, administrators and end users, for example to study how
-    crawlers index the internet.
+  statement: Suppliers, for example for support, payments and marketing; Cloudflare group companies; resellers and sales
+    partners; marketing and advertising partners; developers of apps you install; a buyer; authorities, and others where
+    needed against crime or threats to safety; others you agree to.
   source: https://www.cloudflare.com/privacypolicy/
 regions:
-  statement: 'Mainly the United States and the European Economic Area.'
+  statement: Mainly in the United States and the European Economic Area. It may be accessed from other countries where Cloudflare's
+    group operates.
   source: https://www.cloudflare.com/privacypolicy/
 transfers:
-  statement: For transfers from the EEA, Switzerland and the UK to the US, Cloudflare relies on its EU-US Data Privacy
-    Framework certifications.
-  source: https://www.cloudflare.com/privacypolicy/
-training:
-  statement: Not stated in the policy.
+  statement: 'From the EEA, UK and Switzerland to the US: the EU-US Data Privacy Framework, its UK Extension and the Swiss-US
+    framework, or standard contractual clauses if those lapse. Clauses also cover other transfers. Global CBPR and PRP certifications
+    cover countries that accept them.'
   source: https://www.cloudflare.com/privacypolicy/
 retention:
 - data: Personal information
-  period: As long as consistent with the business purposes in the policy, or as legally required
+  period: As long as fits the purposes in the policy or the law needs. Contact details are kept while your account is active
   source: https://www.cloudflare.com/privacypolicy/
+answers:
+  purposes:
+    statement: Provide, run, improve and promote its websites and services, handle payments, give support, send notices
+      and marketing, analyse use, personalise services, prevent fraud and unauthorised access, and follow the law.
+    source: https://www.cloudflare.com/privacypolicy/
+  sold:
+    answer: some
+    statement: It says it won't sell or rent personal information. But it lets companies that deliver interest-based adverts
+      have data such as online identifiers or browsing activity, which it says may count as a "sale" or "sharing" under
+      California law.
+    source: https://www.cloudflare.com/privacypolicy/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing, and marketing and advertising partners may get your email address or limited account
+      information. Opt out of that sharing at sar@cloudflare.com, and of marketing emails through account settings or the
+      unsubscribe link.
+    source: https://www.cloudflare.com/privacypolicy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.cloudflare.com/privacypolicy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.cloudflare.com/privacypolicy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.cloudflare.com/privacypolicy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.cloudflare.com/privacypolicy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.cloudflare.com/privacypolicy/
+  access:
+    answer: 'yes'
+    statement: See or export account information in your profile, or ask by email for your data or to have it moved elsewhere.
+    source: https://www.cloudflare.com/privacypolicy/
+  correction:
+    answer: 'yes'
+    statement: Edit your profile or organisation record, or ask by email.
+    source: https://www.cloudflare.com/privacypolicy/
+  deletion:
+    answer: 'yes'
+    statement: Ask by email. Cloudflare checks your identity first.
+    source: https://www.cloudflare.com/privacypolicy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can ask it to restrict use of your data or object to it, by email.'
+    source: https://www.cloudflare.com/privacypolicy/
+  withdraw_consent:
+    answer: some
+    statement: At any time where it relies on consent, in the notice for people in the EEA, UK and Switzerland. It isn't
+      mentioned for people elsewhere.
+    source: https://www.cloudflare.com/privacypolicy/
+  complain:
+    answer: some
+    statement: To a data protection authority, in the EEA, UK and Switzerland. Anyone can take an unresolved concern to
+      TRUSTe, a dispute service in the US, for free.
+    source: https://www.cloudflare.com/privacypolicy/
+  requests:
+    statement: Email sar@cloudflare.com. It replies within 30 days, after checking your identity. You can also edit your
+      profile on its website. In Virginia and Colorado you can appeal a refusal.
+    source: https://www.cloudflare.com/privacypolicy/
 notes:
 - The integration updates DNS records in your Cloudflare account with your home's public IP address.
+gaps:
+- The version that takes effect on 15 January 2027 has not been read, nor have the addendum for South Korea and the Cookie
+  Policy.

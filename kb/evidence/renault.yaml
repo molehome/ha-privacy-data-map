@@ -1,0 +1,71 @@
+domain: renault
+policies:
+  main:
+    controllers.0:
+      section: Connected services and onboard apps
+      from: For other processing of your personal data
+      to: Group Privacy Policy
+    stated_data:
+      section: Charge status and history
+      from: driving range, battery charge level
+      to: battery percentage at start and end
+    recipients:
+      section: Smart navigation
+      from: technical identifier linked to the service licence
+      to: Partners do not receive the vehicle identification
+    regions:
+      section: Dashboard
+      from: vehicle usage data are stored on our
+      to: for a period of 90 days
+    retention.0:
+      section: Charge status and history
+      from: vehicle usage data are stored on our
+      to: activated on the vehicle
+    retention.1:
+      section: Smart navigation
+      from: coordinates are erased every time a new
+      to: registering a new position
+    retention.2:
+      section: Find My Car
+      from: logs concerning the use of the service
+      to: kept for 6 months on our servers
+    retention.3:
+      section: Dashboard
+      from: link between the VIN and the My
+      to: paired with another My Renault account
+    retention.4:
+      section: Connected maintenance
+      from: data relating to driver behaviour and driving
+      to: kept for eight (8) years
+    retention.5:
+      section: Remote diagnostics
+      from: Data are kept for a period of
+      to: a period of 3 years
+    retention.6:
+      section: Call Renault assistance
+      from: Data are kept for one hundred and
+      to: by the partner insurer
+    retention.7:
+      section: Reno, the official Renault avatar
+      from: Data are retained for the duration of
+      to: connected services, or driving mode
+    answers.purposes:
+      section: Remote control services
+      from: consult from your smartphone, via the My
+      to: precondition the vehicle
+    answers.ai_processing:
+      section: Reno, the official Renault avatar
+      from: thanks to the Cerence Chat Pro tool
+      to: respond to numerous requests
+    answers.ai_companies:
+      section: Reno, the official Renault avatar
+      from: developed by our technology partner Cerence Inc
+      to: including ChatGPT
+    answers.deletion:
+      section: Dashboard
+      from: link between the VIN and the My
+      to: deletes the vehicle from their account
+    answers.requests:
+      section: Connected services and onboard apps
+      from: For other processing of your personal data
+      to: Group Privacy Policy

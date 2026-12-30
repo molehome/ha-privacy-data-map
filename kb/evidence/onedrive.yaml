@@ -1,0 +1,87 @@
+domain: onedrive
+policies:
+  main:
+    controllers.0:
+      section: How to contact us
+      from: Microsoft Corporation and, for those in the
+      to: subject to this statement
+    controllers.1:
+      section: How to contact us
+      from: Microsoft Corporation and, for those in the
+      to: subject to this statement
+    stated_data:
+      section: OneDrive
+      from: When you use OneDrive, we collect data
+      to: sync content across devices
+    recipients:
+      section: Reasons we disclose personal data
+      from: We provide data to Microsoft-controlled affiliates
+      to: vendors working on our behalf
+    regions:
+      section: Storage and processing of personal data
+      from: Personal data collected by Microsoft may be
+      to: data centre in another region
+    transfers:
+      section: Storage and processing of personal data
+      from: In such cases, we implement legal safeguards
+      to: Swiss-U.S. DPF
+    retention.0:
+      section: Our retention of personal data
+      from: when you store a document in OneDrive
+      to: until you actively delete it
+    retention.1:
+      section: Our retention of personal data
+      from: Microsoft retains personal data for as long
+      to: resolving disputes
+    answers.purposes:
+      section: How we use personal data
+      from: Provide our products, which includes updating
+      to: sending promotional communications, personalised advertising
+    answers.advertising:
+      section: Advertising
+      from: Microsoft does not use what you say
+      to: advertising on Microsoft and third-party properties
+    answers.ai_training:
+      section: How we use personal data
+      from: we may use your data to develop, train
+      to: including large language models (LLMs)
+    answers.ai_processing:
+      section: Artificial Intelligence and Copilot capabilities
+      from: Microsoft Copilot will use the content in
+      to: on that specific content
+    answers.ai_opt_out:
+      section: Artificial Intelligence and Copilot capabilities
+      from: Microsoft Copilot will use the content in
+      to: on that specific content
+    answers.automated_decisions:
+      section: How we use personal data
+      from: use automated processes to tailor your experience
+      to: interests, and location
+    answers.access:
+      section: How to access and control your personal data
+      from: You can request
+      to: to your personal data
+    answers.correction:
+      section: How to access and control your personal data
+      from: You can request
+      to: to your personal data
+    answers.deletion:
+      section: How to access and control your personal data
+      from: You can request
+      to: to your personal data
+    answers.object_or_limit:
+      section: How to access and control your personal data
+      from: object to or restrict
+      to: those of a third party
+    answers.withdraw_consent:
+      section: How to access and control your personal data
+      from: If Microsoft obtained your consent to use
+      to: at any time
+    answers.complain:
+      section: How to contact us
+      from: You can also raise a concern or lodge
+      to: other official with jurisdiction
+    answers.requests:
+      section: How to contact us
+      from: We will respond to questions or concerns
+      to: otherwise required by law

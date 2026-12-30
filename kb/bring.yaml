@@ -3,7 +3,7 @@ domain: bring
 name: Bring!
 vendor: Bring! Labs
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,33 +12,97 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
 - name: Bring! Labs AG
   country: CH
   role: controller
   source: https://www.getbring.com/en/privacy-policy
-categories: []
 stated_data:
-  statement: Personal data collected when you use the Bring! mobile or web app; location data only if you separately
-    agree, for location-specific offers.
+  statement: Email, user name, coded password, photo if you add one, social account details; device IDs and IP address;
+    country and language; items, recipes and offers you add or that interest you; loyalty card details if you save them;
+    location if you agree, for local offers.
   source: https://www.getbring.com/en/privacy-policy
 recipients:
-  statement: Service providers and partners, which may be outside the EEA; Firebase Analytics records sessions,
-    device models, region and app use.
+  statement: Amazon Web Services, for hosting; Google (Firebase Analytics); AppsFlyer; Braze, for newsletters and notifications;
+    other suppliers; partners, with your consent; and authorities, courts or others where the law or legal claims need it.
+    Advertisers get campaign click counts.
   source: https://www.getbring.com/en/privacy-policy
 regions:
-  statement: Bring!'s servers are located in the USA.
+  statement: Its servers are in the USA, run by Amazon Web Services. Suppliers and partners may be in other places outside
+    the EEA; AppsFlyer is in Israel.
   source: https://www.getbring.com/en/privacy-policy
 transfers:
-  statement: For processing outside the EEA, Bring! says it has suitable guarantees, citing Privacy Shield certification
-    among others.
-  source: https://www.getbring.com/en/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: It says it has suitable guarantees for transfers outside the EEA, naming Privacy Shield certification and standard
+    clauses, and you can ask for a copy. For Braze it relies on the EU-US Data Privacy Framework and the EU Standard Contractual
+    Clauses.
   source: https://www.getbring.com/en/privacy-policy
 retention:
 - data: Personal data
-  period: Deleted when there is no longer a legitimate business need, subject to legal retention duties
+  period: As long as its purpose needs, for example while you're a registered user, then deleted, subject to legal duties
+    to keep it
   source: https://www.getbring.com/en/privacy-policy
+answers:
+  purposes:
+    statement: Provide, protect and improve the app, analyse how it's used, show you offers and shops nearby, send news
+      and recipes, give you insights into your shopping, show adverts and retargeting, and answer you.
+    source: https://www.getbring.com/en/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.getbring.com/en/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for offers, relevant adverts, retargeting, newsletters and measuring campaigns. You can stop its advertising
+      messages at any time, with the link in the email or by writing. AppsFlyer has its own opt-out page.
+    source: https://www.getbring.com/en/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.getbring.com/en/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.getbring.com/en/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.getbring.com/en/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.getbring.com/en/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.getbring.com/en/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Contact Bring! to get information about your data or see it. People in the EU can also have it transferred.
+    source: https://www.getbring.com/en/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Contact Bring! to have it corrected or updated.
+    source: https://www.getbring.com/en/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Contact Bring! to have it deleted.
+    source: https://www.getbring.com/en/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Both, if you live in the European Union. Anyone can stop its advertising messages.
+    source: https://www.getbring.com/en/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://www.getbring.com/en/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To any data protection authority. It suggests your local one.
+    source: https://www.getbring.com/en/privacy-policy
+  requests:
+    statement: Email feedback@bringlabs.com.
+    source: https://www.getbring.com/en/privacy-policy
 notes:
-- The notice still cites the EU-US Privacy Shield, which the EU Court of Justice invalidated in 2020.
+- The notice still cites the EU-US Privacy Shield, which the EU Court of Justice invalidated in 2020. Only the part on Braze
+  mentions its successor, the Data Privacy Framework.

@@ -1,0 +1,59 @@
+domain: smhi
+policies:
+  main:
+    controllers.0:
+      section: Så behandlar vi dina personuppgifter
+      from: SMHI är personuppgiftsansvarig för den behandling av
+      to: i vår verksamhet
+    stated_data:
+      section: När behandlar SMHI personuppgifter?
+      from: När du besöker vår webbplats behandlar vi dina
+      to: SMHI Väder app
+    recipients:
+      section: Samtycke till push-notiser
+      from: använder sig myndigheten för närvarande av Google Firebase
+      to: behandlas utanför EU/EES
+    regions:
+      section: Samtycke till push-notiser
+      from: SMHI strävar efter att all personuppgiftsbehandling ska
+      to: behandlas utanför EU/EES
+    transfers:
+      section: Samtycke till push-notiser
+      from: Denna funktion är valfri och kräver ditt
+      to: för att aktiveras
+    retention.0:
+      section: Vilka lagar rör hantering av personuppgifter?
+      from: man inte får lagra uppgifterna längre än nödvändigt
+      to: enligt lag ska arkivera
+    retention.1:
+      section: E-post till SMHI
+      from: Beroende på vad epostmeddelandet sedan innehåller
+      to: arkiveras eller raderas
+    answers.purposes:
+      section: Allmänt intresse
+      from: Som myndighet har vi att utföra ett uppdrag
+      to: fullgöra detta uppdrag
+    answers.access:
+      section: Rätt att begära att få ta del av information
+      from: Du har rätt att kostnadsfritt få information om
+      to: behandlar om dig
+    answers.correction:
+      section: Rätt att begära att få ta del av information
+      from: Du har även rätt att begära att få
+      to: om dig rättade
+    answers.deletion:
+      section: Rätt att begära att få ta del av information
+      from: i vissa fall kan du ha rätt att
+      to: få uppgifter raderade
+    answers.withdraw_consent:
+      section: Samtycke till push-notiser
+      from: Funktionen kan när som helst avaktiveras
+      to: i appens inställningar
+    answers.complain:
+      section: Klagomål på SMHIs hantering av personuppgifter
+      from: har du rätt att anmäla detsamma till
+      to: Integritetsskyddsmyndigheten (IMY)
+    answers.requests:
+      section: Kontaktuppgifter
+      from: Om du har frågor kring SMHIs personuppgiftsbehandling kan
+      to: dataskyddsombud eller SMHIs registratur

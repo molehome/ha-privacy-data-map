@@ -1,0 +1,70 @@
+domain: gardena_smart_system
+policies:
+  main:
+    controllers.0:
+      section: 1. General
+      from: with registered address as GARDENA GmbH
+      to: is responsible for personal data
+    stated_data:
+      section: 3. Information we collect
+      from: This includes, for the purposes of personalisation
+      to: identification numbers of such hardware
+    recipients:
+      section: 10. Disclosure of your information, Group ID, deletion
+      from: Access to your personal data stored by
+      to: handle this personal data
+    regions:
+      section: 10. Disclosure of your information, Group ID, deletion
+      from: Your data will be processed via service
+      to: countries outside the European Union
+    transfers:
+      section: 10. Disclosure of your information, Group ID, deletion
+      from: we ensure that your personal data is
+      to: other recognised instruments
+    retention.0:
+      section: 3. Information we collect
+      from: Your data will be stored for as
+      to: the applicable laws allow
+    retention.1:
+      section: 8. Use of location data
+      from: we will keep storing the associated data
+      to: period of 3 months
+    retention.2:
+      section: 8. Use of location data
+      from: MAPBOX stores your IP address for 30 days
+    answers.purposes:
+      section: 3. Information we collect
+      from: The aim of the processing of your
+      to: as well as for support
+    answers.advertising:
+      section: 12. Consent to the processing of your personal data
+      from: You may withdraw at any time your
+      to: via More > Permissions
+    answers.access:
+      section: 13. Your rights
+      from: You have the right to information regarding
+      to: by us at any time
+    answers.correction:
+      section: 13. Your rights
+      from: ask us to rectify, restrict (block) or
+      to: processed the data incorrectly
+    answers.deletion:
+      section: 10. Disclosure of your information, Group ID, deletion
+      from: If you unsubscribe from the smart system
+      to: completely from our systems
+    answers.object_or_limit:
+      section: 13. Your rights
+      from: you may object to this processing in
+      to: Para. 1 of the GDPR
+    answers.withdraw_consent:
+      section: 13. Your rights
+      from: you have the right to withdraw your
+      to: effect for the future
+    answers.complain:
+      section: 13. Your rights
+      from: You have the right to lodge a
+      to: with a supervisory authority
+    answers.requests:
+      section: 13. Your rights
+      from: In order to exercise your rights, you
+      to: the following contact details

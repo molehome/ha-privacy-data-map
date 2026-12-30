@@ -1,0 +1,91 @@
+domain: privacy_data_map
+policies:
+  main:
+    controllers.0:
+      section: Who we are
+      from: privacydatamap.org is run by Oliver Bell
+      to: the data controller for this site
+    controllers.1:
+      section: Who processes it
+      from: Cloudflare hosts the site
+      to: acting as our processor
+    stated_data:
+      section: DNS community sharing from Home Assistant
+      from: the version of Privacy Data Map
+      to: then deleted
+    recipients:
+      section: Who processes it
+      from: Cloudflare hosts the site
+      to: Nobody else receives it
+    regions:
+      section: Who processes it
+      from: Our database is stored in the
+      to: under its data processing terms
+    transfers:
+      section: Who processes it
+      from: Cloudflare may process data in the
+      to: under its data processing terms
+    retention.0:
+      section: Live medal updates from Home Assistant
+      from: Cloudflare processes your IP address to
+      to: we keep nothing about them
+    retention.1:
+      section: DNS community sharing from Home Assistant
+      from: It adds one to four weekly
+      to: can still reflect a single one
+    retention.2:
+      section: DNS community sharing from Home Assistant
+      from: To count how many homes reached
+      to: As long as it is useful
+    retention.3:
+      section: DNS community sharing from Home Assistant
+      from: Up to 2 days for the
+      to: then deleted
+    retention.4:
+      section: Reviewing an entry
+      from: Used only while that email is
+      to: 90 days, then deleted
+    answers.purposes:
+      section: DNS community sharing from Home Assistant
+      from: find and fix the DNS servers
+      to: to the data every home gets
+    answers.sold:
+      section: DNS community sharing from Home Assistant
+      from: no advertising and no profiles
+      to: sell it or pass it on
+    answers.advertising:
+      section: DNS community sharing from Home Assistant
+      from: no advertising and no profiles
+      to: sell it or pass it on
+    answers.ai_processing:
+      section: Who processes it
+      from: If your review disagrees with an
+      to: prepare the notes described above
+    answers.ai_companies:
+      section: Who processes it
+      from: Anthropic's AI assistant, Claude, processes
+      to: prepare the notes described above
+    answers.access:
+      section: Your rights
+      from: You can ask for your review
+      to: or object, by emailing
+    answers.deletion:
+      section: Your rights
+      from: You can ask for your review
+      to: or object, by emailing
+    answers.object_or_limit:
+      section: Your rights
+      from: You can ask for your review
+      to: or object, by emailing
+    answers.withdraw_consent:
+      section: DNS community sharing from Home Assistant
+      from: We rely on your consent
+      to: delete what you already sent
+    answers.complain:
+      section: Your rights
+      from: complain to the Information Commissioner's Office
+      to: ico.org.uk
+    answers.requests:
+      section: Your rights
+      from: by emailing privacy@privacydatamap.org
+      to: find the review

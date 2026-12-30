@@ -3,7 +3,7 @@ domain: nws_alerts
 name: NWS Alerts (custom)
 vendor: US National Weather Service (NOAA)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,20 +12,21 @@ policies:
   version: Not dated
 scope:
 - global
+categories:
+- location
 controllers:
 - name: National Weather Service, NOAA
   country: US
   role: US government agency
   source: https://www.weather.gov/privacy
-categories:
-- location
 stated_data:
-  statement: Automatically collected technical information such as the type of browser and operating system; information
-    you send by email is used only to respond.
+  statement: 'For each request: date and time, IP address, browser and operating system, referring page, what was requested,
+    whether it worked and pages visited. Name, address, phone and email only if you give them.'
   source: https://www.weather.gov/privacy
 recipients:
-  statement: 'Website information may be shared with other US federal agencies, and with law enforcement and homeland
-    security officials, for example after a security breach.'
+  statement: It may share website data with other US federal agencies, and with law enforcement and homeland security
+    officials, for example after a security breach. Messages you send become agency records that people can ask for under
+    freedom of information law.
   source: https://www.weather.gov/privacy
 regions:
   statement: Not stated in the policy.
@@ -33,13 +34,81 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://www.weather.gov/privacy
-training:
-  statement: Not stated in the policy.
-  source: https://www.weather.gov/privacy
 retention:
-- data: Automatically collected data
-  period: Only as long as required by law or programme need, under the National Archives General Records Schedule
-    20
+- data: Server logs, including IP addresses
+  period: May be kept indefinitely for security. The policy also says raw logs are regularly destroyed under National
+    Archives General Schedule 20
   source: https://www.weather.gov/privacy
+- data: Information you send
+  period: Destroyed once its purpose is met, unless law or policy requires longer
+  source: https://www.weather.gov/privacy
+- data: Cookie data
+  period: Only as long as the law or a programme needs, under National Archives General Records Schedule 20 or another
+    approved schedule
+  source: https://www.weather.gov/privacy
+answers:
+  purposes:
+    statement: Count visitors, make its websites more useful, keep its servers secure, answer you and provide services
+      you ask for.
+    source: https://www.weather.gov/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  access:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  deletion:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.weather.gov/privacy
+  requests:
+    statement: Not stated for your own data. If you think a site hasn't followed the policy, email nws.webfeedback@noaa.gov.
+      The policy links to pages on the US Privacy Act and freedom of information requests.
+    source: https://www.weather.gov/privacy
 notes:
 - This custom integration requests weather alerts for the zone or coordinates you choose.
+gaps:
+- The policy says it applies only to National Weather Service websites. It doesn't mention the data services that integrations
+  call.

@@ -1,0 +1,79 @@
+domain: tailscale
+policies:
+  main:
+    controllers.0:
+      section: 1. Scope of this Privacy Policy
+      from: this Privacy Policy applies where Tailscale is
+      to: of your information
+    stated_data:
+      section: 2. The Information We Collect
+      from: we collect limited metadata regarding your device
+      to: Tailscale Solution installed
+    recipients:
+      section: 6. How We Disclose Your Information
+      from: We provide access to or disclose your
+      to: and legal services
+    regions:
+      section: 10. Location of Processing
+      from: Your information is maintained and processed by
+      to: United Kingdom
+    transfers:
+      section: 10. Location of Processing
+      from: for transfers from the EU/EEA
+      to: standard contractual clauses
+    retention.0:
+      section: 7. Retention of Your Information
+      from: We keep your information for no longer
+      to: applicable laws
+    retention.1:
+      section: 7. Retention of Your Information
+      from: For Aperture and PAM, retention periods
+      to: agreement with Tailscale
+    answers.purposes:
+      section: 3. How We Use Your Information
+      from: Provide you with access to and use
+      to: regulations which apply to us
+    answers.sold:
+      section: 8. Your Privacy Choices
+      from: the disclosure of your information to certain
+      to: targeted advertising purposes
+    answers.advertising:
+      section: 3. How We Use Your Information
+      from: Contact you by email, postal mail
+      to: of interest to you
+    answers.ai_processing:
+      section: 2. The Information We Collect
+      from: information about the AI requests and responses
+      to: API requests and responses
+    answers.ai_companies:
+      section: 6. How We Disclose Your Information
+      from: content that may include your information is
+      to: you or your organization
+    answers.access:
+      section: 8. Your Rights and Your Choices
+      from: Your local laws (e.g., if you are
+      to: to request that we
+    answers.correction:
+      section: 8. Your Rights and Your Choices
+      from: Your local laws (e.g., if you are
+      to: to request that we
+    answers.deletion:
+      section: 8. Your Rights and Your Choices
+      from: Your local laws (e.g., if you are
+      to: to request that we
+    answers.object_or_limit:
+      section: 8. Your Rights and Your Choices
+      from: Your local laws (e.g., if you are
+      to: to request that we
+    answers.withdraw_consent:
+      section: 8. Your Rights and Your Choices
+      from: Your local laws (e.g., if you are
+      to: to request that we
+    answers.complain:
+      section: 16. Complaints
+      from: You may also make a complaint to
+      to: country where you are based
+    answers.requests:
+      section: 17. Contact Us
+      from: questions or concerns, please email us at
+      to: privacy@tailscale.com

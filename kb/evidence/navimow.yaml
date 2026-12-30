@@ -1,0 +1,71 @@
+domain: navimow
+policies:
+  main:
+    controllers.0:
+      section: 14. GDPR Notice
+      from: Navimow B.V., of Dynamostraat 7
+      to: is the data controller
+    controllers.1:
+      section: Navimow Privacy Notice
+      from: outlines how Navimow B.V., Navimow Inc
+      to: use Personal Information
+    stated_data:
+      section: 3. Information We Collect, How We Collect It, and How We Use It
+      from: you must provide data including email address
+      to: to log into our APP or Services
+    recipients:
+      section: 5. When We Share Your Personal Information
+      from: We will share your Personal Information within
+      to: professional advisors so they can support
+    regions:
+      section: 7. Transfer of Personal Information Outside of Your Jurisdiction
+      from: Navimow has servers in China
+      to: servers located in Germany
+    transfers:
+      section: '14. GDPR Notice: International Data Transfers'
+      from: Any international transfers of your personal information
+      to: European Commission and appropriate safeguards
+    retention.0:
+      section: 8. Retention of Personal Information
+      from: We reserve the right to retain any
+      to: comply with applicable law
+    answers.purposes:
+      section: 4. Additional Purposes for Which We Use Your Personal Information
+      from: provide, develop and enhance our Services
+      to: Services and prevent fraud
+    answers.sold:
+      section: 15. U.S. Privacy Notice
+      from: We sell personal information and share it
+      to: cross-contextual behavioral advertising purposes
+    answers.advertising:
+      section: 6.3 Direct Marketing
+      from: We may use your email address or
+      to: using the unsubscribe link in our communications
+    answers.access:
+      section: '14. GDPR Notice: Your Rights'
+      from: you have the right to access and
+      to: copy of your personal information
+    answers.correction:
+      section: '14. GDPR Notice: Your Rights'
+      from: you have the right to obtain rectification
+      to: without undue delay
+    answers.deletion:
+      section: '14. GDPR Notice: Your Rights'
+      from: to require us to erase your personal
+      to: is not justified
+    answers.object_or_limit:
+      section: '14. GDPR Notice: Your Rights'
+      from: to require us to limit the purposes
+      to: object to marketing activities for any reason
+    answers.withdraw_consent:
+      section: '14. GDPR Notice: Your Rights'
+      from: you have the right to withdraw your
+      to: if such processing was based on consent
+    answers.complain:
+      section: '14. GDPR Notice: GDPR Privacy Rights'
+      from: You also have the right to lodge
+      to: your local data protection authority
+    answers.requests:
+      section: '15. U.S. Privacy Notice: How to Exercise Your Privacy Rights'
+      from: Submit a verifiable consumer request to us
+      to: ccpa-opt-out

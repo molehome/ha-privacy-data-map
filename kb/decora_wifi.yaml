@@ -3,7 +3,7 @@ domain: decora_wifi
 name: Leviton Decora Wi-Fi
 vendor: Leviton
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,34 +12,100 @@ policies:
   version: Updated January 2022
 scope:
 - US
+categories:
+- occupancy
 controllers:
 - name: Leviton Manufacturing Co., Inc., Melville, New York
   country: US
   role: controller
   source: https://leviton.com/company/footer/privacy-policy
-categories:
-- occupancy
 stated_data:
-  statement: Information you provide, such as name, address, email, phone number and location.
+  statement: Name, address, email, phone or fax, location; IP address, browser and pages viewed. For California it also
+    lists purchases, biometric, sensory and sensitive data, job information, precise location and inferences about you.
   source: https://leviton.com/company/footer/privacy-policy
 recipients:
-  statement: 'Service providers and contractors; law enforcement and regulators where required; and a buyer or merger
-    partner. Aggregated site statistics may go to affiliates and partners. Says it doesn''t sell
-    identifiable information to third-party marketing companies.'
+  statement: Service providers and contractors; others where needed to fulfil your request, with your permission, where
+    the law requires or to defend its rights; and a buyer or merger partner. Affiliates and partners may get site statistics
+    that don't identify people.
   source: https://leviton.com/company/footer/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://leviton.com/company/footer/privacy-policy
 transfers:
-  statement: 'Says using its website involves sending data internationally, and that browsing it means you agree. No
-    safeguards are named.'
+  statement: No safeguards are named. It says using the internet means data moves between countries, and that by browsing
+    the site you agree.
   source: https://leviton.com/company/footer/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information (California residents)
+  period: No longer than the law requires or the purpose needs
   source: https://leviton.com/company/footer/privacy-policy
-user_controls:
-- statement: Leviton says it will not resell or share this information with outside entities unless law or a court
-    order requires it.
+- data: Personal information (everyone else)
+  period: Not stated in the policy.
   source: https://leviton.com/company/footer/privacy-policy
+answers:
+  purposes:
+    statement: Run and improve its website, manage your account and process orders. For California it adds giving support,
+      developing products, security, personalising content and adverts, following the law, and mergers or sales.
+    source: https://leviton.com/company/footer/privacy-policy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell identifiable data to marketing companies, and its California table says no category
+      is sold. It still offers California and Nevada residents an opt-out from sale.
+    source: https://leviton.com/company/footer/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: For California it lists targeted offers and adverts on its own and other sites, by email and by text, with
+      consent where the law requires. Anyone can unsubscribe from emails; Californians can opt out of sale or sharing.
+    source: https://leviton.com/company/footer/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  access:
+    answer: some
+    statement: Only for EU residents or citizens, who can ask what data is processed, and California residents, who can
+      ask for the data collected about them.
+    source: https://leviton.com/company/footer/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Contact Leviton to keep the data in your web account correct and up to date.
+    source: https://leviton.com/company/footer/privacy-policy
+  deletion:
+    answer: some
+    statement: Only for EU residents or citizens, and California residents, with exceptions.
+    source: https://leviton.com/company/footer/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: EU residents or citizens can ask to restrict use. Californians can limit use of sensitive data, opt out of
+      sale or sharing, and object to automated decisions. Nevada residents can opt out of sale.
+    source: https://leviton.com/company/footer/privacy-policy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://leviton.com/company/footer/privacy-policy
+  requests:
+    statement: Email privacy@leviton.com or use the online form. California residents can also call 1 (877) 797-0879. You
+      may have to prove your identity.
+    source: https://leviton.com/company/footer/privacy-policy
 gaps:
-- The policy doesn't describe data from its connected devices or the My Leviton app separately.
+- The policy is about Leviton's website. It doesn't describe data from its connected devices or the My Leviton app separately.

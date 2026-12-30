@@ -1,0 +1,55 @@
+domain: base_power
+policies:
+  main:
+    controllers.0:
+      section: Contact Information
+      from: Base Power is responsible for processing your
+      to: Personal Information
+    stated_data:
+      section: A. Personal Information You Provide to Us
+      from: such as your address and photos and
+      to: and surrounding structure
+    recipients:
+      section: How We Disclose The Information We Collect
+      from: to vendors and service providers retained in
+      to: providing IT-hosting, and maintenance
+    regions:
+      section: International Visitors
+      from: Our Services are hosted in the United
+      to: storage and processing of data
+    transfers:
+      section: International Visitors
+      from: you are transferring your Personal Information outside
+      to: consent to such transfer, storage, and processing
+    answers.purposes:
+      section: B. Personal Information We Collect When You Use Our Services
+      from: To provide, maintain, improve, and enhance our
+      to: and otherwise provide customer support
+    answers.advertising:
+      section: B. Personal Information We Collect When You Use Our Services
+      from: For marketing and advertising purposes, such as
+      to: Services and selected third parties
+    answers.access:
+      section: Other privacy rights
+      from: Texas residents can access, correct, delete
+      to: copy of their personal information
+    answers.correction:
+      section: Other privacy rights
+      from: Texas residents can access, correct, delete
+      to: copy of their personal information
+    answers.deletion:
+      section: Other privacy rights
+      from: Texas residents can access, correct, delete
+      to: copy of their personal information
+    answers.object_or_limit:
+      section: Targeted Advertising
+      from: You can opt out of targeted advertising
+      to: Your Privacy Choices
+    answers.withdraw_consent:
+      section: Revocation of Consent
+      from: You may revoke this consent at any
+      to: support@basepowercompany.com
+    answers.requests:
+      section: Other privacy rights
+      from: and appeal a decision we make
+      to: privacy@basepowercompany.com

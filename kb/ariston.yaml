@@ -3,209 +3,516 @@ domain: ariston
 name: Ariston
 vendor: Ariston
 status: draft
-last_checked: '2026-12-29'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: "Ariston NET privacy notice, Ireland and Great Britain section"
+- title: Ariston NET privacy notice, EU country sections and Great Britain section
   url: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-  version: "Version 09/2026"
+  version: Version 09/2026
 scope:
 - EU
 - GB
-controllers:
-- name: "Ariston S.p.A., Fabriano"
-  country: IT
-  role: "controller"
-  source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 categories:
 - energy
 - location
 - occupancy
+controllers:
+- name: Ariston S.p.A., Fabriano
+  country: IT
+  role: controller
+  source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 stated_data:
-  statement: "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+  statement: Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial number;
+    appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's
+    location, and your phone's if you allow it.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 recipients:
-  statement: "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+  statement: Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations,
+    as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed
+    the appliance in your home.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 regions:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 transfers:
-  statement: "Processors may be outside the EU, in countries the European Commission has found adequate, or under Standard Contractual Clauses. You can ask for a copy of the safeguards."
-  source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-training:
-  statement: "Not stated in the policy."
+  statement: Processors may be outside the EU, in countries the European Commission has found adequate, or under Standard
+    Contractual Clauses. You can ask for a copy of the safeguards.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 retention:
-- data: "Account"
-  period: "Until you ask to unsubscribe"
+- data: Account
+  period: Until you ask to unsubscribe
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-- data: "Remote control and diagnosis data"
-  period: "Until the contract ends, then 2 years"
+- data: Remote control and diagnosis data
+  period: Until the contract ends, then 2 years (3 years in the Romanian section)
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-- data: "Direct marketing data"
-  period: "24 months from collection"
+- data: Direct marketing data
+  period: 24 months from collection; use stops if you withdraw consent
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-- data: "Profiling data"
-  period: "14 months from collection"
+- data: Profiling data
+  period: 14 months from collection (12 in the German, Slovak, Bulgarian and Estonian sections and in the English text for
+    Cyprus, Lithuania and Estonia); use stops if you withdraw consent
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+- data: Data needed for a legal dispute
+  period: Until the dispute is over and no appeal is possible
+  source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+answers:
+  purposes:
+    statement: 'Create your account, provide remote control and diagnosis and services you ask for, improve the service, and
+      defend its rights in disputes. With your consent: marketing, market surveys, statistics and profiling for personalised
+      offers.'
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  advertising:
+    answer: 'yes'
+    statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that personalises
+      offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile" section.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  automated_decisions:
+    answer: some
+    statement: 'Only profiling for marketing: with your consent, it analyses your preferences, habits and interests to send
+      you personalised offers. It mentions no other decisions about you.'
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  access:
+    answer: 'yes'
+    statement: Ask for access to your data. Where use rests on consent or a contract and is automated, you can also get it
+      in a machine-readable format or have it sent to another company.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  correction:
+    answer: 'yes'
+    statement: Ask Ariston to correct your data.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  deletion:
+    answer: 'yes'
+    statement: Delete your account in the app or web app, or ask Ariston to delete your data. Account deletion takes 30 days
+      with a linked product, 1 day without. It keeps proof that you withdrew marketing consent.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object for reasons to do with your situation, where the reason for use is Ariston''s legitimate interest,
+      and ask to limit use in the cases listed in Article 18 of the GDPR.'
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, for marketing, profiling or both, including in the "user profile" section. Earlier use stays lawful.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  complain:
+    answer: 'yes'
+    statement: To the supervisory authority of the EU country where you live or work, or where the breach happened. The British
+      section says the same and doesn't name a UK regulator.
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+  requests:
+    statement: 'Write to the Privacy Office, Viale Aristide Merloni 45, 60044 Fabriano, Italy, or email Privacy.Ariston@ariston.com
+      (info.connectivity@aristo.com in the British section). Data protection officer: DPO.AristonGroup@ariston.com.'
+    source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
 user_controls:
-- statement: "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+- statement: Delete your account in the "user profile" section of the app or web app.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-- statement: "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+- statement: Change your marketing and profiling consent in the "user profile" section.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-- statement: "Ask to see, correct, delete, restrict or receive your data, or object, by writing to Ariston. The Irish section gives Privacy.Ariston@ariston.com; the British one gives a different address. Data protection officer: DPO.AristonGroup@ariston.com."
+- statement: Your phone's location is collected only if you turn that function on.
   source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-notes:
-- "One page holds a separate notice for each of about 40 countries. The Irish and British ones are the same apart from the contact address."
-gaps:
-- "For the EU, only the Irish section was compared line by line. Other countries have their own section in their own language, with the same version number."
 by_region:
   US:
     policies:
-    - title: "Ariston NET privacy notice, USA section"
+    - title: Ariston NET privacy notice, USA section
       url: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-      version: "Version 02/2025"
+      version: Version 02/2025
     controllers:
-    - name: "Ariston S.p.A., Fabriano"
+    - name: Ariston S.p.A., Fabriano
       country: IT
-      role: "independent controller"
+      role: independent controller
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - name: "Ariston USA LLC, New Bedford, Massachusetts"
+    - name: Ariston USA LLC, New Bedford, Massachusetts
       country: US
-      role: "independent controller"
+      role: independent controller
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     stated_data:
-      statement: "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+      statement: Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial
+        number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household;
+        the appliance's location, and your phone's if you allow it.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     recipients:
-      statement: "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+      statement: Technical support, database, call centre, IT, consulting, marketing and PR firms, as processors; authorities,
+        banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your
+        home.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     regions:
-      statement: "Not stated in the policy."
+      statement: Not stated in the policy.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     transfers:
-      statement: "Ariston's processors may be outside the EU, in countries the European Commission has found adequate and/or as state and federal law allows, or under Standard Contractual Clauses."
-      source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    training:
-      statement: "Not stated in the policy."
+      statement: Ariston's processors may be outside the EU, in countries the European Commission has found adequate and/or
+        as state and federal law allows, or under Standard Contractual Clauses. You can ask for a copy of the safeguards.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     retention:
-    - data: "Account"
-      period: "Until you ask to unsubscribe"
+    - data: Account
+      period: Until you ask to unsubscribe
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Remote control and diagnosis data"
-      period: "Until the contract ends, then 2 years"
+    - data: Remote control and diagnosis data
+      period: Until the contract ends, then 2 years
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Direct marketing data"
-      period: "24 months from collection"
+    - data: Direct marketing data
+      period: 24 months from collection; use stops if you withdraw consent
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Profiling data"
-      period: "14 months from collection"
+    - data: Profiling data
+      period: 14 months from collection; use stops if you withdraw consent
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    - data: Data needed for a legal dispute
+      period: Until the dispute is over and no appeal is possible
+      source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    answers:
+      purposes:
+        statement: 'Create your account, provide remote control and diagnosis and services you ask for, improve the service,
+          and defend its rights in disputes. With your consent: marketing, market surveys, statistics and profiling for personalised
+          offers.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      advertising:
+        answer: 'yes'
+        statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
+          personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
+          section.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      automated_decisions:
+        answer: some
+        statement: 'Only profiling for marketing: with your consent, it analyses your preferences, habits and interests to
+          send you personalised offers. It mentions no other decisions about you.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      access:
+        answer: 'yes'
+        statement: Ask for access to your data. Where use rests on consent or a contract and is automated, you can also get
+          it in a machine-readable format or have it sent to another company.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      correction:
+        answer: 'yes'
+        statement: Ask Ariston to correct your data.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      deletion:
+        answer: 'yes'
+        statement: Delete your account in the app or web app, or ask Ariston to delete your data. Account deletion takes 30
+          days with a linked product, 1 day without. It keeps proof that you withdrew marketing consent.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: object for reasons to do with your situation, where the reason for use is Ariston''s legitimate
+          interest, and ask to limit use as Article 18 of the GDPR and/or state and federal law provide.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, for marketing, profiling or both, including in the "user profile" section. Earlier use stays
+          lawful.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      complain:
+        answer: some
+        statement: To the supervisory authority of the EU country where you live or work, or of the state where the breach
+          happened. It names no US regulator.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      requests:
+        statement: 'Email info.connectivity@aristonthermo.us or write to the Privacy Office, Viale Aristide Merloni 45, 60044
+          Fabriano, Italy. Data protection officer: DPO.AristonGroup@ariston.com.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     user_controls:
-    - statement: "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+    - statement: Delete your account in the "user profile" section of the app or web app.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - statement: "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+    - statement: Change your marketing and profiling consent in the "user profile" section.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - statement: "Ask to see, correct, delete, restrict or receive your data, or object, by writing to info.connectivity@aristonthermo.us."
+    - statement: Your phone's location is collected only if you turn that function on.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   CA:
     policies:
-    - title: "Ariston NET privacy notice, Canada section"
+    - title: Ariston NET privacy notice, Canada section
       url: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-      version: "Version 02/2025"
+      version: Version 02/2025
     controllers:
-    - name: "Ariston S.p.A., Fabriano"
+    - name: Ariston S.p.A., Fabriano
       country: IT
-      role: "independent controller"
+      role: independent controller
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - name: "Ariston USA LLC (HTP), New Bedford, Massachusetts"
+    - name: Ariston USA LLC (HTP), New Bedford, Massachusetts
       country: US
-      role: "independent controller"
+      role: independent controller
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     stated_data:
-      statement: "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+      statement: Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial
+        number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household;
+        the appliance's location, and your phone's if you allow it.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     recipients:
-      statement: "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+      statement: Technical support, database, call centre, IT, consulting, marketing and PR firms, as processors; authorities,
+        banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your
+        home.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     regions:
-      statement: "Not stated in the policy."
+      statement: Not stated in the policy.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     transfers:
-      statement: "Processors for Ariston or HTP may be outside the EU, in countries the European Commission has found adequate, or under Standard Contractual Clauses, where the GDPR applies."
-      source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    training:
-      statement: "Not stated in the policy."
+      statement: Processors for Ariston or HTP may be outside the EU, in countries the European Commission has found adequate,
+        or under Standard Contractual Clauses, where the GDPR applies. You can ask for a copy of the safeguards.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     retention:
-    - data: "Account"
-      period: "Until you ask to unsubscribe"
+    - data: Account
+      period: Until you ask to unsubscribe, and only as long as its purpose needs or the law requires
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Remote control and diagnosis data"
-      period: "Until the contract ends, then 2 years"
+    - data: Remote control and diagnosis data
+      period: Until the contract ends, then 2 years
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Direct marketing data"
-      period: "24 months from collection"
+    - data: Direct marketing data
+      period: 24 months from collection; use stops if you withdraw consent
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Profiling data"
-      period: "14 months from collection"
+    - data: Profiling data
+      period: 14 months from collection; use stops if you withdraw consent
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    - data: Data needed for a legal dispute
+      period: Until the dispute is over and no appeal is possible
+      source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    answers:
+      purposes:
+        statement: 'Create your account, provide remote control and diagnosis and services you ask for, improve the service,
+          and defend its rights in disputes. With your consent: marketing, market surveys, statistics and profiling for personalised
+          offers.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      advertising:
+        answer: 'yes'
+        statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
+          personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
+          section.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      automated_decisions:
+        answer: some
+        statement: 'Only profiling for marketing: with your consent, it analyses your preferences, habits and interests to
+          send you personalised offers. It mentions no other decisions about you.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      access:
+        answer: 'yes'
+        statement: Ask for access to your data. Where use rests on consent or a contract and is automated, you can also get
+          it in a machine-readable format or have it sent to another company.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      correction:
+        answer: 'yes'
+        statement: Ask Ariston to correct your data.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      deletion:
+        answer: 'yes'
+        statement: Delete your account in the app or web app, or ask Ariston to delete your data. Account deletion takes 30
+          days with a linked product, 1 day without. It keeps proof that you withdrew marketing consent.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: object for reasons to do with your situation, where the reason for use is Ariston''s legitimate
+          interest, and ask to limit use in the cases listed in Article 18 of the GDPR.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, for marketing, profiling or both, including in the "user profile" section. Earlier use stays
+          lawful.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      complain:
+        answer: some
+        statement: To the supervisory authority of the EU country where you live or work, or of the state where the breach
+          happened. It names no Canadian regulator.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      requests:
+        statement: 'Email info.connectivity@aristonthermo.us, also for questions to HTP, or write to the Privacy Office, Viale
+          Aristide Merloni 45, 60044 Fabriano, Italy. Data protection officer: DPO.AristonGroup@ariston.com.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     user_controls:
-    - statement: "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+    - statement: Delete your account in the "user profile" section of the app or web app.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - statement: "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+    - statement: Change your marketing and profiling consent in the "user profile" section.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - statement: "Ask to see, correct, delete, restrict or receive your data, or object, by writing to info.connectivity@aristonthermo.us."
+    - statement: Your phone's location is collected only if you turn that function on.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
   AU:
     policies:
-    - title: "Ariston NET privacy notice, Australia section"
+    - title: Ariston NET privacy notice, Australia section
       url: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-      version: "Version 03/2025"
+      version: Version 03/2025
     controllers:
-    - name: "Ariston S.p.A., Fabriano"
+    - name: Ariston S.p.A., Fabriano
       country: IT
-      role: "independent controller"
+      role: independent controller
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - name: "Chromagen Australia Pty Ltd, Dingley Village, Victoria"
+    - name: Chromagen Australia Pty Ltd, Dingley Village, Victoria
       country: AU
-      role: "independent controller"
+      role: independent controller
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     stated_data:
-      statement: "Name, email, country and phone; device ID or IP address; gateway serial number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type and household; the appliance's location, and your phone's if you allow it."
+      statement: Name, email, country, phone; data from a social login; device ID or IP address and app use; gateway serial
+        number; appliance model, settings, commands, temperatures and energy use; home size, rooms, heating type; the appliance's
+        location, and your phone's if you allow it.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     recipients:
-      statement: "Technical support, database, call centre, IT, consulting, marketing and PR firms and local Ariston organisations, as processors; authorities, banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your home."
+      statement: Technical support, database, call centre, IT, consulting, marketing and PR firms, as processors; authorities,
+        banks and insurers entitled to it; other services you approve; and the owner, if they installed the appliance in your
+        home.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     regions:
-      statement: "Not stated in the policy."
+      statement: Not stated in the policy.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     transfers:
-      statement: "Processors outside the EU may be in countries found adequate that also give protection like Australia's; otherwise Ariston takes reasonable steps so they follow the Australian Privacy Principles. Recipients may be in Italy and Ireland."
-      source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    training:
-      statement: "Not stated in the policy."
+      statement: Processors outside the EU may be in countries found adequate that protect data much as Australia does, or
+        under Standard Contractual Clauses. If needed, Ariston takes reasonable steps so they follow the Australian Privacy
+        Principles. Recipients may be in Italy and Ireland.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     retention:
-    - data: "Account"
-      period: "Until you ask to unsubscribe"
+    - data: Account
+      period: Until you ask to unsubscribe
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Remote control and diagnosis data"
-      period: "Until the contract ends, then 2 years"
+    - data: Remote control and diagnosis data
+      period: Until the contract ends, then 2 years
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Direct marketing data"
-      period: "24 months from collection"
+    - data: Direct marketing data
+      period: 24 months from collection; use stops if you withdraw consent
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - data: "Profiling data"
-      period: "14 months from collection"
+    - data: Profiling data
+      period: 14 months from collection; use stops if you withdraw consent
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    - data: Data needed for a legal dispute
+      period: Until the dispute is over and no appeal is possible
+      source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+    answers:
+      purposes:
+        statement: 'Create your account, provide remote control and diagnosis and services you ask for, improve the service,
+          and defend its rights in disputes. With your consent: marketing, market surveys, statistics and profiling for personalised
+          offers.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      advertising:
+        answer: 'yes'
+        statement: Only with your consent, given separately for marketing (email, text, phone, post) and for profiling that
+          personalises offers, using tools such as tracking pixels. Withdraw it at any time, including in the "user profile"
+          section.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      automated_decisions:
+        answer: some
+        statement: 'Only profiling for marketing: with your consent, it analyses your preferences, habits and interests to
+          send you personalised offers. It mentions no other decisions about you.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      access:
+        answer: 'yes'
+        statement: Ask for access to your data. Where use rests on consent or a contract and is automated, you can also get
+          it in a machine-readable format or have it sent to another company.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      correction:
+        answer: 'yes'
+        statement: Ask Ariston to correct your data.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      deletion:
+        answer: 'yes'
+        statement: Delete your account in the app or web app, or ask Ariston to delete your data. Account deletion takes 30
+          days with a linked product, 1 day without. It keeps proof that you withdrew marketing consent.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: object for reasons to do with your situation, where the reason for use is Ariston''s legitimate
+          interest, and ask to limit use in the cases listed in Article 18 of the GDPR.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, for marketing, profiling or both, including in the "user profile" section. Earlier use stays
+          lawful.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      complain:
+        answer: some
+        statement: To the supervisory authority of the EU country where you live or work, or of the state where the breach
+          happened. You may tell the data protection officer first. It names no Australian regulator.
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+      requests:
+        statement: 'Email Privacy.Ariston@ariston.com or write to the Privacy Office, Viale Aristide Merloni 45, 60044 Fabriano,
+          Italy. Data protection officer: DPO.AristonGroup@ariston.com.'
+        source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
     user_controls:
-    - statement: "Delete your account in the \"user profile\" section of the app or web app. It takes 30 days with a linked product, 1 day without."
+    - statement: Delete your account in the "user profile" section of the app or web app.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - statement: "Marketing and profiling need your consent, which you can change in the \"user profile\" section."
+    - statement: Change your marketing and profiling consent in the "user profile" section.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
-    - statement: "Ask to see, correct, delete, restrict or receive your data, or object, by writing to Privacy.Ariston@ariston.com."
+    - statement: Your phone's location is collected only if you turn that function on.
       source: https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy
+notes:
+- One page holds a separate notice for each of about 40 countries. The Irish and British ones are the same apart from the
+  contact address.
+- The EU sections say the same in their own languages, apart from the retention periods shown. The Hungarian one doesn't mention
+  a right to object.
+- The page says your phone's location is also covered by Google's privacy policy.
+gaps:
+- The page has no section for Denmark, Finland, Luxembourg, Malta or Sweden. It has a general English notice (Version 12/2024)
+  with no country named, which matches the Irish one.
+- The sections for other countries outside the EU, such as Turkey, Ukraine and Singapore, aren't covered here.
+- Google's privacy policy hasn't been read for this entry.

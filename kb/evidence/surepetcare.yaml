@@ -1,0 +1,71 @@
+domain: surepetcare
+policies:
+  main:
+    controllers.0:
+      section: Privacy
+      from: SureFlap Limited (company registration no. 6399085)
+      to: processed on this Website
+    stated_data:
+      section: Collection and Processing of Personal Data
+      from: information on your pet (microchip number
+      to: weight, medical conditions
+    recipients:
+      section: Sharing and Transfer of Personal Data
+      from: Our affiliates
+      to: as part of the transaction
+    regions:
+      section: Sharing and Transfer of Personal Data
+      from: Your use of the Website may involve
+      to: outside your country of residence
+    transfers:
+      section: Sharing and Transfer of Personal Data
+      from: transferring your personal data to a country
+      to: under specific circumstances, where applicable
+    retention.0:
+      section: Retention and Deletion of Your Personal Data
+      from: Where we collect personal data in relation
+      to: for a period of 7 years
+    retention.1:
+      section: Retention and Deletion of Your Personal Data
+      from: Where we process personal data for any
+      to: retain your data for 5 years
+    retention.2:
+      section: Retention and Deletion of Your Personal Data
+      from: we will contact you at least every
+      to: stop sending them to you
+    answers.purposes:
+      section: Collection and Processing of Personal Data
+      from: To enable you to purchase products from
+      to: respect to your product warranty
+    answers.advertising:
+      section: Collection and Processing of Personal Data
+      from: To send marketing communications including promotional offers
+      to: marketing communication you receive from us
+    answers.access:
+      section: Your Rights and Choices
+      from: the right to request access, rectification
+      to: portability of your personal data
+    answers.correction:
+      section: Your Rights and Choices
+      from: the right to request access, rectification
+      to: portability of your personal data
+    answers.deletion:
+      section: Your Rights and Choices
+      from: the right to request access, rectification
+      to: portability of your personal data
+    answers.object_or_limit:
+      section: Your Rights and Choices
+      from: you may have the right to object
+      to: restriction of processing of your personal data
+    answers.withdraw_consent:
+      section: Your Rights and Choices
+      from: you have the right to withdraw this
+      to: prior to its withdrawal
+    answers.complain:
+      section: Your Rights and Choices
+      from: You also have the right to lodge
+      to: with a data protection authority
+    answers.requests:
+      section: Contact Information
+      from: By phone
+      to: England UK

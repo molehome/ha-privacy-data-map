@@ -3,7 +3,7 @@ domain: surepetcare
 name: Sure Petcare
 vendor: Sure Petcare (SureFlap)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,30 +12,102 @@ policies:
   version: Not dated
 scope:
 - GB
-controllers:
-- name: SureFlap Limited (Sure Petcare)
-  country: GB
-  role: controller
-  source: https://www.surepetcare.com/en-gb/privacy
 categories:
 - occupancy
+controllers:
+- name: SureFlap Limited (trading as Sure Petcare)
+  country: GB
+  role: controller for data collected on its website; owned by Merck & Co., Inc. (MSD), US
+  source: https://www.surepetcare.com/en-gb/privacy
 stated_data:
-  statement: Personal data from visiting the website, buying products and using Sure Petcare's services, including
-    technical data such as IP address and login information.
+  statement: Name, addresses, email, phone, country, user ID and password; purchases and payment details; your pet's microchip
+    number, name, birth date, breed, food, weight and medical conditions; messages; IP address, device identifiers, GPS location
+    and how you use the website.
   source: https://www.surepetcare.com/en-gb/privacy
 recipients:
-  statement: 'Affiliates; business partners, suppliers and subcontractors for orders, payment, marketing, advertising
-    and hosting; law enforcement, courts and regulators; and others where needed to protect rights or
-    safety.'
+  statement: Affiliates; partners and suppliers for orders, payment, customer service, marketing, advertising, hosting and
+    fraud checks; police, courts and regulators; others where needed to protect rights or safety; and a buyer of or investor
+    in the business.
   source: https://www.surepetcare.com/en-gb/privacy
 regions:
-  statement: 'May be stored and processed outside your country; no countries are named.'
+  statement: May be stored and processed outside your country; no countries are named.
   source: https://www.surepetcare.com/en-gb/privacy
 transfers:
-  statement: Transfers use Standard Contractual Clauses, a copy of which is available on request.
+  statement: May rely on a decision by the European Commission or UK government that a country protects data adequately, Standard
+    Contractual Clauses (copy on request) or, in specific cases, legal exceptions.
   source: https://www.surepetcare.com/en-gb/privacy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Purchases
+  period: 7 years
   source: https://www.surepetcare.com/en-gb/privacy
+- data: Data used for any other reason
+  period: 5 years. Anonymised data may be kept indefinitely
+  source: https://www.surepetcare.com/en-gb/privacy
+- data: Marketing emails, if you opted in
+  period: 'No end date: it checks at least every 2 years that you still want them, and stops if you say no'
+  source: https://www.surepetcare.com/en-gb/privacy
+answers:
+  purposes:
+    statement: Sell and ship products, register warranties, answer queries, send marketing, run, secure and improve the website,
+      do research and surveys, and handle a sale or merger of the business.
+    source: https://www.surepetcare.com/en-gb/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.surepetcare.com/en-gb/privacy
+  advertising:
+    answer: 'yes'
+    statement: With your consent, sends marketing from itself and third parties that can match your interests, using details
+      such as your pet's species and breed. Every message has an unsubscribe link.
+    source: https://www.surepetcare.com/en-gb/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.surepetcare.com/en-gb/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.surepetcare.com/en-gb/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.surepetcare.com/en-gb/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.surepetcare.com/en-gb/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.surepetcare.com/en-gb/privacy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data or receive it in a portable form, where the law gives you that right.
+    source: https://www.surepetcare.com/en-gb/privacy
+  correction:
+    answer: 'yes'
+    statement: Ask for it to be corrected, where the law gives you that right.
+    source: https://www.surepetcare.com/en-gb/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask for it to be erased, where the law gives you that right.
+    source: https://www.surepetcare.com/en-gb/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object to its use or ask for it to be restricted, where the law gives you that right.'
+    source: https://www.surepetcare.com/en-gb/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://www.surepetcare.com/en-gb/privacy
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority. It doesn't name one.
+    source: https://www.surepetcare.com/en-gb/privacy
+  requests:
+    statement: Email privacy@surepetcare.com, call 0800 0124511, use the enquiry form on the support page or write to SureFlap
+      Ltd. in Cambourne, Cambridgeshire.
+    source: https://www.surepetcare.com/en-gb/privacy
 notes:
 - The integration reads pet flap and feeder activity, which shows when your pets, and so often you, come and go.
+- The policy is written for the website. It says nothing about the flap and feeder activity that this integration reads.

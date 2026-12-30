@@ -3,36 +3,138 @@ domain: easee
 name: Easee (custom)
 vendor: Easee
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Easee Privacy Notice
   url: https://easee.com/en/privacy/
-  version: Not dated
+  version: Last updated 18 December 2026
 scope:
 - global
+categories:
+- energy
+- location
 controllers:
 - name: Easee Energy Services AS
   country: 'NO'
   role: controller
   source: https://easee.com/en/privacy/
-categories:
-- energy
-- location
 stated_data:
-  statement: Personal data Easee collects as controller when you use its chargers, apps and services.
+  statement: 'Name, email, phone, address; charger serial number, RFID tags, settings and site address; energy use, charging
+    sessions and error logs; tariff and meter number; payment data; support messages; app use, IP address and rough location.
+    UK Flex Rewards: half-hourly smart meter readings.'
   source: https://easee.com/en/privacy/
 recipients:
-  statement: Processors for cloud hosting (AWS Europe, Ireland), payments, customer support, email, marketing and
-    analytics.
+  statement: Easee companies; suppliers for hosting (AWS), payments, support, email, marketing and analytics; tariff data
+    providers; installers; the operator of a professional charging station; UK energy partners and bodies such as NESO;
+    Flex Rewards partners if you join; advisers; authorities.
   source: https://easee.com/en/privacy/
 regions:
-  statement: Cloud hosting on AWS Europe (Ireland).
+  statement: Cloud hosting is with AWS Europe in Ireland. Data is also processed or stored in Norway and the United States.
+    Error logs from the Easee Portal are stored in the EU.
   source: https://easee.com/en/privacy/
 transfers:
-  statement: Data is processed or stored outside the UK, including in Norway, Ireland and the United States.
+  statement: 'From the UK: UK adequacy rules or ICO-approved standard clauses. To the UK: the EU''s adequacy decision, valid
+    to 27 December 2031. To the US: the EU-US Data Privacy Framework and its UK Extension, or EU Standard Contractual Clauses
+    with the UK Addendum.'
   source: https://easee.com/en/privacy/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Account and contact details
+  period: While your account is active, then deleted or anonymised without undue delay after it is closed
   source: https://easee.com/en/privacy/
+- data: Charger settings and location
+  period: While the charger is linked to your account, or in active use if you have no account
+  source: https://easee.com/en/privacy/
+- data: Charger activity, such as energy use and charging sessions
+  period: Linked to you while the charger is in active use, then only in a form that can't be linked to you. Deleting your
+    account cuts the link sooner
+  source: https://easee.com/en/privacy/
+- data: Smart Charging data
+  period: While Smart Charging is on, then deleted or anonymised without undue delay
+  source: https://easee.com/en/privacy/
+- data: Everything else
+  period: 'No fixed periods: as long as the purpose needs, and longer where accounting or other laws, or legal claims, require'
+  source: https://easee.com/en/privacy/
+answers:
+  purposes:
+    statement: Run the charger, apps and account; Smart Charging; UK Flex Rewards and grid support; customer support; find
+      faults, improve products and produce statistics; marketing; security and fraud prevention; and legal claims and duties.
+    source: https://easee.com/en/privacy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://easee.com/en/privacy/
+  advertising:
+    answer: 'yes'
+    statement: Used for newsletters, social media, adverts and promotions. Most of it needs your consent. Existing customers
+      may get emails about similar products without it, where local rules allow. You can object to direct marketing at any
+      time.
+    source: https://easee.com/en/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://easee.com/en/privacy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://easee.com/en/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://easee.com/en/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://easee.com/en/privacy/
+  automated_decisions:
+    answer: some
+    statement: Smart Charging decides when and how fast your car charges, from prices and your settings. Easee says this
+      has no legal or similarly significant effect. You can turn it off, override it or ask for a review.
+    source: https://easee.com/en/privacy/
+  access:
+    answer: 'yes'
+    statement: Ask whether and which data it holds about you. For data used with your consent or for a contract, you can
+      get it in a common electronic format or have it moved.
+    source: https://easee.com/en/privacy/
+  correction:
+    answer: 'yes'
+    statement: Ask to have inaccurate data put right.
+    source: https://easee.com/en/privacy/
+  deletion:
+    answer: 'yes'
+    statement: Ask to have it erased. Records needed for accounting, legal duties or legal claims may be kept.
+    source: https://easee.com/en/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. You can object to use based on legitimate interests because of your situation, and to direct marketing
+      at any time.
+    source: https://easee.com/en/privacy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Leave the Flex Rewards programme in the Easee app.
+      Earlier use stays lawful.
+    source: https://easee.com/en/privacy/
+  complain:
+    answer: 'yes'
+    statement: To the ICO in the UK, Datatilsynet in Norway, or the authority where you live or work. You can also complain
+      to Easee.
+    source: https://easee.com/en/privacy/
+  requests:
+    statement: Email the data protection officer at dpo@easee.com, or write to Vassbotnen 23, 4033 Stavanger, Norway. It
+      answers within one month, or up to two months later if needed.
+    source: https://easee.com/en/privacy/
+user_controls:
+- statement: Turn Smart Charging off at any time, or override it with the Play or Start button where the app has one.
+  source: https://easee.com/en/privacy/
+- statement: Allow or refuse analytics in the Easee apps and the Easee Portal, and change it in your profile section.
+  source: https://easee.com/en/privacy/
+- statement: Leave the Easee Flex Rewards programme in the Easee app (UK only).
+  source: https://easee.com/en/privacy/
+notes:
+- Easee processes some data about everyone who uses a charger, even without an account.
+- The operator of a professional charging station, and your installer, are responsible for their own use of the data and
+  have their own privacy notices.
+- This English notice applies in the UK and other countries where Easee provides it.
+gaps:
+- Easee's versions in other languages, and the separate Flex Rewards terms, have not been read.

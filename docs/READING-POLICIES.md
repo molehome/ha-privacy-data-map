@@ -32,7 +32,7 @@ any other tool. What an entry looks like otherwise: [kb/README.md](../kb/README.
   policy says. Marketing emails count.
 - **AI training** (`ai_training`): only if the policy says data trains or develops AI or machine-learning models. "To improve our
   services" is not that: answer `not_stated`. Using AI to do something with data is `ai_processing`.
-- **AI companies** (`ai_companies`): only a named outside AI provider, or outside AI providers as a group.
+- **AI companies** (`ai_companies`): one outside the service itself, which doesn't count even if it is an AI company. Only a named outside AI provider, or outside AI providers as a group.
 - **Automated decisions** (`automated_decisions`): decisions about people. Profiling for adverts alone is `some` if the policy
   presents it that way.
 - **Object or limit** (`object_or_limit`): if only one of the two is offered, say which.

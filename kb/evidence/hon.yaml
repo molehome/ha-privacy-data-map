@@ -1,0 +1,79 @@
+domain: hon
+policies:
+  main:
+    controllers.0:
+      section: 2. About Us
+      from: The Data Controller, i.e. the party that
+      to: 20861 Brugherio (MB)
+    stated_data:
+      section: 3. The Data We Process
+      from: personal data, contact details and data relating
+      to: if you decide to insert it
+    recipients:
+      section: 8. Who We Share Your Data With
+      from: Third parties service providers fall into the following
+      to: by the competent authorities
+    regions:
+      section: 9. International Transfers of Personal Data
+      from: For specific needs related to the location of
+      to: Albania and the United Kingdom
+    transfers:
+      section: 9. International Transfers of Personal Data
+      from: If data are transferred to countries where an
+      to: standard contractual clauses
+    retention.0:
+      section: 7. How Long We Store Your Data
+      from: for the Contractual and Legitimate Business Interest Purposes
+      to: the 10 years after that
+    retention.1:
+      section: 3. The Data We Process
+      from: Such data, once converted into commands, are immediately
+      to: immediately erased
+    retention.2:
+      section: 7. How Long We Store Your Data
+      from: for the Marketing Purposes pursuant to Section 4
+      to: opening of a promotional email
+    retention.3:
+      section: 7. How Long We Store Your Data
+      from: for the Marketing Purpose pursuant to letter m
+      to: following the Last Contact
+    answers.purposes:
+      section: 4. Why We Process Your Data
+      from: Your data may be processed for the following
+      to: functioning, use and maintenance of an appliance
+    answers.advertising:
+      section: 4. Why We Process Your Data
+      from: with your consent, to provide your data to
+      to: via email or telephone
+    answers.automated_decisions:
+      section: 4. Why We Process Your Data
+      from: to perform non-invasive customer segmentation based
+      to: your use of our Services
+    answers.access:
+      section: 10. What Rights the Law Gives You
+      from: receive confirmation of the existence of your personal
+      to: right of access
+    answers.correction:
+      section: 10. What Rights the Law Gives You
+      from: update, modify and/or correct your personal data
+      to: right to rectification
+    answers.deletion:
+      section: 10. What Rights the Law Gives You
+      from: request the erasure or restriction of processing
+      to: collected or otherwise processed
+    answers.object_or_limit:
+      section: 10. What Rights the Law Gives You
+      from: object to processing in the cases provided for
+      to: right to object
+    answers.withdraw_consent:
+      section: 10. What Rights the Law Gives You
+      from: withdraw consent to data processing, if provided
+      to: right to withdraw consent
+    answers.complain:
+      section: 10. What Rights the Law Gives You
+      from: you can lodge a complaint with the supervisory
+      to: place of the alleged infringement
+    answers.requests:
+      section: 10. What Rights the Law Gives You
+      from: To exercise your rights you can send an
+      to: 20861 Brugherio (MB), Italy

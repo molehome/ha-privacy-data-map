@@ -1,0 +1,79 @@
+domain: dreo
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: refers to Hesung Innovation Corporation
+      to: including Dreo Incorporated
+    stated_data:
+      section: 2. Collecting and Using Your Personal Data
+      from: your device data is collected
+      to: device control and Usage Data
+    recipients:
+      section: 3. Disclosure of your Personal Data
+      from: We may share your information with
+      to: by public authorities
+    regions:
+      section: 6. Cross-Border Transfer of Your Personal Data
+      from: is processed at our operating offices
+      to: involved in the processing are located
+    transfers:
+      section: 6. Cross-Border Transfer of Your Personal Data
+      from: represents your agreement to that transfer
+      to: with the applicable privacy laws
+    retention.0:
+      section: 5. Retention of your Personal Data
+      from: only for as long as is
+      to: enforce our legal agreements and policies
+    retention.1:
+      section: 5. Retention of your Personal Data
+      from: Usage Data is generally retained
+      to: for longer periods
+    retention.2:
+      section: 2. AI-Powered Features and Data Usage
+      from: We do not retain data longer
+      to: to operate each feature
+    answers.purposes:
+      section: 3. Disclosure of your Personal Data
+      from: To provide and maintain our Services
+      to: products, marketing and your experience
+    answers.sold:
+      section: 4. Sale or Sharing of Personal Information
+      from: We do not sell your personal
+      to: for marketing-related purposes
+    answers.advertising:
+      section: 9. Marketing
+      from: We may use your Personal Data
+      to: by contacting us
+    answers.ai_training:
+      section: 2. How human reviewers improve DREO AI
+      from: To help with quality and improve
+      to: before reviewers see or annotate them
+    answers.ai_processing:
+      section: 2. AI-Powered Features and Data Usage
+      from: we may collect and process the
+      to: and location info
+    answers.ai_opt_out:
+      section: 2. AI-Powered Features and Data Usage
+      from: solely to support the AI features
+      to: through your device settings
+    answers.access:
+      section: 11. Your Legal Rights
+      from: Some jurisdictions and United States consumer
+      to: Access and delete certain personal information
+    answers.correction:
+      section: 11. Your Legal Rights
+      from: Some jurisdictions and United States consumer
+      to: inaccuracies in their personal information
+    answers.deletion:
+      section: 11. Your Legal Rights
+      from: Some jurisdictions and United States consumer
+      to: Access and delete certain personal information
+    answers.object_or_limit:
+      section: 11. Your Legal Rights
+      from: Opt-out of personal information processing for
+      to: process sensitive personal information
+    answers.requests:
+      section: 16. Contact Us
+      from: would like to exercise your privacy
+      to: Clifton, NJ 07013

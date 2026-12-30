@@ -1,0 +1,335 @@
+domain: smartthings
+policies:
+  main:
+    controllers.0:
+      section: CONTACT US
+      from: Data Controller Samsung Electronics Co
+      to: Republic of Korea
+    controllers.1:
+      section: CONTACT US
+      from: Some of our Samsung subsidiaries also process
+      to: some marketing activities
+    stated_data:
+      section: WHAT INFORMATION DO WE COLLECT?
+      from: Your device information, including connected devices
+      to: inferred locations using IP addresses
+    recipients:
+      section: WHO DO WE SHARE YOUR INFORMATION WITH?
+      from: Samsung branded and non-branded subsidiaries
+      to: consent to or request such sharing
+    regions:
+      section: 'UNITED KINGDOM SUPPLEMENT: WHERE DO WE SEND YOUR DATA?'
+      from: we may also send your data to countries
+      to: Philippines, Japan and Egypt
+    transfers:
+      section: WHERE DO WE SEND YOUR DATA?
+      from: We may transfer your personal information to
+      to: rely on, contact us
+    retention.0:
+      section: HOW LONG DO WE KEEP YOUR INFORMATION?
+      from: At least the duration for which
+      to: subject to appropriate safeguards
+    retention.1:
+      section: 'LIVE CHAT PRIVACY POLICY: Retention of Personal Data'
+      from: Any text chats and video recordings
+      to: from recording in any event
+    answers.purposes:
+      section: HOW DO WE USE YOUR INFORMATION?
+      from: to help you or your device register
+      to: including the Samsung Privacy Policy
+    answers.sold:
+      section: WHO DO WE SHARE YOUR INFORMATION WITH?
+      from: This kind of sharing may be considered
+      to: United States privacy laws
+    answers.advertising:
+      section: 'UNITED KINGDOM SUPPLEMENT: HOW DO WE USE YOUR INFORMATION?'
+      from: Based on your specific consent, to send
+      to: receipt of the relevant communications
+    answers.automated_decisions:
+      section: 'UNITED KINGDOM SUPPLEMENT: HOW DO WE USE YOUR INFORMATION?'
+      from: To perform marketing profiling activities
+      to: in a certain marketing target
+    answers.access:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You have the right to ask us
+      to: commonly used and machine-readable format
+    answers.correction:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You have the right to ask us
+      to: correct any inaccuracies
+    answers.deletion:
+      section: WHAT ARE YOUR RIGHTS?
+      from: requesting the deletion of your personal
+      to: required to keep according to law
+    answers.object_or_limit:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You can ask us to restrict or
+      to: marketing purposes, including profiling
+    answers.withdraw_consent:
+      section: WHAT ARE YOUR RIGHTS?
+      from: you can withdraw your consent at any
+      to: before you withdrew your consent
+    answers.complain:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You can lodge a complaint with
+      to: infringes data protection laws
+    answers.requests:
+      section: 'UNITED KINGDOM SUPPLEMENT: CONTACT US'
+      from: If you would like to make a
+      to: request-desk
+  EU:
+    controllers.0:
+      section: KONTAKT
+      from: Verantwortlicher Samsung Electronics Co
+      to: Republic of Korea
+    controllers.1:
+      section: ZUSAMMENFASSUNG DER DATENSCHUTZERKLÄRUNG VON SAMSUNG
+      from: Verantwortlicher für die Erhebung und Verarbeitung
+      to: diesen Fällen die SEG
+    stated_data:
+      section: WELCHE DATEN ERFASSEN WIR?
+      from: Ihre Geräteinformationen, einschließlich verbundener Geräte
+      to: abgeleitete Standorte an uns übermittelt
+    recipients:
+      section: AN WEN GEBEN WIR IHRE DATEN WEITER?
+      from: Tochtergesellschaften und verbundene Unternehmen von Samsung
+      to: gesondert zustimmen oder diese anfordern
+    regions:
+      section: 'DEUTSCHLAND-ZUSATZ: WOHIN ÜBERMITTELN WIR IHRE DATEN?'
+      from: übermitteln wir Ihre Daten nach Südkorea
+      to: Philippinen, Japan und Ägypten
+    transfers:
+      section: WOHIN ÜBERMITTELN WIR IHRE DATEN?
+      from: Wir übertragen Ihre personenbezogenen Daten möglicherweise
+      to: wenden Sie sich bitte an uns
+    retention.0:
+      section: WIE LANGE BEWAHREN WIR IHRE DATEN AUF?
+      from: Solange die Daten verwendet werden
+      to: unter Anwendung angemessener Schutzmaßnahmen
+    answers.purposes:
+      section: WIE NUTZEN WIR IHRE DATEN?
+      from: zur Unterstützung bei der Registrierung
+      to: einschließlich der Datenschutzerklärung von Samsung
+    answers.sold:
+      section: AN WEN GEBEN WIR IHRE DATEN WEITER?
+      from: Diese Art der Weitergabe kann
+      to: betrachtet werden
+    answers.advertising:
+      section: 'DEUTSCHLAND-ZUSATZ: WIE NUTZEN WIR IHRE DATEN?'
+      from: Zur Bereitstellung von Werbeaktionen und Angeboten
+      to: nach Erhalt der entsprechenden Mitteilungen
+    answers.automated_decisions:
+      section: 'DEUTSCHLAND-ZUSATZ: WIE NUTZEN WIR IHRE DATEN?'
+      from: Zur Durchführung von Marketing-Profiling-Aktivitäten
+      to: bestimmte Marketing-Zielgruppe aufzunehmen
+    answers.access:
+      section: WELCHE RECHTE HABEN SIE?
+      from: Sie haben das Recht, Auskunft
+      to: maschinenlesbaren Format bereitzustellen
+    answers.correction:
+      section: WELCHE RECHTE HABEN SIE?
+      from: Außerdem können Sie uns auffordern
+      to: etwaige Fehler zu korrigieren
+    answers.deletion:
+      section: WELCHE RECHTE HABEN SIE?
+      from: Wenn Sie die Löschung Ihrer
+      to: werden wir nicht löschen
+    answers.object_or_limit:
+      section: WELCHE RECHTE HABEN SIE?
+      from: Sie können uns auffordern, die Verarbeitung
+      to: einschließlich Profiling) verwendet werden
+    answers.withdraw_consent:
+      section: WELCHE RECHTE HABEN SIE?
+      from: können Sie diese Einwilligung jederzeit widerrufen
+      to: bleibt davon jedoch unberührt
+    answers.complain:
+      section: WELCHE RECHTE HABEN SIE?
+      from: können Sie Beschwerde bei der zuständigen
+      to: Aufsichtsbehörde einlegen
+    answers.requests:
+      section: 'DEUTSCHLAND-ZUSATZ: KONTAKT'
+      from: Falls Sie Ihre Betroffenenrechte geltend machen
+      to: Eschborn Deutschland
+  US:
+    controllers.0:
+      section: CONTACT US
+      from: Data Controller Samsung Electronics Co
+      to: some marketing activities
+    controllers.1:
+      section: 'US SUPPLEMENT: Contact Us'
+      from: Privacy Office Samsung Electronics America
+      to: Englewood Cliffs, NJ 07632
+    stated_data:
+      section: WHAT INFORMATION DO WE COLLECT?
+      from: Your device information, including connected devices
+      to: inferred locations using IP addresses
+    recipients:
+      section: WHO DO WE SHARE YOUR INFORMATION WITH?
+      from: Samsung branded and non-branded subsidiaries
+      to: consent to or request such sharing
+    regions:
+      section: WHERE DO WE SEND YOUR DATA?
+      from: Your use of our Services will involve
+      to: transferred to the Republic of Korea
+    transfers:
+      section: WHERE DO WE SEND YOUR DATA?
+      from: We take appropriate measures, in compliance
+      to: approved by the relevant data protection authority
+    retention.0:
+      section: HOW LONG DO WE KEEP YOUR INFORMATION?
+      from: At least the duration for which
+      to: subject to appropriate safeguards
+    answers.purposes:
+      section: HOW DO WE USE YOUR INFORMATION?
+      from: to help you or your device register
+      to: including the Samsung Privacy Policy
+    answers.sold:
+      section: 'US SUPPLEMENT: Online Tracking And Personalized Advertising'
+      from: This kind of sharing may be considered
+      to: under certain privacy laws
+    answers.advertising:
+      section: 'US SUPPLEMENT: Samsung Ads'
+      from: Our Samsung Ads service is designed
+      to: about your online activities
+    answers.ai_training:
+      section: 'US SUPPLEMENT: Additional Uses of Your Information'
+      from: such as to develop and train
+      to: algorithms and models
+    answers.access:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You have the right to ask us
+      to: commonly used and machine-readable format
+    answers.correction:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You have the right to ask us
+      to: correct any inaccuracies
+    answers.deletion:
+      section: WHAT ARE YOUR RIGHTS?
+      from: requesting the deletion of your personal
+      to: required to keep according to law
+    answers.object_or_limit:
+      section: 'US SUPPLEMENT: State Law Privacy Rights'
+      from: request to opt out of the
+      to: processing of your sensitive data
+    answers.withdraw_consent:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You also have the following additional rights
+      to: withdraw your consent at any time
+    answers.complain:
+      section: WHAT ARE YOUR RIGHTS?
+      from: You can lodge a complaint with
+      to: infringes data protection laws
+    answers.requests:
+      section: 'US SUPPLEMENT: How to Submit a Privacy Request'
+      from: To exercise your rights, click
+      to: 1-800-726-7864
+  CA:
+    controllers.0:
+      section: CONTACT US
+      from: information collected through the Services that
+      to: located in South Korea
+    controllers.1:
+      section: CONTACT US
+      from: information that is collected through Canada
+      to: Samsung Electronics Canada Inc
+    stated_data:
+      section: WHAT INFORMATION DO WE COLLECT AND HOW DO WE COLLECT IT?
+      from: Your device hardware (such as the model
+      to: addresses may be transmitted to us
+    recipients:
+      section: WHO DO WE SHARE YOUR INFORMATION WITH?
+      from: Other Samsung Electronics Group companies
+      to: consent to or request such sharing
+    regions:
+      section: WHERE DO WE SEND YOUR DATA?
+      from: such countries include, without limitation
+      to: business partners process personal information
+    transfers:
+      section: WHERE DO WE SEND YOUR DATA?
+      from: We will take appropriate measures
+      to: transferred, stored or processed
+    retention.0:
+      section: HOW LONG DO WE KEEP YOUR INFORMATION?
+      from: We will not keep your personal information
+      to: statistical or business analytics purposes
+    answers.purposes:
+      section: HOW DO WE USE YOUR INFORMATION?
+      from: To help you or your device register
+      to: including the Samsung Privacy Policy
+    answers.advertising:
+      section: HOW DO WE USE YOUR INFORMATION?
+      from: We may use basic profile information
+      to: in this way by contacting us
+    answers.access:
+      section: WHAT ARE YOUR RIGHTS?
+      from: you have the right to ask us
+      to: correct that personal information
+    answers.correction:
+      section: WHAT ARE YOUR RIGHTS?
+      from: you have the right to ask us
+      to: correct that personal information
+    answers.deletion:
+      section: WHAT ARE YOUR RIGHTS?
+      from: In some cases, you have the right
+      to: required by law to retain
+    answers.object_or_limit:
+      section: HOW DO WE USE YOUR INFORMATION?
+      from: You can request to opt-out of
+      to: in this way by contacting us
+    answers.withdraw_consent:
+      section: WHAT ARE YOUR RIGHTS?
+      from: In some cases, you have the right
+      to: loss of access to Services
+    answers.requests:
+      section: CONTACT US
+      from: You can contact us to update
+      to: Canada L5N 0B9
+  AU:
+    controllers.0:
+      section: Scope
+      from: Samsung Electronics Australia Pty Limited (ACN
+      to: and store your personal information
+    stated_data:
+      section: What personal information do we collect?
+      from: identification information, including your age
+      to: your dealings with us
+    recipients:
+      section: To whom do we disclose your personal information and why?
+      from: Your information may be shared among
+      to: consent to or request such sharing
+    regions:
+      section: Offshore Disclosure of Personal Information
+      from: be located outside Australia including in
+      to: Denmark, Mexico or Canada
+    transfers:
+      section: Offshore Disclosure of Personal Information
+      from: In all cases, by providing your
+      to: consistent with this Privacy Policy
+    answers.purposes:
+      section: How do we use your information and why?
+      from: to register you or your device
+      to: as required or authorised by law
+    answers.advertising:
+      section: Direct Marketing
+      from: We may also use or disclose
+      to: contacting our Privacy Officer
+    answers.automated_decisions:
+      section: Automated Decisions
+      from: We use computer programs to make
+      to: eligibility for promotional offers
+    answers.access:
+      section: Accessing and Correcting Your Information or Making a Complaint
+      from: You may request access to your
+      to: personal information on request
+    answers.correction:
+      section: Accessing and Correcting Your Information or Making a Complaint
+      from: If you think that any of
+      to: contacting our Privacy Officer
+    answers.object_or_limit:
+      section: Direct Marketing
+      from: You can change your mind about
+      to: contacting our Privacy Officer
+    answers.requests:
+      section: Applying to Access your Information
+      from: You can request access to the
+      to: within thirty (30) days

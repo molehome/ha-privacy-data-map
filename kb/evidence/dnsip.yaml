@@ -1,0 +1,18 @@
+domain: dnsip
+policies:
+  main:
+    controllers.0:
+      section: DNS IP
+      from: it will query the
+      to: external/public IP address
+    stated_data:
+      section: DNS IP
+      from: it will query the
+      to: external/public IP address
+    recipients:
+      section: Configuration
+      from: Override the default DNS resolver by specifying
+    answers.purposes:
+      section: DNS IP
+      from: which will resolve to your external/public IP
+      to: the IP the hostname resolves to

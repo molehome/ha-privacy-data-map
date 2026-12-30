@@ -1,0 +1,59 @@
+domain: meross_cloud
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: Chengdu Meross Technology Co., Ltd. and its
+      to: are committed to protecting your privacy
+    stated_data:
+      section: What information do we collect and how do we use it?
+      from: your email address, password, user name
+      to: App configuration details
+    recipients:
+      section: How do we process and use information?
+      from: We employ other companies and people
+      to: identified in this Privacy Policy
+    regions:
+      section: Data transfer
+      from: you agree to the transfers, processing
+      to: your country of residence
+    transfers:
+      section: Data transfer
+      from: we use contractual protections for the transfer
+      to: Standard Contractual Clauses
+    retention.0:
+      section: Retention of Personal Data
+      from: We will only retain your Personal Data
+      to: otherwise permitted by law
+    answers.purposes:
+      section: Why do we collect information?
+      from: to allow you to set up a user
+      to: jurisdiction over Meross or its affiliates
+    answers.advertising:
+      section: How do we process and use information?
+      from: You agree that we may provide any
+      to: those advertisements and/or offers
+    answers.access:
+      section: Your rights and choices
+      from: Through your account and Service settings
+      to: which may include
+    answers.correction:
+      section: Your rights and choices
+      from: You may be able to request to add
+      to: unrevised information in our records
+    answers.deletion:
+      section: Your rights and choices
+      from: You may also request deletion of your account
+      to: such information from your account
+    answers.object_or_limit:
+      section: Your California Privacy Rights
+      from: You may also ask us to refrain
+      to: for their marketing purposes
+    answers.withdraw_consent:
+      section: Your rights and choices
+      from: Once you disable any permission
+      to: based on your previous authorization
+    answers.requests:
+      section: Your rights and choices
+      from: If you have any questions about viewing
+      to: about you, please contact us at

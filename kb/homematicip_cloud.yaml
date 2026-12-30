@@ -3,42 +3,123 @@ domain: homematicip_cloud
 name: Homematic IP Cloud
 vendor: Homematic IP (eQ-3)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Homematic IP Data Protection (App)
+- title: Privacy Policy for the Homematic IP Smartphone App
   url: https://homematic-ip.com/en/data-protection-app
   version: Not dated
 scope:
 - global
-controllers:
-- name: eQ-3 AG, Leer
-  country: DE
-  role: controller
-  source: https://homematic-ip.com/en/data-protection-app
 categories:
 - occupancy
 - energy
+controllers:
+- name: eQ-3 AG
+  country: DE
+  role: controller
+  source: https://homematic-ip.com/en/data-protection-app
 stated_data:
-  statement: An anonymous usage account with an automatically assigned ID, the access point's SGTIN (type code and
-    serial number) and the PIN you choose; this is stored in the Homematic IP Cloud.
+  statement: An anonymous account ID; phone ID, type and system; access point serial number and PIN; devices, rooms, schedules
+    and rules; voice assistant links; time zone; what you ask the app to do and when; IP addresses; and location in anonymised
+    form, if you allow it.
   source: https://homematic-ip.com/en/data-protection-app
 recipients:
-  statement: Not stated in the policy.
+  statement: The app store you download from gets your store account details, download time and device ID. No other recipients
+    are named.
   source: https://homematic-ip.com/en/data-protection-app
 regions:
-  statement: Not stated in the policy.
+  statement: In the Homematic IP Cloud. It doesn't say which country that is in.
   source: https://homematic-ip.com/en/data-protection-app
 transfers:
   statement: Not stated in the policy.
   source: https://homematic-ip.com/en/data-protection-app
-training:
-  statement: Not stated in the policy.
-  source: https://homematic-ip.com/en/data-protection-app
 retention:
 - data: Personal data
-  period: Deleted or blocked once the purpose of storage no longer applies, or when a legal storage period expires
+  period: Until its purpose no longer applies or a legal storage period ends
+  source: https://homematic-ip.com/en/data-protection-app
+- data: Account ID
+  period: Marked as deleted when you delete your account in the app
+  source: https://homematic-ip.com/en/data-protection-app
+- data: Access point data in the cloud
+  period: Until you reset the access point
+  source: https://homematic-ip.com/en/data-protection-app
+- data: IP addresses
+  period: While the access point is connected to the cloud
+  source: https://homematic-ip.com/en/data-protection-app
+- data: Security logs with IP addresses
+  period: A "reasonable period", with no length given
+  source: https://homematic-ip.com/en/data-protection-app
+- data: Location
+  period: Until it's no longer needed or you withdraw permission
+  source: https://homematic-ip.com/en/data-protection-app
+answers:
+  purposes:
+    statement: Let the app control your devices, keep the system stable and secure, detect attacks and take legal action
+      over misuse, offer location features such as shading, and improve the app with anonymised usage data.
+    source: https://homematic-ip.com/en/data-protection-app
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://homematic-ip.com/en/data-protection-app
+  access:
+    answer: 'yes'
+    statement: A right to information about your data, and to move it elsewhere.
+    source: https://homematic-ip.com/en/data-protection-app
+  correction:
+    answer: 'yes'
+    statement: A right to have it corrected.
+    source: https://homematic-ip.com/en/data-protection-app
+  deletion:
+    answer: 'yes'
+    statement: A right to have it deleted. You can also delete your account in the app, and clear cloud data by resetting
+      the access point.
+    source: https://homematic-ip.com/en/data-protection-app
+  object_or_limit:
+    answer: some
+    statement: Both rights are listed. But it says you can't object to the data needed to download and run the app, or to
+      anonymous statistics. You can object to location.
+    source: https://homematic-ip.com/en/data-protection-app
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time. Earlier use stays lawful.
+    source: https://homematic-ip.com/en/data-protection-app
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority. It doesn't name one.
+    source: https://homematic-ip.com/en/data-protection-app
+  requests:
+    statement: Email datenschutz@eq-3.de or write to eQ-3 AG in Leer, Germany.
+    source: https://homematic-ip.com/en/data-protection-app
+user_controls:
+- statement: Turn location on or off in the app's or your phone's settings.
+  source: https://homematic-ip.com/en/data-protection-app
+- statement: Technical support can see your installation only if you give it a token, and only for a limited time.
   source: https://homematic-ip.com/en/data-protection-app
 notes:
 - The notice says the app sets up an anonymous usage account when installed.

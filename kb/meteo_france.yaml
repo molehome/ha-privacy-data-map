@@ -3,41 +3,118 @@ domain: meteo_france
 name: Météo-France
 vendor: Météo-France
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Météo-France politique de confidentialité (French)
   url: https://meteofrance.com/politique-de-confidentialite
-  version: Not dated
+  version: Page dated 30 December 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Météo-France
   country: FR
   role: controller (French public body)
   source: https://meteofrance.com/politique-de-confidentialite
-categories:
-- location
 stated_data:
-  statement: Your IP address when you use Météo-France's forecast websites and apps, among other data described
-    in the policy.
+  statement: Your IP address when you use its forecast websites; your name, email and message if you use a form or write
+    to it; and, with your consent, your device's IP and MAC addresses for adverts. It says it handles no sensitive data.
   source: https://meteofrance.com/politique-de-confidentialite
 recipients:
-  statement: 'Hosting companies and other subcontractors working for Météo-France; and advertising agencies that sell
-    space on its forecast websites.'
+  statement: Hosting companies and other subcontractors; advertising agencies for its forecast websites, if you consent;
+    social networks, if you share something; and police, courts and authorities where the law requires.
   source: https://meteofrance.com/politique-de-confidentialite
 regions:
-  statement: 'Some overseas websites are hosted in Canada, the United States or Australia; nothing is said about
-    where the main site is hosted.'
+  statement: Its meteo.pf site is hosted in Canada, with a backup in the United States, and those for New Caledonia and
+    Wallis and Futuna in Australia. It doesn't say where the main site is hosted.
   source: https://meteofrance.com/politique-de-confidentialite
 transfers:
-  statement: 'Only for monetising its digital services with targeted advertising, which needs your consent: transfers
-    to US entities in the EU-US Data Privacy Framework.'
+  statement: Advert data goes only to US companies in the EU-US Data Privacy Framework, and only with your consent. No protection
+    is named for the sites hosted in Canada, the United States and Australia.
   source: https://meteofrance.com/politique-de-confidentialite
-training:
-  statement: Not stated in the policy.
+retention:
+- data: IP address
+  period: 2 days
   source: https://meteofrance.com/politique-de-confidentialite
+- data: Name and email from forms about its prototype products
+  period: 6 months
+  source: https://meteofrance.com/politique-de-confidentialite
+- data: Name and email for surveys
+  period: 3 months
+  source: https://meteofrance.com/politique-de-confidentialite
+- data: Messages to its customer team, with name and email
+  period: 2 months after the last email
+  source: https://meteofrance.com/politique-de-confidentialite
+answers:
+  purposes:
+    statement: Run, maintain and improve its websites, measure audiences, show targeted adverts with your consent, answer
+      you, follow up feedback, run surveys and meet legal duties.
+    source: https://meteofrance.com/politique-de-confidentialite
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meteofrance.com/politique-de-confidentialite
+  advertising:
+    answer: some
+    statement: 'Only on its forecast websites and only with your consent: advertising agencies use your IP and MAC addresses
+      to target adverts. You can withdraw consent, and object to marketing without giving a reason.'
+    source: https://meteofrance.com/politique-de-confidentialite
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meteofrance.com/politique-de-confidentialite
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meteofrance.com/politique-de-confidentialite
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meteofrance.com/politique-de-confidentialite
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meteofrance.com/politique-de-confidentialite
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meteofrance.com/politique-de-confidentialite
+  access:
+    answer: 'yes'
+    statement: Ask for a copy of everything it holds about you, on paper or electronically. In some cases you can have it
+      in a format you can move elsewhere.
+    source: https://meteofrance.com/politique-de-confidentialite
+  correction:
+    answer: 'yes'
+    statement: Ask for corrections, saying exactly what should change.
+    source: https://meteofrance.com/politique-de-confidentialite
+  deletion:
+    answer: 'yes'
+    statement: In listed cases, such as when the data is no longer needed, you withdraw consent or it was used unlawfully.
+    source: https://meteofrance.com/politique-de-confidentialite
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. Give reasons to object, except for marketing. You can also ask not to face decisions made only by automated
+      means, with exceptions.
+    source: https://meteofrance.com/politique-de-confidentialite
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, by contacting the data protection officer. Data already held may be kept unless you also ask
+      for it to be erased.
+    source: https://meteofrance.com/politique-de-confidentialite
+  complain:
+    answer: 'yes'
+    statement: To the French authority, the CNIL, online.
+    source: https://meteofrance.com/politique-de-confidentialite
+  requests:
+    statement: Email the data protection officer at dpo@meteo.fr, saying which right you want to use and why. It may ask
+      for more details about who you are.
+    source: https://meteofrance.com/politique-de-confidentialite
 notes:
 - The policy is in French.
 - The integration sends the city or coordinates you choose.
+gaps:
+- The policy covers Météo-France's websites. It doesn't describe the data service the integration uses.

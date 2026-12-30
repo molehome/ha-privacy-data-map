@@ -3,7 +3,7 @@ domain: met
 name: Meteorologisk institutt (Met.no)
 vendor: Norwegian Meteorological Institute
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -15,32 +15,93 @@ policies:
   version: 26 November 2025
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Norwegian Meteorological Institute (MET Norway)
   country: 'NO'
   role: controller
   source: https://www.met.no/en/About-us/privacy
-categories:
-- location
 stated_data:
-  statement: Requests carry the home's coordinates; when called directly, the caller's IP address is stored in logs
-    along with coordinates used in requests.
+  statement: When the weather API is called directly, as here, its logs keep your IP address and any coordinates in the
+    request.
   source: https://docs.api.met.no/doc/TermsOfService
 recipients:
-  statement: 'Network logs, which can include IP addresses, are shared in anonymised form with certain Norwegian
-    authorities to prevent attacks.'
+  statement: Certain Norwegian authorities get network log information in anonymised form, to prevent attacks. Usage statistics
+    are anonymised and not passed on.
   source: https://www.met.no/en/About-us/privacy
 regions:
-  statement: api.met.no access logs are stored in MET's own data centre in Oslo, Norway.
-  source: https://api.met.no/doc/TermsOfService
+  statement: In MET's own data centre in Oslo, Norway, for the weather API's access logs.
+  source: https://docs.api.met.no/doc/TermsOfService
 transfers:
-  statement: None stated; logs stay in Oslo.
-  source: https://api.met.no/doc/TermsOfService
-retention:
-- data: Access logs
-  period: Not stated for api.met.no; MET's privacy policy keeps IP addresses up to 90 days for its no-login weather
-    websites
+  statement: 'Only mentioned for emails you send to MET: Google handles them under an agreement on transfers, mostly on
+    servers in Europe. Nothing is said about sending the weather API''s logs abroad.'
   source: https://www.met.no/en/About-us/privacy
+retention:
+- data: IP addresses on MET's weather data sites that need no login
+  period: Up to 90 days. The policy doesn't say outright that this covers the weather API
+  source: https://www.met.no/en/About-us/privacy
+answers:
+  purposes:
+    statement: Spot misuse and attacks, manage traffic and capacity, fix problems, and make anonymised statistics used to
+      improve and develop the services.
+    source: https://www.met.no/en/About-us/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  advertising:
+    answer: 'no'
+    statement: It says its email lists aren't used for advertising. It doesn't mention advertising anywhere else.
+    source: https://www.met.no/en/About-us/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  access:
+    answer: some
+    statement: If you are registered as a user of one of its services. This integration has no user account.
+    source: https://www.met.no/en/About-us/privacy
+  correction:
+    answer: 'yes'
+    statement: The policy says you have the right to correct your personal data.
+    source: https://www.met.no/en/About-us/privacy
+  deletion:
+    answer: 'yes'
+    statement: The policy says you have the right to delete your personal data.
+    source: https://www.met.no/en/About-us/privacy
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.met.no/en/About-us/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: You can change your mind after agreeing to your data being stored.
+    source: https://www.met.no/en/About-us/privacy
+  complain:
+    answer: 'yes'
+    statement: To the Data Protection Authority, if you think MET breaks the rules.
+    source: https://www.met.no/en/About-us/privacy
+  requests:
+    statement: 'Contact MET''s privacy officer: post@met.no, phone 22 96 30 00, or PO Box 43 Blindern, 0313 Oslo. MET asks
+      you not to email sensitive personal data.'
+    source: https://www.met.no/en/About-us/privacy
 notes:
 - MET recommends a proxy because IP addresses plus coordinates are personal data.
 - 'Public-sector service with no account: the only personal data is the request itself.'

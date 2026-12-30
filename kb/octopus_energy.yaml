@@ -3,7 +3,7 @@ domain: octopus_energy
 name: Octopus Energy (custom integration)
 vendor: Octopus Energy
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,32 +12,35 @@ policies:
   version: Version 14, last updated 29 October 2026
 scope:
 - GB
+categories:
+- energy
+- location
 controllers:
 - name: Octopus Energy Group Limited and some subsidiaries, including Octopus Energy Limited
   country: GB
   role: controller
   source: https://octopus.energy/privacy/
-categories:
-- energy
-- location
 stated_data:
-  statement: 'Smart meter consumption, half-hourly data on smart tariffs; for Intelligent Octopus: vehicle location,
-    power consumption and operating preferences; EV make, model and registration on EV tariffs.'
+  statement: Name, address, date of birth, contact and payment details; meter details and use, half-hourly on smart tariffs;
+    vehicle details; on Intelligent Octopus, your device's location, power use and settings; calls and messages; app use and
+    location; health or money difficulties if you need extra support.
   source: https://octopus.energy/privacy/
 recipients:
-  statement: Engineers and subcontractors, payment providers, credit reference and fraud prevention agencies, network
-    operators. Data processors for customer data are not named.
+  statement: Group companies; engineers and meter operators; partners, including price comparison sites; payment firms; your
+    new supplier; credit reference and fraud prevention agencies (TransUnion, Equifax, Experian); debt collectors; network
+    operators; Facebook (hashed); regulators; a buyer of the business.
   source: https://octopus.energy/privacy/
 regions:
-  statement: 'May be stored outside your home country; no countries are named.'
+  statement: May be stored outside your home country; no countries are named.
   source: https://octopus.energy/privacy/
 transfers:
-  statement: May store personal information outside the home country, relying on adequacy decisions or specific
-    contractual protections. No countries named.
+  statement: Moved only to countries the European Commission or UK Information Commissioner finds adequate, or under specific
+    contractual protections. Ask dpo@octoenergy.com for details.
   source: https://octopus.energy/privacy/
 retention:
 - data: General
-  period: As long as necessary for the purposes
+  period: As long as necessary for the purposes, including legal, regulatory and accounting requirements. No separate period
+    is given for smart meter or device data
   source: https://octopus.energy/privacy/
 - data: Unsuccessful switch applications
   period: Up to 2 years
@@ -45,8 +48,71 @@ retention:
 - data: Anonymised data
   period: May be used indefinitely
   source: https://octopus.energy/privacy/
-- data: Smart meter and device data
-  period: Not stated in the policy.
-  source: https://octopus.energy/privacy/
+answers:
+  purposes:
+    statement: Supply and bill energy, run smart tariffs and control devices on them, answer you, run grant schemes, market
+      its products, analyse and predict behaviour, build a profile of you, develop products and meet legal duties.
+    source: https://octopus.energy/privacy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://octopus.energy/privacy/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email, post, phone and adverts, and in hashed form to target adverts on Facebook. Not
+      shared for other companies' direct marketing without your consent. Unsubscribe, or ask it to stop at any time.
+    source: https://octopus.energy/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://octopus.energy/privacy/
+  ai_processing:
+    answer: 'yes'
+    statement: AI may be used to support its operations and improve its services, and that may involve your personal data.
+      It says trained staff supervise it.
+    source: https://octopus.energy/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://octopus.energy/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://octopus.energy/privacy/
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't currently make automated decisions with a legal or similarly significant effect. If that
+      changes, there will be human oversight and you can challenge an AI decision.
+    source: https://octopus.energy/privacy/
+  access:
+    answer: 'yes'
+    statement: Ask to see the personal data it handles. For data used with consent or for a contract, you can also get it
+      in a machine-readable format.
+    source: https://octopus.energy/privacy/
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong data to be corrected and incomplete data to be completed.
+    source: https://octopus.energy/privacy/
+  deletion:
+    answer: 'yes'
+    statement: In certain circumstances, which it doesn't list.
+    source: https://octopus.energy/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object where the reason is a legitimate interest, unless it shows compelling grounds; stop marketing
+      at any time; and restrict use in certain circumstances.'
+    source: https://octopus.energy/privacy/
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://octopus.energy/privacy/
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office. Octopus asks you to speak to it first, and will acknowledge a complaint
+      within 30 days.
+    source: https://octopus.energy/privacy/
+  requests:
+    statement: Email dpo@octoenergy.com, or use the contact options on its website.
+    source: https://octopus.energy/privacy/
 notes:
 - Custom integration (BottlecapDave/HomeAssistant-OctopusEnergy); the data flow is to Octopus's own API.

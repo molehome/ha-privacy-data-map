@@ -3,7 +3,7 @@ domain: ecoflow_cloud
 name: EcoFlow Cloud (custom)
 vendor: EcoFlow
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,28 +12,114 @@ policies:
   version: 16 October 2025
 scope:
 - global
-controllers:
-- name: EcoFlow Inc. and affiliated companies
-  country: Not stated
-  role: controller
-  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 categories:
 - energy
+controllers:
+- name: EcoFlow Inc. and its affiliated companies
+  country: Not stated
+  role: Not stated
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 stated_data:
-  statement: Device operating-environment and usage data from EcoFlow's apps and devices; photos stay on the device
-    unless you separately consent.
+  statement: Account and contact details, birthday, social media account; device serial number, location, logs, usage and
+    status; solar generation and electricity flow between grid, home and battery; phone, Wi-Fi and Bluetooth details, IP
+    address; photos, videos, audio, messages and AI chats.
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 recipients:
-  statement: 'Service providers including Easemob, OpenWeather, Google and AISPEECH for app and device features;
-    advertising partners; authorities where the law requires; and a buyer of the business.'
+  statement: Affiliates; installers; advertisers; authorities; a buyer of the business; and suppliers including Google,
+    Amazon, Shopify, Hotjar, Microsoft, SurveyMonkey, Emarsys, Easemob, OpenWeather and AISPEECH. It says the list isn't
+    complete. Its California table adds social networks.
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 regions:
-  statement: Not stated in the policy.
+  statement: Mainly the United States, the European Union and China, depending on your region. If you live elsewhere, it's
+    kept in whichever of these is closest to you.
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
 transfers:
-  statement: Transfers rely on standard contractual clauses (model clauses).
+  statement: Data from the EU is sent abroad under the European Commission's Standard Contractual Clauses, unless there's
+    another legal basis. For other places it says it protects data as the policy describes and follows the law.
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
-training:
-  statement: 'Information you give its AI assistant may be used to improve the service. Says outside AI services such
-    as OpenAI or Google don''t keep it for other purposes.'
+retention:
+- data: Personal data
+  period: As long as needed for its purposes, or as the law allows or requires. No separate period is given for device or
+    electricity data
   source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+answers:
+  purposes:
+    statement: Run your account and devices, process orders, give support, arrange installation, get local weather, market
+      its products, do research, develop and improve products, keep things secure, prevent fraud and follow the law.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  sold:
+    answer: some
+    statement: It says it doesn't sell California residents' data, or anyone's phone number for others' marketing. Californians
+      can opt out of having data shared with third parties. It doesn't say whether other people's data is sold.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and targeted ads, and shared with advertising companies. Device location is also used
+      to improve marketing. Unsubscribe in emails, change notifications in the app, or email privacy@ecoflow.com to opt
+      out of targeted ads.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  ai_processing:
+    answer: some
+    statement: 'If you use the AI assistant on its website or app: it collects your voice and chat messages to answer you,
+      and may use them to improve the service. AI isn''t mentioned for device or electricity data.'
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  ai_companies:
+    answer: some
+    statement: If you use the AI assistant, outside AI services such as OpenAI or Google may produce the answers. It says
+      they use your information only for the chat and don't keep it for other purposes.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  automated_decisions:
+    answer: some
+    statement: It may make automated decisions and profile you. Decisions made by automation alone that significantly affect
+      you happen only if a contract needs them, you consent or the law allows it.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  access:
+    answer: some
+    statement: In certain states and countries, you may have the right to a copy of your data and to have it moved to another
+      company.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  correction:
+    answer: some
+    statement: You can update your details in your account or by email at any time. A right to have wrong or incomplete
+      data corrected applies in certain states and countries.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  deletion:
+    answer: some
+    statement: In certain states and countries, you can ask for deletion by email. EcoFlow may refuse for legal reasons
+      and will tell you.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  object_or_limit:
+    answer: some
+    statement: 'In certain states and countries: restrict some uses, limit sensitive data, and opt out of targeted advertising
+      and of automated decisions and profiling. No general right to object is given.'
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: By email or with the controls in the app and website. Some features may stop working, and earlier use isn't
+      affected.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  complain:
+    answer: 'yes'
+    statement: To the regulator for your US state, an EU data protection authority or another authority responsible. EcoFlow
+      asks you to contact it first.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+  requests:
+    statement: Email privacy@ecoflow.com or call +1 (800) 368-8604. You may have to confirm your identity. It aims to answer
+      within a month, normally 30 days.
+    source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+user_controls:
+- statement: Turn off the microphone in the device or app settings to stop the voice assistant.
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+- statement: Turn app permissions such as location, camera, microphone and notifications on or off in your phone's settings.
+  source: https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html
+notes:
+- A service with its own EcoFlow privacy policy follows that policy first.
+- The robotic lawn mower takes photos every 2 seconds to avoid obstacles. They stay on the mower unless you separately consent.

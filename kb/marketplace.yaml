@@ -3,7 +3,7 @@ domain: marketplace
 name: Marketplace
 vendor: GitHub / Open Home Foundation
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,17 +12,100 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: GitHub and the Open Home Foundation
+  country: Not stated
+  role: run the default download source
+  source: https://www.home-assistant.io/integrations/marketplace/
 stated_data:
-  statement: 'Sent by the integration: requests for the catalog and downloads, which come from GitHub by default.
-    A connected GitHub account gives Home Assistant a token with read-only access to public information.'
+  statement: 'Sent by the integration: requests for the catalog and downloads, which come from GitHub by default. A connected
+    GitHub account gives Home Assistant a token with read-only access to public information.'
+  source: https://www.home-assistant.io/integrations/marketplace/
+recipients:
+  statement: GitHub by default. If you choose the unofficial China relays, everything downloaded goes through the Home
+    Assistant China community (hasscn.top), or other relays if that fails.
   source: https://www.home-assistant.io/integrations/marketplace/
 regions:
   statement: Not stated.
   source: https://www.home-assistant.io/integrations/marketplace/
-retention: []
+transfers:
+  statement: Not stated.
+  source: https://www.home-assistant.io/integrations/marketplace/
+retention:
+- data: Requests and GitHub connection
+  period: Not stated.
+  source: https://www.home-assistant.io/integrations/marketplace/
+answers:
+  purposes:
+    statement: Get the catalog, downloads and updates. A GitHub connection is used to add and update custom repositories,
+      and for a higher request limit.
+    source: https://www.home-assistant.io/integrations/marketplace/
+  sold:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  advertising:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  ai_training:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  ai_processing:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  ai_companies:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  ai_opt_out:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  automated_decisions:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  access:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  correction:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  deletion:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  object_or_limit:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  withdraw_consent:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  complain:
+    answer: not_checked
+    statement: 'Not checked: GitHub''s privacy statement hasn''t been read.'
+    source: https://www.home-assistant.io/integrations/marketplace/
+  requests:
+    statement: Not stated.
+    source: https://www.home-assistant.io/integrations/marketplace/
+user_controls:
+- statement: Disconnect GitHub at any time in your GitHub account settings, under Applications, Authorized OAuth Apps.
+  source: https://www.home-assistant.io/integrations/marketplace/
+- statement: Choose where downloads come from under Download source in the Marketplace.
+  source: https://www.home-assistant.io/integrations/marketplace/
+- statement: Disable the Marketplace; what you installed keeps working but gets no more updates.
+  source: https://www.home-assistant.io/integrations/marketplace/
 notes:
 - 'Optional China relays (hasscn.top and third-party fallbacks) see everything downloaded when chosen: https://www.home-assistant.io/integrations/marketplace/'
+- Projects you install from the Marketplace come from their own authors and may send data elsewhere.
 gaps:
-- GitHub's own privacy statement is not yet linked.
+- GitHub's own privacy statement is not yet linked or read, so the questions it would answer are marked not checked.
+  This entry uses the Home Assistant documentation only.

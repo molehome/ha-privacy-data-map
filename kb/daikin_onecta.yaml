@@ -3,47 +3,122 @@ domain: daikin_onecta
 name: Daikin Onecta
 vendor: Daikin Europe
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Daikin Europe Data Protection Policy
   url: https://www.daikin.eu/en_us/data-protection-policy.html
-  version: Not dated
+  version: Last modified 9 November 2026
 scope:
 - EU
 - GB
-controllers:
-- name: Daikin Europe N.V. and its European subsidiaries
-  country: BE
-  role: controller
-  source: https://www.daikin.eu/en_us/data-protection-policy.html
 categories:
 - occupancy
 - energy
+controllers:
+- name: Daikin Europe N.V.
+  country: BE
+  role: controller; joint controller with its European subsidiaries for some projects, and sometimes processor for them
+  source: https://www.daikin.eu/en_us/data-protection-policy.html
 stated_data:
-  statement: Personal data collected through Daikin Europe's website, forms, and its applications, software and
-    digital tools.
+  statement: Name, birth date, address, phone, email, ID and passport numbers, job, client number, card details, interests
+    and feedback; from its apps and website, IP address, login data, browser, searches and location; also product, installation
+    and usage data.
   source: https://www.daikin.eu/en_us/data-protection-policy.html
 recipients:
-  statement: Data is shared with Daikin Industries Ltd. (DIL) and other Daikin Group companies and business partners
-    outside the EU; AI providers act as processors and may not use your data to train their own models.
+  statement: Other Daikin Group companies, including Daikin Industries in Japan; IT, cloud hosting and AI suppliers;
+    advisers; delivery, installation and maintenance partners; distributors and other business partners; marketing and
+    event agencies; and authorities where the law requires.
   source: https://www.daikin.eu/en_us/data-protection-policy.html
 regions:
-  statement: Not stated in the policy.
+  statement: The place of storage isn't stated. Data is also sent to Daikin Industries in Japan, and to group companies
+    and partners in other countries outside the EU.
   source: https://www.daikin.eu/en_us/data-protection-policy.html
 transfers:
-  statement: Transfers to DIL in Japan rely on the European Commission's adequacy decision; other transfers outside
-    the EEA use the safeguards in the policy.
-  source: https://www.daikin.eu/en_us/data-protection-policy.html
-training:
-  statement: 'Uses personal data to develop analytical, risk, marketing and other models, including with AI tools,
-    and may use AI to analyse product and usage data and for customer support.'
+  statement: 'Japan: the European Commission''s adequacy decision, with standard contractual clauses where appropriate.
+    Elsewhere: adequacy decisions, the EU-US Data Privacy Framework, standard clauses, binding corporate rules or approved
+    codes; rarely, exceptions such as your consent.'
   source: https://www.daikin.eu/en_us/data-protection-policy.html
 retention:
 - data: Personal data
-  period: Only as long as necessary for its purposes, including legal, tax, reporting and dispute needs
+  period: 'No fixed period: as long as its purposes need, starting from legal retention periods. Longer for legal claims,
+    and for some data used to design marketing and risk models'
   source: https://www.daikin.eu/en_us/data-protection-policy.html
+answers:
+  purposes:
+    statement: Handle orders, contracts, service visits and support; run its website and apps; direct marketing; improve
+      products and build statistical, risk and marketing models; accounts, group reporting, recruitment, legal claims,
+      and preventing fraud and cyber attacks.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  advertising:
+    answer: 'yes'
+    statement: Used for direct marketing by email, text, adverts, post and its apps, including data from business partners
+      and database providers. You can object at any time, free and without a reason, or use the link in each message.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  ai_training:
+    answer: some
+    statement: It may use pseudonymised or combined data to train or fine-tune AI models. It also uses data to develop
+      analytical, risk and marketing models, with AI tools among the means.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  ai_processing:
+    answer: 'yes'
+    statement: AI tools may summarise, translate and sort customer requests, run chatbots, analyse product, installation
+      and usage data, draft messages, support recruitment and detect fraud and cyber risks.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  ai_companies:
+    answer: 'yes'
+    statement: Outside AI suppliers process data on Daikin's behalf and may not use it to train or improve their own
+      models. They aren't named.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  ai_opt_out:
+    answer: some
+    statement: You can object at any time to pseudonymised or combined data being used to train AI models. For other
+      uses of AI it asks for consent only where the law requires.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  automated_decisions:
+    answer: some
+    statement: Not by automated means alone with legal or similarly significant effects, unless GDPR Article 22 allows
+      it; it would then tell you and let you ask for a person. With your consent, it profiles your interests for marketing.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  access:
+    answer: 'yes'
+    statement: Ask for access through a linked form and get a list or copy that is as complete as possible. You can also
+      have data you gave under consent or a contract moved elsewhere.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  correction:
+    answer: 'yes'
+    statement: Ask at any time, through a linked form, to have data corrected or completed.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  deletion:
+    answer: 'yes'
+    statement: Ask through a linked form. It may refuse if the law requires it to keep the data, it needs it for legal
+      claims, or another GDPR exception applies.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object to direct marketing and to AI training, and have use of your data limited, at any
+      time.'
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, through a linked form, and as easily as you gave it.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority of the country where you live.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
+  requests:
+    statement: Use the forms linked from the policy, or contact the data protection officer at dpc@daikineurope.com or
+      by post in Oostende, Belgium. It's free, and it answers within one month, or up to three for complex requests.
+      It may check who you are.
+    source: https://www.daikin.eu/en_us/data-protection-policy.html
 notes:
-- Onecta is Daikin Europe's app; Daikin's North American apps are run by other Daikin companies under their own
-  policies.
+- Onecta is Daikin Europe's app; Daikin's North American apps are run by other Daikin companies under their own policies.
+- The policy covers all of Daikin Europe's business. It doesn't mention the Onecta app by name.
+gaps:
+- The policy is written for people in the EU and doesn't mention the UK.

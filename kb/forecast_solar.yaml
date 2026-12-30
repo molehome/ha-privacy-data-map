@@ -3,52 +3,111 @@ domain: forecast_solar
 name: Forecast.Solar
 vendor: Forecast.Solar (Knut Kohl Consulting)
 status: draft
-last_checked: '2026-12-29'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: "Forecast.Solar privacy policy (on the About page)"
+- title: Forecast.Solar privacy policy (on the About page)
   url: https://forecast.solar/about.html
-  version: "Not dated"
+  version: Not dated
 scope:
 - global
-controllers:
-- name: "Knut Kohl . Consulting, Landsberg"
-  country: DE
-  role: "controller"
-  source: https://forecast.solar/about.html
 categories:
 - location
 - energy
+controllers:
+- name: Knut Kohl . Consulting, Landsberg
+  country: DE
+  role: controller
+  source: https://forecast.solar/about.html
 stated_data:
-  statement: "Server logs: IP address, browser, operating system, referring site, pages visited, date and time. If you open an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages you send."
+  statement: 'Server logs: IP address, browser, operating system, referring site, pages visited, date and time. If you open
+    an account: what you enter, such as name, address and email, plus your IP address and time of registration. Messages
+    you send.'
   source: https://forecast.solar/about.html
 recipients:
-  statement: "Log data may go to its server provider. It says account data is not passed to third parties. It mentions third-party components but names none."
+  statement: Log data may go to its server provider. It says account data isn't passed to third parties. It mentions third-party
+    components that may process data, but names none.
   source: https://forecast.solar/about.html
 regions:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://forecast.solar/about.html
 transfers:
-  statement: "Not stated in the policy."
-  source: https://forecast.solar/about.html
-training:
-  statement: "Not stated in the policy."
+  statement: Not stated in the policy.
   source: https://forecast.solar/about.html
 retention:
-- data: "Server logs"
-  period: "No more than 7 days, unless needed as evidence"
+- data: Server logs
+  period: No more than 7 days, unless needed as evidence
   source: https://forecast.solar/about.html
-- data: "Account data"
-  period: "Until no longer needed, subject to tax and commercial law"
+- data: Account data
+  period: Until no longer needed, subject to tax and commercial law
   source: https://forecast.solar/about.html
-- data: "Messages"
-  period: "Until your question is fully answered, unless the law requires longer"
+- data: Messages
+  period: Until your question is fully answered, unless the law requires longer
   source: https://forecast.solar/about.html
-user_controls:
-- statement: "Ask to see, correct, delete, restrict or receive your data, or object to its use, by emailing mail@forecast.solar."
-  source: https://forecast.solar/about.html
-- statement: "Withdraw consent for your account data at any time by telling them."
-  source: https://forecast.solar/about.html
+answers:
+  purposes:
+    statement: Run a stable and secure website and improve it, provide your account, handle orders and customer care, and
+      answer your messages.
+    source: https://forecast.solar/about.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://forecast.solar/about.html
+  access:
+    answer: 'yes'
+    statement: Ask whether it uses your data, for details, and for copies, including to pass on to another provider.
+    source: https://forecast.solar/about.html
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong or incomplete data to be corrected or completed.
+    source: https://forecast.solar/about.html
+  deletion:
+    answer: 'yes'
+    statement: Ask for your data to be deleted straight away. If it still has to be used, its use can be restricted instead.
+    source: https://forecast.solar/about.html
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to use based on legitimate interests and to direct advertising, and have use restricted where
+      data can''t be deleted yet.'
+    source: https://forecast.solar/about.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: For your account data, at any time, by telling them. It applies from then on.
+    source: https://forecast.solar/about.html
+  complain:
+    answer: 'yes'
+    statement: To the data protection supervisory authority.
+    source: https://forecast.solar/about.html
+  requests:
+    statement: Contact Knut Kohl, who is also the data protection officer, at mail@forecast.solar, by phone on +49 (15 15)
+      56 56 079 or by post in Landsberg. The policy sets out no other steps.
+    source: https://forecast.solar/about.html
 notes:
-- "The integration sends latitude and longitude, panel tilt and direction, and total peak power (https://www.home-assistant.io/integrations/forecast_solar/). The policy is written for the website and the services offered there; it does not mention forecast requests or the locations in them."
+- The integration sends latitude and longitude, panel tilt and direction, and total peak power (https://www.home-assistant.io/integrations/forecast_solar/).
+  The policy is written for the website and the services offered there; it does not mention forecast requests or the locations
+  in them.

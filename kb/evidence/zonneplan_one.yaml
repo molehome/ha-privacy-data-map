@@ -1,0 +1,75 @@
+domain: zonneplan_one
+policies:
+  main:
+    controllers.0:
+      section: Wie is verantwoordelijk voor de verwerking van mijn persoonsgegevens?
+      from: De groepsmaatschappijen van Zonneplan die persoonsgegevens
+      to: Installatieplan B.V.
+    stated_data:
+      section: Informatie die je aan ons verstrekt
+      from: Zonneplan verwerkt met haar Zonneplan ONE omvormer
+      to: van jouw slimme meter
+    recipients:
+      section: Welke persoonsgegevens deelt Zonneplan met derden?
+      from: Zo worden onze systemen gehost op servers
+      to: voor de aanmelding bij
+    regions:
+      section: Welke persoonsgegevens deelt Zonneplan met derden?
+      from: Zo worden onze systemen gehost op servers
+      to: Ierland
+    transfers:
+      section: Welke persoonsgegevens deelt Zonneplan met derden?
+      from: die door de Europese Commissie zijn aangewezen
+      to: EU Model Clauses
+    retention.0:
+      section: Welke bewaartermijnen hanteert Zonneplan?
+      from: Word je wel klant?
+      to: langer te bewaren
+    retention.1:
+      section: Welke bewaartermijnen hanteert Zonneplan?
+      from: Zo moeten we overeenkomsten, facturen
+      to: minimaal zeven jaar bewaren
+    retention.2:
+      section: Welke bewaartermijnen hanteert Zonneplan?
+      from: maar besluit je geen klant te worden
+      to: maximaal één jaar
+    retention.3:
+      section: Welke bewaartermijnen hanteert Zonneplan?
+      from: Jouw surfgedrag, IP-adres, browserinstellingen
+      to: zes maanden bewaard
+    answers.purposes:
+      section: Welke persoonsgegevens verzamelt Zonneplan en hoe worden ze gebruikt?
+      from: het sturen van een offerte
+      to: onze financiële administratie
+    answers.sold:
+      section: Vijf heldere privacygaranties
+      from: Jouw persoonsgegevens en data worden niet verkocht
+      to: aan derde partijen
+    answers.advertising:
+      section: Informatie van externe bronnen
+      from: Wij gebruiken segmentatiegegevens om adressen
+      to: communicatie per post
+    answers.access:
+      section: Wat zijn mijn privacyrechten?
+      from: Je hebt recht op inzage in je persoonsgegevens
+      to: die gegevens worden gebruikt
+    answers.correction:
+      section: Wat zijn mijn privacyrechten?
+      from: Je hebt het recht om je persoonsgegevens
+      to: onjuist of onvolledig zijn
+    answers.deletion:
+      section: Wat zijn mijn privacyrechten?
+      from: Je kunt Zonneplan verzoeken om je gegevens
+      to: aan je te kunnen leveren
+    answers.object_or_limit:
+      section: Wat zijn mijn privacyrechten?
+      from: Je kan bezwaar maken tegen het verwerken
+      to: grondslag gerechtvaardigd belang
+    answers.withdraw_consent:
+      section: Welke bewaartermijnen hanteert Zonneplan?
+      from: wissen we onmiddellijk na intrekking
+      to: eventuele leveringsovereenkomst
+    answers.requests:
+      section: Wat zijn mijn privacyrechten?
+      from: Zonneplan behandelt jouw verzoek binnen 4 weken
+      to: jouw identiteit moeten vaststellen

@@ -1,0 +1,55 @@
+domain: cloud
+policies:
+  main:
+    controllers.0:
+      section: Contact
+      from: Nabu Casa Inc. 1500 Valley House Drive
+      to: Rohnert Park, CA 94928, USA
+    stated_data:
+      section: Gathering of Personally-Identifying Information
+      from: we ask visitors who create a forum
+      to: required to process those transactions
+    recipients:
+      section: Protection of Certain Personally-Identifying Information
+      from: only to those of its employees, contractors
+      to: not to disclose it to others
+    transfers:
+      section: Protection of Certain Personally-Identifying Information
+      from: may be located outside of your home
+      to: transfer of such information to them
+    retention.0:
+      section: Privacy Policy
+      from: We don’t store personal information on our
+      to: one of our services
+    retention.1:
+      section: Voice services
+      from: For real-time speech to text, audio input
+      to: no data is stored at rest
+    answers.purposes:
+      section: Gathering of Personally-Identifying Information
+      from: collects such information only insofar as is
+      to: interaction with Nabu Casa
+    answers.sold:
+      section: Protection of Certain Personally-Identifying Information
+      from: will not rent or sell potentially personally-identifying
+      to: information to anyone
+    answers.advertising:
+      section: Protection of Certain Personally-Identifying Information
+      from: may occasionally send you an email to
+      to: and our products
+    answers.ai_companies:
+      section: Voice services
+      from: rely on Microsoft Azure Cognitive services
+      to: input and output text
+    answers.correction:
+      section: Privacy Policy
+      from: If you have questions about deleting or
+      to: contact our support team
+    answers.deletion:
+      section: Privacy Policy
+      from: If you have questions about deleting or
+      to: contact our support team
+    answers.requests:
+      section: Privacy Policy
+      from: If you have questions about deleting or
+      to: contact our support team

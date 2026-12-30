@@ -3,49 +3,142 @@ domain: vag_connect
 name: VAG Connect
 vendor: Volkswagen Group
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Volkswagen app privacy policy (Volkswagen ID)
   url: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
-  version: Latest version
+  version: Version dated January 2026
 scope:
 - GB
+categories:
+- location
 controllers:
 - name: Volkswagen AG
   country: DE
   role: controller
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- name: Volkswagen Group Charging GmbH
+  country: DE
+  role: controller for technical data from a connected Volkswagen wallbox and for Smart Charging
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 - name: CARIAD SE
   country: DE
   role: processor
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
-categories:
-- location
 stated_data:
-  statement: Your Volkswagen ID account and data for your vehicle's functions; device position is used only for
-    location features such as finding your vehicle, if you allow it.
+  statement: Volkswagen ID account details; vehicle number (VIN); app, device and error logs; charging sessions and wallbox
+    data; battery level, routes and vehicle location for route planning; service bookings, registration and mileage; support
+    requests; your device's location and camera if you allow it.
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 recipients:
-  statement: 'Service providers including CARIAD, Volkswagen Group Charging and Microsoft; and others only where
-    needed to provide the service.'
+  statement: Suppliers including CARIAD, Škoda Auto, Audi, Microsoft, Amazon Web Services, New Relic, Google, Salesforce,
+    WirelessCar and Concentrix; Elli and Volkswagen Group Charging for charging; your chosen workshop and the importer for
+    your country; and insurers or lenders if you apply.
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 regions:
-  statement: Data CARIAD SE processes to provide the app is stored in a cloud run by Microsoft Ireland Operations
-    Limited.
+  statement: App data and logs are on Microsoft and Amazon Web Services servers in the EU, and performance data is in Germany.
+    It can't rule out that the suppliers' US companies could read some of it.
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 transfers:
-  statement: 'Service providers in the United States may be able to read some data; transfers use EU Standard
-    Contractual Clauses.'
-  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
-training:
-  statement: Not stated in the policy.
+  statement: EU Standard Contractual Clauses, with extra steps such as encryption where the law requires. Switzerland has
+    an EU adequacy decision, as do US suppliers certified under the EU-US framework. Salesforce also has Binding Corporate
+    Rules.
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 retention:
 - data: Data stored temporarily in the app
-  period: Deleted on log-out, or after a year without use
+  period: Deleted when you log out, or after a year without use
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- data: Performance and logging data
+  period: 90 days; error-tracing data that includes the VIN, 30 days
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- data: Charging history
+  period: 3 years
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- data: Routes from the route planner
+  period: Deleted once the route has been given; up to 30 days in backups
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- data: Smart Charging consent, VIN and sign-in
+  period: Up to 5 years while the account is in use; deleted with the account
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- data: Service bookings
+  period: 5 years
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+answers:
+  purposes:
+    statement: Provide the app's functions, such as managing vehicles, charging, routes and service bookings; find and fix
+      faults; keep it secure; give support; run surveys; improve products and workshop service; and, if you agree, personalised
+      advertising.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  advertising:
+    answer: some
+    statement: 'Only if you agree: account and app data is then analysed to tailor advertising for its products and services.
+      You can withdraw consent and object to direct marketing.'
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  access:
+    answer: 'yes'
+    statement: Ask for information about how your data is used, and get data you gave by consent or contract in a machine-readable
+      format.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong or incomplete data to be corrected. You can also manage your Volkswagen ID data in your account.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  deletion:
+    answer: 'yes'
+    statement: In set cases, for example when it's no longer needed or you withdraw consent.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object where the reason is a legitimate or public interest, or to direct marketing and related profiling;
+      and ask for use to be restricted, for example while accuracy is checked.'
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time and free of charge, for future use.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  complain:
+    answer: 'yes'
+    statement: To a supervisory authority. It gives the one for Lower Saxony, Germany, as an example.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+  requests:
+    statement: Use the contacts at https://datenschutz.volkswagen.de/?lang=en-gb. The data protection officer is at datenschutz@volkswagen.de
+      and the UK representative at ukrepresentative@vwg.co.uk.
+    source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+user_controls:
+- statement: Turn location, camera and notification access on or off in the app or device settings.
+  source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
+- statement: Turn off Google Maps in the app settings (Android).
   source: https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html
 notes:
-- The integration covers several Volkswagen Group brands; this is Volkswagen's own app policy. Audi, Škoda, SEAT
-  and Cupra publish their own.
+- The integration covers several Volkswagen Group brands; this is Volkswagen's own app policy. Audi, Škoda, SEAT and Cupra
+  publish their own.
+gaps:
+- Mobile online services, the connected functions of the car itself, have their own privacy policies, which have not been
+  read.
+- The Volkswagen ID privacy policy, which covers advertising in detail, has not been read.

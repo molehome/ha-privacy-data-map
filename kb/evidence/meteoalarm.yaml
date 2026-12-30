@@ -1,0 +1,68 @@
+domain: meteoalarm
+policies:
+  main:
+    controllers.0:
+      section: 1. Who we are
+      from: 'Data controller: SNC EUMETNET'
+      to: 1180 Brussels, Belgium
+    stated_data:
+      section: 10. Personal data processed under Part B
+      from: professional email address and other professional
+      to: feedback activities
+    recipients:
+      section: 14. Data sharing
+      from: authorised EUMETNET Secretariat staff
+      to: Committee members
+    regions:
+      section: 8. Website hosting and processors
+      from: The website is hosted by NFRANCE
+      to: located in France
+    transfers:
+      section: 14. Data sharing
+      from: be shared with authorised representatives of those
+      to: or Switzerland
+    retention.0:
+      section: 7. Storage and retention for Part A
+      from: for a maximum of 24 months
+      to: required by law
+    retention.1:
+      section: 13. Retention for Part B
+      from: Personal data is retained only for as
+      to: data retention procedures
+    answers.purposes:
+      section: 11. How EUMETNET uses this personal data
+      from: communicate with current and potential users
+      to: external users and stakeholders
+    answers.sold:
+      section: 14. Data sharing
+      from: Personal data is never sold to third
+      to: marketing purposes
+    answers.advertising:
+      section: 5. Use of contact details for further communication
+      from: We may occasionally use the contact details
+      to: for these purposes
+    answers.access:
+      section: 16. Your rights
+      from: request access to their personal data
+    answers.correction:
+      section: 16. Your rights
+      from: request correction of inaccurate data
+    answers.deletion:
+      section: 16. Your rights
+      from: request deletion of their personal data
+    answers.object_or_limit:
+      section: 16. Your rights
+      from: request restriction of processing
+      to: certain processing activities
+    answers.withdraw_consent:
+      section: 12. Legal basis for Part B processing
+      from: the individual may withdraw consent at any
+      to: before the withdrawal
+    answers.complain:
+      section: 17. Supervisory authority
+      from: you have the right to lodge a
+      to: Belgian supervisory authority
+    answers.requests:
+      section: 16. Your rights
+      from: To exercise these rights, contact EUMETNET at
+      to: 1180 Brussels, Belgium

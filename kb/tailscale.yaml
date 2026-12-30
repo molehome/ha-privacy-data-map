@@ -3,39 +3,111 @@ domain: tailscale
 name: Tailscale
 vendor: Tailscale
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Tailscale Privacy Policy
   url: https://tailscale.com/privacy-policy
-  version: Not dated
+  version: Effective 25 August 2026
 scope:
 - global
-controllers:
-- name: Tailscale
-  country: Not stated
-  role: controller for website and service information
-  source: https://tailscale.com/privacy-policy
 categories: []
+controllers:
+- name: Tailscale Inc.
+  country: Not stated
+  role: controller for website visitors and users; processor for organisations that are customers
+  source: https://tailscale.com/privacy-policy
 stated_data:
-  statement: Information from and about visitors to Tailscale's websites and users of its services, where Tailscale
-    acts as data controller.
+  statement: Name, email, username, address, organisation; your node and tailnet settings; device name, operating system,
+    IP address, public key, access times and logs of connections between devices; website use. It can't read traffic sent
+    through the VPN.
   source: https://tailscale.com/privacy-policy
 recipients:
-  statement: Third-party service providers; aggregate or de-identified information may be used more widely.
+  statement: Suppliers for billing, marketing, analytics, support, storage and hosting; its group companies; your organisation;
+    ad networks such as Google, from website visits; authorities; a buyer of the business; services you connect; and AI
+    providers you choose if you use Aperture.
   source: https://tailscale.com/privacy-policy
 regions:
-  statement: Maintained and processed by Tailscale and its service providers in Canada, Germany, the United States
-    and the United Kingdom, and possibly other jurisdictions.
+  statement: Canada, Germany, the United States and the United Kingdom, and possibly other countries.
   source: https://tailscale.com/privacy-policy
 transfers:
-  statement: 'From the EU, EEA, UK and Switzerland to the United States under standard contractual clauses.'
-  source: https://tailscale.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: Standard contractual clauses, for data going from the EU, EEA, UK and Switzerland to the United States.
   source: https://tailscale.com/privacy-policy
 retention:
 - data: Personal information
-  period: No longer than necessary for the purposes for which it is processed
+  period: 'No fixed period: no longer than its purposes need, or as the law requires'
   source: https://tailscale.com/privacy-policy
+- data: Aperture and PAM logs and recordings
+  period: Varies with the customer's settings, plan and agreement
+  source: https://tailscale.com/privacy-policy
+answers:
+  purposes:
+    statement: Provide and secure the service, give support, send marketing, show online adverts, run its communities, analyse
+      use, improve its products and follow the law.
+    source: https://tailscale.com/privacy-policy
+  sold:
+    answer: some
+    statement: It says disclosing data to some advertising, analytics and data enhancement companies may count as a "sale"
+      under some laws. You can opt out.
+    source: https://tailscale.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email, post or phone, and ad networks such as Google track website visits for tailored
+      adverts. You can unsubscribe from marketing, or email privacy@tailscale.com to opt out of data going to advertisers.
+    source: https://tailscale.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tailscale.com/privacy-policy
+  ai_processing:
+    answer: some
+    statement: 'Only in Aperture, Tailscale''s AI gateway: prompts and answers pass through it to and from AI models. AI
+      isn''t mentioned for the VPN.'
+    source: https://tailscale.com/privacy-policy
+  ai_companies:
+    answer: some
+    statement: 'Only in Aperture, Tailscale''s AI gateway: what you send goes to the AI providers you or your organisation
+      chose, under their own terms. None is named.'
+    source: https://tailscale.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tailscale.com/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://tailscale.com/privacy-policy
+  access:
+    answer: some
+    statement: Where your local law allows it, such as in the EEA and in US states with a privacy law.
+    source: https://tailscale.com/privacy-policy
+  correction:
+    answer: some
+    statement: Where your local law allows it, such as in the EEA and in US states with a privacy law.
+    source: https://tailscale.com/privacy-policy
+  deletion:
+    answer: some
+    statement: Where your local law allows it, such as in the EEA and in US states with a privacy law.
+    source: https://tailscale.com/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Where your local law allows it, you can ask it to restrict how it uses and discloses your data. Anyone can
+      stop marketing messages. No right to object is mentioned.
+    source: https://tailscale.com/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: Where your local law allows it, such as in the EEA and in US states with a privacy law.
+    source: https://tailscale.com/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority in your country, or through the courts. It asks you to contact Tailscale
+      first.
+    source: https://tailscale.com/privacy-policy
+  requests:
+    statement: Email privacy@tailscale.com. It may ask you to confirm who you are. If your account belongs to an organisation,
+      ask that organisation instead. Its representatives are EDPO in the EU and EDPO UK in the UK.
+    source: https://tailscale.com/privacy-policy
+gaps:
+- The Data Processing Addendum, which applies when an organisation is the customer, and the California notice's chart have
+  not been read.

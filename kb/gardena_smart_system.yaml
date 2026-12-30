@@ -3,42 +3,120 @@ domain: gardena_smart_system
 name: Gardena Smart System
 vendor: GARDENA (Husqvarna Group)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: GARDENA smart system Privacy Notice
   url: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
-  version: Not dated
+  version: As at 26 September 2025
 scope:
 - global
+categories:
+- location
 controllers:
 - name: GARDENA GmbH, Ulm
   country: DE
   role: controller
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
-categories:
-- location
 stated_data:
-  statement: Data in connection with the GARDENA smart system; some services need your location, for example to
-    show local weather.
+  statement: Name, email and hardware details with unique IDs; your location if you give it; mower coordinates if LONA
+    Intelligence is on; plant photos you upload; data from linked partner devices; IP address; and phone type, system
+    and country if you send feedback.
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 recipients:
-  statement: Mapbox, Inc. displays map data for LONA Intelligence and stores your IP address for 30 days.
+  statement: Service providers acting on its instructions; Husqvarna Group companies; Mapbox, Inc. (US) for LONA Intelligence
+    maps; smart-home platforms you link; tools such as App Center, Sentry and Datadog; and, under a pseudonym, services
+    such as weather providers.
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 regions:
-  statement: 'Service providers may be in the United States or other countries outside the EU.'
+  statement: Service providers in Germany and Ireland. Some providers' servers may be in the United States or other countries
+    outside the EU. Husqvarna Group companies share data only within the EU/EEA and Switzerland.
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 transfers:
-  statement: Transfers to the USA rely on standard contractual clauses.
-  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
-training:
-  statement: Not stated in the policy.
+  statement: 'Contracts and other recognised instruments where a country protects data less well than the EU. For Mapbox
+    in the United States: standard contractual clauses.'
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 retention:
 - data: Personal data
-  period: As long as GARDENA needs it for the stated purposes, never longer than the law allows
+  period: As long as GARDENA needs it for its purposes, never longer than the law allows. Deleted when you unsubscribe
+    from the smart system, except your Husqvarna Group ID
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+- data: LONA Intelligence data
+  period: 3 months after you turn the feature off
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
 - data: IP address at Mapbox
   period: 30 days
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+answers:
+  purposes:
+    statement: Provide the service for your garden devices, give support, fix problems, research and develop products,
+      make statistics, answer feedback, and advertise if you agree.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  advertising:
+    answer: 'yes'
+    statement: With your consent, it uses your name and email to tell you about watering and garden products. You can
+      withdraw consent in the app under More > Permissions.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  access:
+    answer: 'yes'
+    statement: Ask at any time for information about your data. You can get data used under consent or a contract in
+      a machine-readable format, or have it sent elsewhere.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  correction:
+    answer: 'yes'
+    statement: Ask to have it corrected if it was processed incorrectly.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion, though legal retention periods may limit this. Unsubscribing from the smart system deletes
+      its data; your Husqvarna Group ID is deleted separately.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object where the reason is a legitimate interest, unless it has compelling grounds, and
+      ask for use to be restricted.'
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, with effect for the future. Say which consent you are withdrawing.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  complain:
+    answer: 'yes'
+    statement: To a data protection supervisory authority.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+  requests:
+    statement: Use https://privacyportal.husqvarnagroup.com, write to GARDENA GmbH in Ulm, Germany, or email the data
+      protection officer at privacy@husqvarnagroup.com.
+    source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+user_controls:
+- statement: Turn LONA Intelligence, and so the sending of mower coordinates, on or off at any time.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+- statement: Withdraw consent to advertising in the app under More > Permissions.
+  source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY
+- statement: Allow or refuse the app access to your camera and photos in your phone's settings.
   source: https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY

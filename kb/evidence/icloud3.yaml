@@ -1,0 +1,83 @@
+domain: icloud3
+policies:
+  main:
+    controllers.0:
+      section: Transfer of Personal Data Between Countries
+      from: Personal data relating to individuals in the European
+      to: International Limited in Ireland
+    controllers.1:
+      section: Transfer of Personal Data Between Countries
+      from: The Apple entity that controls your personal
+      to: depending on where you live
+    stated_data:
+      section: Personal Data Apple Collects from You
+      from: Your Apple Account and related account details
+      to: account status, and age
+    recipients:
+      section: Apple’s Sharing of Personal Data
+      from: Apple may share personal data with Apple-affiliated
+      to: or others at your direction
+    regions:
+      section: Transfer of Personal Data Between Countries
+      from: worldwide is generally stored by Apple Inc.
+      to: in the United States
+    transfers:
+      section: Transfer of Personal Data Between Countries
+      from: Apple’s international transfer of personal data collected
+      to: is governed by Standard Contractual Clauses
+    retention.0:
+      section: Apple’s Use of Personal Data
+      from: Apple retains personal data only for so
+      to: as required by law
+    answers.purposes:
+      section: Apple’s Use of Personal Data
+      from: Apple uses personal data to power our services
+      to: to comply with law
+    answers.sold:
+      section: Apple’s Sharing of Personal Data
+      from: Apple does not sell your personal data including
+      to: that term is defined in California
+    answers.advertising:
+      section: Cookies and Other Technologies
+      from: If you do not want to receive ads
+      to: what device you are using
+    answers.ai_training:
+      section: Personal Data Apple Receives from Other Sources
+      from: Your private personal data is not used
+      to: our foundational AI models
+    answers.ai_opt_out:
+      section: Personal Data Apple Receives from Other Sources
+      from: To exercise your right as an individual
+      to: Apple Intelligence Privacy Inquiries form
+    answers.automated_decisions:
+      section: Apple’s Use of Personal Data
+      from: Apple does not use algorithms or profiling
+      to: opportunity for human review
+    answers.access:
+      section: Your Privacy Rights at Apple
+      from: we respect your ability to know, access
+      to: and delete your personal data
+    answers.correction:
+      section: Your Privacy Rights at Apple
+      from: we respect your ability to know, access
+      to: and delete your personal data
+    answers.deletion:
+      section: Your Privacy Rights at Apple
+      from: we respect your ability to know, access
+      to: and delete your personal data
+    answers.object_or_limit:
+      section: Your Privacy Rights at Apple
+      from: we respect your ability to know, access
+      to: and delete your personal data
+    answers.withdraw_consent:
+      section: Your Privacy Rights at Apple
+      from: you have the right to withdraw your consent
+      to: at any time
+    answers.complain:
+      section: Your Privacy Rights at Apple
+      from: You also have the right to lodge
+      to: with the applicable regulator
+    answers.requests:
+      section: Your Privacy Rights at Apple
+      from: To exercise your privacy rights and choices
+      to: privacy.apple.com

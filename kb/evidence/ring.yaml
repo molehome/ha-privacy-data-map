@@ -1,0 +1,181 @@
+domain: ring
+policies:
+  main:
+    controllers.0:
+      section: Privacy Notice
+      from: Ring is the data controller for
+      to: except as described below
+    controllers.1:
+      section: How To Contact Us
+      from: Our representative in Europe is
+      to: The Netherlands
+    stated_data:
+      section: Information We Process On Behalf of Others
+      from: we process and store content (and related
+      to: events, temperature and ambient light
+    recipients:
+      section: Information Sharing
+      from: We may share your personal information with
+      to: merger, acquisition, joint venture
+    transfers:
+      section: Data Transfers
+      from: We rely on European Commission adequacy
+      to: UK laws for such transfers
+    retention.0:
+      section: Retention of Personal Information
+      from: it is needed for the purposes
+      to: purpose for collecting the data
+    retention.1:
+      section: Retention of Personal Information
+      from: we retain the recordings (and any related
+      to: to remove those recordings
+    answers.purposes:
+      section: How We Use The Information We Collect
+      from: Provide our products and services to you
+      to: and our Terms of Service
+    answers.sold:
+      section: Information Sharing
+      from: We do not sell or otherwise share
+      to: described in this Privacy Notice
+    answers.advertising:
+      section: Online Tracking and Interest-Based Advertising
+      from: information about your online activities may
+      to: participate in advertising networks
+    answers.access:
+      section: Your Choices
+      from: have the right to access certain
+      to: information that we maintain
+    answers.correction:
+      section: Your Choices
+      from: request that we update or correct
+      to: your personal information
+    answers.deletion:
+      section: Your Choices
+      from: You may delete your recordings from
+      to: personal information from our database
+    answers.object_or_limit:
+      section: Your Choices
+      from: object to the processing of your
+      to: personal information from our database
+    answers.withdraw_consent:
+      section: EU General Data Protection Regulation – Legal Basis
+      from: When you consent to our processing
+      to: your data for that purpose
+    answers.requests:
+      section: Your Choices
+      from: To exercise these rights, please visit
+      to: access to the information
+  GB:
+    controllers.0:
+      section: Privacy Notice
+      from: Ring is the data controller for
+      to: except as described below
+    controllers.1:
+      section: How To Contact Us
+      from: Our representative in Europe is
+      to: The Netherlands
+    stated_data:
+      section: Information We Process On Behalf of Others
+      from: we process and store content (and related
+      to: events, temperature and ambient light
+    recipients:
+      section: Information Sharing
+      from: We may share your personal information with
+      to: merger, acquisition, joint venture
+    transfers:
+      section: Data Transfers
+      from: We rely on European Commission adequacy
+      to: UK laws for such transfers
+    retention.0:
+      section: Retention of Personal Information
+      from: it is needed for the purposes
+      to: purpose for collecting the data
+    retention.1:
+      section: Retention of Personal Information
+      from: we retain the recordings (and any related
+      to: to remove those recordings
+    answers.purposes:
+      section: How We Use The Information We Collect
+      from: Provide our products and services to you
+      to: and our Terms of Service
+    answers.sold:
+      section: Information Sharing
+      from: We do not sell or otherwise share
+      to: described in this Privacy Notice
+    answers.advertising:
+      section: Online Tracking and Interest-Based Advertising
+      from: information about your online activities may
+      to: participate in advertising networks
+    answers.access:
+      section: Your Choices
+      from: have the right to access certain
+      to: information that we maintain
+    answers.correction:
+      section: Your Choices
+      from: request that we update or correct
+      to: your personal information
+    answers.deletion:
+      section: Your Choices
+      from: You may delete your recordings from
+      to: personal information from our database
+    answers.object_or_limit:
+      section: Your Choices
+      from: object to the processing of your
+      to: personal information from our database
+    answers.withdraw_consent:
+      section: EU General Data Protection Regulation – Legal Basis
+      from: When you consent to our processing
+      to: your data for that purpose
+    answers.requests:
+      section: Your Choices
+      from: To exercise these rights, please visit
+      to: access to the information
+  US:
+    controllers.0:
+      section: Privacy Notice
+      from: Ring LLC and our affiliates
+      to: your concerns about privacy
+    stated_data:
+      section: Information We Obtain About You
+      from: Contact information, such as name, phone number
+      to: temperature and ambient light
+    recipients:
+      section: Information Sharing
+      from: We may share your personal information with
+      to: merger, acquisition, joint venture
+    transfers:
+      section: EU-U.S., UK Extension, and Swiss-U.S. Data Privacy Frameworks
+      from: Ring participates in the EU-U.S
+      to: Swiss-U.S. Data Privacy Framework
+    retention.1:
+      section: Your Choices
+      from: we retain the recordings (and any related
+      to: participate in the Ring Neighbors feature
+    answers.purposes:
+      section: How We Use The Information We Collect
+      from: Provide our products and services to you
+      to: and our Terms of Service
+    answers.sold:
+      section: Information Sharing
+      from: We do not sell or otherwise share
+      to: described in this Privacy Notice
+    answers.advertising:
+      section: Online Tracking and Interest-Based Advertising
+      from: information about your online activities may
+      to: participate in advertising networks
+    answers.access:
+      section: Your Choices
+      from: to the extent required by applicable
+      to: delete your personal data
+    answers.deletion:
+      section: Your Choices
+      from: You may delete your recordings from
+      to: delete your personal data
+    answers.object_or_limit:
+      section: Your Choices
+      from: You may opt out of receiving
+      to: communications you receive
+    answers.requests:
+      section: Your Choices
+      from: If you wish to do any
+      to: contact customer support

@@ -3,7 +3,7 @@ domain: todoist
 name: Todoist
 vendor: Doist
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,26 +12,103 @@ policies:
   version: Effective 27 August 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Todoist Inc. (Delaware)
   country: US
-  role: controller
+  role: controller for personal use; processor when you use an organisation's workspace
   source: https://www.todoist.com/privacy
-categories: []
 stated_data:
-  statement: Your tasks and other information you put into the services; with AI features, the text, voice-to-text
-    and documents you submit.
+  statement: Name, photo, job title, email, payment details; tasks, projects, comments, files and messages; what you give
+    its AI features and their answers; GPS location for location reminders; contacts if you allow it; IP address, device
+    ID, searches and use of the service.
   source: https://www.todoist.com/privacy
 recipients:
-  statement: Service providers including Microsoft Azure, Amazon Web Services and Google Cloud for data storage.
+  statement: People you share with; your organisation; Microsoft Azure, Amazon Web Services, Google Cloud; Zendesk; AI providers;
+    Google for analytics; SendGrid, Mailgun, MailChimp; Stripe; apps you connect; authorities; and a buyer of the business.
   source: https://www.todoist.com/privacy
 regions:
-  statement: Processed by staff and service providers in the US; storage providers are based in the US.
+  statement: Stored and processed in the United States. Data may also go to other countries, which aren't named.
   source: https://www.todoist.com/privacy
 transfers:
-  statement: Information from the EEA and UK is processed in the US.
+  statement: 'For the EEA and UK: Standard Contractual Clauses approved by the European Commission or the UK Government,
+    or other means the law allows.'
   source: https://www.todoist.com/privacy
-training:
-  statement: 'Says information collected from you is not used to develop, improve or train AI or machine learning
-    models.'
+retention:
+- data: Personal information
+  period: 'No fixed period: as long as its purposes need. Some data, such as transaction records, is kept longer'
   source: https://www.todoist.com/privacy
+- data: Backups after you delete your account
+  period: Usually an encrypted copy for 90 days
+  source: https://www.todoist.com/privacy
+answers:
+  purposes:
+    statement: Provide the service, take payments, improve it, give support, analyse use, send reports, product news and
+      tips, run surveys, prevent fraud, defend its legal rights and handle job applications.
+    source: https://www.todoist.com/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.todoist.com/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used to send product news and tips by email, which you can unsubscribe from. Advertising partners may also
+      use tracking technologies in its services to follow your activity over time and across other services.
+    source: https://www.todoist.com/privacy
+  ai_training:
+    answer: 'no'
+    statement: It says information collected from you isn't used to develop, improve or train AI or machine-learning models.
+    source: https://www.todoist.com/privacy
+  ai_processing:
+    answer: 'yes'
+    statement: AI features work on the text, voice and documents you give them. AI tools may also record and translate how
+      people use the service, to help improve it.
+    source: https://www.todoist.com/privacy
+  ai_companies:
+    answer: 'yes'
+    statement: Data may go to outside suppliers of AI services that support its own. It doesn't name them.
+    source: https://www.todoist.com/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.todoist.com/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.todoist.com/privacy
+  access:
+    answer: some
+    statement: People in the EEA and UK have a right to see their data and get a copy. Most of it is available through its
+      API.
+    source: https://www.todoist.com/privacy
+  correction:
+    answer: some
+    statement: People in the EEA and UK have a right to correct data that's wrong.
+    source: https://www.todoist.com/privacy
+  deletion:
+    answer: some
+    statement: People in the EEA and UK have a right to delete their account and data. It says it generally deletes data
+      after a valid request. Content in shared projects passes to the other members.
+    source: https://www.todoist.com/privacy
+  object_or_limit:
+    answer: some
+    statement: 'People in the EEA and UK: both. You can object to direct marketing and to use based on its legitimate interests,
+      and limit use in some cases.'
+    source: https://www.todoist.com/privacy
+  withdraw_consent:
+    answer: some
+    statement: 'For its emails: unsubscribe at any time. Other uses based on consent aren''t mentioned.'
+    source: https://www.todoist.com/privacy
+  complain:
+    answer: some
+    statement: 'People in the EEA and UK: to the authority where you live or work, or where the problem happened.'
+    source: https://www.todoist.com/privacy
+  requests:
+    statement: Use the contact form at todoist.com/contact or email privacy@doist.com. It may check who you are. People
+      in the EEA and UK can also email its representative, DataRep, at doist@datarep.com.
+    source: https://www.todoist.com/privacy
+user_controls:
+- statement: Choose who can see the content you share, in your workspace settings.
+  source: https://www.todoist.com/privacy
+notes:
+- If you use an organisation's workspace, that organisation's privacy policy applies.

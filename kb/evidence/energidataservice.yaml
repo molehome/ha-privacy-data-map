@@ -1,0 +1,79 @@
+domain: energidataservice
+policies:
+  main:
+    controllers.0:
+      section: The company responsible for your data
+      from: The company you work for or with
+      to: personal data we process about you
+    stated_data:
+      section: Energi Data Service / EDS
+      from: Name and email address when subscribing
+      to: only if you use our API solution
+    recipients:
+      section: Energi Data Service / EDS
+      from: We may entrust your information to our suppliers
+      to: accordance with the rules thereon
+    regions:
+      section: Energi Data Service / EDS
+      from: As a general rule, we only process
+      to: partners in third countries
+    transfers:
+      section: Energi Data Service / EDS
+      from: the transfer will always take place
+      to: or standard contractual clauses
+    retention.0:
+      section: Energi Data Service / EDS
+      from: Information related to the use of our API
+      to: deleted after 3 months
+    retention.1:
+      section: Energi Data Service / EDS
+      from: including log data, is stored for 6 months
+      to: after which they are deleted
+    retention.2:
+      section: Energi Data Service / EDS
+      from: The information is deactivated when you unsubscribe
+      to: after max 6 months
+    retention.3:
+      section: Energi Data Service / EDS
+      from: Energinet is subject to an archiving obligation
+      to: for a longer period
+    answers.purposes:
+      section: Energi Data Service / EDS
+      from: performing statistical analyses on the use
+      to: the topics you subscribe to
+    answers.advertising:
+      section: Energi Data Service / EDS
+      from: to send newsletters to you
+      to: the topics you subscribe to
+    answers.automated_decisions:
+      section: Energi Data Service / EDS
+      from: We do not use automated decision-making
+      to: processing of personal data
+    answers.access:
+      section: Right of access
+      from: you have the right to access the personal
+      to: we process about you
+    answers.correction:
+      section: Right to rectification
+      from: you are entitled to have incorrect personal
+      to: about yourself corrected
+    answers.deletion:
+      section: Right to erasure
+      from: you have the right to have personal
+      to: our regular deletion deadline
+    answers.object_or_limit:
+      section: Right to object
+      from: to object to our processing
+      to: your personal data will cease
+    answers.withdraw_consent:
+      section: Right to erasure
+      from: You withdraw your consent for the processing
+      to: grounds for processing your personal data
+    answers.complain:
+      section: Complaint to the Data Protection Agency
+      from: you always have the right to complain
+      to: to the Data Protection Agency
+    answers.requests:
+      section: Data Protection Officer (DPO)
+      from: you are welcome to contact Energinet’s GDPR team
+      to: by email at TIM@hortendahl.dk

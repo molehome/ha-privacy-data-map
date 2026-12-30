@@ -1,0 +1,65 @@
+domain: petkit
+policies:
+  main:
+    controllers.0:
+      section: 22. CONTACT
+      from: 13353 Benson Ave. Chino CA 91710
+    stated_data:
+      section: 2. INFORMATION COLLECTED AND CONSENT
+      from: Intranet and extranet IP, network type
+      to: block such data collection
+    recipients:
+      section: 4. HOW WE USE AND SHARE YOUR PERSONAL DATA
+      from: Your information may be processed by companies
+      to: such as Shopify
+    regions:
+      section: 20. INTERNATIONAL PROCESSING DISCLOSURE
+      from: may be maintained or accessed in servers
+      to: United States of America
+    transfers:
+      section: '14. EU and UK Privacy Rights: Cross-Border Data Transfer'
+      from: which the European Union and UK have
+      to: please do not provide it to us
+    retention.0:
+      section: 5. RETENTION AND STORAGE OF PERSONAL DATA
+      from: We retain your Personal Data for as
+      to: comply with applicable laws
+    answers.purposes:
+      section: 4. HOW WE USE AND SHARE YOUR PERSONAL DATA
+      from: Your information helps us communicate more effectively
+      to: requests and support needs
+    answers.sold:
+      section: 13. PRIVACY RIGHTS
+      from: We do not sell your Personal Information
+    answers.advertising:
+      section: 4. HOW WE USE AND SHARE YOUR PERSONAL DATA
+      from: PETKIT may also use your Personal Information
+      to: may be of interest to you
+    answers.access:
+      section: '14. EU and UK Privacy Rights: Your rights'
+      from: You have the right to request information
+      to: access to your Personal Data
+    answers.correction:
+      section: '14. EU and UK Privacy Rights: Your rights'
+      from: right to update or correct inaccuracies in
+      to: Personal Data
+    answers.deletion:
+      section: '14. EU and UK Privacy Rights: Your rights'
+      from: You have the right to request that
+      to: one of the following grounds applies
+    answers.object_or_limit:
+      section: '14. EU and UK Privacy Rights: Your rights'
+      from: right to object to our reliance on
+      to: impacts your rights
+    answers.withdraw_consent:
+      section: '14. EU and UK Privacy Rights: Your rights'
+      from: right to withdraw your consent to our
+      to: Personal Data at anytime
+    answers.complain:
+      section: 17. HOW TO SUBMIT A REQUEST
+      from: you may make a complaint regarding the
+      to: local data protection regulator
+    answers.requests:
+      section: 17. HOW TO SUBMIT A REQUEST
+      from: Mailing a request to PETKIT at
+      to: service@petkit.com

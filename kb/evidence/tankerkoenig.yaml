@@ -1,0 +1,75 @@
+domain: tankerkoenig
+policies:
+  main:
+    controllers.0:
+      section: Verantwortlicher
+      from: Tankerkönig UG (haftungsbeschränkt)
+      to: 87484 Nesselwang
+    stated_data:
+      section: Aufruf der Website und Server-Logfiles
+      from: Erfasst werden dabei insbesondere die IP-Adresse
+      to: Referrer sowie Browsertyp und Betriebssystem
+    recipients:
+      section: Aufruf der Website und Server-Logfiles
+      from: Das Hosting erfolgt durch einen Dienstleister
+      to: 91710 Gunzenhausen
+    regions:
+      section: Keine Übermittlung in Drittländer
+      from: Die von uns eingesetzten Systeme
+      to: werden in Deutschland betrieben
+    transfers:
+      section: Keine Übermittlung in Drittländer
+      from: Wir übermitteln Ihre Daten nicht in Länder
+      to: des Europäischen Wirtschaftsraums
+    retention.0:
+      section: Aufruf der Website und Server-Logfiles
+      from: Die Logdaten werden nach 14 Tagen gelöscht
+    retention.1:
+      section: Standortermittlung
+      from: Die ermittelten Koordinaten werden nur
+      to: nicht dauerhaft gespeichert
+    retention.2:
+      section: Fehlermeldungen zu Tankstellen
+      from: Ihre IP-Adresse wird dabei nicht gespeichert
+      to: sobald sie bearbeitet ist
+    retention.3:
+      section: Speicherdauer
+      from: Wir speichern personenbezogene Daten nur so
+      to: gesetzliche Aufbewahrungspflichten es verlangen
+    answers.purposes:
+      section: Tankstellensuche und Preisdaten
+      from: Wenn Sie die Tankstellensuche
+      to: aktuellen Preise anzeigen können
+    answers.advertising:
+      section: Reichweitenmessung, Tracking und Werbung
+      from: Werbung schalten wir nicht
+      to: Daten zu Werbezwecken weiter
+    answers.automated_decisions:
+      section: Reichweitenmessung, Tracking und Werbung
+      from: keine Profilbildung und keine automatisierte Entscheidungsfindung
+    answers.access:
+      section: Ihre Rechte
+      from: Auskunft über die zu Ihrer Person
+      to: Datenübertragbarkeit
+    answers.correction:
+      section: Ihre Rechte
+      from: Berichtigung unrichtiger Daten
+    answers.deletion:
+      section: Ihre Rechte
+      from: Löschung (Art. 17 DSGVO)
+    answers.object_or_limit:
+      section: Ihre Rechte
+      from: Einschränkung der Verarbeitung
+      to: Widerspruch gegen die Verarbeitung
+    answers.withdraw_consent:
+      section: Ihre Rechte
+      from: Haben Sie in eine Verarbeitung eingewilligt
+      to: für die Zukunft widerrufen
+    answers.complain:
+      section: Beschwerderecht bei der Aufsichtsbehörde
+      from: steht Ihnen ein Beschwerderecht
+      to: Landesamt für Datenschutzaufsicht (BayLDA)
+    answers.requests:
+      section: Ihre Rechte
+      from: Zur Ausübung Ihrer Rechte genügt eine
+      to: info@tankerkoenig.de

@@ -1,0 +1,71 @@
+domain: schlage
+policies:
+  main:
+    controllers.0:
+      section: Privacy Statement
+      from: The Allegion entity responsible for your Personal
+      to: data controller and/or data processor
+    stated_data:
+      section: Personal Information We Collect
+      from: 'Connected Products Information: usage information'
+      to: use any of our connected products
+    recipients:
+      section: Disclosure/Recipients of Your Personal Information
+      from: such as wholesalers, distributors, promotional partners
+      to: for their own marketing purposes
+    regions:
+      section: Cross-Border Data Transfers
+      from: outside the country in which it was
+      to: United States and other countries
+    transfers:
+      section: Cross-Border Data Transfers
+      from: The recipient country having legislation in place
+      to: contractual clauses for transfers adopted by
+    retention.0:
+      section: Retention
+      from: We will retain your Personal Information for
+      to: accounting or reporting requirements
+    answers.purposes:
+      section: Use of Your Personal Information and Legal Bases of Processing
+      from: Customer Relationship Management including taking
+      to: or other similar purposes
+    answers.sold:
+      section: Cookies and Tracking Mechanisms
+      from: Although we do not sell your Personal
+      to: for these advertising purposes
+    answers.advertising:
+      section: Disclosure/Recipients of Your Personal Information
+      from: those third parties may use your Personal
+      to: would be of interest to you
+    answers.automated_decisions:
+      section: Additional information for consumers in the United States
+      from: At this time, we do not process
+      to: similarly significant effects concerning a consumer
+    answers.access:
+      section: Your Rights and Choices
+      from: depending on the jurisdiction in which you live
+      to: Right to data portability
+    answers.correction:
+      section: Your Rights and Choices
+      from: depending on the jurisdiction in which you live
+      to: Right to rectification
+    answers.deletion:
+      section: Your Rights and Choices
+      from: depending on the jurisdiction in which you live
+      to: Right to erasure
+    answers.object_or_limit:
+      section: Your Rights and Choices
+      from: Right to restriction of processing
+      to: Right to object to processing
+    answers.withdraw_consent:
+      section: Withdrawal of your consent
+      from: You can withdraw the consent at any time
+      to: consent until you withdraw it
+    answers.complain:
+      section: Your Rights and Choices
+      from: you may also have the right to lodge
+      to: depending on applicable laws
+    answers.requests:
+      section: Exercising Your Rights
+      from: by clicking the Submit DSR
+      to: to verify your identity

@@ -1,0 +1,41 @@
+domain: waqi
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: explains how the World Air Quality Index
+      to: processes personal data
+    stated_data:
+      section: 1. What data WAQI processes, why, and on which legal basis
+      from: visit to the Sites and every API request
+      to: cookies sent by your browser
+    recipients:
+      section: 1. What data WAQI processes, why, and on which legal basis
+      from: collected by Google and its advertising partners
+    answers.purposes:
+      section: 1. What data WAQI processes, why, and on which legal basis
+      from: Deliver the pages and data; rate limiting
+      to: aggregated traffic statistics
+    answers.sold:
+      section: In short
+      from: WAQI does not sell your personal data
+      to: sharing of personal information
+    answers.advertising:
+      section: '1. What data WAQI processes: Advertising (Google AdSense)'
+      from: Cookies and similar identifiers, IP address
+      to: Google and its advertising partners
+    answers.automated_decisions:
+      section: 1. What data WAQI processes, why, and on which legal basis
+      from: WAQI does not make decisions about you
+      to: similarly significant effects
+    answers.object_or_limit:
+      section: 1. What data WAQI processes, why, and on which legal basis
+      from: Where WAQI relies on legitimate interests
+      to: object at any time via the contact page
+    answers.withdraw_consent:
+      section: '1. What data WAQI processes: Mailing lists and newsletters'
+      from: withdraw it at any time by unsubscribing
+    answers.requests:
+      section: 3. Advertising and how Google uses your data
+      from: For any question about this policy or
+      to: contact WAQI via the contact page

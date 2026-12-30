@@ -1,0 +1,75 @@
+domain: solis
+policies:
+  main:
+    controllers.0:
+      section: Controller
+      from: Ginlong Technologies Co., Ltd
+      to: P.R.China
+    stated_data:
+      section: 3. How we collect and use your personal data
+      from: the information we may collect includes
+      to: remote control services
+    recipients:
+      section: 5. How we share, transfer and publicly disclose your personal data
+      from: Sharing with express consent
+      to: necessary personal data
+    regions:
+      section: 2. Scope of application of this policy
+      from: Our Soliscloud platform is using the
+      to: AliCloud platform
+    transfers:
+      section: 5.3 Disclosure to Third Parties and Transfer of Data Outside the European Economic Area
+      from: Subject to express consent or contractually or
+      to: data protection regulations
+    retention.0:
+      section: 6. How We Store Your Personal Information
+      from: until you delete your account/account
+      to: laws and regulations
+    retention.1:
+      section: 3. How we collect and use your personal data
+      from: Log file information is stored for a
+      to: respective incident
+    answers.purposes:
+      section: 3. How we collect and use your personal data
+      from: The above information is collected to help
+      to: error analysis
+    answers.advertising:
+      section: 5. How we share, transfer and publicly disclose your personal data
+      from: data with third parties for any
+      to: marketing purposes
+    answers.ai_processing:
+      section: 3.6 Additional Features
+      from: voice input feature to interact with the
+      to: speech-to-text processing
+    answers.ai_opt_out:
+      section: 8.4 Withdraw Consent
+      from: You can turn off some or all
+      to: your corresponding personal data
+    answers.access:
+      section: 9.3 Right to information
+      from: You have the right to request confirmation
+      to: legal requirements
+    answers.correction:
+      section: 9.4 Right to rectification
+      from: to request that data concerning you be
+      to: be rectified
+    answers.deletion:
+      section: 8.3 Delete Personal data
+      from: You have the right to delete your
+      to: anonymize your personal data
+    answers.object_or_limit:
+      section: 9.1 Right of objection
+      from: You have the right to object at
+      to: direct marketing
+    answers.withdraw_consent:
+      section: 9.2 Right to withdraw consent
+      from: You have the right to revoke any
+      to: at any time
+    answers.complain:
+      section: 9.7 Complaint to supervisory authority
+      from: the right to lodge a complaint with
+      to: alleged infringement
+    answers.requests:
+      section: 12. Contact Us
+      from: please contact us by email
+      to: submit a request

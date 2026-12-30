@@ -3,46 +3,128 @@ domain: litterrobot
 name: Whisker (Litter-Robot)
 vendor: Whisker (Automated Pet Care Products, LLC)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Whisker / Litter-Robot legal page (privacy section)
+- title: Whisker Privacy Notice (on the Litter-Robot legal page)
   url: https://www.litter-robot.com/legal.html
-  version: Not dated
+  version: Updates take effect 16 November 2026
 scope:
 - global
+categories:
+- images
+- audio
 controllers:
 - name: Automated Pet Care Products, LLC (Whisker)
   country: US
   role: controller
   source: https://www.litter-robot.com/legal.html
-categories:
-- images
-- audio
 stated_data:
-  statement: Account and device data; with a camera feature enabled, video and audio recordings, and biometric information
-    where features need it.
+  statement: Name, email, addresses, phone, payment and login details; pet profile; device use such as cycles, waste
+    level, feeding times, pet weight and visits; IP address and device IDs; video and audio if you use a camera, which
+    can include people; data from social networks, suppliers and ad partners.
   source: https://www.litter-robot.com/legal.html
 recipients:
-  statement: Vendors and service providers such as operational support, payment, shipping and fraud prevention;
-    recordings may go to trusted AI service providers.
+  statement: Suppliers for payment, cloud hosting, shipping, marketing and developing AI models; advertising and analytics
+    partners, including Meta, TikTok and Google; a company it merges with or that buys part of it; and others where the
+    law requires or to protect rights and safety.
   source: https://www.litter-robot.com/legal.html
 regions:
-  statement: 'The United States and other countries.'
+  statement: The United States and other countries, which aren't named. Camera recordings are kept in Whisker's cloud.
   source: https://www.litter-robot.com/legal.html
 transfers:
-  statement: For the EEA, UK and similar regions, Whisker uses Standard Contractual Clauses or equivalent measures.
-  source: https://www.litter-robot.com/legal.html
-training:
-  statement: By enabling the camera feature you agree that some video and audio recordings may be used and shared
-    to develop and train machine learning and AI models.
+  statement: 'For the EEA, the UK and other places that restrict transfers: Standard Contractual Clauses or equivalent
+    measures.'
   source: https://www.litter-robot.com/legal.html
 retention:
+- data: Camera recordings
+  period: Up to 48 hours on the free tier, or a rolling 30 days with Whisker+. You can delete them sooner in the app
+  source: https://www.litter-robot.com/legal.html
 - data: Biometric information
-  period: Only as long as needed for the features you enable
+  period: Only as long as the features you turn on need it, then deleted or de-identified
   source: https://www.litter-robot.com/legal.html
+- data: Other personal information
+  period: 'No fixed period: as long as reasonably needed for its purposes, legal and contractual duties and business
+    records'
+  source: https://www.litter-robot.com/legal.html
+answers:
+  purposes:
+    statement: Run and improve its products, give insights about your pet, personalise, handle orders and support, market
+      and advertise, analyse use, develop features, train AI, keep things secure and follow the law.
+    source: https://www.litter-robot.com/legal.html
+  sold:
+    answer: some
+    statement: It says it doesn't sell data for money, but some transfers for analytics and advertising may count as
+      a "sale" or "sharing" under US state laws. Biometric and other sensitive data isn't sold.
+    source: https://www.litter-robot.com/legal.html
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and personalised adverts, and shared with ad partners. You can unsubscribe from emails
+      and texts, and opt out of sharing for adverts. Camera recordings and sensitive data aren't used for adverts.
+    source: https://www.litter-robot.com/legal.html
+  ai_training:
+    answer: 'yes'
+    statement: With your consent or where the law allows, selected video, audio and other data may be used to train and
+      improve AI models. The terms say turning on the camera means you agree to this.
+    source: https://www.litter-robot.com/legal.html
+  ai_processing:
+    answer: 'yes'
+    statement: AI models recognise pets, classify waste and spot patterns in pet behaviour, using device, sensor and
+      camera data. Generative AI isn't used on camera recordings.
+    source: https://www.litter-robot.com/legal.html
+  ai_companies:
+    answer: some
+    statement: Some data may go to outside suppliers for developing, testing and training AI models, under confidentiality
+      terms. It doesn't name them or say whether they're AI companies.
+    source: https://www.litter-robot.com/legal.html
+  ai_opt_out:
+    answer: some
+    statement: You can control the use of certain data for AI through device and app settings, or by sending a request
+      form. It doesn't say which data.
+    source: https://www.litter-robot.com/legal.html
+  automated_decisions:
+    answer: some
+    statement: Only where a product feature needs it, with human review as appropriate. Camera recordings are never used
+      for this, and AI profiling with legal or similarly significant effects isn't done.
+    source: https://www.litter-robot.com/legal.html
+  access:
+    answer: some
+    statement: Where local law gives you the right, you can see your data and get a copy in a machine-readable format.
+      It doesn't say which places.
+    source: https://www.litter-robot.com/legal.html
+  correction:
+    answer: some
+    statement: Where local law gives you the right. It doesn't say which places.
+    source: https://www.litter-robot.com/legal.html
+  deletion:
+    answer: some
+    statement: Anyone can delete camera recordings in the app. Other data can be deleted where local law gives you the
+      right, with exceptions. It doesn't say which places.
+    source: https://www.litter-robot.com/legal.html
+  object_or_limit:
+    answer: some
+    statement: Where local law gives you the right, you can limit use of sensitive data, and opt out of sale or sharing
+      for targeted adverts. No general right to object is given.
+    source: https://www.litter-robot.com/legal.html
+  withdraw_consent:
+    answer: some
+    statement: For sensitive data, where it applies, through account settings or the request form. For marketing, unsubscribe
+      or reply STOP.
+    source: https://www.litter-robot.com/legal.html
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.litter-robot.com/legal.html
+  requests:
+    statement: Use the Data Subject Access Request Form linked from the notice. Questions go to support@whisker.com or
+      its Michigan address. If it refuses, its reply explains how to appeal.
+    source: https://www.litter-robot.com/legal.html
 user_controls:
-- statement: Whisker says it does not sell biometric or other sensitive information or use it for advertising or
-    profiling.
+- statement: Turn camera recording on or off, and delete recordings, in the app.
   source: https://www.litter-robot.com/legal.html
+- statement: Turn off the microphone in the camera controls in the app.
+  source: https://www.litter-robot.com/legal.html
+notes:
+- The same page holds Whisker's terms, whose camera section covers recording, storage and AI training, and a separate
+  notice for job applicants.

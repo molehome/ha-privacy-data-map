@@ -3,7 +3,7 @@ domain: open_meteo_solar_forecast
 name: Open-Meteo Solar Forecast (custom)
 vendor: Open-Meteo
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,19 +12,20 @@ policies:
   version: Not dated
 scope:
 - global
-controllers:
-- name: OpenMeteo GmbH
-  country: Not stated
-  role: independent controller
-  source: https://open-meteo.com/en/terms
 categories:
 - location
+controllers:
+- name: OpenMeteo GmbH
+  country: CH
+  role: independent controller
+  source: https://open-meteo.com/en/terms
 stated_data:
-  statement: Web server logs kept for troubleshooting may contain sensitive information such as geographical coordinates;
-    rate limits are applied by IP address.
+  statement: 'Free API: IP addresses, and server logs that may hold coordinates. Paid API: name, email, phone, billing and
+    card details, payment history, and IP addresses and URLs of requests, tied to your subscription. Newsletter: email and
+    IP address.'
   source: https://open-meteo.com/en/terms
 recipients:
-  statement: Open-Meteo says it does not share log data with any third party.
+  statement: Free API logs aren't shared with anyone. Stripe handles payments for the paid API, and Substack runs the newsletter.
   source: https://open-meteo.com/en/terms
 regions:
   statement: Not stated in the policy.
@@ -32,13 +33,78 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://open-meteo.com/en/terms
-training:
-  statement: Not stated in the policy.
-  source: https://open-meteo.com/en/terms
 retention:
-- data: Web server log files
+- data: Server logs of the free API
   period: Deleted after 90 days
   source: https://open-meteo.com/en/terms
+- data: Request logs of the paid API
+  period: Deleted after 90 days; only totals, such as calls per day, are kept
+  source: https://open-meteo.com/en/terms
+- data: Other personal information
+  period: As long as its purposes need, or longer if the law requires or permits
+  source: https://open-meteo.com/en/terms
+answers:
+  purposes:
+    statement: 'Free API: maintain servers, prevent misuse and fix problems. Paid API: take payment, provide and support
+      the service, and monitor use. Newsletter: send it to you.'
+    source: https://open-meteo.com/en/terms
+  sold:
+    answer: 'no'
+    statement: It says newsletter details aren't sold or shared. For the free API it says only that logs aren't shared with
+      any third party. It says nothing about selling paid account data.
+    source: https://open-meteo.com/en/terms
+  advertising:
+    answer: 'no'
+    statement: It says it does no advertising or marketing that would need personal information. Your email address is used
+      for its newsletter only if you sign up.
+    source: https://open-meteo.com/en/terms
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  access:
+    answer: 'yes'
+    statement: Contact Open-Meteo to see your personal information.
+    source: https://open-meteo.com/en/terms
+  correction:
+    answer: 'yes'
+    statement: Contact Open-Meteo to update your personal information.
+    source: https://open-meteo.com/en/terms
+  deletion:
+    answer: 'yes'
+    statement: Contact Open-Meteo to delete your personal information.
+    source: https://open-meteo.com/en/terms
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://open-meteo.com/en/terms
+  requests:
+    statement: Email info@open-meteo.com.
+    source: https://open-meteo.com/en/terms
 notes:
 - This custom integration sends your solar array's coordinates, tilt and direction to Open-Meteo.
 - The terms are governed by Swiss law; where data is hosted is not stated.

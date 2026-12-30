@@ -1,0 +1,79 @@
+domain: ge_home
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Haier U.S. Appliance Solutions, Inc., d/b/a
+      to: Louisville, Kentucky, U.S.A. 40225
+    controllers.1:
+      section: Introduction
+      from: Fisher & Paykel Appliances Limited
+      to: Auckland 2013, New Zealand
+    controllers.2:
+      section: Introduction
+      from: Mabe, S.A. de C.V.
+      to: protection of your personal information
+    stated_data:
+      section: What Connected Data are we collecting?
+      from: Appliance information, such as model number
+      to: gas consumption data for your Appliances
+    recipients:
+      section: Connected Data we share
+      from: With third party service providers who assist
+      to: parent company of GE Appliances and FPA
+    regions:
+      section: Connected Data we transfer
+      from: Connected Data is collected from your connected
+      to: transferred to Mabe in Mexico
+    transfers:
+      section: Information we transfer
+      from: we have put in place adequate measures
+      to: defined by the U.S. Department of Justice
+    retention.0:
+      section: How long we retain personal information
+      from: We keep your personal information for as
+      to: limitations, litigation, or regulatory investigations
+    answers.purposes:
+      section: How we use personal information
+      from: To provide, administer and communicate with you
+      to: ensure the security of our network services
+    answers.sold:
+      section: Business or commercial purposes for use of personal information
+      from: We may sell to providers of extended
+      to: when you register your product
+    answers.advertising:
+      section: Choices and access
+      from: We give you choices regarding our use
+      to: information for marketing purposes
+    answers.automated_decisions:
+      section: How we use personal information
+      from: We do not use your personal information
+      to: which you may be interested
+    answers.access:
+      section: How you can access, correct, erase, restrict, or oppose the use of your personal information
+      from: If you would like to request to
+      to: you have previously provided to us
+    answers.correction:
+      section: How you can access, correct, erase, restrict, or oppose the use of your personal information
+      from: make clear what personal information you would
+      to: it is inexact or incomplete
+    answers.deletion:
+      section: How you can access, correct, erase, restrict, or oppose the use of your personal information
+      from: request that we erase, oppose or transfer
+      to: provided to you by applicable law
+    answers.object_or_limit:
+      section: How you can access, correct, erase, restrict, or oppose the use of your personal information
+      from: suppress/restrict the use of personal information
+      to: provided to you by applicable law
+    answers.withdraw_consent:
+      section: SmartHQ services
+      from: You may at any time withdraw your
+      to: or deleting the account itself
+    answers.complain:
+      section: Complaints
+      from: You have the right at all times
+      to: competent for your country or region
+    answers.requests:
+      section: How to contact us
+      from: Please contact GE Appliances by completing
+      to: For Mabe customers please contact

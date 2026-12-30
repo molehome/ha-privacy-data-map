@@ -1,0 +1,59 @@
+domain: met
+policies:
+  main:
+    controllers.0:
+      section: Data Controller
+      from: The CEO of the Norwegian Meteorological Institute
+      to: MET's processing of personal data
+    stated_data:
+      section: Personal data
+      from: IP address will be stored in our
+      to: geocoordinates used in requests
+    recipients:
+      section: Traffic Logs
+      from: MET shares such information with certain Norwegian
+      to: or other undesirable behavior
+    regions:
+      section: Personal data
+      from: All api.met.no access logs are stored in
+      to: Oslo, Norway
+    transfers:
+      section: Inquiries to MET
+      from: Transfer to third countries is managed through
+      to: with Google
+    retention.0:
+      section: Processing of Personal Data on Our Websites
+      from: For such websites, IP addresses are stored
+      to: up to 90 days
+    answers.purposes:
+      section: Processing of Personal Data on Our Websites
+      from: The purpose of logging usage is to
+      to: further develop the services
+    answers.advertising:
+      section: Email Lists
+      from: Email lists are used for information about
+      to: not for advertising
+    answers.access:
+      section: Your Rights
+      from: If you are registered as a user
+      to: access your own information
+    answers.correction:
+      section: Your Rights
+      from: You have the right to correct and
+      to: delete personal data
+    answers.deletion:
+      section: Your Rights
+      from: You have the right to correct and
+      to: delete personal data
+    answers.withdraw_consent:
+      section: Your Rights
+      from: Even if you have previously consented to
+      to: right to change your mind
+    answers.complain:
+      section: Your Rights
+      from: You have the right to complain to
+      to: the Data Protection Authority
+    answers.requests:
+      section: Contact Information
+      from: Privacy Officer at the Norwegian Meteorological Institute
+      to: PO Box 43 Blindern, 0313 Oslo

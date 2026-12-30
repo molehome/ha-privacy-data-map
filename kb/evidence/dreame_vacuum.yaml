@@ -1,0 +1,61 @@
+domain: dreame_vacuum
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: DREAME INTERNATIONAL (HONGKONG) LIMITED and its affiliates
+    stated_data:
+      section: I How We Collect and Use Your Personal Data
+      from: we may collect certain personal information, such
+      to: email address, and password
+    recipients:
+      section: 'III How We Conduct the Entrusted Processing: 2. Sharing'
+      from: with whom we need to provide some
+      to: payment, manufacturers' push, statistics
+    regions:
+      section: IV How We Store and Protect Your Personal Data
+      from: Dreame runs data centers in the United
+      to: on the German server
+    transfers:
+      section: VII Transfer of Personal Data Between Countries
+      from: Your personal information will only be transferred
+      to: putting in place appropriate safeguards
+    retention.0:
+      section: IV How We Store and Protect Your Personal Data
+      from: After fulfilling the purpose of personal data
+      to: delete or anonymize it
+    answers.purposes:
+      section: I How We Collect and Use Your Personal Data
+      from: so that we can provide customer support
+      to: solve your problem
+    answers.advertising:
+      section: I How We Collect and Use Your Personal Data
+      from: We may provide or promote marketing information
+      to: marketing messages at any time
+    answers.access:
+      section: V Your Rights
+      from: we can provide a record of the
+      to: processed for free
+    answers.correction:
+      section: V Your Rights
+      from: you may request correction or add personal data
+    answers.deletion:
+      section: V Your Rights
+      from: According to your locally applicable laws and
+      to: delete your personal data
+    answers.object_or_limit:
+      section: 'V Your Rights: 6. Rights under GDPR'
+      from: the restriction of processing your personal information
+      to: your restriction request
+    answers.withdraw_consent:
+      section: V Your Rights
+      from: You may withdraw your consent by submitting
+      to: possession or control
+    answers.complain:
+      section: VIII Contact Us
+      from: you can refer the complaint to the
+      to: authority of the jurisdiction
+    answers.requests:
+      section: V Your Rights
+      from: your request should be in writing
+      to: authorized person of the requested information

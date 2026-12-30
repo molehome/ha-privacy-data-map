@@ -3,7 +3,7 @@ domain: aladdin_connect
 name: Aladdin Connect
 vendor: Genie (Overhead Door Corporation)
 status: draft
-last_checked: '2026-12-25'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,47 +12,105 @@ policies:
   version: Effective 5 December 2024
 scope:
 - US
+categories:
+- location
+- security
 controllers:
 - name: GMI Holdings, Inc., trading as The Genie Company
   country: US
   role: controller
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
-categories:
-- location
-- security
 stated_data:
-  statement: Information from Genie's US websites, mobile apps and digital-assistant services, including your door's
-    operation history, the commands you send and your connection quality, and specific location if you enable location
-    services.
+  statement: Name, email, phone and account details; your door's operation history, the commands you send and your connection
+    quality; voice service logs; location if you turn it on; IP address, device and browsing; orders; and credit data from
+    credit agencies when you buy or apply for service.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 recipients:
-  statement: Hosting, payment, delivery, email and customer service providers; advertising services, through cookies;
-    Genie affiliates; third-party services you connect, such as Alexa or Google Assistant; and others where needed
-    to comply with the law or protect Genie or third parties. Says it doesn't sell personal information.
+  statement: Hosting, payment, delivery, email and customer service providers; advertising services, through cookies; Genie
+    affiliates; third-party services you connect, such as Alexa or Google Assistant; and others where needed to comply with
+    the law or protect Genie or third parties.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 regions:
   statement: May be hosted in countries other than yours, including the United States. No definite location is given.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 transfers:
-  statement: Information may be transferred outside your home country; for European residents this includes Canada
-    and the United States. No safeguards are named.
-  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
-training:
-  statement: Not stated in the policy.
+  statement: Information may be transferred outside your home country; for European residents this includes Canada and the
+    United States. No safeguards are named.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 retention:
 - data: Your information
-  period: While your account is active, and as needed to provide products or services, for the purposes in the policy,
-    or to meet legal obligations, resolve disputes and enforce agreements
+  period: While your account is active, and as needed to provide products or services, for the purposes in the policy, or
+    to meet legal obligations, resolve disputes and enforce agreements, or as the law allows
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+answers:
+  purposes:
+    statement: Fulfil requests, run programmes and services, support its apps and devices, train staff, send marketing,
+      develop its site, make credit-related decisions, and for other business purposes.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell personal information. The general section adds "except as described in this Policy",
+      and advertising services can use cookies on its website to show you adverts elsewhere.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing messages and social media promotions, and advertising services receive data. You can opt
+      out of marketing emails and other marketing messages at any time, by the link in an email or by contacting Genie.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  access:
+    answer: some
+    statement: California residents can ask what was collected about them in the last 12 months and get a portable copy.
+      Nevada residents have "many of the same rights". It isn't offered to others.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  correction:
+    answer: 'yes'
+    statement: At any time, by logging in to your account or contacting Genie.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  deletion:
+    answer: 'yes'
+    statement: Ask at any time, in your account or by contacting Genie. You can also deactivate your account. For California
+      requests it lists reasons to keep some data.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  object_or_limit:
+    answer: some
+    statement: You can opt out of marketing messages, and Nevada residents can opt out of the sale of some data. No general
+      right to object or limit use is given.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  withdraw_consent:
+    answer: 'yes'
+    statement: For being contacted and for the continued collection, use or disclosure of your information, by emailing
+      Genie with "Privacy Compliance" as the subject.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
+  requests:
+    statement: Log in to your account, email GenieMarketing@GenieCompany.com, call (800) 654-3643 or write to its Ohio address.
+      California residents email privacy@GenieCompany.com or call 833-314-0167; it replies within 45 days once it has verified
+      you.
+    source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
 user_controls:
-- statement: Genie says it does not sell or rent personal information to unaffiliated parties except as the policy
-    describes.
-  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
-- statement: You can turn off location services on your device to stop the app accessing your location.
-  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
-- statement: You can ask Genie to correct or delete your personal information. California residents can also ask
-    what it has collected about them.
-  source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions
-- statement: You can opt out of marketing emails at any time.
+- statement: You can turn off location services on your device to stop the app accessing your location. Camera, calling
+    and notification access can be refused too.
   source: https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions

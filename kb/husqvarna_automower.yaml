@@ -3,40 +3,121 @@ domain: husqvarna_automower
 name: Husqvarna Automower
 vendor: Husqvarna
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Husqvarna Group Privacy Notice
   url: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
-  version: Not dated
+  version: 10 December 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Husqvarna AB (publ.)
   country: SE
   role: controller
   source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
-categories:
-- location
 stated_data:
-  statement: Personal data from using Husqvarna's apps, including with an Automower robotic mower, and device information
-    such as model, operating system and app version.
+  statement: Name, nationality, language, email, account number and password; the mower's GPS position; mower, zone and garden
+    names; actions through partner integrations; phone model, system and app version; app use. Purchases and payments if you
+    buy from it.
   source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
 recipients:
-  statement: Google Maps displays map data in Automower Connect; Google Firebase (Google Ireland Limited) analyses
-    app usage.
+  statement: Husqvarna group companies; suppliers, payment and shipping firms; Google (Firebase, and Maps in Automower Connect);
+    smart-home platforms you link; advertising partners if you accepted marketing cookies; advisers; authorities; a buyer
+    of the business.
   source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
 regions:
-  statement: Not stated in the policy.
+  statement: App usage data in Google Firebase may be stored in Google Cloud regions, including outside the EU/EEA. It doesn't
+    say where other data is stored.
   source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
 transfers:
-  statement: Transfers outside the EEA to countries without an adequacy decision use standard contractual clauses.
-  source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
-training:
-  statement: Not stated in the policy.
+  statement: Standard Contractual Clauses for transfers from the EEA, UK or Switzerland to countries without an adequacy decision,
+    or a supplier's Binding Corporate Rules. For Firebase, also the EU-US Data Privacy Framework.
   source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
 retention:
 - data: Personal data
-  period: Only as long as needed for a lawful purpose
+  period: While you have a relationship with Husqvarna or a lawful purpose needs it, plus the legal period for claims and
+    two more months; longer if there is a claim
   source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+- data: Automower app data
+  period: As long as needed for the app's stated purposes, and never longer than the law allows
+  source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+- data: Images from the vision accessory
+  period: Deleted instantly in the mower
+  source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+answers:
+  purposes:
+    statement: Provide the apps, connect the mower to other devices and services, give support, send information about your
+      mower, improve and develop products, run surveys, market its products, prevent fraud and follow the law.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  advertising:
+    answer: 'yes'
+    statement: Customised adverts and newsletters if you consent. If you accepted marketing cookies, your name, email and
+      country may go to advertising partners in pseudonymised form. Unsubscribe by email link, or object to direct marketing.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  automated_decisions:
+    answer: 'no'
+    statement: It says data isn't used for automated decisions or profiling with legal or similarly significant effects. The
+      vision accessory decides automatically whether an object is a person, only to steer the mower.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  access:
+    answer: some
+    statement: Where the law that applies to you gives this right. You can ask for access or copies, and for some data in
+      a machine-readable format.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  correction:
+    answer: some
+    statement: Where the law that applies to you gives this right. You can ask for mistakes to be put right.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  deletion:
+    answer: some
+    statement: Where the law that applies to you gives this right. You can also ask to have your data for one service deleted,
+      and delete your Husqvarna Group-ID yourself on its account page.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  object_or_limit:
+    answer: some
+    statement: 'Where the law that applies to you gives this right. Both: object because of your own situation or to direct
+      marketing, and ask for use to be restricted.'
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  withdraw_consent:
+    answer: some
+    statement: Where the law that applies to you gives this right. It applies where your data is used with your consent. Earlier
+      use stays lawful.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  complain:
+    answer: some
+    statement: Where the law that applies to you gives this right. To a data protection authority, such as the one where you
+      live or work in the EU, or the UK or Swiss one.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+  requests:
+    statement: Use privacyportal.husqvarnagroup.com, or the contact details listed for the Husqvarna company in your country.
+      There is a group data protection officer. You may have to prove your identity.
+    source: https://privacyportal.husqvarnagroup.com/en/privacy-notice/
+notes:
+- The notice also lists Husqvarna companies in individual countries as controllers.
+gaps:
+- Husqvarna has a separate US Privacy Notice for people in the United States, which has not been read.
+- The Cookie Policy has not been read.

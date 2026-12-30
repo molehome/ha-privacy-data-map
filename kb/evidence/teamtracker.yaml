@@ -1,0 +1,66 @@
+domain: teamtracker
+policies:
+  main:
+    controllers.0:
+      section: Use of Your Information by The Walt Disney Family of Companies
+      from: 'US, Canada and Remaining Regions: Disney DTC'
+      to: United States of America
+    controllers.1:
+      section: Use of Your Information by The Walt Disney Family of Companies
+      from: If you live in the UK, Europe
+      to: London W6 9PE
+    controllers.2:
+      section: Use of Your Information by The Walt Disney Family of Companies
+      from: If you live in Latin America
+      to: Argentina latam.privacidad@disney.com
+    stated_data:
+      section: Types of Information We Collect
+      from: Registration information you provide when you create
+      to: guest services phone numbers
+    recipients:
+      section: Sharing Your Information with Other Entities
+      from: When you allow us to share your
+      to: our sites and applications
+    regions:
+      section: Data Transfers, Storage, and Processing Globally
+      from: or third parties in locations around the
+      to: privacy policy
+    transfers:
+      section: Data Transfers, Storage, and Processing Globally
+      from: These steps may include implementing standard contractual
+      to: transferring personal information
+    retention.0:
+      section: Data Security, Integrity, and Retention
+      from: for the length of time needed to
+      to: permitted by law
+    answers.purposes:
+      section: Use of Your Information by The Walt Disney Family of Companies
+      from: Provide you with the experiences, products
+      to: recalls or safety issues
+    answers.sold:
+      section: Your Controls and Choices
+      from: Controlling Targeted Advertising, Sale or Sharing
+      to: make or update your election
+    answers.advertising:
+      section: Use of Your Information by The Walt Disney Family of Companies
+      from: Provide you with targeted advertising based on
+      to: third-party sites and applications
+    answers.access:
+      section: Your Controls and Choices
+      from: as well as access to, correction of
+      to: Data Subject Rights Portal
+    answers.correction:
+      section: Your Controls and Choices
+      from: as well as access to, correction of
+      to: Data Subject Rights Portal
+    answers.deletion:
+      section: Your Controls and Choices
+      from: as well as access to, correction of
+      to: Data Subject Rights Portal
+    answers.object_or_limit:
+      section: US Residents’ Rights
+      from: request that we restrict our use of
+    answers.requests:
+      section: Your Controls and Choices
+      from: as well as access to, correction of
+      to: Data Subject Rights Portal

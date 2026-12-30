@@ -1,0 +1,86 @@
+domain: google_cloud
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Service Data is the personal information Google
+      to: and Partner Data
+    controllers.1:
+      section: European Privacy Standards and GDPR
+      from: Google Cloud EMEA Ltd will be the
+      to: Services only
+    controllers.2:
+      section: Brazil
+      from: responsible for Service Data we collect for
+      to: Serviços de Dados Ltda
+    controllers.3:
+      section: Japan
+      from: provided to or gathered by Google is
+      to: United States
+    stated_data:
+      section: Service Data We Collect
+      from: We collect the data you or
+      to: technical support
+    recipients:
+      section: How We Share Service Data
+      from: We share Service Data outside
+      to: support services
+    regions:
+      section: Where Service Data Is Stored
+      from: We maintain data centers around the world
+      to: security
+    transfers:
+      section: Where Service Data Is Stored
+      from: Regardless of where Service Data is processed
+      to: legal frameworks
+    retention.0:
+      section: Retention and Deletion of Service Data
+      from: We retain most types of
+      to: type of data
+    retention.1:
+      section: Retention and Deletion of Service Data
+      from: retention periods (which can be over a
+      to: Security, fraud and abuse prevention
+    retention.2:
+      section: Retention and Deletion of Service Data
+      from: typically for a minimum of five years
+    answers.purposes:
+      section: Why We Process Service Data
+      from: Provide Cloud Services you request
+      to: financial record-keeping obligations
+    answers.sold:
+      section: How We Share Service Data
+      from: We do not sell your Service
+      to: third parties
+    answers.advertising:
+      section: Why We Process Service Data
+      from: We use Service Data to provide you
+      to: products and features
+    answers.access:
+      section: Access to Service Data
+      from: several types of Service Data directly from
+      to: you can always request it
+    answers.correction:
+      section: European Privacy Standards and GDPR
+      from: you have certain rights, including the rights
+      to: Service Data
+    answers.deletion:
+      section: European Privacy Standards and GDPR
+      from: you have certain rights, including the rights
+      to: Service Data
+    answers.object_or_limit:
+      section: European Privacy Standards and GDPR
+      from: you have certain rights, including the rights
+      to: Service Data
+    answers.withdraw_consent:
+      section: Korea
+      from: information, correction/deletion, processing suspension, and withdrawal
+      to: consent
+    answers.complain:
+      section: European Privacy Standards and GDPR
+      from: You can always contact your local data
+      to: local law
+    answers.requests:
+      section: European Privacy Standards and GDPR
+      from: If you want to exercise your data
+      to: Privacy Help Center

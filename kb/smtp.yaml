@@ -3,7 +3,7 @@ domain: smtp
 name: SMTP
 vendor: Your email provider (configured by you)
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,17 +12,91 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: Your email provider
+  country: Not stated
+  role: runs the mail server you choose
+  source: https://www.home-assistant.io/integrations/smtp/
 stated_data:
-  statement: 'Sent by the integration: the notifications you send, including any HTML, images or attachments, to
-    the SMTP server you configure.'
+  statement: 'Sent by the integration: the notifications you send, including any HTML, images or attachments, to the SMTP
+    server you configure, with the sender''s and recipients'' email addresses and your sign-in details.'
+  source: https://www.home-assistant.io/integrations/smtp/
+recipients:
+  statement: Your email provider, and the people whose addresses you add as recipients.
   source: https://www.home-assistant.io/integrations/smtp/
 regions:
   statement: Depends on your email provider.
   source: https://www.home-assistant.io/integrations/smtp/
-retention: []
+transfers:
+  statement: Depends on your email provider.
+  source: https://www.home-assistant.io/integrations/smtp/
+retention:
+- data: Emails you send
+  period: Depends on your email provider
+  source: https://www.home-assistant.io/integrations/smtp/
+answers:
+  purposes:
+    statement: Deliver the email notifications you send from Home Assistant. Anything else depends on your email provider.
+    source: https://www.home-assistant.io/integrations/smtp/
+  sold:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  advertising:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  ai_training:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  ai_processing:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  ai_companies:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  ai_opt_out:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  automated_decisions:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  access:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  correction:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  deletion:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  object_or_limit:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  withdraw_consent:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  complain:
+    answer: not_checked
+    statement: 'No single privacy policy to read: it depends on your email provider.'
+    source: https://www.home-assistant.io/integrations/smtp/
+  requests:
+    statement: Ask your email provider.
+    source: https://www.home-assistant.io/integrations/smtp/
 notes:
-- 'The recipient is whatever host you set; check that provider''s own policy. Connection security can be STARTTLS,
-  TLS or none: https://www.home-assistant.io/integrations/smtp/'
+- 'The recipient is whatever host you set; check that provider''s own policy. Connection security can be STARTTLS, TLS or
+  none: https://www.home-assistant.io/integrations/smtp/'
 - 'Email bodies often contain personal content: camera snapshots, alarm states, presence.'
+gaps:
+- The integration works with any email provider, so there is no one privacy policy to read. Check your provider's.

@@ -1,0 +1,75 @@
+domain: playstation_network
+policies:
+  main:
+    controllers.0:
+      section: Who we are
+      from: For Europe, Africa, the Middle East
+      to: Sony Interactive Entertainment Europe Limited
+    controllers.1:
+      section: Who we are
+      from: wholly owned subsidiary Sony Interactive Entertainment
+      to: Network Europe Limited
+    stated_data:
+      section: Consoles and other devices
+      from: Device identifiers such as your PlayStation console
+      to: chat and other communication applications
+    recipients:
+      section: Service Providers & Partners
+      from: Financial organisations and payment processors
+      to: Business transfer partners
+    regions:
+      section: International Transfers
+      from: Our Services operate in many countries
+      to: store your PI globally
+    transfers:
+      section: International Transfers
+      from: We ensure there are adequate safeguards
+      to: other relevant transfer mechanism
+    retention.0:
+      section: Retention
+      from: as long as it is necessary for
+      to: resolve disputes, and enforce agreements
+    answers.purposes:
+      section: 'Personal Information Use: Services'
+      from: We use your PI to operate our
+      to: interact with your friends online
+    answers.sold:
+      section: Who we share Personal Information with
+      from: We do not and will not accept
+      to: in exchange for sharing PI
+    answers.advertising:
+      section: Advertising and Analytics
+      from: Subject to your Account settings, we may
+      to: PI we have collected about you
+    answers.ai_training:
+      section: 'Personal Information Use: Services'
+      from: we may use PI to develop and
+      to: artificial intelligence and machine learning models
+    answers.access:
+      section: 'Addendum for the EEA, the UK and Switzerland: Your Rights'
+      from: You have the right to request certain
+      to: Data Access Requests
+    answers.correction:
+      section: 'Addendum for the EEA, the UK and Switzerland: Your Rights'
+      from: You have the right to rectify your
+      to: required by law
+    answers.deletion:
+      section: 'Addendum for the EEA, the UK and Switzerland: Your Rights'
+      from: You have the right to request that
+      to: fraud and community reasons
+    answers.object_or_limit:
+      section: 'Addendum for the EEA, the UK and Switzerland: Your Rights'
+      from: You have the right to object to
+      to: restrict the processing of your PI
+    answers.withdraw_consent:
+      section: How we use the Personal Information we Collect or Receive
+      from: When we process your PI on the
+      to: withdraw your consent at any time
+    answers.complain:
+      section: Complaints
+      from: you can contact your local data protection
+      to: in the United Kingdom
+    answers.requests:
+      section: Contact Us
+      from: Data Protection Office
+      to: siee.dpo@sony.com

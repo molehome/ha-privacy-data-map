@@ -1,0 +1,43 @@
+domain: openplantbook
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy for Plantbook
+      from: At Open Plantbook, accessible from
+      to: collected and recorded by Open Plantbook
+    stated_data:
+      section: Information we collect
+      from: When you register for an Account
+      to: email address, and telephone number
+    recipients:
+      section: How we use your information
+      from: Communicate with you, either directly or through
+      to: marketing and promotional purposes
+    answers.purposes:
+      section: How we use your information
+      from: Provide, operate, and maintain our website
+      to: Find and prevent fraud
+    answers.advertising:
+      section: How we use your information
+      from: Communicate with you, either directly or through
+      to: marketing and promotional purposes
+    answers.access:
+      section: GDPR Data Protection Rights
+      from: You have the right to request copies
+      to: small fee for this service
+    answers.correction:
+      section: GDPR Data Protection Rights
+      from: request that we correct any information
+      to: you believe is incomplete
+    answers.deletion:
+      section: How to request deletion of your data
+      from: If you wish us to delete your
+      to: support@plantbook.io
+    answers.object_or_limit:
+      section: GDPR Data Protection Rights
+      from: request that we restrict the processing
+      to: object to our processing of your personal
+    answers.requests:
+      section: GDPR Data Protection Rights
+      from: If you make a request, we have
+      to: please contact us
