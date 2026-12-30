@@ -3,39 +3,121 @@ domain: epic_games_store
 name: Epic Games Store
 vendor: Epic Games
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Epic Games Privacy Policy
   url: https://legal.epicgames.com/epicgames/privacy-policy
-  version: Not dated
+  version: Last updated 22 April 2026
 scope:
 - global
+categories: []
 controllers:
-- name: The Epic entity responsible for your information, such as Epic Games, Inc.
+- name: Epic Games, Inc. (Epic Games Store, US residents)
   country: US
   role: controller
   source: https://legal.epicgames.com/epicgames/privacy-policy
-categories: []
+- name: Epic Games Commerce GmbH (Epic Games Store, everyone else)
+  country: CH
+  role: controller
+  source: https://legal.epicgames.com/epicgames/privacy-policy
 stated_data:
-  statement: Information that can identify you on Epic's services; for this integration, the requests Epic's store
-    receives, which carry your IP address.
+  statement: Account, contact, birth date and payment details; purchases; chat, reported voice clips, AI prompts and images
+    you submit; games played, use and crash reports; IP address, device details and a rough location from the IP address;
+    and data from linked accounts.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 recipients:
-  statement: 'Subsidiaries and affiliates; service providers for hosting, email, payments, anti-cheat, marketing and
-    AI features; publishers of games you buy or play; and a buyer of the business.'
+  statement: Affiliates; service providers for hosting, email, payments, anti-cheat, AI features, marketing and adverts; publishers
+    and developers; consoles and linked accounts; other users; advisers; authorities; and a buyer of the business.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 regions:
-  statement: Epic is based in the United States but operates globally.
+  statement: Any country where Epic operates, including the United States, where Epic Games, Inc. is based.
   source: https://legal.epicgames.com/epicgames/privacy-policy
 transfers:
-  statement: 'May be processed and stored outside your country, using safeguards such as Standard Contractual Clauses
-    and adequacy decisions.'
+  statement: Model contract clauses, such as the EU Standard Contractual Clauses, and adequacy decisions where they apply.
   source: https://legal.epicgames.com/epicgames/privacy-policy
-training:
-  statement: 'Trains machine learning to detect harmful or fraudulent content and conduct, and to improve its
-    recommendations.'
+retention:
+- data: Personal information
+  period: 'As long as reasonably needed for its purposes, unless law requires or allows longer. Account data: as long as needed
+    to run the account'
   source: https://legal.epicgames.com/epicgames/privacy-policy
+- data: A child's account that is inactive
+  period: Deleted after 18 months without use, from April 2026
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+- data: A parent's email address given by a child
+  period: Deleted if the parent does not reply within 14 days
+  source: https://legal.epicgames.com/epicgames/privacy-policy
+answers:
+  purposes:
+    statement: Run, support, secure and moderate its services; develop, understand and improve them; personalise and promote
+      them; business deals; legal claims and duties; and anything else you agree to.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell the personal information it collects, or share it as California law defines that. It
+      says so only in its sections for US residents.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used to run and measure adverts and promotions, with marketing and advertising partners. Opt out of marketing
+      emails with the link in them or in your account.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  ai_training:
+    answer: 'yes'
+    statement: It trains machine learning to detect and moderate illegal, harmful, toxic or fraudulent conduct, and to improve
+      its recommendations.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  ai_processing:
+    answer: 'yes'
+    statement: Machine learning moderates conduct and content and powers recommendations. What you type into AI features,
+      such as Epic Developer Assistant, is used to produce answers.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  ai_companies:
+    answer: some
+    statement: For its AI-powered features, providers of large language models receive data. It doesn't name them.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  automated_decisions:
+    answer: some
+    statement: You can appeal decisions made by automated means, or ask for a person to review them, where the law requires.
+      For US states it lists, it says it doesn't profile users for decisions with legal or similarly significant effects.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask for access. A copy you can take elsewhere is offered in the EEA, UK and Switzerland.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Correct it in your account, or ask.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Both, but only in the EEA, UK and Switzerland. Elsewhere you can only opt out of marketing emails.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where Epic asked for your consent.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  complain:
+    answer: some
+    statement: 'Only in the EEA, UK and Switzerland: to your data protection authority, the Information Commissioner''s Office
+      or the Swiss commissioner. Epic asks to hear from you first.'
+    source: https://legal.epicgames.com/epicgames/privacy-policy
+  requests:
+    statement: Email privacy@support.epicgames.com or dpo@support.epicgames.com, or write to the Epic company that provides
+      the service.
+    source: https://legal.epicgames.com/epicgames/privacy-policy
 notes:
 - The integration reads Epic's public list of free and discounted games; it doesn't sign in to an Epic account.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy. The reader used a copy it had stored on 27 October
+  2026.

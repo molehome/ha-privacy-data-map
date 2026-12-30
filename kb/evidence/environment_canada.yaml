@@ -1,0 +1,41 @@
+domain: environment_canada
+policies:
+  main:
+    controllers.0:
+      section: Privacy
+      from: Employment and Social Development Canada (ESDC) is responsible
+    stated_data:
+      section: Web Analytics and Cookies
+      from: Date and time of website visits
+      to: How long it took to do certain tasks
+    recipients:
+      section: Security Monitoring and Incidents
+      from: Personal information may be shared with appropriate law
+    regions:
+      section: Web Analytics and Cookies
+      from: The web analytics information collected by Adobe is
+    transfers:
+      section: Web Analytics and Cookies
+      from: it could be shared if
+      to: required by American law
+    retention.0:
+      section: Web Analytics and Cookies
+      from: Web analytics information is kept for a maximum
+    retention.1:
+      section: Security Monitoring and Incidents
+      from: Security Incidents and Privacy Breaches (PSU 939)
+    answers.purposes:
+      section: Web Analytics and Cookies
+      from: Web analytics is the collection, analysis, and reporting
+    answers.access:
+      section: Privacy
+      from: This means that you will be notified when
+      to: exercise your right of access to that information
+    answers.complain:
+      section: Privacy
+      from: In addition, you have the right to file
+      to: handling of your personal information
+    answers.requests:
+      section: Privacy
+      from: If you have any questions, comments, concerns or
+      to: Access to Information and Privacy Coordinator

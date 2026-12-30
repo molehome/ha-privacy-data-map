@@ -3,43 +3,124 @@ domain: connectlife
 name: ConnectLife
 vendor: ConnectLife (Hisense Group)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: ConnectLife Privacy Policy (v10.0)
+- title: ConnectLife Data Protection Policy (v10.0)
   url: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
-  version: Version 10.0
+  version: Version 10.0, updated August 2026
 scope:
 - global
+categories:
+- occupancy
 controllers:
 - name: ConnectLife, data technologies, LLC, Velenje
   country: SI
   role: controller
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
-categories:
-- occupancy
 stated_data:
-  statement: Data from the ConnectLife app, platform and connected appliances, including appliance data such as
-    brand, model and serial number.
+  statement: Account and household details; Wi-Fi name, password, IP and MAC address; appliance details, use, sensor data
+    and food images; location; phone permissions such as camera and microphone; support chats and recordings; crash logs;
+    and marketing interests.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 recipients:
-  statement: 'Hisense Group companies; providers of hosting, software, support, analytics, security, marketing and
-    surveys; professional advisers; and others where needed to protect rights or investigate fraud.'
+  statement: Hisense Group companies, including Gorenje and Hisense International; providers of hosting, software, support,
+    analytics, security, marketing, social media and surveys; professional advisers; authorities; and a buyer of the business.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 regions:
-  statement: 'Servers are currently in the European Union; service providers may be in other countries.'
+  statement: Servers are currently in the European Union. Suppliers and Hisense companies that receive data may be elsewhere,
+    including Serbia and China.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 transfers:
-  statement: 'Hisense Group companies and service providers outside the EU and EEA may receive personal data, under
-    Standard Contractual Clauses, transfer impact assessments and technical measures such as encryption.'
-  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
-training:
-  statement: 'Says its AI features do not use personal data to train or improve the model.'
+  statement: 'For Hisense companies and suppliers outside the EEA: Standard Contractual Clauses, transfer impact assessments
+    and technical measures such as encryption, for suppliers where required.'
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 retention:
-- data: Personal data
-  period: Set by legal and contractual requirements and what the service needs to work securely
+- data: Account data
+  period: Until you delete the account, or up to 3 years after your last login
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+- data: Data used with consent
+  period: Until you withdraw consent; then generally deleted, anonymised or no longer actively used within 1 month
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+- data: Camera images in the cloud
+  period: 31 days at most
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+answers:
+  purposes:
+    statement: Run accounts, connect and control appliances, give support and updates, send safety and recall notices, analyse
+      and improve products, offer AI help, meet legal duties and, with consent, surveys, marketing and offers.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  sold:
+    answer: some
+    statement: It says it doesn't sell data for money, but gives advertising partners IP addresses or device identifiers,
+      which some US states may count as a sale or sharing.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  advertising:
+    answer: 'yes'
+    statement: Marketing and personal offers only with consent. Withdraw it in the account settings, by unsubscribing or by
+      email. Advertising partners also get device identifiers.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  ai_training:
+    answer: 'no'
+    statement: It says its AI features don't use personal data to train or improve the model.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  ai_processing:
+    answer: some
+    statement: For support chatbots, troubleshooting tips and recipe suggestions. AI isn't mentioned for other appliance data.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  ai_companies:
+    answer: some
+    statement: Some AI chat is run by an outside provider, which it doesn't name.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  automated_decisions:
+    answer: some
+    statement: Only profiling for personal offers, with your consent. It says it makes no automated decisions that could have
+      legal consequences.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  access:
+    answer: some
+    statement: Ask for access or a portable copy. In the US, only California, Colorado, Connecticut, Oregon, Texas, Utah and
+      Virginia residents have it.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong data to be corrected.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  deletion:
+    answer: some
+    statement: Ask for erasure, or delete your account in the app. In the US, only residents of the seven states it lists
+      have a right to erasure.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  object_or_limit:
+    answer: some
+    statement: Limit use, and object to direct marketing and its profiling. In the US, seven listed states can opt out of
+      sale and targeted adverts instead; other states can only stop marketing.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, in the account settings or by email. Earlier use stays lawful.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  complain:
+    answer: 'yes'
+    statement: To Slovenia's Information Commissioner. Mexico has its own authority, INAI.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+  requests:
+    statement: Email privacy@connectlife.io or use Manage Your Data at the bottom of its website. The postal address is Partizanska
+      cesta 12, 3320 Velenje, Slovenia.
+    source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+user_controls:
+- statement: Choose which notifications and marketing you get in the app.
+  source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
+- statement: Turn off background features such as geofencing and widgets, and phone permissions such as location, camera and
+    Bluetooth.
   source: https://connectlife.io/en/app/connectlife/privacy-policy/v10-0
 notes:
 - The same account may be used for services run by other Hisense Group companies in some markets.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.

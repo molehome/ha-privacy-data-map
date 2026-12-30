@@ -28,7 +28,7 @@ OVERDUE_DAYS = 365
 # Links the panel shows. The integration contacts this site only if the user
 # turns on live medal updates (off by default; see live_medals.py).
 SITE = "https://privacydatamap.org"
-MEDALS = ("gold", "silver", "bronze", "disputed")
+PEOPLE_MEDALS = ("gold", "silver", "disputed")
 # Regions an entry can carry its own policy for. EU covers the EU and EEA.
 REGIONS = ("EU", "GB", "US", "CA", "AU")
 EEA = frozenset(
@@ -83,6 +83,7 @@ REGIONAL_FIELDS = (
     "training",
     "retention",
     "user_controls",
+    "answers",
     "notes",
     "gaps",
 )
@@ -108,6 +109,10 @@ def merge_region(entry: dict[str, Any], block: dict[str, Any]) -> dict[str, Any]
     policy; otherwise another region's statements would be shown as this one's.
     """
     base = dict(entry)
+    # Each region's policy is read by itself.
+    base.pop("settled", None)
+    if "settled" in block:
+        base["settled"] = block["settled"]
     if "global" not in (entry.get("scope") or []):
         for key in REGIONAL_FIELDS:
             base.pop(key, None)
@@ -195,12 +200,32 @@ def _statement(entry: dict[str, Any], key: str) -> dict[str, Any] | None:
     }
 
 
+def _answers(entry: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """What the policy says to the fixed questions. One that is missing wasn't asked yet.
+
+    What the data is for is left out: the panel links to the whole entry.
+    """
+    answers = entry.get("answers")
+    if not isinstance(answers, dict):
+        # The older field asked one of them.
+        training = _statement(entry, "training")
+        return {"ai_training": {"answer": None, **training}} if training else {}
+    return {
+        key: {"answer": answers[key].get("answer"), **said}
+        for key in answers
+        if key != "purposes" and (said := _statement(answers, key))
+    }
+
+
 def effective_medal(
     entry: dict[str, Any],
     live: dict[str, Any] | None = None,
     region: str | None = None,
 ) -> tuple[str, str | None, str]:
     """Medal level, its date and where it came from (release or live).
+
+    Silver, Gold and Disputed come from people's reviews. Without one, an entry whose
+    two AI readings were settled is Bronze: that is in the entry, never in a download.
 
     Live medals (only when the user turned them on) win when they are at least
     as new as the snapshot bundled with the release.
@@ -214,7 +239,9 @@ def effective_medal(
     if live and str(live.get("as_of") or "")[:10] >= str(as_of or ""):
         medal = (live.get("entries", {}).get(key) or {}).get("medal")
         as_of, source = str(live["as_of"])[:10], "live"
-    return (medal if medal in MEDALS else "none"), as_of, source
+    if medal in PEOPLE_MEDALS:
+        return medal, as_of, source
+    return ("bronze" if entry.get("settled") else "none"), as_of, source
 
 
 def summarise(
@@ -273,7 +300,9 @@ def summarise(
         "regions": _statement(entry, "regions"),
         "transfers": _statement(entry, "transfers"),
         "recipients": _statement(entry, "recipients"),
-        "training": _statement(entry, "training"),
+        "training": _statement(entry, "training")
+        or _statement(entry.get("answers") or {}, "ai_training"),
+        "answers": _answers(entry),
         "retention": [
             {"data": r.get("data"), "period": r.get("period")}
             for r in entry.get("retention") or []

@@ -3,7 +3,8 @@ domain: navimow
 name: Navimow
 vendor: Segway Navimow
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,32 +13,113 @@ policies:
   version: Last updated 8 May 2025
 scope:
 - global
-controllers:
-- name: Navimow B.V., Navimow Inc. and affiliated companies
-  country: NL
-  role: controller
-  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 categories:
 - location
+controllers:
+- name: Navimow B.V.
+  country: NL
+  role: controller for the EEA, Switzerland and the UK
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+- name: Navimow Inc. and affiliated companies
+  country: Not stated
+  role: covered by the notice; role not stated
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 stated_data:
-  statement: The mower's operational and technical status, and location data (such as GNSS, IP address and country
-    code) from your phone if you enable it; the robots use location for anti-theft, virtual boundaries and navigation.
+  statement: Email or phone, password, username, picture; mower model, serial number and status; phone location if you allow
+    it; working areas, obstacles; logs, IP address, device IDs; cookies; data from insurers, public sources and marketing
+    suppliers. Mower location is reached only for diagnosis.
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 recipients:
-  statement: 'Affiliated companies; service providers for hosting, storage, security, support and analysis;
-    professional advisers; law enforcement and data protection authorities; and a buyer of the business.'
+  statement: Affiliates; suppliers for hosting, support and analysis; in the app, NetEase, Salesforce, Shopify, Volcano, Zendesk,
+    Google (Maps, Firebase) and Bugsnag; advisers; authorities; and a buyer of the business. The US section adds advertising
+    partners, dealers and repair providers.
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 regions:
-  statement: 'Servers in China, the United States, Singapore and Germany. Data from the EEA, Switzerland and the UK
-    is stored in Germany.'
+  statement: Servers in China, the United States, Singapore and Germany. Data from the EEA, Switzerland and the UK is stored
+    in Germany.
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 transfers:
-  statement: Transfers outside your jurisdiction, to affiliates or service providers, follow applicable laws.
-  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
-training:
-  statement: Not stated in the policy.
+  statement: 'From the EEA, Switzerland and the UK: safeguards such as the European Commission''s standard data protection
+    clauses. Elsewhere: "appropriate safeguards", which aren''t described.'
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
 retention:
 - data: Personal information
-  period: As long as needed for the notice's purposes and to comply with law
+  period: As long as needed for the notice's purposes and to comply with the law. It varies by type and purpose, and no fixed
+    periods are given
   source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+answers:
+  purposes:
+    statement: Run your account and the mower, give support and remote diagnosis, fix faults, analyse use, improve products
+      and algorithms, send marketing, prevent fraud and follow the law.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  sold:
+    answer: some
+    statement: 'The section for residents of 16 US states says it sells personal data: purchases, online activity and inferences
+      about you, to advertising partners, dealers and others. Identifiers, location and sensitive data aren''t sold. The rest
+      of the notice doesn''t mention selling.'
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  advertising:
+    answer: 'yes'
+    statement: Used to market its own and sister companies' products. Opt out with the unsubscribe link or by emailing privacy@ninebot.com.
+      In the US states it lists, data is also sold or shared for targeted adverts, with an opt-out request form.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  access:
+    answer: some
+    statement: The app may let you download data about you. A right to a copy applies in the EEA, Switzerland and the UK,
+      and in the 16 US states it lists.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  correction:
+    answer: some
+    statement: The app may let you change your account details. A right to correction applies in the EEA, Switzerland and
+      the UK, and in the 16 US states it lists.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  deletion:
+    answer: some
+    statement: Anyone can close their account in the app. A right to have data deleted applies in the EEA, Switzerland and
+      the UK, and in the 16 US states it lists, with exceptions.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  object_or_limit:
+    answer: some
+    statement: Both in the EEA, Switzerland and the UK. In the US states it lists, only opting out of sale and sharing. Anyone
+      can opt out of direct marketing.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  withdraw_consent:
+    answer: some
+    statement: In the EEA, Switzerland and the UK, and in the 16 US states it lists, where your data is used with your consent.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  complain:
+    answer: some
+    statement: 'In the EEA, Switzerland and the UK: to your local data protection authority.'
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+  requests:
+    statement: Email privacy@navimow.com, or use the account tools in the app. US residents can also use us.navimow.com/pages/ccpa-opt-out.
+      It may check who you are, and US residents can appeal a refusal.
+    source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+user_controls:
+- statement: Location from your phone is collected only if you allow it.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+- statement: Turn the collection of camera data after a fault, such as a collision, on or off in the app.
+  source: https://navimow-h5-fra.willand.com/old/#/privacy_policy
+notes:
+- Camera data collected after a fault is used to learn to recognise things better. The notice says it is anonymous and can
+  be turned off; it doesn't call this AI or machine learning.

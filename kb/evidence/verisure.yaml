@@ -1,0 +1,60 @@
+domain: verisure
+policies:
+  main:
+    controllers.0:
+      section: 1. Contact
+      from: The entity and persons responsible
+    stated_data:
+      section: 3. What Personal Data do we Collect?
+      from: Such personal data may be, for example,
+    recipients:
+      section: 9. Disclosure of Data
+      from: 'Categories of these recipients include:'
+    regions:
+      section: 10. Where Data is Processed
+      from: As a matter of principle, we store your
+    transfers:
+      section: 10. Where Data is Processed
+      from: If we share your information with companies outside
+    retention.0:
+      section: 7. AI speech analytics
+      from: The recorded phone calls are retained according to
+    retention.1:
+      section: 7. Alarm System Records and Security Surveillance
+      from: Image capture and video recording take place without
+    retention.2:
+      section: 11. How Long is Data Stored?
+      from: As a matter of principle, we only retain
+    answers.purposes:
+      section: 5. Our Processing of Personal Data
+      from: We use your personal data for the following
+    answers.advertising:
+      section: 5b. Marketing, Including Targeted Direct Marketing
+      from: You always have the right to opt out
+    answers.ai_processing:
+      section: 7. AI speech analytics
+      from: We may use AI models to analyse
+    answers.automated_decisions:
+      section: 5b. Marketing, Including Targeted Direct Marketing
+      from: Subject to your marketing preferences, including your settings
+    answers.access:
+      section: 12. Your Rights
+      from: Subject to certain conditions, you are entitled
+    answers.correction:
+      section: 12. Your Rights
+      from: You may challenge the accuracy or completeness
+    answers.deletion:
+      section: 12. Your Rights
+      from: There are various lawful reasons why we may
+    answers.object_or_limit:
+      section: 12. Your Rights
+      from: Subject to certain conditions, you have the
+    answers.withdraw_consent:
+      section: 12. Your Rights
+      from: You have the right to withdraw your consent
+    answers.complain:
+      section: 12. Your Rights
+      from: Finally, you have the right
+    answers.requests:
+      section: 12. Your Rights
+      from: Requests should be made in

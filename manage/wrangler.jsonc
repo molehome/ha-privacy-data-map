@@ -1,0 +1,42 @@
+{
+  // NOT DEPLOYED. The launch steps, in order, are in docs/MANAGE.md.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "privacydatamap-manage",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "manage.privacydatamap.org", "custom_domain": true }],
+  // Every request goes through the Worker, which gives out only the files it names.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none", "run_worker_first": true },
+  "d1_databases": [
+    // The site's own database, restricted to the EU. This Worker's tables are in manage/schema.sql.
+    { "binding": "DB", "database_name": "privacydatamap-reviews-eu", "database_id": "6472216e-9263-4416-bb65-7607f15e882c" }
+  ],
+  "services": [
+    { "binding": "SITE", "service": "privacydatamap" },
+    // Makes the fingerprints, so the site's secret stays in the site's Worker. Off until the site has MANAGE_HOOK "on".
+    { "binding": "FINGERPRINT", "service": "privacydatamap", "entrypoint": "manageFingerprint" }
+  ],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["review@privacydatamap.org"] }],
+  "ratelimits": [
+    // Per connection, for signing in and setting up. The address is only counted, never stored.
+    { "name": "SIGNIN_LIMIT", "namespace_id": "7301", "simple": { "limit": 20, "period": 60 } },
+    // Per person, for everything that changes something.
+    { "name": "WRITE_LIMIT", "namespace_id": "7302", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "vars": {
+    "ORIGIN": "https://manage.privacydatamap.org",
+    "SITE_ORIGIN": "https://privacydatamap.org",
+    "FROM_ADDRESS": "review@privacydatamap.org"
+  },
+  // Every ten minutes: leases that ran out, and one job for Claude if that is on. Nightly: everything the site didn't tell us about.
+  "triggers": { "crons": ["*/10 * * * *", "23 2 * * *"] },
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": false } }
+  // Secrets, set by the maintainer at launch and never in this repository:
+  //   BOOTSTRAP_TOKEN  makes the first owner, once. Delete it afterwards
+  //   TOTP_KEY         encrypts the secrets of authenticator apps. 40 random characters or more. Without it that way in is off. Never change it:
+  //                    everyone would have to set up their app again
+  //   WEBHOOK_SECRET   the same text as in the GitHub webhook
+  //   ANTHROPIC_API_KEY (optional) for Claude's work
+}

@@ -3,7 +3,8 @@ domain: bavariandata
 name: BavarianData (custom BMW CarData integration)
 vendor: BMW
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -15,6 +16,9 @@ policies:
   version: August 2021
 scope:
 - GB
+categories:
+- location
+- energy
 controllers:
 - name: BMW (UK) Limited
   country: GB
@@ -22,31 +26,122 @@ controllers:
   source: https://www.bmw.co.uk/global/privacy-policy
 - name: Bayerische Motoren Werke AG
   country: DE
-  role: controller for My BMW app; joint controller for technical provision of Connected Services
+  role: controller for the My BMW app; joint controller for Connected Services
   source: https://www.bmw.co.uk/global/privacy-policy
-categories:
-- location
-- energy
+- name: BMW Financial Services (GB) Limited
+  country: GB
+  role: controller for finance
+  source: https://www.bmw.co.uk/global/privacy-policy
 stated_data:
-  statement: 'Telematics data from ConnectedDrive (examples given: mileage, check-control messages; full list in
-    the My BMW telematics catalogue).'
-  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+  statement: Contact and personal details; account data; interests; website and app use; sales and service records; credit
+    and anti-fraud data; how devices and services are used; vehicle configuration and technical data; and vehicle or phone
+    location.
+  source: https://www.bmw.co.uk/global/privacy-policy
 recipients:
-  statement: 'BMW; third parties the customer authorises via CarData (examples: insurers, independent workshops).'
-  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+  statement: BMW Group companies; dealers; credit reference and fraud agencies; marketing, research and event firms; IT, card
+    payment and delivery firms; debt and vehicle recovery agents; law firms; and police, regulators and courts.
+  source: https://www.bmw.co.uk/global/privacy-policy
 regions:
-  statement: Not stated in the policy.
-  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+  statement: It doesn't say where data is kept, only that it may be opened from countries outside the UK or EEA.
+  source: https://www.bmw.co.uk/global/privacy-policy
 transfers:
-  statement: Only that the national sales company transfers data to BMW.
-  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+  statement: Relies on adequacy decisions where there is one, naming Canada (commercial organisations) and Switzerland. Elsewhere
+    it uses safeguards such as Standard Contractual Clauses.
+  source: https://www.bmw.co.uk/global/privacy-policy
 retention:
-- data: CarData
-  period: Not stated in the policy.
-  source: https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP
+- data: Data used for a contract
+  period: While the contract runs, plus six years
+  source: https://www.bmw.co.uk/global/privacy-policy
+- data: Data needed for possible legal claims
+  period: As long as a claim could be brought
+  source: https://www.bmw.co.uk/global/privacy-policy
+- data: Other personal data, including marketing
+  period: Only as long as its purpose needs
+  source: https://www.bmw.co.uk/global/privacy-policy
+- data: ConnectedDrive and My BMW vehicle location
+  period: Set out in each service's description, not in this policy
+  source: https://www.bmw.co.uk/global/privacy-policy
+- data: Fraud and money-laundering records, if you are flagged as a risk
+  period: Up to 6 years, held by fraud prevention agencies
+  source: https://www.bmw.co.uk/global/privacy-policy
+answers:
+  purposes:
+    statement: Customer support and marketing; vehicle sales and service; finance; ConnectedDrive services; the My BMW app;
+      quality checks, research and development; and legal requests.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for personalised marketing, with consent where needed. Opt out in your BMW ID account or the My BMW app,
+      or by phone, email or post.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  ai_processing:
+    answer: some
+    statement: AI may help manage customer enquiries, using what you say or write and your contact details. AI isn't mentioned
+      for vehicle data.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  automated_decisions:
+    answer: some
+    statement: Finance applications are partly decided by automated tools; if one is rejected by automation alone, you can
+      ask for a manual review. It profiles customers for marketing. Elsewhere it says it makes no fully automated decisions.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask for a copy, and in some cases have it sent to someone else in a usable electronic format.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask for corrections.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Where BMW no longer has a lawful reason to use it.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to direct marketing, or to use based on a legitimate interest unless BMW''s reasons outweigh
+      yours, and ask it to restrict use.'
+    source: https://www.bmw.co.uk/global/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: In your BMW ID account or the My BMW app, or by phone, email or post.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To BMW UK, and to the Information Commissioner's Office.
+    source: https://www.bmw.co.uk/global/privacy-policy
+  requests:
+    statement: Email data_protection@bmw.co.uk, call 0800 561 0666 or write to Concentrix, BMW UK, Adwick Park, Manvers, Rotherham
+      S63 5NA. Marketing choices are in your BMW ID account or the My BMW app.
+    source: https://www.bmw.co.uk/global/privacy-policy
+user_controls:
+- statement: When you sell the vehicle, remove it from your ConnectedDrive account and reset it, so that your data is deleted
+    from it.
+  source: https://www.bmw.co.uk/global/privacy-policy
 notes:
-- 'Custom integration (JustChr/BavarianData). By default it talks only to BMW CarData (REST and a live MQTT stream)
-  and sends nothing to its author: https://justchr.github.io/BavarianData/docs/privacy/'
-- 'Optional, off by default: OpenStreetMap Nominatim (trip end points outside your zones), Open-Meteo (rounded trip
-  positions), BMW''s public configurator, ABRP/Iternio (charge, range, odometer, speed; position separately), Spritmonitor.de
-  (per-charge data), your own MQTT broker, and your Assist conversation agent: https://justchr.github.io/BavarianData/docs/privacy/'
+- 'Custom integration (JustChr/BavarianData). By default it talks only to BMW CarData (REST and a live MQTT stream) and sends
+  nothing to its author: https://justchr.github.io/BavarianData/docs/privacy/'
+- 'Optional, off by default: OpenStreetMap Nominatim (trip end points outside your zones), Open-Meteo (rounded trip positions),
+  BMW''s public configurator, ABRP/Iternio (charge, range, odometer, speed; position separately), Spritmonitor.de (per-charge
+  data), your own MQTT broker, and your Assist conversation agent: https://justchr.github.io/BavarianData/docs/privacy/'
+- The CarData data protection information (August 2021) says telematics data, such as mileage and check-control messages,
+  goes to third parties such as insurers and workshops only if you release it. You can ask for an archive of it, and take
+  back a release at any time for the future.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The descriptions of BMW's separate connected services, which give their storage periods, have not been read.

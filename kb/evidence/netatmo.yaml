@@ -1,0 +1,90 @@
+domain: netatmo
+policies:
+  main:
+    controllers.0:
+      section: Identity of the data controller
+      from: all processing of Personal Data is carried
+      to: acting as a Data Controller
+    stated_data:
+      section: WEATHER Mobile Application
+      from: We will also collect measurement data relative
+      to: Application to render the Service
+    recipients:
+      section: Access to data
+      from: responsible for hosting the NETATMO’s cloud architecture
+      to: compliant with Russian Regulation
+    regions:
+      section: Access to data
+      from: The service provider MICROSOFT AZURE, whose data
+      to: responsible for hosting NETATMO’s backups
+    transfers:
+      section: Access to data
+      from: We also inform you that Zendesk benefits
+      to: adequate according to European legislation
+    retention.0:
+      section: Account creation
+      from: The data collected to create your account
+      to: if it remains inactive for 3 years
+    retention.1:
+      section: WEATHER Mobile Application
+      from: which are kept for 10 years by
+      to: research and statistical analysis purposes
+    retention.2:
+      section: SECURITY Mobile Application
+      from: NETATMO only hosts the events that you
+      to: you have set at the latest
+    retention.3:
+      section: Contacting our customer service
+      from: The data collected by Our Customer Service
+      to: maximum of 6 years
+    retention.4:
+      section: Cookies and similar technologies used on our mobile applications
+      from: Crash data is kept for up to
+      to: 90 days
+    retention.5:
+      section: Making a purchase on our e-shop
+      from: Billing receipts will be kept for 10
+      to: end of the financial year
+    retention.6:
+      section: Surveys, Quizzes and Contests
+      from: Contests data are kept for 2 years
+    answers.purposes:
+      section: WEATHER Mobile Application
+      from: On the basis of Our legitimate interest
+      to: functionality of Our Products and Services
+    answers.advertising:
+      section: Communications and direct marketing activities
+      from: Subject to your explicit consent, your e-mail
+      to: link at the bottom of Our e-mails
+    answers.automated_decisions:
+      section: Communications and direct marketing activities
+      from: perform some analytical profiling activities for
+      to: bought (Purchase history)
+    answers.access:
+      section: Exercise of users' rights
+      from: We remind you that you have a
+      to: rectify or delete your personal data
+    answers.correction:
+      section: Exercise of users' rights
+      from: To keep your Personal Data accurate, current
+      to: My Account section of the Site
+    answers.deletion:
+      section: Exercise of users' rights
+      from: We remind you that you have a
+      to: rectify or delete your personal data
+    answers.object_or_limit:
+      section: Exercise of users' rights
+      from: You can request that their processing be
+      to: object to them being processed
+    answers.withdraw_consent:
+      section: Exercise of users' rights
+      from: When We rely on your consent to
+      to: withdraw such consent at any time
+    answers.complain:
+      section: Exercise of users' rights
+      from: you have the right to lodge a
+      to: Commission Nationale de l’Informatique et des Libertés
+    answers.requests:
+      section: Exercise of users' rights
+      from: You may exercise your rights at any
+      to: within one month of receipt

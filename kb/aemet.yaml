@@ -3,25 +3,25 @@ domain: aemet
 name: AEMET
 vendor: AEMET (Spanish State Meteorological Agency)
 status: incomplete
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: AEMET register of processing activities (Spanish; does not cover OpenData)
   url: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
-  version: Not dated
+  version: No date shown
 scope:
 - EU
+categories:
+- location
 controllers:
 - name: Agencia Estatal de Meteorología (AEMET), Madrid
   country: ES
-  role: controller
+  role: controller for the activities in its register, which doesn't list OpenData
   source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
-categories:
-- location
 stated_data:
-  statement: 'Sent by the integration: your configured location and your AEMET OpenData API key, which is registered
-    with an email address.'
+  statement: The integration asks for an AEMET OpenData API key, which needs a free registration, and for the latitude and
+    longitude to get weather for.
   source: https://www.home-assistant.io/integrations/aemet/
 recipients:
   statement: Not stated in the policy.
@@ -32,9 +32,70 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: Not stated in the policy.
   source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+answers:
+  purposes:
+    statement: To get current weather data for your location.
+    source: https://www.home-assistant.io/integrations/aemet/
+  sold:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  advertising:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  ai_training:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  ai_processing:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  ai_companies:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  ai_opt_out:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  automated_decisions:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  access:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  correction:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  deletion:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  object_or_limit:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  withdraw_consent:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  complain:
+    answer: not_checked
+    statement: No privacy policy found for AEMET OpenData.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+  requests:
+    statement: AEMET's register gives its data protection officer's address, dpd@aemet.es, for each activity it lists. OpenData
+      isn't one of them.
+    source: https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
 gaps:
 - AEMET publishes no privacy notice we could find for OpenData, the API the integration uses; its register of processing
   activities covers other services such as paid requests and billing.

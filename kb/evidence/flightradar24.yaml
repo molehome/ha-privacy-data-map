@@ -1,0 +1,59 @@
+domain: flightradar24
+policies:
+  main:
+    controllers.0:
+      section: Registration data
+      from: provided by Flightradar24 AB
+      to: 111 35 Stockholm, Sweden
+    stated_data:
+      section: Registration data; Usage information
+      from: you are required to provide the following information
+      to: identifying information and operating system
+    recipients:
+      section: Disclosure of personal data
+      from: We may disclose your personal data to
+      to: data processors of Flightradar24
+    transfers:
+      section: Disclosure of personal data
+      from: Some of our third-party providers are located
+      to: issued by the European Commission
+    retention.0:
+      section: Retention
+      from: We will keep your data during our
+      to: we will delete your data
+    answers.purposes:
+      section: Purposes of processing
+      from: to administer your account, to enable
+      to: to fulfil requirements by law
+    answers.advertising:
+      section: Legal basis
+      from: to receive direct marketing from us
+      to: data being used for direct marketing
+    answers.access:
+      section: Right to request information and correction of data
+      from: once per calendar year, free of charge
+      to: personal data which is processed
+    answers.correction:
+      section: Right to request information and correction of data
+      from: You also have the right to request
+      to: blocking of any personal data
+    answers.deletion:
+      section: Right to request information and correction of data
+      from: You also have the right to request
+      to: blocking of any personal data
+    answers.object_or_limit:
+      section: Right to request information and correction of data
+      from: blocking of any personal data
+      to: to the processing of personal data
+    answers.withdraw_consent:
+      section: Legal basis
+      from: You can withdraw your consent at any
+      to: website setting menus
+    answers.complain:
+      section: Right to request information and correction of data
+      from: You also have a right to lodge
+      to: complaint with the supervisory authority
+    answers.requests:
+      section: Right to request information and correction of data
+      from: please write to us at the address
+      to: duly signed by you

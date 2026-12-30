@@ -1,0 +1,62 @@
+domain: energyzero
+policies:
+  main:
+    controllers.0:
+      section: Privacybeleid
+      from: EnergyZero wordt geleverd door EnergyZero B.V.
+    stated_data:
+      section: A Verzamelen van informatie en de manier waarop we deze gebruiken
+      from: waaronder je naam, e-mailadres, adres
+      to: unieke barcode van de slimme energiemeter
+    recipients:
+      section: B Delen van gegevens
+      from: Gegevens worden in beginsel niet gedeeld
+      to: een publiekrechtelijke taak
+    retention.0:
+      section: 'A Verzamelen van informatie en de manier waarop we deze gebruiken: Energiegegevens'
+      from: Je individuele meterstanden per kwartier
+      to: maximaal twee maanden bewaard
+    retention.1:
+      section: 'A Verzamelen van informatie en de manier waarop we deze gebruiken: Energiegegevens'
+      from: Jouw meterstanden per de eerste van
+      to: voor maximaal vijf jaar opgeslagen
+    retention.2:
+      section: 'A Verzamelen van informatie en de manier waarop we deze gebruiken: Energiegegevens'
+      from: Persoonsgegevens die wij gebruiken voor bovenstaande
+      to: conform de geldende wettelijke bepalingen
+    answers.purposes:
+      section: A Verzamelen van informatie en de manier waarop we deze gebruiken
+      from: De internet MijnOmgeving gebruiken energiegegevens
+      to: leveren over jouw energieverbruik
+    answers.sold:
+      section: 'A Verzamelen van informatie en de manier waarop we deze gebruiken: Energiegegevens'
+      from: Bovendien zullen jouw persoonsgegevens nooit zonder
+      to: of verkocht aan derden
+    answers.access:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: Je hebt het recht om je
+      to: te corrigeren of te verwijderen
+    answers.correction:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: Je hebt het recht om je
+      to: te corrigeren of te verwijderen
+    answers.deletion:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: Je hebt het recht om je
+      to: te corrigeren of te verwijderen
+    answers.object_or_limit:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: bezwaar te maken tegen de
+      to: verwerking van jouw persoonsgegevens
+    answers.withdraw_consent:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: om je eventuele toestemming voor de gegevensverwerking
+      to: in te trekken
+    answers.complain:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: een klacht in te dienen bij
+      to: Persoonsgegevens
+    answers.requests:
+      section: D Gegevens inzien, aanpassen of verwijderen
+      from: Je kunt een verzoek tot inzage
+      to: support@energyzero.nl

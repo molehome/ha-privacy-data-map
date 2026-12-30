@@ -1,0 +1,77 @@
+domain: landroid_cloud
+policies:
+  main:
+    controllers.0:
+      section: 1.3. How do I contact Positec?
+      from: Positec is the “data controller” of Your Data
+    stated_data:
+      section: 2.1. The kind of information we hold about you
+      from: Physical address
+      to: GPS data
+    recipients:
+      section: 2.7. Will we share your data with third parties?
+      from: Customer and after-sales service companies we have engaged
+      to: service parts
+    regions:
+      section: 2.4. How do we process visual images (Landroid Vision mowers)?
+      from: transmit the collected photographs to
+      to: its own servers located in China
+    transfers:
+      section: 3.2. International transfers of personal data
+      from: we will ensure that there are adequate
+      to: with our Chinese and US affiliates
+    retention.0:
+      section: 2.9. How long will we use your data?
+      from: All information will be retained until
+      to: the information will be deleted
+    retention.1:
+      section: 2.4. How do we process visual images (Landroid Vision mowers)?
+      from: Positec intends to keep the photographs
+      to: this or similar projects
+    retention.2:
+      section: 2.4. How do we process visual images (Landroid Vision mowers)?
+      from: Positec will not retain this personal information
+      to: before they are transmitted abroad
+    answers.purposes:
+      section: 2.3. How will we use information about you?
+      from: Assess and improve the operation
+      to: applicable laws or regulatory requirements
+    answers.ai_training:
+      section: 2.4. How do we process visual images (Landroid Vision mowers)?
+      from: all personal information found within the photo images
+      to: transmitted abroad for AI learning
+    answers.ai_opt_out:
+      section: 2.4. How do we process visual images (Landroid Vision mowers)?
+      from: You have the ability to opt out
+      to: through the Landroid mobile application
+    answers.automated_decisions:
+      section: 2.6. Will you be subject to automated decision-making?
+      from: You will not be subject to automated decision-making
+    answers.access:
+      section: 3.1. Your privacy rights
+      from: Right to request access
+      to: access to Your Data
+    answers.correction:
+      section: 3.1. Your privacy rights
+      from: Right to rectification
+      to: we hold concerning you
+    answers.deletion:
+      section: 3.1. Your privacy rights
+      from: Right to erasure
+      to: in certain circumstances
+    answers.object_or_limit:
+      section: 3.1. Your privacy rights
+      from: you may require us to restrict
+      to: object to us processing Your Data
+    answers.withdraw_consent:
+      section: 3.1. Your privacy rights
+      from: Right to withdraw consent
+      to: at any time
+    answers.complain:
+      section: 3.1. Your privacy rights
+      from: you may lodge a complaint with the supervisory
+      to: where you work
+    answers.requests:
+      section: 1.3. How do I contact Positec?
+      from: please contact us at
+      to: 51063 Köln

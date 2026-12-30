@@ -3,41 +3,127 @@ domain: tile
 name: Tile
 vendor: Life360 (Tile)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Life360 Privacy Policy (covers Tile)
   url: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
-  version: Not dated
+  version: Last modified 9 November 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Life360, Inc.
   country: US
   role: controller
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
-categories:
-- location
 stated_data:
-  statement: Account and preference information for Life360, Tile and Jiobit accounts, and location and movement
-    information from apps and devices, including Tile trackers.
+  statement: Name, email, phone, birth date, addresses, photo; circle members; purchases; messages, photos and videos; device
+    identifiers and IP address; with consent, precise location, plus speed, movement and driving events; optional health,
+    race and ethnicity details; what it infers about you.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 recipients:
-  statement: 'Other members of your Life360 circle; Life360 companies; service providers; advertising and business
-    partners, unless you opt out; and law enforcement or others for legal reasons. Aggregated data may be
-    sold on, for example to insurers.'
+  statement: Your circle and people you share a Tile with; suppliers; advertising partners; business partners that use location
+    and movement data for their own purposes; services you connect, such as Uber; insurers, councils and retailers, for combined
+    data; a buyer; police, regulators and courts.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 regions:
-  statement: Information may be transferred, processed and stored anywhere in the world, including the United States,
-    the United Kingdom and the European Union.
+  statement: May be sent, handled and stored anywhere in the world, including the United States, the United Kingdom and the
+    European Union.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 transfers:
-  statement: 'May be stored anywhere in the world; for the EEA, UK and Switzerland it relies on the Data Privacy
-    Frameworks.'
+  statement: 'For the EEA, UK and Switzerland: the EU-US Data Privacy Framework with its UK and Swiss versions, or agreements
+    based on Standard Contractual Clauses.'
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: 'No fixed period: while you use its products, or as needed for its purpose, disputes, audits, business interests
+    and the law'
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+answers:
+  purposes:
+    statement: Provide and improve its products, show location, manage accounts and payments, personalise, research and develop
+      products, give support, prevent fraud, enforce its terms, advertise and market.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  sold:
+    answer: 'yes'
+    statement: Precise location and movement data is licensed to partners that make money from it, and its Texas notice says
+      it may sell sensitive data. You can opt out in the app. It says it doesn't sell the data of members it knows are under
+      18.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  advertising:
+    answer: 'yes'
+    statement: Used for targeted adverts in its apps and elsewhere. Partners get device and advertising identifiers and a
+      scrambled (hashed) email. Opt out under Your Privacy Choices in the app or website footer; marketing messages have their
+      own opt-out.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  ai_companies:
+    answer: some
+    statement: 'Only if you or a circle member connects one: it gives your own AI agent as an example of a service you can
+      link. No AI company is named.'
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data in the app's privacy settings or by email. A portable copy is offered in Europe and in
+      19 named US states.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  correction:
+    answer: some
+    statement: Anyone can change their account details in the app. A wider right applies in Europe, places with similar privacy
+      laws and 19 named US states.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  deletion:
+    answer: 'yes'
+    statement: In the app's privacy settings or by email. Factory reset a Tile first. An active Tile may still be located
+      anonymously by other people's devices afterwards.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  object_or_limit:
+    answer: some
+    statement: 'Europe and places with similar privacy laws: both may apply. Everyone can opt out of targeted adverts and
+      of sharing with business partners.'
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  withdraw_consent:
+    answer: some
+    statement: In Europe and places with similar privacy laws, where consent is the legal basis. Anyone can withdraw consent
+      to marketing.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  complain:
+    answer: some
+    statement: 'Europe and places with similar privacy laws: your data protection authority. EEA, UK and Switzerland: also
+      JAMS, under the Data Privacy Framework. Named US states: the attorney general, after an appeal to Life360.'
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+  requests:
+    statement: Use the Additional Data Rights page in the app's privacy settings, email privacy@life360.com or write to San
+      Francisco. It has representatives in Dublin and Belfast.
+    source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+user_controls:
+- statement: Turn off sharing with advertisers and business partners under Your Privacy Choices.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+- statement: Turn off use of combined data under Traffic & Retail Insights.
+  source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
+- statement: Stop location and movement access in your phone's settings.
   source: https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy
 notes:
 - tile.com/privacy redirects to Life360's privacy policy, which says it applies to Tile trackers.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The separate addendum for South Korea and the policy for Life360 Ads Featuring Nativo have not been read.

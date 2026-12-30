@@ -1,0 +1,463 @@
+domain: spotify
+policies:
+  main:
+    controllers.0:
+      section: 12. How to contact us
+      from: Spotify AB is the data controller
+      to: processed under this Policy
+    stated_data:
+      section: 3. Personal data we collect about you
+      from: your actions with the Spotify Service
+      to: engagement with ads
+    recipients:
+      section: 5. Sharing your personal data
+      from: help market Spotify’s (and our partners’) products
+      to: for anti-fraud purposes
+    regions:
+      section: 7. Transfer to other countries
+      from: This includes processing of your data in
+      to: apply where you live
+    transfers:
+      section: 7. Transfer to other countries
+      from: Transfers of personal data to countries listed
+      to: as the appropriate safeguard
+    retention.0:
+      section: 6. Data retention
+      from: We keep your personal data only as
+      to: essential business purposes
+    retention.1:
+      section: 6. Data retention
+      from: personal data you may input as part
+      to: deleted after 90 days
+    retention.2:
+      section: 6. Data retention
+      from: We also keep streaming history
+      to: life of an account
+    retention.3:
+      section: 6. Data retention
+      from: We keep some data until your Spotify
+      to: username and profile information
+    retention.4:
+      section: 3. Personal data we collect about you
+      from: All Age Check Data is deleted immediately
+      to: after the Age Check
+    answers.purposes:
+      section: 4. Our purpose for using your personal data
+      from: set up an account for you
+      to: including your content recommendations
+    answers.advertising:
+      section: Tailored advertising controls
+      from: You can control tailored advertising through the
+      to: Tailored Ads
+    answers.ai_training:
+      section: 4. Our purpose for using your personal data
+      from: This includes development and training of algorithmic
+      to: machine learning models
+    answers.ai_processing:
+      section: 4. Our purpose for using your personal data
+      from: so we can build and provide features
+      to: AI DJ and AI playlist
+    answers.ai_opt_out:
+      section: 2. Your personal data rights and controls
+      from: Spotify is processing your personal data on
+      to: legal basis of legitimate interests
+    answers.automated_decisions:
+      section: 2. Your personal data rights and controls
+      from: Spotify does not carry out this type
+      to: in the Spotify Service
+    answers.access:
+      section: 2. Your personal data rights and controls
+      from: To request a copy of your personal
+      to: Download your data
+    answers.correction:
+      section: 2. Your personal data rights and controls
+      from: You can edit your User Data under
+      to: in your account
+    answers.deletion:
+      section: 2. Your personal data rights and controls
+      from: to request erasure of your account data
+      to: follow the steps on our
+    answers.object_or_limit:
+      section: 2. Your personal data rights and controls
+      from: Request that we stop processing all or
+      to: some of your personal data
+    answers.withdraw_consent:
+      section: 2. Your personal data rights and controls
+      from: Withdraw your consent to us collecting or
+      to: using your personal data
+    answers.complain:
+      section: 2. Your personal data rights and controls
+      from: Contact the Swedish Authority for Privacy Protection
+      to: local data protection authority
+    answers.requests:
+      section: 12. How to contact us
+      from: contact our Data Protection Officer
+      to: privacy@spotify.com
+  EU:
+    controllers.0:
+      section: 12. How to contact us
+      from: Spotify AB is the data controller
+      to: processed under this Policy
+    stated_data:
+      section: 3. Personal data we collect about you
+      from: your actions with the Spotify Service
+      to: engagement with ads
+    recipients:
+      section: 5. Sharing your personal data
+      from: help market Spotify’s (and our partners’) products
+      to: for anti-fraud purposes
+    regions:
+      section: 7. Transfer to other countries
+      from: This includes processing of your data in
+      to: apply where you live
+    transfers:
+      section: 7. Transfer to other countries
+      from: Transfers of personal data to countries listed
+      to: as the appropriate safeguard
+    retention.0:
+      section: 6. Data retention
+      from: We keep your personal data only as
+      to: essential business purposes
+    retention.1:
+      section: 6. Data retention
+      from: personal data you may input as part
+      to: deleted after 90 days
+    retention.2:
+      section: 6. Data retention
+      from: We also keep streaming history
+      to: life of an account
+    retention.3:
+      section: 6. Data retention
+      from: We keep some data until your Spotify
+      to: username and profile information
+    retention.4:
+      section: 3. Personal data we collect about you
+      from: All Age Check Data is deleted immediately
+      to: after the Age Check
+    answers.purposes:
+      section: 4. Our purpose for using your personal data
+      from: set up an account for you
+      to: including your content recommendations
+    answers.advertising:
+      section: Tailored advertising controls
+      from: You can control tailored advertising through the
+      to: Tailored Ads
+    answers.ai_training:
+      section: 4. Our purpose for using your personal data
+      from: This includes development and training of algorithmic
+      to: machine learning models
+    answers.ai_processing:
+      section: 4. Our purpose for using your personal data
+      from: so we can build and provide features
+      to: AI DJ and AI playlist
+    answers.ai_opt_out:
+      section: 2. Your personal data rights and controls
+      from: Spotify is processing your personal data on
+      to: legal basis of legitimate interests
+    answers.automated_decisions:
+      section: 2. Your personal data rights and controls
+      from: Spotify does not carry out this type
+      to: in the Spotify Service
+    answers.access:
+      section: 2. Your personal data rights and controls
+      from: To request a copy of your personal
+      to: Download your data
+    answers.correction:
+      section: 2. Your personal data rights and controls
+      from: You can edit your User Data under
+      to: in your account
+    answers.deletion:
+      section: 2. Your personal data rights and controls
+      from: to request erasure of your account data
+      to: follow the steps on our
+    answers.object_or_limit:
+      section: 2. Your personal data rights and controls
+      from: Request that we stop processing all or
+      to: some of your personal data
+    answers.withdraw_consent:
+      section: 2. Your personal data rights and controls
+      from: Withdraw your consent to us collecting or
+      to: using your personal data
+    answers.complain:
+      section: 2. Your personal data rights and controls
+      from: Contact the Swedish Authority for Privacy Protection
+      to: local data protection authority
+    answers.requests:
+      section: 12. How to contact us
+      from: contact our Data Protection Officer
+      to: privacy@spotify.com
+  US:
+    controllers.0:
+      section: 13. How to contact us
+      from: Spotify USA Inc. is the data controller
+      to: processed under this Policy
+    stated_data:
+      section: 3. Personal data we collect about you
+      from: your actions with the Spotify Service
+      to: engagement with ads
+    recipients:
+      section: 5. Disclosing your personal data
+      from: help market Spotify’s (and our partners’) products
+      to: for anti-fraud purposes
+    regions:
+      section: 7. Transfer to other countries
+      from: Spotify transfers personal data internationally
+      to: subcontractors and partners
+    transfers:
+      section: 7. Transfer to other countries
+      from: we use tools to make sure
+      to: complies with applicable law
+    retention.0:
+      section: 6. Data retention
+      from: We keep your personal data only as
+      to: essential business purposes
+    retention.1:
+      section: 6. Data retention
+      from: personal data you may input as part
+      to: deleted after 90 days
+    retention.2:
+      section: 6. Data retention
+      from: We also keep streaming history
+      to: life of an account
+    retention.3:
+      section: 6. Data retention
+      from: We keep some data until your Spotify
+      to: username and profile information
+    retention.4:
+      section: 3. Personal data we collect about you
+      from: All Age Check Data is deleted immediately
+      to: after the Age Check
+    answers.purposes:
+      section: 4. Our purpose for using your personal data
+      from: set up an account for you
+      to: including your content recommendations
+    answers.sold:
+      section: Tailored advertising controls
+      from: what some states may define as
+      to: cross-context behavioural advertising
+    answers.advertising:
+      section: Tailored advertising controls
+      from: You can control tailored advertising through the
+      to: Tailored Ads
+    answers.ai_training:
+      section: 4. Our purpose for using your personal data
+      from: This includes development and training of algorithmic
+      to: machine learning models
+    answers.ai_processing:
+      section: 4. Our purpose for using your personal data
+      from: so we can build AI features such
+      to: AI DJ and AI playlist
+    answers.automated_decisions:
+      section: 2. Your personal data rights and controls
+      from: Spotify does not carry out this type
+      to: in the Spotify Service
+    answers.access:
+      section: 2. Your personal data rights and controls
+      from: To request a copy of your personal
+      to: Download your data
+    answers.correction:
+      section: 2. Your personal data rights and controls
+      from: You can edit your User Data under
+      to: in your account
+    answers.deletion:
+      section: 2. Your personal data rights and controls
+      from: to request deletion of your account data
+      to: follow the steps on our
+    answers.object_or_limit:
+      section: 2. Your personal data rights and controls
+      from: Request to opt out of the processing
+      to: for tailored advertising
+    answers.withdraw_consent:
+      section: 2. Your personal data rights and controls
+      from: Withdraw your consent to us collecting or
+      to: using your personal data
+    answers.requests:
+      section: 13. How to contact us
+      from: contact our Data Protection Officer
+      to: privacy@spotify.com
+  CA:
+    controllers.0:
+      section: 12. How to contact us
+      from: Spotify AB is the data controller
+      to: processed under this Policy
+    stated_data:
+      section: 3. Personal data we collect about you
+      from: your actions with the Spotify Service
+      to: engagement with ads
+    recipients:
+      section: 5. Sharing your personal data
+      from: help market Spotify’s (and our partners’) products
+      to: for anti-fraud purposes
+    regions:
+      section: 7. Transfer to other countries
+      from: This includes processing of your data in
+      to: apply where you live
+    transfers:
+      section: 7. Transfer to other countries
+      from: Transfers of personal data to countries listed
+      to: as the appropriate safeguard
+    retention.0:
+      section: 6. Data retention
+      from: We keep your personal data only as
+      to: essential business purposes
+    retention.1:
+      section: 6. Data retention
+      from: personal data you may input as part
+      to: deleted after 90 days
+    retention.2:
+      section: 6. Data retention
+      from: We also keep streaming history
+      to: life of an account
+    retention.3:
+      section: 6. Data retention
+      from: We keep some data until your Spotify
+      to: username and profile information
+    retention.4:
+      section: 3. Personal data we collect about you
+      from: All Age Check Data is deleted immediately
+      to: after the Age Check
+    answers.purposes:
+      section: 4. Our purpose for using your personal data
+      from: set up an account for you
+      to: including your content recommendations
+    answers.advertising:
+      section: Tailored advertising controls
+      from: You can control tailored advertising through the
+      to: Tailored Ads
+    answers.ai_training:
+      section: 4. Our purpose for using your personal data
+      from: This includes development and training of algorithmic
+      to: machine learning models
+    answers.ai_processing:
+      section: 4. Our purpose for using your personal data
+      from: so we can build and provide features
+      to: AI DJ and AI playlist
+    answers.ai_opt_out:
+      section: 2. Your personal data rights and controls
+      from: Spotify is processing your personal data on
+      to: legal basis of legitimate interests
+    answers.automated_decisions:
+      section: 2. Your personal data rights and controls
+      from: Spotify does not carry out this type
+      to: in the Spotify Service
+    answers.access:
+      section: 2. Your personal data rights and controls
+      from: To request a copy of your personal
+      to: Download your data
+    answers.correction:
+      section: 2. Your personal data rights and controls
+      from: You can edit your User Data under
+      to: in your account
+    answers.deletion:
+      section: 2. Your personal data rights and controls
+      from: to request erasure of your account data
+      to: follow the steps on our
+    answers.object_or_limit:
+      section: 2. Your personal data rights and controls
+      from: Request that we stop processing all or
+      to: some of your personal data
+    answers.withdraw_consent:
+      section: 2. Your personal data rights and controls
+      from: Withdraw your consent to us collecting or
+      to: using your personal data
+    answers.complain:
+      section: 2. Your personal data rights and controls
+      from: Contact the Swedish Authority for Privacy Protection
+      to: local data protection authority
+    answers.requests:
+      section: 12. How to contact us
+      from: contact our Data Protection Officer
+      to: privacy@spotify.com
+  AU:
+    controllers.0:
+      section: 12. How to contact us
+      from: Spotify AB is the data controller
+      to: processed under this Policy
+    stated_data:
+      section: 3. Personal data we collect about you
+      from: your actions with the Spotify Service
+      to: engagement with ads
+    recipients:
+      section: 5. Sharing your personal data
+      from: help market Spotify’s (and our partners’) products
+      to: for anti-fraud purposes
+    regions:
+      section: 7. Transfer to other countries
+      from: This includes processing of your data in
+      to: apply where you live
+    transfers:
+      section: 7. Transfer to other countries
+      from: Transfers of personal data to countries listed
+      to: as the appropriate safeguard
+    retention.0:
+      section: 6. Data retention
+      from: We keep your personal data only as
+      to: essential business purposes
+    retention.1:
+      section: 6. Data retention
+      from: personal data you may input as part
+      to: deleted after 90 days
+    retention.2:
+      section: 6. Data retention
+      from: We also keep streaming history
+      to: life of an account
+    retention.3:
+      section: 6. Data retention
+      from: We keep some data until your Spotify
+      to: username and profile information
+    retention.4:
+      section: 3. Personal data we collect about you
+      from: All Age Check Data is deleted immediately
+      to: after the Age Check
+    answers.purposes:
+      section: 4. Our purpose for using your personal data
+      from: set up an account for you
+      to: including your content recommendations
+    answers.advertising:
+      section: Tailored advertising controls
+      from: You can control tailored advertising through the
+      to: Tailored Ads
+    answers.ai_training:
+      section: 4. Our purpose for using your personal data
+      from: This includes development and training of algorithmic
+      to: machine learning models
+    answers.ai_processing:
+      section: 4. Our purpose for using your personal data
+      from: so we can build and provide features
+      to: AI DJ and AI playlist
+    answers.ai_opt_out:
+      section: 2. Your personal data rights and controls
+      from: Spotify is processing your personal data on
+      to: legal basis of legitimate interests
+    answers.automated_decisions:
+      section: 2. Your personal data rights and controls
+      from: Spotify does not carry out this type
+      to: in the Spotify Service
+    answers.access:
+      section: 2. Your personal data rights and controls
+      from: To request a copy of your personal
+      to: Download your data
+    answers.correction:
+      section: 2. Your personal data rights and controls
+      from: You can edit your User Data under
+      to: in your account
+    answers.deletion:
+      section: 2. Your personal data rights and controls
+      from: to request erasure of your account data
+      to: follow the steps on our
+    answers.object_or_limit:
+      section: 2. Your personal data rights and controls
+      from: Request that we stop processing all or
+      to: some of your personal data
+    answers.withdraw_consent:
+      section: 2. Your personal data rights and controls
+      from: Withdraw your consent to us collecting or
+      to: using your personal data
+    answers.complain:
+      section: 2. Your personal data rights and controls
+      from: Contact the Swedish Authority for Privacy Protection
+      to: local data protection authority
+    answers.requests:
+      section: 12. How to contact us
+      from: contact our Data Protection Officer
+      to: privacy@spotify.com

@@ -1,0 +1,96 @@
+domain: roborock
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: provides details on how Roborock Inc.
+      to: and its affiliated companies
+    controllers.1:
+      section: CONTACT US
+      from: Beijing Roborock Technology Co., Ltd
+    stated_data:
+      section: FAQ
+      from: This includes map data, device status
+      to: anonymized usage information
+    recipients:
+      section: HOW WE ENTRUST OTHERS TO PROCESS, SHARE, TRANSFER AND PUBLICLY DISCLOSE YOUR PERSONAL INFORMATION
+      from: your information may be shared within Roborock
+      to: provide after-sales services
+    regions:
+      section: THE STORAGE LOCATION OF YOUR PERSONAL INFORMATION AND ITS CROSS-BORDER TRANSFER
+      from: We store the personal information collected in
+      to: Germany and the United States
+    transfers:
+      section: THE STORAGE LOCATION OF YOUR PERSONAL INFORMATION AND ITS CROSS-BORDER TRANSFER
+      from: are granted limited remote access to the
+      to: provide certain functions
+    retention.0:
+      section: HOW LONG WE RETAIN YOUR DATA
+      from: We retain your personal information within the
+      to: permitted by applicable law
+    retention.1:
+      section: '"Hello Rocky": Secure Voice Processing'
+      from: The audio is immediately deleted after
+      to: only on your robot
+    retention.2:
+      section: 'Video Calls: Instant Data Deletion After Use'
+      from: Once the call ends, the real-time
+      to: robot or in the app
+    retention.3:
+      section: Pet Snap & Pet Search
+      from: Withdrawing permission automatically deletes all photos
+    answers.purposes:
+      section: FAQ
+      from: Roborock only collects the data necessary to
+      to: improve your robot’s functionality
+    answers.sold:
+      section: HOW WE ENTRUST OTHERS TO PROCESS, SHARE, TRANSFER AND PUBLICLY DISCLOSE YOUR PERSONAL INFORMATION
+      from: We do not sell any personal information
+      to: to third parties
+    answers.advertising:
+      section: Product Updates and Promotions
+      from: If you’d like to receive the latest
+      to: unsubscribe button in the emails we send
+    answers.ai_training:
+      section: 'AI Obstacle Recognition: Internal Data Training'
+      from: Roborock's AI training uses only data from
+      to: not real users
+    answers.ai_processing:
+      section: 'AI Obstacle Recognition: On-Device Intelligence'
+      from: All AI computations are performed on-device
+      to: shared with third parties
+    answers.ai_companies:
+      section: 'AI Obstacle Recognition: On-Device Intelligence'
+      from: All AI computations are performed on-device
+      to: shared with third parties
+    answers.ai_opt_out:
+      section: FAQ
+      from: You can disable the "Hello Rocky" built-in
+      to: AI obstacle recognition related features
+    answers.access:
+      section: YOUR RIGHTS AND CHOICES
+      from: You have the right to request access
+      to: information we hold about you
+    answers.correction:
+      section: YOUR RIGHTS AND CHOICES
+      from: if you believe any information we hold
+      to: incorrect or incomplete
+    answers.deletion:
+      section: YOUR RIGHTS AND CHOICES
+      from: you have the right to delete your
+      to: personal information
+    answers.object_or_limit:
+      section: YOUR RIGHTS AND CHOICES
+      from: you may have the right to
+      to: scenarios
+    answers.withdraw_consent:
+      section: YOUR RIGHTS AND CHOICES
+      from: When we process personal information based on
+      to: methods described in this Policy
+    answers.complain:
+      section: YOUR RIGHTS AND CHOICES
+      from: the right to lodge complaints with the
+      to: data protection authorities
+    answers.requests:
+      section: CONTACT US
+      from: privacy@roborock.com or privacy@roborock-eu.com

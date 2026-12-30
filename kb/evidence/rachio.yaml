@@ -1,0 +1,71 @@
+domain: rachio
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Rain Bird Corporation and the affiliates and
+      to: Rachio, Inc
+    stated_data:
+      section: Categories of Personal Data Processed and Disclosed
+      from: Name, company name, email address, phone number
+      to: or other similar identifiers
+    recipients:
+      section: How We Disclose Your Personal Data
+      from: We may disclose personal data to third
+      to: Security services
+    regions:
+      section: How We Store Your Personal Data
+      from: We store your personal data using certain
+      to: United States and worldwide
+    transfers:
+      section: International Transfers of Your Personal Data
+      from: We either send it to a country
+      to: UK International Data Transfer Agreement
+    retention.0:
+      section: How Long We Keep Your Personal Data
+      from: We retain your personal data for as
+      to: retention policies and legal requirements
+    answers.purposes:
+      section: Categories of Personal Data Processed and Disclosed
+      from: create and update your account; initialize and
+      to: provide support
+    answers.sold:
+      section: Sale of Personal Data
+      from: Rain Bird does not sell your personal
+      to: under certain laws
+    answers.advertising:
+      section: Marketing Services
+      from: We may disclose personal data to marketing
+      to: to market our Services
+    answers.automated_decisions:
+      section: Emails
+      from: We may make decisions about you based
+      to: email marketing and advertisements
+    answers.access:
+      section: Privacy Rights
+      from: The right to request access to your
+      to: access to the personal data
+    answers.correction:
+      section: Privacy Rights
+      from: The right to request that inaccurate personal
+      to: completed if incomplete
+    answers.deletion:
+      section: Privacy Rights
+      from: The right to request erasure
+      to: how we use your data
+    answers.object_or_limit:
+      section: Privacy Rights
+      from: The right to restrict our processing
+      to: for direct marketing purposes
+    answers.withdraw_consent:
+      section: Basis of Processing
+      from: When we use your personal data based
+      to: you withdrew your consent
+    answers.complain:
+      section: Privacy Rights
+      from: The right to lodge a complaint
+      to: in your jurisdiction
+    answers.requests:
+      section: Privacy Rights
+      from: Requests regarding the above rights are to
+      to: Rachio Exercise your Privacy Rights

@@ -3,41 +3,116 @@ domain: airthings
 name: Airthings
 vendor: Airthings
 status: draft
-last_checked: '2026-12-25'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Airthings privacy notice
   url: https://www.airthings.com/legal/privacy-notice
-  version: Not dated
+  version: Effective 15 January 2025
 scope:
 - global
+categories: []
 controllers:
-- name: Airthings ASA (Oslo)
+- name: Airthings (Oslo)
   country: 'NO'
   role: controller
   source: https://www.airthings.com/legal/privacy-notice
-categories: []
 stated_data:
-  statement: Sensor data from the device to measure and analyse air quality, and data about the device; used to
-    improve the service and for other services such as the Radon Map.
+  statement: Name, email, username, password, phone number; sensor readings; device ID, name, type and location, such as postcode
+    or address; phone type, phone ID and IP address; support messages; and how you use the app and website. Sensor data used
+    to improve the service is anonymised.
   source: https://www.airthings.com/legal/privacy-notice
 recipients:
-  statement: Data processors working for Airthings; the reseller, if you bought the device from one, which may get
-    its sensor data under its own privacy policy; radon professionals, if you ask to be contacted; and others where
-    the law requires it.
+  statement: Data processors working for Airthings; the reseller, if you bought the device from one, which may see its sensor
+    data; radon professionals, if you ask to be contacted; authorities, where the law requires it. Anonymised data may go
+    to researchers.
   source: https://www.airthings.com/legal/privacy-notice
 regions:
   statement: Not stated in the policy.
   source: https://www.airthings.com/legal/privacy-notice
 transfers:
-  statement: Personal data may be transferred outside the EEA to provide services and where subcontractors are used,
-    with appropriate safeguards.
-  source: https://www.airthings.com/legal/privacy-notice
-training:
-  statement: Not stated in the policy.
+  statement: Data may leave the EEA under standard data protection clauses adopted or approved by the European Commission.
+    It is also certified under the EU-US Data Privacy Framework and its UK Extension.
   source: https://www.airthings.com/legal/privacy-notice
 retention:
 - data: Account data, including location
   period: Until you delete your account; then aggregated and kept for up to five years
   source: https://www.airthings.com/legal/privacy-notice
+- data: Data used with your consent
+  period: Until you withdraw consent, unless the law requires it to be kept
+  source: https://www.airthings.com/legal/privacy-notice
+- data: Parcel shipping data
+  period: 2 years after the last shipping date; then aggregated and kept for up to five years
+  source: https://www.airthings.com/legal/privacy-notice
+- data: Other personal data
+  period: As long as its purpose needs
+  source: https://www.airthings.com/legal/privacy-notice
+answers:
+  purposes:
+    statement: Run your account, provide air quality readings and advice, improve the service, support the Radon Map and research
+      with anonymised data, answer you, send marketing, and personalise content and adverts.
+    source: https://www.airthings.com/legal/privacy-notice
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.airthings.com/legal/privacy-notice
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email, text and in the app, and, with your consent, to choose adverts for you on other
+      platforms based on how you use the app and website. Withdraw consent by emailing support@airthings.com.
+    source: https://www.airthings.com/legal/privacy-notice
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.airthings.com/legal/privacy-notice
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.airthings.com/legal/privacy-notice
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.airthings.com/legal/privacy-notice
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.airthings.com/legal/privacy-notice
+  automated_decisions:
+    answer: some
+    statement: With your consent, you're put into groups based on how you use the app and website, to choose adverts, emails
+      and content. No other automated decisions are described.
+    source: https://www.airthings.com/legal/privacy-notice
+  access:
+    answer: 'yes'
+    statement: Ask for information about how your data is used, and a copy of it, free of charge.
+    source: https://www.airthings.com/legal/privacy-notice
+  correction:
+    answer: 'yes'
+    statement: Ask for your data to be corrected or completed.
+    source: https://www.airthings.com/legal/privacy-notice
+  deletion:
+    answer: 'yes'
+    statement: Ask for your data to be deleted or blocked, for example after you withdraw consent or object. Conditions can
+      apply.
+    source: https://www.airthings.com/legal/privacy-notice
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. You can also object to your data going to others or being used for a materially different purpose. Conditions
+      can apply.
+    source: https://www.airthings.com/legal/privacy-notice
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, most easily by emailing support@airthings.com.
+    source: https://www.airthings.com/legal/privacy-notice
+  complain:
+    answer: 'yes'
+    statement: To the Norwegian Data Protection Authority (Datatilsynet), its lead authority, including for cross-border complaints.
+    source: https://www.airthings.com/legal/privacy-notice
+  requests:
+    statement: Log in to your account, or email support@airthings.com. Californians can also call 800-674-9012. It answers
+      within 30 days.
+    source: https://www.airthings.com/legal/privacy-notice
+gaps:
+- The separate cookie page has not been read.

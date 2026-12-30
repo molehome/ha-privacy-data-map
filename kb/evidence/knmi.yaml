@@ -1,0 +1,55 @@
+domain: knmi
+policies:
+  main:
+    controllers.0:
+      section: Privacy
+      from: Dit is de privacyverklaring van het
+      to: Meteorologisch Instituut (KNMI)
+    stated_data:
+      section: Delen van persoonsgegevens
+      from: Dan vult u de benodigde
+      to: in het contactformulier in
+    recipients:
+      section: Delen van persoonsgegevens
+      from: Het KNMI deelt uw gegevens niet
+      to: aan een wettelijke verplichting
+    retention.0:
+      section: Delen van persoonsgegevens
+      from: Het KNMI verwijdert uw gegevens wanneer
+      to: niet meer nodig zijn
+    retention.1:
+      section: Delen van persoonsgegevens
+      from: Wij bewaren de gespreksgegevens
+      to: Daarna worden ze vernietigd
+    answers.purposes:
+      section: Hoe gaat het KNMI om met uw persoonsgegevens?
+      from: Het KNMI gebruikt uw persoonsgegevens alleen
+      to: dit staat aangegeven in het formulier
+    answers.advertising:
+      section: Gebruik van locatiegegevens in de KNMI-app
+      from: worden nooit gedeeld, verkocht
+      to: inclusief reclame of analyse
+    answers.access:
+      section: Gegevens inzien, aanpassen of verwijderen
+      from: U heeft het recht om de
+      to: computerbestand naar u te sturen
+    answers.correction:
+      section: Gegevens inzien, aanpassen of verwijderen
+      from: U heeft het recht om de
+      to: te corrigeren of te verwijderen
+    answers.deletion:
+      section: Gegevens inzien, aanpassen of verwijderen
+      from: U heeft het recht om de
+      to: te corrigeren of te verwijderen
+    answers.withdraw_consent:
+      section: Gegevens inzien, aanpassen of verwijderen
+      from: Daarnaast heeft u het recht
+      to: gegevensverwerking in te trekken
+    answers.complain:
+      section: Gegevens inzien, aanpassen of verwijderen
+      from: een klacht in te dienen
+      to: bij de Autoriteit Persoonsgegevens
+    answers.requests:
+      section: Gegevens inzien, aanpassen of verwijderen
+      from: Dit kan door een brief te
+      to: KNMI Algemeen

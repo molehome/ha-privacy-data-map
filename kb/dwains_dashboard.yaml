@@ -3,7 +3,7 @@ domain: dwains_dashboard
 name: Dwains Dashboard
 vendor: Dwains Dashboard (Dwain Scheeren)
 status: incomplete
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,16 +12,15 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
 - name: Dwain Scheeren (project author)
   country: Not stated
   role: not stated
   source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
-categories: []
 stated_data:
-  statement: 'Sent by the integration: every 12 hours, a request to the project''s update server carrying the installed
-    version number, which also reveals your IP address.'
-  source: https://github.com/dwainscheeren/dwains-lovelace-dashboard/blob/master/custom_components/dwains_dashboard/update.py
+  statement: Not stated in the policy.
+  source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
 recipients:
   statement: Not stated in the policy.
   source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
@@ -31,8 +30,73 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Any data
+  period: Not stated in the policy.
   source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+answers:
+  purposes:
+    statement: Not stated in the policy.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  sold:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  advertising:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  ai_training:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  ai_processing:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  ai_companies:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  ai_opt_out:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  automated_decisions:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  access:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  correction:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  deletion:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  object_or_limit:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  withdraw_consent:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  complain:
+    answer: not_checked
+    statement: No privacy policy found.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+  requests:
+    statement: Not stated in the policy.
+    source: https://dwainscheeren.github.io/dwains-lovelace-dashboard/
+notes:
+- Every 12 hours the integration asks the project's update server for updates, sending the installed version number, which
+  also reveals your IP address (https://github.com/dwainscheeren/dwains-lovelace-dashboard/blob/master/custom_components/dwains_dashboard/update.py,
+  read on 24 December 2026).
 gaps:
-- The project publishes no privacy policy we could find for its update server.
+- The project publishes no privacy policy we could find, for its update server or anything else. "Not stated in the policy"
+  here means there is no policy to read.

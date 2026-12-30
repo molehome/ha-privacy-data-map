@@ -1,0 +1,83 @@
+domain: discord
+policies:
+  main:
+    controllers.0:
+      section: Welcome!
+      from: If you reside in the European Economic
+      to: data controller” of your personal information
+    controllers.1:
+      section: Welcome!
+      from: For everyone else, Discord Inc
+      to: is the data controller
+    stated_data:
+      section: The information we collect
+      from: When you create a Discord account
+      to: sold, and other related actions
+    recipients:
+      section: How we disclose your information
+      from: Vendors who support our technical infrastructure
+      to: ownership of Discord or any of its assets
+    regions:
+      section: International data transfers
+      from: we process and store information on servers
+      to: servers and equipment in other countries
+    transfers:
+      section: International data transfers
+      from: When transferring data outside the EEA
+      to: EU-U.S. Data Privacy Framework
+    retention.0:
+      section: Data retention
+      from: We retain personal information until
+      to: or for legal compliance
+    answers.purposes:
+      section: How we use your information
+      from: We use your information to provide you
+      to: display them as you direct
+    answers.sold:
+      section: Welcome!
+      from: We don’t sell your personal information
+      to: personal information to third parties
+    answers.advertising:
+      section: How we use your information
+      from: We may use information to help us surface
+      to: Notifications” settings in Discord
+    answers.ai_training:
+      section: How we use your information
+      from: to develop features or machine learning models
+      to: safer and better to use
+    answers.ai_processing:
+      section: How we use your information
+      from: This processing can include use of
+      to: power and improve our services
+    answers.ai_opt_out:
+      section: How to control your privacy
+      from: We offer certain settings that allow you
+      to: otherwise help us improve Discord
+    answers.automated_decisions:
+      section: How we use your information
+      from: to create systems and models that can
+      to: against prohibited content or conduct
+    answers.access:
+      section: How to control your privacy
+      from: you can request a copy of your data
+      to: within 30 days
+    answers.correction:
+      section: Information about local privacy laws
+      from: can directly edit or delete information
+      to: rectify your personal data if it is incorrect
+    answers.deletion:
+      section: How to control your privacy
+      from: Deleting your account permanently deletes
+      to: anonymizes other data
+    answers.object_or_limit:
+      section: Information about local privacy laws
+      from: If you are located in certain regions
+      to: object to the processing of your personal data
+    answers.withdraw_consent:
+      section: How we use your information
+      from: You can revoke your consent at any time
+      to: mostly through our services directly
+    answers.requests:
+      section: Information about local privacy laws
+      from: If you have any questions about these rights
+      to: reach out to privacy@discord.com

@@ -1,0 +1,83 @@
+domain: myenergi
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: We are the controller for the personal data
+      to: and customer support
+    stated_data:
+      section: 3.2 What personal information we process and why?
+      from: it automatically transmits data to our servers
+      to: charge events and schedules, and energy usage
+    recipients:
+      section: 3.7 Who do we share your personal information with?
+      from: We share personal information within the myenergi group
+      to: deliver our services to you
+    regions:
+      section: 5 myenergi app and myaccount
+      from: The App and myaccount stores data
+      to: in the UK and EEA
+    transfers:
+      section: 3.8 Transferring your personal information internationally
+      from: If personal data is processed outside of these
+      to: UK GDPR and (EU) GDPR
+    retention.0:
+      section: 3.9 How long do we hold personal information?
+      from: We retain your personal data for only
+      to: is anonymised or destroyed
+    retention.1:
+      section: 5 myenergi app and myaccount
+      from: If you delete your App account
+      to: permanently deleted from our servers
+    retention.2:
+      section: 5 myenergi app and myaccount
+      from: we will continue to collect status and usage
+      to: connected to the internet
+    answers.purposes:
+      section: 3.2 What personal information we process and why?
+      from: so we can present the data to you
+      to: technical support enquiries
+    answers.advertising:
+      section: 4.1 Direct Marketing
+      from: we may contact you by email, push notifications
+      to: you may be interested in
+    answers.ai_processing:
+      section: 3.2 What personal information we process and why?
+      from: we have installed AI technology to support
+      to: audio and / or transcribed
+    answers.ai_opt_out:
+      section: 3.2 What personal information we process and why?
+      from: You can also ask to speak
+      to: call or webchat conversation
+    answers.automated_decisions:
+      section: 3.5 Automated decision making
+      from: We do not make any automated decisions
+      to: about you
+    answers.access:
+      section: 7 Your data protection rights
+      from: The right to access the personal information
+      to: hold about you
+    answers.correction:
+      section: 7 Your data protection rights
+      from: The right to rectification to correct
+      to: we hold about you
+    answers.deletion:
+      section: 7 Your data protection rights
+      from: The right to erasure to ask us
+      to: we hold about you
+    answers.object_or_limit:
+      section: 7 Your data protection rights
+      from: The right to object to the processing
+      to: applicable data protection laws
+    answers.withdraw_consent:
+      section: 3.3 Lawful basis for processing personal information
+      from: You can withdraw your consent
+      to: at any time
+    answers.complain:
+      section: 8 Supervisory Authority
+      from: You have the right to contact your data
+      to: your personal data is processed
+    answers.requests:
+      section: How to Contact us
+      from: you can contact our Data Protection Officer at
+      to: dpo@myenergi.com or write to

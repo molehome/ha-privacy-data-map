@@ -3,7 +3,8 @@ domain: openweathermap
 name: OpenWeatherMap
 vendor: OpenWeather
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,28 +13,29 @@ policies:
   version: Last updated 18 July 2022
 scope:
 - global
+categories:
+- location
 controllers:
 - name: OpenWeather Ltd (London)
   country: GB
   role: controller
   source: https://openweather.co.uk/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Identity, contact, financial, transaction and technical data about customers.
+  statement: 'For the API: how many requests you make and for which products. It says it doesn''t collect or store the locations
+    you ask for, your IP address or other request details. For customers: name, username, password, email, billing address,
+    payments. On the website: IP address, device and use.'
   source: https://openweather.co.uk/privacy-policy
 recipients:
-  statement: Shared within the OpenWeather Ltd group.
+  statement: Group companies in Latvia and the USA; professional advisers in the USA; UK tax and other authorities; and possible
+    investors or buyers of the business. Other companies get it for marketing only if you opt in. API usage isn't shared with
+    outside companies.
   source: https://openweather.co.uk/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://openweather.co.uk/privacy-policy
 transfers:
-  statement: Group sharing involves transfers outside the EEA, only to countries the European Commission has found
-    adequate.
-  source: https://openweather.co.uk/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: Sharing in its group sends data outside the EEA. It relies on binding corporate rules, and says data only goes
+    to countries the European Commission has found adequate.
   source: https://openweather.co.uk/privacy-policy
 retention:
 - data: Basic customer data (contact, identity, financial, transaction)
@@ -42,5 +44,78 @@ retention:
 - data: Anonymised data
   period: Indefinitely, for research or statistics
   source: https://openweather.co.uk/privacy-policy
+- data: API usage and website data
+  period: Not stated in the policy.
+  source: https://openweather.co.uk/privacy-policy
+answers:
+  purposes:
+    statement: Register you, deliver orders and take payment, manage its relationship with you, run and protect its business
+      and website, improve products and marketing through analytics, and suggest offers.
+    source: https://openweather.co.uk/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openweather.co.uk/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used to choose and send offers if you opted in, and other companies need your opt-in. Your company name and
+      business contact details may appear in its promotional material unless you opt out. You can stop marketing at any time.
+    source: https://openweather.co.uk/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openweather.co.uk/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openweather.co.uk/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openweather.co.uk/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openweather.co.uk/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openweather.co.uk/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask for a copy, usually free, or have it sent to you or another company in a machine-readable format. It says
+      rights apply "under certain circumstances".
+    source: https://openweather.co.uk/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Have incomplete or wrong data corrected. It may check the new data first.
+    source: https://openweather.co.uk/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask when there's no good reason to keep it, you objected successfully or it was used unlawfully. Basic customer
+      data is kept for six years.
+    source: https://openweather.co.uk/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to direct marketing, or to use based on legitimate interest because of your situation, and ask
+      for use to be suspended in set cases.'
+    source: https://openweather.co.uk/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. It mostly relies on consent only for marketing. Earlier
+      use stays lawful, and some services may stop.
+    source: https://openweather.co.uk/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: At any time, to the UK's Information Commissioner's Office. OpenWeather asks to hear from you first.
+    source: https://openweather.co.uk/privacy-policy
+  requests:
+    statement: Contact OpenWeather, for example at info@openweathermap.org or by post in London. It may ask you to prove who
+      you are, and tries to answer within a month.
+    source: https://openweather.co.uk/privacy-policy
 notes:
 - The integration sends your home's coordinates with your API key.
+- It promises never to sell the company names and business contact details it uses in promotional material. It says nothing
+  about selling other data.
+gaps:
+- The policy mentions financial data but doesn't say what that is.

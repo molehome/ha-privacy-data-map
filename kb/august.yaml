@@ -3,40 +3,123 @@ domain: august
 name: August
 vendor: August (Master Lock)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: August Privacy Policies
   url: https://august.com/pages/privacy-policy
-  version: Not dated
+  version: Last updated 22 February 2024
 scope:
 - global
-controllers:
-- name: Master Lock Company LLC (operates August)
-  country: US
-  role: controller
-  source: https://august.com/pages/privacy-policy
 categories:
 - security
 - occupancy
+controllers:
+- name: Master Lock Company LLC (operates August)
+  country: US
+  role: responsible for processing your data; parent company Fortune Brands Innovations, Inc.
+  source: https://august.com/pages/privacy-policy
 stated_data:
-  statement: Information from website visitors and users of August products and services.
+  statement: Name, email, password, phone; user and lock IDs, serial numbers and MAC address; who locks and unlocks, and when;
+    app and phone details; guests' contact details; messages; connected products you use; doorbell photos and videos. Location
+    for Auto-Unlock stays on your phone.
   source: https://august.com/pages/privacy-policy
 recipients:
-  statement: Service providers for hosting, development, maintenance, billing, app functionality, messaging and
-    customer support.
+  statement: Suppliers for hosting, maintenance, billing, messages, app functions and support; companies linked to its parent,
+    Fortune Brands Innovations; guests you invite; services you connect; a buyer of the business; and where the law requires.
+    California's section adds advertising and analytics services.
   source: https://august.com/pages/privacy-policy
 regions:
-  statement: August and its service providers store most collected information in the United States.
+  statement: August and its suppliers store most collected information in the United States.
   source: https://august.com/pages/privacy-policy
 transfers:
-  statement: For UK and EU users, August says it uses a variety of legal mechanisms; none is named.
-  source: https://august.com/pages/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: For UK and EU users, several legal mechanisms, including Standard Contractual Clauses approved by the European
+    Commission with its suppliers.
   source: https://august.com/pages/privacy-policy
 retention:
-- data: Collected information
-  period: As long as necessary for its purpose, under an internal retention schedule
+- data: Lock activity and app use
+  period: While your account is active, then at least 90 days after you delete it
   source: https://august.com/pages/privacy-policy
+- data: Doorbell camera photos and videos
+  period: Can be downloaded for up to 30 days, or as your subscription says; longer if needed for a valid police request
+  source: https://august.com/pages/privacy-policy
+- data: Other personal data
+  period: As long as its purpose needs, under an internal schedule. Anonymous or combined data may be kept indefinitely
+  source: https://august.com/pages/privacy-policy
+answers:
+  purposes:
+    statement: Run your account, app and locks, let in only you and your guests, give support, send updates, personalise and
+      improve the service, send marketing you agreed to, and follow the law.
+    source: https://august.com/pages/privacy-policy
+  sold:
+    answer: some
+    statement: It says it personalises and analyses use of its products without selling your data. Suppliers' cookies on its
+      websites may count as a "sale" under the law.
+    source: https://august.com/pages/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Marketing about its products goes out only with your consent, and each email has an unsubscribe link. California's
+      section says data is also disclosed to advertising services.
+    source: https://august.com/pages/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://august.com/pages/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://august.com/pages/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://august.com/pages/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://august.com/pages/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://august.com/pages/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data and how it's used. You can also view or download it in the app.
+    source: https://august.com/pages/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Change your phone number, email and preferences in the app, or contact August.
+    source: https://august.com/pages/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion in certain circumstances, or delete your data in the app. Guests need the lock owner's permission
+      to have their photos and videos removed.
+    source: https://august.com/pages/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'UK and EU: ask it to stop in certain circumstances, or to restrict use. California: say no to sale and limit
+      the use of sensitive data.'
+    source: https://august.com/pages/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: 'UK and EU: at any time. Everyone can unsubscribe from marketing emails.'
+    source: https://august.com/pages/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://august.com/pages/privacy-policy
+  requests:
+    statement: Email customerservice@mlock.com, call 1 (800) 308-9244 or write to Master Lock Company LLC, 6744 S Howell Avenue,
+      Oak Creek, WI 53154. Much of it can be done in the app. It may check who you are.
+    source: https://august.com/pages/privacy-policy
+user_controls:
+- statement: Auto-Unlock, which uses your location, works only if you agree in the app. You can turn location off on your
+    phone.
+  source: https://august.com/pages/privacy-policy
+notes:
+- The page holds two policies, one for the websites and one for products and services. The answers follow the products policy;
+  storage in the US, transfers and the UK and EU rights come from the websites policy.
+- The page says August locks and the app are for use in the US and Canada only.
+gaps:
+- The August cookie policy and the subscription terms have not been read.

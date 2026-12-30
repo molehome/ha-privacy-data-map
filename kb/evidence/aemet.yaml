@@ -1,0 +1,18 @@
+domain: aemet
+policies:
+  main:
+    controllers.0:
+      section: 2. Sistema de gestión de peticiones e ingresos de la AEMET
+      from: Agencia Estatal de Meteorología, C/
+      to: 28071 MADRID
+    stated_data:
+      section: Configuration
+      from: API Key from the website
+      to: weather forecast and sensor
+    answers.purposes:
+      section: AEMET OpenData
+      from: as a source for current meteorological data
+      to: your location
+    answers.requests:
+      section: 2. Sistema de gestión de peticiones e ingresos de la AEMET
+      from: 'Delegado de protección de datos: dpd@aemet.es'

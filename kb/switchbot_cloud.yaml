@@ -3,7 +3,8 @@ domain: switchbot_cloud
 name: SwitchBot Cloud
 vendor: SwitchBot (Wonderlabs)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,35 +13,117 @@ policies:
   version: Last updated 20 December 2026
 scope:
 - global
-controllers:
-- name: SWITCHBOT INC / WONDERLABS, INC. and affiliates
-  country: Not stated
-  role: controller
-  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 categories:
 - occupancy
 - images
+controllers:
+- name: SWITCHBOT INC (or WONDERLABS, INC. and affiliates)
+  country: Not stated
+  role: controller
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 stated_data:
-  statement: To enable product features, data such as device name, hardware model, firmware version, unique device
-    identifiers and IP address may be sent to SwitchBot; camera footage is stored if you activate cloud storage.
+  statement: Name, email, password, address, purchases; device names, IDs, MAC and IP address, Wi-Fi name; when devices are
+    used, readings, motion, battery and scenes; camera video if you turn on cloud storage; robot maps of your home. Fingerprints
+    and faces for locks stay on the device.
   source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 recipients:
-  statement: Third-party providers of infrastructure, technical support, cloud storage, customer support, payment
-    and logistics.
+  statement: Affiliates; suppliers for delivery, support, storage, security and websites; Google Analytics; services you connect,
+    such as Amazon Alexa and Google Assistant; authorities where the law requires; and a company it merges with or that buys
+    it.
   source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 regions:
-  statement: Stored and processed at SwitchBot, affiliate or service-provider facilities in Europe, the United States
-    or other countries.
+  statement: In the app, on your device, and on servers of SwitchBot, its affiliates or suppliers in Europe, the United States
+    or other countries, which aren't named.
   source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 transfers:
-  statement: 'To countries outside the EEA, mainly using Standard Contractual Clauses where there is no adequacy
-    decision.'
-  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
-training:
-  statement: 'AI products with cameras collect home video only with your consent and typically anonymise it first;
-    robot vacuums use the camera to spot obstacles. It doesn''t say whether your data trains AI models.'
+  statement: 'From the EEA to countries without an adequacy decision: mainly the European Commission''s Standard Contractual
+    Clauses, with a transfer risk assessment and extra measures such as encryption where they apply. Your explicit consent
+    is asked for where the law requires it.'
   source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 retention:
+- data: Personal information
+  period: While you use the products or your account is active, and as needed to provide services, follow the law, settle
+    disputes and enforce agreements. Then deleted or anonymised
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
 - data: Camera cloud recordings
-  period: According to your cloud storage subscription
+  period: According to your cloud storage plan. Expired videos are deleted automatically
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+- data: Operation logs
+  period: A fixed period, for example 30 days
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+answers:
+  purposes:
+    statement: Run, support and personalise the products; handle orders; improve and develop products; keep them secure and
+      prevent fraud; statistics; settle disputes; and, with your consent, send marketing.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell personal information. For California it adds that it wouldn't without notice, an opt-out
+      and your express consent.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Marketing by email or phone with your consent; contact it at any time to opt out. It and third parties also
+      use tracking to show more relevant adverts. It won't pass data on for direct marketing unless you expressly agree.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  ai_processing:
+    answer: some
+    statement: Some robots use a camera with AI to spot obstacles and furniture; it says these pictures aren't collected or
+      shared. AI hubs can collect home video, only with your consent and typically anonymised first.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  ai_opt_out:
+    answer: 'yes'
+    statement: 'For both AI uses it describes: AI hubs start only with your consent, which you can withdraw at any time, and
+      a robot''s AI function can be turned off, which also stops its camera.'
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  access:
+    answer: 'yes'
+    statement: See some of your data in your account on the website or app, or ask for access or a copy.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Correct some of your data in your account on the website or app, or ask for it to be changed.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask for data to be deleted, or delete your account in the app under Profile, Manage Accounts. If something
+      can't be deleted, it tells you why.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: Anyone can ask to limit use of their data. A right to object, including to direct marketing, is given to people
+      in the EEA and UK. It may refuse where the law allows.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent. Ask through the support site or by email.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the authority where you live if its answer doesn't satisfy you. In the EU, to the data protection authority
+      where you live or work, or where the breach happened.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+  requests:
+    statement: Use https://support.switch-bot.com or email the data protection officer at privacy@switch-bot.com. It replies
+      within 30 working days or the time the law sets, may check your identity, and may charge for excessive requests.
+    source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+user_controls:
+- statement: Camera video is stored in the cloud only if you activate the cloud storage service. Without it, preview images
+    of events are still kept on the server for a time.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+- statement: On robots with a camera, turning the AI function off stops the camera.
+  source: https://www.switch-bot.com/pages/switchbot-privacy-policy
+- statement: Disconnect a linked third-party account in the app settings or on that platform.
   source: https://www.switch-bot.com/pages/switchbot-privacy-policy

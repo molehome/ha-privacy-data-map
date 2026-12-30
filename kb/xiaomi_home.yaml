@@ -3,41 +3,125 @@ domain: xiaomi_home
 name: Xiaomi Home
 vendor: Xiaomi
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Xiaomi Privacy Policy
+- title: Xiaomi General Privacy Policy
   url: https://privacy.mi.com/all/en_GB/
-  version: Not dated
+  version: Updated 31 July 2026
 scope:
 - global
-controllers:
-- name: Xiaomi Technology Netherlands B.V. (for the EEA, UK and Switzerland)
-  country: NL
-  role: controller
-  source: https://privacy.mi.com/all/en_GB/
 categories:
 - occupancy
 - images
+controllers:
+- name: Xiaomi Technology Netherlands B.V. and Xiaomi Communications Co., Ltd. (EEA, UK and Switzerland)
+  country: NL/CN
+  role: joint controllers
+  source: https://privacy.mi.com/all/en_GB/
+- name: Xiaomi Communications Co., Ltd. and its global affiliates (elsewhere)
+  country: CN
+  role: controller; which company it is depends on where you live and the product
+  source: https://privacy.mi.com/all/en_GB/
 stated_data:
-  statement: Personal information described in the policy and in each product's own privacy notice; data may be
-    used for analysis, research and statistics to improve products.
+  statement: Depends on the product. Can include name, account ID, birth date, email, phone, address, payment details; device
+    IDs, IP address, connected devices and their settings; app use and logs; precise or approximate location; photos, videos
+    and other files synced to its cloud.
   source: https://privacy.mi.com/all/en_GB/
 recipients:
-  statement: Third-party service providers and business partners, including some outside the EEA, UK and Switzerland.
+  statement: Xiaomi companies; content, payment, delivery and other partners; advertising networks, platforms and measurement
+    firms; suppliers for hosting, analytics, support and marketing; developers on its platforms; advisers; authorities; and
+    investors or a buyer.
   source: https://privacy.mi.com/all/en_GB/
 regions:
-  statement: Stored on secure servers in controlled facilities; the policy points to each product's privacy notice
-    for locations.
+  statement: 'Outside mainland China, in data centres by region: the Netherlands for the EEA, UK and Switzerland; India for
+    India; Russia for Russia; Singapore for everywhere else.'
   source: https://privacy.mi.com/all/en_GB/
 transfers:
-  statement: Where no adequacy decision exists, Xiaomi generally relies on the European Commission's standard contractual
-    clauses.
+  statement: 'EEA, UK and Switzerland: adequacy decisions, or else standard contractual clauses, including for Xiaomi companies
+    in Singapore and limited remote access from mainland China. Elsewhere: whatever mechanism the law requires, with measures
+    such as encryption.'
   source: https://privacy.mi.com/all/en_GB/
-training:
-  statement: Data may be used for analysis and development, for example machine learning or model training, to improve
-    products and services.
+retention:
+- data: Personal information
+  period: 'No fixed period: as long as its purposes or the law need. Then, or after a deletion request is confirmed or the
+    service ends, it is deleted or anonymised'
   source: https://privacy.mi.com/all/en_GB/
+answers:
+  purposes:
+    statement: Provide, maintain and improve products, run your account, give support, keep things secure and prevent fraud,
+      send promotions, do research and statistics, personalise services and adverts, and follow the law.
+    source: https://privacy.mi.com/all/en_GB/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.mi.com/all/en_GB/
+  advertising:
+    answer: 'yes'
+    statement: Used for promotions and personalised adverts, combining data across devices and services, and shared with advertising
+      partners; with your consent where the law requires it. You can turn off Ad services in Settings, unsubscribe or contact
+      Xiaomi.
+    source: https://privacy.mi.com/all/en_GB/
+  ai_training:
+    answer: 'yes'
+    statement: Machine learning and model training is given as an example of its internal use of data to improve products.
+      It says this is done after the data is de-identified.
+    source: https://privacy.mi.com/all/en_GB/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.mi.com/all/en_GB/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.mi.com/all/en_GB/
+  ai_opt_out:
+    answer: some
+    statement: In the EEA, UK and Switzerland, data analysis and research to improve products rests on your consent, which
+      you can withdraw. No opt-out that names AI or model training is given.
+    source: https://privacy.mi.com/all/en_GB/
+  automated_decisions:
+    answer: some
+    statement: 'Only for adverts and personalisation: it builds profiles from your activity, use and preferences and puts
+      you into groups. It mentions no other automated decisions.'
+    source: https://privacy.mi.com/all/en_GB/
+  access:
+    answer: 'yes'
+    statement: Ask for a copy, free of charge; extra requests may cost a reasonable fee. You can also see some of your data
+      by signing in to your Xiaomi Account.
+    source: https://privacy.mi.com/all/en_GB/
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong or incomplete information to be put right, or change some of it yourself in your Xiaomi Account.
+    source: https://privacy.mi.com/all/en_GB/
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion where there's no compelling reason to keep the data, or delete your Xiaomi Account. Xiaomi
+      weighs up each request, and backups may take longer.
+    source: https://privacy.mi.com/all/en_GB/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to use based on legitimate interests, and to direct marketing at any time; and restrict use in
+      some cases, such as when you think it''s unlawful but don''t want the data erased.'
+    source: https://privacy.mi.com/all/en_GB/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. You may then lose some services or features. Earlier
+      use stays valid.
+    source: https://privacy.mi.com/all/en_GB/
+  complain:
+    answer: 'yes'
+    statement: To the regulator where you live. It names the Information Commissioner's Office for the UK and the Federal
+      Data Protection and Information Commissioner for Switzerland.
+    source: https://privacy.mi.com/all/en_GB/
+  requests:
+    statement: Use privacy.mi.com/support, or write to Xiaomi in The Hague (EEA, UK and Switzerland), Bengaluru (India) or
+      Singapore (elsewhere). It checks who you are, and rights depend on your local law.
+    source: https://privacy.mi.com/all/en_GB/
 notes:
 - The official Xiaomi Home integration talks to Xiaomi's cloud with your Xiaomi account.
+gaps:
+- Each Xiaomi product can have its own privacy notice, which comes first if the two differ. The one for the Mi Home app and
+  devices has not been read.

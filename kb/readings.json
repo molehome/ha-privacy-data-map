@@ -1,0 +1,1525 @@
+{
+ "aarlo": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "5275ce2c05c21715"
+ },
+ "airthings": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "3e59f45c3ed15728"
+ },
+ "aladdin_connect": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "491f3b6debe88387"
+ },
+ "alarmdotcom": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2ef46b916f2a45d8"
+ },
+ "alarmdotcom@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "82d3aa0a8425c7e7"
+ },
+ "alarmdotcom@ca": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "82fb479154c8457d"
+ },
+ "alarmdotcom@eu": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "028c800b1b86c39d"
+ },
+ "alarmdotcom@gb": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6623e79e9db59ae5"
+ },
+ "alexa_devices": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "966cf6345ab169c8"
+ },
+ "alexa_devices@au": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b313cbbbeabfbcfd"
+ },
+ "alexa_devices@ca": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d2dff0b51a7d46e2"
+ },
+ "alexa_devices@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9681e4063df1a4c8"
+ },
+ "alexa_devices@us": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "36fa3fc2a6754e97"
+ },
+ "alexa_media": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "1ff4c3b8b824c85d"
+ },
+ "alexa_media@au": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "467317abf3fcb03d"
+ },
+ "alexa_media@ca": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "dc80a085534b1646"
+ },
+ "alexa_media@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4ecfa352b4f45b66"
+ },
+ "alexa_media@us": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "77004d893eac720b"
+ },
+ "ambient_network": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9d28abd50c524479"
+ },
+ "ambient_station": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d5d1d9811f6a21ad"
+ },
+ "anker_solix": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2960864b3d5fe58c"
+ },
+ "anova": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "a21ed48dcc96e58c"
+ },
+ "ariston": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "359fc73c31cc5d40"
+ },
+ "ariston@au": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ceeaab66119585a3"
+ },
+ "ariston@ca": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "699eef9a1b6a4643"
+ },
+ "ariston@us": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6341af7ec08bd7be"
+ },
+ "audiconnect": {
+  "agreed": 10,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "ba6c8131eaa247d6"
+ },
+ "august": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ea4bf89c1c3d2a71"
+ },
+ "aurora": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c50f8d761a760502"
+ },
+ "base_power": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0c146e6410ae8a5e"
+ },
+ "bavariandata": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "1425e07bfab5ec36"
+ },
+ "bhyve": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "41fdd3e240b1f7fa"
+ },
+ "blink": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "e2692ff9dbff4c26"
+ },
+ "blitzortung": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "edb941ab7d4dda59"
+ },
+ "bring": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "298f918d9e4d6680"
+ },
+ "carbon_intensity": {
+  "agreed": 12,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "2ebe2e96726278e1"
+ },
+ "cloud": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f66be468717a7e03"
+ },
+ "cloudflare": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "95d61b8ce150c7f8"
+ },
+ "co2signal": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "bd35e6952e8b51a7"
+ },
+ "coinbase": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b46dd105ad7b1de7"
+ },
+ "coinbase@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f2dc4856a1905d64"
+ },
+ "coinbase@gb": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b737ba5094830fdc"
+ },
+ "connectlife": {
+  "agreed": 10,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "3d22ba3418a0c012"
+ },
+ "daikin_onecta": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4ee7ecdea8a2c183"
+ },
+ "decora_wifi": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "caaf97e1c23df0a3"
+ },
+ "discord": {
+  "agreed": 13,
+  "kept": {
+   "day": "2026-12-30",
+   "why": "Recipients now use the wording that a review led to and the maintainer accepted, as published on 30 December 2026."
+  },
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "23bbe322470707d6"
+ },
+ "dreame_vacuum": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f472a323fa60cb52"
+ },
+ "dreo": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "225e0d899e2243ec"
+ },
+ "duckdns": {
+  "agreed": 12,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "b4722a6cfa05c30e"
+ },
+ "easee": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9716c4c00af5af87"
+ },
+ "ecobee": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f300032a5da12b5d"
+ },
+ "ecoflow_cloud": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2da0d4eef24c0a1e"
+ },
+ "econet": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0851ee356d117d73"
+ },
+ "edge_tts": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4f9f88b810f6663f"
+ },
+ "electrolux_status": {
+  "agreed": 12,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "1d3c0d79d511fb74"
+ },
+ "elevenlabs": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "77d2e4c01b49dc78"
+ },
+ "emporia_vue": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "276c2d5bcf3cd111"
+ },
+ "energidataservice": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "fbc663fc2c1fea78"
+ },
+ "energyzero": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "1da587f3d0a79a84"
+ },
+ "environment_canada": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "9c12e5c9e3c36404"
+ },
+ "epic_games_store": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "747c138dde0186d1"
+ },
+ "eufy_security": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0e42bea74ec354f1"
+ },
+ "evohome": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "17d36efd47ca4de9"
+ },
+ "ezviz": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "a0fcbb38e8d4571d"
+ },
+ "fastdotcom": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "54601b841464ea55"
+ },
+ "flightradar24": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "520009dcddf892ec"
+ },
+ "fordpass": {
+  "agreed": 10,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "bebf88d8b907654d"
+ },
+ "fordpass@us": {
+  "agreed": 9,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "2da5aefea9a5a1e2"
+ },
+ "forecast_solar": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "eca9298b23eeeb25"
+ },
+ "fusion_solar": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "3f81648e654895a3"
+ },
+ "gardena_smart_system": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "e437ca5a0330357b"
+ },
+ "garmin_connect": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "577d94b2c09126d9"
+ },
+ "ge_home": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6ea14f343dbac552"
+ },
+ "github": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b0dbf89e74a8d622"
+ },
+ "google": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6fae77bb074e3fb2"
+ },
+ "google_assistant_sdk": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "79740102c9d5c35f"
+ },
+ "google_cloud": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "36c555a712b55564"
+ },
+ "google_drive": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "70b067a2a9433d38"
+ },
+ "google_home": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ca3855ba6ec9736d"
+ },
+ "google_mail": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "85021e99ce0251ce"
+ },
+ "google_sheets": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "091d27fc3a76e6bd"
+ },
+ "google_tasks": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "887ebc642faadc5b"
+ },
+ "google_translate": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "cbfbe9b254aea2b3"
+ },
+ "google_weather": {
+  "agreed": 9,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "1089c64e1f9a6722"
+ },
+ "govee": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "aea7f62d14217804"
+ },
+ "growatt_server": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "3b08b954af3225a9"
+ },
+ "hacs": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "55be598865077163"
+ },
+ "haier": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0420c2692f1bd39a"
+ },
+ "helios_forecast": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f6ee289facaca6b8"
+ },
+ "hive": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ed2e4926b975f431"
+ },
+ "home_connect": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ac6e2b9f60806d4e"
+ },
+ "home_connect_alt": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "bfec18d558871707"
+ },
+ "homematicip_cloud": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "bd2faa92342ba2e6"
+ },
+ "hon": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "06342ad77b9141c7"
+ },
+ "honeywell": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4a7de578f362e5f2"
+ },
+ "hubspace": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d9bc17be70e4ba76"
+ },
+ "husqvarna_automower": {
+  "agreed": 7,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "99d893da99f4626b"
+ },
+ "hydrawise": {
+  "agreed": 12,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "3c8eb764b6b7559b"
+ },
+ "icloud": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f847d5c795a94c6a"
+ },
+ "icloud3": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c1b9bae2f98a9f7a"
+ },
+ "ifttt": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "09d5545465ecac30"
+ },
+ "kia_uvo": {
+  "agreed": 11,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "4399ee8e1332464a"
+ },
+ "knmi": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ddea8c5a1e40005a"
+ },
+ "landroid_cloud": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9484cdac922ea813"
+ },
+ "lg_thinq": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2723e56ec6c7a119"
+ },
+ "litterrobot": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b1fca9190cb9cb65"
+ },
+ "marketplace": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b5ee5acef49fe9a6"
+ },
+ "mbapi2020": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "4a5203d104c7edf9"
+ },
+ "mbapi2020@us": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "df38b87fbb71c6fc"
+ },
+ "meater": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0214babe59f3c6ca"
+ },
+ "melcloud": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c1931a25296d2e0a"
+ },
+ "meross_cloud": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ef0c70410b4f9a27"
+ },
+ "met": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0efa7ec5d8627e9c"
+ },
+ "meteo_france": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d65555d8bd2d48b8"
+ },
+ "meteoalarm": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "512364431800ec40"
+ },
+ "metoffice": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "e4bcab5ffd864709"
+ },
+ "midea_auto_cloud": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c890f075010b44c7"
+ },
+ "miele": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9bf34605cba6a866"
+ },
+ "myenergi": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "96f1a22df883ae5f"
+ },
+ "mypyllant": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9b0aaac200f8681e"
+ },
+ "myskoda": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "bb5544c0bf9486b1"
+ },
+ "myuplink": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "394fd05b6e80e4e6"
+ },
+ "navimow": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "02d510ec6a05148e"
+ },
+ "nest": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "037fc808f8806ad6"
+ },
+ "nest_protect": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d2a0465bdcfd00d4"
+ },
+ "netatmo": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2c97988d8b31cb10"
+ },
+ "nordpool": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "26ab39b7d3984449"
+ },
+ "ntfy": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "8db9ddc5bcabd05b"
+ },
+ "nws": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "dcfd4267566435a6"
+ },
+ "nws_alerts": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "60af6405963fd216"
+ },
+ "octopus_energy": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "de7be0c59272a14f"
+ },
+ "onedrive": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c67266adec2b0bb9"
+ },
+ "open_meteo": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2a3d4ffa41269a6c"
+ },
+ "open_meteo_solar_forecast": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c8c01376c30a35bd"
+ },
+ "open_router": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "1290c1a976f7399e"
+ },
+ "openplantbook": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "5cdf440b152bb5cc"
+ },
+ "openuv": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9fc4e52a59d6c728"
+ },
+ "openweathermap": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "dee21649afcc51c1"
+ },
+ "overkiz": {
+  "agreed": 11,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "66f75ecceea0b94a"
+ },
+ "panasonic_cc": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "8ffaa03f5cedad44"
+ },
+ "petkit": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "994eed3ab1a2c5c9"
+ },
+ "pirateweather": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6ffed81c82a87bb9"
+ },
+ "playstation_network": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "611c35609da754d1"
+ },
+ "pushover": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "7545e723d95184de"
+ },
+ "rachio": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "a269b72632d831fd"
+ },
+ "renault": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "005adb2e71e8cf00"
+ },
+ "ring": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4b6fa81fb7291759"
+ },
+ "ring@gb": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "86edef306d988e44"
+ },
+ "ring@us": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4838e40af004b7ab"
+ },
+ "roborock": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "5a379fd5dc30e5ff"
+ },
+ "robovac_mqtt": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d09075a7ff64446e"
+ },
+ "samsungtv_smart": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f134fa9a7e29efeb"
+ },
+ "samsungtv_smart@au": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ce3aaa5ad4bb2ab7"
+ },
+ "samsungtv_smart@ca": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "78788c525d791651"
+ },
+ "samsungtv_smart@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0e060bee3b5ae425"
+ },
+ "samsungtv_smart@us": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "aceb787a20e912dc"
+ },
+ "schlage": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "a95427cd19a07897"
+ },
+ "sense": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6a84bb664b45bfef"
+ },
+ "sensibo": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "780c906eac960f46"
+ },
+ "skoda": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "141ed46051f8f5ee"
+ },
+ "sleepiq": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b6c6b08d5ef3e83c"
+ },
+ "smartthings": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0afcdcc2cf24d56f"
+ },
+ "smartthings@au": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "47436a31e0d63e8f"
+ },
+ "smartthings@ca": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "bdb75dd9235be22c"
+ },
+ "smartthings@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "3601584ecb9024b3"
+ },
+ "smartthings@us": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "36f1a939b0470894"
+ },
+ "smartthinq_sensors": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "e14899a6f735b2e5"
+ },
+ "smhi": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "10f05d3807f5df3a"
+ },
+ "solaredge": {
+  "agreed": 11,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "68c7d095f6f65fae"
+ },
+ "solcast_solar": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "21c6b5995af2da6c"
+ },
+ "solis": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c2bd8938721ad2b6"
+ },
+ "speedtestdotnet": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "679f5635c12f2c71"
+ },
+ "spotcast": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "e79bdf4bcfffc1cf"
+ },
+ "spotcast@au": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "11154a984372f51b"
+ },
+ "spotcast@ca": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "60cd980224be760e"
+ },
+ "spotcast@eu": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d2846811ae9816f2"
+ },
+ "spotcast@us": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d3e27f12d92f657a"
+ },
+ "spotify": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c5b5c36b23d52290"
+ },
+ "spotify@au": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "9d3f100b20b0205e"
+ },
+ "spotify@ca": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "8c2c18fc9e6f0eea"
+ },
+ "spotify@eu": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d74167c2fb1b633c"
+ },
+ "spotify@us": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2b5b312591ed00bc"
+ },
+ "steam_online": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "a1cfdea13e3a4b75"
+ },
+ "stellantis_vehicles": {
+  "agreed": 12,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "3bfe3a376c906508"
+ },
+ "surepetcare": {
+  "agreed": 8,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c47334e3c40cc837"
+ },
+ "switchbot_cloud": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f72a411bf2cab01c"
+ },
+ "tado": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2bd03a726becce01"
+ },
+ "tailscale": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "57db18470f1d9ac4"
+ },
+ "tankerkoenig": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c15c3899dba3ffc0"
+ },
+ "teamtracker": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6cc95ea3d31dfff7"
+ },
+ "telegram_bot": {
+  "agreed": 8,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6c29d262c210c358"
+ },
+ "tessie": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "123122ad608c3830"
+ },
+ "tibber": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "fc9805242d7c878b"
+ },
+ "tile": {
+  "agreed": 11,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "b6dff7b184ab91dc"
+ },
+ "todoist": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "59d707fefc04e2d3"
+ },
+ "tractive": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d07c202a7b88b2da"
+ },
+ "tuya": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "be14c8851720a09c"
+ },
+ "vag_connect": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "0759efdd8df0740b"
+ },
+ "verisure": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "8e8d07c107747947"
+ },
+ "vesync": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "bb739df35002b451"
+ },
+ "vicare": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6388fafba958a41e"
+ },
+ "volvo": {
+  "agreed": 13,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "a8aec67872ee5e19"
+ },
+ "wallbox": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "f24a174a9995be72"
+ },
+ "waqi": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "65878b0a98b7b2ed"
+ },
+ "waze_travel_time": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "b08a8c49def604a4"
+ },
+ "withings": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "8bbe787c343af690"
+ },
+ "wyzeapi": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "8c9ead7aeeb3d831"
+ },
+ "xbox": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "2af6228eab933018"
+ },
+ "xiaomi_cloud_map_extractor": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "4555ebf86a4741a9"
+ },
+ "xiaomi_home": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "d33ece542ea65a13"
+ },
+ "xiaomi_miot": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "c65a298b88a87446"
+ },
+ "xtend_tuya": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "ee0c23176995c6fe"
+ },
+ "yale": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "6408504eadbca0eb"
+ },
+ "yandex_smart_home": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "a9909a0422015202"
+ },
+ "yolink": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "67496bd36cd356fe"
+ },
+ "zaptec": {
+  "agreed": 9,
+  "of": 13,
+  "read": "web",
+  "settled": "2026-12-30",
+  "version": "3d1691ece87e265d"
+ },
+ "zonneplan_one": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2026-12-30",
+  "version": "e523c6a042132866"
+ }
+}

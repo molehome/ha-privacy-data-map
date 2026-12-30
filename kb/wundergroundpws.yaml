@@ -2,7 +2,7 @@
 domain: wundergroundpws
 name: Weather Underground PWS
 vendor: Weather Underground (The Weather Company)
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -15,38 +15,100 @@ policies:
   version: Effective 18 December 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: The Weather Company, LLC, with subsidiaries and affiliates
   country: US
   role: controller
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Connecting a personal weather station to Weather Underground lets The Weather Company use its local
-    atmospheric data in its services, as part of its forecast system.
+  statement: Connecting a personal weather station to Weather Underground lets The Weather Company use its local atmospheric
+    data in its services, as part of its forecast system.
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
 recipients:
-  statement: 'Advertising, analytics and technology vendors; marketing partners and affiliates; authorities and
-    others for legal or safety reasons; and parties to a sale or merger. Says it has sold or shared online
-    identifiers and other data with advertising vendors, as California law defines it.'
+  statement: Advertising, analytics and technology vendors; marketing partners and affiliates; authorities and others for
+    legal or safety reasons; and parties to a sale or merger. Says it has sold or shared online identifiers and other data
+    with advertising vendors, as California law defines it.
   source: https://trust.weather.com/en-US/privacy/privacy-policy
 regions:
-  statement: Its services are supported by servers and people inside and outside the United States; using them means
-    consenting to processing in the US and other jurisdictions.
+  statement: Its services are supported by servers and people inside and outside the United States; using them means consenting
+    to processing in the US and other jurisdictions.
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
 transfers:
-  statement: 'To the United States and other countries that may not have an adequacy decision; for the EU, EEA and UK
-    it uses the EU Standard Contractual Clauses.'
-  source: https://trust.weather.com/en-US/privacy/privacy-policy
-training:
-  statement: 'Uses your data to improve the performance and accuracy of its AI, including training its AI models.'
+  statement: To the United States and other countries that may not have an adequacy decision; for the EU, EEA and UK it uses
+    the EU Standard Contractual Clauses.
   source: https://trust.weather.com/en-US/privacy/privacy-policy
 retention:
 - data: Personal data
-  period: As long as needed to provide and improve the services, or longer if law requires; de-identified data may
-    be kept indefinitely
+  period: As long as needed to provide and improve the services, or longer if law requires; de-identified data may be kept
+    indefinitely
   source: https://trust.weather.com/en-GB/privacy/privacy-policy
+answers:
+  purposes:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  sold:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  advertising:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  ai_training:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  ai_processing:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  ai_companies:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  ai_opt_out:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  automated_decisions:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  access:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  correction:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  deletion:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  object_or_limit:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  withdraw_consent:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  complain:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
+  requests:
+    answer: not_checked
+    statement: Only the start of the policy could be read on 30 December 2026.
+    source: https://trust.weather.com/en-US/privacy/privacy-policy
 notes:
-- The integration reads your station's data, or nearby stations', from the Weather Underground API with your API
-  key.
+- The integration reads your station's data, or nearby stations', from the Weather Underground API with your API key.
+- On 24 December 2026 the policy said data is used to improve its AI, including training its AI models. That has not been
+  checked again.
+gaps:
+- 'Only the introduction and the headings could be read on 30 December 2026: the text under the headings, including AI, storage
+  and rights, did not come through. The facts shown are from the check on 24 December 2026.'

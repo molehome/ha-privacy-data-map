@@ -3,43 +3,120 @@ domain: yandex_smart_home
 name: Yandex Smart Home (custom)
 vendor: Yandex
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Yandex Privacy Policy
   url: https://yandex.com/legal/confidential/en/
-  version: Dated 26 August 2025
+  version: Effective 26 August 2025
 scope:
 - global
-controllers:
-- name: YANDEX LLC and affiliated entities
-  country: RU
-  role: controller
-  source: https://yandex.com/legal/confidential/en/
 categories:
 - audio
 - occupancy
+controllers:
+- name: YANDEX LLC, or its affiliates for some services or places
+  country: RU
+  role: controller
+  source: https://yandex.com/legal/confidential/en/
 stated_data:
-  statement: Information about users of Yandex products and services, including activity while using them.
+  statement: Name, phone, address, age; IP address, cookies, device, software and Wi-Fi data; searches, purchases, contacts,
+    files and other activity; location; payment cards; and data from partners. Voice recordings and smart home devices aren't
+    mentioned.
   source: https://yandex.com/legal/confidential/en/
 recipients:
-  statement: 'Yandex group companies; partners such as publishers, advertising networks and taxi companies;
-    advertisers; IT providers and consultants; security and identity-check companies; banks and payment
-    companies; regulators and courts where the law requires; and a buyer of the business.'
+  statement: Yandex group companies; publishers, advertising networks and advertisers; taxi companies; IT suppliers and consultants;
+    security and integrity checkers; payment companies and banks; authorities and courts; and a company that takes over a
+    service.
   source: https://yandex.com/legal/confidential/en/
 regions:
-  statement: 'Data about users in Russia is held in databases in Russia. Other storage countries aren''t named.'
+  statement: Data of Russian citizens is kept in databases in Russia. Data of people in the EEA is sent to Russia. Other storage
+    countries aren't named.
   source: https://yandex.com/legal/confidential/en/
 transfers:
-  statement: 'From the EEA to Russia, which has no European Commission adequacy decision, under Standard Contractual
-    Clauses. Where consent is needed for a transfer, using the services counts as giving it.'
+  statement: From the EEA to Russia, which the European Commission hasn't recognised as adequate, under Standard Contractual
+    Clauses. Where the law needs consent for a transfer, Yandex treats using its services as giving it.
   source: https://yandex.com/legal/confidential/en/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: As long as needed for its purpose or to meet legal requirements. No fixed periods are given
+  source: https://yandex.com/legal/confidential/en/
+- data: Emails and documents you store
+  period: As long as you have an account, unless you delete them
+  source: https://yandex.com/legal/confidential/en/
+answers:
+  purposes:
+    statement: Provide the services and your account, contact you, personalise services, adverts and offers, improve and develop
+      products, statistics and research, security and integrity checks, payments, and protect legal rights.
+    source: https://yandex.com/legal/confidential/en/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://yandex.com/legal/confidential/en/
+  advertising:
+    answer: 'yes'
+    statement: Used to personalise adverts and offers from your preferences and search history, and shared with advertisers
+      and advertising networks. You can turn personalised adverts off at https://yandex.ru/tune/adv.
+    source: https://yandex.com/legal/confidential/en/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://yandex.com/legal/confidential/en/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://yandex.com/legal/confidential/en/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://yandex.com/legal/confidential/en/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://yandex.com/legal/confidential/en/
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't do any profiling that could significantly affect your rights and freedoms.
+    source: https://yandex.com/legal/confidential/en/
+  access:
+    answer: some
+    statement: Where the law gives you the right. You can view your data in your account and download a copy. It doesn't list
+      the places.
+    source: https://yandex.com/legal/confidential/en/
+  correction:
+    answer: 'yes'
+    statement: Log in and correct your data yourself.
+    source: https://yandex.com/legal/confidential/en/
+  deletion:
+    answer: 'yes'
+    statement: Remove data yourself where the service allows it, or in the Data management section of your Yandex ID profile.
+      A right to ask for erasure applies where the law gives it.
+    source: https://yandex.com/legal/confidential/en/
+  object_or_limit:
+    answer: some
+    statement: Both, but only where the law gives you the right. It doesn't list the places.
+    source: https://yandex.com/legal/confidential/en/
+  withdraw_consent:
+    answer: some
+    statement: Only where the law gives you the right. It doesn't list the places.
+    source: https://yandex.com/legal/confidential/en/
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority responsible, if you're not satisfied with Yandex's answer.
+    source: https://yandex.com/legal/confidential/en/
+  requests:
+    statement: Log in to your account and use the options there, or use the feedback form on the Yandex support site. Its
+      data protection officer is at personal-data@yandex-team.ru for Russia and gdpr@yandex-team.ru elsewhere.
+    source: https://yandex.com/legal/confidential/en/
+user_controls:
+- statement: Manage personalised adverts or turn them off at https://yandex.ru/tune/adv.
+  source: https://yandex.com/legal/confidential/en/
+- statement: Remove data in the Data management section of your Yandex ID profile.
   source: https://yandex.com/legal/confidential/en/
 notes:
 - The integration exposes your Home Assistant devices to Yandex's Alice voice assistant.
 gaps:
-- The live page would not load on 24 December 2026, so this was checked against a copy of the policy saved on 24 October
-  2026.
+- Yandex says a service's own terms can change or add to this policy. The terms for Alice and the smart home service have
+  not been read.

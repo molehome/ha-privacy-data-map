@@ -1,0 +1,71 @@
+domain: yandex_smart_home
+policies:
+  main:
+    controllers.0:
+      section: 2. Who processes your personal information
+      from: which may include YANDEX LLC
+      to: or in specific jurisdictions
+    stated_data:
+      section: 4. What type of Personal information is collected by Yandex
+      from: information provided by you when you register
+      to: (geo)location information
+    recipients:
+      section: 7.2 Outside the Yandex Group
+      from: Partners, such as media publishers, advertising
+      to: banks and other financial organizations
+    regions:
+      section: 7.3 For users in Russia
+      from: Yandex records, systematizes, accumulates, stores
+      to: territory of the Russian Federation
+    transfers:
+      section: 7.3 For users in the EEA
+      from: Russia is a jurisdiction outside the European
+      to: Personal information transferred to Russia
+    retention.0:
+      section: 8. How long we store your Personal information
+      from: Yandex will only keep your Personal information
+      to: comply with legal and regulatory requirements
+    retention.1:
+      section: 8. How long we store your Personal information
+      from: the emails and documents, which are stored
+      to: you can delete them at any time
+    answers.purposes:
+      section: 5. Legal basis and purposes
+      from: to provide you with the Sites and
+      to: to develop new products, applications and services
+    answers.advertising:
+      section: 5. Legal basis and purposes
+      from: to personalize advertisements and/or commercial offers
+      to: Personal information available to Yandex
+    answers.automated_decisions:
+      section: 4. What type of Personal information is collected by Yandex
+      from: Yandex does not perform any form of
+      to: rights and freedoms
+    answers.access:
+      section: 9.1 What are your rights
+      from: If it is provided by applicable law
+      to: as processed by Yandex under this Policy
+    answers.correction:
+      section: 9.1 What are your rights
+      from: If you believe that any information we
+      to: correct your Personal information yourself
+    answers.deletion:
+      section: 8. How long we store your Personal information
+      from: If you wish to have any Personal
+      to: using interface of the Sites or Services
+    answers.object_or_limit:
+      section: 9.1 What are your rights
+      from: request the restriction of the processing
+      to: if it is provided by applicable law
+    answers.withdraw_consent:
+      section: 9.1 What are your rights
+      from: request erasure of your Personal information
+      to: processing of the Personal information
+    answers.complain:
+      section: 9.2 How can you exercise your rights
+      from: If you are not satisfied with
+      to: to the competent data protection authority
+    answers.requests:
+      section: 9.2 How can you exercise your rights
+      from: To exercise the above rights, please log
+      to: please contact Yandex

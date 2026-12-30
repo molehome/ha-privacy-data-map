@@ -3,7 +3,8 @@ domain: garmin_connect
 name: Garmin Connect
 vendor: Garmin
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,38 +13,120 @@ policies:
   version: Last updated 9 January 2026
 scope:
 - global
-controllers:
-- name: Garmin Würzburg GmbH (EEA, UK and Switzerland)
-  country: DE
-  role: controller
-  source: https://www.garmin.com/en-GB/privacy/connect/policy/
 categories:
 - health
 - location
+controllers:
+- name: Garmin Würzburg GmbH
+  country: DE
+  role: controller for the EEA, UK and Switzerland
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+- name: Garmin China Shanghai RHQ Co., Ltd.
+  country: CN
+  role: controller for mainland China
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+- name: Garmin International, Inc.
+  country: US
+  role: controller everywhere else
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
 stated_data:
-  statement: Activities and health data you upload, such as steps, distance, pace, calories, heart rate, sleep,
-    location, menstrual cycle information and hydration.
+  statement: Name, email or phone, password, date of birth; gender, height, weight; activities and health data you upload,
+    such as heart rate, sleep, location and menstrual cycle; device details; sync logs with IP address and location; messages
+    and contacts; purchases; support calls; app use.
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 recipients:
-  statement: 'Garmin group companies; apps and services you connect; emergency responders and your contacts, if you
-    use its rescue features; authorities where the law requires; and a buyer of the business.'
+  statement: Garmin companies; hosting (AWS, Google Cloud, Microsoft Azure, Cloudflare); email, text and payment suppliers;
+    Google Analytics, Firebase and AppDynamics; apps you connect; people you share with; rescuers and your contacts; authorities;
+    and a buyer of the business.
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 regions:
-  statement: Account data is stored on servers in the U.S., U.K. and/or Australia (mainland China has its own arrangement).
+  statement: Servers in the US, UK and/or Australia. For customers in mainland China, Garmin China's servers there.
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 transfers:
-  statement: 'Account data is stored in the United States, the United Kingdom or Australia. Transfers between Garmin
-    companies use model contractual clauses and the Data Privacy Frameworks.'
-  source: https://www.garmin.com/en-GB/privacy/connect/policy/
-training:
-  statement: Not stated in the policy.
+  statement: 'For the EEA, UK and Switzerland: approved model contract clauses between Garmin companies, and the EU-US and
+    Swiss-US Data Privacy Frameworks with the UK extension. Every Garmin company must follow this policy.'
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 retention:
 - data: Personal data
-  period: As long as your Garmin account is active, or as law requires
+  period: As long as your Garmin account is considered active, or as the law requires
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
+answers:
+  purposes:
+    statement: Run your account, analyse your activities and health, sync devices, run location, messaging and emergency features,
+      give support, take payments, send marketing if you agree, show relevant offers, study use, improve and develop products,
+      and prevent fraud.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  advertising:
+    answer: 'yes'
+    statement: Marketing messages only if you agree; stop them in your account or with the unsubscribe link. Garmin offers
+      in its apps may be chosen using your gender, devices and activity, without sharing data with others for this. No opt-out
+      is given for those.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  automated_decisions:
+    answer: 'no'
+    statement: It says it makes no decisions by algorithm or other automated means that significantly affect you.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  access:
+    answer: 'yes'
+    statement: See and export your data at any time in the Account Management Center.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  correction:
+    answer: 'yes'
+    statement: Correct it at any time in the Account Management Center.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  deletion:
+    answer: 'yes'
+    statement: Delete it at any time in the Account Management Center.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  object_or_limit:
+    answer: some
+    statement: You can turn off marketing and notification emails and control who sees your activities. This policy gives
+      no general right to object or limit; it points to a separate page on rights where you live.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time in your account, for uses based on consent, such as uploading activities, optional analysis features,
+      connected apps and marketing.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
+  requests:
+    statement: Sign in to the Account Management Center. Or email euprivacy@garmin.com (EEA, UK, Switzerland), cnprivacy@garmin.com
+      (mainland China) or privacy@garmin.com (elsewhere).
+    source: https://www.garmin.com/en-GB/privacy/connect/policy/
 user_controls:
-- statement: Activity data is set to Private by default.
+- statement: Activity data is private by default. You choose who can see it in your account.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+- statement: Disconnect other apps from your account to stop sharing data with them.
+  source: https://www.garmin.com/en-GB/privacy/connect/policy/
+- statement: Uploading activities to your account is optional, and the device works without it.
   source: https://www.garmin.com/en-GB/privacy/connect/policy/
 notes:
 - The integration reads your Garmin Connect health and activity data into Home Assistant.
+- If you are opted in to product improvement, activity and health data is also used for internal research and development.
+  In the EEA, UK and Switzerland this needs your consent.
+gaps:
+- The separate pages "Your Data Protection Rights", "CCPA Privacy Notice", Data Privacy Framework Notice, Cookie Policy and
+  Garmin Pay details have not been read.

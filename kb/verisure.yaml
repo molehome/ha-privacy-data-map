@@ -3,39 +3,125 @@ domain: verisure
 name: Verisure
 vendor: Verisure
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Verisure UK privacy notice
   url: https://www.verisure.co.uk/privacy-notice
-  version: Not dated
+  version: Last updated July 2026
 scope:
 - GB
+categories:
+- security
+- images
+- occupancy
 controllers:
 - name: Verisure Services (UK) Ltd
   country: GB
   role: controller
   source: https://www.verisure.co.uk/privacy-notice
-categories:
-- security
-- images
-- occupancy
 stated_data:
-  statement: Personal data from using Verisure's website, app and products, including identity information and system
-    access data.
+  statement: Contact, login, order and payment details; alarm times, how it was set and by whom; pictures, video and audio
+    when an alarm is triggered or checked; recorded calls; location of protected places and, if you agree, your phone; emergency
+    contacts; health needs you share; IP address and device details.
   source: https://www.verisure.co.uk/privacy-notice
 recipients:
-  statement: 'Verisure Group companies; service providers, including Experian for postcode-level analysis; and law
-    enforcement, courts and government bodies where required.'
+  statement: Verisure companies; cloud, IT, phone, payment and debt collection suppliers; couriers; guards (Aura); police;
+    Experian (postcodes); social networks such as Meta, TikTok and Snapchat; Google and Microsoft; a buyer of the business;
+    courts and authorities.
   source: https://www.verisure.co.uk/privacy-notice
 regions:
-  statement: Not stated in the policy.
+  statement: In the UK, EU or EEA as a rule. Google Analytics data from the website may go to a server in the United States.
   source: https://www.verisure.co.uk/privacy-notice
 transfers:
-  statement: Verisure may transfer personal data to other Verisure Group companies under an intra-group agreement.
+  statement: An agreement between Verisure companies. Companies outside the UK, the EEA and countries with adequate protection
+    must agree by contract to treat data much as Verisure does.
   source: https://www.verisure.co.uk/privacy-notice
-training:
-  statement: 'AI turns recorded customer calls into transcripts, which are anonymised and analysed to improve its
-    services and support. It doesn''t say whether your data trains AI models.'
+retention:
+- data: Recorded phone calls
+  period: '2 years. Anonymised transcripts and AI results: up to 3 years from the call'
   source: https://www.verisure.co.uk/privacy-notice
+- data: Alarm images and video
+  period: It says they're captured without being stored, and gives no period
+  source: https://www.verisure.co.uk/privacy-notice
+- data: Everything else
+  period: 'No fixed period: as long as contracts or the law need'
+  source: https://www.verisure.co.uk/privacy-notice
+answers:
+  purposes:
+    statement: Provide the alarm service, market to you, run surveys, develop the business, group customers by type of area,
+      check call quality, defend legal claims and follow the law.
+    source: https://www.verisure.co.uk/privacy-notice
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.verisure.co.uk/privacy-notice
+  advertising:
+    answer: 'yes'
+    statement: Used for email and phone marketing, marketing profiles and social media adverts, including matching customer
+      lists on Meta, Nextdoor, TikTok and Snapchat. Opt out at any time by contacting it or using the unsubscribe link.
+    source: https://www.verisure.co.uk/privacy-notice
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.verisure.co.uk/privacy-notice
+  ai_processing:
+    answer: some
+    statement: 'For recorded phone calls: AI may turn them into transcripts, which are anonymised and analysed. AI isn''t
+      mentioned for alarm images or device data.'
+    source: https://www.verisure.co.uk/privacy-notice
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.verisure.co.uk/privacy-notice
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.verisure.co.uk/privacy-notice
+  automated_decisions:
+    answer: some
+    statement: It builds marketing profiles of customers and possible customers. It mentions no other automated decisions.
+    source: https://www.verisure.co.uk/privacy-notice
+  access:
+    answer: 'yes'
+    statement: Under certain conditions, once it has checked who you are. A portable copy covers only data you gave it that
+      is used by consent or contract.
+    source: https://www.verisure.co.uk/privacy-notice
+  correction:
+    answer: 'yes'
+    statement: Challenge data that is wrong or incomplete and have it corrected, completed or removed.
+    source: https://www.verisure.co.uk/privacy-notice
+  deletion:
+    answer: 'yes'
+    statement: On certain grounds. It may refuse, for example because of legal duties, legal claims or set retention periods.
+    source: https://www.verisure.co.uk/privacy-notice
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, under certain conditions. Objecting has to relate to your own situation and covers uses based on a legitimate
+      interest.
+    source: https://www.verisure.co.uk/privacy-notice
+  withdraw_consent:
+    answer: 'yes'
+    statement: For future use, where your data is used with your consent.
+    source: https://www.verisure.co.uk/privacy-notice
+  complain:
+    answer: 'yes'
+    statement: To Verisure, which confirms receipt within 30 days, or to the Information Commissioner's Office (ICO).
+    source: https://www.verisure.co.uk/privacy-notice
+  requests:
+    statement: Email, or use the online form linked from the notice. The data protection officer can also be reached by post
+      in Newcastle upon Tyne. It checks who you are.
+    source: https://www.verisure.co.uk/privacy-notice
+user_controls:
+- statement: Turn off location for the app in your phone's settings. Some features then stop working.
+  source: https://www.verisure.co.uk/privacy-notice
+- statement: Turn off push notifications in your phone's settings.
+  source: https://www.verisure.co.uk/privacy-notice
+notes:
+- In Comfort Mode, camera images are kept in the customer's own Amazon Web Services account or SD card, which the notice says
+  Verisure can't access.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The notice points to separate notices for residential customers, visitors and businesses, which have not been read.

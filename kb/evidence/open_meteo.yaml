@@ -1,0 +1,55 @@
+domain: open_meteo
+policies:
+  main:
+    controllers.0:
+      section: Privacy
+      from: OpenMeteo GmbH acts as an independent data controller
+      to: described in this privacy notice
+    stated_data:
+      section: Free Non-Commercial API Service
+      from: We may collect non-personal information, such as
+      to: information such as geographical coordinates
+    recipients:
+      section: Subscription to Paid API Services
+      from: We may share your personal with Stripe
+      to: delivering our service
+    retention.0:
+      section: Free Non-Commercial API Service
+      from: All log files will be deleted
+      to: period of 90 days
+    retention.1:
+      section: Subscription to Paid API Services
+      from: after a period of 90 days, all individual
+      to: number of API calls per day
+    retention.2:
+      section: Subscription to Paid API Services
+      from: We will retain your personal information for
+      to: required or permitted by law
+    answers.purposes:
+      section: Free Non-Commercial API Service
+      from: for technical reasons such as server maintenance
+      to: For troubleshooting purposes
+    answers.sold:
+      section: Blog and Newsletter
+      from: We use this information solely for the purpose
+      to: with any third-party providers
+    answers.advertising:
+      section: Website of Open-Meteo.com
+      from: We do not engage in any advertising
+      to: use any personal information
+    answers.access:
+      section: Subscription to Paid API Services
+      from: You have the right to access, update
+      to: delete your personal information
+    answers.correction:
+      section: Subscription to Paid API Services
+      from: You have the right to access, update
+      to: delete your personal information
+    answers.deletion:
+      section: Subscription to Paid API Services
+      from: You have the right to access, update
+      to: delete your personal information
+    answers.requests:
+      section: Subscription to Paid API Services
+      from: If you wish to exercise any of these
+      to: using the information provided below

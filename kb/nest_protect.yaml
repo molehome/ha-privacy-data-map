@@ -3,7 +3,8 @@ domain: nest_protect
 name: Nest Protect (custom)
 vendor: Google
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,9 +13,17 @@ policies:
   version: Effective 10 December 2026
 - title: Google Home & Nest Privacy Hub
   url: https://support.google.com/googlenest/answer/9415830
-  version: Not checked
+  version: Not dated
+- title: Google Nest commitment to privacy in the home
+  url: https://support.google.com/googlenest/answer/9849262
+  version: Not dated
 scope:
 - global
+categories:
+- occupancy
+- images
+- audio
+- energy
 controllers:
 - name: Google LLC (UK users)
   country: US
@@ -24,27 +33,106 @@ controllers:
   country: IE
   role: controller
   source: https://policies.google.com/privacy?hl=en-gb&gl=uk
-categories:
-- occupancy
-- images
-- audio
-- energy
 stated_data:
-  statement: Sensor data (motion, light, temperature, humidity, CO and smoke), heating usage and device state, audio
-    and video from cameras and microphones.
+  statement: Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement;
+    and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical
+    details.
   source: https://support.google.com/googlenest/answer/9415830
 recipients:
-  statement: Video, audio and home sensor readings are kept separate from advertising and not used for ad personalisation.
-  source: https://support.google.com/googlenest/answer/9849262
+  statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed accounts;
+    others with your consent; and authorities or others for legal reasons. Some partners may collect browser or device information
+    for adverts and measurement.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
 regions:
-  statement: May be processed on servers outside the user's country.
+  statement: Servers around the world, so data may be processed outside the country where you live. No countries are named.
   source: https://policies.google.com/privacy?hl=en-gb&gl=uk
 transfers:
-  statement: Says it complies with certain legal frameworks on data transfer, listed on a separate page.
+  statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks on data
+    transfer, listed on a separate page.
   source: https://policies.google.com/privacy?hl=en-gb&gl=uk
 retention:
-- data: General
-  period: Depends on data type and settings; some deleted automatically, some kept until account deletion
+- data: Personal information
+  period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you delete your account.
+    Some is kept longer, for example for security, fraud prevention or financial records'
   source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+- data: Sensor readings
+  period: Deleted when you delete your account
+  source: https://support.google.com/googlenest/answer/9849262
+- data: Use of Nest thermostats, cameras, doorbells, locks and alarms
+  period: Deleted when you delete your account
+  source: https://support.google.com/googlenest/answer/9415830
+answers:
+  purposes:
+    statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe, and tell you
+      about Google products, services and updates.
+    source: https://support.google.com/googlenest/answer/9415830
+  sold:
+    answer: 'no'
+    statement: Says it will never sell your personal information to anyone.
+    source: https://support.google.com/googlenest/answer/9849262
+  advertising:
+    answer: some
+    statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant can be,
+      as text, and Google may promote its own products based on device use. You can turn off personalised adverts and unsubscribe
+      from emails.
+    source: https://support.google.com/googlenest/answer/9415830
+  ai_training:
+    answer: some
+    statement: With Gemini for Home and Home History on, your requests help train generative AI models. Smoke alarm data isn't
+      mentioned.
+    source: https://support.google.com/googlenest/answer/9415830
+  ai_processing:
+    answer: some
+    statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices, usage data included.
+      It doesn't say whether smoke alarms are among them.
+    source: https://support.google.com/googlenest/answer/9415830
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  ai_opt_out:
+    answer: some
+    statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept for up to
+      24 hours.'
+    source: https://support.google.com/googlenest/answer/9415830
+  automated_decisions:
+    answer: some
+    statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age. Automated
+      systems also choose personalised adverts and content. No other decisions about you are described.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  access:
+    answer: 'yes'
+    statement: See and export what's in your Google Account at any time. The European section adds a right to ask for access.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  correction:
+    answer: 'yes'
+    statement: Review and update information in your Google Account or the service you use. The European section adds a right
+      to ask for updates.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  deletion:
+    answer: 'yes'
+    statement: Delete items, products or your whole account at any time. Some data is kept longer, for example for security
+      or financial records.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  object_or_limit:
+    answer: some
+    statement: Both, where EU or UK data protection law applies. Everyone can change personalisation, history and advert settings.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  withdraw_consent:
+    answer: some
+    statement: The European section gives a right to withdraw consent at any time.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  complain:
+    answer: some
+    statement: To your local data protection authority, where EU or UK data protection law applies.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  requests:
+    statement: Use the privacy controls in your Google Account. For other questions or requests about your rights, contact
+      Google and its data protection office through the link in the policy.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
 notes:
 - This custom integration reads Nest Protect smoke and CO alarms through your Google account.
+- Google's Nest pages say video, audio and sensor readings go to third-party apps and services only if you or someone in your
+  home gives permission.
+gaps:
+- Linked Google pages on retention periods and data transfer frameworks haven't been read.

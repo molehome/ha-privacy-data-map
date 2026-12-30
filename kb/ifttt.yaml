@@ -3,41 +3,107 @@ domain: ifttt
 name: IFTTT
 vendor: IFTTT
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: IFTTT Privacy Policy (in IFTTT's terms)
   url: https://ifttt.ai/terms#privacy-policy
-  version: Not dated
+  version: As of 17 November 2026
 scope:
 - global
+categories: []
 controllers:
 - name: IFTTT, Inc.
   country: US
   role: controller
   source: https://ifttt.ai/terms#privacy-policy
-categories: []
 stated_data:
-  statement: Registration information including email address and password, and information third-party services
-    send IFTTT when you sign in with them or share through them.
+  statement: Name, email, postal address, phone, password; content your Applets handle and accounts you link; purchases; IP
+    address, device IDs, browsing and usage; session recordings of clicks, scrolls and keystrokes; location; and, if you allow
+    it in the app, contacts, photos and calendar.
   source: https://ifttt.ai/terms#privacy-policy
 recipients:
-  statement: Third-party service providers, for example for web analytics.
+  statement: Suppliers for payments, fraud prevention, advertising, analytics, hosting and telecoms; partners and joint ventures;
+    services you connect; other users where you share; group companies; law enforcement; and a buyer of the business or its
+    assets.
   source: https://ifttt.ai/terms#privacy-policy
 regions:
-  statement: The service is hosted and operated in the United States through IFTTT and its service providers.
+  statement: Servers in the United States, and possibly other countries, which aren't named.
   source: https://ifttt.ai/terms#privacy-policy
 transfers:
-  statement: If you live outside the US, your data is processed in the US, where laws may differ.
-  source: https://ifttt.ai/terms#privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: No safeguards are named. It says that by using the service you authorise it to move your data to the US, where
+    the law may differ.
   source: https://ifttt.ai/terms#privacy-policy
 retention:
 - data: Personal data
-  period: As long as your account is open or as needed to provide the service; longer where legally required
+  period: While your account is open or as needed to provide the service; longer for legal duties, disputes, unpaid fees or
+    where the law allows. Data that no longer identifies you may be kept after that
   source: https://ifttt.ai/terms#privacy-policy
-user_controls:
-- statement: IFTTT says it does not sell or rent your personal information to third parties without your consent.
-  source: https://ifttt.ai/terms#privacy-policy
+answers:
+  purposes:
+    statement: Run, improve, understand and personalise the service, process orders, give support, contact you about updates
+      and offers, market its products, prevent fraud and harm, enforce its terms and follow the law.
+    source: https://ifttt.ai/terms#privacy-policy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell or rent your personal information to third parties unless you explicitly consent.
+    source: https://ifttt.ai/terms#privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used to send you offers and promote its services, and shared with ad networks. It says third parties don't
+      get it for their own direct marketing. People in the EU, UK, Liechtenstein, Norway and Iceland can object to direct
+      marketing; no other opt-out is given.
+    source: https://ifttt.ai/terms#privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ifttt.ai/terms#privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ifttt.ai/terms#privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ifttt.ai/terms#privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ifttt.ai/terms#privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://ifttt.ai/terms#privacy-policy
+  access:
+    answer: 'yes'
+    statement: Any user can export their IFTTT data from their profile and is emailed a JSON file.
+    source: https://ifttt.ai/terms#privacy-policy
+  correction:
+    answer: some
+    statement: Anyone can change their email address and contact details in the settings. A right to have any wrong or incomplete
+      data corrected is given only to people in the EU, UK, Liechtenstein, Norway and Iceland.
+    source: https://ifttt.ai/terms#privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Any user can delete their account from their profile, or ask IFTTT to do it with a form.
+    source: https://ifttt.ai/terms#privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'Both, but only for people in the EU, UK, Liechtenstein, Norway and Iceland: object to some uses, such as direct
+      marketing, or ask for use to be restricted.'
+    source: https://ifttt.ai/terms#privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: At any time, for people in the EU, UK, Liechtenstein, Norway and Iceland, where your data is used with your
+      consent.
+    source: https://ifttt.ai/terms#privacy-policy
+  complain:
+    answer: some
+    statement: To the supervisory authority of your country, for people in the EU, UK, Liechtenstein, Norway and Iceland.
+    source: https://ifttt.ai/terms#privacy-policy
+  requests:
+    statement: Export or delete from your profile, or use the contact form. People in the EU, UK, Liechtenstein, Norway and
+      Iceland can email IFTTT@gdpr-rep.com. You may have to prove your identity.
+    source: https://ifttt.ai/terms#privacy-policy

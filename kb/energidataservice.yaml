@@ -3,7 +3,8 @@ domain: energidataservice
 name: Energi Data Service
 vendor: Energinet
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,33 +13,106 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
 - name: Energinet (Danish public enterprise)
   country: DK
-  role: controller
+  role: controller; the group company you deal with is responsible, and the section on Energi Data Service doesn't name which
+    one
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
-categories: []
 stated_data:
-  statement: When you use Energi Data Service, Energinet processes data for statistical analysis of the website's
-    use and for newsletters you subscribe to; using its API counts as consent to that processing.
+  statement: 'When you use Energi Data Service: your IP address if you use the API or accept optional cookies, and your name
+    and email address if you subscribe to newsletters.'
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 recipients:
-  statement: 'Suppliers and advisers acting for Energinet; Energinet group companies; and people who request access
-    to documents under Danish rules.'
+  statement: Suppliers and advisers working on Energinet's behalf, who can't use it for themselves; Energinet's group companies;
+    people who ask for access to documents under the applicable rules; and the Danish National Archives.
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 regions:
-  statement: 'Generally only in EU and EEA countries; in individual cases, partners in other countries.'
+  statement: Generally only in EU and EEA countries. In individual cases, with partners in other countries, which aren't named.
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 transfers:
-  statement: In individual cases data may go to partners in third countries, on the basis of European Commission
-    adequacy decisions or standard contractual clauses.
-  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
-training:
-  statement: Not stated in the policy.
+  statement: Transfers to partners outside the EU and EEA always rest on a European Commission adequacy decision or on standard
+    contractual clauses.
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 retention:
-- data: Technical information, including log data
-  period: 6 to 13 months, then deleted
+- data: Use of the API
+  period: Deleted after 3 months
   source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+- data: Technical information, including log data
+  period: 6 months, then deleted
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+- data: Newsletter subscription
+  period: Deactivated when you unsubscribe and fully deleted after 6 months at most
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+- data: Information covered by Energinet's archiving duty
+  period: Regularly passed to the Danish National Archives, so it may be kept longer
+  source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+answers:
+  purposes:
+    statement: Statistics on how the website is used, and newsletters on topics you subscribe to. It says using the API counts
+      as consent to processing for this purpose.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  advertising:
+    answer: some
+    statement: Only newsletters you sign up for, about topics you choose. You can unsubscribe. No other marketing or advertising
+      is mentioned for this service.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't use automated decision-making or profiling when it processes personal data.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  access:
+    answer: 'yes'
+    statement: Ask for the data held about you. A request can be refused if it would harm other people's rights or weightier
+      private or public interests. In certain cases you can have your data moved elsewhere.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  correction:
+    answer: 'yes'
+    statement: Contact Energinet and tell it what is wrong.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  deletion:
+    answer: 'yes'
+    statement: In certain cases, such as when the data is no longer needed, was used unlawfully, or you withdraw consent and
+      there's no other legal ground.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object, and use stops if Energinet finds the objection justified. You can ask it to restrict
+      use, for example while it checks whether data is correct.'
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: Withdrawing consent is listed as a reason to have your data deleted, if there's no other legal ground for using
+      it. The section on this service doesn't explain how.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  complain:
+    answer: 'yes'
+    statement: To the Danish Data Protection Agency, Datatilsynet.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
+  requests:
+    statement: Contact Energinet at info@energinet.dk, or its GDPR team at koncernjura@energinet.dk. The data protection officer
+      is at TIM@hortendahl.dk. It answers within one month.
+    source: https://en.energinet.dk/about-us/personal-data/privacy-policy/
 notes:
 - The integration fetches public Nordic electricity spot prices for your chosen price area.

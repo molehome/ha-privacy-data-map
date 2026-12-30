@@ -3,40 +3,118 @@ domain: elevenlabs
 name: ElevenLabs
 vendor: ElevenLabs
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: ElevenLabs Privacy Policy
   url: https://elevenlabs.io/privacy-policy
-  version: Not dated
+  version: Updated 19 December 2026
 scope:
 - global
+categories:
+- audio
 controllers:
 - name: Eleven Labs Inc.
   country: US
   role: controller
   source: https://elevenlabs.io/privacy-policy
-categories:
-- audio
 stated_data:
-  statement: Information about how you use the services, including what you view and how and when you use them.
+  statement: Name, email, phone, address; text, voice recordings and other content you put in, and what it creates; voice
+    models; ID or age checks; IP address, rough location, device and advertising IDs; how you use the services, including
+    clicks and keystrokes; and data from partners, logins and public sources.
   source: https://elevenlabs.io/privacy-policy
 recipients:
-  statement: Third parties that help provide and market the services.
+  statement: Group companies; suppliers for hosting, moderation, analytics, support, payments and background checks; advertising
+    and marketing partners; other users if you share; authorities; and those involved in a sale or merger.
   source: https://elevenlabs.io/privacy-policy
 regions:
-  statement: Affiliates, partners and service providers work in many countries, so data may leave the area where
-    you live.
+  statement: Sent to the United States for storage. Group companies, partners and suppliers also work in many other countries.
   source: https://elevenlabs.io/privacy-policy
 transfers:
-  statement: Where ElevenLabs transfers data abroad, it says it implements measures to protect it adequately.
+  statement: 'Depending on where you live: countries found to protect data adequately, approved contract terms such as Standard
+    Contractual Clauses, or another legal ground such as your consent.'
   source: https://elevenlabs.io/privacy-policy
-training:
-  statement: ElevenLabs uses your personal information to research, build, train, test and improve its AI models,
-    including learning patterns in speech and audio.
+retention:
+- data: Personal information
+  period: As long as needed, for example while you have an account, or as the law requires or allows; then deleted or de-identified
   source: https://elevenlabs.io/privacy-policy
+- data: Data generated about your voice
+  period: No more than 3 years after you last used the service, unless the law requires or allows longer
+  source: https://elevenlabs.io/privacy-policy
+answers:
+  purposes:
+    statement: Turn your text or voice into audio, check a voice is yours, personalise and improve the services, give support,
+      build and train its AI models, send marketing and adverts, stop misuse, protect rights and follow the law.
+    source: https://elevenlabs.io/privacy-policy
+  sold:
+    answer: not_checked
+    statement: The section with extra information for some countries, including the US, EEA and UK, couldn't be read. The
+      main policy doesn't say.
+    source: https://elevenlabs.io/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing messages and for adverts on its own and other sites and apps, and shared with advertising
+      partners. Voice data isn't used to target people. You can unsubscribe from emails and turn off push notifications.
+    source: https://elevenlabs.io/privacy-policy
+  ai_training:
+    answer: 'yes'
+    statement: Used to build, train, test and improve its AI models, including patterns in speech and audio. What you put
+      in, what it creates, and device and usage data are all covered.
+    source: https://elevenlabs.io/privacy-policy
+  ai_processing:
+    answer: 'yes'
+    statement: Its AI turns what you put in into audio, and studies how you speak if you make a voice model.
+    source: https://elevenlabs.io/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://elevenlabs.io/privacy-policy
+  ai_opt_out:
+    answer: some
+    statement: 'Users can opt out of training at any time in their account: Terms and Privacy, then Data use. It covers only
+      later training. The AI that provides the service has no opt-out.'
+    source: https://elevenlabs.io/privacy-policy
+  automated_decisions:
+    answer: not_checked
+    statement: The section with extra information for some countries, including the US, EEA and UK, couldn't be read. The
+      main policy doesn't say.
+    source: https://elevenlabs.io/privacy-policy
+  access:
+    answer: some
+    statement: You can see some of your data in your account. A right to a copy depends on the law in your country.
+    source: https://elevenlabs.io/privacy-policy
+  correction:
+    answer: some
+    statement: You can correct some of your data in your account. A wider right depends on the law in your country.
+    source: https://elevenlabs.io/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: You can delete your account yourself. A right to have other data deleted depends on the law in your country.
+    source: https://elevenlabs.io/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Any user can opt out of training and marketing. Rights to object to other uses or to restrict use depend on
+      the law in your country.
+    source: https://elevenlabs.io/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: Where your data is used with your consent, depending on the law in your country.
+    source: https://elevenlabs.io/privacy-policy
+  complain:
+    answer: some
+    statement: To your local data protection regulator, depending on the law in your country. You're asked to contact ElevenLabs
+      first, but don't have to.
+    source: https://elevenlabs.io/privacy-policy
+  requests:
+    statement: Use your account settings or the online form, or email dpo@elevenlabs.io if the form isn't available, saying
+      which right you want to use and where you live.
+    source: https://elevenlabs.io/privacy-policy
 user_controls:
-- statement: You can opt out of training at any time in the 'Data use' menu under 'Terms and Privacy' in your ElevenLabs
-    account.
+- statement: 'Opt out of AI training in your account: Terms and Privacy, then Data use.'
   source: https://elevenlabs.io/privacy-policy
+gaps:
+- The extra information for Brazil, the EEA, UK and Switzerland, India, Japan, Türkiye and the United States opens separately
+  on the page and has not been read. Nor have the CCPA notice, the EU-US Data Privacy Framework policy or the list of suppliers.
+- If you use ElevenLabs through a business that is its customer, this policy doesn't apply; that business's contract does.

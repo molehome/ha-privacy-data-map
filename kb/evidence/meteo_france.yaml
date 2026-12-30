@@ -1,0 +1,75 @@
+domain: meteo_france
+policies:
+  main:
+    controllers.0:
+      section: 'I. Contacts: a. Responsable du traitement'
+      from: Le responsable des traitements relatifs aux données
+      to: 94 165 Saint-Mandé CEDEX
+    stated_data:
+      section: II. Données recueillies et circonstances de la collecte
+      from: Adresse IP, lors de la navigation
+      to: sites Internet de prévisions
+    recipients:
+      section: IV. Accès
+      from: chaque régie est autorisée à traiter vos données
+      to: vers les USA
+    regions:
+      section: V. Transfert hors Union européenne
+      from: hébergement et du fonctionnement du site Internet meteo.pf
+      to: hébergés en Australie
+    transfers:
+      section: V. Transfert hors Union européenne
+      from: Transfert vers les Etats-Unis, uniquement vers des entités
+      to: même niveau qu'en Europe
+    retention.0:
+      section: III. Finalités & durées de conservation
+      from: Maintenance et supervision informatique du site Internet
+      to: 2 jours
+    retention.1:
+      section: III. Finalités & durées de conservation
+      from: Demande éventuelle de compléments suite aux retours
+      to: 6 mois
+    retention.2:
+      section: III. Finalités & durées de conservation
+      from: Contact éventuel permettant d'être contacté pour répondre
+      to: 3 mois
+    retention.3:
+      section: III. Finalités & durées de conservation
+      from: Les durées de conservation précisées débutent
+      to: 2 mois
+    answers.purposes:
+      section: III. Finalités & durées de conservation
+      from: Fonctionnement et amélioration du site et des
+      to: Maintenance et supervision informatique du site Internet
+    answers.advertising:
+      section: IV. b.3 Cas de la régie publicitaire
+      from: Le traitement de vos données a pour finalité
+      to: sans votre consentement explicite
+    answers.access:
+      section: VII. Droit des personnes concernées
+      from: Vous avez le droit de demander une copie
+      to: Météo-France vous concernant
+    answers.correction:
+      section: VII. Droit des personnes concernées
+      from: Vous avez le droit de procéder, ou de
+      to: rectification de vos données personnelles
+    answers.deletion:
+      section: VII. Droit des personnes concernées
+      from: Vous avez le droit de demander à Météo-France
+      to: une des situations suivantes
+    answers.object_or_limit:
+      section: VII. Droit des personnes concernées
+      from: Si vous souhaitez que vos données personnelles cessent
+      to: vous pouvez vous y opposer
+    answers.withdraw_consent:
+      section: VII. Droit des personnes concernées
+      from: Vous pouvez retirer ce dernier à tout
+      to: le DPO de Météo-France
+    answers.complain:
+      section: VII. Droit des personnes concernées
+      from: vous pouvez déposer une plainte en ligne
+      to: auprès de la CNIL
+    answers.requests:
+      section: VII. Droit des personnes concernées
+      from: Pour exercer ces droits, écrivez au DPO
+      to: dpo@meteo.fr

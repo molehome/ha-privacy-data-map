@@ -3,43 +3,121 @@ domain: dreo
 name: Dreo (custom)
 vendor: Dreo (Hesung Innovation)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Dreo Privacy Policy
   url: https://www.dreo.com/pages/privacy-policy
-  version: Not dated
+  version: Last updated 27 August 2025
 scope:
 - global
+categories: []
 controllers:
 - name: Hesung Innovation Corporation and affiliates, including Dreo Incorporated
   country: US
   role: controller
   source: https://www.dreo.com/pages/privacy-policy
-categories: []
 stated_data:
-  statement: Usage data from devices you register online, used for statistics, diagnostics and device performance;
-    it may be uploaded to Dreo's or a service provider's servers.
+  statement: 'Name, email, phone, address; location; orders; chats; app use, advertising IDs and cookies. From connected products:
+    serial number, IP address, status, settings, control and use, room temperature, humidity and air quality. For DREO AI:
+    voice, images, chosen photos and chats.'
   source: https://www.dreo.com/pages/privacy-policy
 recipients:
-  statement: 'Dreo affiliates; service providers; business partners; online advertising services and marketing
-    partners; law enforcement; and a buyer of the business. Some advertising sharing may count as a sale
-    under California law.'
+  statement: Affiliates; suppliers for analytics, advertising, payment and support, including Google, Meta, Shopify and Zendesk;
+    business partners that offer you products or promotions; online advertising and marketing partners; the authorities; and
+    a buyer of the business.
   source: https://www.dreo.com/pages/privacy-policy
 regions:
-  statement: 'At Dreo''s operating offices and wherever others involved in the processing are located; no countries
-    are named.'
+  statement: At its offices and wherever others involved in the processing are. No countries are named.
   source: https://www.dreo.com/pages/privacy-policy
 transfers:
-  statement: 'May be transferred to and kept on computers outside your country. Using the services counts as
-    agreement; no transfer safeguards are named.'
+  statement: It says it takes reasonable steps to protect data under this policy and privacy laws, and treats using the service
+    as agreeing to the transfer. No specific safeguard is named.
   source: https://www.dreo.com/pages/privacy-policy
-training:
-  statement: 'Human reviewers, including service providers, read and annotate your interactions with Dreo AI to
-    improve its machine-learning models, after they are disconnected from your account.'
+retention:
+- data: Personal data
+  period: Only as long as its purposes need, and as needed for legal duties, disputes and agreements. No fixed period
   source: https://www.dreo.com/pages/privacy-policy
+- data: De-identified or combined usage data
+  period: Generally shorter, unless used for security or to improve the service, or the law requires longer
+  source: https://www.dreo.com/pages/privacy-policy
+- data: DREO AI data
+  period: No longer than needed to run each feature
+  source: https://www.dreo.com/pages/privacy-policy
+answers:
+  purposes:
+    statement: Provide and maintain the service, manage your account, give support, find faults, improve performance and products,
+      develop DREO AI, study use, send news and offers, and target adverts.
+    source: https://www.dreo.com/pages/privacy-policy
+  sold:
+    answer: some
+    statement: Not for money. It may "sell or share" identifiers, purchase data, online activity and inferences with advertising
+      and marketing partners for other value. You have a right to opt out.
+    source: https://www.dreo.com/pages/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email, text and app notification, and for adverts on other sites and apps. You can unsubscribe,
+      reply Stop, turn off notifications, use your phone's ad settings or opt out of the sharing.
+    source: https://www.dreo.com/pages/privacy-policy
+  ai_training:
+    answer: some
+    statement: 'If you use DREO AI: people, including at suppliers, read and annotate your conversations to improve its generative
+      machine-learning models, after they''re disconnected from your account.'
+    source: https://www.dreo.com/pages/privacy-policy
+  ai_processing:
+    answer: some
+    statement: 'If you use DREO AI: it turns voice into text, recognises ingredients in images, tailors recipes using photos
+      you choose, and uses your chats, product use, location and data from connected apps.'
+    source: https://www.dreo.com/pages/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreo.com/pages/privacy-policy
+  ai_opt_out:
+    answer: some
+    statement: DREO AI only uses data for features you choose to turn on, and you can take away camera, microphone or photo
+      access. No way to refuse human review or model improvement while using it is given.
+    source: https://www.dreo.com/pages/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreo.com/pages/privacy-policy
+  access:
+    answer: some
+    statement: Only where a local law gives the right, such as California's. The policy doesn't list the places.
+    source: https://www.dreo.com/pages/privacy-policy
+  correction:
+    answer: some
+    statement: Only where a local law gives the right, such as California's. The policy doesn't list the places.
+    source: https://www.dreo.com/pages/privacy-policy
+  deletion:
+    answer: some
+    statement: Only where a local law gives the right, such as California's, and only for certain data. The policy doesn't
+      list the places.
+    source: https://www.dreo.com/pages/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Where a local law gives the right, you can opt out of targeted adverts, sales and profiling for important decisions,
+      and limit use of sensitive data or have it need your consent. There's no general right to object.
+    source: https://www.dreo.com/pages/privacy-policy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreo.com/pages/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.dreo.com/pages/privacy-policy
+  requests:
+    statement: Use the support request page, email privacy@dreo.com, call +1 888-290-1688 or write to its address in Clifton,
+      New Jersey. It may check who you are. You can appeal a decision.
+    source: https://www.dreo.com/pages/privacy-policy
 user_controls:
-- statement: Dreo says it does not sell personal information for money, but may sell or share it for non-monetary
-    value, for example with advertising partners.
+- statement: Smart products send nothing unless you register and connect them. They also work without Wi-Fi or Bluetooth.
+  source: https://www.dreo.com/pages/privacy-policy
+- statement: Take away camera, microphone or photo access from DREO AI in your phone's settings.
+  source: https://www.dreo.com/pages/privacy-policy
+- statement: Turn off marketing notifications in the app under Settings, Message Center, Notification Settings.
   source: https://www.dreo.com/pages/privacy-policy

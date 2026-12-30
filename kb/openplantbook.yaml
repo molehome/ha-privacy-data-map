@@ -3,7 +3,8 @@ domain: openplantbook
 name: Open Plantbook
 vendor: Open Plantbook
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,18 +13,19 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
 - name: Open Plantbook
   country: Not stated
-  role: controller
+  role: controller; no company or address is given
   source: https://plantbook.io/privacy-policy-for-plantbook/
-categories: []
 stated_data:
-  statement: Information visitors share with or that is collected by Open Plantbook, including standard web server
-    log files.
+  statement: 'For an account: contact details such as name, company, address, email and phone. Messages you send. Website
+    logs: IP address, browser type, internet provider, date and time, pages and clicks. Cookies.'
   source: https://plantbook.io/privacy-policy-for-plantbook/
 recipients:
-  statement: 'Third-party advertising networks on its website, which automatically receive your IP address.'
+  statement: Partners who may contact you on its behalf, including for marketing. Advertising networks on its website, which
+    automatically receive your IP address.
   source: https://plantbook.io/privacy-policy-for-plantbook/
 regions:
   statement: Not stated in the policy.
@@ -31,9 +33,73 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://plantbook.io/privacy-policy-for-plantbook/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: Not stated in the policy.
   source: https://plantbook.io/privacy-policy-for-plantbook/
+answers:
+  purposes:
+    statement: Run, improve and personalise its website, study how it is used, develop new products, contact you, send emails
+      and marketing, and prevent fraud.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  sold:
+    answer: some
+    statement: It doesn't say whether it sells data. It says people in California can ask a business that sells their data
+      not to sell it.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  advertising:
+    answer: 'yes'
+    statement: Used to contact you for marketing and promotion, directly or through partners. Ad networks on its website receive
+      your IP address. It gives no way to opt out of its own marketing.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  access:
+    answer: 'yes'
+    statement: Every user can ask for copies. There may be a small fee.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  correction:
+    answer: 'yes'
+    statement: Every user can ask to have wrong data corrected and incomplete data completed.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  deletion:
+    answer: 'yes'
+    statement: Email support@plantbook.io to have your account and data deleted. The rights section says deletion applies
+      under certain conditions.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, for every user, under certain conditions.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
+  requests:
+    statement: Contact Open Plantbook; it says it has one month to respond. For deletion, email support@plantbook.io.
+    source: https://plantbook.io/privacy-policy-for-plantbook/
 notes:
 - The integration looks up plant care data at open.plantbook.io using your API credentials.
 gaps:

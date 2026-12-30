@@ -1,0 +1,63 @@
+domain: solaredge
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: This privacy notice describes the privacy practices
+    stated_data:
+      section: 'Personal Data and How We Process: Energy information'
+      from: Your energy production, electric bill, solar installation
+    recipients:
+      section: Sharing of Personal Data
+      from: Personal data related to you may be made
+    regions:
+      section: International Personal Data Transfer
+      from: Personal data related to you may be stored
+    transfers:
+      section: International Personal Data Transfer
+      from: For data transfers from the EEA to countries
+    retention.0:
+      section: Data Retention
+      from: If you are a Customer
+    retention.1:
+      section: Data Retention
+      from: In any case, we will keep
+    retention.2:
+      section: Data Retention
+      from: We retain personal data for different
+    retention.3:
+      section: Data Retention
+      from: We will keep aggregated non-identifiable
+    answers.purposes:
+      section: How Is Personal Data Related to You Processed?
+      from: To operate and provide you with the
+    answers.sold:
+      section: Your Rights under U.S. Privacy Laws
+      from: We do not sell personal data related to
+    answers.advertising:
+      section: Sharing of Personal Data
+      from: Subject to your marketing preferences, and
+    answers.ai_processing:
+      section: Artificial Intelligence
+      from: We use systems based on artificial intelligence technologies
+    answers.ai_companies:
+      section: Sharing of Personal Data
+      from: When you use our artificial intelligence-powered technologies, we
+    answers.access:
+      section: Your Rights under U.S. Privacy Laws
+      from: Access to specific personal data and
+    answers.deletion:
+      section: 'Laws of the EEA, UK, and Switzerland: Your Rights'
+      from: Request to delete or restrict access to personal
+    answers.object_or_limit:
+      section: 'Laws of the EEA, UK, and Switzerland: Your Rights'
+      from: You can object to the processing of
+    answers.withdraw_consent:
+      section: 'Laws of the EEA, UK, and Switzerland: Your Rights'
+      from: At any time, contact us if you
+    answers.complain:
+      section: 'Laws of the EEA, UK, and Switzerland: Your Rights'
+      from: You have a right to lodge
+    answers.requests:
+      section: Your Privacy Rights and How to Exercise Them
+      from: To exercise your privacy rights, please submit

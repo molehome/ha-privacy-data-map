@@ -3,47 +3,176 @@ domain: renault
 name: Renault (My Renault)
 vendor: Renault
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
+- title: Renault UK privacy notice (Group Privacy Policy)
+  url: https://www.renault.co.uk/data-privacy.html
+  version: Last updated 29 January 2025
 - title: Renault connected services data (UK)
   url: https://www.renault.co.uk/renault-connect/connected-services-data.html
   version: Not dated
 scope:
 - GB
-controllers:
-- name: Not named on the connected-services page (refers to the Group Privacy Policy)
-  country: Not stated
-  role: controller
-  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 categories:
 - location
 - energy
+controllers:
+- name: Renault UK Limited
+  country: GB
+  role: joint controller with its dealer network; sometimes independent controller
+  source: https://www.renault.co.uk/data-privacy.html
+- name: Renault SAS
+  country: FR
+  role: independent controller in certain cases
+  source: https://www.renault.co.uk/data-privacy.html
 stated_data:
-  statement: VIN, range, battery level, connection status and charging history (time, duration, start/end %, kWh);
-    total mileage and tyre pressure; vehicle geolocation at the end of each trip.
+  statement: VIN, mileage, range, tyre pressure, battery level, connection status and charging history; charging schedule;
+    position at the end of each trip; app and service logs. Other services also use destinations, driving style, voice, contact
+    details and vehicle faults.
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
 recipients:
-  statement: For connected navigation, partners Google and TomTom receive a technical identifier, not the VIN. Processors
-    are not listed.
-  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  statement: Dealers; Renault group companies, including its finance arm; IT, payment, breakdown and marketing suppliers;
+    insurers; credit, fraud and debt agencies; Facebook, Google and other advertising partners; partners such as Bosch, Cerence
+    and data brokers; a buyer of the business; authorities.
+  source: https://www.renault.co.uk/data-privacy.html
 regions:
-  statement: Not stated in the policy.
-  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  statement: On secure servers. Data is processed in the European Economic Area whenever possible, but some suppliers are
+    in other countries, which aren't named.
+  source: https://www.renault.co.uk/data-privacy.html
 transfers:
-  statement: Not stated in the policy.
-  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  statement: Safeguards for an adequate level of protection, in particular the European Commission's standard contractual
+    clauses. You can ask for more information.
+  source: https://www.renault.co.uk/data-privacy.html
 retention:
-- data: Vehicle usage data
-  period: 90 days
+- data: Vehicle usage data (battery, charging, range, mileage)
+  period: 90 days, or sooner once no service that needs it is active
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
-- data: Find my car position
-  period: Until a new position is recorded
+- data: Vehicle position
+  period: Until a new position is recorded. For door-to-door navigation, 6 months if none is
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
-- data: Find my car usage logs
+- data: Find my car, horn and lights use logs
   period: 6 months
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
-- data: VIN-to-account link
-  period: Until the vehicle is removed or paired to another account
+- data: Link between VIN and My Renault account
+  period: Until you delete the vehicle from your account or it's paired with another one
   source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Connected maintenance data, including driving style
+  period: 8 years
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Remote diagnostics
+  period: 3 years
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Calls to Renault Assistance
+  period: 180 days by Renault and 5 years by the partner insurer, depending on the country
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Reno avatar
+  period: Connection data while your profile is active; location and usage data for 4 weeks. No separate period is given for
+    voice
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Data used to improve products, with your consent
+  period: 8 years; location data 3 years
+  source: https://www.renault.co.uk/data-privacy.html
+- data: Map and software updates
+  period: Logs 12 months; most other data for the life of the vehicle
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Driving assistance pack (called "connected services")
+  period: VIN and licence ID indefinitely; logs 90 days
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Battery warranty data
+  period: 12 months after it's collected
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- data: Other data
+  period: As long as needed for the contract, request, account or law. An account counts as inactive after 3 years. Some data
+    is archived for legal claims
+  source: https://www.renault.co.uk/data-privacy.html
+answers:
+  purposes:
+    statement: Run connected services, navigation, driving aids, battery and maintenance services; handle enquiries, orders,
+      contracts, repairs, recalls and accounts; security and legal duties; surveys and studies; improve products, including
+      partners' with your consent; marketing and profiling.
+    source: https://www.renault.co.uk/data-privacy.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.renault.co.uk/data-privacy.html
+  advertising:
+    answer: 'yes'
+    statement: Shared with Facebook, Google and other partners for personalised adverts without asking first. Marketing emails
+      and texts only if you agree. Unsubscribe, change preferences in My Renault, or object to marketing and profiling.
+    source: https://www.renault.co.uk/data-privacy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.renault.co.uk/data-privacy.html
+  ai_processing:
+    answer: some
+    statement: In compatible electric cars, the Reno avatar answers requests and voice commands with a tool that draws on
+      ChatGPT. It uses your voice, driver details, car use and, for some questions, location. Neither page mentions AI for
+      other data.
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  ai_companies:
+    answer: some
+    statement: 'If you use the Reno avatar: Cerence, whose Chat Pro tool relies on sources including ChatGPT. The page doesn''t
+      say what data they receive. Cars with Google built in can use Google Assistant for voice commands, which it doesn''t
+      call AI.'
+    source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.renault.co.uk/data-privacy.html
+  automated_decisions:
+    answer: some
+    statement: Profiling to work out your preferences and choose the adverts, offers and content you see. You can object.
+      No other automated decisions are mentioned.
+    source: https://www.renault.co.uk/data-privacy.html
+  access:
+    answer: 'yes'
+    statement: You can get information about how your data is used and a copy of it. You can also have data you gave passed
+      to someone else, under certain conditions.
+    source: https://www.renault.co.uk/data-privacy.html
+  correction:
+    answer: 'yes'
+    statement: You can correct data that is inaccurate or incomplete. Contact details can be changed in your My Renault account.
+    source: https://www.renault.co.uk/data-privacy.html
+  deletion:
+    answer: 'yes'
+    statement: You can have your data erased. This may be limited by contracts or legal obligations.
+    source: https://www.renault.co.uk/data-privacy.html
+  object_or_limit:
+    answer: 'yes'
+    statement: Object for reasons linked to your situation, and ask for limits in some cases. You can object to marketing
+      and profiling at any time.
+    source: https://www.renault.co.uk/data-privacy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, for anything based on your consent. Without location data, some connected services may stop working.
+    source: https://www.renault.co.uk/data-privacy.html
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office (ICO). Renault asks you to contact it first.
+    source: https://www.renault.co.uk/data-privacy.html
+  requests:
+    statement: Use the online form, call 0344 3350 000, email dataprivacy@renault.co.uk or write to Renault UK, The Rivers
+      Office Park, Denham Way, Maple Cross, Rickmansworth WD3 9YS. It may ask for identity or vehicle documents.
+    source: https://www.renault.co.uk/data-privacy.html
+user_controls:
+- statement: Delete the car from your My Renault account to end the link kept between the two.
+  source: https://www.renault.co.uk/renault-connect/connected-services-data.html
+- statement: Change data sharing choices for connected services, and withdraw consent for location data. Some services may
+    then stop working.
+  source: https://www.renault.co.uk/data-privacy.html
+notes:
+- This page describes each connected service. Which ones apply depends on the car's model, version and features.
+- The privacy notice also lists family and work situation, payment and transaction data, contracts and order history, contacts
+  with Renault, vehicle preferences, and use of its websites, apps and messages.
+- For Google built-in, the page refers to Google's own privacy policy.
+- Only the connected-services page covers what each service collects and keeps, and the use of ChatGPT. Only the privacy notice
+  covers who is responsible, advertising, transfers and your rights.
+- For navigation, the connected-services page says Google and TomTom get a temporary technical ID, not the VIN.
+- With your consent, location, technical and vehicle use data is used to improve products of Renault and its partners. The
+  partner types listed include data brokers. The notice doesn't say whether data is sold.
+gaps:
+- The notice also mentions a Group Personal Data Protection Policy on renaultgroup.com, which has not been read.

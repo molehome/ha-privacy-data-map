@@ -1,0 +1,72 @@
+domain: husqvarna_automower
+policies:
+  main:
+    controllers.0:
+      section: Appendix 2 (2) Automower Apps, products and system
+      from: Husqvarna AB (publ.) (“Husqvarna” or “we”), as
+    stated_data:
+      section: Appendix 2 (2) Automower Apps, products and system
+      from: 'personal details: first and last name, nationality'
+      to: device information (e.g. model, operating system
+    recipients:
+      section: (H) Disclosure of Personal Data
+      from: 'We disclose Personal Data to: legal and regulatory'
+      to: used on our Sites or our Apps
+    regions:
+      section: Appendix 2 (2) Automower Apps, products and system
+      from: Data may be stored in Google Cloud regions
+      to: outside the EU/EEA
+    transfers:
+      section: (J) International transfer of Personal Data
+      from: Where we transfer your Personal Data from
+      to: on the basis of Binding Corporate Rules
+    retention.0:
+      section: (N) Data retention
+      from: we maintain an ongoing relationship with you
+      to: an additional two (2) month period
+    retention.1:
+      section: Appendix 2 (2) Automower Apps, products and system
+      from: Your data will be processed for as long
+      to: longer than the applicable laws allow
+    retention.2:
+      section: Appendix 2 (3) Vision accessory
+      from: These images will be analyzed and deleted instantly
+    answers.purposes:
+      section: Appendix 2 (2) Automower Apps, products and system
+      from: Provide you with Automower
+      to: analyse the input you provide
+    answers.advertising:
+      section: (R) Direct marketing
+      from: We Process Personal Data to contact you
+      to: unsubscribe for free at any time
+    answers.automated_decisions:
+      section: (I) Profiling
+      from: We do not Process Personal Data for
+      to: similarly significantly affects him or her
+    answers.access:
+      section: (O) Your legal rights
+      from: the right to request access to, or copies
+      to: disclosure of those Relevant Personal Data
+    answers.correction:
+      section: (O) Your legal rights
+      from: the right to request rectification of any inaccuracies
+    answers.deletion:
+      section: Appendix 2 (1) Husqvarna Group-ID
+      from: You may request deletion of your personal
+      to: personal data from our systems
+    answers.object_or_limit:
+      section: (O) Your legal rights
+      from: the right to object, on grounds relating
+      to: for direct marketing purposes
+    answers.withdraw_consent:
+      section: (O) Your legal rights
+      from: on the basis of your consent, the right
+      to: any other available legal bases
+    answers.complain:
+      section: (O) Your legal rights
+      from: the right to lodge complaints regarding the Processing
+      to: United Kingdom or Switzerland
+    answers.requests:
+      section: (O) Your legal rights
+      from: To exercise one or more of these rights
+      to: give effect to these rights

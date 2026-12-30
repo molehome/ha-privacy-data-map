@@ -1,0 +1,63 @@
+domain: sleepiq
+policies:
+  main:
+    controllers.0:
+      section: About this Privacy Policy
+      from: This Privacy Policy applies to SNBR Inc.
+      to: the information we obtain about consumers
+    stated_data:
+      section: Sleep Health Data
+      from: Heart rate and cardiac signals
+      to: Microclimate of the bed
+    recipients:
+      section: How Information is Shared
+      from: We may share your Personal Information with our
+      to: necessary comply with applicable law or court
+    transfers:
+      section: No European Union Sales or Services
+      from: We only offer products or services in
+      to: outside the European Union for any purposes
+    retention.0:
+      section: How Long We Keep Your Personal Information
+      from: We will only retain your Personal Information
+      to: set out in this Privacy Policy
+    retention.1:
+      section: Sleep Health Data
+      from: we maintain your Sleep Health Data until
+      to: verified request to delete this information
+    answers.purposes:
+      section: Sleep Health Data
+      from: Provide the SleepIQ Services that you have
+      to: Conduct research if you participate in Sleep
+    answers.sold:
+      section: Opt-Out of Sale and Sharing
+      from: We do not sell your Personal Information for
+      to: under the laws of some states
+    answers.advertising:
+      section: How Information is Shared
+      from: We disclose certain types of Personal Information
+      to: do not include your Sleep Health Data
+    answers.access:
+      section: Your Privacy Choices and Rights
+      from: You can request information about the categories of
+      to: to you in a portable format
+    answers.correction:
+      section: Your Privacy Choices and Rights
+      from: If you believe that Personal Information we maintain
+      to: we will correct this information
+    answers.deletion:
+      section: Your Privacy Choices and Rights
+      from: You can request that we delete Personal
+      to: instead of deleting the information
+    answers.object_or_limit:
+      section: Opt-Out of Sale and Sharing
+      from: If you would like to Opt-Out of
+      to: opt-out of sale and sharing requests
+    answers.withdraw_consent:
+      section: Sleep Health Data
+      from: You have the right to withdraw this consent
+      to: certain services to you
+    answers.requests:
+      section: Your Privacy Choices and Rights
+      from: If you would like to submit a request
+      to: visit a Sleep Number store

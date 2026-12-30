@@ -3,41 +3,111 @@ domain: solcast_solar
 name: Solcast PV Forecast (custom)
 vendor: Solcast
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Solcast privacy notice
   url: https://solcast.com/privacy-policy
-  version: Not dated
+  version: Last updated 21 October 2022
 scope:
 - global
+categories:
+- location
+- energy
 controllers:
 - name: Solar and Storage Modelling Pty Ltd (Solcast)
   country: AU
   role: controller
   source: https://solcast.com/privacy-policy
-categories:
-- location
-- energy
 stated_data:
-  statement: Account information and information collected when you use Solcast's services, including the API.
+  statement: Name, email, phone, password and payment details; IP address, browser and device details and identifiers; precise
+    or approximate device location; and logs of how you use the service.
   source: https://solcast.com/privacy-policy
 recipients:
-  statement: 'Affiliates; Google, through its Maps services; and a buyer of the business.'
+  statement: Its parent and other affiliates; Stripe, which stores payment data; Google, through its Maps services; suppliers
+    working under contract; authorities, for legal reasons; and a buyer of the business.
   source: https://solcast.com/privacy-policy
 regions:
-  statement: Solcast's servers are in Australia; data from users elsewhere is transferred there.
+  statement: Servers are in Australia. Data may also be stored and processed in other countries, which aren't named.
   source: https://solcast.com/privacy-policy
 transfers:
-  statement: Transfers rely on the European Commission's Standard Contractual Clauses.
+  statement: The European Commission's Standard Contractual Clauses cover transfers between its group companies and to suppliers.
+    You can ask for a copy.
   source: https://solcast.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: As long as its purposes need, and no longer than you have an account, unless the law requires or allows more. Some
+    may be kept after closure to prevent fraud, fix problems or enforce terms
   source: https://solcast.com/privacy-policy
-user_controls:
-- statement: Solcast says it has not sold or disclosed personal information to third parties for a business purpose
-    in the past 12 months.
-  source: https://solcast.com/privacy-policy
+answers:
+  purposes:
+    statement: Run your account, provide and secure the service, answer you, send notices and marketing, analyse use, do research
+      to develop its technology, prevent fraud and follow the law.
+    source: https://solcast.com/privacy-policy
+  sold:
+    answer: 'no'
+    statement: California's section says it hasn't sold any personal information in the past 12 months and won't sell any
+      in future.
+    source: https://solcast.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for its own marketing, in line with your preferences. You can opt out at any time with the unsubscribe
+      link or by contacting Solcast.
+    source: https://solcast.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://solcast.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://solcast.com/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://solcast.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://solcast.com/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://solcast.com/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see the information it collects from you. In the EEA, UK and Canada, among others, you can also get
+      a copy.
+    source: https://solcast.com/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask for your information to be changed or updated.
+    source: https://solcast.com/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask for your information to be deleted or your account closed. Some may be kept to prevent fraud, fix problems
+      or meet legal duties.
+    source: https://solcast.com/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Both, but only in some regions, such as the EEA, UK and Canada, and in California. Outside California, objecting
+      applies in certain circumstances. Anyone can opt out of marketing.
+    source: https://solcast.com/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, by contacting Solcast, where your data is used with your consent. Earlier use stays lawful.
+    source: https://solcast.com/privacy-policy
+  complain:
+    answer: some
+    statement: In the EEA and UK, to your local data protection authority. It also links to the authority in Switzerland.
+    source: https://solcast.com/privacy-policy
+  requests:
+    statement: Email support@solcast.com, or write to PO Box 772, Leichhardt, Sydney, New South Wales 2040, Australia. It
+      may check who you are first.
+    source: https://solcast.com/privacy-policy
 notes:
 - The integration sends your rooftop site's ID with your API key; the site holds your array's location.
+gaps:
+- Solcast's separate cookie notice has not been read.

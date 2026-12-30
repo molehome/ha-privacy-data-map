@@ -1,0 +1,27 @@
+# The questions asked of every privacy policy, in order. One list for the site, the checks and the review prompt.
+# Changing a question means reading every policy again, so ask the maintainer first (docs/DECISIONS.md, 2026-12-30).
+#
+# field: where the answer is kept in kb/<domain>.yaml. "answers.<id>" is the block added with this list.
+# kind:  facts (free text), or standard: yes, no, some, not_stated, not_checked (not_applicable for ai_opt_out only).
+- {n: 1, field: controllers, group: Who and what, kind: facts, question: "Who is responsible for your data?"}
+- {n: 2, field: stated_data, group: Who and what, kind: facts, question: "What personal data does it say it collects?"}
+- {n: 3, field: answers.purposes, group: Who and what, kind: facts, question: "What does it say it uses the data for?"}
+- {n: 4, field: recipients, group: Sharing, kind: facts, question: "Who else receives it?"}
+- {n: 5, field: answers.sold, group: Sharing, kind: standard, question: "Is your data sold?"}
+- {n: 6, field: answers.advertising, group: Sharing, kind: standard, question: "Is it used or shared for marketing or advertising, and can you opt out?"}
+- {n: 7, field: regions, group: Where and how long, kind: facts, question: "Where is it kept?"}
+- {n: 8, field: transfers, group: Where and how long, kind: facts, question: "What protects it when it's sent abroad?"}
+- {n: 9, field: retention, group: Where and how long, kind: facts, question: "How long is it kept?"}
+- {n: 10, field: answers.ai_training, group: AI, kind: standard, question: "Is your data used to train AI models?"}
+- {n: 11, field: answers.ai_processing, group: AI, kind: standard, question: "Is AI used to process your data?"}
+- {n: 12, field: answers.ai_companies, group: AI, kind: standard, question: "Is your data sent to an outside AI company?"}
+- {n: 13, field: answers.ai_opt_out, group: AI, kind: standard, question: "Can you refuse or opt out of AI use?"}
+- {n: 14, field: answers.automated_decisions, group: AI, kind: standard, question: "Are automated decisions made about you?"}
+- {n: 15, field: answers.access, group: Your rights, kind: standard, question: "Can you see or get a copy of your data?"}
+- {n: 16, field: answers.correction, group: Your rights, kind: standard, question: "Can you correct it?"}
+- {n: 17, field: answers.deletion, group: Your rights, kind: standard, question: "Can you delete it?"}
+- {n: 18, field: answers.object_or_limit, group: Your rights, kind: standard, question: "Can you object to or limit its use?"}
+- {n: 19, field: answers.withdraw_consent, group: Your rights, kind: standard, question: "Can you withdraw consent?"}
+- {n: 20, field: answers.complain, group: Your rights, kind: standard, question: "Can you complain to a regulator?"}
+- {n: 21, field: answers.requests, group: Your rights, kind: facts, question: "How do you make a request?"}
+# 22, "Do the servers in the code fit what the policy says?", is asked in GitHub reviews only: see reviews/README.md.

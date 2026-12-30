@@ -22,6 +22,7 @@ REASONS = {
     "quick": "sent within a minute of opening the form",
     "no_sources": "sent without opening any source",
     "disputes": "more disputes in a day than one reviewer or network can count",
+    "servers": "a person has to look at it first",
 }
 
 

@@ -1,0 +1,74 @@
+domain: vicare
+policies:
+  main:
+    controllers.0:
+      section: Scope of this policy
+      from: We, Viessmann Holding International GmbH
+      to: protection of your personal data seriously
+    stated_data:
+      section: Processing of data regarding the communication with a heat generator
+      from: configuration- and operating-data, the fault log
+      to: (hereinafter called heating data)
+    recipients:
+      section: Processing within the Viessmann Group
+      from: The following entities of our group will
+      to: for the operation of back-end systems
+    regions:
+      section: Processing of data regarding the communication with a heat generator
+      from: get transferred to servers of Viessmann located
+      to: and stored there
+    transfers:
+      section: Transfer to third countries
+      from: third countries (e.g. USA) which have an
+      to: in accordance with Article 46 GDPR
+    retention.0:
+      section: Automatic data processing while using the apps
+      from: Server log files get deleted automatically or
+      to: that illegal access has taken place
+    retention.1:
+      section: Processing of data regarding the user account
+      from: User account data in data files for
+      to: after 90 days
+    retention.2:
+      section: Processing of data regarding the communication with a heat generator
+      from: Other data is stored as long
+      to: to keep the data
+    retention.3:
+      section: Processing of data regarding the communication with a heat generator
+      from: Anonymised data does not get deleted
+    answers.purposes:
+      section: Processing of data regarding the communication with a heat generator
+      from: The data is used by Viessmann to
+      to: improvement of our systems and products
+    answers.advertising:
+      section: Advertisement
+      from: The in-app messages associated with this may
+      to: information in the APP settings
+    answers.access:
+      section: Your rights
+      from: to request information about your personal data
+      to: in accordance with Article 15 GDPR
+    answers.correction:
+      section: Your rights
+      from: to immediately request the correction of incorrect
+      to: in accordance with Article 16 GDPR
+    answers.deletion:
+      section: Your rights
+      from: to request the deletion of your personal
+      to: exercise or defend legal claims
+    answers.object_or_limit:
+      section: Your rights
+      from: to restrict the processing of your personal
+      to: data processing
+    answers.withdraw_consent:
+      section: Your rights
+      from: you may revoke your consent to us
+      to: this consent in the future
+    answers.complain:
+      section: Your rights
+      from: have the right to lodge a complaint
+      to: the authority in your country
+    answers.requests:
+      section: Your rights
+      from: To exercise these rights, please contact
+      to: D-35108 Allendorf (Eder)

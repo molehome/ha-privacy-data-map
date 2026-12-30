@@ -3,42 +3,124 @@ domain: honeywell
 name: Honeywell Total Connect Comfort (US)
 vendor: Resideo
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Resideo Privacy Statement
   url: https://www.resideo.com/us/en/corporate/legal/privacy/en/
-  version: Not dated
+  version: Last updated 16 December 2022
 scope:
 - US
+categories:
+- occupancy
+- energy
 controllers:
 - name: Resideo Technologies, Inc.
   country: US
   role: controller
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
-categories:
-- occupancy
-- energy
 stated_data:
-  statement: Personal information Resideo collects through its sites, products and services.
+  statement: Name, email, phone, address, account name and password; payment and order details; marketing choices and feedback;
+    nationality for export checks; IP address, browser and use of its sites and apps; phone location if you agree; data from
+    others, such as social media.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 recipients:
-  statement: Web analytics providers including Google Analytics, Adobe Analytics, Facebook Pixels, Sitecore Analytics
-    and Coveo, plus group companies, suppliers, distributors and partners.
+  statement: Group companies; suppliers; distributors and business partners, who may send you marketing; banks, authorities
+    and carriers handling an order; analytics companies, including Google, Adobe and Facebook; authorities or others where
+    the law allows; and a buyer of the business.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 regions:
-  statement: 'May be collected in, transferred to and accessed from countries outside your own, including the United
-    States, Mexico and India.'
+  statement: It may be collected in, sent to and accessed from countries outside your own, including the United States, Mexico
+    and India. It doesn't say where data is stored.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 transfers:
-  statement: Personal information may be collected in, transferred to and accessed by Resideo's group companies,
-    suppliers, distributors and partners outside your country.
-  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
-training:
-  statement: Not stated in the policy.
+  statement: Safeguards for data leaving the EEA, typically the EU Standard Contractual Clauses. For everyone, it says it
+    takes reasonable steps to give protection comparable to your own country's.
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
 retention:
-- data: Personal information
-  period: Varies by purpose
+- data: Data needed for products and services
+  period: While you are a customer
   source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+- data: Marketing data
+  period: Until you opt out of direct marketing
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+- data: Other personal information
+  period: As long as its purposes need, then anonymised, deleted or destroyed
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+answers:
+  purposes:
+    statement: Provide products, services and support, handle orders and warranty claims, run and protect its business and
+      sites, develop and improve products, market to you, study your buying preferences, measure adverts, and prevent fraud.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing, and shared with distributors and partners so they can market to you. You can unsubscribe
+      from marketing emails at any time. Opting out of other marketing depends on your country.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  access:
+    answer: some
+    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. You may also be able to have
+      your data moved to you or another company.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  correction:
+    answer: some
+    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. Sometimes you can do it on the
+      page where you gave the data.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  deletion:
+    answer: some
+    statement: May apply if you live in the EEA; elsewhere it depends on your country's laws. An example is data that is no
+      longer needed.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  object_or_limit:
+    answer: some
+    statement: Both may apply if you live in the EEA; elsewhere it depends on your country's laws. You can object to direct
+      marketing and to uses based on legitimate interest, though it may show stronger grounds to continue.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  withdraw_consent:
+    answer: some
+    statement: May apply at any time if you live in the EEA; elsewhere it depends on your country's laws. Contact Resideo,
+      or use the unsubscribe link for marketing emails.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  complain:
+    answer: 'yes'
+    statement: To the authority that oversees data protection law where you live. Resideo asks for the chance to deal with
+      it as well.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+  requests:
+    statement: Use the request form linked from the policy, email ResideoPrivacy@Resideo.com, or write to its address in Wilmington,
+      Delaware. It may check who you are, and may charge a fee where the law allows.
+    source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+user_controls:
+- statement: Location is collected only if you agree. You can change that in your phone's location settings.
+  source: https://www.resideo.com/us/en/corporate/legal/privacy/en/
+gaps:
+- The statement covers Resideo's websites and apps that link to it, and says other products and apps may have their own. It
+  doesn't say what the thermostats or Total Connect Comfort collect, and no separate statement for them has been read.
+- The California supplementary privacy statement is a separate page that has not been read.

@@ -3,29 +3,32 @@ domain: hubspace
 name: Hubspace
 vendor: Hubspace (The Home Depot)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: The Home Depot Privacy and Security Statement (linked from the Hubspace app)
+- title: The Home Depot, Inc. Privacy & Security Statement (linked from the Hubspace app)
   url: https://www.homedepot.com/privacy/privacy-and-security-statement
-  version: Not dated
+  version: Last reviewed or revised 29 December 2025
 scope:
 - US
+categories:
+- occupancy
 controllers:
-- name: The Home Depot, Inc. and its subsidiaries
+- name: The Home Depot, Inc. and its subsidiaries, affiliates and brands that link to the statement
   country: US
   role: controller
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
-categories:
-- occupancy
 stated_data:
-  statement: Information about the devices you use for its digital services, including applications for connected
-    devices.
+  statement: Name, contact details, ID numbers, device ID, IP address; payments and purchases; browsing and app activity;
+    location; age, race and gender; property details; interests it infers; at stores, video and face recognition. It covers
+    connected device apps but doesn't list what Hubspace devices send.
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
 recipients:
-  statement: 'Home Depot affiliates; service providers; advertising and marketing companies; analytics providers;
-    financial product, warranty and other business partners; and law enforcement and public authorities.'
+  statement: Affiliates; suppliers such as shipping, security and analytics companies; product makers and warranty companies;
+    financial companies; advertising, marketing and joint marketing partners; advisers; police and public authorities; and
+    a buyer of the business.
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
 regions:
   statement: Not stated in the policy.
@@ -33,12 +36,82 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
-training:
-  statement: Not stated in the policy.
-  source: https://www.homedepot.com/privacy/privacy-and-security-statement
 retention:
 - data: Personal information
-  period: As long as reasonably necessary for the purposes it was collected for
+  period: As long as reasonably needed for its purposes, unless the law requires less. It may be kept after your relationship
+    with Home Depot ends
   source: https://www.homedepot.com/privacy/privacy-and-security-statement
+answers:
+  purposes:
+    statement: Provide products, services and support; run accounts and promotions; improve and develop products, apps and
+      stores; learn about customers and personalise content; marketing and advertising; prevent fraud and protect security;
+      and follow the law.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  sold:
+    answer: some
+    statement: It may be paid for giving advertising and joint marketing partners identifiers, online activity, purchases,
+      demographics, location and inferences, which some state laws may call a "sale" or "sharing". It says it doesn't sell
+      or share other categories.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  advertising:
+    answer: 'yes'
+    statement: Used for its own and other companies' offers, and shared with advertising partners for tailored adverts. Opt
+      out through "Do Not Sell or Share My Personal Information", and of marketing messages in My Preference Center.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't profile people for decisions that have legal or similarly significant effects.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  access:
+    answer: some
+    statement: 'Only in states whose law gives the right: ask what it collects, uses and shares, and for the specific data
+      it holds on you.'
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  correction:
+    answer: some
+    statement: Registered users can update their details in My Account. A right to have wrong data corrected applies only
+      in states whose law gives it.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  deletion:
+    answer: some
+    statement: Only in states whose law gives the right. Home Depot may keep some data, for example to complete an order,
+      detect fraud or meet legal duties.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  object_or_limit:
+    answer: some
+    statement: Depending on your state, you can opt out of sale, sharing and targeted advertising, and limit the use of sensitive
+      data. No general right to object is given.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
+  requests:
+    statement: Use "Submit a Request" in the Privacy & Security Center, call 1-800-394-1326 or go to a store's customer service
+      desk. You must prove your identity. Some states give a right to appeal. Questions go to privacy@homedepot.com.
+    source: https://www.homedepot.com/privacy/privacy-and-security-statement
 notes:
 - The Hubspace app is published by Afero, Inc. and its App Store listing links to this Home Depot statement.
+- The statement doesn't cover The Home Depot Canada or The Home Depot Mexico, which have their own policies.
+gaps:
+- The statement doesn't mention Hubspace by name or say what the lights, plugs and other devices report.

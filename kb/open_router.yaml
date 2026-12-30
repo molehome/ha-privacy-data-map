@@ -3,42 +3,121 @@ domain: open_router
 name: OpenRouter
 vendor: OpenRouter
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: OpenRouter Privacy Policy
   url: https://openrouter.ai/privacy
-  version: Not dated
+  version: Last updated 2 December 2026
 scope:
 - global
+categories: []
 controllers:
 - name: OpenRouter, Inc.
   country: US
   role: controller
   source: https://openrouter.ai/privacy
-categories: []
 stated_data:
-  statement: Account and usage data; your inputs (prompts) are sent to the model provider you select to generate
-    outputs.
+  statement: Name, address, email, phone and account details; what you send to AI models, including text, images, audio and
+    video; files you store; purchases; searches; survey answers; messages to it; IP address, device and browser details, pages
+    visited, and general or, if you give it, precise location.
   source: https://openrouter.ai/privacy
 recipients:
-  statement: Model providers you choose receive your inputs and may retain them under their own terms; OpenRouter
-    does not send prompt content to advertising platforms.
+  statement: The AI model providers you or automatic routing choose; suppliers; affiliates and partners; Google, Meta, LinkedIn
+    and Reddit for adverts; analytics tools (Google Analytics, PostHog); authorities; and a buyer of the business. Advertising
+    platforms don't get prompts or responses.
   source: https://openrouter.ai/privacy
 regions:
-  statement: Your data may go to OpenRouter's servers in the US.
+  statement: Its servers in the United States, or other countries outside the EEA and UK, which aren't named.
   source: https://openrouter.ai/privacy
 transfers:
-  statement: Data may be transferred to the US or other countries outside the EEA.
-  source: https://openrouter.ai/privacy
-training:
-  statement: 'Says it doesn''t control how the AI models you choose use your inputs, including for training; you can
-    pick a provider that commits not to.'
+  statement: 'For data leaving the EEA or UK: European Commission adequacy decisions and Standard Contractual Clauses.'
   source: https://openrouter.ai/privacy
 retention:
-- data: Image, audio and video sent for inference
-  period: Not kept beyond the time needed to route the request, with stated exceptions
+- data: Personal data
+  period: As long as reasonably necessary for business, legal and regulatory needs, then deleted or anonymised. No separate
+    period is given for text prompts
   source: https://openrouter.ai/privacy
+- data: Image, audio and video sent to a model
+  period: Not kept beyond the time needed to route the request, except for abuse detection, security, billing or the law
+  source: https://openrouter.ai/privacy
+- data: Files you upload to store
+  period: Until you delete them or close your account, with exceptions for legal, security or compliance reasons
+  source: https://openrouter.ai/privacy
+- data: Advert click and conversion records
+  period: No longer than 24 months after collection, unless the law requires more
+  source: https://openrouter.ai/privacy
+answers:
+  purposes:
+    statement: Provide the service, pass what you send to AI models, manage accounts, send notices and marketing, show interest-based
+      adverts, tailor and improve the service, keep it secure, prevent fraud and abuse, and follow the law.
+    source: https://openrouter.ai/privacy
+  sold:
+    answer: some
+    statement: It says it hasn't sold personal data, but it "shares" it, as California law defines that, with Google, Meta,
+      LinkedIn and Reddit for adverts. You can opt out.
+    source: https://openrouter.ai/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing emails and targeted adverts, with hashed email, site activity and purchases shared with
+      ad platforms. Opt out with Your Privacy Choices, Global Privacy Control or account settings, and unsubscribe from emails.
+    source: https://openrouter.ai/privacy
+  ai_training:
+    answer: some
+    statement: OpenRouter says it doesn't train models on what you send or get back. Some of the model providers it passes
+      this to may, under their own terms.
+    source: https://openrouter.ai/privacy
+  ai_processing:
+    answer: 'yes'
+    statement: What you send goes to the AI model you select, or that automatic routing selects, which produces the reply.
+    source: https://openrouter.ai/privacy
+  ai_companies:
+    answer: 'yes'
+    statement: To the model providers you or automatic routing choose. They may keep and use what you send and get back under
+      their own terms. The policy links to a list instead of naming them.
+    source: https://openrouter.ai/privacy
+  ai_opt_out:
+    answer: some
+    statement: You can avoid training by choosing a model or provider that commits not to use your data for it. Being processed
+      by AI is the service itself, so there is no opt-out from that.
+    source: https://openrouter.ai/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openrouter.ai/privacy
+  access:
+    answer: 'yes'
+    statement: Review your data on your profile page or ask for it by email. A right to a full copy depends on where you live.
+    source: https://openrouter.ai/privacy
+  correction:
+    answer: 'yes'
+    statement: Change your data on your profile page or ask by email. It may refuse if the change would break the law or make
+      the data wrong.
+    source: https://openrouter.ai/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask by email to delete your account and its data. Some may be kept for legal, compliance or business reasons.
+      It can't be undone once you confirm.
+    source: https://openrouter.ai/privacy
+  object_or_limit:
+    answer: some
+    statement: Both, but they depend on where you live and have exceptions. Anyone can opt out of targeted adverts.
+    source: https://openrouter.ai/privacy
+  withdraw_consent:
+    answer: some
+    statement: 'Depends on where you live: where your data is used with your consent. Earlier use stays lawful.'
+    source: https://openrouter.ai/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://openrouter.ai/privacy
+  requests:
+    statement: Email privacy@openrouter.ai, yourself or through an agent; it may check your identity first. Use info@openrouter.ai
+      for access or corrections, or your profile page.
+    source: https://openrouter.ai/privacy
 notes:
 - What each model provider keeps depends on that provider's own terms.
+gaps:
+- The policies of the model providers and the list the policy links to have not been read.

@@ -3,31 +3,32 @@ domain: yolink
 name: YoLink
 vendor: YoSmart
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: YoSmart Privacy Policy
   url: https://doc.yosmart.com/blog/privacy/privacy/
-  version: Not dated
+  version: 27 October 2020
 scope:
 - global
-controllers:
-- name: YoSmart Inc
-  country: Not stated
-  role: controller
-  source: https://doc.yosmart.com/blog/privacy/privacy/
 categories:
 - occupancy
 - security
+controllers:
+- name: YoSmart Inc
+  country: US
+  role: Not stated
+  source: https://doc.yosmart.com/blog/privacy/privacy/
 stated_data:
-  statement: Information collected automatically when you interact with YoSmart, such as usage and device information,
-    and data from third-party services you integrate.
+  statement: What you give it when you register, buy, contact it or send feedback; usage information, including device and
+    room names; IP address and browser type; and data from other companies' services you connect and from partners. It doesn't
+    mention sensor readings.
   source: https://doc.yosmart.com/blog/privacy/privacy/
 recipients:
-  statement: 'Others where needed to comply with the law, provide or bill for services, protect rights or respond to
-    emergencies; and a buyer of the business. Aggregated information may go to third parties. Says it
-    doesn''t disclose personal information for direct marketing without consent.'
+  statement: Others where needed to follow the law, protect rights, deal with emergencies, or provide and bill for services;
+    and a buyer of the business. Information that can't identify you directly may go to third parties. No companies are named.
   source: https://doc.yosmart.com/blog/privacy/privacy/
 regions:
   statement: Not stated in the policy.
@@ -35,8 +36,72 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://doc.yosmart.com/blog/privacy/privacy/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: Not stated in the policy.
   source: https://doc.yosmart.com/blog/privacy/privacy/
+answers:
+  purposes:
+    statement: Provide, personalise, maintain and improve its products and connected services, answer you, understand how
+      they're used, do marketing and promotion, and monitor and report compliance issues.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  sold:
+    answer: some
+    statement: It says it won't sell your personal data to third parties for direct marketing without your consent. It doesn't
+      say whether data is sold for other reasons.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and promotion. It says it won't give personal data to third parties for direct marketing
+      without your consent. No opt-out from its own marketing is given.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  access:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  deletion:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
+  requests:
+    statement: The policy describes no way to make a request about your data. Its contact details are service@yosmart.com,
+      +1 949-825-5958 and an address in Lake Forest, California.
+    source: https://doc.yosmart.com/blog/privacy/privacy/
 gaps:
-- The published policy is short and says nothing about where device data is stored, transfers abroad or retention.
+- The published policy is short and says nothing about where device data is stored, transfers abroad, retention or your rights.

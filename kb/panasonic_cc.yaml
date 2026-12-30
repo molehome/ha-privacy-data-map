@@ -3,7 +3,8 @@ domain: panasonic_cc
 name: Panasonic Comfort Cloud
 vendor: Panasonic
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,38 +13,118 @@ policies:
   version: Last updated 19 October 2026
 scope:
 - global
-controllers:
-- name: Panasonic HVAC & CC Co., Ltd.
-  country: JP
-  role: controller
-  source: https://accsmart.panasonic.com/Privacy/privacy.html
 categories:
 - occupancy
 - energy
+controllers:
+- name: Panasonic HVAC & CC Co., Ltd.
+  country: JP
+  role: issues the notice for itself and the Panasonic Group; you can use your rights against it
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
+- name: Heating & Ventilation A/C Company, Panasonic Corporation
+  country: JP
+  role: controller for data gathered through the app
+  source: https://accsmart.panasonic.com/Privacy/privacy.html
 stated_data:
-  statement: Profile and usage data such as when and for how long you use the app or services, and login data.
+  statement: Name, title and username; when and how long you use the app, and login data; device model, MAC and IP address,
+    operating system and time zone; products bought and serial numbers; marketing preferences. The Turkish chapter also lists
+    device settings and sensor data.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 recipients:
-  statement: 'Service providers for IT, customer management and analytics; voice assistant providers, if you use
-    voice control; competition sponsors; others with your consent; and Panasonic group companies or others
-    in a sale or merger.'
+  statement: Panasonic group companies; suppliers for IT, customer management, consent and analytics, including Google and
+    Amazon Web Services; Google Assistant and Amazon Alexa if you use voice control; competition sponsors; authorities; a
+    buyer; and, if you agree, others such as GALVANY Energy GmbH.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 regions:
-  statement: 'May be processed at its headquarters in Japan and by affiliates in other countries, including the
-    United Kingdom.'
+  statement: Where it's stored isn't stated. For people in the EEA, it may be processed at Panasonic's headquarters in Japan,
+    by affiliates in the United Kingdom, and by suppliers or others in the United States or Japan.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 transfers:
-  statement: Transfers outside the EEA go only to countries with an adequacy decision or under appropriate safeguards;
-    similar rules apply to Serbia, Switzerland, Turkey and the UK.
-  source: https://accsmart.panasonic.com/Privacy/privacy.html
-training:
-  statement: 'Lists machine learning only for automating business tasks such as invoicing. It doesn''t say whether
-    your data trains AI models.'
+  statement: From the EEA, only to countries with an adequacy decision, such as Japan and the UK, or under Standard Contractual
+    Clauses with extra measures where needed. Data from Serbia, Switzerland and the UK is protected as their laws require.
+    From Turkey, it asks for your explicit consent.
   source: https://accsmart.panasonic.com/Privacy/privacy.html
 retention:
 - data: Personal data
-  period: Only as long as needed for its purposes, legal obligations and legal claims
+  period: As long as its purposes need, including the contract with you, legal, accounting and reporting duties, and legal
+    claims
   source: https://accsmart.panasonic.com/Privacy/privacy.html
-user_controls:
-- statement: Panasonic says it has not sold and will not sell CCPA personal data.
+- data: Requests from people in California
+  period: 24 months
   source: https://accsmart.panasonic.com/Privacy/privacy.html
+answers:
+  purposes:
+    statement: Provide, secure and improve its services, give support, run promotions, send marketing and personalised adverts,
+      do surveys, contact you about your account or a recall, automate business tasks, and meet legal duties.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  sold:
+    answer: 'no'
+    statement: It says it hasn't sold and won't sell Californians' data. For everyone, it says data isn't given to others
+      for their own marketing or business purposes unless you agree.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  advertising:
+    answer: 'yes'
+    statement: Used for customised adverts, sponsored content, recommendations and newsletters. Newsletters need you to confirm
+      by email. If you object to marketing use, it stops.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  ai_processing:
+    answer: some
+    statement: Machine learning is listed for automating business tasks such as invoicing, accounting and replies to business
+      messages, using identity and transaction data. It isn't mentioned for data from your air conditioner.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  automated_decisions:
+    answer: 'no'
+    statement: It says no decision that significantly or legally affects you is based only on automated processing or profiling.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  access:
+    answer: some
+    statement: Under the GDPR, with a copy, and in California, Turkey, Thailand and Vietnam. It doesn't mention this right
+      for people elsewhere.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  correction:
+    answer: some
+    statement: Under the GDPR, and in California, Turkey, Thailand and Vietnam. It doesn't mention this right for people elsewhere.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  deletion:
+    answer: some
+    statement: Under the GDPR, and in California, Turkey (once the reasons for using it are gone) and Thailand. It doesn't
+      mention this right for people elsewhere.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  object_or_limit:
+    answer: some
+    statement: Both, under the GDPR and in Thailand. In Turkey you can object to a bad outcome from purely automated analysis.
+      The right to object to marketing is described as absolute.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  withdraw_consent:
+    answer: some
+    statement: At any time, in the sections on the GDPR and on Thailand and Vietnam. Earlier use stays lawful.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  complain:
+    answer: some
+    statement: To the data protection authority in the EU and EEA, the ICO in the UK, and the Office of the Personal Data
+      Protection Committee in Thailand.
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+  requests:
+    statement: 'Email, by country: EEA heatingandcooling.customerservice@eu.panasonic.com; UK UKLegal@eu.panasonic.com; California
+      privacy@us.panasonic.com or +1-855-772-2891; Turkey kvkk@tr.panasonic.com; Vietnam info@vn.panasonic.com. Elsewhere,
+      use Panasonic''s global network page.'
+    source: https://accsmart.panasonic.com/Privacy/privacy.html
+notes:
+- The notice has extra chapters for California, Turkey, Thailand and Vietnam. The one for Vietnam is mainly about Panasonic's
+  website there.
+- Chapter 1 names Panasonic HVAC & CC Co., Ltd. as the issuer of the notice but Panasonic Corporation as the controller for
+  app data.
+gaps:
+- The Cookie Policy, which covers analytics in the app, has not been read.

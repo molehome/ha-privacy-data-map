@@ -7,6 +7,7 @@ status: draft            # draft | incomplete | reviewed
 last_checked: '2026-12-20'
 checked_by: '@github-handle'
 reviewed_by: null        # a named human; required when status is reviewed
+scope: [global]          # or the regions it covers: EU, GB, US, CA, AU
 policies:
 - title: Example privacy policy
   url: https://example.com/privacy
@@ -33,4 +34,65 @@ retention:
 - data: Account data
   period: As published
   source: https://example.com/privacy
-# Optional: training, user_controls, connection_override, notes, gaps
+# The other fixed questions (_questions.yaml): all of them, for every region. Quote 'yes' and 'no'.
+# answer: 'yes', 'no', some, not_stated or not_checked; for ai_opt_out also not_applicable. See docs/READING-POLICIES.md.
+answers:
+  purposes:   # What does it say it uses the data for?
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  sold:   # Is your data sold?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  advertising:   # Is it used or shared for marketing or advertising, and can you opt out?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  ai_training:   # Is your data used to train AI models?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  ai_processing:   # Is AI used to process your data?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  ai_companies:   # Is your data sent to an outside AI company?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  ai_opt_out:   # Can you refuse or opt out of AI use?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  automated_decisions:   # Are automated decisions made about you?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  access:   # Can you see or get a copy of your data?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  correction:   # Can you correct it?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  deletion:   # Can you delete it?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  object_or_limit:   # Can you object to or limit its use?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  withdraw_consent:   # Can you withdraw consent?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  complain:   # Can you complain to a regulator?
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+  requests:   # How do you make a request?
+    statement: Not stated in the policy.
+    source: https://example.com/privacy
+# Optional: user_controls (product settings only), connection_override, notes, gaps

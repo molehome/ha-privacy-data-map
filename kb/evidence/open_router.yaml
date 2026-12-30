@@ -1,0 +1,91 @@
+domain: open_router
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: OpenRouter, Inc.
+      to: compliance with this Privacy Policy
+    stated_data:
+      section: 1. Collection of Personal Data
+      from: Personal data is any information that relates
+      to: will also be collected by us
+    recipients:
+      section: 3. How We Share and Disclose Your Personal Data
+      from: We may employ other companies and individuals
+      to: our subsidiaries, affiliates, and partners
+    regions:
+      section: 9. Data Transfers
+      from: your personal data may be transferred to
+      to: and the UK
+    transfers:
+      section: 9. Data Transfers
+      from: we ensure it benefits from an adequate
+      to: transfer data outside the EEA
+    retention.0:
+      section: 7. Personal Data Retention
+      from: will retain your information for as long
+      to: permitted or required by applicable laws
+    retention.1:
+      section: Image, Audio, and Video Data
+      from: We do not persist image, audio or
+      to: billing, or legal compliance
+    retention.2:
+      section: Files You Upload and Store (Files API)
+      from: We retain Uploaded Files until you delete
+      to: legal, security, or compliance purposes
+    retention.3:
+      section: Advertising and Ad Measurement
+      from: We keep ad click identifiers and conversion
+      to: 24 months after we collect them
+    answers.purposes:
+      section: 2. How We Use Your Personal Data
+      from: Providing the Service.
+      to: Protecting you, others and our business
+    answers.sold:
+      section: 11. Additional U.S. State Disclosures
+      from: we have shared the categories of personal
+      to: We have not sold personal data
+    answers.advertising:
+      section: Advertising and Ad Measurement
+      from: We work with these platforms, and with
+      to: measure whether our ads work
+    answers.ai_training:
+      section: Model Provider Data Practices
+      from: Some Model Providers may use your Inputs
+      to: Inputs or Outputs for model training
+    answers.ai_processing:
+      section: Model Provider Data Practices
+      from: When you submit Inputs through the Service
+      to: automatic routing, as applicable
+    answers.ai_companies:
+      section: 3. How We Share and Disclose Your Personal Data
+      from: we transmit your Inputs to the Model
+      to: such as model training and improvement
+    answers.ai_opt_out:
+      section: Model Provider Data Practices
+      from: If you do not want your Inputs
+      to: your data for that purpose
+    answers.access:
+      section: Keeping Your Personal Data Accurate and Deletion
+      from: You can review and change your personal
+      to: you have provided to us
+    answers.correction:
+      section: Keeping Your Personal Data Accurate and Deletion
+      from: You can review and change your personal
+      to: cause the information to be incorrect
+    answers.deletion:
+      section: Keeping Your Personal Data Accurate and Deletion
+      from: you may request to delete your account
+      to: legal or business necessity
+    answers.object_or_limit:
+      section: Rights Regarding Your Personal Data
+      from: You have the right to object to
+      to: personal data in certain circumstances
+    answers.withdraw_consent:
+      section: Rights Regarding Your Personal Data
+      from: you have the right to withdraw consent
+      to: provided before your withdrawal
+    answers.requests:
+      section: Rights Regarding Your Personal Data
+      from: To exercise your rights, you or your
+      to: before processing your request

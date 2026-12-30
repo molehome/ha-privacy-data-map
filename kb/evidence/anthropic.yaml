@@ -1,0 +1,35 @@
+domain: anthropic
+policies:
+  main:
+    controllers.0:
+      section: How long do you store my organization’s data?
+      from: This article is about our commercial products
+      to: the Anthropic API
+    stated_data:
+      section: Anthropic
+      from: You can control what devices and entities
+      to: devices and control them
+    retention.0:
+      section: Standard Retention Timeframe
+      from: For Anthropic API users, we automatically delete
+      to: receipt or generation
+    retention.1:
+      section: Usage Policy Violations
+      from: trust and safety classification scores for up
+      to: to 7 years
+    retention.2:
+      section: Feedback Data
+      from: we retain data associated with that submission
+      to: for 5 years
+    answers.purposes:
+      section: Usage Policy Violations
+      from: we may retain your chats or sessions
+      to: research or statistical purposes
+    answers.ai_processing:
+      section: Anthropic
+      from: adds conversation agents and AI task entities
+      to: Claude models to Home Assistant
+    answers.deletion:
+      section: Standard Retention Timeframe
+      from: You control your conversations and can delete
+      to: from your dashboard

@@ -1,0 +1,17 @@
+{
+  "name": "privacydatamap-manage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build_data.py",
+    "dev": "python3 build_data.py && node dev.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.1",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

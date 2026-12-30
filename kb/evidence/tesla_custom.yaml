@@ -1,0 +1,6 @@
+domain: tesla_custom
+policies:
+  main:
+    retention.0:
+      section: Data storage location and retention
+      from: Retention periods vary depending on

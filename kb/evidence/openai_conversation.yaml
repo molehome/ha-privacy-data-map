@@ -1,0 +1,58 @@
+domain: openai_conversation
+policies:
+  main:
+    controllers.0:
+      section: Data controls in the OpenAI platform
+      from: Understand how OpenAI uses your data
+    stated_data:
+      section: Data retention controls for abuse monitoring
+      from: Abuse monitoring logs may contain certain customer
+      to: such as classifier outputs
+    recipients:
+      section: /v1/responses
+      from: MCP servers (used with the
+      to: subject to their data retention policies
+    regions:
+      section: Data residency controls
+      from: for regional storage and processing options
+      to: supported models and endpoints
+    retention.0:
+      section: Data retention controls for abuse monitoring
+      from: By default, abuse monitoring logs are generated
+      to: any third party from harm
+    retention.1:
+      section: /v1/responses
+      from: the Responses API has a 30 day
+      to: stored for at least 30 days
+    retention.2:
+      section: /v1/responses
+      from: This data is stored on the local
+      to: after the 24-hour expiration
+    retention.3:
+      section: Storage requirements and retention controls per endpoint
+      from: /v1/audio/transcriptions
+      to: None
+    retention.4:
+      section: Image and file inputs
+      from: If the classifier detects potential CSAM content
+      to: retained for manual review
+    answers.purposes:
+      section: Types of data stored with the OpenAI API
+      from: necessary for OpenAI to enforce our
+      to: fulfill the task or request
+    answers.ai_training:
+      section: Data controls in the OpenAI platform
+      from: As of March 1, 2023, data sent
+      to: share data with us
+    answers.ai_processing:
+      section: OpenAI
+      from: adds conversation agents, AI tasks, speech-to-text
+      to: to Home Assistant
+    answers.ai_opt_out:
+      section: Data controls in the OpenAI platform
+      from: is not used to train or improve
+      to: share data with us
+    answers.deletion:
+      section: /v1/files
+      from: Files can be manually deleted via the
+      to: API or the dashboard

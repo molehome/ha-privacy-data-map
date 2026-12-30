@@ -1,0 +1,60 @@
+domain: hive
+policies:
+  main:
+    controllers.0:
+      section: Your personal information
+      from: This privacy policy explains how we (Centrica
+      to: under English law
+    stated_data:
+      section: Personal information we process
+      from: We may process the following types of
+    recipients:
+      section: Who we share your personal information with outside the Centrica group
+      from: We share personal information with the following
+    regions:
+      section: Transferring your personal information internationally
+      from: The personal information we collect may be
+      to: UK and European Economic Area
+    transfers:
+      section: Transferring your personal information internationally
+      from: Transfers will be under an agreement which
+      to: transfer agreement or addendum
+    retention.0:
+      section: How long we keep personal information
+      from: We will keep your personal information for
+      to: legal obligations to you
+    retention.1:
+      section: How long we keep personal information
+      from: For audio and video recordings, we will
+      to: promptly after this period ends
+    answers.purposes:
+      section: What we use your personal information for
+      from: What we use your personal information for
+    answers.advertising:
+      section: Advertising on other websites and apps
+      from: we securely transfer a jumbled form of
+      to: information they already hold
+    answers.access:
+      section: Your rights in relation to your personal information
+      from: the right to access the personal information
+    answers.correction:
+      section: Your rights in relation to your personal information
+      from: the right to request the correction of
+    answers.deletion:
+      section: Your rights in relation to your personal information
+      from: the right to blocking or erasure
+    answers.object_or_limit:
+      section: Your rights in relation to your personal information
+      from: the right to restriction of processing
+    answers.withdraw_consent:
+      section: What we use your personal information for
+      from: you have a right to withdraw your
+      to: on the basis of consent
+    answers.complain:
+      section: Your rights in relation to your personal information
+      from: If you are unhappy with the way
+      to: data protection regulator
+    answers.requests:
+      section: Contacting us
+      from: please get in touch with the data
+      to: privacy@centrica.com

@@ -3,42 +3,123 @@ domain: myenergi
 name: myenergi (custom integration)
 vendor: myenergi
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: myenergi Privacy Notice
   url: https://www.myenergi.com/privacy
-  version: Last updated 21 Nov 2025
+  version: Last updated 21 November 2025
 scope:
 - global
-controllers:
-- name: myenergi Ltd
-  country: GB
-  role: controller
-  source: https://www.myenergi.com/privacy
 categories:
 - energy
 - occupancy
 - location
+controllers:
+- name: myenergi Ltd
+  country: GB
+  role: controller; its representative in the EU is myenergi Distribution (Ireland) Limited
+  source: https://www.myenergi.com/privacy
 stated_data:
-  statement: Online devices send state, performance, charge events, schedules and energy usage; telemetry may infer
-    behaviour such as charge times; dynamic tariffs need the device address or postcode.
+  statement: Name, address, contact details; device serial number, energy supplier and tariff; device state, performance,
+    charge events, schedules and energy use, which may show habits such as charge times; address or postcode for dynamic tariffs;
+    recorded calls; bank details for some reward schemes.
   source: https://www.myenergi.com/privacy
 recipients:
-  statement: 'Named: Axle Energy (Gridpay and demand-side response). Categories include installers, IT and payment
-    providers, energy aggregators and suppliers. Hosting providers are not named.'
+  statement: Its group; installers; delivery, IT, analytics, payment and advice firms; Axle Energy, for grid schemes; energy
+    suppliers and services you connect; market researchers; referral partners; finance providers; regulators and police; a
+    buyer. Hosting companies aren't named.
   source: https://www.myenergi.com/privacy
 regions:
-  statement: Processes personal data in the UK and the EU; app and myaccount data stored in the UK and EEA.
+  statement: In the UK and the European Union. App and myaccount data is stored in the UK and EEA.
   source: https://www.myenergi.com/privacy
 transfers:
-  statement: 'Outside UK/EU: ''controls and safeguards'' without named countries.'
+  statement: For data processed outside the UK and EU, it says it uses controls and safeguards that meet UK and EU data protection
+    law. It doesn't say which ones.
   source: https://www.myenergi.com/privacy
 retention:
-- data: General
-  period: Only as long as necessary
+- data: Personal data
+  period: Only as long as necessary for business needs, then anonymised or destroyed
   source: https://www.myenergi.com/privacy
-- data: Deleted app accounts
-  period: Permanently deleted from servers
+- data: App account data
+  period: Permanently deleted from its servers when you delete the account. Dormant accounts are also deleted, but no period
+    is given
   source: https://www.myenergi.com/privacy
+- data: Device status and usage data after you delete the account
+  period: Still collected while the device is connected to the internet
+  source: https://www.myenergi.com/privacy
+answers:
+  purposes:
+    statement: Provide the app, account and devices, fill orders, give support, run energy and grid schemes, develop products,
+      do research and statistics, send marketing, look into misuse and fraud, and meet legal duties.
+    source: https://www.myenergi.com/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.myenergi.com/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email, app notification, text, post or phone, following your preferences. Opt out with
+      the unsubscribe link or at marketing@myenergi.com. Its agencies also target adverts, using data it calls anonymised.
+    source: https://www.myenergi.com/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.myenergi.com/privacy
+  ai_processing:
+    answer: some
+    statement: 'For customer support only: an AI bot may answer your call or webchat first, and it is recorded or transcribed.
+      AI isn''t mentioned for device data.'
+    source: https://www.myenergi.com/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.myenergi.com/privacy
+  ai_opt_out:
+    answer: some
+    statement: 'For customer support only: you can ask to speak to a person at any time during the call or chat.'
+    source: https://www.myenergi.com/privacy
+  automated_decisions:
+    answer: 'no'
+    statement: It says it makes no automated decisions about you.
+    source: https://www.myenergi.com/privacy
+  access:
+    answer: 'yes'
+    statement: Ask to see the data held about you, or to receive data you provided or have it sent to someone else.
+    source: https://www.myenergi.com/privacy
+  correction:
+    answer: 'yes'
+    statement: Edit it in the app or myaccount, or ask.
+    source: https://www.myenergi.com/privacy
+  deletion:
+    answer: 'yes'
+    statement: Delete it in the app or myaccount, or ask.
+    source: https://www.myenergi.com/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object, and you can have use restricted where it doesn''t comply with data protection law.'
+    source: https://www.myenergi.com/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time.
+    source: https://www.myenergi.com/privacy
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office in the UK, or your data protection authority in the EEA. It asks you
+      to contact myenergi first.
+    source: https://www.myenergi.com/privacy
+  requests:
+    statement: Email the data protection officer at dpo@myenergi.com or write to its Grimsby address. You can edit or delete
+      your information in the app and myaccount.
+    source: https://www.myenergi.com/privacy
+user_controls:
+- statement: Opt out of the grid balancing service (Demand Side Response) in myaccount, or of a single test in the app. Eligible
+    devices are enrolled automatically.
+  source: https://www.myenergi.com/privacy
+- statement: Opt out of Gridpay Lite, which can shorten an overnight charge by up to an hour, by emailing gridpay@myenergi.com.
+    Eligible devices are enrolled by myenergi.
+  source: https://www.myenergi.com/privacy
+gaps:
+- myenergi has a separate privacy policy for Germany, which has not been read.

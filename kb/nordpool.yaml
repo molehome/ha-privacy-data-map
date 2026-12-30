@@ -3,7 +3,8 @@ domain: nordpool
 name: Nord Pool
 vendor: Nord Pool
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,32 +13,103 @@ policies:
   version: Not dated
 scope:
 - global
+categories: []
 controllers:
-- name: Nord Pool Group (Nord Pool Holding AS, Nord Pool AS and others)
+- name: Nord Pool Group (Nord Pool Holding AS, Nord Pool AS and Nord Pool European Market Coupling Operator AS)
   country: 'NO'
   role: controller
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
-categories: []
 stated_data:
-  statement: Visit information is kept only for the duration of your visit and typically doesn't identify you, except
-    what you send through the contact form.
+  statement: 'Website visitors: IP address and device information, and what you send by contact form or chat. Trading platform
+    users: contact details, employer, login, device and orders. Business contacts: contact details. Calls to the trading desk
+    are recorded.'
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
 recipients:
-  statement: Data processors that may only use the data to provide services to Nord Pool.
+  statement: Nord Pool group companies; suppliers that may only use the data to serve Nord Pool; authorities where the law
+    requires; Euronext, its majority shareholder, to look for business opportunities; for traders, their employer.
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
 regions:
   statement: Not stated in the policy.
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
 transfers:
-  statement: Some processors may transfer data outside the EU/EEA, under standard data protection clauses.
-  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
-training:
-  statement: Not stated in the policy.
+  statement: Some suppliers may transfer data outside the EU/EEA, under standard data protection clauses or an approved certification.
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
 retention:
 - data: Personal data
   period: Only as long as needed for its purposes
   source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+- data: Website visit information
+  period: Only for the duration of your visit
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+- data: Recorded calls to the trading desk
+  period: 9 months, or longer for a dispute or investigation
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+- data: Unsuccessful job applications
+  period: Up to 12 months
+  source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+answers:
+  purposes:
+    statement: 'Provide the website, answer questions, and see how the site is used. For traders and business contacts: provide
+      the services, send news, keep the platforms secure and follow the law.'
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  advertising:
+    answer: some
+    statement: Business contacts and people who attend its events may be sent news and promotional emails. They can object,
+      or unsubscribe with the link in each email.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  access:
+    answer: 'yes'
+    statement: Find out whether it uses or stores your data and get copies.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  correction:
+    answer: 'yes'
+    statement: Challenge its accuracy and have it corrected.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  deletion:
+    answer: 'yes'
+    statement: Ask for it to be deleted.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: limit how your data is used, and object to its use in some circumstances.'
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  complain:
+    answer: 'yes'
+    statement: To Nord Pool and to the data protection authorities.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
+  requests:
+    statement: Contact Nord Pool AS by email, by phone on +47 67 10 91 00, or by post at P.O. Box 121, 1325 Lysaker, Norway.
+      Be as specific as you can.
+    source: https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/
 notes:
-- The integration fetches public day-ahead electricity prices for the areas you choose; it sends no account or home
-  data.
+- The integration fetches public day-ahead electricity prices for the areas you choose; it sends no account or home data.
+gaps:
+- The separate Cookies Policy has not been read.

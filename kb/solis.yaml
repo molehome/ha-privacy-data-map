@@ -3,7 +3,8 @@ domain: solis
 name: Solis (SolisCloud)
 vendor: Solis (Ginlong)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -13,36 +14,108 @@ policies:
 scope:
 - EU
 - GB
+categories:
+- energy
 controllers:
 - name: Ginlong Technologies Co., Ltd., Ningbo
   country: CN
   role: controller
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
-categories:
-- energy
 stated_data:
-  statement: Account and app data for SolisCloud, plus log data such as device and system version, Android ID, account
-    information, access times and IP address.
+  statement: Username, organisation, phone, email; your solar system's name, location, power, yield and faults; device serial
+    numbers, status and settings; what you do in the app, device model, Android ID, IP address, app list; and GPS location,
+    photos and voice if you allow them.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 recipients:
-  statement: 'Service providers, such as push and map services; the installer who looks after your system;
-    authorities where the law requires; others with your consent; and a buyer of the business. Says it
-    doesn''t share data for marketing.'
+  statement: Suppliers for IT, support, push messages and maps, including Google Maps; your installer; authorities where the
+    law requires; others with your consent; and a buyer of the business. SolisCloud runs on the AliCloud platform.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 regions:
-  statement: Not stated in the policy.
+  statement: SolisCloud runs on the AliCloud platform. The policy doesn't name the countries where data is kept.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 transfers:
-  statement: Data processed outside the EU/EEA is covered by the policy's section on third-country transfers.
-  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
-training:
-  statement: 'Says voice recordings for its AI assistant are used only to turn speech into text.'
+  statement: 'Outside the EU and EEA: only to countries with a recognised level of protection, or under the EU''s standard
+    clauses, certifications or binding internal rules, unless you consent or a contract or the law requires it.'
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 retention:
+- data: Personal data
+  period: Until you delete your account or data, or ask for deletion, unless the law requires otherwise
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 - data: Log files
-  period: Up to 30 days, then deleted or anonymised
+  period: Up to 30 days, then deleted or anonymised; longer if needed as evidence
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+answers:
+  purposes:
+    statement: Create your account, show and manage your solar system and devices, allow remote control, offer updates, find
+      errors, keep data secure and improve its website, products and services.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  advertising:
+    answer: 'no'
+    statement: It says it won't share your data with others for marketing. It doesn't say whether it does its own marketing,
+      but you can object to direct marketing.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  ai_processing:
+    answer: some
+    statement: If you allow the microphone, you can talk to an AI assistant. It says recordings are used only to turn speech
+      into text. AI isn't mentioned for other data.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  ai_opt_out:
+    answer: some
+    statement: Voice input to the AI assistant needs the microphone permission, which you can refuse or turn off. No other
+      opt-out is given.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  access:
+    answer: 'yes'
+    statement: See your details under "My Info" in your account, or ask for confirmation, information and a copy.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  correction:
+    answer: 'yes'
+    statement: Change your username, phone number, email and other basic details in your account, or ask for wrong data to
+      be corrected.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  deletion:
+    answer: 'yes'
+    statement: Delete your account at any time in its settings, or ask for your data to be deleted. It then deletes or anonymises
+      your data, unless the law says otherwise.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: you can object where the reason is a legitimate interest or direct marketing, and ask it to restrict
+      use of your data.'
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time. You can also turn off app permissions in your phone's settings; data collected before then stays
+      unless you ask for it to be removed.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority, in particular where you live or work or where the problem happened.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+  requests:
+    statement: Use "My Info" in your account, or email monitoring-service@ginlong.com. For other requests, find the contact
+      email for your region at www.soliscloud.com.
+    source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+user_controls:
+- statement: Turn off the app's access to your list of installed apps in the app settings.
+  source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
+- statement: Turn off location, camera, photo, microphone and Bluetooth access in your phone's settings.
   source: https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html
 notes:
 - The policy says it applies to all users in the EU and the United Kingdom, and names representatives there.
-gaps:
-- Which countries hold SolisCloud data and the transfer safeguard used are not set out in the parts we could read.

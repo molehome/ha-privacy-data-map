@@ -1,0 +1,60 @@
+domain: metoffice
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: The Data Controller is the Met Office
+      to: Business, Innovation, Science and Trade
+    stated_data:
+      section: Personal information we may collect from you
+      from: Information that you provide, for example when
+      to: participating in competitions
+    recipients:
+      section: Disclosure of your information
+      from: We may share your personal information with
+      to: in accordance with our instructions
+    regions:
+      section: Where we store and process your personal information
+      from: is based in the United Kingdom
+      to: unless suitable safeguards are in place
+    transfers:
+      section: Where we store and process your personal information
+      from: ensuring at least one of the following
+      to: the same protection it has in Europe
+    retention.0:
+      section: How long do we retain your data?
+      from: We will only retain your personal information
+      to: legal and regulatory requirements
+    answers.purposes:
+      section: How we will use information about you
+      from: Registration details and customer information will be
+      to: services you have requested
+    answers.sold:
+      section: How we will use information about you
+      from: We do not sell your personal information
+      to: any other organisations
+    answers.advertising:
+      section: How we will use information about you
+      from: To provide you with information about Met
+      to: opt-out@metoffice.gov.uk
+    answers.access:
+      section: Access to your information
+      from: The right of access
+    answers.correction:
+      section: Access to your information
+      from: The right to rectification
+    answers.deletion:
+      section: Access to your information
+      from: The right to erasure
+    answers.object_or_limit:
+      section: Access to your information
+      from: The right to restrict processing
+      to: automated decision making and -profiling
+    answers.complain:
+      section: Escalating your complaint
+      from: you have the right to raise the
+      to: UK regulator for data protection
+    answers.requests:
+      section: Access to your information
+      from: To exercise any of the above rights
+      to: evidence of your identity

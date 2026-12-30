@@ -1,0 +1,54 @@
+domain: tile
+policies:
+  main:
+    controllers.0:
+      section: XI. Contact Us
+      from: 'Life360, Inc. ATTN: Privacy'
+    stated_data:
+      section: I.B Information We Collect Automatically
+      from: Location and Movement Information. With your consent, we
+    recipients:
+      section: IV.C Service providers
+      from: We may disclose your personal information to our
+    regions:
+      section: VIII.B International Transfer
+      from: You agree that all information
+    transfers:
+      section: VIII.B International Transfer
+      from: If you are a resident of the European
+    retention.0:
+      section: VII.E Data Retention
+      from: Life360 retains the information we receive
+    answers.purposes:
+      section: II. How We Use Your Information
+      from: We use your information to provide
+    answers.sold:
+      section: VIII.A Sales, Sharing, and Targeted Advertising
+      from: We may sell your sensitive personal data
+    answers.advertising:
+      section: III. Advertising Activities
+      from: You have control over our use and disclosure
+    answers.ai_companies:
+      section: IV.D Business Partners or Third Parties
+      from: Third parties that you or your circle member
+    answers.access:
+      section: V.A Modifying, Correcting, Accessing, Opting Out, and Deleting Your Information
+      from: You may request to access or review
+    answers.correction:
+      section: V.A Modifying, Correcting, Accessing, Opting Out, and Deleting Your Information
+      from: You may correct or modify your account information
+    answers.deletion:
+      section: V.A Modifying, Correcting, Accessing, Opting Out, and Deleting Your Information
+      from: Request to access or delete your personal information
+    answers.object_or_limit:
+      section: 'VIII.C Europe: Data Subject Requests'
+      from: In addition, you may have the right to
+    answers.withdraw_consent:
+      section: 'VIII.C Europe: legal bases'
+      from: When consent is the legal basis for our
+    answers.complain:
+      section: 'VIII.C Europe: Data Subject Requests'
+      from: If you have concerns about our processing
+    answers.requests:
+      section: V.A Modifying, Correcting, Accessing, Opting Out, and Deleting Your Information
+      from: You may request to access or review

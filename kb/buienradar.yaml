@@ -2,7 +2,7 @@
 domain: buienradar
 name: Buienradar
 vendor: Buienradar (DPG Media)
-status: draft
+status: incomplete
 last_checked: '2026-12-24'
 checked_by: Claude (AI draft)
 reviewed_by: null
@@ -12,37 +12,99 @@ policies:
   version: Published 2 December 2026
 scope:
 - EU
+categories:
+- location
 controllers:
 - name: DPG Media B.V. (Amsterdam-Duivendrecht)
   country: NL
   role: controller
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your
-    location from your IP address.
+  statement: Personal data from using DPG Media's services, including Buienradar; DPG can roughly estimate your location from
+    your IP address.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 recipients:
-  statement: 'Suppliers working for DPG Media; partners in purchases, prize draws and tools you use; advertising
-    partners, if you allow targeted ads; Google and Meta, for its own advertising, if you allow marketing;
-    authorities where the law requires; and others in a merger or reorganisation.'
+  statement: Suppliers working for DPG Media; partners in purchases, prize draws and tools you use; advertising partners,
+    if you allow targeted ads; Google and Meta, for its own advertising, if you allow marketing; authorities where the law
+    requires; and others in a merger or reorganisation.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 transfers:
-  statement: Where suppliers process data outside the EEA, DPG uses standard contractual clauses unless the country
-    has a European Commission adequacy decision.
+  statement: Where suppliers process data outside the EEA, DPG uses standard contractual clauses unless the country has a
+    European Commission adequacy decision.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: Not known. The page couldn't be opened on 30 December 2026.
   source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
-user_controls:
-- statement: DPG Media says it does not sell your personal data and does not let recipients use it for their own
-    purposes.
-  source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+answers:
+  purposes:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  sold:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  advertising:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  ai_training:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  ai_processing:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  ai_companies:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  ai_opt_out:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  automated_decisions:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  access:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  correction:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  deletion:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  object_or_limit:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  withdraw_consent:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  complain:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
+  requests:
+    answer: not_checked
+    statement: The page couldn't be opened on 30 December 2026.
+    source: https://privacy.dpgmedia.nl/nl/document/privacy-policy
 notes:
 - The policy is in Dutch.
 - The integration requests forecasts for your home's coordinates from Buienradar's data feed; the website's pay-or-consent
   screen doesn't apply to it.
+- On 24 December 2026 the policy said DPG Media doesn't sell personal data or let recipients use it for their own purposes.
+  That has not been checked again.
+gaps:
+- The page couldn't be opened on 30 December 2026. The facts shown are from the check on 24 December 2026.

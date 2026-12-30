@@ -1,0 +1,55 @@
+domain: anova
+policies:
+  main:
+    controllers.0:
+      section: Contact for More Information
+      from: Anova Applied Electronics, LLC 10200 David
+      to: Charlotte, NC 28262
+    stated_data:
+      section: Your Right to Know
+      from: Name, address, email address, phone number
+      to: purchase such information from third parties
+    recipients:
+      section: Your Right to Opt-Out
+      from: We disclose Internet or Other Similar Network
+      to: advertising assistance and other valuable services
+    retention.0:
+      section: 'Your Right to Know: Audio Recordings'
+      from: Anova will retain this information for
+      to: 14 days
+    answers.purposes:
+      section: Your Right to Know
+      from: We use this information to offer or
+      to: our internal operations purposes
+    answers.sold:
+      section: Your Right to Opt-Out
+      from: Such disclosure may be a
+      to: even if no money is exchanged
+    answers.advertising:
+      section: Your Right to Opt-Out
+      from: You have the right to direct Anova
+      to: refrain from doing so in the future
+    answers.access:
+      section: Your Right to Know
+      from: You have the right to request access
+      to: in the last 12 months
+    answers.correction:
+      section: Your Right to Correct Your Personal Information
+      from: the right to request that Anova correct any
+      to: maintained by Anova
+    answers.deletion:
+      section: Your Right to Request Deletion of Your Personal Information
+      from: the right to request that Anova delete any
+      to: maintained by Anova
+    answers.object_or_limit:
+      section: Your Right to Opt-Out
+      from: You have the right to direct Anova
+      to: refrain from doing so in the future
+    answers.withdraw_consent:
+      section: Your Right to Non-Discrimination for the Exercise of a Privacy Right
+      from: Participation in a financial incentive requires
+      to: revoke at any time
+    answers.requests:
+      section: Submitting a Consumer Data Request
+      from: You may submit a consumer data request
+      to: calling (855) 421-8282

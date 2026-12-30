@@ -30,7 +30,7 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
   We don't receive or keep a log of it: automatic request logging is switched off for this site.</li>
 </ul>
 
-<h2>Reviewing an entry</h2>
+<h2 id="reviews">Reviewing an entry</h2>
 <table class="data-table">
   <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
   <tbody>
@@ -48,12 +48,12 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     <tr>
       <td>Your answers and optional comment</td>
       <td>They are the review. Answers are published as counts; comments may be used to correct the entry.</td>
-      <td>As long as the entry exists. Don't put personal information in the comment.</td>
+      <td>As long as the entry exists. Don't put personal information in the comment. When we added the fixed questions, reviews were moved once to the new wording, and are labelled.</td>
     </tr>
     <tr>
       <td>Text you paste from a policy when you disagree with a statement (optional)</td>
       <td>To check our reading against yours. If you disagree with an entry or leave a comment, an AI assistant (Claude, by Anthropic) compares the policy,
-      the entry, your answers, your comment and this text, and writes notes for the maintainer, who decides. It isn't given your email address or any fingerprint.</td>
+      the entry, your answers, your comment and this text, and writes notes for the maintainer, who decides. It isn't given your email address or any fingerprint. <a href="#ai">More about AI</a>.</td>
       <td>The text: as long as the entry exists. The notes: until your point is settled.</td>
     </tr>
     <tr>
@@ -90,10 +90,22 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
 <p>Unconfirmed reviews are deleted by a daily clean-up once they are 24 hours old, so within two days. The other periods
 on this page end the same way, at the next daily clean-up. We never publish your email address or its fingerprint, and we never
 send you anything except the one confirmation email you asked for.</p>
-<p>If you review on GitHub instead, your GitHub username is shown on the review, as it is for anything you post there. We
-store your answers and a one-way, keyed fingerprint of your GitHub account number, not your username. If the review is
-withdrawn we delete it, and keep the fingerprint, the issue number and which entry it was for up to a year, so that a
-withdrawn review can't be brought back by editing it.</p>
+<h3 id="github-reviews">Reviewing on GitHub</h3>
+<p>If you review on GitHub instead, <strong>your review is public, with your GitHub username</strong>, as is anything you post there.
+A review sent as a pull request is a file in our public repository. It holds your username, the date, your answers and notes, what you said about
+the servers, and the tool you used. Your commits also show the name and email address you set in git.
+<strong>All of this stays in the repository's public history for good</strong>, even after the file is deleted, and others may have copies.</p>
+<p><strong>To withdraw a review</strong>, delete its file with a pull request, or email
+<a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a> and we'll do it. It then stops counting, and we delete it from our database.
+<strong>To ask for your name to be removed from the history too</strong>, email the same address. We look at every request, but
+we can't promise to erase it everywhere: GitHub and other people's copies are outside our control. To review
+without showing who you are, use the form on this site.</p>
+<p>In our own database we store your answers and notes, a one-way, keyed fingerprint of your GitHub account number, and where the review is:
+its issue number, or its file name, which has your username in it. If the review is
+withdrawn we delete it, and keep the fingerprint, that number or file name, and which entry it was for up to a year, so that a
+withdrawn review can't be brought back by editing it. The AI assistant described above may read the file too.
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>
+covers what GitHub does with what you post there.</p>
 
 <h2 id="requests">Requesting an integration</h2>
 <table class="data-table">
@@ -181,27 +193,79 @@ has the switch to turn it off.</p>
 </table>
 <p>We never receive your list of integrations, full hostnames, entity names, country, or any identifier. Domains found in
 the settings of integrations you set up in Home Assistant's interface are left out before anything is sent.</p>
-<p><strong>We use it for nothing else:</strong> no advertising and no profiles, and we never sell it or pass it on. If we
-want to use it for something new, we'll ask you again first.</p>
+<p><strong>We use it for nothing else:</strong> no advertising, no profiles and no AI, and we never sell it. We pass on nothing but the names that
+ten networks agreed on, as described above. If we want to use it for something new, we'll ask you again first.</p>
 <p><strong>We rely on your consent.</strong> Turn it off at any time and nothing more is sent. Turning off DNS lookups turns it off
 too. Because nothing we hold says which home it came from, we can't find and delete what you already sent.</p>
 
-<h2>Legal basis</h2>
+<h2 id="selling">Selling and advertising</h2>
+<p><strong>We never sell personal information.</strong> That covers everything on this page. We don't use it for advertising or marketing, don't share it
+with advertisers, and don't build profiles.</p>
+
+<h2 id="ai">AI</h2>
+<ul>
+  <li><strong>What AI reads.</strong> If your review disagrees with an entry or has a comment, Claude, an AI assistant by Anthropic, reads your answers, comment and
+  pasted text, and compares them with the policy and our entry. For a review sent through GitHub, it may also read the public issue or file, which shows your username, and
+  what you said about the servers. A review that agrees and has no comment isn't sent to it. Nor is anything from Home Assistant.</li>
+  <li><strong>What it never gets from us:</strong> your email address, your network address or any fingerprint.</li>
+  <li><strong>Training.</strong> We don't use anything you send to train AI models. Model training is switched off in the Claude account we use, so Anthropic
+  doesn't use it for that either.</li>
+  <li><strong>A person decides.</strong> Claude only writes notes. We make no automated decisions with legal or similarly important effects. Our software does hold
+  some reviews by itself, for example ones sent very quickly, and a person then looks at them.</li>
+  <li><strong>If you'd rather AI didn't read it,</strong> leave the comment empty, or email your correction to
+  <a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a>. A person will read it. It can correct the entry, but it won't count as a review.</li>
+</ul>
+<p>We also use AI to read companies' policies and draft our entries. That involves only what those companies have published.</p>
+
+<h2 id="legal-basis">Legal basis</h2>
 <p>For sharing from Home Assistant, we rely on your consent. For everything else, under UK and EU data protection law, we rely on legitimate interests: keeping a public, accurate knowledge base and
 protecting it from abuse. The data involved is minimal and you choose to send it.</p>
 
-<h2 id="processors">Who processes it</h2>
-<p>Cloudflare hosts the site, stores reviews and requests, and sends the confirmation email, acting as our processor. If your review disagrees with an entry or has a comment, Anthropic's AI assistant, Claude, processes its answers, comment and pasted text to prepare the notes described above. Nobody else receives it.</p>
-<p><strong>Our database is stored in the European Union.</strong> Cloudflare restricts it to the EU, and it holds the reviews,
-requests, submitted links and anything shared from Home Assistant. On the way there, and for page delivery, the confirmation
-email, the bot check and page counts, Cloudflare may process data in the UK, the EU, the US or wherever its nearest location to
-you is, under its data processing terms.</p>
+<h2 id="processors">Who processes it, and where</h2>
+<table class="data-table">
+  <thead><tr><th scope="col">Who</th><th scope="col">What for</th><th scope="col">Where, and how it is protected</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Cloudflare, our processor</td>
+      <td>Hosts the site, stores reviews and requests, and sends the confirmation email.</td>
+      <td><strong>Our database is stored in the European Union.</strong> Cloudflare restricts it to the EU, and it holds the reviews, requests, submitted
+      links and anything shared from Home Assistant. On the way there, and for page delivery, the confirmation email, the bot check and page counts, Cloudflare may process data in the UK, the EU, the US
+      or wherever its nearest location to you is. Its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing terms</a> protect transfers with
+      the EU's Standard Contractual Clauses, the UK Addendum to them, and the EU-US Data Privacy Framework with its UK Extension.</td>
+    </tr>
+    <tr>
+      <td>Anthropic</td>
+      <td>Claude, for the reviews described under <a href="#ai">AI</a>.</td>
+      <td>Its servers are in the US, and it may use other countries. For people in the EEA, UK and Switzerland, Anthropic Ireland, Limited is responsible, under
+      <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>, which relies on adequacy decisions and Standard Contractual Clauses, or their UK
+      equivalent. Its copy stays in the maintainer's Claude account until he deletes that session, and is then deleted within 30 days. Anthropic keeps it longer
+      if its safety checks flag it.</td>
+    </tr>
+    <tr>
+      <td>GitHub</td>
+      <td>Only if you review there, or for what we publish: see <a href="#github-reviews">Reviewing on GitHub</a>.</td>
+      <td>It is public. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> says where
+      it is kept and how it is protected.</td>
+    </tr>
+  </tbody>
+</table>
+<p>Nobody else receives it, unless the law makes us hand something over.</p>
 
-<h2>Your rights</h2>
-<p>You can ask for your review to be deleted, ask what we hold, or object, by emailing
-<a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a>. Because we don't keep your email address,
-tell us the entry you reviewed and the address you used. We'll recompute the fingerprint and find the review. You can
-also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+<h2 id="rights">Your rights</h2>
+<p>Email <a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a>. You don't have to give a reason, it costs nothing, and we'll answer within one month. You can ask us to:</p>
+<ul>
+  <li><strong>show you</strong> what we hold, and give you a copy;</li>
+  <li><strong>correct</strong> your answers, comment or anything else that is wrong;</li>
+  <li><strong>delete</strong> your review;</li>
+  <li><strong>stop using it</strong>, because you object;</li>
+  <li><strong>limit how we use it</strong>, for example while we look into a complaint. Your review then doesn't count, but isn't deleted.</li>
+</ul>
+<p><strong>For a review sent by email,</strong> we don't keep your address, so tell us the entry you reviewed and the address you used. We'll work out the
+fingerprint again and find it. <strong>For a review on GitHub,</strong> the public copy has <a href="#github-reviews">limits we can't change</a>.</p>
+<p><strong>For DNS community sharing,</strong> you can withdraw your consent at any time by turning it off. We can't find, correct or delete what was already sent, because nothing
+we hold says which home it came from. It is deleted after the periods above.</p>
+<p><strong>If you're unhappy with us,</strong> tell us at the same address and we'll look into it. You can also complain to a regulator at any time: in the UK, the
+<a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>; in the EU or EEA, the data protection authority where you live or work.</p>
 
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 30 December 2026 (if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>
+<p>We'll update this page if anything changes. Last updated 30 December 2026 (new: AI, selling and advertising, where Anthropic processes reviews, how transfers are protected, and all your rights. Also: what a review on GitHub makes public, and how to ask for its removal; if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>

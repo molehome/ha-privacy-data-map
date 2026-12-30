@@ -3,44 +3,117 @@ domain: hon
 name: hOn
 vendor: Haier Europe (Candy, Hoover, Haier)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: hOn User Privacy Policy (Haier Europe)
   url: https://go.he.services/privacy/V3/en_GB/privacy.html
-  version: Not dated
+  version: Last updated February 2026
 scope:
 - EU
 - GB
+categories:
+- occupancy
+- audio
 controllers:
 - name: Candy Hoover Group S.r.l. (Haier Europe)
   country: IT
   role: controller
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
-categories:
-- occupancy
-- audio
 stated_data:
-  statement: Data on the operation and status of connected appliances (for example on/off and errors), sent to Haier
-    Europe's server periodically.
+  statement: Name, address, phone, email, login, preferences and profile photo; purchases, warranties and payments; IP address
+    and browsing data; location through the app; appliance status, errors, programmes and how often you use it; voice commands,
+    audio or video files; and social login data.
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 recipients:
-  statement: Data processors in third countries outside the EU (United States, Canada, Serbia, Albania and the United
-    Kingdom), and other Haier Europe group companies.
+  statement: Haier Europe companies; suppliers for IT, hosting, support, repair, delivery and marketing; advisers; authorities;
+    a buyer; partners in insurance, finance, energy, telecoms and more, if you consent; and social media or voice assistant
+    companies you link.
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 regions:
-  statement: 'Haier Europe also uses suppliers in the United States, Canada, Serbia, Albania and the United Kingdom,
-    partly because of where servers are located.'
+  statement: On servers of Haier Europe and its suppliers. It names suppliers in the United States, Canada, Serbia, Albania
+    and the United Kingdom, but doesn't say where its own servers are.
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 transfers:
-  statement: 'To suppliers in the United States, Canada, Serbia, Albania and the United Kingdom, relying on adequacy
-    decisions where they exist, including the EU-U.S. Data Privacy Framework.'
-  source: https://go.he.services/privacy/V3/en_GB/privacy.html
-training:
-  statement: Not stated in the policy.
+  statement: EU adequacy decisions for Canada, the UK and US companies in the EU-US Data Privacy Framework. Standard contractual
+    clauses for Serbia and other US companies. No protection is named for Albania.
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
 retention:
-- data: Voice command files a product couldn't recognise
-  period: Up to 3 months for maintenance and troubleshooting, then erased
+- data: Data for providing the service and for its business interests
+  period: While you use the service, plus 10 years; longer for disputes or legal duties
   source: https://go.he.services/privacy/V3/en_GB/privacy.html
+- data: Audio and video files used as appliance commands
+  period: 'Erased once turned into commands. Files the product had trouble recognising: up to 3 months'
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+- data: Data for its own marketing
+  period: While you use the service, plus 5 years from your last contact
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+- data: Data for partners' marketing
+  period: While you use the service, plus 24 months from your last contact
+  source: https://go.he.services/privacy/V3/en_GB/privacy.html
+answers:
+  purposes:
+    statement: Run the app and appliances, give support, handle purchases and warranties, prevent fraud, defend its rights,
+      meet legal duties, research and improve products, survey customers, and send its own and partners' marketing.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  advertising:
+    answer: 'yes'
+    statement: 'With consent: its own promotions, and giving data to partners in insurance, finance, energy and more for their
+      marketing. Without asking: emails about similar products and sorting customers into groups. You can object to both.'
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  automated_decisions:
+    answer: some
+    statement: It sorts customers into groups, using registered products and how services are used, to choose which marketing
+      they get. No other automated decisions are mentioned.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  access:
+    answer: 'yes'
+    statement: Ask whether it holds your data, see it and get a copy, in a format you can move elsewhere where possible.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  correction:
+    answer: 'yes'
+    statement: Update, change or correct it.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  deletion:
+    answer: 'yes'
+    statement: For example when it's no longer needed or was used unlawfully. Records the law requires are kept.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. You can object at any time to direct marketing, and to use for legitimate interests, including profiling.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, in the settings of your Haier Europe page or by writing. Earlier use stays lawful.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  complain:
+    answer: 'yes'
+    statement: To the authority of the EU country where you live or work, or where the problem happened. Italy's authority
+      is mentioned; the UK's isn't.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html
+  requests:
+    statement: Email data.protection@candy-group.com or write to the data protection officer in Brugherio, Italy. It's free.
+      Include your name and contact details.
+    source: https://go.he.services/privacy/V3/en_GB/privacy.html

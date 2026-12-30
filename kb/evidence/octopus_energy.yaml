@@ -1,0 +1,74 @@
+domain: octopus_energy
+policies:
+  main:
+    controllers.0:
+      section: 1. Who we are
+      from: This privacy policy applies to Octopus Energy Group
+      to: Octopus Energy Limited (09263424)
+    stated_data:
+      section: 2. How do we collect and use your personal information?
+      from: brand, model, vehicle location, power consumption
+      to: how these assets perform
+    recipients:
+      section: 3. Sharing your personal information
+      from: Our group companies, where necessary for the provision
+      to: grid balancing and flexibility options
+    regions:
+      section: 5. Where is my personal information stored?
+      from: we may store the personal information we collect
+      to: outside of your home country
+    transfers:
+      section: 5. Where is my personal information stored?
+      from: In the EEA or UK, this might mean
+      to: by using specific contractual protections
+    retention.0:
+      section: 6. How long do we retain your personal information for?
+      from: We will only retain your personal information
+      to: accounting or administrative requirements
+    retention.1:
+      section: 6. How long do we retain your personal information for?
+      from: If you apply to switch to Octopus
+      to: up to 2 years
+    retention.2:
+      section: 6. How long do we retain your personal information for?
+      from: we may use this information indefinitely
+    answers.purposes:
+      section: 2. How do we collect and use your personal information?
+      from: to better understand our customer demographic
+      to: research, statistical and survey purposes
+    answers.advertising:
+      section: 2. Marketing communications; Third party platforms
+      from: We may sometimes provide personalised advertising
+      to: more relevant adverts instead
+    answers.ai_processing:
+      section: 2. Use of Artificial Intelligence (AI)
+      from: We may utilise Artificial Intelligence (AI) technologies
+      to: functioning of these AI tools
+    answers.automated_decisions:
+      section: 2. How do we collect and use your personal information?
+      from: to build a profile personally for you
+      to: interest and relevance to you
+    answers.access:
+      section: 7. What are my rights under data protection laws?
+      from: The right to access your personal information which
+      to: processed by us
+    answers.correction:
+      section: 7. What are my rights under data protection laws?
+      from: The right to require us to rectify
+      to: which you think is incomplete
+    answers.deletion:
+      section: 7. What are my rights under data protection laws?
+      from: The right to require us to erase
+      to: in certain circumstances
+    answers.object_or_limit:
+      section: 7. What are my rights under data protection laws?
+      from: The right to object to us handling
+      to: for marketing purposes at any time
+    answers.complain:
+      section: '10. Updates and contact: UK Information Commissioner'
+      from: you can contact the Information Commissioner’s Office
+      to: UK’s data protection regulator
+    answers.requests:
+      section: 7. What are my rights under data protection laws?
+      from: The easiest way to do this is
+      to: dpo@octoenergy.com

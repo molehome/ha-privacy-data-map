@@ -3,40 +3,137 @@ domain: ecobee
 name: ecobee
 vendor: ecobee (Generac)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: ecobee Privacy Notice & Legal
   url: https://www.ecobee.com/legal/
-  version: Privacy Notice effective 27 November 2024
+  version: Privacy Notice effective 27 November 2024; Terms of Service updated 23 September 2026
 scope:
 - global
+categories:
+- occupancy
+- location
 controllers:
 - name: ecobee Technologies ULC and ecobee Ltd.
   country: CA
   role: controller
   source: https://www.ecobee.com/legal/
-categories:
-- occupancy
-- location
 stated_data:
-  statement: Sensor readings and usage history; location with consent for location-enabled services.
+  statement: Name, email, address, utility account; home details; temperature, humidity, heating run times, set points, motion;
+    phone identifiers, location, app use, Bluetooth; camera video and audio; meter data from your utility; orders and payments.
+    Voice recordings go straight to the voice service.
   source: https://www.ecobee.com/legal/
 recipients:
-  statement: 'Subsidiaries and affiliates; contractors, service providers and technicians; energy programme
-    administrators for eco+; analytics and marketing providers; competition sponsors; authorities where the
-    law requires; and a buyer of the business.'
+  statement: Affiliates; suppliers and technicians; your utility and other energy programme administrators if you turn on
+    eco+; analytics and marketing companies, some for their own marketing; services you connect; competition sponsors; authorities;
+    and a buyer of the business.
   source: https://www.ecobee.com/legal/
 regions:
-  statement: Services may be run from the United States, Canada or other jurisdictions.
+  statement: Processed in the United States or Canada. It may also be stored in or sent to other countries, which aren't named.
   source: https://www.ecobee.com/legal/
 transfers:
-  statement: Safeguards where required by law.
+  statement: It tries to require suppliers to meet its own notice and privacy law. The Terms of Service on the same page promise
+    safeguards where the law requires them, without naming any for home users.
   source: https://www.ecobee.com/legal/
 retention:
-- data: General
-  period: As long as reasonably necessary
+- data: Personal information
+  period: Only as long as needed for the purpose it was collected for, under its retention policies and the law, or until
+    you withdraw consent where that applies. No fixed period
   source: https://www.ecobee.com/legal/
+- data: Camera and doorbell recordings in the cloud
+  period: 30 days, or until you delete them in the app
+  source: https://www.ecobee.com/legal/
+answers:
+  purposes:
+    statement: Provide and secure the service, manage heating and cut energy use, run energy programmes, handle orders, contact
+      you, market its own and affiliates' products, target adverts, do research and product development, and follow the law.
+    source: https://www.ecobee.com/legal/
+  sold:
+    answer: some
+    statement: It says it may be "selling" or "sharing" as US state laws define it, because of advertising and analytics tools
+      on its websites and because it gives certain product user data to other companies for their own marketing.
+    source: https://www.ecobee.com/legal/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and for adverts based on your online activity and inferred interests. Marketing companies
+      receive data. Unsubscribe from emails or contact ecobee. Some US states and Canada get further opt-outs.
+    source: https://www.ecobee.com/legal/
+  ai_training:
+    answer: some
+    statement: The Terms of Service say what you do with AI features improves those features, but isn't used to train general
+      or third-party models unless the Privacy Notice says so. It doesn't. Feedback may improve AI features.
+    source: https://www.ecobee.com/legal/
+  ai_processing:
+    answer: 'yes'
+    statement: Machine learning, on the device and remotely, uses sensor, heating and occupancy data to save energy. Optional
+      AI features also use thermostat, energy, sensor and camera data, and what you type.
+    source: https://www.ecobee.com/legal/
+  ai_companies:
+    answer: some
+    statement: The Terms say it may use outside suppliers that develop, run or support AI, and that they may process data
+      for it. None is named. If you turn on voice control, recordings go to services such as Amazon's or Apple's, which it
+      doesn't call AI.
+    source: https://www.ecobee.com/legal/
+  ai_opt_out:
+    answer: some
+    statement: The Terms of Service say AI features can be turned off in the app, for everyone in the home, and earlier data
+      may be kept. No opt-out is given for the machine learning in the thermostats.
+    source: https://www.ecobee.com/legal/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.ecobee.com/legal/
+  access:
+    answer: some
+    statement: See some of it on your account page. A wider right to ask for it applies as far as the law allows or requires.
+      It may turn down requests that are repetitive, impractical or need too much technical work.
+    source: https://www.ecobee.com/legal/
+  correction:
+    answer: some
+    statement: Change some of it on your account page. A wider right to ask ecobee to correct it applies as far as the law
+      allows or requires.
+    source: https://www.ecobee.com/legal/
+  deletion:
+    answer: 'yes'
+    statement: Delete your account, or deregister the product to remove its data and your account data. You can also ask by
+      form or email. It may refuse for a business or legal reason.
+    source: https://www.ecobee.com/legal/
+  object_or_limit:
+    answer: some
+    statement: In US states with a privacy law, you can opt out of sale, sharing and targeted advertising, and limit the use
+      of sensitive data. Nevada residents can opt out of some sales. There's no general right to object or limit.
+    source: https://www.ecobee.com/legal/
+  withdraw_consent:
+    answer: some
+    statement: Canadian residents can withdraw consent at any time to collection, use and disclosure. Everyone can withdraw
+      it for electronic messages. No wider right is given elsewhere.
+    source: https://www.ecobee.com/legal/
+  complain:
+    answer: some
+    statement: Canadian residents can go to the Office of the Privacy Commissioner of Canada if ecobee's Data Protection Officer
+      can't settle it. No regulator is mentioned for anyone else.
+    source: https://www.ecobee.com/legal/
+  requests:
+    statement: Use the Personal Information form or the app's Profile settings, email privacy@ecobee.com, call 877-932-6233,
+      or write to its Toronto address. It checks who you are for US state requests.
+    source: https://www.ecobee.com/legal/
+user_controls:
+- statement: Delete a camera recording in the app and it is erased from the cloud too.
+  source: https://www.ecobee.com/legal/
+- statement: Private mode stops a voice-controlled product listening for wake words.
+  source: https://www.ecobee.com/legal/
+- statement: Turning on eco+ enrols you in energy programmes and shares data with their administrators. You can leave the
+    default programmes in the app or turn eco+ off.
+  source: https://www.ecobee.com/legal/
+- statement: Remove your technician in the product's menu or on the website to stop sharing alerts and equipment data with
+    them.
+  source: https://www.ecobee.com/legal/
+notes:
+- The Privacy Notice and the Terms of Service are on the same page. The AI answers rely mainly on the Terms of Service.
+- The Privacy Notice says location data from the app is used for analytics and may go to analytics providers.
 gaps:
-- The Privacy Notice's collection, transfer and retention sections were not fully captured.
+- The table of data categories in the US state section, the full End User License Agreement and the Smart Security Terms of
+  Service are separate documents that have not been read.

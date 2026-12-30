@@ -1,0 +1,107 @@
+domain: fordpass
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: The Ford Motor company affiliate who is responsible
+    stated_data:
+      section: Information We Collect
+      from: The Vehicle's current location which can be used
+    recipients:
+      section: How We Share Information
+      from: With our authorized dealers to dealer locator
+    regions:
+      section: Where Your Information is Stored
+      from: Your personal information is stored locally
+    transfers:
+      section: Where Your Information is Stored
+      from: Your personal information will be treated in accordance
+    retention.0:
+      section: How long do we keep your information?
+      from: We only keep your information in identifiable form
+    answers.purposes:
+      section: How we use your information
+      from: We use the information we collect about you
+    answers.advertising:
+      section: How we use your information
+      from: Send you marketing material in line with your
+    answers.ai_companies:
+      section: How We Share Information
+      from: If you choose to benefit from
+    answers.access:
+      section: Your Rights
+      from: You have the right as an individual
+    answers.correction:
+      section: Your Rights
+      from: You have the right as an individual
+    answers.deletion:
+      section: Your Rights
+      from: You also have the right in some circumstances
+    answers.object_or_limit:
+      section: Your Rights
+      from: You also have the right in some circumstances
+    answers.withdraw_consent:
+      section: Information We Collect
+      from: You can revoke your consent
+    answers.complain:
+      section: Contact Us
+      from: However, you are also entitled to lodge
+    answers.requests:
+      section: Contact Us
+      from: You can also contact our Data Protection Officer
+  US:
+    controllers.0:
+      section: Ford Motor Company US Privacy Notice
+      from: Ford Motor Company is committed to
+    stated_data:
+      section: Connected Vehicle Information
+      from: Information about the vehicle and its performance
+    recipients:
+      section: Our Disclosures of Personal Information
+      from: We disclose personal information with your consent, when
+    regions:
+      section: Location of Personal Information
+      from: The personal information we collect may be stored
+    transfers:
+      section: Location of Personal Information
+      from: We transfer personal data from the European Economic
+    retention.0:
+      section: Retention of Personal Information
+      from: We retain personal information for as long as
+    answers.purposes:
+      section: Our Use of Personal Information
+      from: We use the personal information we collect for
+    answers.sold:
+      section: Selling and Sharing of Personal Information
+      from: We have also Sold information about factory-installed vehicle
+    answers.advertising:
+      section: Sales and Targeted Advertising
+      from: We may use your Personal Data in a
+    answers.ai_training:
+      section: Our Use of Personal Information
+      from: In addition, when we process data we collect
+    answers.ai_processing:
+      section: Our Use of Personal Information
+      from: In addition, when we process data we collect
+    answers.ai_companies:
+      section: Our Use of Personal Information
+      from: To support our Products, we may
+      to: which may be provided by vendors
+    answers.automated_decisions:
+      section: Our Use of Personal Information
+      from: In addition, when we process data we collect
+    answers.access:
+      section: Privacy FAQ, What are my rights?
+      from: "Access and Review: Request a copy"
+    answers.correction:
+      section: Privacy FAQ, What are my rights?
+      from: "Correct and Update: Request to fix"
+    answers.deletion:
+      section: Privacy FAQ, What are my rights?
+      from: "Request Deletion: Ask us to remove"
+    answers.object_or_limit:
+      section: Consumer rights and disclosures
+      from: Right to Opt Out of Sales. You have
+    answers.requests:
+      section: How to Contact Us
+      from: If you have a privacy concern, complaint, or

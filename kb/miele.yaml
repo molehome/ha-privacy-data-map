@@ -3,29 +3,31 @@ domain: miele
 name: Miele
 vendor: Miele
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Data privacy statement for the Miele 3rd Party API service
   url: https://developer.miele.com/data-protection
-  version: Not dated
+  version: No date shown
 scope:
 - global
+categories:
+- energy
+- occupancy
 controllers:
 - name: Miele & Cie. KG (Gütersloh)
   country: DE
   role: controller
   source: https://developer.miele.com/data-protection
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: 'Registration data for your Miele app account and the third-party API, Miele customer number, appliance
-    machine numbers and features, and log data: IP address, time of use, client ID, user agent and endpoints called.'
+  statement: 'Registration data for your Miele app account and the third-party API, Miele customer number, appliance machine
+    numbers, features and status, "personal identification features for telecommunication purposes", and log data: internet
+    provider, IP address, time, app ID and API addresses used.'
   source: https://developer.miele.com/data-protection
 recipients:
-  statement: 'Log data may be passed to investigating authorities in specific cases; no other recipients are named.'
+  statement: Log data may be passed to investigating authorities in specific cases. No other recipients are named.
   source: https://developer.miele.com/data-protection
 regions:
   statement: Not stated in the policy.
@@ -33,16 +35,78 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://developer.miele.com/data-protection
-training:
-  statement: Not stated in the policy.
-  source: https://developer.miele.com/data-protection
 retention:
 - data: Personal data
   period: Only as long as required for the relevant purpose
   source: https://developer.miele.com/data-protection
-- data: Log data in non-anonymised form
-  period: Used only to find faults and keep the system secure
+- data: Log data that isn't anonymised
+  period: 7 to 10 days, then deleted. Data needed as evidence is kept until the case is settled
   source: https://developer.miele.com/data-protection
+- data: Messages you send Miele
+  period: Until your question is closed, unless commercial or tax rules require longer
+  source: https://developer.miele.com/data-protection
+answers:
+  purposes:
+    statement: Give you access to the third-party API and to your appliances through it, find faults, keep the system secure,
+      stop misuse and fraud, answer you, and improve the service using anonymous log data.
+    source: https://developer.miele.com/data-protection
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  access:
+    answer: 'yes'
+    statement: Ask whether Miele uses your data and for details of that use. Data you provided can also be had in a machine-readable
+      format.
+    source: https://developer.miele.com/data-protection
+  correction:
+    answer: 'yes'
+    statement: Have wrong data corrected or incomplete data completed.
+    source: https://developer.miele.com/data-protection
+  deletion:
+    answer: 'yes'
+    statement: Under certain conditions, which it leaves to the GDPR.
+    source: https://developer.miele.com/data-protection
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: ask for use to be restricted, and object to use based on legitimate interest because of your situation,
+      or to direct marketing without giving a reason.'
+    source: https://developer.miele.com/data-protection
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://developer.miele.com/data-protection
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority responsible for you or for Miele.
+    source: https://developer.miele.com/data-protection
+  requests:
+    statement: It doesn't set out a process. The data protection officer is at datenschutz@miele.de or Miele's address in
+      Gütersloh, and general contact is info@miele.de or +49 5241 89-0.
+    source: https://developer.miele.com/data-protection
 notes:
-- This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer
-  privacy policy.
+- This is the policy for the API Home Assistant uses. The Miele app and Miele@home system have their own, longer privacy policy.

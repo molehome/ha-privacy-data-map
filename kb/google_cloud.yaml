@@ -3,7 +3,8 @@ domain: google_cloud
 name: Google Cloud
 vendor: Google
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,38 +13,122 @@ policies:
   version: Effective 15 October 2026
 scope:
 - global
+categories:
+- audio
 controllers:
-- name: Google (the responsible entity varies by service and region)
+- name: Google (no entity is named for most countries)
   country: Not stated
   role: controller for Service Data
   source: https://cloud.google.com/terms/cloud-privacy-notice
-categories:
-- audio
+- name: Google Cloud EMEA Ltd
+  country: Not stated
+  role: controller where EU, UK, Swiss or Turkish law applies; for billing, the Google company your contract is with
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+- name: Cloud Brasil Computação e Serviços de Dados Ltda.
+  country: Not stated
+  role: controller for Google Cloud Platform users in Brazil
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+- name: Google LLC
+  country: US
+  role: main controller where Japanese law applies
+  source: https://cloud.google.com/terms/cloud-privacy-notice
 stated_data:
-  statement: 'Service Data: account and usage information Google collects when you use Google Cloud, such as configurations
-    and billing.'
+  statement: 'Service Data: name, username, contact details, job title; charges and payments; settings; usage, errors, sign-in
+    details, device IDs, cookies and IP address; your messages to Google. The US section adds age, language, approximate location
+    and support call recordings.'
   source: https://cloud.google.com/terms/cloud-privacy-notice
 recipients:
-  statement: 'Service providers acting for Google; third-party services you choose through Google Cloud; your
-    administrator and authorised resellers; others with your consent; and others for legal reasons. Says it
-    doesn''t sell Service Data.'
+  statement: Google affiliates; suppliers working for Google, such as for technical support; third-party services you choose
+    through Google Cloud; your administrator and authorised resellers; others with your consent; and others for legal reasons.
   source: https://cloud.google.com/terms/cloud-privacy-notice
 regions:
-  statement: 'Data centres around the world; Service Data may be processed outside your country.'
+  statement: Data centres around the world. Service Data may be processed outside your country. Separate pages list the locations.
   source: https://cloud.google.com/terms/cloud-privacy-notice
 transfers:
-  statement: Transfers rely on adequacy decisions or standard contractual clauses, depending on the jurisdiction.
-  source: https://cloud.google.com/terms/cloud-privacy-notice
-training:
-  statement: Not stated in the policy.
+  statement: For the EEA, UK and Switzerland, it follows legal frameworks listed on a separate page. For Türkiye, adequacy
+    decisions, standard contractual clauses or other safeguards in Turkish law. It applies the same protections everywhere.
   source: https://cloud.google.com/terms/cloud-privacy-notice
 retention:
-- data: Service Data
-  period: Varies by type, use and your settings; deleted or anonymised when no longer needed
+- data: Most Service Data
+  period: A set period of up to 180 days, depending on the type. Copies stay in encrypted backups for a limited time after
+    deletion
   source: https://cloud.google.com/terms/cloud-privacy-notice
-user_controls:
-- statement: Google says it does not sell your Service Data.
+- data: Service Data kept for security, fraud prevention or legal reasons
+  period: Longer, and can be over a year
   source: https://cloud.google.com/terms/cloud-privacy-notice
+- data: Payment and billing records
+  period: Typically at least five years
+  source: https://cloud.google.com/terms/cloud-privacy-notice
+answers:
+  purposes:
+    statement: Provide and bill for the service, recommend settings and related products, improve services and develop new
+      ones, give support, prevent fraud and abuse, and follow the law.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell Service Data to anyone, and doesn't "share" it as California law defines that.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  advertising:
+    answer: 'yes'
+    statement: Used to tell you about new or related products and features. Where EU, UK or Swiss law applies, it asks for
+      consent for marketing messages in some cases. No opt-out is given.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  access:
+    answer: 'yes'
+    statement: See account, billing and settings data in Google Cloud. If you can't reach your data there, you can always
+      ask Google for it.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  correction:
+    answer: some
+    statement: Where the law of the EU, UK, Switzerland, Brazil, Türkiye or Korea applies, and in US states with a privacy
+      law.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  deletion:
+    answer: some
+    statement: Where the law of the EU, UK, Switzerland, Brazil, Türkiye or Korea applies, and in US states with a privacy
+      law.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  object_or_limit:
+    answer: some
+    statement: 'EU, UK, Switzerland and Brazil: both. Korea: ask it to suspend processing. Türkiye: object to a result against
+      you that comes only from automated analysis.'
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  withdraw_consent:
+    answer: some
+    statement: Only the section for Korea mentions withdrawing consent.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  complain:
+    answer: some
+    statement: 'Where the law of the EU, UK, Switzerland, Brazil or Korea applies: to your data protection authority.'
+    source: https://cloud.google.com/terms/cloud-privacy-notice
+  requests:
+    statement: Use the tools in Google Cloud or ask your organisation's administrator. If that doesn't work, use Google's
+      Privacy Help Center. For US state requests it checks who you are, and you can ask it to reconsider a refusal.
+    source: https://cloud.google.com/terms/cloud-privacy-notice
 notes:
-- The integration sends text and recorded speech to Google Cloud's text-to-speech and speech-to-text APIs under
-  your own Google Cloud account; the content you send is customer data under Google Cloud's terms, not Service Data.
+- The integration sends text and recorded speech to Google Cloud's text-to-speech and speech-to-text APIs under your own Google
+  Cloud account; the content you send is customer data under Google Cloud's terms, not Service Data.
+- If your organisation has signed a Service Data Addendum, a supplemental notice applies instead of the purposes listed here.
+gaps:
+- The Cloud Data Processing Addendum, which covers the text and speech you send, the page of legal frameworks for transfers
+  and the supplemental notice have not been read.

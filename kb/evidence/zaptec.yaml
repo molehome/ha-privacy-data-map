@@ -1,0 +1,60 @@
+domain: zaptec
+policies:
+  main:
+    controllers.0:
+      section: 2. Who we are and how to contact us
+      from: Zaptec Charger AS is the controller and
+    stated_data:
+      section: 3.5 When you use Zaptec Products and smart functions
+      from: Charger settings and configuration (for example
+    recipients:
+      section: 5.2 Processors
+      from: We use carefully selected service providers
+    regions:
+      section: 6. International transfers
+      from: Some of our service providers and
+    transfers:
+      section: 6. International transfers
+      from: When personal data is transferred to
+    retention.0:
+      section: 3.4 When you create a Zaptec account
+      from: Account data is stored
+    retention.1:
+      section: 3.5 When you use Zaptec Products and smart functions
+      from: Charging history linked to your user
+    retention.2:
+      section: 3.1 When you visit our websites
+      from: Web server logs are kept for
+    retention.3:
+      section: 7. How long we keep your personal data
+      from: We keep personal data only for
+    answers.purposes:
+      section: 3.5 When you use Zaptec Products and smart functions
+      from: Operate chargers and cloud functions
+    answers.advertising:
+      section: 3.8 When we contact you about products and marketing
+      from: You can unsubscribe from marketing emails
+    answers.automated_decisions:
+      section: 8.11 No automated decision-making
+      from: We do not currently make decisions
+    answers.access:
+      section: '8.1'
+      from: You can request confirmation of whether
+    answers.correction:
+      section: '8.2'
+      from: You can ask us to correct or complete
+    answers.deletion:
+      section: '8.3'
+      from: You can ask us to delete your
+    answers.object_or_limit:
+      section: '8.5'
+      from: You can object at any time to
+    answers.withdraw_consent:
+      section: '8.7'
+      from: Where we rely on consent, you can withdraw
+    answers.complain:
+      section: 10. Supervisory authorities and complaints
+      from: You also have the right to lodge
+    answers.requests:
+      section: 8.10 How to exercise your rights
+      from: To exercise your rights, contact us using

@@ -3,7 +3,8 @@ domain: speedtestdotnet
 name: Speedtest.net
 vendor: Ookla
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,33 +13,106 @@ policies:
   version: Effective 27 October 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Ookla, LLC and affiliates
   country: US
   role: controller
   source: https://www.speedtest.net/about/privacy
-categories:
-- location
 stated_data:
-  statement: Ookla collects precise location data to complete a speed test, plus IP address and network information.
+  statement: Precise location, to complete a test; IP address, city and postcode; device type and ID, Wi-Fi name and phone
+    identifiers (IMSI, IMEI); test results; account details; age, gender and job title; advertising IDs; how you use services
+    and adverts; what it infers about you.
   source: https://www.speedtest.net/about/privacy
 recipients:
-  statement: 'Service providers anywhere in the world; internet providers, hardware makers and regulators, who get
-    test results with your consent; companies that license its data; advertising partners; law enforcement;
-    and a buyer of the business. Some internet providers and mobile carriers can get their customers'' full
-    IP addresses and device identifiers on request.'
+  statement: Suppliers; advertisers; business customers that license results; internet providers, hardware makers and regulators,
+    with consent; authorities; a buyer of the business. Some internet providers and carriers can get their customers' full
+    IP addresses and device IDs.
   source: https://www.speedtest.net/about/privacy
 regions:
-  statement: Not stated; processors may be located anywhere in the world.
+  statement: It doesn't say where data is stored. Companies that process it for Ookla may be anywhere in the world.
   source: https://www.speedtest.net/about/privacy
 transfers:
-  statement: 'To other countries, using the EU-US, UK and Swiss-US Data Privacy Frameworks, and Standard Contractual
-    Clauses where there is no adequacy decision.'
-  source: https://www.speedtest.net/about/privacy
-training:
-  statement: Not stated in the policy.
+  statement: Takes part in the EU-US Data Privacy Framework, its UK extension, the Swiss-US framework and the APEC Cross Border
+    Privacy Rules. Uses standard contractual clauses from the EEA where there's no adequacy decision.
   source: https://www.speedtest.net/about/privacy
 retention:
 - data: Personal information
-  period: As long as necessary for the purposes, per a retention table in the policy
+  period: As long as you have an account, plus a period the law allows
   source: https://www.speedtest.net/about/privacy
+- data: Customer support records
+  period: In line with the law; no period is given
+  source: https://www.speedtest.net/about/privacy
+answers:
+  purposes:
+    statement: Provide the service, follow the law, improve quality, market its services, show adverts, give support, and
+      prepare analyses and market reports. Test results are licensed to business customers.
+    source: https://www.speedtest.net/about/privacy
+  sold:
+    answer: some
+    statement: It may sell or share personal data for adverts that match your interests, and you can opt out. It also licenses
+      Speedtest results to business customers.
+    source: https://www.speedtest.net/about/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and, by Ookla and others, for adverts based on your behaviour. Opt out in the Privacy Portal
+      or by email, change advert preferences through a link, and unsubscribe from messages.
+    source: https://www.speedtest.net/about/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.speedtest.net/about/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.speedtest.net/about/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.speedtest.net/about/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.speedtest.net/about/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.speedtest.net/about/privacy
+  access:
+    answer: 'yes'
+    statement: Ask for a copy of the data collected about you, or see it by signing in to your account.
+    source: https://www.speedtest.net/about/privacy
+  correction:
+    answer: 'yes'
+    statement: Sign in to your account, or contact Ookla to have wrong information corrected. It may keep copies for legal
+      reasons.
+    source: https://www.speedtest.net/about/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask for all the data collected about you to be deleted. You may lose your account and purchases.
+    source: https://www.speedtest.net/about/privacy
+  object_or_limit:
+    answer: some
+    statement: 'Object only, in certain circumstances: to use for commercial purposes, use of sensitive data and automated
+      decisions. You may lose access to services. No right to limit use is given.'
+    source: https://www.speedtest.net/about/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where you were asked to agree to the use of your data.
+    source: https://www.speedtest.net/about/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.speedtest.net/about/privacy
+  requests:
+    statement: Use the form in the Privacy Portal or email privacy@ookla.com. You may have to prove your identity.
+    source: https://www.speedtest.net/about/privacy
+notes:
+- The page footer calls Ookla an Accenture company.
+- The policy covers Ookla's websites and apps as well as speed tests. Its section on location data partners such as Outlogic
+  applies only to another app, SpeedCheck.
+- People in the EU, UK and Switzerland can take unresolved complaints under the Data Privacy Framework to TrustArc, free of
+  charge.
+gaps:
+- The Cookie Policy and China Supplemental Privacy Policy haven't been read.

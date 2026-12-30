@@ -3,7 +3,8 @@ domain: econet
 name: Rheem EcoNet
 vendor: Rheem
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,33 +13,118 @@ policies:
   version: Effective 7 July 2025
 scope:
 - US
+categories:
+- energy
+- occupancy
 controllers:
 - name: Rheem Manufacturing Company
   country: US
   role: controller
   source: https://www.rheem.com/legal/
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: Your Rheem app account and data from connected products, including internal and surrounding temperature,
-    usage history, functionality and other statistics, used to manage the products and send fault alerts and status
-    updates.
+  statement: 'In the app: name, phone, email, IP address, geolocation and account name; from connected products, internal
+    and surrounding temperature, usage history, how they work and other statistics. Also product registration, purchase, warranty
+    and payment details, call recordings and website use.'
   source: https://www.rheem.com/legal/
 recipients:
-  statement: 'Rheem affiliates; vendors and service providers; contractors and plumbers; financing and rebate
-    companies you ask about; professional advisers; business partners who may send you promotions; and a
-    buyer of the business.'
+  statement: Affiliates; service providers; contractors and plumbers; financing and rebate companies you ask about; companies
+    that help it understand product use; advisers; partners who send you promotions; a buyer of the business; authorities;
+    and companies it works with against fraud and credit risk.
   source: https://www.rheem.com/legal/
 regions:
-  statement: 'May be stored and processed in the United States and other countries.'
+  statement: The United States and other countries, which aren't named.
   source: https://www.rheem.com/legal/
 transfers:
-  statement: 'May be transferred to other countries, including the United States; transfers out of the EEA use
-    Standard Contractual Clauses and additional measures where required.'
+  statement: Service providers abroad must give a comparable level of protection, by contract or other means. Data leaving
+    the EEA is covered by the European Commission's Standard Contractual Clauses, with extra measures where needed.
   source: https://www.rheem.com/legal/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data
+  period: As long as its purposes, the law, business needs or disputes require. No separate period is given for data from
+    connected products
+  source: https://www.rheem.com/legal/
+- data: Anonymised data
+  period: May be used for any legitimate business purpose, including sharing with utility companies, with no further notice.
+    No period given
+  source: https://www.rheem.com/legal/
+- data: Requests about your rights
+  period: May be kept for at least 2 years, depending on where you live
+  source: https://www.rheem.com/legal/
+answers:
+  purposes:
+    statement: Run your app account and connected products, send fault alerts and status updates, set your home location and
+      save energy when you're away, handle registration and warranties, answer you, improve and develop products, show you
+      adverts, prevent fraud and follow the law.
+    source: https://www.rheem.com/legal/
+  sold:
+    answer: 'no'
+    statement: It says it hasn't sold personal data in the last 12 months and won't, and doesn't share it for adverts based
+      on your activity across other sites, as California law defines those terms.
+    source: https://www.rheem.com/legal/
+  advertising:
+    answer: 'yes'
+    statement: Used for adverts based on your interests and to offer you products, and shared with partners who send promotions.
+      You may have a right to opt out of targeted advertising, depending on where you live.
+    source: https://www.rheem.com/legal/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rheem.com/legal/
+  ai_processing:
+    answer: some
+    statement: Calls are recorded, and both the call and its transcript may be processed with AI, to check quality, analyse
+      data and improve products. AI isn't mentioned for data from connected products.
+    source: https://www.rheem.com/legal/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rheem.com/legal/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rheem.com/legal/
+  automated_decisions:
+    answer: some
+    statement: It says it won't make decisions about a customer by automated means alone, apart from limited "industry-standard
+      exceptions" that it doesn't list.
+    source: https://www.rheem.com/legal/
+  access:
+    answer: some
+    statement: Depending on where you live, you may be able to see your data and get a copy you can move elsewhere. Rheem
+      has to verify your identity and may refuse some data.
+    source: https://www.rheem.com/legal/
+  correction:
+    answer: some
+    statement: Depending on where you live, you may be able to have inaccurate or incomplete data removed, corrected or completed.
+    source: https://www.rheem.com/legal/
+  deletion:
+    answer: some
+    statement: Depending on where you live, you may ask for deletion. Rheem can refuse, for example for legal duties, legal
+      claims or retention periods set by law, and will tell you why.
+    source: https://www.rheem.com/legal/
+  object_or_limit:
+    answer: some
+    statement: Depending on where you live, you can opt out of targeted advertising and of profiling or automated decisions,
+      and limit use of sensitive data. A general right to object or restrict is given only to people outside the US.
+    source: https://www.rheem.com/legal/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, by web form, email or phone. Earlier use stays lawful, and some products or services may stop
+      working for you.
+    source: https://www.rheem.com/legal/
+  complain:
+    answer: some
+    statement: 'Depending on where you live: to the data protection authority in your country, or to your Attorney General
+      if you''re unhappy with the result of an appeal.'
+    source: https://www.rheem.com/legal/
+  requests:
+    statement: Use the web form, email compliancemanager@rheem.com, call (770) 351-3000 or write to the Chief Privacy Officer
+      in Atlanta. You must verify your identity, and an agent can ask for you. Answers take 30 to 90 days, depending on where
+      you live.
+    source: https://www.rheem.com/legal/
+user_controls:
+- statement: Location is used to save energy when you're away from home. This is optional and is controlled in the app.
   source: https://www.rheem.com/legal/
 notes:
 - Rheem publishes separate privacy pages for other countries on its Privacy by Country page.
+- California residents can ask once a year which kinds of data went to other companies for their direct marketing.

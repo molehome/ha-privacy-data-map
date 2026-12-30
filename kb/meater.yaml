@@ -3,43 +3,108 @@ domain: meater
 name: Meater
 vendor: Apption Labs
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: MEATER Privacy Policy
   url: https://meater.com/privacy-policy
-  version: Not dated
+  version: Updated October 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Apption Labs Limited
   country: GB
   role: controller
   source: https://meater.com/privacy-policy
-categories: []
 stated_data:
-  statement: Information you give when you create or log in to your account, and data collected automatically from
-    how you use the websites and apps.
+  statement: Name, email, phone, address, birth date, social media names; cook data (time, temperature, errors) and recipe
+    use; purchases and payment details; preferences and what it infers from them; IP address, device ID, system and browsing;
+    precise location.
   source: https://meater.com/privacy-policy
 recipients:
-  statement: 'Subsidiaries and affiliates; service providers; business and marketing partners; and others where the
-    law requires. Some advertising sharing counts as a sale under US state laws.'
+  statement: Parent company, subsidiaries and affiliates; suppliers for payments, cloud storage, shipping and support; business
+    and marketing partners; ad companies, including Google and Facebook; authorities where the law requires; and a buyer of
+    the business.
   source: https://meater.com/privacy-policy
 regions:
-  statement: 'The United Kingdom, or wherever its affiliates, partners and service providers are.'
+  statement: The United Kingdom, or wherever its affiliates, partners and service providers are. Its summary tables list the
+    USA as a place data is transferred to.
   source: https://meater.com/privacy-policy
 transfers:
-  statement: Apption Labs is headquartered in the UK; data may be transferred to the UK or to affiliates, partners
-    and service providers elsewhere.
-  source: https://meater.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: For people in the EEA or UK, a data sharing agreement with Standard Contractual Clauses. For everyone, no transfer
+    without "adequate controls".
   source: https://meater.com/privacy-policy
 retention:
 - data: Personal information
   period: As long as necessary for the purposes in the policy, unless contract or law requires otherwise
   source: https://meater.com/privacy-policy
-user_controls:
-- statement: Apption Labs says it does not provide personal information to other companies in exchange for money.
+- data: Anonymous and aggregated information
+  period: May be stored indefinitely
   source: https://meater.com/privacy-policy
+answers:
+  purposes:
+    statement: Provide the service, process orders, give support and warranty service, improve and develop products, personalise,
+      market its products, run promotions, prevent fraud and follow the law.
+    source: https://meater.com/privacy-policy
+  sold:
+    answer: some
+    statement: Not for money. But in the last 12 months it "sold" and "shared", as some laws define it, identifiers, commercial
+      information (a group that includes cook data) and online activity with business and marketing partners.
+    source: https://meater.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for its own marketing and for interest-based adverts with companies such as Google and Facebook. Opt out
+      through ad industry pages, your phone's ad settings or "Your Privacy Choices" on its website.
+    source: https://meater.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meater.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meater.com/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meater.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://meater.com/privacy-policy
+  automated_decisions:
+    answer: 'no'
+    statement: Its summary tables for customers and for web and app users say no automated processing is used.
+    source: https://meater.com/privacy-policy
+  access:
+    answer: some
+    statement: In certain states and countries, which aren't named. You can also ask for it to be passed to another company.
+    source: https://meater.com/privacy-policy
+  correction:
+    answer: some
+    statement: In certain states and countries, which aren't named.
+    source: https://meater.com/privacy-policy
+  deletion:
+    answer: some
+    statement: In certain states and countries, which aren't named.
+    source: https://meater.com/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: In certain states and countries, which aren't named. Object to, restrict or opt out of some uses, and opt out
+      of the sale of your data.
+    source: https://meater.com/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, by emailing privacy@apptionlabs.com, where your data is used with your consent.
+    source: https://meater.com/privacy-policy
+  complain:
+    answer: some
+    statement: In certain states and countries, which aren't named. To a government authority that supervises privacy.
+    source: https://meater.com/privacy-policy
+  requests:
+    statement: Use "Your Privacy Choices" at the bottom of its website, or email privacy@apptionlabs.com. It checks who you
+      are and tries to answer within 30-45 days.
+    source: https://meater.com/privacy-policy

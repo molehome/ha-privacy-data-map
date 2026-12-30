@@ -3,48 +3,152 @@ domain: withings
 name: Withings
 vendor: Withings
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Withings privacy policy (EU)
+- title: Withings Privacy Policy (English PDF)
+  url: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  version: October 2026
+- title: Withings privacy policy page, which links to the PDF
   url: https://www.withings.com/eu/en/privacy-policy
-  version: In force since October 2026
-- title: Withings privacy policy PDF
-  url: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
-  version: 5 November 2025
+  version: Lists the PDF as in force since October 2026
 scope:
 - EU
+categories:
+- health
+- location
 controllers:
 - name: Withings SAS
   country: FR
   role: controller
   source: https://www.withings.com/eu/en/privacy-policy
-categories:
-- health
 stated_data:
-  statement: Health and account data from Withings devices and the app.
-  source: https://www.withings.com/eu/en/privacy-policy
+  statement: Name, email, phone, address, date of birth, height, weight, country, payment details; health and activity measurements,
+    which can include sex life; location if you allow it; IP and MAC addresses, phone details, app use; support requests and
+    research answers.
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 recipients:
-  statement: A limited number of processors, listed in a separate document.
-  source: https://www.withings.com/eu/en/privacy-policy
+  statement: Withings' subsidiaries; suppliers on a separate list; apps you connect; advertising platforms (no health data);
+    authorities where the law requires. For Cardio Check-up, DPV Analytics (Europe, Canada, Hong Kong) or Heartbeat Health
+    (US), which also gets contact details for US ECG activation.
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 regions:
-  statement: Personal data hosted in France; health data on servers in France at a European operator; Withings states
-    ISO 27001 and HDS (health data hosting) certification.
-  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+  statement: Personal data is hosted in France. Health data is on servers in France run by a European operator, on a platform
+    certified for health data.
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 transfers:
-  statement: Health data is not transferred outside the EEA; other data may go to partners outside the EEA. US-only
-    exceptions for ECG services.
-  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+  statement: It says health data isn't sent outside the EEA. Other data may go to partners outside it, such as for telecoms
+    or payment security. Suppliers must follow the GDPR; no other safeguard is named. In the US, Cardio Check-up sends ECG
+    data to a US company.
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 retention:
-- data: Most account and health data
-  period: Until the account is deleted
-  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+- data: Account, health, activity and location data
+  period: Until you delete your account. Some data can be deleted in the app sooner
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 - data: Inactive accounts
-  period: Deleted after 10 years of inactivity
-  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+  period: Deleted after 10 years without use, with an email 90 days before
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
 - data: Billing data
   period: 10 years
-  source: https://media.withings.com/web/legal/legal-pdf/privacy-policy/wo-en-withings-privacy-policy-20251105.pdf
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+- data: Marketing data and user groups
+  period: While your account is active, or until you no longer want messages
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+- data: Support requests
+  period: 'Up to 10 years, or until you delete your account. Feedback on support: up to 5 years'
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+- data: Product safety reports
+  period: 15 years
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+- data: Security and fraud prevention data
+  period: 1 year
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+- data: ECG activation data (US only)
+  period: 7 years, by Heartbeat Health
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+answers:
+  purposes:
+    statement: Sell and deliver products, run your account, show your measurements, personalise your experience, share with
+      apps you choose, give support, market products, prevent fraud, monitor product safety, do research and improve products.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  advertising:
+    answer: 'yes'
+    statement: Users are grouped by interests to choose messages and adverts, including on other platforms, which get data
+      that identifies you but no health data. Past buyers get marketing by default; others only if they agree. Opt out in
+      Communication preferences.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  ai_processing:
+    answer: some
+    statement: 'Only for a personalised experience: AI algorithms use your profile (first name, age, height, weight, gender)
+      and body measurements, including health data, with direct identifiers replaced. Health data needs your consent.'
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  ai_opt_out:
+    answer: 'yes'
+    statement: AI personalisation is based on your consent, at least for health data. You can withdraw it at any time by turning
+      the feature off in the app settings.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  automated_decisions:
+    answer: some
+    statement: It says it doesn't use personal data for automated decisions or profiling. But it groups users by interests,
+      products and activity to choose the messages and adverts they get.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  access:
+    answer: 'yes'
+    statement: See it in your account or through customer support. You can also ask for your data in order to pass it to another
+      company.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  correction:
+    answer: 'yes'
+    statement: Ask for inaccurate data to be corrected. Some can be changed directly in the app account.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  deletion:
+    answer: 'yes'
+    statement: Delete it through your account or customer support. Withings asks its suppliers to delete it too. Backups already
+      made aren't changed.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  object_or_limit:
+    answer: 'yes'
+    statement: Ask Withings to stop processing data about you, or to pause while inaccurate data is corrected. You can object
+      to targeted messages at any time.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, for each use based on consent, mostly in the app settings. For health data, by deleting your account.
+      It only affects future use.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  complain:
+    answer: 'yes'
+    statement: To the French data protection authority, CNIL.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+  requests:
+    statement: Email privacy@withings.com or write to the DPO, 2 rue Maurice Hartmann, 92130 Issy-les-Moulineaux. Access and
+      deletion also work through your account or customer support. It may ask for proof of identity.
+    source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+user_controls:
+- statement: Turn off the AI personalisation feature in the app settings.
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+- statement: Disconnect third-party apps, delete recorded routes and leave the research programme in the app.
+  source: https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf
+notes:
+- The policy says it applies to everyone. People in the United States have a separate policy from Withings Inc., in force
+  since 5 January 2026, which has not been read.
+- The policy says pseudonymised data is used to improve products, including how well its algorithms perform. It doesn't say
+  this trains AI.
+- The policy says it does no profiling, but also describes grouping users by interests to choose messages and adverts.
+- Connected apps become responsible for the data they receive. Withings can't make sure they delete it.
 gaps:
-- Hosting and transfer statements come from the November 2025 PDF; confirm against the October 2026 version.
+- The separate list of suppliers that process data for Withings has not been read. The policy itself names few of them.

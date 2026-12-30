@@ -3,46 +3,118 @@ domain: ambient_network
 name: Ambient Weather Network
 vendor: Ambient Weather (Nielsen-Kellerman)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Nielsen-Kellerman (Ambient Weather) Privacy Policy
   url: https://privacy.nkhome.com/privacy-policy
-  version: Not dated
+  version: Last updated 29 December 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Nielsen-Kellerman Co. and affiliates
   country: US
   role: controller
   source: https://privacy.nkhome.com/privacy-policy
-categories:
-- location
 stated_data:
-  statement: Personal information you provide when you buy products or visit the website, as listed in the policy.
+  statement: 'Name, email, address, phone, online identifiers; purchases, last four card digits; online activity; general
+    and precise location; messages; review photos; what it infers about you. For the Ambient Weather Network: indoor temperature,
+    humidity, pressure, air quality and moisture.'
   source: https://privacy.nkhome.com/privacy-policy
 recipients:
-  statement: 'Service providers, including payment, shipping, sales and marketing tools; OpenAI, for business
-    purposes; and a buyer of the business. Weather readings that aren''t personal may be shared or sold for
-    forecasting and research.'
+  statement: Payment, shipping, sales and marketing suppliers; ad networks, including Google, Meta, Amazon and Microsoft;
+    OpenAI; weather businesses and government agencies; and a buyer of the business. Outdoor weather readings it treats as
+    non-personal may be shared or sold for forecasting and research.
   source: https://privacy.nkhome.com/privacy-policy
 regions:
-  statement: 'The United States and other countries.'
+  statement: Servers are in the United States. Data may also be stored and processed in other countries, which aren't named.
   source: https://privacy.nkhome.com/privacy-policy
 transfers:
-  statement: Data of people in the EEA, UK and Switzerland may go to third countries including the United States,
-    for example on service providers' cloud servers.
-  source: https://privacy.nkhome.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: 'For the EEA, UK and Switzerland: adequacy decisions, the EU-US and Swiss-US Data Privacy Frameworks and UK-US
+    Data Bridge, Standard Contractual Clauses and the UK''s transfer agreements. Everyone else agrees to transfers by using
+    the service.'
   source: https://privacy.nkhome.com/privacy-policy
 retention:
 - data: Personal data
-  period: No longer than necessary, following the policy's retention guidelines
+  period: 'No fixed period: no longer than reasonably necessary, judged by why it was collected, how sensitive it is and how
+    it might be used'
   source: https://privacy.nkhome.com/privacy-policy
-user_controls:
-- statement: Nielsen-Kellerman says it does not sell personal data.
-  source: https://privacy.nkhome.com/privacy-policy
+answers:
+  purposes:
+    statement: Fulfil orders and payments, run its website and apps, give support, store and analyse data, improve products,
+      run surveys and events, market its products, deliver targeted adverts, prevent fraud and follow the law.
+    source: https://privacy.nkhome.com/privacy-policy
+  sold:
+    answer: some
+    statement: US state sections say personal data isn't sold, but California's says it's "shared" with ad networks. Outdoor
+      weather readings with location and identifiers removed, which it treats as non-personal, may be sold.
+    source: https://privacy.nkhome.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and targeted adverts. California's section says identifiers, online activity and purchase
+      data go to ad networks. The US state sections link to an opt-out, and anyone can unsubscribe from marketing emails.
+    source: https://privacy.nkhome.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.nkhome.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.nkhome.com/privacy-policy
+  ai_companies:
+    answer: some
+    statement: The section for the EEA, UK and Switzerland says personal data may go to OpenAI for business purposes, under
+      OpenAI's own privacy policy. Minnesota's section lists it too. The policy doesn't mention AI or say what OpenAI does
+      with it.
+    source: https://privacy.nkhome.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.nkhome.com/privacy-policy
+  automated_decisions:
+    answer: 'no'
+    statement: Most US state sections say it doesn't profile people for decisions with legal or similarly significant effects.
+      The rest of the policy doesn't mention automated decisions.
+    source: https://privacy.nkhome.com/privacy-policy
+  access:
+    answer: some
+    statement: In the EEA, UK and Switzerland, and in California, Colorado, Indiana, Kentucky, Louisiana, Maryland, Minnesota,
+      Nebraska, Nevada, Oklahoma, Rhode Island, Tennessee and Texas.
+    source: https://privacy.nkhome.com/privacy-policy
+  correction:
+    answer: some
+    statement: In the EEA, UK and Switzerland, and in California, Colorado, Indiana, Kentucky, Louisiana, Maryland, Minnesota,
+      Nebraska, Nevada, Oklahoma, Rhode Island, Tennessee and Texas.
+    source: https://privacy.nkhome.com/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: The general section mentions a right to ask for deletion, and the regional sections repeat it. Some data may
+      be kept where the law allows.
+    source: https://privacy.nkhome.com/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: 'EEA, UK and Switzerland: object or restrict. Canada: object by email, which it will try to accommodate. California:
+      limit the use of sensitive data. Most other US states with a section: opt out of targeted adverts only.'
+    source: https://privacy.nkhome.com/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: In the EEA, UK and Switzerland, and in Kentucky and Rhode Island, where your data is used with your consent.
+    source: https://privacy.nkhome.com/privacy-policy
+  complain:
+    answer: some
+    statement: 'EEA, UK and Switzerland: your data protection authority. Canada: the Privacy Commissioner. Colorado, Indiana,
+      Kentucky, Louisiana, Maryland, Minnesota, Oklahoma, Rhode Island and Tennessee: the state attorney general.'
+    source: https://privacy.nkhome.com/privacy-policy
+  requests:
+    statement: Use the request form linked from the policy, or email privacy@nkhome.com. In California and Texas you can also
+      call 1-800-784-4221. It checks who you are first.
+    source: https://privacy.nkhome.com/privacy-policy
 notes:
 - This integration reads public stations near the location you choose from the Ambient Weather Network.
+gaps:
+- The policy links to a separate list of the companies that process data for it, which has not been read.

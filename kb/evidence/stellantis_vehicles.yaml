@@ -1,0 +1,60 @@
+domain: stellantis_vehicles
+policies:
+  main:
+    controllers.0:
+      section: 1. Who we are
+      from: Stellantis Europe S.p.A. with registered offices
+    stated_data:
+      section: 15. Definitions
+      from: 'Vehicle Data: means any technical, diagnostic and real-world'
+    recipients:
+      section: 6. How we may disclose your Data
+      from: We may disclose your Data to the following
+    regions:
+      section: 7. Where your Data is located
+      from: We are a global company and our Services
+    transfers:
+      section: 7. Where your Data is located
+      from: Where required by EU data protection law
+    retention.0:
+      section: 8. How long we retain your Data
+      from: Data processed for the purposes indicated above
+    retention.1:
+      section: 8. How long we retain your Data
+      from: Customer Data processed for Marketing and Profiling purposes
+    retention.2:
+      section: 8. How long we retain your Data
+      from: Customer Data processing to improve the product and
+    retention.3:
+      section: 8. How long we retain your Data
+      from: Customer Data processing to comply with legal obligations
+    answers.purposes:
+      section: 4. Why we collect and process your Data and legal basis
+      from: Your Data serves the following purposes
+    answers.advertising:
+      section: 4. h) Sharing Data with Partners for their own marketing purposes
+      from: We share your contact details to third selected
+    answers.automated_decisions:
+      section: 4. f) Analysing your preferences and behaviours
+      from: Customized Services and/or communications and/or Content that may
+    answers.access:
+      section: 9. How to control your Data and manage your choices
+      from: Access your Data (right of access)
+    answers.correction:
+      section: 9. How to control your Data and manage your choices
+      from: Correct your Data (right to rectification)
+    answers.deletion:
+      section: 9. How to control your Data and manage your choices
+      from: Delete your Data (right to erasure)
+    answers.object_or_limit:
+      section: 9. How to control your Data and manage your choices
+      from: Object the processing activities (right to object)
+    answers.withdraw_consent:
+      section: 9. How to control your Data and manage your choices
+      from: Withdraw your consents (right to withdrawal)
+    answers.complain:
+      section: 9. How to control your Data and manage your choices
+      from: contact the competent Supervisory Authority
+    answers.requests:
+      section: 9. How to control your Data and manage your choices
+      from: You can exercise any of the above rights

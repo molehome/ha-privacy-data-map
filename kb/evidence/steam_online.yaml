@@ -1,0 +1,74 @@
+domain: steam_online
+policies:
+  main:
+    controllers.0:
+      section: 8. Contact Info
+      from: Valve Corporation Att. Data Protection officer
+      to: Bellevue, WA 98009
+    stated_data:
+      section: 3. The Types and Sources of Data We Collect
+      from: Valve will collect your email address and country
+      to: information about you
+    recipients:
+      section: 5. Who Has Access to Data
+      from: We make certain data related to your Steam
+      to: in a multiplayer game
+    transfers:
+      section: 9. Additional Information for Users from the EEA, U.K., and Switzerland
+      from: The use of Standard Contractual Clauses
+      to: participation in the DPF
+    retention.0:
+      section: 4. How Long We Store Data
+      from: We will only store your information as long
+      to: as provided by applicable law
+    retention.1:
+      section: 4. How Long We Store Data
+      from: Valve is required to retain certain transactional data
+      to: ten (10) years
+    retention.2:
+      section: 6.3 Right to Erasure
+      from: We allow you to restore your Steam User
+      to: subject to section 4. above
+    retention.3:
+      section: 3.8 Information Required to Detect Violations
+      from: stored only for the minimum amount of time
+      to: has been resolved
+    answers.purposes:
+      section: 2. Why Valve Collects and Processes Data
+      from: where it is necessary for the performance of
+      to: given consent to it
+    answers.sold:
+      section: 5. Who Has Access to Data
+      from: Valve does not sell Personal Data
+    answers.advertising:
+      section: 3.7 Content Recommendations
+      from: Valve may send you marketing messages about products
+      to: you have given explicit consent
+    answers.access:
+      section: 6. Your Rights and Control Mechanisms
+      from: This gives you access to your Personal Data
+      to: where you feel necessary
+    answers.correction:
+      section: 6. Your Rights and Control Mechanisms
+      from: This gives you access to your Personal Data
+      to: where you feel necessary
+    answers.deletion:
+      section: 6. Your Rights and Control Mechanisms
+      from: This gives you access to your Personal Data
+      to: where you feel necessary
+    answers.object_or_limit:
+      section: 6. Your Rights and Control Mechanisms
+      from: This gives you access to your Personal Data
+      to: where you feel necessary
+    answers.withdraw_consent:
+      section: 4. How Long We Store Data
+      from: If you withdraw your consent on which a
+      to: based on the withdrawn consent
+    answers.complain:
+      section: 6.4 Right to Object
+      from: You also have the right to lodge a
+      to: supervisory authority
+    answers.requests:
+      section: 6. Your Rights and Control Mechanisms
+      from: To access it, log into the Steam support
+      to: Data Related to Your Steam Account

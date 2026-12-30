@@ -3,7 +3,8 @@ domain: zonneplan_one
 name: Zonneplan ONE
 vendor: Zonneplan
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,37 +13,113 @@ policies:
   version: Last changed 11 October 2022
 scope:
 - EU
+categories:
+- energy
 controllers:
 - name: Zonneplan B.V., Zonneplan Energie Services B.V. and Installatieplan B.V.
   country: NL
-  role: controller
+  role: controller; jointly with EDR for credit checks
   source: https://www.zonneplan.nl/privacy
-categories:
-- energy
 stated_data:
-  statement: Energy use and generation, including gas and electricity use read through the smart meter's P4 port
-    and solar output shown in the Zonneplan app.
+  statement: Name, address, sex, birth date, contact and bank details; credit score; gas and electricity use from the smart
+    meter; output and fault codes from the Zonneplan ONE inverter; IP address, browser and network; preferences; recorded
+    calls and chats; roof details; citizen number (BSN) for VAT refunds.
   source: https://www.zonneplan.nl/privacy
 recipients:
-  statement: 'Hosting, payment, post and email providers, including Amazon, Mollie, PostNL and DHL; energieleveren.nl
-    for installations; and a credit-check company. Says data isn''t sold.'
+  statement: Amazon (hosting), Mollie and ABN Amro (payments), PostNL and DHL, Ortto and Mailgun (email), energieleveren.nl
+    for installations, EDR for credit checks, Whooz for choosing addresses for post, the office that handles VAT refunds,
+    and authorities where the law requires.
   source: https://www.zonneplan.nl/privacy
 regions:
-  statement: 'Systems are hosted on Amazon servers in Ireland.'
+  statement: Systems are hosted on Amazon servers in Ireland, and personal data is stored in databases within the European
+    Union.
   source: https://www.zonneplan.nl/privacy
 transfers:
-  statement: 'Shared with third parties only in countries the European Commission recognises as giving comparable
-    protection; for companies in the United States it uses the EU model clauses.'
-  source: https://www.zonneplan.nl/privacy
-training:
-  statement: Not stated in the policy.
+  statement: Shared only in countries the European Commission recognises as giving comparable protection. For companies in
+    the United States it uses the EU model clauses.
   source: https://www.zonneplan.nl/privacy
 retention:
-- data: Personal data for a personalised quote
-  period: Up to 5 years
+- data: Customer data needed for the contract
+  period: Until one year after the contract ends, unless the law requires longer
   source: https://www.zonneplan.nl/privacy
-- data: Customer data
-  period: As needed for the contract and as law requires
+- data: Contracts, invoices and source data
+  period: At least seven years, under Dutch tax law
   source: https://www.zonneplan.nl/privacy
+- data: Data of people who don't become customers
+  period: At most one year; elsewhere the statement says at most five years if you had a personal quote
+  source: https://www.zonneplan.nl/privacy
+- data: Browsing, IP address, browser settings, network, cookies
+  period: No longer than six months
+  source: https://www.zonneplan.nl/privacy
+answers:
+  purposes:
+    statement: Make quotes, supply energy, install equipment, send bills, show use and output in the app, give support, check
+      credit, improve its services and advertise. It may later give energy-saving advice.
+    source: https://www.zonneplan.nl/privacy
+  sold:
+    answer: 'no'
+    statement: It says personal data isn't sold to third parties.
+    source: https://www.zonneplan.nl/privacy
+  advertising:
+    answer: 'yes'
+    statement: Address segments are used to choose who gets its post, and it sends personalised marketing emails. You can
+      object to direct marketing, and it respects opt-outs on postfilter.nl.
+    source: https://www.zonneplan.nl/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.zonneplan.nl/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.zonneplan.nl/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.zonneplan.nl/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.zonneplan.nl/privacy
+  automated_decisions:
+    answer: some
+    statement: 'Only for marketing: segment data, used together with Whooz, decides which addresses get its post. It doesn''t
+      say whether the credit check for an energy contract is decided automatically.'
+    source: https://www.zonneplan.nl/privacy
+  access:
+    answer: 'yes'
+    statement: Ask which data it uses and why. For data used with consent or for a contract, you can get an electronic copy.
+    source: https://www.zonneplan.nl/privacy
+  correction:
+    answer: 'yes'
+    statement: Have wrong or incomplete data corrected or completed.
+    source: https://www.zonneplan.nl/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion. It may refuse, for example if the law makes it keep the data or it needs the data to supply
+      you.
+    source: https://www.zonneplan.nl/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to direct marketing, or because of your own situation, where the reason is a legitimate interest;
+      and ask for use to be limited in some cases.'
+    source: https://www.zonneplan.nl/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: Data used with your consent is deleted as soon as you withdraw it, unless the law or a supply contract requires
+      it.
+    source: https://www.zonneplan.nl/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.zonneplan.nl/privacy
+  requests:
+    statement: Email the data protection officer at privacy@zonneplan.nl. It handles requests within 4 weeks and may need
+      to check who you are.
+    source: https://www.zonneplan.nl/privacy
 notes:
 - Zonneplan serves customers in the Netherlands; its statement is published in Dutch.
+- When you apply for an energy contract, it may run a credit check with EDR that gives a risk profile and helps decide whether
+  to offer a contract. It doesn't say whether that decision is automated.
+gaps:
+- The separate cookie statement and full cookie list have not been read.

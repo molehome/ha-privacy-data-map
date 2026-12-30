@@ -2,14 +2,73 @@
 (() => {
   "use strict";
 
-  const LABELS = { gold: "Gold", silver: "Silver", bronze: "Bronze", none: "Needs review", disputed: "Disputed" };
+  const LABELS = { gold: "Gold", silver: "Silver", bronze: "Bronze", none: "No medal yet", disputed: "Disputed" };
   const TITLES = {
-    gold: "Confirmed by reviewers worth 5 or more points.",
-    silver: "Confirmed by reviewers worth 2 to 4 points.",
-    bronze: "Confirmed by one reviewer.",
-    none: "No person has checked this entry yet.",
+    gold: "Checked by several people. Not a guarantee.",
+    silver: "Checked by at least one person. Not a guarantee.",
+    bronze: "Read twice by AI, with the differences settled. No person has checked it yet. Not a guarantee.",
+    none: "We couldn't read this policy, or haven't read it twice.",
     disputed: "A reviewer found a statement the source doesn't support.",
   };
+
+  // Bronze comes from AI alone.
+  const BY_PEOPLE = new Set(["gold", "silver"]);
+  const ORDER = ["gold", "silver", "bronze", "disputed", "none"];
+  // The best medal among an integration's policies: each region's is reviewed by itself.
+  function bestOf(entries, keys) {
+    return keys.map((k) => entries[k] || { medal: "none" })
+      .sort((a, b) => ORDER.indexOf(a.medal) - ORDER.indexOf(b.medal))[0];
+  }
+
+  // "AI checked", until a person has reviewed that policy with its current questions.
+  function checkedBy(entries) {
+    document.querySelectorAll("[data-checked]").forEach((el) => {
+      const entry = entries[el.dataset.checked];
+      if (!entry || (entry.medal !== "disputed" && !BY_PEOPLE.has(entry.medal))) return;
+      const { says, day } = el.dataset;
+      if (entry.medal === "disputed") el.textContent = `${says}. A reviewer disputes part of it.`;
+      else if (entry.carried) el.textContent = `${says}. No person has reviewed the new questions yet.`;
+      else el.textContent = `Reviewed by ${entry.reviewers === 1 ? "one person" : `${entry.reviewers} people`}. Last checked ${day}.`;
+    });
+  }
+
+  // The top 20 as houses, coloured in once reviewed, and what to review next.
+  function street(entries) {
+    const list = document.querySelector("[data-street]");
+    if (!list) return;
+    const houses = [...list.querySelectorAll("[data-house]")];
+    let done = 0;
+    houses.forEach((el) => {
+      const { medal } = bestOf(entries, el.dataset.house.split(" "));
+      const reviewed = BY_PEOPLE.has(medal);
+      if (reviewed) done += 1;
+      el.classList.toggle("reviewed", reviewed);
+      el.querySelector("[data-house-state]").textContent = reviewed ? `: reviewed, ${LABELS[medal]}` : medal === "disputed" ? ": disputed" : ": not yet reviewed by a person";
+    });
+    document.querySelector("[data-top-says]").textContent = done
+      ? `${done} of the top ${houses.length} ${done === 1 ? "has" : "have"} been checked by a person.`
+      : `None of the top ${houses.length} has been checked by a person yet.`;
+    document.querySelector("[data-top-key]").hidden = false;
+
+    const next = document.querySelector("[data-next-up]");
+    const region = guessRegion().toLowerCase();
+    const items = [...document.querySelectorAll(".kb-register tbody tr")]
+      .map((row) => ({ row, keys: row.querySelector("[data-medal]").dataset.medal.split(" ") }))
+      .filter(({ keys }) => ["bronze", "none"].includes(bestOf(entries, keys).medal))
+      .slice(0, Number(next.dataset.count))
+      .map(({ row, keys }) => {
+        const { domain, name } = row.dataset;
+        const own = keys.includes(`${domain}@${region}`) ? `${region}/` : "";
+        const li = document.createElement("li");
+        const a = Object.assign(document.createElement("a"), { href: `/review/${domain}/${own}`, textContent: name });
+        a.setAttribute("aria-label", `Review ${name}`);
+        const n = row.querySelector(".used").textContent;
+        li.append(a, " ", Object.assign(document.createElement("span"), { className: "fine", textContent: n }));
+        return li;
+      });
+    if (items.length) next.replaceChildren(...items);
+    else next.closest(".next-up").hidden = true;
+  }
 
   async function medals() {
     const spots = document.querySelectorAll("[data-medal]");
@@ -23,12 +82,23 @@
     } catch {
       return;
     }
+    const { entries } = data;
     spots.forEach((el) => {
-      const m = (data.entries[el.dataset.medal] || {}).medal || "none";
+      const keys = el.dataset.medal.split(" ");
+      const best = bestOf(entries, keys);
+      const m = best.medal;
       el.className = `medal medal-${m}`;
       el.textContent = LABELS[m];
       el.title = TITLES[m];
+      const earned = keys.filter((k) => (entries[k] || {}).medal === m).length;
+      const notes = [];
+      if (keys.length > 1 && earned && earned < keys.length) notes.push(`${earned} of ${keys.length} regions`);
+      if (best.carried) notes.push("Reviewed before the new questions");
+      notes.forEach((text) => el.insertAdjacentElement("afterend",
+        Object.assign(document.createElement("span"), { className: "medal-extra", textContent: text })));
     });
+    checkedBy(entries);
+    street(entries);
     if (tally) {
       const counts = { gold: 0, silver: 0, bronze: 0, none: 0, disputed: 0 };
       Object.values(data.entries).forEach((e) => { counts[e.medal] = (counts[e.medal] || 0) + 1; });
@@ -54,6 +124,19 @@
     });
   }
 
+  // Most used first, as the page is built, or A to Z.
+  function sort() {
+    const box = document.querySelector("[data-sort]");
+    if (!box) return;
+    const body = document.querySelector(".kb-register tbody");
+    const used = [...body.rows];
+    const named = [...used].sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, "en", { sensitivity: "base" }));
+    const apply = () => body.append(...(box.querySelector("input:checked").value === "name" ? named : used));
+    box.hidden = false;
+    apply(); // a browser may restore the choice when going back
+    box.addEventListener("change", apply);
+  }
+
   function reviewForm() {
     const form = document.querySelector("[data-review]");
     if (!form) return;
@@ -64,7 +147,7 @@
     const started = Date.now();
     const opened = new Set();
     form.querySelectorAll("a.src").forEach((a) => {
-      const mark = () => opened.add(a.href);
+      const mark = () => opened.add(a.href.split("#")[0]); // links to one page differ only in where they open
       a.addEventListener("click", mark);
       a.addEventListener("auxclick", mark);
     });
@@ -85,6 +168,30 @@
     form.comment.addEventListener("input", () => {
       const room = form.comment.maxLength - form.comment.value.length;
       left.textContent = room <= 500 ? `${room} characters left` : "";
+    });
+
+    // How far along, and a way to the first one still open.
+    const checks = [...form.querySelectorAll("[data-statement]")];
+    const open = () => checks.filter((fs) => !fs.querySelector("input:checked"));
+    const bar = form.querySelector("[data-progress]");
+    const next = bar.querySelector("[data-next]");
+    const count = () => {
+      const left = open().length;
+      bar.querySelector("[data-progress-text]").textContent = left ? `${checks.length - left} of ${checks.length} answered` : `All ${checks.length} answered`;
+      next.hidden = !left;
+    };
+    bar.hidden = !checks.length;
+    count();
+    form.addEventListener("change", (event) => {
+      if (event.target.type !== "radio") return;
+      event.target.closest("[data-statement]").classList.remove("missing");
+      count();
+    });
+    next.addEventListener("click", () => {
+      const fs = open()[0];
+      if (!fs) return;
+      fs.scrollIntoView({ block: "start" });
+      fs.querySelector("input").focus({ preventScroll: true });
     });
 
     form.addEventListener("submit", async (event) => {
@@ -177,7 +284,7 @@
     }
     const ul = Object.assign(document.createElement("ul"), { className: "notes" });
     data.decisions.forEach((d) => {
-      const what = [...new Set(d.statements.map((id) => labels[id.split(".")[0]] || id))].join(", ");
+      const what = [...new Set(d.statements.map((id) => labels[id] || labels[id.split(".")[0]] || id))].join(", ");
       const day = new Date(d.day).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
       const li = document.createElement("li");
       li.append(Object.assign(document.createElement("strong"), { textContent: `${day}: ${what}.` }), ` ${d.reason}`);
@@ -403,6 +510,7 @@
   medals();
   regions();
   search();
+  sort();
   reviewForm();
   ownDecisions();
   requestForm();

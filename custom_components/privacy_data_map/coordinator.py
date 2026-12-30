@@ -147,6 +147,8 @@ class Baseline(TypedDict):
     answers: dict[str, Answer]
     # Exposure key to its facts when the user said it is fine. See exposures.py.
     accepted: dict[str, list[str]]
+    # Integrations on the "still need a review" card when the user closed it.
+    reviews_closed: list[str]
     # The same fingerprints for each integration we read, to tell a change in the home
     # from us getting better at reading it.
     setups: dict[str, list[str]]
@@ -185,6 +187,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
             "relabelled": [],
             "answers": {},
             "accepted": {},
+            "reviews_closed": [],
             "setups": {},
         }
         self._unsubs: list[CALLBACK_TYPE] = []
@@ -213,6 +216,7 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
                     if isinstance(answer["basis"], list)
                 },
                 "accepted": _without_accounts(stored.get("accepted", {}), salt),
+                "reviews_closed": list(stored.get("reviews_closed", [])),
                 "setups": dict(stored.get("setups", {})),
             }
 
@@ -505,6 +509,38 @@ class PrivacyDataMapCoordinator(DataUpdateCoordinator[Report]):
         if self.data is None:
             return []
         return exposures_view(self.data, self.baseline["accepted"])
+
+    def needs_review(self) -> list[dict[str, Any]]:
+        """Integrations here that send data out, whose entry no person has reviewed.
+
+        From the medals already on this system: nothing is looked up. Empty once the
+        user closed it, until there is one that wasn't on the list then.
+        """
+        rows = [
+            {
+                "domain": record.domain,
+                "name": record.name,
+                "url": record.kb["review_url"],
+                "entities": record.entity_count,
+            }
+            for record in (self.data.integrations if self.data else ())
+            if record.kb
+            and record.connection == CONNECTION_CLOUD
+            and record.leaves_home is not False
+            and record.kb["medal"] in {"none", "bronze"}
+            and record.kb["review_url"]
+        ]
+        if {row["domain"] for row in rows} <= set(self.baseline["reviews_closed"]):
+            return []
+        return sorted(rows, key=lambda r: (-r["entities"], r["name"].lower()))
+
+    async def async_close_needs_review(self) -> None:
+        """Hide the card for the integrations on it now."""
+        closed = {row["domain"] for row in self.needs_review()}
+        self.baseline["reviews_closed"] = sorted(
+            closed | set(self.baseline["reviews_closed"])
+        )
+        await self._store.async_save(self.baseline)
 
     def addresses(self) -> dict[str, list[dict[str, str]]]:
         """Hosts found in setups and code, for the panel only. Never stored or shared.

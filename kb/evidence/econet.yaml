@@ -1,0 +1,83 @@
+domain: econet
+policies:
+  main:
+    controllers.0:
+      section: 1. Introduction
+      from: The Data Controller, Rheem Manufacturing Company
+      to: Atlanta, GA 30328
+    stated_data:
+      section: 3. Processing of your personal data
+      from: If you use any Rheem App, we will
+      to: functionality and other statistics
+    recipients:
+      section: 4. Sharing of personal data
+      from: External vendors, service providers, and technicians
+      to: special offers or promotions
+    regions:
+      section: 5. International data transfers
+      from: may be transferred, stored and processed in foreign
+      to: including the United States
+    transfers:
+      section: 5. International data transfers
+      from: Standard Contractual Clauses (SCCs) approved by
+      to: applicable data protection legislation
+    retention.0:
+      section: 7. Retention of personal data
+      from: We will keep personal data about you
+      to: enforce our agreements
+    retention.1:
+      section: 7. Retention of personal data
+      from: Under some circumstances we may anonymize
+      to: sharing it with utility companies
+    retention.2:
+      section: 8. Additional information regarding U.S. residents
+      from: we may maintain your rights requests for
+      to: at least 2 years
+    answers.purposes:
+      section: 3. Processing of your personal data
+      from: When you sign up for connected services
+      to: controlled from within your App
+    answers.sold:
+      section: 8. Additional information regarding U.S. residents
+      from: We do not sell personal data for any
+      to: defined under California law
+    answers.advertising:
+      section: 4. Sharing of personal data
+      from: Select third party vendors, business partners
+      to: special offers or promotions
+    answers.ai_processing:
+      section: 3. Processing of your personal data
+      from: If you call us, we will record
+      to: artificial intelligence and other technology
+    answers.automated_decisions:
+      section: 8. Additional information regarding U.S. residents
+      from: With limited industry-standard exceptions
+      to: without human input
+    answers.access:
+      section: 8. Additional information regarding U.S. residents
+      from: you may have a right to access personal
+      to: about you which we hold
+    answers.correction:
+      section: 8. Additional information regarding U.S. residents
+      from: You may challenge the accuracy or completeness
+      to: corrected or completed, as appropriate
+    answers.deletion:
+      section: 8. Additional information regarding U.S. residents
+      from: you may request that we delete personal
+      to: why we are not deleting it
+    answers.object_or_limit:
+      section: 8. Additional information regarding U.S. residents
+      from: You have the right to cease permitting
+      to: profiling and targeted advertising purposes
+    answers.withdraw_consent:
+      section: 3. Processing of your personal data
+      from: You have the right to withdraw your
+      to: calling our designated contact number
+    answers.complain:
+      section: 10. Additional rights for non-U.S. residents
+      from: You may have the right to lodge
+      to: depending on your jurisdiction
+    answers.requests:
+      section: 13. How to contact us and submit requests
+      from: Chief Privacy Officer, Law Department
+      to: compliancemanager@rheem.com

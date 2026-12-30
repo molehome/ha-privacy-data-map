@@ -3,44 +3,128 @@ domain: telegram_bot
 name: Telegram bot
 vendor: Telegram
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Telegram Privacy Policy
   url: https://telegram.org/privacy
-  version: Not dated
+  version: Last change listed 21 August 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Telegram Messenger Inc.
   country: Not stated
-  role: controller (Telegram is outside the EEA and has an EEA representative)
+  role: controller; outside the EEA, with an EEA representative (EDPO, Brussels)
   source: https://telegram.org/privacy
-categories: []
 stated_data:
-  statement: Messages and files your bot sends or receives are cloud chat data stored on Telegram's servers; bots
-    also get the public account data (name, username, profile picture) of people who use them.
+  statement: Phone number, profile name and picture; messages, photos, videos and files in cloud chats; contacts if you sync
+    them; location you share; email for login codes; IP address, devices and username history. Bots get the public profile,
+    messages and language of people who use them.
   source: https://telegram.org/privacy
 recipients:
-  statement: 'Other Telegram users; group companies in the British Virgin Islands and Dubai; Google or Microsoft, if
-    you use translation; and authorities, who may get a suspect''s IP address and phone number under a valid
-    order.'
+  statement: People you message and the developers of bots you use; group companies in the British Virgin Islands and Dubai;
+    Google or Microsoft for translation and Google for voice-to-text, if you use them; and authorities, who may get a crime
+    suspect's IP address and phone number under a valid order.
   source: https://telegram.org/privacy
 regions:
-  statement: For accounts created in the UK or EEA, data is stored in rented data-centre space in the Netherlands.
+  statement: For people who signed up in the UK or EEA, data centres in the Netherlands, on servers Telegram owns. It doesn't
+    say where other people's data is kept.
   source: https://telegram.org/privacy
 transfers:
-  statement: Encryption keys are stored in other data centres in different jurisdictions; the people you message
-    may be outside the EEA.
-  source: https://telegram.org/privacy
-training:
-  statement: Not stated in the policy.
+  statement: For its group companies, standard contract clauses approved by the European Commission. Messages also go to the
+    people you write to, who may be outside the EEA.
   source: https://telegram.org/privacy
 retention:
-- data: Metadata collected to fight spam and abuse (IP address, devices, username history)
+- data: Personal data in general
+  period: As long as needed to provide the service
+  source: https://telegram.org/privacy
+- data: Data collected to fight spam and abuse (IP address, devices, username history)
   period: Up to 12 months
   source: https://telegram.org/privacy
-user_controls:
-- statement: You can delete synced contacts from Telegram's servers in Settings > Privacy & Security > Data Settings.
+- data: Inactive accounts and everything in them
+  period: Deleted after 18 months by default; you can change the period
   source: https://telegram.org/privacy
+- data: Deleted and edited messages in supergroups
+  period: 48 hours
+  source: https://telegram.org/privacy
+answers:
+  purposes:
+    statement: Deliver and sync your chats, build features such as suggested contacts, keep accounts secure, stop spam and
+      abuse, and show adverts.
+    source: https://telegram.org/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://telegram.org/privacy
+  advertising:
+    answer: 'yes'
+    statement: Adverts in public channels, bots and search may use your approximate country and city and the channels you
+      follow. Private chats and contacts aren't used, and nothing goes to advertisers. Premium users see no adverts; no other
+      opt-out is given.
+    source: https://telegram.org/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://telegram.org/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://telegram.org/privacy
+  ai_companies:
+    answer: some
+    statement: 'Only if you use them: text you have translated may go to Google or Microsoft, and voice and video messages
+      you turn into text may go to Google. The policy doesn''t call this AI, and says they use it for nothing else.'
+    source: https://telegram.org/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://telegram.org/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://telegram.org/privacy
+  access:
+    answer: some
+    statement: Ask for a copy of all the data it stores, where data protection law gives you that right. It doesn't say which
+      countries.
+    source: https://telegram.org/privacy
+  correction:
+    answer: some
+    statement: Ask for wrong or incomplete data to be corrected, where data protection law gives you that right. It doesn't
+      say which countries.
+    source: https://telegram.org/privacy
+  deletion:
+    answer: 'yes'
+    statement: Anyone can delete their account, which removes all messages, media and contacts from the cloud. A message deleted
+      only for yourself stays in the other person's history.
+    source: https://telegram.org/privacy
+  object_or_limit:
+    answer: some
+    statement: Both, where data protection law gives you that right. It doesn't say which countries.
+    source: https://telegram.org/privacy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://telegram.org/privacy
+  complain:
+    answer: some
+    statement: To national data protection authorities, where data protection law gives you that right. It doesn't say which
+      countries.
+    source: https://telegram.org/privacy
+  requests:
+    statement: Contact support in the app under Settings > Ask a Question. For GDPR requests, use the form of its EEA representative,
+      EDPO, at https://edpo.com/telegram-gdpr-data-request/.
+    source: https://telegram.org/privacy
+user_controls:
+- statement: Stop syncing contacts or delete them from Telegram's servers in Settings > Privacy & Security > Data Settings.
+  source: https://telegram.org/privacy
+- statement: Turn off "Suggest Frequent Contacts" and delete its data in the same place.
+  source: https://telegram.org/privacy
+- statement: Choose how long your account can be inactive before it is deleted.
+  source: https://telegram.org/privacy
+notes:
+- Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls
+  are end-to-end encrypted.

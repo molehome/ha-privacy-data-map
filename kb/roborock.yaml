@@ -3,43 +3,142 @@ domain: roborock
 name: Roborock
 vendor: Roborock
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Roborock privacy policy
+- title: Roborock privacy policy (for its websites)
   url: https://global.roborock.com/pages/privacy-policy
-  version: Not dated
-- title: Roborock privacy page
+  version: Last updated 2 July 2025
+- title: 'Roborock Trust Center: Your Privacy, Our Top Priority'
   url: https://global.roborock.com/pages/privacy-new
   version: Last updated August 2026
 scope:
 - global
-controllers: []
 categories:
 - images
 - audio
 - occupancy
+controllers:
+- name: Roborock Inc. and affiliated companies
+  country: Not stated
+  role: the website policy says it covers how they treat data; role not stated
+  source: https://global.roborock.com/pages/privacy-policy
+- name: Beijing Roborock Technology Co., Ltd.
+  country: CN
+  role: named as the "Personal Information Handler" for its websites
+  source: https://global.roborock.com/pages/privacy-policy
 stated_data:
-  statement: Map data; obstacle and pet photos stored encrypted on the robot; video calls not stored; voice on select
-    online models sent to the cloud for intent and deleted after processing.
+  statement: Map data, device status and anonymised usage information. Obstacle and pet photos are stored encrypted on the
+    robot, and video calls aren't stored. A few models send voice commands to the cloud. The app lists what each device collects.
   source: https://global.roborock.com/pages/privacy-new
 recipients:
-  statement: 'Roborock affiliates, including those that make, sell or repair its products; service providers for its
-    website, login and payments; authorities where the law requires; and a buyer of the business.'
+  statement: Affiliates, including those that make, sell or repair products; suppliers for mailing, data storage, technical
+    and customer support; partners for site operation, login and payments; authorities; others with your consent; and a new
+    owner of the business.
   source: https://global.roborock.com/pages/privacy-policy
 regions:
-  statement: 'Data centres in China, Germany and the United States, based on the region you register in.'
+  statement: Data centres in China, Germany and the United States.
   source: https://global.roborock.com/pages/privacy-policy
 transfers:
-  statement: 'Some group companies and third parties outside your country have limited remote access to data stored
-    in China, Germany and the United States.'
+  statement: Group companies outside your country get limited remote access, only when needed and with approval. Others abroad
+    who receive data have committed to follow data protection law and keep it secure. No legal mechanism is named.
   source: https://global.roborock.com/pages/privacy-policy
 retention:
-- data: Voice audio (online models)
+- data: Personal information
+  period: As long as its purpose needs or the law allows, then deleted or anonymised
+  source: https://global.roborock.com/pages/privacy-policy
+- data: Voice audio (models that process it online)
   period: Deleted immediately after processing
+  source: https://global.roborock.com/pages/privacy-new
+- data: Video calls
+  period: Cleared as soon as the call ends
+  source: https://global.roborock.com/pages/privacy-new
+- data: Pet photos (stored on the robot)
+  period: Deleted when you withdraw permission; no other period is given
+  source: https://global.roborock.com/pages/privacy-new
+answers:
+  purposes:
+    statement: Provide and improve what the robot does.
+    source: https://global.roborock.com/pages/privacy-new
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell personal information to third parties. That policy is written for its websites.
+    source: https://global.roborock.com/pages/privacy-policy
+  advertising:
+    answer: some
+    statement: If you subscribe on its website, your email address is used to send product news and offers. You can unsubscribe
+      at any time.
+    source: https://global.roborock.com/pages/privacy-policy
+  ai_training:
+    answer: 'no'
+    statement: It says obstacle recognition is trained only on data from simulated homes, and voice recognition only on data
+      from its own labs, not on data from users.
+    source: https://global.roborock.com/pages/privacy-new
+  ai_processing:
+    answer: some
+    statement: For obstacle recognition, which runs on the robot itself. You can turn it off.
+    source: https://global.roborock.com/pages/privacy-new
+  ai_companies:
+    answer: 'no'
+    statement: It says all AI work is done on the robot, with nothing sent to the cloud or third parties. It doesn't say who
+      runs the cloud service that handles voice commands on some models.
+    source: https://global.roborock.com/pages/privacy-new
+  ai_opt_out:
+    answer: 'yes'
+    statement: Turn off AI obstacle recognition and the built-in "Hello Rocky" voice assistant. The camera and microphone
+      then stay inactive.
+    source: https://global.roborock.com/pages/privacy-new
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://global.roborock.com/pages/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data or for a free copy. Repeated or excessive requests may cost a reasonable fee.
+    source: https://global.roborock.com/pages/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Contact Roborock if data it holds about you is wrong or incomplete.
+    source: https://global.roborock.com/pages/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask Roborock to delete it. Backups may take longer to clear.
+    source: https://global.roborock.com/pages/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: You may be able to restrict or object to use, in some situations and where the law where you live allows it.
+    source: https://global.roborock.com/pages/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent. Some services may then stop working for you. It doesn't affect earlier
+      use.
+    source: https://global.roborock.com/pages/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: In the EEA, to a data protection authority. California residents can go to the state attorney general if an
+      appeal is refused. Others can go to the relevant authority or court.
+    source: https://global.roborock.com/pages/privacy-policy
+  requests:
+    statement: Email privacy@roborock.com, or privacy@roborock-eu.com in the EEA. EEA users can also write to the data protection
+      officer at dpo@roborock.com. Roborock may check your identity first.
+    source: https://global.roborock.com/pages/privacy-policy
+user_controls:
+- statement: Turn off the built-in voice assistant and AI obstacle recognition, which keeps the camera and microphone inactive.
+  source: https://global.roborock.com/pages/privacy-new
+- statement: Video calls are off until you turn them on in the app and press a button on the robot.
+  source: https://global.roborock.com/pages/privacy-new
+- statement: Withdraw permission for pet photos, which deletes them all.
+  source: https://global.roborock.com/pages/privacy-new
+- statement: Turn off product and service updates in the app settings.
   source: https://global.roborock.com/pages/privacy-new
 notes:
 - Manifest says local_polling, but the integration signs in to a Roborock cloud account.
+- Roborock's privacy policy covers its websites. What this entry says about the robots comes from its Trust Center page, which
+  says practices vary by model.
+- The Trust Center says data is stored according to the region you registered in.
+- Through the websites, Roborock collects your email address and feedback if you give them, IP address, device details, cookies
+  and pages visited, to answer you, send news you subscribe to, and secure and improve the site.
 gaps:
-- Controller for EU users not named on this page; the app privacy policy needs reading.
+- The privacy policy inside the Roborock app, which covers the account this integration signs in to, has not been read.

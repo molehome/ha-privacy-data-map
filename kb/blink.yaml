@@ -3,42 +3,116 @@ domain: blink
 name: Blink
 vendor: Blink (Amazon)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Blink Privacy Notice
   url: https://blinkforhome.com/privacy-policy
-  version: Not dated
+  version: Last updated 25 November 2025
 scope:
 - global
+categories:
+- images
+- occupancy
+- audio
 controllers:
 - name: Immedia Semiconductor, LLC and affiliates (Blink, an Amazon company)
   country: US
   role: controller
   source: https://blinkforhome.com/privacy-policy
-categories:
-- images
-- occupancy
-- audio
 stated_data:
-  statement: Information you give Blink and information received automatically when you use Blink services, such
-    as your interactions with content and services.
+  statement: Name, email, password, address, phone, age; images, audio and video stored with Blink; financial information
+    and identity documents; IP address, device details, logs and settings, and device location; how you use its site; delivery
+    details from carriers.
   source: https://blinkforhome.com/privacy-policy
 recipients:
-  statement: Blink shares personal information only as described in the notice and with affiliates that follow equally
-    protective practices; it says it is not in the business of selling personal information.
+  statement: Affiliates; companies that handle orders, payments, data analysis, marketing help and customer service for it;
+    a buyer of the business; authorities and others, to follow the law or protect Blink and others; and anyone you agree to.
+    No companies are named.
   source: https://blinkforhome.com/privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://blinkforhome.com/privacy-policy
 transfers:
-  statement: Transfers outside the EEA follow the notice and applicable data protection law; no mechanism is named.
-  source: https://blinkforhome.com/privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: Transfers out of the EEA follow the notice and data protection law. No specific safeguard is named.
   source: https://blinkforhome.com/privacy-policy
 retention:
-- data: Previous versions of information you update
-  period: Blink usually keeps a copy for its records
+- data: Earlier versions of information you update
+  period: Usually kept for its records, for no stated period
   source: https://blinkforhome.com/privacy-policy
+- data: Videos and everything else
+  period: Not stated in the policy.
+  source: https://blinkforhome.com/privacy-policy
+answers:
+  purposes:
+    statement: Provide, fix and improve its services, personalise and recommend, follow the law, contact you, show interest-based
+      adverts, prevent fraud, and anything else you agree to.
+    source: https://blinkforhome.com/privacy-policy
+  sold:
+    answer: 'no'
+    statement: It says selling customers' personal information isn't its business.
+    source: https://blinkforhome.com/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for interest-based adverts and promotional messages. You can unsubscribe from promotional emails. No opt-out
+      from interest-based adverts is given.
+    source: https://blinkforhome.com/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://blinkforhome.com/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://blinkforhome.com/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://blinkforhome.com/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://blinkforhome.com/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://blinkforhome.com/privacy-policy
+  access:
+    answer: some
+    statement: See your Amazon account details and your email, phone number and video clips in the Blink app. No wider right
+      is given here; a separate page covers US state laws.
+    source: https://blinkforhome.com/privacy-policy
+  correction:
+    answer: some
+    statement: Add to or update certain information in your Amazon account or the app. No wider right is given here.
+    source: https://blinkforhome.com/privacy-policy
+  deletion:
+    answer: some
+    statement: Delete video clips in the Blink app. Deleting other data isn't mentioned here.
+    source: https://blinkforhome.com/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Opt out of promotional messages. You can contact Customer Support with an objection to how data is used, but
+      it doesn't promise to stop or limit that use.
+    source: https://blinkforhome.com/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where you agreed to a specific use. It then stops that use.
+    source: https://blinkforhome.com/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://blinkforhome.com/privacy-policy
+  requests:
+    statement: Contact Blink Customer Support, or use the Blink app and your Amazon account.
+    source: https://blinkforhome.com/privacy-policy
+user_controls:
+- statement: Delete video clips in the Blink app.
+  source: https://blinkforhome.com/privacy-policy
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- This looks like the US notice. Blink publishes separate ones for the UK, several EU countries, Canada, Australia and New
+  Zealand, and Mexico, which haven't been read. What it says here may not hold there.
+- The page on US state laws and the Cookie Notice have not been read.

@@ -1,0 +1,78 @@
+domain: aarlo
+policies:
+  main:
+    controllers.0:
+      section: Applicability
+      from: Arlo Technologies, Inc. and its affiliates and subsidiaries
+    stated_data:
+      section: Information we collect
+      from: We collect device information
+      to: face images and face prints
+    recipients:
+      section: Disclosure of Information
+      from: We disclose and share information with advertising providers
+      to: as part of that settlement
+    regions:
+      section: Transfers and Storage of Information
+      from: may be processed and stored within the United
+      to: than your country
+    transfers:
+      section: Transfers and Storage of Information
+      from: Information we transfer from Europe
+      to: safeguards under applicable law
+    retention.0:
+      section: How Long We Keep Information
+      from: We keep information as long as your account
+      to: required or permitted by law
+    retention.1:
+      section: Why We Use Information
+      from: Depending on your subscription plan, configuration and settings
+      to: for various time periods
+    answers.purposes:
+      section: Why We Use Information
+      from: We use information to communicate with you
+      to: protect Arlo’s infrastructure
+    answers.sold:
+      section: Additional information for residents in certain states
+      from: While we do not believe that we engage
+      to: under the age of 16
+    answers.advertising:
+      section: Marketing and Cross-Contextual Behavioral Advertising
+      from: You have the right to opt out
+      to: or by contacting us at
+    answers.ai_training:
+      section: Why We Use Information
+      from: If you elect to “donate” your videos
+      to: and provide your permission
+    answers.ai_processing:
+      section: Why We Use Information
+      from: we may use artificial intelligence to process certain
+      to: further configure your Services
+    answers.ai_opt_out:
+      section: Your Use of Information You Collect Through Our Devices and Services
+      from: You control if this biometric processing occurs
+      to: on or off on your camera
+    answers.access:
+      section: Your Rights in Certain Jurisdictions
+      from: Right to Know and Data Portability/Access
+      to: though the mobile application
+    answers.correction:
+      section: Your Rights in Certain Jurisdictions
+      from: Right to Correct Inaccurate Information
+      to: through your account settings
+    answers.deletion:
+      section: Your Rights in Certain Jurisdictions
+      from: Right to Delete
+      to: through your account settings
+    answers.object_or_limit:
+      section: Your Rights in Certain Jurisdictions
+      from: In some cases, you may have the right
+      to: object to how we process information
+    answers.withdraw_consent:
+      section: Why We Use Information
+      from: Where you have provided consent, you have
+      to: the right to withdraw it
+    answers.requests:
+      section: Your Rights in Certain Jurisdictions
+      from: to exercise your rights through your account settings
+      to: to verify your request

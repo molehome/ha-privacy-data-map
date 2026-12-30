@@ -1,0 +1,35 @@
+domain: mobile_app
+policies:
+  main:
+    controllers.0:
+      section: Crash reports sent by the app
+      from: Reports are accessible only to the
+      to: Home Assistant app developers
+    stated_data:
+      section: Notifications
+      from: Push notifications are the only feature
+      to: could, in principle, read it
+    recipients:
+      section: No advertising or usage tracking
+      from: The only optional report it can send
+      to: full flavor of the Android app
+    retention.0:
+      section: Privacy
+      from: No notification content is stored
+      to: on remote servers
+    retention.1:
+      section: Rate limiting
+      from: The rate limit resets at midnight
+      to: UTC daily
+    answers.purposes:
+      section: Crash reports sent by the app
+      from: To help find and fix bugs
+      to: when the app crashes
+    answers.advertising:
+      section: No advertising or usage tracking
+      from: The app does not show advertising
+      to: third-party usage analytics
+    answers.deletion:
+      section: Removing your data and disconnecting
+      from: To delete the data your instance has
+      to: removes its data from your device

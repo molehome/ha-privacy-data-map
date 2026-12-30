@@ -3,45 +3,129 @@ domain: vicare
 name: Viessmann ViCare
 vendor: Viessmann
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Privacy Policy for the ViCare and Vitotrol apps (GB, PDF)
+- title: Privacy Policy for ViCare and Vitotrol plus (Great Britain)
   url: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
-  version: Not dated
+  version: Version 3.8, 3 November 2021
 scope:
 - GB
-controllers:
-- name: Viessmann Holding International GmbH
-  country: DE
-  role: controller
-  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 categories:
 - energy
 - occupancy
+controllers:
+- name: Viessmann Holding International GmbH
+  country: DE
+  role: controller; jointly with your installer or service company if you give it access
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 stated_data:
-  statement: 'Heating data: configuration and operating data, the fault log and temperature profiles your heating
-    system sends through its communication module.'
+  statement: Name, address, email, phone; heating setup and operating data, fault log, temperature profiles, room controls;
+    phone ID, IP address and operating system; app use and crash data; whether and how you use a voice assistant; and, with
+    geofencing on, when you come and go, but not where you are.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 recipients:
-  statement: Viessmann IT Service GmbH runs the back-end servers as processor; Viessmann Climate Solutions Berlin
-    GmbH operates the websites.
+  statement: 'Viessmann companies: Viessmann Limited, Viessmann Climate Solutions Berlin and Viessmann IT Service; your installer
+    if you allow it or a contract needs it; people you share the app with; Google (Firebase and Crashlytics); firms that send
+    its advertising; and your voice assistant''s provider.'
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 regions:
-  statement: Heating data is transferred to Viessmann servers in the European Union and stored there.
+  statement: Heating data is stored on Viessmann servers in the European Union. Viessmann companies also handle data in Germany
+    and in other countries, such as the United States. App analytics are stored in the United States once anonymised.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 transfers:
-  statement: 'To countries including the United States, based on adequacy decisions or suitable guarantees; app
-    analytics and crash reports go to Google under EU Standard Contractual Clauses.'
-  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
-training:
-  statement: Not stated in the policy.
+  statement: Countries found to protect data adequately, or suitable guarantees under GDPR. Google gets app analytics and
+    crash data under EU Standard Contractual Clauses.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
 retention:
 - data: Server log files
-  period: Deleted or anonymised after 30 days
+  period: Deleted or anonymised after 30 days, or longer if there is evidence of illegal access
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
-- data: Other data
-  period: While you have your account, unless you revoke consent or it is no longer needed
+- data: Account data in backups
+  period: Deleted after 90 days
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+- data: Other data, including heating data
+  period: While you have an account, then only where there is a legal reason. Deleted sooner if you withdraw consent or it
+    is no longer needed
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+- data: Anonymised data
+  period: Not deleted
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+answers:
+  purposes:
+    statement: Control and analyse your heating, send warnings and maintenance messages, fix faults, make systems safer and
+      more efficient, improve and develop products, detect hacking, and send advertising and surveys.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  advertising:
+    answer: 'yes'
+    statement: In-app messages that may be advertising are shown unless you turn them off in the app settings. With your consent,
+      your email, phone number and app data are used for adverts and market research, by Viessmann or firms working for it.
+      You can withdraw that at any time.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  access:
+    answer: 'yes'
+    statement: Ask what is held about you and why, and get your data in a machine-readable format.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong or incomplete data to be corrected.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  deletion:
+    answer: 'yes'
+    statement: Delete your account at account.viessmann.com, or ask. Data the law requires may be kept, and anonymised data
+      stays.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object, for reasons in your own situation, where the reason for use is a legitimate interest; or restrict
+      use in certain cases, such as when you dispute the data''s accuracy.'
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, by emailing dataprotection-uk@viessmann.com or, for geofencing and installer access, in the app.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  complain:
+    answer: 'yes'
+    statement: To any data protection authority. It gives details for the UK's Information Commissioner's Office and the one
+      in Hesse, Germany.
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+  requests:
+    statement: 'Contact Viessmann Limited in Telford: dataprotection-uk@viessmann.com or +44 1952 675000. The group''s data
+      protection officer is at datenschutz@viessmann.com. It may ask you to prove your identity.'
+    source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+user_controls:
+- statement: Geofencing is used only if you turn it on, and you can turn it off in the ViCare app. The main user can see when
+    other activated users come and go.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+- statement: Turn off app analytics (Google Firebase) in the app settings.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+- statement: Stop an installer's access to your heating data in the app, unless a contract with them needs it.
+  source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html
+- statement: Turn off in-app messages about products and services in the app settings.
   source: https://climate-solutions.com/vicare/privacy-policy/GB/en.html

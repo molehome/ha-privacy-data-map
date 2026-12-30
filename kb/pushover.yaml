@@ -3,50 +3,119 @@ domain: pushover
 name: Pushover
 vendor: Pushover
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Pushover Privacy Policy
   url: https://pushover.net/privacy
-  version: Not dated
+  version: Last updated 29 December 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Pushover, LLC
   country: US
-  role: controller
+  role: Not stated
   source: https://pushover.net/privacy
-categories: []
 stated_data:
-  statement: Notifications you send through the API to your devices, your registration information, and device details
-    such as manufacturer and model.
+  statement: Email address and account password; the notifications sent to you; app version, operating system, device make
+    and model, licence status and a device ID that Pushover assigns; IP addresses, times and other connection details in server
+    logs.
   source: https://pushover.net/privacy
 recipients:
-  statement: 'Service providers named in the policy, including Apple and Google for notification delivery,
-    Cloudflare, Vultr for servers, and PayPal and Stripe for payments; and authorities where the law
-    requires. Says it uses no third-party tracking or advertising services.'
+  statement: Apple and Google (notifications, in-app purchases), Cloudflare (network protection), FastMail and Postmark (email),
+    PayPal and Stripe (cards), rsync.net (encrypted backups), Vultr (servers); a buyer, after telling you; and others where
+    the law, fraud, safety or its terms require.
   source: https://pushover.net/privacy
 regions:
-  statement: Pushover is based in the United States and processes data on servers in the United States.
+  statement: On servers in the United States.
   source: https://pushover.net/privacy
 transfers:
-  statement: Data from outside the US is transferred to the US; Pushover relies on safeguards such as Standard Contractual
-    Clauses.
-  source: https://pushover.net/privacy
-training:
-  statement: Not stated in the policy.
+  statement: None named. For people in the EEA, UK and Switzerland it says the transfer to the US is necessary to provide
+    the service. It doesn't sign Standard Contractual Clauses or data processing agreements with users.
   source: https://pushover.net/privacy
 retention:
 - data: Delivered messages
-  period: Deleted from Pushover's servers once delivery is verified
+  period: Deleted from its servers once delivery is verified
   source: https://pushover.net/privacy
-- data: Undelivered messages
+- data: Messages that can't be verified as delivered
   period: Deleted after 21 days
   source: https://pushover.net/privacy
-- data: Web and API server logs with IP addresses
+- data: Web and API server logs, with IP addresses
   period: No longer than 21 days
   source: https://pushover.net/privacy
 - data: Registration information
-  period: For the life of your account
+  period: While you have an account
   source: https://pushover.net/privacy
+- data: Account activity log, with IP addresses
+  period: Up to 180 days, or 365 days for team entries; deleted with your account
+  source: https://pushover.net/privacy
+- data: Data of a deleted account
+  period: Permanently deleted after 30 days; backup copies go on the normal backup schedule
+  source: https://pushover.net/privacy
+answers:
+  purposes:
+    statement: Provide the service, analyse site use and improve the service, send you notices and product updates, do internal
+      market research and planning, fix problems, detect fraud and crime, and enforce its terms.
+    source: https://pushover.net/privacy
+  sold:
+    answer: 'no'
+    statement: It says the information it collects isn't sold to or shared with anyone, apart from listed exceptions such
+      as legal duties, a takeover and its suppliers.
+    source: https://pushover.net/privacy
+  advertising:
+    answer: some
+    statement: Used to send you updates about Pushover's own products and services, and no opt-out is given. It says it uses
+      no third-party advertising or tracking services.
+    source: https://pushover.net/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  access:
+    answer: 'yes'
+    statement: Download a copy with Export Account Data in the Settings of your account. A wider right of access depends on
+      where you live.
+    source: https://pushover.net/privacy
+  correction:
+    answer: some
+    statement: It says you may have this right depending on where you live, without naming the places.
+    source: https://pushover.net/privacy
+  deletion:
+    answer: 'yes'
+    statement: Use Delete Account in the Settings of your account.
+    source: https://pushover.net/privacy
+  object_or_limit:
+    answer: some
+    statement: Both, for certain uses. It says you may have this right depending on where you live, without naming the places.
+    source: https://pushover.net/privacy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://pushover.net/privacy
+  requests:
+    statement: Use Settings in your account to export or delete your data. For other rights, email support@pushover.net. It
+      replies within 30 days, or within the time the law sets.
+    source: https://pushover.net/privacy

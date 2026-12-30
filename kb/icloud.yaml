@@ -3,7 +3,8 @@ domain: icloud
 name: Apple iCloud
 vendor: Apple
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,31 +13,112 @@ policies:
   version: Updated 30 July 2025
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Apple Distribution International Limited (Ireland), for the EEA, UK and Switzerland
   country: IE
   role: controller
   source: https://www.apple.com/legal/privacy/en-ww/
-categories:
-- location
+- name: Another Apple company, depending on where you live
+  country: Not stated
+  role: controller elsewhere
+  source: https://www.apple.com/legal/privacy/en-ww/
 stated_data:
-  statement: Apple's privacy policy covers how Apple collects, uses and shares personal data.
+  statement: Email address, devices and age on your account; device serial number; contact, payment and purchase details;
+    app use, searches and diagnostics; precise location only for services such as Find My or where you agree; in some cases
+    health, fitness, financial and ID data.
   source: https://www.apple.com/legal/privacy/en-ww/
 recipients:
-  statement: 'Apple affiliates; service providers; partners, developers and publishers; others at your direction; and
-    authorities where the law or public interest requires. Says it doesn''t share personal data with others
-    for their own marketing.'
+  statement: Apple companies; service providers acting on its instructions; partners; developers and publishers you subscribe
+    through; others at your direction or with your consent; authorities where the law or public interest needs it; and in
+    a merger or sale.
   source: https://www.apple.com/legal/privacy/en-ww/
 regions:
-  statement: Personal data collected worldwide is generally stored by Apple Inc. in the United States.
+  statement: Data collected worldwide is generally stored by Apple Inc. in the United States. Apple companies around the world
+    may also access it.
   source: https://www.apple.com/legal/privacy/en-ww/
 transfers:
-  statement: Apple's international transfers rely on Standard Contractual Clauses, which you can request a copy
-    of.
+  statement: Data from the EEA, UK and Switzerland is covered by Standard Contractual Clauses, and you can ask for a copy.
+    Apple also says it complies with the Global Cross-Border Privacy Rules system.
   source: https://www.apple.com/legal/privacy/en-ww/
-training:
-  statement: Apple uses Applebot to crawl publicly available web information for search and its foundational AI
-    models; use of iCloud account data for training is not stated.
+retention:
+- data: Personal data
+  period: Only as long as its purposes or the law need, for the shortest period the law allows. No separate period is given
+    for location
+  source: https://www.apple.com/legal/privacy/en-ww/
+answers:
+  purposes:
+    statement: Run and improve its services, process payments, contact you, market its products, personalise services if you
+      choose, keep people and systems secure, prevent fraud, scan uploads for illegal content, and follow the law.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell personal data, including as Nevada and California define a sale, or "share" it as California
+      defines that.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  advertising:
+    answer: 'yes'
+    statement: Used to market Apple's products and for adverts in some Apple apps, such as the App Store. You can turn off
+      Personalized Ads in settings. It isn't shared with others for their own marketing.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  ai_training:
+    answer: some
+    statement: Not your private personal data, it says. Its foundational AI models do use public web pages, which may include
+      personal data. It doesn't try to connect that data to Apple users.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  ai_opt_out:
+    answer: some
+    statement: 'Only for data from public web pages that Apple collects for search and its AI models: use the Apple Intelligence
+      Privacy Inquiries form.'
+    source: https://www.apple.com/legal/privacy/en-ww/
+  automated_decisions:
+    answer: some
+    statement: It says algorithms or profiling never make a decision that would significantly affect you without the chance
+      of a human review. It doesn't rule out other automated decisions.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  access:
+    answer: 'yes'
+    statement: See or get a copy of your data, or have it transferred, wherever you live. Apple can refuse in some cases,
+      such as for security.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  correction:
+    answer: 'yes'
+    statement: Offered to customers worldwide.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  deletion:
+    answer: 'yes'
+    statement: Offered to customers worldwide. Apple can refuse in some cases, for example where the law makes it keep a record.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Limit only: you can restrict the processing of your data. It doesn''t mention a general right to object.'
+    source: https://www.apple.com/legal/privacy/en-ww/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where Apple asks for your consent.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  complain:
+    answer: 'yes'
+    statement: To the regulator that applies to you, at any time. Apple will try to tell you which routes may apply if you
+      ask.
+    source: https://www.apple.com/legal/privacy/en-ww/
+  requests:
+    statement: Sign in at privacy.apple.com. For data that isn't there, use apple.com/legal/privacy/contact. People in California
+      who can't use the page can call 1-800-275-2273.
+    source: https://www.apple.com/legal/privacy/en-ww/
+user_controls:
+- statement: Turn off Personalized Ads for your Apple Account in Settings, under Privacy & Security, Apple Advertising.
   source: https://www.apple.com/legal/privacy/en-ww/
 notes:
 - The integration reads device location, battery and lost-mode status from Find My.
+gaps:
+- Apple's separate privacy pages for each service, such as Find My, have not been read.

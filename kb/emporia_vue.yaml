@@ -3,7 +3,8 @@ domain: emporia_vue
 name: Emporia Vue
 vendor: Emporia
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,31 +13,106 @@ policies:
   version: Last updated and effective 2 December 2026
 scope:
 - global
+categories:
+- energy
+- occupancy
 controllers:
 - name: Emporia Corp
   country: US
   role: controller
   source: https://emporiaenergy.com/privacy-policy/
-categories:
-- energy
-- occupancy
 stated_data:
-  statement: Identity data, device data and power data (electricity storage, generation, use, metering and consumption)
-    from the products you install.
+  statement: Name, address, email, phone, login; device details, including IP and MAC address, Wi-Fi name, and the devices
+    and locations you set up; electricity storage, generation and use; purchases and payment cards; messages; and what it
+    infers about your habits and interests.
   source: https://emporiaenergy.com/privacy-policy/
 recipients:
-  statement: 'Third-party integrations; service providers; affiliates, investors and parent companies; a buyer of the
-    business; and authorities where the law allows.'
+  statement: Utilities and other services you connect; suppliers for hosting, payments, analytics and text messages; affiliates,
+    subsidiaries, investors and parent companies; a buyer of the business; and authorities. Text message sign-up data isn't
+    shared for marketing.
   source: https://emporiaenergy.com/privacy-policy/
 regions:
-  statement: 'The United States, or other places where Emporia or its sub-processors handle data.'
+  statement: The United States, and other countries where Emporia or its suppliers process data, which aren't named.
   source: https://emporiaenergy.com/privacy-policy/
 transfers:
-  statement: Data is processed in the United States and in countries where Emporia's subprocessors are; transfers
-    out of the EEA, Switzerland or UK use appropriate safeguards.
+  statement: 'For data leaving the EEA, UK or Switzerland: safeguards such as contracts, the EU standard contractual clauses
+    or Binding Corporate Rules.'
   source: https://emporiaenergy.com/privacy-policy/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal data, in general
+  period: 'No fixed period: as long as Emporia judges its purposes need, and as long as the law requires'
   source: https://emporiaenergy.com/privacy-policy/
+- data: Text message content
+  period: 12 months, unless needed for support, legal or compliance reasons
+  source: https://emporiaenergy.com/privacy-policy/
+- data: Mobile number and text message consent records
+  period: While you are signed up. After you opt out, only a minimal record is kept so that you aren't messaged again
+  source: https://emporiaenergy.com/privacy-policy/
+answers:
+  purposes:
+    statement: Provide products, the app and connected services, take orders, give support, fix faults, analyse and improve
+      products, personalise, send marketing, prevent fraud and follow the law.
+    source: https://emporiaenergy.com/privacy-policy/
+  sold:
+    answer: 'no'
+    statement: It says it has never sold personal data. It also says it doesn't "share" data from its products, accounts or
+      apps, as California law defines that.
+    source: https://emporiaenergy.com/privacy-policy/
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing by email and app notifications, and by text if you agree in writing. Unsubscribe, reply
+      STOP or email Emporia to opt out. It says it doesn't do advertising based on activity across other companies' services.
+    source: https://emporiaenergy.com/privacy-policy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://emporiaenergy.com/privacy-policy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://emporiaenergy.com/privacy-policy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://emporiaenergy.com/privacy-policy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://emporiaenergy.com/privacy-policy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://emporiaenergy.com/privacy-policy/
+  access:
+    answer: some
+    statement: Under US state laws such as California's, and in the EEA, UK and Switzerland. It says rights vary by country
+      and state.
+    source: https://emporiaenergy.com/privacy-policy/
+  correction:
+    answer: some
+    statement: Under US state laws such as California's, and in the EEA, UK and Switzerland. It says rights vary by country
+      and state.
+    source: https://emporiaenergy.com/privacy-policy/
+  deletion:
+    answer: some
+    statement: Under US state laws such as California's, and in the EEA, UK and Switzerland. Anyone may ask for their text
+      message sign-up data to be deleted.
+    source: https://emporiaenergy.com/privacy-policy/
+  object_or_limit:
+    answer: some
+    statement: In the EEA, UK and Switzerland you may object, including to direct marketing; no right to limit use is given.
+      Elsewhere you can only opt out of marketing.
+    source: https://emporiaenergy.com/privacy-policy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://emporiaenergy.com/privacy-policy/
+  complain:
+    answer: some
+    statement: In the EEA, UK and Switzerland, you may contact regulators.
+    source: https://emporiaenergy.com/privacy-policy/
+  requests:
+    statement: Email RightsRequests@emporiaenergy.com. It checks that the person asking is authorised.
+    source: https://emporiaenergy.com/privacy-policy/
 notes:
 - The integration reads your Vue energy monitor's data from Emporia's cloud.

@@ -3,37 +3,122 @@ domain: teamtracker
 name: Team Tracker (custom)
 vendor: ESPN (The Walt Disney Company)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: The Walt Disney Company privacy policy (covers ESPN)
   url: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
-  version: Not dated
+  version: Last modified 30 September 2025
 scope:
 - global
-controllers:
-- name: The Walt Disney Company and affiliates
-  country: US
-  role: controller
-  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 categories: []
+controllers:
+- name: Disney DTC LLC
+  country: US
+  role: controller for the US, Canada and other regions not listed here
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+- name: The Walt Disney Company Limited
+  country: GB
+  role: controller for the UK, Europe, the Middle East and Africa
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+- name: The Walt Disney Company (Argentina) S.A.
+  country: AR
+  role: controller for Latin America
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 stated_data:
-  statement: Information provided or collected on Disney's sites and applications where this policy is posted.
+  statement: Name, country, gender, date of birth, email; address, phone and payment details; posts and messages; precise
+    or approximate location; what you view and do; device type and ID, IP address; camera images at its sites; call recordings;
+    and data from other companies.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 recipients:
-  statement: 'Disney group companies; service providers; advertising partners; financial institutions for co-branded
-    cards; National Geographic Partners; and companies you ask it to share with.'
+  statement: Disney companies; suppliers; advertisers, who may get identifiers or hashed email addresses; companies you choose;
+    banks for co-branded cards; the National Geographic Society; Hulu's partners; a buyer of a business; and others for legal
+    and safety reasons.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 regions:
-  statement: 'Locations around the world; no countries are named.'
+  statement: Locations around the world. No countries are named.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 transfers:
-  statement: Information may be transferred to and processed in locations around the world, with reasonable steps
-    to protect it.
+  statement: It says it takes reasonable steps to protect the data, which may include standard contractual clauses, your consent
+    or other lawful means.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: 'No fixed period: as long as its purposes need, or longer where the law requires or allows'
+  source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+answers:
+  purposes:
+    statement: Provide its services, contact you, send offers for its own and other companies' products, personalise content,
+      show targeted adverts, improve its services, prevent fraud and illegal activity, and send recall or safety notices.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  sold:
+    answer: some
+    statement: It doesn't say outright that it sells data, but it shares identifiers and hashed email addresses for adverts,
+      and has settings to control "sale or sharing". It shares data for other companies' direct marketing only if you choose.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  advertising:
+    answer: 'yes'
+    statement: Used for offers and for adverts based on what you do on its own and other sites and apps. Some identifiers
+      go to advertisers. You can opt out in the website footer or app settings, and change your email choices.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  access:
+    answer: some
+    statement: Ask through its Data Subject Rights Portal. What you can get depends on the law where you live.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  correction:
+    answer: some
+    statement: You can update your contact details in your MyDisney account. Wider correction, through its Data Subject Rights
+      Portal, depends on the law where you live.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  deletion:
+    answer: some
+    statement: You can delete your MyDisney account. Deletion of other data, through its Data Subject Rights Portal, depends
+      on the law where you live.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  object_or_limit:
+    answer: some
+    statement: You can opt out of targeted adverts, and of sale or sharing. Some US residents can also ask it to restrict
+      use of their data. No general right to object is given.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+  requests:
+    statement: Use the Data Subject Rights Portal. Manage your account at MyDisney, adverts in the website footer or app settings,
+      and emails at Privacy Choices. Contact Guest Services with questions.
+    source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
+user_controls:
+- statement: Turn off targeted adverts, and sale or sharing of data, in the website footer or the app settings, where available.
   source: https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/
 notes:
 - The integration reads scores from ESPN's public, undocumented API; it sends only the team and league you choose.
+gaps:
+- The separate pages on rights in the UK and EU, other countries in Europe, the Middle East and Africa, Brazil and US states,
+  and the page on tracking and advertising, have not been read.

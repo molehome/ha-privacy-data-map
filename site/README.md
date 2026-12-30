@@ -10,6 +10,7 @@ a Cloudflare Worker serves them and runs the review API.
 | `src/` | Styles, page script, headers, redirects, privacy notice, panel screenshots, self-hosted fonts (OFL) |
 | `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
 | `worker/index.js` | The API: reviews, medals, live medals, integration requests, policy links; daily clean-up |
+| `worker/manage-hook.js` | Tells the management dashboard about reviews. Off: [docs/MANAGE.md](../docs/MANAGE.md) |
 | `worker/share.js` | Opt-in sharing from Home Assistant: weekly totals, answers, names, the Monday summary ([design](../docs/SHARING.md)) |
 | `schema.sql` | D1 schema (`privacydatamap-reviews-eu`) |
 | `data/integrations.json` | Integrations that can be requested |
@@ -45,6 +46,34 @@ or "Not stated in the policy." so the form recognises it.
 An answer that disputes a statement opens a box asking for the source's own words (optional, up to `MAX_QUOTE` characters), kept in
 `reviews.quotes`. `fixed` in `reviews.answers` means disputed, then corrected: it counts like `yes`, and the form can't send it.
 
+An entry with a block `answers` is asked about in the order and words of `../kb/_questions.yaml`: ids `answers.<id>`. "Couldn't check" is shown
+but not asked about, so it isn't in `data/kb.json`. An entry without `answers` keeps the statements it had, and its version: a test compares both with
+the code from before.
+
+## Evidence
+
+`../kb/evidence/<domain>.yaml` gives the passage behind each statement. `build.py` loads `../scripts/evidence.py` by path, so that file must
+need nothing but PyYAML. Links use text fragments (`#:~:text=`). PDFs, and sources with an anchor of their own, open as they are.
+
+## Order of the knowledge base
+
+`/kb/` is sorted by the opt-in installs in `data/integrations.json`. `app.js` colours in the top 20 houses and works out "Most used, not yet checked by a person"
+from `/api/medals`. A policy of any region with Silver or Gold counts: Bronze is AI alone.
+
+## Carried reviews
+
+When entries were rewritten for the fixed questions, their medals were carried across once. `reviews.carried_from` holds the old version. Such a review
+counts as before, and `/api/medals` says `carried: true` when a policy's medal rests on carried reviews alone. When the same person reviews the
+new version, the carried one is deleted in the same transaction, even if the new one is held. `/api/live-medals` carries only Silver, Gold and Disputed.
+
+`python scripts/carry_reviews.py list.json` prints the SQL for a list of `{key, old_hash, new_hash}` and runs nothing. The column has to exist first:
+
+```sh
+npx wrangler d1 execute privacydatamap-reviews-eu --remote --command "ALTER TABLE reviews ADD COLUMN carried_from TEXT"
+```
+
+`schema.sql` can't add it to a database that already has the table. **Add it before pushing the Worker that reads it**, or every medal request fails.
+
 ## Our own entry
 
 `privacy_data_map` is this project's own entry. `GET /api/own-decisions` lists the disputes about it that were turned down, from D1
@@ -61,6 +90,7 @@ A confirmed review is stored with status `held`, and doesn't count, when `held_r
 | `burst` | Several reviews from one connection within the burst window |
 | `quick` | Sent less than 60 seconds after the form opened |
 | `no_sources` | Sent without opening any source link |
+| `servers` | A review file says the servers in the code don't fit the policy, and disputes nothing. The public issue only says that a person has to look |
 | `disputes` | The reviewer (or, by email, their network) already has 5 disputes counted in the last 24 h. Applies to GitHub reviews too |
 
 `held-reviews.yml` opens a GitHub issue ("Reviews waiting for you", label `held-reviews`) when any exist and closes it
@@ -88,6 +118,7 @@ author edits the open issue.
 | Confirmation emails, one network block (IPv4 /24, IPv6 /48) | 20 per 24 h | `MAX_EMAILS_PER_NET_PER_DAY` |
 | Reviews by email, one connection (IPv4 address, IPv6 /64) | 10 per hour | `MAX_PER_IP_PER_HOUR` |
 | Disputes counted, one reviewer or network block | 5 per 24 h, the rest held | `MAX_DISPUTES_PER_DAY` |
+| Size of one review | 128 KB | `MAX_BODY` |
 | Minimum time on the form | 60 s | `MIN_REVIEW_MS` |
 | Networks needed for Gold (without GitHub) | 3 | `GOLD_MIN_NETWORKS` |
 | Network fingerprint kept | 90 days | `NET_TTL_MS` |
@@ -109,6 +140,13 @@ issue (in Python, never in a shell) and posts it to `POST /api/github-review` wi
 and requires this repository, `refs/heads/main`, the `issues` event and that exact workflow file. It stores the review
 with `source='github'`, `ref='github:#<issue>'` and `reviewer_hash` = HMAC of `github:<user id>`, then the workflow
 comments the result on the issue. Editing the open issue updates the review; closing it as "not planned" withdraws it.
+This is the older way.
+
+**Review files** ([reviews/](../reviews/README.md)) come from `.github/workflows/review-merged.yml`, after a merge. A message with a `path` has to carry
+that workflow's token (`push` event), and one without can't. It holds the version reviewed and an answer to every statement (`yes`, `no`, `missing`).
+`ref` is `github:reviews/<path>`. The answer `stale` means the site has another version of the entry: nothing is stored, and the workflow tries again
+for ten minutes. A file sent twice unchanged changes nothing. A deleted file withdraws the review. If someone other than its author deleted it, that person
+can't review the same version again, unless the row in `withdrawn` is removed. `reviews.servers` holds the servers verdict and is never sent out.
 
 A withdrawn review stays withdrawn. The workflow ignores edits to a closed issue, and D1 `withdrawn` remembers the issue, so
 only reopening it brings the review back. GitHub doesn't let authors reopen an issue a maintainer closed. If someone other
@@ -137,7 +175,7 @@ If the site sends anything but entry names and the five medal levels, the run st
   moment, withdrawals, the dispute limit, caching and malformed input.
 
 `schema.sql` can be run again safely. Apply a change to it before pushing Worker code that needs it, because `main` deploys itself:
-`npx wrangler d1 execute privacydatamap-reviews-eu --remote --file schema.sql`.
+`npx wrangler d1 execute privacydatamap-reviews-eu --remote --file schema.sql`. A new column in an existing table needs its `ALTER TABLE` too: the file only makes tables that aren't there.
 
 ## Integration requests
 

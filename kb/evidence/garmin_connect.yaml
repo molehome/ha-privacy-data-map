@@ -1,0 +1,71 @@
+domain: garmin_connect
+policies:
+  main:
+    controllers.0:
+      section: Data Controller and Data Protection Officer
+      from: If you reside in a country in
+      to: 97074 Würzburg, Germany
+    controllers.1:
+      section: Data Controller and Data Protection Officer
+      from: If you reside in Chinese mainland, then
+      to: Shanghai 200233, China
+    controllers.2:
+      section: Data Controller and Data Protection Officer
+      from: If you reside outside of the EEA
+      to: Olathe, Kansas 66062, USA
+    stated_data:
+      section: Personal data that is processed when you choose to upload or add your data to your Garmin account
+      from: activity, health, and wellness data
+      to: hydration, music played
+    recipients:
+      section: 'Categories of Recipients of Personal Data: Other Service Providers'
+      from: cloud services from third parties, such as Amazon
+      to: and related services
+    regions:
+      section: International Transfers of Personal Data
+      from: your personal data will be collected and
+      to: and/or Australia
+    transfers:
+      section: International Transfers of Personal Data
+      from: has entered into approved model contractual clauses
+      to: including the U.K. extension
+    retention.0:
+      section: Retention of Personal Data
+      from: We will retain your personal data as
+      to: law and regulatory obligations
+    answers.purposes:
+      section: Personal data that is processed when you choose to upload or add your data to your Garmin account
+      from: to enable you to analyze this data
+      to: share this data with others
+    answers.advertising:
+      section: Personal data that is processed to display personalized content in a Garmin app
+      from: We will occasionally display information
+      to: shared with third parties for this purpose
+    answers.automated_decisions:
+      section: Automated Decision-Making, Including Profiling
+      from: We do not make any decisions based
+      to: significantly affect you
+    answers.access:
+      section: Manage Your Data
+      from: We provide a self-service portal
+      to: delete your data at any time
+    answers.correction:
+      section: Manage Your Data
+      from: We provide a self-service portal
+      to: delete your data at any time
+    answers.deletion:
+      section: Manage Your Data
+      from: We provide a self-service portal
+      to: delete your data at any time
+    answers.object_or_limit:
+      section: Personal data that is processed when you enable email notifications
+      from: You can change your email settings to
+      to: disabling email notifications
+    answers.withdraw_consent:
+      section: Personal data that is processed when you choose to upload or add your data to your Garmin account
+      from: legal ground for this processing is your consent
+      to: at any time within your account
+    answers.requests:
+      section: Manage Your Data
+      from: We provide a self-service portal
+      to: exercise your rights

@@ -74,7 +74,7 @@ MEDALS = {
     "gold": "Gold",
     "silver": "Silver",
     "bronze": "Bronze",
-    "none": "Needs review",
+    "none": "No medal yet",
     "disputed": "Disputed",
 }
 

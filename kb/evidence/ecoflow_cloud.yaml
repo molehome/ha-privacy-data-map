@@ -1,0 +1,83 @@
+domain: ecoflow_cloud
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: EcoFlow Inc. and its affiliated companies
+      to: protecting and preserving your privacy
+    stated_data:
+      section: 1. Information We Collect
+      from: We may also collect data in relation
+      to: the home and the battery
+    recipients:
+      section: 6.1. Sharing of Your Information
+      from: Third-party logins, event tracking
+      to: This is not an exhaustive list
+    regions:
+      section: 4. How We Store Your Information
+      from: primarily in the United States, European Union
+      to: region closest to you
+    transfers:
+      section: 13. European Union Residents
+      from: For personal information transferred from the European
+      to: commonly known as "model clauses
+    retention.0:
+      section: 4. How We Store Your Information
+      from: We retain personal data only for as
+      to: permitted or required by law
+    answers.purposes:
+      section: 3. How We Use Your Information
+      from: EcoFlow uses personal data to power our
+      to: to comply with law
+    answers.sold:
+      section: 11. California Residents
+      from: We do not sell the personal information
+      to: personal information to third parties
+    answers.advertising:
+      section: 3.3 Other Purposes
+      from: providing product and service recommendations
+      to: contact us at privacy@ecoflow.com
+    answers.ai_processing:
+      section: 3.3 Other Purposes
+      from: We may use the information you provide
+      to: reliability of the service
+    answers.ai_companies:
+      section: 3.3 Other Purposes
+      from: If third-party AI services (such as OpenAI
+      to: retain it for other purposes
+    answers.ai_opt_out:
+      section: 3.3 Other Purposes
+      from: You may disable this functionality at any
+      to: device or app settings
+    answers.automated_decisions:
+      section: 3.3 Other Purposes
+      from: We may engage in automated decision-making
+      to: such automated decision-making
+    answers.access:
+      section: 7. Your Rights Related to Your Personal Data
+      from: You may have the right to obtain
+      to: our processing of your personal data
+    answers.correction:
+      section: 7.2 Request correction of your personal data
+      from: You may have the right to have
+      to: updating your details directly
+    answers.deletion:
+      section: 7.3 Request to delete your personal data
+      from: You may request that EcoFlow delete your
+      to: the time of your request
+    answers.object_or_limit:
+      section: 7.4 Request restriction on certain processing
+      from: You may request to restrict the processing
+      to: purposes of targeted advertising
+    answers.withdraw_consent:
+      section: 7.7 Withdraw your consent
+      from: You may withdraw your prior consent
+      to: interface in different portals
+    answers.complain:
+      section: 7.9 Right to lodge a complaint
+      from: You also have the right to make
+      to: any other competent authority
+    answers.requests:
+      section: 7.9 Right to lodge a complaint
+      from: If you wish to exercise any of
+      to: or call us at

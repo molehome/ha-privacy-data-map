@@ -47,6 +47,156 @@
         "AU"
       ],
       "description": "EU = EU/EEA countries; GB = United Kingdom; US; CA; AU."
+    },
+    "answer": {
+      "type": "object",
+      "required": [
+        "answer",
+        "statement",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "some",
+            "not_stated",
+            "not_checked"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "answer_ai_opt_out": {
+      "type": "object",
+      "required": [
+        "answer",
+        "statement",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no",
+            "some",
+            "not_stated",
+            "not_checked",
+            "not_applicable"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "answers": {
+      "type": "object",
+      "description": "Answers to the questions in _questions.yaml that have no older field. All of them, or none.",
+      "required": [
+        "purposes",
+        "sold",
+        "advertising",
+        "ai_training",
+        "ai_processing",
+        "ai_companies",
+        "ai_opt_out",
+        "automated_decisions",
+        "access",
+        "correction",
+        "deletion",
+        "object_or_limit",
+        "withdraw_consent",
+        "complain",
+        "requests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "purposes": {
+          "$ref": "#/$defs/answer_in_words"
+        },
+        "sold": {
+          "$ref": "#/$defs/answer"
+        },
+        "advertising": {
+          "$ref": "#/$defs/answer"
+        },
+        "ai_training": {
+          "$ref": "#/$defs/answer"
+        },
+        "ai_processing": {
+          "$ref": "#/$defs/answer"
+        },
+        "ai_companies": {
+          "$ref": "#/$defs/answer"
+        },
+        "ai_opt_out": {
+          "$ref": "#/$defs/answer_ai_opt_out"
+        },
+        "automated_decisions": {
+          "$ref": "#/$defs/answer"
+        },
+        "access": {
+          "$ref": "#/$defs/answer"
+        },
+        "correction": {
+          "$ref": "#/$defs/answer"
+        },
+        "deletion": {
+          "$ref": "#/$defs/answer"
+        },
+        "object_or_limit": {
+          "$ref": "#/$defs/answer"
+        },
+        "withdraw_consent": {
+          "$ref": "#/$defs/answer"
+        },
+        "complain": {
+          "$ref": "#/$defs/answer"
+        },
+        "requests": {
+          "$ref": "#/$defs/answer_in_words"
+        }
+      }
+    },
+    "answer_in_words": {
+      "type": "object",
+      "required": [
+        "statement",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "const": "not_checked"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "source": {
+          "$ref": "#/$defs/url"
+        }
+      },
+      "description": "An answer in words. \"answer\" is only there when the page could not be read."
     }
   },
   "properties": {
@@ -380,6 +530,15 @@
               "items": {
                 "type": "string"
               }
+            },
+            "answers": {
+              "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -497,6 +656,15 @@
               "items": {
                 "type": "string"
               }
+            },
+            "answers": {
+              "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -614,6 +782,15 @@
               "items": {
                 "type": "string"
               }
+            },
+            "answers": {
+              "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -731,6 +908,15 @@
               "items": {
                 "type": "string"
               }
+            },
+            "answers": {
+              "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         },
@@ -848,10 +1034,28 @@
               "items": {
                 "type": "string"
               }
+            },
+            "answers": {
+              "$ref": "#/$defs/answers"
+            },
+            "settled": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
             }
           }
         }
       }
+    },
+    "answers": {
+      "$ref": "#/$defs/answers"
+    },
+    "settled": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "When two separate AI readings of this policy were compared and their differences settled. Gives the policy its Bronze medal. Our own notes: not part of the entry's version."
     }
   },
   "allOf": [

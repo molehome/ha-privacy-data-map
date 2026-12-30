@@ -3,41 +3,129 @@ domain: tibber
 name: Tibber
 vendor: Tibber
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Tibber AS privacy notice (group)
+- title: Privacy notice Tibber AS (parent company)
   url: https://www.tibber.com/en/terms/privacy-policy
   version: Updated March 2026
 scope:
 - global
-controllers:
-- name: Tibber AS (parent company); each local Tibber company for its own customers
-  country: 'NO'
-  role: controller
-  source: https://www.tibber.com/en/terms/privacy-policy
 categories:
 - energy
 - occupancy
+controllers:
+- name: Tibber AS, Førde (parent company), for what this notice covers
+  country: 'NO'
+  role: controller
+  source: https://www.tibber.com/en/terms/privacy-policy
+- name: Your local Tibber company, for electricity contracts, the web store and local marketing
+  country: Not stated
+  role: controller
+  source: https://www.tibber.com/en/terms/privacy-policy
 stated_data:
-  statement: Data from Tibber devices installed in your home for detailed analysis and steering, and data you give
-    when installing them; the API lets you or a third party you choose read your account data.
+  statement: Identification and contact information, sensor data (including electricity use through the API), household information
+    and technical data from Tibber's own devices; survey answers and demographic information; and log files for troubleshooting.
   source: https://www.tibber.com/en/terms/privacy-policy
 recipients:
-  statement: 'Other Tibber companies; communication tool suppliers; partners and apps you connect; and authorities
-    where the law requires.'
+  statement: Other Tibber companies; suppliers of communication, survey and IT tools; consultants and advisers; apps and partners
+    you give access to your account; authorities and courts; and investors or others in a business sale or purchase.
   source: https://www.tibber.com/en/terms/privacy-policy
 regions:
-  statement: Tibber aims to process data in the EU/EEA; its central IT system uses only cloud services in the EU/EEA,
-    though some suppliers may process data outside it.
+  statement: Almost only in the EU/EEA. Its central IT system uses only cloud services there, but some suppliers may handle
+    data elsewhere in individual cases.
   source: https://www.tibber.com/en/terms/privacy-policy
 transfers:
-  statement: For any transfer outside the EU, Tibber relies first on European Commission adequacy decisions, for
-    example for the UK and the US.
+  statement: First, European Commission adequacy decisions, for example for the UK and for US companies in the Data Privacy
+    Framework; otherwise Standard Contractual Clauses, with extra security measures if needed.
   source: https://www.tibber.com/en/terms/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Data from Tibber's own devices
+  period: As long as you use the product or have a contract for it
   source: https://www.tibber.com/en/terms/privacy-policy
+- data: Market survey data
+  period: A few months after the survey ends
+  source: https://www.tibber.com/en/terms/privacy-policy
+- data: Log files for troubleshooting
+  period: For the time required after the problem is closed, depending on the problem
+  source: https://www.tibber.com/en/terms/privacy-policy
+- data: Data for legal claims and duties
+  period: As long as the claim or the law needs
+  source: https://www.tibber.com/en/terms/privacy-policy
+- data: Anonymised data
+  period: Kept with no end date
+  source: https://www.tibber.com/en/terms/privacy-policy
+answers:
+  purposes:
+    statement: Provide the customer API and Tibber's own devices, make its website and channels relevant to you, tell you
+      about new markets, run surveys, maintain, protect and develop its systems, handle legal claims, follow the law, and
+      sell or buy businesses.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  advertising:
+    answer: some
+    statement: If you register interest, your email is used, with your consent, to send you news about Tibber coming to your
+      country. You can withdraw. Local marketing is up to your local Tibber company, whose notice isn't covered here.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  access:
+    answer: 'yes'
+    statement: You have a right to access your data, and can read what is available through the API yourself. A linked page
+      explains more.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: You have a right to have it corrected. A linked page explains how.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  deletion:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent, such as when you register interest in a new market, it is used only
+      until you withdraw.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tibber.com/en/terms/privacy-policy
+  requests:
+    statement: Email hello@tibber.com, or the data protection officer at privacy@tibber.com. A linked page explains how to
+      use your rights.
+    source: https://www.tibber.com/en/terms/privacy-policy
+notes:
+- To stop an app or partner reading your account through the API, the policy says to contact that company first.
 gaps:
 - The Tibber app has its own privacy notice, referred to but not linked from this page; it could not be located.
+- The linked pages on your rights and on the kinds of data have not been read, so rights marked as not stated here may be
+  described there.
+- The privacy notices of the local Tibber companies have not been read.

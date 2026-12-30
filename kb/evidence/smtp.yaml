@@ -1,0 +1,35 @@
+domain: smtp
+policies:
+  main:
+    controllers.0:
+      section: About SMTP
+      from: An SMTP server is provided by
+      to: delivery of outgoing email messages
+    stated_data:
+      section: List of actions
+      from: Send an email notification
+      to: attach images and other files
+    recipients:
+      section: Adding recipients
+      from: You need to add at least one recipient
+      to: email address
+    regions:
+      section: About SMTP
+      from: An SMTP server is provided by
+      to: delivery of outgoing email messages
+    transfers:
+      section: About SMTP
+      from: An SMTP server is provided by
+      to: delivery of outgoing email messages
+    retention.0:
+      section: About SMTP
+      from: An SMTP server is provided by
+      to: delivery of outgoing email messages
+    answers.purposes:
+      section: How you can use the integration
+      from: The SMTP integration allows Home Assistant
+      to: through an SMTP server
+    answers.requests:
+      section: About SMTP
+      from: An SMTP server is provided by
+      to: delivery of outgoing email messages

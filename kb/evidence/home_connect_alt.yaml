@@ -1,0 +1,95 @@
+domain: home_connect_alt
+policies:
+  main:
+    controllers.0:
+      section: Data protection information for the Home Connect app
+      from: Home Connect GmbH, with its registered office
+      to: use of your personal data
+    stated_data:
+      section: 1. Categories of personal data
+      from: Appliance usage data, including program selection
+      to: the other user will also be stored
+    recipients:
+      section: 5. Transfer or disclosure of your data, e.g. to third parties
+      from: Service providers We use as processors
+      to: enables access to such services
+    regions:
+      section: 6. Recording of App usage
+      from: App-related usage data is sent to
+      to: providers located in the EU
+    transfers:
+      section: 12. c) Transfer of personal data to recipients outside the EEA
+      from: We also transfer personal data to recipients
+      to: protection from us
+    retention.0:
+      section: 3. Standard retention periods
+      from: Deletion upon deletion of the local user
+      to: central BSH user account
+    retention.1:
+      section: 3. Standard retention periods
+      from: Storage in personalized form for a period
+      to: thereafter in anonymized form
+    retention.2:
+      section: 3. Standard retention periods
+      from: Storage in personalized form for a period of
+      to: to carry out product recalls
+    retention.3:
+      section: 7. Other specific data processing
+      from: Your personal data will be anonymized after
+      to: 12 months
+    answers.purposes:
+      section: 2. Purpose of use
+      from: to provide the functionalities of the App
+      to: the relevant consent has been given
+    answers.advertising:
+      section: 2. Purpose of use
+      from: for marketing and market research purposes
+      to: the relevant consent has been given
+    answers.ai_training:
+      section: 2. Purpose of use
+      from: including algorithmic learning and AI-supported applications
+      to: browning in the oven
+    answers.ai_processing:
+      section: 2. Purpose of use
+      from: comments and feedback on appliance-related functions
+      to: checked by a human being
+    answers.ai_companies:
+      section: 5. Transfer or disclosure of your data, e.g. to third parties
+      from: Service providers for AI-supported offers
+      to: similar services
+    answers.ai_opt_out:
+      section: 1. c. Appliance usage data
+      from: You can object to the use of
+      to: at any time in the App
+    answers.automated_decisions:
+      section: 6. Recording of App usage
+      from: We create typical usage profiles
+      to: relevant to you
+    answers.access:
+      section: 12. b) Your rights with regard to data protection
+      from: We will provide you with information about
+      to: machine-readable format
+    answers.correction:
+      section: 12. b) Your rights with regard to data protection
+      from: We will correct any incorrect information
+      to: appropriate processing of your data
+    answers.deletion:
+      section: 12. b) Your rights with regard to data protection
+      from: We will delete any personal data
+      to: contractual relationship with you
+    answers.object_or_limit:
+      section: 12. b) Your rights with regard to data protection
+      from: In certain cases, specified by law
+      to: 6(1)(e) or (f) GDPR
+    answers.withdraw_consent:
+      section: 12. b) Your rights with regard to data protection
+      from: You may withdraw your consent to the
+      to: until withdrawal remains unaffected
+    answers.complain:
+      section: 12. b) Your rights with regard to data protection
+      from: You can also lodge complaints regarding data
+      to: Bavarian State Office for Data Protection Supervision
+    answers.requests:
+      section: 12. d) Contact details of the data protection officer
+      from: As far as you are resident in
+      to: Data-Protection-GB@bshg.com

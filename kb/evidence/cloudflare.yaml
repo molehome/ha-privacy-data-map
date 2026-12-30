@@ -1,0 +1,67 @@
+domain: cloudflare
+policies:
+  main:
+    controllers.0:
+      section: 6. Notice to EU, UK, and Swiss residents
+      from: Cloudflare is a data controller for the personal
+      to: on, the Cloudflare network
+    stated_data:
+      section: '2. Information we collect: Customers and Administrative Users'
+      from: When you register for an account, we collect
+      to: for the domains you administer
+    recipients:
+      section: 5. Information sharing
+      from: We work with other companies who provide us
+      to: operate and improve our Services
+    regions:
+      section: 7. International information transfers
+      from: We primarily store your information in
+      to: the European Economic Area
+    transfers:
+      section: 7. International information transfers
+      from: we rely on our certifications under the EU-U.S.
+      to: from the EEA, Switzerland, or the United Kingdom
+    retention.0:
+      section: 11. Data retention
+      from: We store your personal information for
+      to: comply with legal obligations
+    answers.purposes:
+      section: 3. How we use information we collect
+      from: Provide, operate, maintain, improve, and promote
+      to: of the Websites and Services
+    answers.sold:
+      section: 16. Notice to California residents
+      from: Cloudflare does not sell your Personal Information in
+      to: Personal Information under the CCPA
+    answers.advertising:
+      section: 5. Information sharing
+      from: we may also provide these marketing and advertising
+      to: emailing us at sar@cloudflare.com
+    answers.access:
+      section: 8. Data subject rights and choices
+      from: You have the right to access, correct
+      to: a “Rights Request”)
+    answers.correction:
+      section: 8. Data subject rights and choices
+      from: You have the right to access, correct
+      to: a “Rights Request”)
+    answers.deletion:
+      section: 8. Data subject rights and choices
+      from: You have the right to access, correct
+      to: a “Rights Request”)
+    answers.object_or_limit:
+      section: 8. Data subject rights and choices
+      from: to restrict or object to the processing
+      to: a “Rights Request”)
+    answers.withdraw_consent:
+      section: 6. Notice to EU, UK, and Swiss residents
+      from: Where we rely on your consent to process
+      to: decline consent at any time
+    answers.complain:
+      section: 8. Data subject rights and choices
+      from: In the EEA, the UK, and Switzerland
+      to: complaint with a supervisory authority
+    answers.requests:
+      section: 8. Data subject rights and choices
+      from: You may email us at sar@cloudflare.com with
+      to: respond within thirty (30) days

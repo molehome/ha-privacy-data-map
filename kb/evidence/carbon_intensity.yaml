@@ -1,0 +1,60 @@
+domain: carbon_intensity
+policies:
+  main:
+    controllers.0:
+      section: 1. Licensed Uses and Restrictions
+      from: National Energy System Operator owns the Carbon
+    stated_data:
+      section: When may we collect personal data about you?
+      from: We collect personal data about you
+    recipients:
+      section: Who may we share your personal data with?
+      from: Your personal data may be shared with
+    regions:
+      section: International transfers
+      from: Your personal data may be transferred
+    transfers:
+      section: International transfers
+      from: We will always take steps to
+    retention.0:
+      section: Purposes & Legal Bases
+      from: Accounts that are inactive
+    retention.1:
+      section: How long will you keep my personal data?
+      from: Customer enquiries and complaints correspondence
+    retention.2:
+      section: How long will you keep my personal data?
+      from: Retention periods will vary depending on
+    answers.purposes:
+      section: Purposes & Legal Bases
+      from: The following sections explain the different
+    answers.advertising:
+      section: What rights do I have with regards to my personal data?
+      from: The absolute right to object to
+    answers.ai_processing:
+      section: Artificial Intelligence and Automation
+      from: We may use limited automation and
+    answers.automated_decisions:
+      section: Artificial Intelligence and Automation
+      from: These tools are used to support
+    answers.access:
+      section: What rights do I have with regards to my personal data?
+      from: The right to request access to
+    answers.correction:
+      section: What rights do I have with regards to my personal data?
+      from: The right to request correction of
+    answers.deletion:
+      section: What rights do I have with regards to my personal data?
+      from: The right to request erasure of
+    answers.object_or_limit:
+      section: What rights do I have with regards to my personal data?
+      from: The right to object to processing
+    answers.withdraw_consent:
+      section: What rights do I have with regards to my personal data?
+      from: The right to withdraw consent at
+    answers.complain:
+      section: What can I do if I am not satisfied?
+      from: If you are still unsatisfied with
+    answers.requests:
+      section: What rights do I have with regards to my personal data?
+      from: To exercise your rights please contact

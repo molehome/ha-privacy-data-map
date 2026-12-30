@@ -3,49 +3,121 @@ domain: tessie
 name: Tessie
 vendor: Tessie
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Tessie privacy policy
   url: https://www.tessie.com/privacy
-  version: Not dated
+  version: Last updated 10 June 2026
+- title: Tessie Data Processing Agreement
+  url: https://www.tessie.com/privacy/dpa
+  version: Last updated 10 June 2026
+- title: Tessie sub-processors
+  url: https://www.tessie.com/privacy/subprocessors
+  version: Last updated 10 June 2026
 scope:
 - global
-controllers:
-- name: Tessie Technology LLC
-  country: US
-  role: controller
-  source: https://www.tessie.com/privacy
 categories:
 - location
 - energy
 - security
+controllers:
+- name: Tessie Technology LLC
+  country: US
+  role: controller; processor for business customers
+  source: https://www.tessie.com/privacy/dpa
 stated_data:
-  statement: Data collected through Tessie's apps and services, including your location with your consent.
+  statement: Email address, vehicle identification number (VIN), and your location with your consent. Its data processing
+    agreement also lists vehicle data and location, such as drives, charging and states, and access logs. Support staff may
+    see account and vehicle details when you ask for help.
   source: https://www.tessie.com/privacy
 recipients:
-  statement: 'Says it never sells or shares personal information unless legally forced to. It lists companies that
-    process data on its behalf, including Google, Timescale, Mapbox, PostHog, Stripe and AppsFlyer.'
+  statement: 'Suppliers that process data for it: Google, Timescale, Mapbox, MapTiler, HERE, OpenWeather, Apple, Smartcar,
+    PostHog, Postmark, Help Scout, Stripe, RevenueCat and AppsFlyer. Also services you connect, and authorities if legally
+    forced.'
   source: https://www.tessie.com/privacy/subprocessors
 regions:
-  statement: 'The United States and the other countries on its sub-processor list: Switzerland, the Netherlands, the
-    United Kingdom and Israel.'
+  statement: 'The United States and the other countries on its sub-processor list: Switzerland, the Netherlands, the United
+    Kingdom and Israel.'
   source: https://www.tessie.com/privacy/dpa
 transfers:
-  statement: 'From the EEA under Standard Contractual Clauses and from the UK under the UK Addendum; Tessie doesn''t
-    take part in the EU-U.S. Data Privacy Framework. These terms are in its data processing agreement, for
-    customers acting as controllers.'
+  statement: Standard Contractual Clauses from the EEA, with a UK Addendum and Swiss terms. Tessie isn't in the EU-US Data
+    Privacy Framework. These terms are in its data processing agreement, for customers acting as controllers.
   source: https://www.tessie.com/privacy/dpa
-training:
-  statement: Not stated in the policy.
-  source: https://www.tessie.com/privacy
 retention:
 - data: Personal information
-  period: As long as needed to provide your account, unless law requires longer
+  period: As long as needed to provide your account, unless law requires longer; then deleted or anonymised
   source: https://www.tessie.com/privacy
-user_controls:
-- statement: Tessie says it never sells or shares your data with any third party.
-  source: https://www.tessie.com/privacy
+- data: Backups
+  period: Copies expire within 30 days of deletion
+  source: https://www.tessie.com/privacy/dpa
+answers:
+  purposes:
+    statement: Provide your account and the service, show your location in the app, give support, and make anonymous comparisons
+      of batteries, driving and charging across vehicles.
+    source: https://www.tessie.com/privacy
+  sold:
+    answer: 'no'
+    statement: It says it never sells, rents or shares personal information with any third party unless legally forced to.
+      It does list suppliers that process data for it.
+    source: https://www.tessie.com/privacy
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  access:
+    answer: 'yes'
+    statement: View and export your data at any time.
+    source: https://www.tessie.com/privacy
+  correction:
+    answer: 'yes'
+    statement: Review and change your account and personal information at any time on its account page.
+    source: https://www.tessie.com/privacy
+  deletion:
+    answer: 'yes'
+    statement: Delete your data or account at any time. Some may be kept to prevent fraud, fix problems, help investigations,
+      enforce its terms or follow the law.
+    source: https://www.tessie.com/privacy
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tessie.com/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: You can revoke your consent to the use of your location at any time. It's the only use the policy bases on
+      consent.
+    source: https://www.tessie.com/privacy
+  complain:
+    answer: some
+    statement: If you live in the European Economic Area, to your local data protection authority.
+    source: https://www.tessie.com/privacy
+  requests:
+    statement: Use the account page linked from the policy to review, change or delete your data, or email Tessie.
+    source: https://www.tessie.com/privacy
 notes:
 - Tessie reads your Tesla's data from Tesla on your behalf; Tesla's own policy also applies.
+- The data processing agreement also names Amazon Web Services as a hosting provider, which isn't on the sub-processor list.
+- The data processing agreement, written for customers acting as controllers, says vehicle data isn't used for advertising.
+  It also says Tessie helps those customers answer people's requests to restrict or object to use.

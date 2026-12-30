@@ -1,14 +1,35 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-29. v0.1.2 is the latest release; 0.2.0b26 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. **Feature freeze until then: fixes, data and documentation only.** New here? Read
+Last updated: 2026-12-30. v0.1.2 is the latest release; 0.2.0b26 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
+
+## Waiting for the maintainer
+
+The fixed questions, the new review page, reviews by pull request and the panel's new parts are built. To put them live, in this order,
+each with his yes:
+
+1. **`discord`:** the dispute is settled. The daily run publishes the correction on `main` in the old format. Merge `main`, and make the same correction
+   in the new entry by hand. Its review moves to the version on `main`, so it is carried across with the rest.
+1. **Done, 30 December:** the maintainer confirmed what the new privacy notice promises. Model training is off in the Claude account that reads reviews, he
+   deletes those sessions, answers requests within a month, and reads corrections sent by email himself. If one stops being true, change the notice and
+   `kb/privacy_data_map.yaml`. If the notice goes live on another day, change "Last updated" in both.
+2. **Read what changed on the entries people had confirmed**: `aarlo`, `airthings`, `aladdin_connect`, `alexa_devices`, `anthropic`, `cloud`,
+   `dnsip`, `overkiz` and `alarmdotcom@eu`. Compare with `git diff 8aceb21 -- kb/<domain>.yaml`.
+3. **Live database, first:** `ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';` and
+   `ALTER TABLE reviews ADD COLUMN carried_from TEXT;`. Without them, medals and GitHub reviews fail.
+4. **Push to `main`**, which deploys the site.
+5. **Carry the medals at once:** `python scripts/carry_reviews.py pairs <old kb.json> <new kb.json> > list.json`, with the site's
+   `/data/kb.json` saved before and after, then `python scripts/carry_reviews.py list.json` and run what it prints. Between 4 and 5 those medals show
+   Bronze. Check them on the site then run `refresh-medals.yml` by hand.
+6. **One real review by pull request** from a second account.
+7. **0.2.0b27** straight after the website, for the maintainer's own home (agreed 30 December). Then 0.2.0 in early January. Before each, upgrade from every published version again.
 
 ## State
 
 | Part | State |
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | v0.1.2 released 2026-12-29, after v0.1.1 the same day and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). `main` holds what will be 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: the maintainer builds it in early January |
-| Knowledge base (`kb/`) | 209 entries, all drafts ("Needs review"); 5 of them incomplete (`radio_browser`, `dwains_dashboard`, `aemet`: no policy found; `blitzortung`: a short policy that covers its website only; `mobile_app`: see its `gaps`). Another 40 list something that couldn't be checked, under `gaps`. Every "Not stated" answer was rechecked on 2026-12-24 |
+| Knowledge base (`kb/`) | 209 entries, 249 policies counting each region's, every one asked the [21 fixed questions](../kb/_questions.yaml) on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 20 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. 217 policies are Bronze, each with a record in `kb/readings.json` ([the standard](AI-REVIEW.md)) |
 | What each integration does | A paragraph under the name of all 209 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
@@ -18,6 +39,7 @@ Last updated: 2026-12-29. v0.1.2 is the latest release; 0.2.0b26 is the latest b
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
 | Disputed reviews | A daily scheduled task analyses each one for the maintainer and publishes the corrections he accepts ([how](DISPUTES.md)), since 2026-12-25 |
+| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, **not live**: [launch steps and what isn't built](MANAGE.md#launch). After the website, with publishing off. After 0.2.0 it [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep) |
 | DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. `habluetooth` and `bluetooth-auto-recovery` pinned to HA 2026.10's versions (Dependabot ignores them). CodeQL scans everything except `tests/` and `site/test/` |
 
@@ -67,7 +89,7 @@ total is roughly the homes that moved to it. Reinstalls and bots add to it, and 
 - One branch: `main`.
 - The integration makes no network calls unless the user turns on live medal updates, adds their own DNS server or turns on sharing, all off by default; bundled medals ship as a snapshot.
 - Users restart when Marketplace asks; no reload-in-place for knowledge-base updates.
-- Medals: Bronze 1, Silver 2-4, Gold 5+, Disputed on any unsupported statement, until the maintainer settles it. Email 1 point, GitHub 2.
+- Medals: Bronze from two AI readings, settled; Silver 1-4 points and Gold 5+ from people; Disputed on any unsupported statement, until the maintainer settles it. Email 1 point, GitHub 2.
 - Medal snapshot every two weeks, only on a level change.
 - Gold also needs breadth: reviews from at least 3 different networks, or one GitHub review. Otherwise 5+ points shows Silver.
 - Network block fingerprint (IPv4 /24, IPv6 /48) is kept 90 days; only the keyed hash, never the address. One counted review per network per entry version.
@@ -155,7 +177,7 @@ Target, about 300 hand-written entries plus about 720 generated:
 
 | Tier | Scope | How |
 | --- | --- | --- |
-| 1 | Top 200 core cloud integrations | Hand-written, "Needs review" until reviewed |
+| 1 | Top 200 core cloud integrations | Hand-written, Bronze after two readings |
 | 2 | Custom integrations with 2,000+ installs (about 170), cloud ones only (probably 80-100) | Hand-written. Many of the biggest are local and drop out (localtuya, frigate, spook, adaptive_lighting, alarmo) |
 | 3 | About 720 core local integrations | Generated from `manifest.json` as "stays local" stubs, marked auto-classified, not sent for review |
 | 4 | Everything else | Fallback from the manifest's `iot_class`, shown as "Unknown"; users can request an entry |

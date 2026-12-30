@@ -3,45 +3,107 @@ domain: meteoalarm
 name: MeteoAlarm
 vendor: MeteoAlarm (EUMETNET)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: EUMETNET General Privacy Notice (PDF)
   url: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
-  version: Published September 2026
+  version: No date shown (the web address shows September 2026)
 scope:
 - EU
 - GB
+categories: []
 controllers:
 - name: SNC EUMETNET, Brussels
   country: BE
   role: controller
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
-categories: []
 stated_data:
-  statement: Personal data from EUMETNET's website, contact form and direct email.
+  statement: 'Contact form: name, email, message and IP address. Emails you send it. For people who use its data and services:
+    work contact details, organisation, country, role, how you use its data, and survey answers.'
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 recipients:
-  statement: 'EUMETNET staff; representatives of its member weather services; and its web development and hosting
-    companies, Celad and NFRANCE. Says personal data is never sold.'
+  statement: EUMETNET staff; representatives of its member weather services; and its web companies, Celad and NFRANCE.
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 regions:
-  statement: 'The website is hosted on servers in France; emails are kept in EUMETNET''s own email system.'
+  statement: The website is on servers in France. Emails and contact forms are kept in EUMETNET's own email systems; it doesn't
+    say where those are.
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 transfers:
-  statement: Some EUMETNET members are outside the EEA, so personal data may be shared with their authorised representatives
-    where necessary and proportionate.
-  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
-training:
-  statement: Not stated in the policy.
+  statement: Data may be shared with members in Montenegro, North Macedonia, the UK, Serbia or Switzerland where necessary.
+    If a country has no adequacy decision, it relies on GDPR Article 49.
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 retention:
-- data: Personal data
-  period: Only as long as necessary, under EUMETNET's retention procedures
+- data: Contact form data
+  period: Up to 24 months, unless needed longer for a specific purpose or by law
   source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+- data: Emails, and details of people who use its data
+  period: 'No fixed period: only as long as its purposes need'
+  source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+answers:
+  purposes:
+    statement: Answer enquiries, keep in touch with people who use its data, understand how its data is used, collect feedback,
+      improve its services and tell people about relevant activities.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  sold:
+    answer: 'no'
+    statement: It says personal data is never sold.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  advertising:
+    answer: some
+    statement: It says data is never used for unrelated commercial marketing. It may occasionally contact you about its own
+      activities, events or surveys, and you can ask it not to.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  access:
+    answer: 'yes'
+    statement: Ask to see your data.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong data to be corrected.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  deletion:
+    answer: 'yes'
+    statement: Ask for your data to be deleted.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: ask it to restrict use of your data, and object to certain uses.'
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  complain:
+    answer: 'yes'
+    statement: To a supervisory authority. It gives the address of the Belgian one, the Autorité de Protection des Données.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
+  requests:
+    statement: Email info@eumetnet.eu or write to SNC EUMETNET in Brussels.
+    source: https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf
 notes:
-- MeteoAlarm was developed for EUMETNET; the integration fetches public weather warnings for your chosen country
-  and region.
+- MeteoAlarm was developed for EUMETNET; the integration fetches public weather warnings for your chosen country and region.
 gaps:
 - The notice doesn't mention MeteoAlarm or its warning feeds specifically.

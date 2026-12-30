@@ -12,11 +12,16 @@ CREATE TABLE IF NOT EXISTS reviews (
   token_hash    TEXT,                       -- SHA-256 of the confirmation token, cleared on use
   created_at    INTEGER NOT NULL,
   confirmed_at  INTEGER,
-  ref           TEXT,                       -- github:#<issue> for GitHub reviews
+  ref           TEXT,                       -- github:#<issue>, or github:reviews/<path> for a review file
   net_hash      TEXT,                       -- HMAC of the network block (IPv4 /24, IPv6 /48), cleared after 90 days
-  held_reason   TEXT,                       -- network | burst | quick | no_sources | disputes, when held
-  quotes        TEXT NOT NULL DEFAULT ''    -- JSON: disputed statement id -> what the reviewer pasted from the source
+  held_reason   TEXT,                       -- network | burst | quick | no_sources | disputes | servers, when held
+  quotes        TEXT NOT NULL DEFAULT '',   -- JSON: disputed statement id -> what the reviewer pasted from the source
+  servers       TEXT NOT NULL DEFAULT '',   -- JSON: verdict (fits | doesnt_fit | cant_tell), version, note. Review files only. Never published
+  carried_from  TEXT                        -- the old version, if this review was carried across to the fixed questions
 );
+-- Added 30 December 2026. A database from before needs these once, by hand, before the Worker that uses them:
+--   ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';
+--   ALTER TABLE reviews ADD COLUMN carried_from TEXT;
 CREATE INDEX IF NOT EXISTS reviews_token ON reviews (token_hash);
 CREATE INDEX IF NOT EXISTS reviews_entry ON reviews (domain, entry_hash, status);
 CREATE INDEX IF NOT EXISTS reviews_ip ON reviews (ip_hash, created_at);
@@ -52,11 +57,11 @@ CREATE TABLE IF NOT EXISTS own_decisions (
 
 -- GitHub reviews that were withdrawn, so that editing the closed issue doesn't bring one back. Deleted after a year.
 CREATE TABLE IF NOT EXISTS withdrawn (
-  ref           TEXT PRIMARY KEY,           -- github:#<issue>
+  ref           TEXT PRIMARY KEY,           -- github:#<issue> or github:reviews/<path>
   domain        TEXT,                       -- entry and version reviewed, if the review had been recorded
   entry_hash    TEXT,
   reviewer_hash TEXT NOT NULL,              -- HMAC of the GitHub user id
-  by_maintainer INTEGER NOT NULL,           -- 1 if someone other than the author closed the issue
+  by_maintainer INTEGER NOT NULL,           -- 1 if someone other than the author closed the issue or deleted the file
   withdrawn_at  INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS withdrawn_reviewer ON withdrawn (reviewer_hash, domain, entry_hash);

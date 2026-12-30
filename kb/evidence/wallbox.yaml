@@ -1,0 +1,65 @@
+domain: wallbox
+policies:
+  main:
+    controllers.0:
+      section: Key terms
+      from: WALLBOX UK Ltd and our group companies
+    stated_data:
+      section: Our collection and use of your personal information
+      from: 'Your identification data: your full name'
+      to: settings, and charging amount
+    recipients:
+      section: Who we share your personal information with
+      from: We routinely share personal information with
+      to: legal and regulatory obligations
+    regions:
+      section: Transfer of your information out of the EEA
+      from: unless agreed with you beforehand
+      to: European Economic Area
+    transfers:
+      section: Transfer of your information out of the EEA
+      from: unless agreed with you beforehand
+      to: European Economic Area
+    retention.0:
+      section: Further information
+      from: We will keep this information for
+      to: until you unsubscribe
+    answers.purposes:
+      section: Our collection and use of your personal information
+      from: manage your “myWallbox” account
+      to: application to work with us
+    answers.advertising:
+      section: Our collection and use of your personal information
+      from: transfer your profile to third companies
+      to: to suit your personal preference
+    answers.automated_decisions:
+      section: Our collection and use of your personal information
+      from: process your data automatically to create
+      to: use of the Charging Service
+    answers.access:
+      section: Your rights
+      from: access to your personal information
+      to: machine-readable format
+    answers.correction:
+      section: Your rights
+      from: require us to correct any mistakes
+    answers.deletion:
+      section: Your rights
+      from: require the erasure of personal information
+      to: in certain situations
+    answers.object_or_limit:
+      section: Your rights
+      from: object at any time to processing
+      to: personal information in certain circumstances
+    answers.withdraw_consent:
+      section: Our legal basis for processing your personal information
+      from: you have the right to revoke
+      to: at any time
+    answers.complain:
+      section: How to complain
+      from: right to lodge a complaint with
+      to: 'telephone: 0303 123 1113'
+    answers.requests:
+      section: Your rights
+      from: email, call or write to us
+      to: utility or credit card bill

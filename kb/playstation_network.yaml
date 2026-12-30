@@ -3,44 +3,127 @@ domain: playstation_network
 name: PlayStation Network
 vendor: Sony Interactive Entertainment
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: PlayStation Privacy Policy (UK)
   url: https://www.playstation.com/en-gb/legal/privacy-policy/
-  version: Not dated
+  version: Version 10 (August 2026)
 scope:
 - GB
-controllers:
-- name: Sony Interactive Entertainment Europe Limited / Sony Interactive Entertainment Network Europe Limited
-  country: GB
-  role: controller
-  source: https://www.playstation.com/en-gb/legal/privacy-policy/
 categories:
 - media
+controllers:
+- name: Sony Interactive Entertainment Europe Limited
+  country: GB
+  role: controller for accounts registered in Europe, Africa, the Middle East, Australia, New Zealand or India
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+- name: Sony Interactive Entertainment Network Europe Limited
+  country: GB
+  role: controller, with its parent company above
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
 stated_data:
-  statement: Data collected automatically each time you use a PlayStation console or the services, about your device
-    and the services you use; you can choose limited or full device data collection.
+  statement: Contact, billing and account details, date of birth, profile; console and network identifiers; games, music and
+    content used and for how long; trophies, scores, in-game actions and gameplay recordings; friends, messages and their
+    content; purchases; error reports; support calls.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 recipients:
-  statement: Service providers (for example anti-fraud) and other third parties described in the policy.
+  statement: Payment companies; game publishers and developers; services you link; security and fraud partners; advertising
+    partners; Sony group companies; a buyer of the business; authorities; other users and, for your public profile, the internet
+    and some outside sites, apps and services.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 regions:
-  statement: Services operate in many countries including the US, UK and Japan; personal information is collected,
-    processed and stored globally.
+  statement: Worldwide, in countries including the United States, United Kingdom and Japan.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 transfers:
-  statement: Stored globally; authorities in those countries may in some circumstances access it.
-  source: https://www.playstation.com/en-gb/legal/privacy-policy/
-training:
-  statement: Personal information may be used to develop technologies, including developing and training artificial
-    intelligence.
+  statement: Contracts with the European Commission's Standard Contractual Clauses and the UK Addendum, or another recognised
+    method. It says some countries may protect data less and their authorities may be able to access it.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
 retention:
 - data: Personal information
-  period: As long as necessary for the purposes, or as required or permitted by law
+  period: As long as its purposes, the law, disputes or agreements need. Copies may stay in backups and archives after deletion.
+    No separate period is given for gameplay data or messages
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
+answers:
+  purposes:
+    statement: Run the services, sell and deliver products, personalise what you see, check age and identity, prevent fraud
+      and cheating, moderate content and messages, improve and develop products and technology, advertise, and follow the
+      law.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  sold:
+    answer: some
+    statement: It says it doesn't and won't take money for sharing personal information. It does share it with other companies,
+      including advertising partners.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  advertising:
+    answer: 'yes'
+    statement: Used for personalised marketing and adverts on PlayStation and other sites, and shared with advertising partners.
+      Turn off personalised adverts and marketing messages in your account settings, or object to direct marketing.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  ai_training:
+    answer: 'yes'
+    statement: Personal information may be used to develop new technologies, which includes developing and training AI and
+      machine-learning models. It doesn't say which data.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  access:
+    answer: 'yes'
+    statement: Download a copy of key data under Data Access Requests in your account's privacy settings, or ask for a copy.
+      The right applies in some circumstances set by law.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  correction:
+    answer: 'yes'
+    statement: Change some of it in your account settings, or ask. The right applies in some circumstances set by law.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  deletion:
+    answer: 'yes'
+    statement: Delete some of it in your settings, close your account through PlayStation Support, or ask. Some may be kept
+      for legal, accounting, backup, anti-fraud and community reasons, and data from older games may stay.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, in some circumstances set by law. Direct marketing is given as an example of what you can object to.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  complain:
+    answer: 'yes'
+    statement: To your local regulator or the UK's Information Commissioner's Office. Sony asks you to contact it first.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
+  requests:
+    statement: Go to www.playstation.com/data-subject-request, email siee.dpo@sony.com or write to the Data Protection Office
+      in London. You may have to verify your identity, and a reasonable fee may apply to some requests.
+    source: https://www.playstation.com/en-gb/legal/privacy-policy/
 user_controls:
-- statement: You can choose between limited and full device data collection in your console's settings.
+- statement: Choose limited or full device data collection in your console's settings.
   source: https://www.playstation.com/en-gb/legal/privacy-policy/
+- statement: Turn personalised adverts, personalised purchase recommendations and marketing messages on or off.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+- statement: Choose whether voice transcription is collected to improve Chat Transcription.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+- statement: Use the privacy settings to choose what other users can see.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+- statement: Turn automatic system error reports on or off. They can include screenshots and video.
+  source: https://www.playstation.com/en-gb/legal/privacy-policy/
+notes:
+- The policy's addendum for the EEA, the UK and Switzerland is on the same page and is included in these answers.
+- Studios that develop games, and game publishers, may be responsible for data too.

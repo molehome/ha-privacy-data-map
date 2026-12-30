@@ -1,0 +1,83 @@
+domain: google_translate
+policies:
+  main:
+    controllers.0:
+      section: Data controller
+      from: Google LLC for users of Google services
+      to: California 94043, USA
+    controllers.1:
+      section: Data controller
+      from: Google Ireland Limited for users of Google
+      to: Dublin 4, Ireland
+    stated_data:
+      section: Information that we collect as you use our services
+      from: The information that we collect includes
+      to: referrer URL of your request
+    recipients:
+      section: When Google shares your information
+      from: We provide personal information to our affiliates
+      to: or similar technologies
+    regions:
+      section: Data transfers
+      from: We maintain servers around the world
+      to: the country where you live
+    transfers:
+      section: Data transfers
+      from: Regardless of where your information is processed
+      to: relating to the transfer of data
+    retention.0:
+      section: Retaining your information
+      from: We retain the data that we collect
+      to: or financial record-keeping
+    answers.purposes:
+      section: Why Google collects data
+      from: We use the information that we collect from
+      to: that you might like
+    answers.advertising:
+      section: Provide personalised services, including content and ads
+      from: Depending on your settings, we may also
+      to: My Ad Centre
+    answers.ai_training:
+      section: 'Legal bases of processing: To develop new Google services, products and features'
+      from: we can save audio recordings of voice
+      to: language understanding and factuality
+    answers.ai_processing:
+      section: 'Legal bases of processing: To meet any applicable law'
+      from: use machine learning technology to determine
+      to: likely over 18
+    answers.ai_opt_out:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: Search services history
+    answers.automated_decisions:
+      section: 'Legal bases of processing: To meet any applicable law'
+      from: use machine learning technology to determine
+      to: or your phone number
+    answers.access:
+      section: Exporting & deleting your information
+      from: You can export a copy of your information
+      to: at any time
+    answers.correction:
+      section: Managing, reviewing, and updating your information
+      from: you can always review and update information
+      to: the services that you use
+    answers.deletion:
+      section: Exporting & deleting your information
+      from: You can export a copy of your information
+      to: Delete your entire Google Account
+    answers.object_or_limit:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: object to the processing of your information
+    answers.withdraw_consent:
+      section: Legal bases of processing
+      from: We ask for your consent to process
+      to: withdraw your consent at any time
+    answers.complain:
+      section: How to exercise your rights and contact Google
+      from: you can contact your local data protection
+      to: under local law
+    answers.requests:
+      section: How to exercise your rights and contact Google
+      from: If you have additional questions or requests
+      to: our data protection office

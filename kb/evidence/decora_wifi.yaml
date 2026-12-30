@@ -1,0 +1,55 @@
+domain: decora_wifi
+policies:
+  main:
+    controllers.0:
+      section: 10. Your California Privacy Rights
+      from: Leviton Manufacturing Co., Inc., Attention
+      to: Melville, NY 11747
+    stated_data:
+      section: 3. Information We Collect and How We Use It
+      from: we will request some personal information
+      to: location, and other relevant information
+    recipients:
+      section: 4. Notice on Disclosure of User Personal Information
+      from: Personal User information collected by
+      to: merger, acquisition, or sale
+    transfers:
+      section: 7. Internet Based Data Transfer
+      from: using the Internet to collect and process
+      to: processing of personal data in this manner
+    retention.0:
+      section: 10. Your California Privacy Rights
+      from: we will not keep PI any longer
+      to: for which we collected it
+    answers.purposes:
+      section: 10. Your California Privacy Rights
+      from: To fulfill the reason you provided
+      to: some or all of our assets
+    answers.sold:
+      section: 4. Notice on Disclosure of User Personal Information
+      from: does not sell identifiable personal
+      to: to third-party marketing companies
+    answers.advertising:
+      section: 10. Your California Privacy Rights
+      from: To personalize your Website experience
+      to: where required by law
+    answers.access:
+      section: 10. Your California Privacy Rights
+      from: Disclosure of the specific pieces
+      to: PI collected about you
+    answers.correction:
+      section: 6. Accessing and Changing Personal Information
+      from: You can ensure that your personally
+      to: by contacting us at
+    answers.deletion:
+      section: 9. For Users Residing in or Citizens of the EU Only
+      from: You have the right to request
+      to: erasure of your personal data
+    answers.object_or_limit:
+      section: 10. Your California Privacy Rights
+      from: To stop or limit the use
+      to: but not limited to targeted advertisements
+    answers.requests:
+      section: 10. Your California Privacy Rights
+      from: You can exercise any of the rights
+      to: toll-free number at

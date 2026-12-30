@@ -1,0 +1,71 @@
+domain: nordpool
+policies:
+  main:
+    controllers.0:
+      section: How we collect and use your personal data
+      from: Nord Pool Group consist of the following companies
+      to: European Market Coupling Operator AS
+    stated_data:
+      section: How we collect and use your personal data
+      from: We collect information that is transmitted by you
+      to: from our website
+    recipients:
+      section: Disclosure to third parties
+      from: Nord Pool does not disclose personal data
+      to: as data processors
+    transfers:
+      section: Use of data processors
+      from: Some of these data processors may transfer data
+      to: an approved certification mechanism
+    retention.0:
+      section: How long we retain your personal data
+      from: Personal data is only kept for as long
+      to: for which they are processed
+    retention.1:
+      section: How we collect and use your personal data
+      from: The information is only stored for the duration
+      to: of your visit
+    retention.2:
+      section: How long we retain your personal data
+      from: Telephone records of Nord Pool's trading desk
+      to: ongoing dispute or investigation
+    retention.3:
+      section: 8.4 Retention of your personal data
+      from: we will retain your personal data for
+      to: up to 12 months
+    answers.purposes:
+      section: How we collect and use your personal data
+      from: Provide you with information from our website
+      to: with and use our website
+    answers.advertising:
+      section: How we collect and use your personal data
+      from: Create a database in order to send you
+      to: promotional email list at any time
+    answers.access:
+      section: Your rights
+      from: Find out if an organisation is using
+      to: Right of Access
+    answers.correction:
+      section: Your rights
+      from: Challenge the accuracy of personal data held
+      to: Right to Rectification
+    answers.deletion:
+      section: Your rights
+      from: Ask an organisation to delete personal data
+      to: Right to Erasure
+    answers.object_or_limit:
+      section: Your rights
+      from: Limit the way an organisation use your data
+      to: Right to Object
+    answers.withdraw_consent:
+      section: Your rights
+      from: you have a right to withdraw your consent
+      to: Right to Withdraw Consent
+    answers.complain:
+      section: Your rights
+      from: to lodge a complaint with both Nord Pool
+      to: data protection authorities
+    answers.requests:
+      section: Contact
+      from: In case of queries concerning the collection
+      to: 1325 Lysaker

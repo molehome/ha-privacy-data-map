@@ -1,0 +1,27 @@
+domain: openuv
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: It is OpenUV.io's policy to respect your privacy
+      to: may collect from you
+    stated_data:
+      section: Privacy Policy
+      from: We only ask for personal information when
+      to: with your knowledge and consent
+    recipients:
+      section: Privacy Policy
+      from: We don’t share any personally identifying information
+      to: when required to by law
+    retention.0:
+      section: Privacy Policy
+      from: We only retain collected information for
+      to: with your requested service
+    answers.purposes:
+      section: Privacy Policy
+      from: when we truly need it to provide
+      to: how it will be used
+    answers.requests:
+      section: Privacy Policy
+      from: If you have any questions about how we
+      to: feel free to contact us

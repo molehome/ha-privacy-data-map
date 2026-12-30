@@ -1,0 +1,47 @@
+domain: google_generative_ai_conversation
+policies:
+  main:
+    controllers.0:
+      section: 'Paid Services: How Google Uses Your Data'
+      from: will process your prompts and responses
+      to: Controller-Controller Data Protection Terms
+    stated_data:
+      section: 'Paid Services: How Google Uses Your Data'
+      from: Google doesn't use your prompts
+      to: tokens, and IP addresses
+    recipients:
+      section: 'Unpaid Services: How Google Uses Your Data'
+      from: human reviewers may read, annotate
+      to: reviewers see or annotate it
+    regions:
+      section: 'Paid Services: How Google Uses Your Data'
+      from: This data may be stored transiently
+      to: agents maintain facilities
+    retention.0:
+      section: 'Paid Services: How Google Uses Your Data'
+      from: Google logs prompts and responses for
+      to: legal or regulatory disclosures
+    retention.1:
+      section: 'Grounding with Google Search: Data Collection'
+      from: Google will store prompts, contextual information
+      to: for thirty (30) days
+    answers.purposes:
+      section: 'Unpaid Services: How Google Uses Your Data'
+      from: Google uses the content you submit
+      to: enterprise features, products, and services
+    answers.ai_training:
+      section: 'Unpaid Services: How Google Uses Your Data'
+      from: Google uses the content you submit
+      to: offered free of charge
+    answers.ai_processing:
+      section: Use Restrictions
+      from: for developers building with Google AI models
+      to: professional or business purposes
+    answers.ai_opt_out:
+      section: Paid Services
+      from: Your access to Gemini API is
+      to: responses to improve our products
+    answers.requests:
+      section: 'Paid Services: How Google Uses Your Data'
+      from: remains subject to the Google Controller-Controller
+      to: referenced in the API Terms

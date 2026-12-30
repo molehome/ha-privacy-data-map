@@ -1,0 +1,62 @@
+domain: melcloud
+policies:
+  main:
+    controllers.0:
+      section: 5.6 Contacting us
+      from: Depending on where you are located
+      to: Privacy Policy will be different
+    stated_data:
+      section: 2 Information we may collect about you
+      from: when you create an account to use
+      to: interests, and newsletter preferences
+    recipients:
+      section: 3.3 Uses made of your personal data
+      from: service providers, contractors, agents, advisors
+      to: members of the Mitsubishi Electric group
+    regions:
+      section: 4 Transmission, storage and security of your personal data
+      from: All information you provide to us is
+      to: our security policies and standards
+    transfers:
+      section: 4.4 Export outside the EEA and UK
+      from: EU Commission-approved model contractual clauses
+      to: vendor's Processor Binding Corporate Rules
+    retention.0:
+      section: 4.6 Storage limits
+      from: We retain personal data for as long
+      to: securely destroy the data
+    answers.purposes:
+      section: 3 Uses made of your personal data
+      from: to conduct our business, including to respond
+      to: between you and us
+    answers.advertising:
+      section: 3.3 (b) To provide you with marketing materials
+      from: We may also use your information for
+      to: General Data Protection Enquiry
+    answers.access:
+      section: 5 Your rights & contacting us
+      from: provide you with further details on
+      to: that you have provided to us
+    answers.correction:
+      section: 5 Your rights & contacting us
+      from: update any inaccuracies in the personal data
+    answers.deletion:
+      section: 5 Your rights & contacting us
+      from: delete any personal data that we no
+      to: lawful ground to use
+    answers.object_or_limit:
+      section: 5 Your rights & contacting us
+      from: object to any processing based on
+      to: whilst a complaint is being investigated
+    answers.withdraw_consent:
+      section: 5 Your rights & contacting us
+      from: where processing is based on consent
+      to: stop that particular processing
+    answers.complain:
+      section: 5 Your rights & contacting us
+      from: you have the right to complain to
+      to: the Autoriteit Persoonsgegevens
+    answers.requests:
+      section: 5 Your rights & contacting us
+      from: you should first contact us as per
+      to: General Data Protection Enquiry

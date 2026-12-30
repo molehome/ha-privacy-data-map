@@ -3,7 +3,8 @@ domain: overkiz
 name: Overkiz (Somfy TaHoma)
 vendor: Somfy
 status: draft
-last_checked: '2026-12-20'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,21 +13,22 @@ policies:
   version: Latest update 10 June 2022
 scope:
 - GB
+categories:
+- occupancy
+- location
 controllers:
 - name: The Somfy entity that manages your relationship (shown on invoice/agreement)
   country: Not stated
   role: controller
   source: https://somfy.co.uk/privacy-policy
-categories:
-- occupancy
-- location
 stated_data:
-  statement: IP address, cloud ID, log files, device and network information; depending on the services chosen,
-    location or biometric data. TaHoma is not named specifically.
+  statement: Name, contact details, date of birth, bank and card details, preferences, messages and calls; IP address, cloud
+    ID, log files, device and network information; depending on the services chosen, location or biometric data. TaHoma is
+    not named specifically.
   source: https://somfy.co.uk/privacy-policy
 recipients:
-  statement: Somfy employees and possibly other Somfy Group entities; service providers such as software, hosting
-    and legal/tax advisers. Hosts not named.
+  statement: Somfy employees and possibly other Somfy Group entities; service providers for software, hosting, legal and tax
+    advice, transport, and cards or banking; parties to a sale or merger of the business. Hosts not named.
   source: https://somfy.co.uk/privacy-policy
 regions:
   statement: Mainly servers in the EU/EEA or Switzerland.
@@ -38,10 +40,83 @@ retention:
 - data: Dedicated apps and platforms
   period: 5 years maximum from last connection to the account (excluding connection data and IP addresses)
   source: https://somfy.co.uk/privacy-policy
+- data: Purchases and website orders
+  period: 5 years from the last commercial or contractual contact
+  source: https://somfy.co.uk/privacy-policy
+- data: Invoices and accounting
+  period: 10 years
+  source: https://somfy.co.uk/privacy-policy
+- data: Requests to delete, see or object
+  period: 5 years from the request
+  source: https://somfy.co.uk/privacy-policy
+answers:
+  purposes:
+    statement: Manage its relationship with you, process orders, give customer service, activate devices, study feedback,
+      produce statistics, send marketing, run contests and follow the law.
+    source: https://somfy.co.uk/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://somfy.co.uk/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing messages and newsletters. You can object to direct marketing at any time, withdraw consent
+      or use its preferences link.
+    source: https://somfy.co.uk/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://somfy.co.uk/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://somfy.co.uk/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://somfy.co.uk/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://somfy.co.uk/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://somfy.co.uk/privacy-policy
+  access:
+    answer: some
+    statement: Only the data you gave it, in a common electronic format. You can also have it sent to another company.
+    source: https://somfy.co.uk/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask it to correct your details. You may need to show proof, such as an invoice.
+    source: https://somfy.co.uk/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: On request, unless a law or its retention rules mean it has to keep the data.
+    source: https://somfy.co.uk/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: Both, but you can object only to direct marketing. Limit use in certain circumstances, for example while
+      wrong data is being corrected.
+    source: https://somfy.co.uk/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: Where your data is used with your consent. The service you asked for may then stop.
+    source: https://somfy.co.uk/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority in your country, or the one where the responsible Somfy company is.
+    source: https://somfy.co.uk/privacy-policy
+  requests:
+    statement: Email the data protection officer at dpo@somfy.com, or use the links in the policy. Don't send copies of a
+      passport or identity card.
+    source: https://somfy.co.uk/privacy-policy
 connection_override:
   cloud_when_entry_data:
     api_type: cloud
-  note: The manifest says local_polling, but an entry set up with the cloud API sends commands and states through
-    Somfy's cloud.
+  note: The manifest says local_polling, but an entry set up with the cloud API sends commands and states through Somfy's
+    cloud.
 gaps:
 - Policy is generic (2022) and does not name the controller for TaHoma users.
+- Read through a web reader on 30 December 2026, not from a saved copy.

@@ -3,41 +3,121 @@ domain: rachio
 name: Rachio
 vendor: Rain Bird (Rachio)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Rain Bird Privacy Notice (covers Rachio, Inc.)
   url: https://www.rainbird.com/privacy
-  version: Not dated
+  version: Effective 21 July 2026
 scope:
 - global
+categories:
+- location
 controllers:
-- name: Rain Bird Corporation and affiliates, including Rachio, Inc.
+- name: Rain Bird Corporation and its affiliates, including Rachio, Inc.
   country: US
   role: controller
   source: https://www.rainbird.com/privacy
-categories:
-- location
 stated_data:
-  statement: Personal data Rain Bird processes in providing its services, including that of Rain Bird customers.
+  statement: Name, address, email, phone, username, password, IP and MAC address, product serial and model number; purchases;
+    how you use the apps and physical changes to devices; browsing; voice and video recordings; the product's location and
+    your GPS position when you locate it; job details.
   source: https://www.rainbird.com/privacy
 recipients:
-  statement: Third parties that support or provide the services on Rain Bird's behalf, or help analyse their use.
+  statement: Service providers (such as payment, marketing, data storage and security); affiliates; services you connect;
+    marketing partners and ad networks; utility or rebate programmes, with your consent; other users you share with; a buyer
+    of the business; and authorities.
   source: https://www.rainbird.com/privacy
 regions:
-  statement: 'With service providers in the United States and worldwide.'
+  statement: With service providers in the United States and worldwide.
   source: https://www.rainbird.com/privacy
 transfers:
-  statement: 'To countries with adequate protection, or using safeguards such as Standard Contractual Clauses,
-    adjusted for the UK and Switzerland.'
-  source: https://www.rainbird.com/privacy
-training:
-  statement: Not stated in the policy.
+  statement: 'For data from the EEA, UK and Switzerland: countries recognised as protecting data well enough, the European
+    Commission''s Standard Contractual Clauses (adjusted for the UK and Switzerland), the UK transfer agreement, or your consent.
+    For Mexico, transfers generally need consent.'
   source: https://www.rainbird.com/privacy
 retention:
 - data: Personal data
-  period: As long as needed for the purpose, under Rain Bird's retention policies and legal requirements
+  period: As long as needed for its purpose and any linked purpose, under its retention policies and the law. No separate
+    period is given for location or watering data
+  source: https://www.rainbird.com/privacy
+answers:
+  purposes:
+    statement: Run your account and device, check it works for its location, ship orders, give support, market and advertise,
+      analyse and improve the services, prevent misuse, run utility and rebate programmes, settle disputes and follow the
+      law.
+    source: https://www.rainbird.com/privacy
+  sold:
+    answer: some
+    statement: It says it doesn't sell your data, but passing identifiers, online activity and location to advertising and
+      analytics companies may count as a "sale" or "sharing" under laws such as California's. You can opt out.
+    source: https://www.rainbird.com/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used for offers and adverts, and shared with marketing partners and ad networks, location included. Unsubscribe
+      in emails, reply STOP to messages, object to direct marketing, or use "Your Privacy Choices" for targeted adverts.
+    source: https://www.rainbird.com/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rainbird.com/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rainbird.com/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rainbird.com/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.rainbird.com/privacy
+  automated_decisions:
+    answer: some
+    statement: Your response to emails can automatically add you to campaigns or stop them. Outside fraud-prevention companies
+      may automatically decide to block a purchase.
+    source: https://www.rainbird.com/privacy
+  access:
+    answer: 'yes'
+    statement: Ask what it holds and get a copy, also in a format you can move elsewhere. Exceptions apply, and it says rights
+      vary by country and state.
+    source: https://www.rainbird.com/privacy
+  correction:
+    answer: 'yes'
+    statement: Change it in your account settings, or ask through support.rachio.com if you can't. Exceptions apply, and it
+      says rights vary by country and state.
+    source: https://www.rainbird.com/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask to have it deleted, anonymised or blocked. If that isn't possible for technical or legal reasons, it will
+      consider limiting how it uses the data. It says rights vary by country and state.
+    source: https://www.rainbird.com/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both, in certain cases: restrict use, or object where the reason is a legitimate interest. You can always
+      object to direct marketing, and refuse automated decisions that seriously affect you.'
+    source: https://www.rainbird.com/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use isn't undone. If you agreed to sharing
+      with another company, contact it too.
+    source: https://www.rainbird.com/privacy
+  complain:
+    answer: 'yes'
+    statement: To the data protection authority where you live. It names the ones for Australia and Brazil.
+    source: https://www.rainbird.com/privacy
+  requests:
+    statement: Use the "Rachio Exercise your Privacy Rights" form linked in the notice. You or an authorised agent can ask,
+      and it has to confirm your identity. Its data protection officer is VeraSafe. You can appeal a decision.
+    source: https://www.rainbird.com/privacy
+user_controls:
+- statement: Choose in your account settings who can control your watering.
+  source: https://www.rainbird.com/privacy
+- statement: Account privacy settings may let you limit which users see your profile.
   source: https://www.rainbird.com/privacy
 notes:
 - rachio.com's privacy link now leads to Rain Bird's notice, which names Rachio, Inc. as an affiliate.
+- Parts of your profile, including your name, location and pictures, may be shown to other users.

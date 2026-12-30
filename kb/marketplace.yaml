@@ -3,26 +3,131 @@ domain: marketplace
 name: Marketplace
 vendor: GitHub / Open Home Foundation
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
+- title: GitHub General Privacy Statement
+  url: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  version: Effective 27 April 2026
 - title: Marketplace documentation
   url: https://www.home-assistant.io/integrations/marketplace/
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: GitHub and the Open Home Foundation
+  country: Not stated
+  role: run the default download source
+  source: https://www.home-assistant.io/integrations/marketplace/
 stated_data:
-  statement: 'Sent by the integration: requests for the catalog and downloads, which come from GitHub by default.
-    A connected GitHub account gives Home Assistant a token with read-only access to public information.'
+  statement: 'Sent by the integration: requests for the catalog and downloads, which come from GitHub by default. A connected
+    GitHub account gives Home Assistant a token with read-only access to public information.'
+  source: https://www.home-assistant.io/integrations/marketplace/
+recipients:
+  statement: GitHub by default. If you choose the unofficial China relays, everything downloaded goes through the Home Assistant
+    China community (hasscn.top), or other relays if that fails.
   source: https://www.home-assistant.io/integrations/marketplace/
 regions:
-  statement: Not stated.
+  statement: In your local region, the United States, and other countries where GitHub, its affiliates or its subprocessors
+    operate.
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+transfers:
+  statement: 'For data from the EU, UK and Switzerland: generally the European Commission''s Standard Contractual Clauses.
+    GitHub is also certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.'
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+retention:
+- data: Personal data
+  period: While your account is active, and as needed for contracts, legal duties, disputes and enforcing agreements. No fixed
+    period is given
+  source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+answers:
+  purposes:
+    statement: Provide, personalise, secure and fix its services, run the business and billing, contact you about services
+      and offers, infer your preferences, develop products and train AI models, deliver professional services, and meet legal
+      duties.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  sold:
+    answer: some
+    statement: It says it doesn't sell your data. But the California section says contact details, online activity and inferences
+      were "shared" with advertising networks, analytics companies and social networks in the last 12 months.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  advertising:
+    answer: 'yes'
+    statement: Used to tell you about offers and to measure business adverts, and shared with ad networks for marketing. Opt
+      out of the sharing with the "Do Not Share My Personal Information" link on its websites, a Global Privacy Control signal
+      or an email.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  ai_training:
+    answer: 'yes'
+    statement: Personal data is used to develop AI and machine learning, including training models. It may also be shared
+      with affiliates, including Microsoft, for that. Data is combined or stripped of identifiers where feasible.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  ai_processing:
+    answer: some
+    statement: 'If you use AI features: it collects what you put in and what the AI produces. The policy doesn''t say whether
+      AI is used on other data.'
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  automated_decisions:
+    answer: 'no'
+    statement: The section for Colorado, Connecticut and Virginia says GitHub doesn't profile people for decisions with legal
+      or similarly significant effects. The rest of the policy doesn't mention such decisions.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  access:
+    answer: some
+    statement: Depends on where you live. US states with privacy laws are covered, and other places where the law gives this
+      right. That can include a copy in a format you can move elsewhere.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  correction:
+    answer: some
+    statement: You can edit basic account information in your settings. A wider right to have data corrected depends on where
+      you live.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  deletion:
+    answer: some
+    statement: Depends on where you live, and on certain conditions. US states with privacy laws are covered. Some data may
+      be kept, for example for legal reasons or to detect fraud.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  object_or_limit:
+    answer: some
+    statement: Both, depending on where you live and on certain conditions. The US section offers an opt-out from sharing
+      of personal information.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  withdraw_consent:
+    answer: some
+    statement: In the EEA and UK, at any time, where your data is used with your consent. Elsewhere it depends on where you
+      live.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  complain:
+    answer: some
+    statement: Depends on where you live. The policy points people in Europe to their data protection authority and people
+      in the UK to the Information Commissioner's Office.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  requests:
+    statement: Email privacy@github.com. GitHub may check your identity. The data protection officer is at dpo@github.com.
+      Under US state laws you get two free requests in 12 months and a reply within 45 days, or 90 in complex cases.
+    source: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+user_controls:
+- statement: Disconnect GitHub at any time in your GitHub account settings, under Applications, Authorized OAuth Apps.
   source: https://www.home-assistant.io/integrations/marketplace/
-retention: []
+- statement: Choose where downloads come from under Download source in the Marketplace.
+  source: https://www.home-assistant.io/integrations/marketplace/
+- statement: Disable the Marketplace; what you installed keeps working but gets no more updates.
+  source: https://www.home-assistant.io/integrations/marketplace/
 notes:
 - 'Optional China relays (hasscn.top and third-party fallbacks) see everything downloaded when chosen: https://www.home-assistant.io/integrations/marketplace/'
+- Projects you install from the Marketplace come from their own authors and may send data elsewhere.
 gaps:
-- GitHub's own privacy statement is not yet linked.
+- The answers about rights, selling, advertising and AI come from GitHub's privacy statement, as the default download source.
+  The Open Home Foundation's own policy has not been read.
+- GitHub's list of subprocessors and its Terms of Service, which cover its access to private repositories, have not been read.

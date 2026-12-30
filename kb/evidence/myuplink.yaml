@@ -1,0 +1,63 @@
+domain: myuplink
+policies:
+  main:
+    controllers.0:
+      section: 'myUplink: Information regarding the processing of personal data'
+      from: We are the controller for the processing activities
+      to: about our processing activities
+    stated_data:
+      section: What do we do with your personal data?
+      from: We will process your name, telephone number
+      to: active choice, location data
+    recipients:
+      section: Who has access to your personal data?
+      from: We can disclose your personal data to your
+      to: shopping as set forth above
+    transfers:
+      section: Who has access to your personal data?
+      from: your personal data may be transferred outside
+      to: with the applicable NIBE Company
+    retention.0:
+      section: For how long do we store your personal data?
+      from: We will store your personal data during
+      to: account is removed by you
+    answers.purposes:
+      section: What do we do with your personal data?
+      from: to enable the registration of the user account
+      to: within the framework of myUplink
+    answers.sold:
+      section: Who has access to your personal data?
+      from: We do not sell your personal data
+      to: to third parties
+    answers.advertising:
+      section: What do we do with your personal data?
+      from: We process your personal data in order to
+      to: connected to myUplink
+    answers.access:
+      section: Your rights
+      from: you have the right to request access
+      to: rectification of your personal data
+    answers.correction:
+      section: Your rights
+      from: you have the right to request access
+      to: rectification of your personal data
+    answers.deletion:
+      section: Your rights
+      from: the right to request erasure
+      to: of your personal data
+    answers.object_or_limit:
+      section: Your rights
+      from: You also have the right to object
+      to: processing concerning your personal data
+    answers.withdraw_consent:
+      section: Your rights
+      from: you have the right to withdraw your consent
+      to: at any time
+    answers.complain:
+      section: Your rights
+      from: you can lodge a complaint
+      to: authority in your country
+    answers.requests:
+      section: Your rights
+      from: To exercise these rights please contact us
+      to: in the application myUplink

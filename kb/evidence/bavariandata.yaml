@@ -1,0 +1,72 @@
+domain: bavariandata
+policies:
+  main:
+    controllers.0:
+      section: Which BMW companies are covered by this policy?
+      from: BMW UK is responsible for, and is the
+    controllers.1:
+      section: Which BMW companies are covered by this policy?
+      from: BMW AG is in addition the Data Controller
+    controllers.2:
+      section: Which BMW companies are covered by this policy?
+      from: BMW FS is the Data Controller of the
+    stated_data:
+      section: What information may be collected about you?
+      from: The following types of personal information about you
+    recipients:
+      section: Third parties to whom we may transfer your data
+      from: Personal information which we collect may be transferred
+    regions:
+      section: Who may we share your personal information with?
+      from: BMW is a global company. Your personal information
+    transfers:
+      section: Who may we share your personal information with?
+      from: In countries which have not had such approval
+    retention.0:
+      section: How long we keep your personal information for?
+      from: In relation to your information used to perform
+    retention.1:
+      section: How long we keep your personal information for?
+      from: In relation to any information where we reasonably
+    retention.2:
+      section: How long we keep your personal information for?
+      from: We retain your personal information for as long
+    retention.3:
+      section: How long we keep your personal information for?
+      from: We set out how long we retain
+    retention.4:
+      section: How your personal information may be used?
+      from: Fraud Prevention Agencies can hold your personal data
+    answers.purposes:
+      section: How your personal information may be used?
+      from: The main uses of your information are
+    answers.advertising:
+      section: How your personal information may be used?
+      from: BMW UK and BMW FS use your personal
+    answers.ai_processing:
+      section: How your personal information may be used?
+      from: To support the management of customer interactions and
+    answers.automated_decisions:
+      section: How your personal information may be used?
+      from: BMW FS uses automated decision-making tools to help
+    answers.access:
+      section: Contacting BMW Group UK about this privacy policy
+      from: Under certain conditions you have the right to
+    answers.correction:
+      section: How to change your privacy preferences?
+      from: You are also able to request information
+    answers.deletion:
+      section: Contacting BMW Group UK about this privacy policy
+      from: Delete any information about you that
+    answers.object_or_limit:
+      section: Contacting BMW Group UK about this privacy policy
+      from: Restrict our use of your personal information
+    answers.withdraw_consent:
+      section: How to change your privacy preferences?
+      from: You can change your marketing privacy preferences, or
+    answers.complain:
+      section: Contacting BMW Group UK about this privacy policy
+      from: If you are dissatisfied with our use of
+    answers.requests:
+      section: Contacting BMW Group UK about this privacy policy
+      from: If you wish to raise a complaint against

@@ -3,7 +3,8 @@ domain: openuv
 name: OpenUV
 vendor: OpenUV.io
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,20 +13,20 @@ policies:
   version: Effective 16 July 2021
 scope:
 - global
+categories:
+- location
 controllers:
 - name: OpenUV.io
   country: Not stated
-  role: controller
+  role: Not stated; the page footer names FullStack Cafe Ltd.
   source: https://www.openuv.io/kb/privacy
-categories:
-- location
 stated_data:
-  statement: Personal information OpenUV asks for only when needed to provide a service, collected with your knowledge
-    and consent.
+  statement: It doesn't list what it collects. It says it asks for personal information only when it needs it to provide a
+    service, with your knowledge and consent.
   source: https://www.openuv.io/kb/privacy
 recipients:
-  statement: OpenUV says it doesn't share personally identifying information publicly or with third parties, except
-    when required by law.
+  statement: It says it doesn't share information that identifies you publicly or with third parties, except when the law
+    requires.
   source: https://www.openuv.io/kb/privacy
 regions:
   statement: Not stated in the policy.
@@ -33,14 +34,72 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://www.openuv.io/kb/privacy
-training:
-  statement: Not stated in the policy.
-  source: https://www.openuv.io/kb/privacy
 retention:
 - data: Collected information
-  period: Only as long as necessary to provide the requested service
+  period: As long as needed to provide the service you asked for
   source: https://www.openuv.io/kb/privacy
+answers:
+  purposes:
+    statement: To provide a service to you. It says it tells you how information will be used when it asks for it, and gives
+      no list.
+    source: https://www.openuv.io/kb/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  advertising:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  access:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  deletion:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  object_or_limit:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.openuv.io/kb/privacy
+  requests:
+    statement: No process is described. For questions about your data, it says to contact OpenUV and gives no address.
+    source: https://www.openuv.io/kb/privacy
 notes:
 - The integration sends your configured location and API key to OpenUV's API.
 gaps:
-- The short policy doesn't say where data is stored or describe API request logs.
+- The short policy doesn't list the data it collects, say where data is stored, mention your rights or describe API request
+  logs.

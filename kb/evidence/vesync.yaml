@@ -1,0 +1,79 @@
+domain: vesync
+policies:
+  main:
+    controllers.0:
+      section: 1. Introduction
+      from: Vesync (US) Corporation, Vesync Technology Corporation
+      to: collects, uses, shares, and stores information
+    controllers.1:
+      section: 15. Contact Information
+      from: Legal representative in EEA
+      to: PE21 0AH, United Kingdom
+    stated_data:
+      section: 2. Information We May Collect
+      from: mobile device data, smart device data and
+      to: network operator, network type
+    recipients:
+      section: 4. Personal Data Sharing and Disclosures
+      from: we may share your personal data with
+      to: may also be subject to their privacy policies
+    regions:
+      section: 11. International Data Transfer
+      from: We may also subcontract the data processing
+      to: located outside your country
+    transfers:
+      section: 11. International Data Transfer
+      from: We comply with the EU-U.S. Data Privacy Framework
+      to: U.S. Department of Commerce
+    retention.0:
+      section: 5. Retention of Personal Data
+      from: We will only retain your personal data
+      to: purposes we collected it for
+    answers.purposes:
+      section: 3. How We Use the Collected Information
+      from: To operate, maintain, and provide
+      to: provide you with personalized recommendations
+    answers.sold:
+      section: '4. Personal Data Sharing: "Sale" and "Sharing"'
+      from: We do not sell your personal information
+      to: across other apps and websites
+    answers.advertising:
+      section: 9. Right to Opt-Out
+      from: can opt out in either of these ways
+      to: More > Settings > Privacy
+    answers.ai_processing:
+      section: 2. Artificial Intelligence (AI)
+      from: We may use artificial intelligence
+      to: automated processing of personal data
+    answers.automated_decisions:
+      section: 4. Personal Data Sharing and Disclosures
+      from: match you to their users
+      to: apps and websites
+    answers.access:
+      section: 9. Your Rights and Choices
+      from: You can export the information you provided
+      to: Download Your Data
+    answers.correction:
+      section: 9. Your Rights and Choices
+      from: You can access, correct, or modify
+      to: adjusting your account settings
+    answers.deletion:
+      section: 9. Your Rights and Choices
+      from: You can delete your VeSync Account or data
+      to: Delete Account or Data
+    answers.object_or_limit:
+      section: 9. Your Rights and Choices
+      from: you have the right to restrict the processing
+      to: relating to your particular situation
+    answers.withdraw_consent:
+      section: 9. Your Rights and Choices
+      from: you have the right to withdraw consent at
+      to: consent to process your personal data
+    answers.complain:
+      section: 9. Your Rights and Choices
+      from: You can also lodge a complaint with
+      to: have been infringed by us
+    answers.requests:
+      section: 15. Contact Information
+      from: If you would like to make a privacy
+      to: privacy@vesync.com

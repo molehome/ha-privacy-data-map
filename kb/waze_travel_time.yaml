@@ -3,47 +3,129 @@ domain: waze_travel_time
 name: Waze Travel Time
 vendor: Waze (Google)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Waze Privacy Policy
   url: https://support.google.com/waze/answer/12075406
-  version: Not dated
+  version: Last modified 8 July 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Waze Mobile Ltd. (Tel Aviv)
   country: IL
-  role: controller
+  role: controller; owned by Google
   source: https://support.google.com/waze/answer/12075406
-categories:
-- location
 stated_data:
-  statement: Personal information you provide, and how often and how long you use the services, your device type
-    and unique identifiers.
+  statement: Name, email, phone; home, work and favourite places; searches; detailed location and route history, sometimes
+    when the app is closed; reports, messages and voice; calendar if you connect it; ads you view; device type, IP address,
+    unique identifiers and linked apps.
   source: https://support.google.com/waze/answer/12075406
 recipients:
-  statement: 'Google companies, including de-identified location and route data; other Waze users, for what you post;
-    hosting providers; law enforcement; and a buyer of the business. Says contact details aren''t shared
-    with advertisers without permission.'
+  statement: Google companies, including Google Ads and its maps services (de-identified location and routes); other Waze
+    users, for what you post; hosting and support suppliers; services you link; police and authorities; and a buyer of the
+    business. Advertisers get your contact details only if you ask.
   source: https://support.google.com/waze/answer/12075406
 regions:
-  statement: 'Cloud or hosting services that may be in the European Union, the United States and possibly other
-    countries.'
+  statement: Servers around the world. Cloud and hosting services may be in the European Union, the United States and possibly
+    other countries.
   source: https://support.google.com/waze/answer/12075406
 transfers:
-  statement: 'Data may be held in countries outside your own; no safeguards are named.'
-  source: https://support.google.com/waze/answer/12075406
-training:
-  statement: Not stated in the policy.
+  statement: No legal safeguards are named. It says the policy's protections apply wherever data is processed.
   source: https://support.google.com/waze/answer/12075406
 retention:
-- data: Account and usage data
-  period: Some you can delete whenever you like, some is deleted automatically, some is kept longer when necessary
+- data: Home, work, favourites, email and other account details
+  period: Until you remove them
   source: https://support.google.com/waze/answer/12075406
+- data: Some usage data, such as how many reports you made
+  period: Until you delete your account
+  source: https://support.google.com/waze/answer/12075406
+- data: Data with a set lifetime, such as connected calendar events
+  period: Set by the reason it was collected; calendar events are deleted after they happen
+  source: https://support.google.com/waze/answer/12075406
+- data: Data kept for security, fraud, tax, accounting or legal reasons
+  period: Longer; no period given
+  source: https://support.google.com/waze/answer/12075406
+- data: Data in a deleted account
+  period: Generally gone about 2 months after you ask
+  source: https://support.google.com/waze/answer/12075406
+answers:
+  purposes:
+    statement: Give routes and traffic alerts, improve maps and services, personalise content and ads, measure ads and performance,
+      contact you, send marketing, prevent fraud and abuse, and follow the law.
+    source: https://support.google.com/waze/answer/12075406
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell, rent or lease personal information, or "share" it as California law defines that.
+    source: https://support.google.com/waze/answer/12075406
+  advertising:
+    answer: 'yes'
+    statement: Used for ads chosen by location, route, searches and saved places, through Google's ad technology, and for
+      marketing emails. You can turn off personalised ads in the app's privacy settings and unsubscribe from emails. Other
+      ads stay.
+    source: https://support.google.com/waze/answer/12075406
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://support.google.com/waze/answer/12075406
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://support.google.com/waze/answer/12075406
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://support.google.com/waze/answer/12075406
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://support.google.com/waze/answer/12075406
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://support.google.com/waze/answer/12075406
+  access:
+    answer: 'yes'
+    statement: See your details in account settings and your route history on the website, and download an archive of your
+      data there. The archive needs an account with an email address.
+    source: https://support.google.com/waze/answer/12075406
+  correction:
+    answer: 'yes'
+    statement: Update your phone, name, photo and saved places in the app's settings.
+    source: https://support.google.com/waze/answer/12075406
+  deletion:
+    answer: 'yes'
+    statement: Delete your account in the app's privacy settings or on the Waze website. Backups can take longer, and some
+      data may be kept for legal or security reasons.
+    source: https://support.google.com/waze/answer/12075406
+  object_or_limit:
+    answer: some
+    statement: 'EU, UK, Israel and Brazil: both. It says many US state laws let you opt out of some profiling and targeted
+      ads. Anyone can turn off personalised ads.'
+    source: https://support.google.com/waze/answer/12075406
+  withdraw_consent:
+    answer: some
+    statement: At any time, in the sections for Europe and Brazil. Elsewhere the policy only points to the app's privacy settings.
+    source: https://support.google.com/waze/answer/12075406
+  complain:
+    answer: some
+    statement: 'EU, UK, Israel and Brazil: your local data protection authority.'
+    source: https://support.google.com/waze/answer/12075406
+  requests:
+    statement: Use the app's privacy settings or the Waze website, or email Waze and its data protection office at privacy@waze.com.
+      US users can ask it to think again about a refusal by replying to the support email.
+    source: https://support.google.com/waze/answer/12075406
 user_controls:
-- statement: Waze says it does not sell, rent or lease your personal information to third parties.
+- statement: Turn off personalised ads in the app's privacy settings.
+  source: https://support.google.com/waze/answer/12075406
+- statement: Invisible Mode hides you from other users on the map. Waze still collects your location and routes.
   source: https://support.google.com/waze/answer/12075406
 notes:
 - The integration sends the origin and destination you configure, often your home's coordinates.
+- The policy is about the Waze app and website, which use an account. This integration uses no Waze account.
+gaps:
+- The Waze Cookie Policy and the table of data categories for US state laws have not been read.

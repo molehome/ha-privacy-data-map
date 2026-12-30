@@ -3,7 +3,8 @@ domain: coinbase
 name: Coinbase
 vendor: Coinbase
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
 policies:
@@ -12,6 +13,7 @@ policies:
   version: Last updated 27 May 2026
 scope:
 - global
+categories: []
 controllers:
 - name: Coinbase, Inc.
   country: US
@@ -25,41 +27,112 @@ controllers:
   country: AU
   role: service provider for Australian residents
   source: https://www.coinbase.com/legal/privacy
-categories: []
+- name: Coinbase Singapore Pte. Ltd.
+  country: SG
+  role: service provider for residents of Singapore, New Zealand, Taiwan, the Philippines, Hong Kong, South Korea and the
+    UAE
+  source: https://www.coinbase.com/legal/privacy
 stated_data:
-  statement: Contact details, date of birth and nationality; identity documents and biometric data used to verify you;
-    bank account, card and tax numbers; wallet addresses; each transaction's sender, recipient, amount and time; app
-    preferences; device, browser and IP address; and how you use the services.
+  statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary;
+    bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device,
+    IP address and usage; GPS location if you allow it.
   source: https://www.coinbase.com/legal/privacy
 recipients:
-  statement: Coinbase companies, services you link, other crypto providers under the Travel Rule, advisers, regulators,
-    tax authorities and police, a buyer of the business, and suppliers for identity checks, payments, hosting, analytics
-    and marketing. Conversion data, including IP address, goes to advertisers such as Meta and AppLovin.
+  statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax authorities
+    and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups such as Stand
+    With Crypto; and advertisers such as Meta and AppLovin.
   source: https://www.coinbase.com/legal/privacy
 regions:
-  statement: May be moved, stored and processed anywhere in the world, including Ireland, Germany, Singapore, the UK,
-    the US and the Philippines.
+  statement: Anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines.
   source: https://www.coinbase.com/legal/privacy
 transfers:
-  statement: EEA, Swiss and UK data moves mainly under the European Commission's Standard Contractual Clauses. Coinbase
-    is also certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
+  statement: 'EEA, Swiss and UK data: mainly the European Commission''s Standard Contractual Clauses, plus the EU-US, UK and
+    Swiss-US Data Privacy Frameworks. Brazil: clauses approved by its data protection authority. Argentina: the European clauses.
+    No protection is named for other countries.'
   source: https://www.coinbase.com/legal/privacy
 retention:
 - data: Personal information
-  period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect interests;
-    varies by country
+  period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect its own or others'
+    interests; varies by country
   source: https://www.coinbase.com/legal/privacy
 - data: Biometric information
-  period: As long as financial regulation or other law requires
+  period: As long as financial regulation or other law requires. Outside identity checkers follow their own policies
   source: https://www.coinbase.com/legal/privacy
 - data: Pseudonymised information and your user ID
   period: May be kept to study usage and improve services; no period given
   source: https://www.coinbase.com/legal/privacy
+answers:
+  purposes:
+    statement: Run your account and transactions, check your identity, give support, prevent fraud and account takeovers,
+      meet legal duties, personalise and improve services, do research, and send marketing and promotions.
+    source: https://www.coinbase.com/legal/privacy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.coinbase.com/legal/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used for targeted marketing. Data such as your IP address goes to advertisers such as Meta and AppLovin so
+      they can target adverts. You can opt out of marketing messages in your account settings, through support or at dpo@coinbase.com.
+    source: https://www.coinbase.com/legal/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.coinbase.com/legal/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.coinbase.com/legal/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.coinbase.com/legal/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.coinbase.com/legal/privacy
+  automated_decisions:
+    answer: 'yes'
+    statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent behaviour
+      and prevent account takeovers.
+    source: https://www.coinbase.com/legal/privacy
+  access:
+    answer: some
+    statement: Ask for a copy in the Privacy Rights Dashboard or through support. Depends on where you live. Where the law
+      gives no such right, Coinbase decides whether to allow it.
+    source: https://www.coinbase.com/legal/privacy
+  correction:
+    answer: some
+    statement: Edit some of it on your profile or account page, and ask for the rest. Depends on where you live. Where the
+      law gives no such right, Coinbase decides whether to allow it.
+    source: https://www.coinbase.com/legal/privacy
+  deletion:
+    answer: some
+    statement: Ask to have it erased, unless the law requires it to be kept. Depends on where you live. Where the law gives
+      no such right, Coinbase decides whether to allow it.
+    source: https://www.coinbase.com/legal/privacy
+  object_or_limit:
+    answer: some
+    statement: You may be able to do both, including for direct marketing. Depends on where you live. Where the law gives
+      no such right, Coinbase decides whether to allow it.
+    source: https://www.coinbase.com/legal/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+    source: https://www.coinbase.com/legal/privacy
+  complain:
+    answer: some
+    statement: To the national authority in the EEA, Switzerland, the UK, Australia, the Philippines, India, Canada, Brazil
+      and Argentina. Elsewhere it only offers complaints to Coinbase itself.
+    source: https://www.coinbase.com/legal/privacy
+  requests:
+    statement: Use the Privacy Rights Dashboard in your account, the Support Portal, or email the data protection officer
+      at dpo@coinbase.com. It may check who you are first.
+    source: https://www.coinbase.com/legal/privacy
 user_controls:
-- statement: Ask for a copy, a correction, deletion, or a limit on use through the Privacy Rights Dashboard, the Support
-    Portal or dpo@coinbase.com. What you can ask for depends on where you live.
-  source: https://www.coinbase.com/legal/privacy
 - statement: Turn off marketing messages in your account settings.
+  source: https://www.coinbase.com/legal/privacy
+- statement: GPS location, camera and photos are used only if you allow them in your device settings.
   source: https://www.coinbase.com/legal/privacy
 by_region:
   EU:
@@ -80,8 +153,108 @@ by_region:
       country: DE
       role: joint controller
       source: https://www.coinbase.com/legal/privacy
+    stated_data:
+      statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary;
+        bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device,
+        IP address and usage; GPS location if you allow it.
+      source: https://www.coinbase.com/legal/privacy
+    recipients:
+      statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax authorities
+        and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups such as
+        Stand With Crypto; and advertisers such as Meta and AppLovin.
+      source: https://www.coinbase.com/legal/privacy
+    regions:
+      statement: Anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines.
+      source: https://www.coinbase.com/legal/privacy
+    transfers:
+      statement: Mainly the European Commission's Standard Contractual Clauses. Also adequacy decisions, exemptions in data
+        protection law, and the EU-US Data Privacy Framework.
+      source: https://www.coinbase.com/legal/privacy
+    retention:
+    - data: Personal information
+      period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect its own
+        or others' interests; varies by country
+      source: https://www.coinbase.com/legal/privacy
+    - data: Biometric information
+      period: As long as financial regulation or other law requires. Outside identity checkers follow their own policies
+      source: https://www.coinbase.com/legal/privacy
+    - data: Pseudonymised information and your user ID
+      period: May be kept to study usage and improve services; no period given
+      source: https://www.coinbase.com/legal/privacy
+    answers:
+      purposes:
+        statement: Run your account and transactions, check your identity, give support, prevent fraud and account takeovers,
+          meet legal duties, personalise and improve services, do research, and send marketing and promotions.
+        source: https://www.coinbase.com/legal/privacy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      advertising:
+        answer: 'yes'
+        statement: Used for targeted marketing. Data such as your IP address goes to advertisers such as Meta and AppLovin
+          so they can target adverts. You can opt out of marketing messages in your account settings, through support or at
+          dpo@coinbase.com.
+        source: https://www.coinbase.com/legal/privacy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      automated_decisions:
+        answer: 'yes'
+        statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent behaviour
+          and prevent account takeovers.
+        source: https://www.coinbase.com/legal/privacy
+      access:
+        answer: 'yes'
+        statement: Ask for a copy in the Privacy Rights Dashboard or through support.
+        source: https://www.coinbase.com/legal/privacy
+      correction:
+        answer: 'yes'
+        statement: Edit it on your profile or account page, or ask through support or by email.
+        source: https://www.coinbase.com/legal/privacy
+      deletion:
+        answer: 'yes'
+        statement: Ask to have it erased. Some is kept where the law or Coinbase's retention rules require.
+        source: https://www.coinbase.com/legal/privacy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: where the reason is a legitimate interest or the public interest, or for direct marketing.'
+        source: https://www.coinbase.com/legal/privacy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+        source: https://www.coinbase.com/legal/privacy
+      complain:
+        answer: 'yes'
+        statement: To your country's data protection authority. It gives details for Ireland's Data Protection Commission
+          and Luxembourg's CNPD.
+        source: https://www.coinbase.com/legal/privacy
+      requests:
+        statement: Use the Privacy Rights Dashboard in your account, the Support Portal, or email the data protection officer
+          at dpo@coinbase.com. It may check who you are first.
+        source: https://www.coinbase.com/legal/privacy
+    user_controls:
+    - statement: Turn off marketing messages in your account settings.
+      source: https://www.coinbase.com/legal/privacy
+    - statement: GPS location, camera and photos are used only if you allow them in your device settings.
+      source: https://www.coinbase.com/legal/privacy
     notes:
     - The policy says Coinbase Luxembourg S.A. will soon become a joint controller for EEA customers.
+    - Coinbase Financial Services Europe Limited (Cyprus) provides regulated investment services in the EEA.
+    settled: '2026-12-30'
   GB:
     policies:
     - title: Coinbase Global Privacy Policy
@@ -92,8 +265,108 @@ by_region:
       country: GB
       role: service provider for UK residents (e-money and digital asset services)
       source: https://www.coinbase.com/legal/privacy
+    stated_data:
+      statement: Name, contact details, birth date, nationality, ID documents, biometrics from photos or videos, job and salary;
+        bank, card and tax numbers, income and wealth; wallets and transactions; settings, messages, call recordings; device,
+        IP address and usage; GPS location if you allow it.
+      source: https://www.coinbase.com/legal/privacy
+    recipients:
+      statement: Coinbase companies; services you link; other crypto providers (Travel Rule); advisers, regulators, tax authorities
+        and police; a buyer; suppliers for ID checks, payments, hosting, support, analytics and marketing; groups such as
+        Stand With Crypto; and advertisers such as Meta and AppLovin.
+      source: https://www.coinbase.com/legal/privacy
+    regions:
+      statement: Anywhere in the world, including Ireland, Germany, Singapore, the UK, the US and the Philippines.
+      source: https://www.coinbase.com/legal/privacy
+    transfers:
+      statement: Mainly the European Commission's Standard Contractual Clauses. Also adequacy decisions, exemptions in data
+        protection law, and the UK Extension to the EU-US Data Privacy Framework.
+      source: https://www.coinbase.com/legal/privacy
+    retention:
+    - data: Personal information
+      period: As long as needed for the services, legal duties such as anti-money-laundering rules, or to protect its own
+        or others' interests; varies by country
+      source: https://www.coinbase.com/legal/privacy
+    - data: Biometric information
+      period: As long as financial regulation or other law requires. Outside identity checkers follow their own policies
+      source: https://www.coinbase.com/legal/privacy
+    - data: Pseudonymised information and your user ID
+      period: May be kept to study usage and improve services; no period given
+      source: https://www.coinbase.com/legal/privacy
+    answers:
+      purposes:
+        statement: Run your account and transactions, check your identity, give support, prevent fraud and account takeovers,
+          meet legal duties, personalise and improve services, do research, and send marketing and promotions.
+        source: https://www.coinbase.com/legal/privacy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      advertising:
+        answer: 'yes'
+        statement: Used for targeted marketing. Data such as your IP address goes to advertisers such as Meta and AppLovin
+          so they can target adverts. You can opt out of marketing messages in your account settings, through support or at
+          dpo@coinbase.com.
+        source: https://www.coinbase.com/legal/privacy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://www.coinbase.com/legal/privacy
+      automated_decisions:
+        answer: 'yes'
+        statement: It may use automated decisions to verify accounts and their activity, detect suspicious or fraudulent behaviour
+          and prevent account takeovers.
+        source: https://www.coinbase.com/legal/privacy
+      access:
+        answer: 'yes'
+        statement: Ask for a copy in the Privacy Rights Dashboard or through support.
+        source: https://www.coinbase.com/legal/privacy
+      correction:
+        answer: 'yes'
+        statement: Edit it on your profile or account page, or ask through support or by email.
+        source: https://www.coinbase.com/legal/privacy
+      deletion:
+        answer: 'yes'
+        statement: Ask to have it erased. Some is kept where the law or Coinbase's retention rules require.
+        source: https://www.coinbase.com/legal/privacy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: where the reason is a legitimate interest or the public interest, or for direct marketing.'
+        source: https://www.coinbase.com/legal/privacy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+        source: https://www.coinbase.com/legal/privacy
+      complain:
+        answer: 'yes'
+        statement: To the Information Commissioner's Office.
+        source: https://www.coinbase.com/legal/privacy
+      requests:
+        statement: Use the Privacy Rights Dashboard in your account, the Support Portal, or email the data protection officer
+          at dpo@coinbase.com. It may check who you are first.
+        source: https://www.coinbase.com/legal/privacy
+    user_controls:
+    - statement: Turn off marketing messages in your account settings.
+      source: https://www.coinbase.com/legal/privacy
+    - statement: GPS location, camera and photos are used only if you allow them in your device settings.
+      source: https://www.coinbase.com/legal/privacy
+    settled: '2026-12-30'
 notes:
-- The integration reads account balances and exchange rates with an API key. Home Assistant recommends giving the key
-  View permission only (https://www.home-assistant.io/integrations/coinbase/).
+- The integration reads account balances and exchange rates with an API key. Home Assistant recommends giving the key View
+  permission only (https://www.home-assistant.io/integrations/coinbase/).
+- People in other countries deal with other Coinbase companies, including ones in India, Brazil and Bermuda.
 gaps:
 - The separate United States Privacy Notice (https://www.coinbase.com/legal/unitedstates-privacy-notice) has not been read.
+  It covers US residents' rights, and may say whether data is sold.

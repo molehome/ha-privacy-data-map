@@ -3,38 +3,109 @@ domain: wallbox
 name: Wallbox
 vendor: Wallbox
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Wallbox UK privacy policy
   url: https://wallbox.com/en_uk/privacy-policy
-  version: Not dated
+  version: Published and updated 1 December 2020
 scope:
 - GB
-controllers:
-- name: WALLBOX UK Ltd
-  country: GB
-  role: controller
-  source: https://wallbox.com/en_uk/privacy-policy
 categories:
 - energy
 - location
+controllers:
+- name: WALLBOX UK Ltd
+  country: GB
+  role: controller, with its group companies
+  source: https://wallbox.com/en_uk/privacy-policy
 stated_data:
-  statement: Personal information Wallbox collects, stores, uses and shares, as described in the policy.
+  statement: Name, address, username, password, email, phone; how you use the charging service, including preferences, settings
+    and amount charged; device identification; data from your face if you use face recognition; feedback; and education and
+    work history if you apply for a job.
   source: https://wallbox.com/en_uk/privacy-policy
 recipients:
-  statement: 'Wallbox group companies; face, fingerprint and voice recognition suppliers for devices that use them;
-    payment, delivery, marketing and IT providers; credit reference agencies for unpaid bills; insurers,
-    banks and auditors; and authorities.'
+  statement: Group companies; suppliers of face, fingerprint and voice recognition; payment, delivery, marketing, hosting
+    and IT suppliers; partner companies, for marketing; services you link; credit reference agencies for unpaid bills; insurers,
+    bank, administrators and auditors; and authorities.
   source: https://wallbox.com/en_uk/privacy-policy
 regions:
-  statement: 'Says it won''t transfer data outside the EEA unless agreed with you first.'
+  statement: Not outside the European Economic Area unless agreed with you first. No countries are named.
   source: https://wallbox.com/en_uk/privacy-policy
 transfers:
-  statement: Unless agreed with you beforehand, Wallbox says it will not transfer your personal information outside
-    the EEA.
+  statement: It says it won't send your data outside the EEA unless agreed with you first. No safeguards are named for when
+    you do agree.
   source: https://wallbox.com/en_uk/privacy-policy
-training:
-  statement: Not stated in the policy.
+retention:
+- data: Personal information
+  period: As long as its purpose needs, while you have an account, or until you unsubscribe; no periods are given
   source: https://wallbox.com/en_uk/privacy-policy
+answers:
+  purposes:
+    statement: Run your account and the charging service, send notifications, build a profile of you, answer you, market its
+      own and other companies' products, and handle job applications.
+    source: https://wallbox.com/en_uk/privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://wallbox.com/en_uk/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Your profile goes to partner companies to send you marketing for its products and theirs. Wallbox's own marketing
+      messages need your agreement. You can unsubscribe by email link, dpo@wallbox.com or phone, and object to direct marketing.
+    source: https://wallbox.com/en_uk/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://wallbox.com/en_uk/privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://wallbox.com/en_uk/privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://wallbox.com/en_uk/privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://wallbox.com/en_uk/privacy-policy
+  automated_decisions:
+    answer: some
+    statement: It automatically builds a profile of you from your sign-up details and charging use, and passes profiles on
+      for marketing. It doesn't describe any other automated decisions.
+    source: https://wallbox.com/en_uk/privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data, and in some cases get what you gave it in a machine-readable format.
+    source: https://wallbox.com/en_uk/privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask for mistakes to be corrected.
+    source: https://wallbox.com/en_uk/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: In certain situations.
+    source: https://wallbox.com/en_uk/privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: object to direct marketing at any time, to automated decisions with legal or similar effects, and in
+      some other cases; and restrict use in certain circumstances.'
+    source: https://wallbox.com/en_uk/privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time. Wallbox may still collect data about your use of the service in anonymous form.
+    source: https://wallbox.com/en_uk/privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the Information Commissioner's Office, on 0303 123 1113.
+    source: https://wallbox.com/en_uk/privacy-policy
+  requests:
+    statement: Email dpo@wallbox.com, call +34 932 209 976 or write to it in Barcelona. You need to send proof of identity
+      and address, such as a copy of your passport and a recent bill.
+    source: https://wallbox.com/en_uk/privacy-policy
+gaps:
+- The policy says it covers only Wallbox's UK website, but it also describes the myWallbox account, the app and the charging
+  service.

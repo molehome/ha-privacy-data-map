@@ -1,0 +1,27 @@
+domain: feedparser
+policies:
+  main:
+    controllers.0:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    stated_data:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    recipients:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    regions:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    transfers:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    retention.0:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    answers.requests:
+      section: sensor.feedparser
+      from: The RSS feed URL
+    answers.purposes:
+      section: sensor.feedparser
+      from: RSS feed custom component for Home Assistant which

@@ -3,7 +3,8 @@ domain: netatmo
 name: Netatmo
 vendor: Netatmo (Legrand)
 status: draft
-last_checked: '2026-12-21'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,53 +13,136 @@ policies:
   version: Amended 2 May 2018; updated 4 March 2021 and 6 May 2025
 scope:
 - global
+categories:
+- occupancy
+- images
+- audio
 controllers:
 - name: NETATMO SAS (Boulogne-Billancourt)
   country: FR
   role: controller
   source: https://legals.netatmo.com/
-categories:
-- occupancy
-- images
-- audio
 stated_data:
-  statement: Account data and the measurements collected by Netatmo's connected products (the policy's "Measurements");
-    camera events Netatmo hosts until you delete them or the period you set; weather station location if you agree to
-    appear on the WeatherMap.
+  statement: Email, password; name, addresses, phone, purchases; readings such as temperature, humidity, CO2 and noise; heating
+    schedule; product location, phone location if you agree; camera events, home occupancy; IP and MAC addresses. Face recognition
+    data stays on the camera's SD card.
   source: https://legals.netatmo.com/
 recipients:
-  statement: 'Named service providers include Microsoft Azure (cloud hosting of all product data), CROC (Russian users''
-    emails), ONLINE (France), Mailchimp and Zendesk (US).'
+  statement: Microsoft Azure, Amazon, ONLINE, OVH and CROC (Russian users' emails) for hosting; Stripe; Adobe; Mailchimp;
+    Zendesk; Google; social platforms if you agree; people you invite; weather partners if you agree; and where the law requires.
+    Anonymised data may go to advertisers and others.
   source: https://legals.netatmo.com/
 regions:
-  statement: Product and service data is hosted on Microsoft Azure data centres in the Netherlands.
+  statement: Product and service data is on Microsoft Azure in the Netherlands. Older product data and backups are with ONLINE
+    and OVH in France, web apps with Amazon in Ireland, support data with Zendesk in Germany, and Russian users' emails in
+    Russia.
   source: https://legals.netatmo.com/
 transfers:
-  statement: Some providers (Mailchimp, Zendesk, social platforms) receive data in the US; the policy cites Privacy
-    Shield and, for Zendesk, the EU Standard Contractual Clauses.
-  source: https://legals.netatmo.com/
-training:
-  statement: Only with consent, a camera video you send to customer support may be used to improve Netatmo's algorithms.
-    No other use for training is stated.
+  statement: For the United States (Mailchimp, Zendesk, Google and social platforms), it relies on Privacy Shield and, for
+    Zendesk, also the European Commission's Standard Contractual Clauses.
   source: https://legals.netatmo.com/
 retention:
-- data: Account data
-  period: For the contractual relationship, until you ask for deletion at privacy@netatmo.com
+- data: Account and product data
+  period: Until you ask for deletion at privacy@netatmo.com, or after 3 years without use unless you object. Resetting a product
+    deletes its data
   source: https://legals.netatmo.com/
-- data: Inactive accounts
-  period: Deleted after 3 years of inactivity, unless you object
+- data: Weather station location and readings
+  period: 10 years from collection, held by partners for research and statistics
+  source: https://legals.netatmo.com/
+- data: Camera events
+  period: Until you delete them, or for the period you set
   source: https://legals.netatmo.com/
 - data: Customer service data
   period: Up to 6 years
   source: https://legals.netatmo.com/
-- data: Camera events
-  period: Until you delete them, or the period you set
+- data: App crash reports and usage statistics
+  period: 90 days
   source: https://legals.netatmo.com/
+- data: Invoices
+  period: 10 years from the end of the financial year
+  source: https://legals.netatmo.com/
+- data: Survey and contest data
+  period: 2 years
+  source: https://legals.netatmo.com/
+answers:
+  purposes:
+    statement: Run your account, products and orders, give support, research and improve products, send and measure marketing,
+      run surveys and contests, and, if you agree, show your station on its public WeatherMap.
+    source: https://legals.netatmo.com/
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legals.netatmo.com/
+  advertising:
+    answer: 'yes'
+    statement: Used for email and in-app offers, tailored to the products you use and buy, and your phone's advertising ID
+      is used to tailor campaigns. Unsubscribe in any email, object to tailoring, or refuse the ID on your phone.
+    source: https://legals.netatmo.com/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legals.netatmo.com/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legals.netatmo.com/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legals.netatmo.com/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://legals.netatmo.com/
+  automated_decisions:
+    answer: some
+    statement: 'Only profiling for marketing: it works out your interests from the products you use and bought. You can object.
+      No other automated decisions are mentioned.'
+    source: https://legals.netatmo.com/
+  access:
+    answer: 'yes'
+    statement: Ask to see your data, or get what you provided in an easily accessible format. Some of it is in the My Account
+      section.
+    source: https://legals.netatmo.com/
+  correction:
+    answer: 'yes'
+    statement: Change it in the My Account section or in the apps, or ask Netatmo.
+    source: https://legals.netatmo.com/
+  deletion:
+    answer: 'yes'
+    statement: Ask for deletion by email. Removing the app doesn't delete your data. If the service needs the data, you can
+      no longer use it.
+    source: https://legals.netatmo.com/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: ask for its use to be restricted, or object to it. If the service needs the data, you can no longer
+      use it.'
+    source: https://legals.netatmo.com/
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, where your data is used with your consent.
+    source: https://legals.netatmo.com/
+  complain:
+    answer: 'yes'
+    statement: To the French data protection authority, the CNIL.
+    source: https://legals.netatmo.com/
+  requests:
+    statement: Email the data protection officer at privacy@netatmo.com with documents that support your request. You should
+      get an answer within one month, or up to three for complex requests.
+    source: https://legals.netatmo.com/
 user_controls:
-- statement: Weather station data appears on the public WeatherMap only with your explicit consent; otherwise only you
-    see your station.
+- statement: The public WeatherMap is off by default and shows only outdoor data. Turn it off again in the station's settings.
+  source: https://legals.netatmo.com/
+- statement: Face recognition on indoor cameras is on by default. Turn it off in the Security app.
+  source: https://legals.netatmo.com/
+- statement: Delete camera events, or set how long they're kept, in the Security app.
+  source: https://legals.netatmo.com/
+- statement: Turn off app usage statistics in the app's settings.
   source: https://legals.netatmo.com/
 notes:
 - The policy still cites the EU-US Privacy Shield, which the EU Court of Justice invalidated in 2020.
-- Legrand's Home + Control app (also served by this integration) has its own policy at legals-legrand.netatmo.com,
-  which names Microsoft Azure for hosting and links back to this Netatmo policy.
+- Legrand's Home + Control app (also served by this integration) has its own policy at legals-legrand.netatmo.com, which names
+  Microsoft Azure for hosting and links back to this Netatmo policy.
+- If you agree, a camera video you send to customer support may be used to improve Netatmo's algorithms. The policy doesn't
+  say whether these use AI.
+- The page also holds a separate policy for the Netatmo Forum, in Spanish, which isn't used here.

@@ -1,0 +1,55 @@
+domain: hubspace
+policies:
+  main:
+    controllers.0:
+      section: About This Statement
+      from: describes the privacy practices of The Home
+      to: that link to this Privacy and Security Statement
+    stated_data:
+      section: What Do We Collect?
+      from: Name, email address, phone number, username
+      to: and other similar identifiers
+    recipients:
+      section: What Do We Collect?
+      from: Service providers that process information on our
+      to: Our affiliates and subsidiaries
+    retention.0:
+      section: What Do We Collect?
+      from: We retain the personal information we collect
+      to: after our relationship with you ends
+    answers.purposes:
+      section: How Do We Use Information?
+      from: To respond to you and provide you
+      to: To improve our business, products, and services
+    answers.sold:
+      section: What Do We Collect?
+      from: We may be compensated for this information
+      to: under certain state laws
+    answers.advertising:
+      section: Information Disclosures
+      from: With advertising and marketing partners
+      to: better understand your preferences and interests
+    answers.automated_decisions:
+      section: State Privacy Rights & Report
+      from: Right to Opt Out of Profiling
+      to: to which this right applies
+    answers.access:
+      section: State Privacy Rights & Report
+      from: Right to Know and Access
+      to: we have collected about them
+    answers.correction:
+      section: State Privacy Rights & Report
+      from: 'Right to Correct: Consumers have'
+      to: correct inaccurate personal information
+    answers.deletion:
+      section: State Privacy Rights & Report
+      from: 'Right to Delete: Consumers have'
+      to: personal information for certain purposes
+    answers.object_or_limit:
+      section: State Privacy Rights & Report
+      from: Right to Limit the Use of Sensitive
+      to: certain purposes permitted under law
+    answers.requests:
+      section: State Privacy Rights & Report
+      from: If you would like to submit a
+      to: please visit the customer service desk

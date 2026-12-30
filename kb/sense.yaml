@@ -3,38 +3,109 @@ domain: sense
 name: Sense
 vendor: Sense
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Sense privacy policy
   url: https://sense.com/privacy/
-  version: Not dated
+  version: Last updated 30 October 2023
 scope:
 - global
-controllers:
-- name: Sense
-  country: Not stated
-  role: controller
-  source: https://sense.com/privacy/
 categories:
 - energy
 - occupancy
+controllers:
+- name: Sense Labs, Inc.
+  country: US
+  role: Not stated
+  source: https://sense.com/privacy/
 stated_data:
-  statement: The Sense monitor analyses your home's electricity use to work out which devices are in use; a subset
-    of this data is sent to and stored on Sense's servers. The app also collects account and location data.
+  statement: Detailed electricity use and guesses at which devices are running, partly sent to its servers; name, phone, email,
+    location; your home, appliances, smart devices, utility account and bills; purchases and addresses; app use and crashes;
+    IP address, device ID and browsing.
   source: https://sense.com/privacy/
 recipients:
-  statement: Service providers for research, customer support and their services, and others where the law requires.
+  statement: Suppliers and consultants; resellers, installers and programme providers, for research, support or their own
+    services; advertising and analytics companies, such as Meta; anyone you agree to; authorities, or to protect rights and
+    safety; and a buyer of the business.
   source: https://sense.com/privacy/
 regions:
-  statement: 'Sense''s servers are in the United States; data may also be processed in the UK, the EU, Australia and
-    other countries.'
+  statement: May be stored and processed in the United States and in other countries, which aren't named.
   source: https://sense.com/privacy/
 transfers:
-  statement: 'To the United States and other countries outside the EEA and UK, using Standard Contractual Clauses.'
+  statement: Not stated in the policy.
   source: https://sense.com/privacy/
-training:
-  statement: 'Uses AI to build a virtual model of your home from your electricity use. It doesn''t say whether your
-    data trains AI models.'
+retention:
+- data: Personal information
+  period: 'No fixed period: as long as reasonably necessary, for example to provide the service or protect its rights'
   source: https://sense.com/privacy/
+answers:
+  purposes:
+    statement: Run and improve the service, find ways to save energy, send alerts and usage summaries, give support, combine
+      with data from others to understand your needs, and send personalised offers and adverts.
+    source: https://sense.com/privacy/
+  sold:
+    answer: some
+    statement: 'It says it doesn''t sell or "share" data now. In the 12 months before the policy''s date it had, for online
+      advertising: identifiers and online activity.'
+    source: https://sense.com/privacy/
+  advertising:
+    answer: 'yes'
+    statement: Used for personalised offers and adverts, and advertising companies may get data on your online activity. Unsubscribe
+      from emails, or email privacy@sense.com to stop sharing with third parties.
+    source: https://sense.com/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sense.com/privacy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sense.com/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sense.com/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sense.com/privacy/
+  automated_decisions:
+    answer: 'no'
+    statement: For US states other than California, it says it doesn't do profiling. The rest of the policy doesn't mention
+      automated decisions.
+    source: https://sense.com/privacy/
+  access:
+    answer: 'yes'
+    statement: Anyone can contact Sense to see their data. Californians have a right to a copy, and people in some other US
+      states may have one.
+    source: https://sense.com/privacy/
+  correction:
+    answer: 'yes'
+    statement: Email changes to your information. Californians have a right to correction, and people in some other US states
+      may have one.
+    source: https://sense.com/privacy/
+  deletion:
+    answer: some
+    statement: After you end the service and remove the monitor, you can ask for your product and purchase data to be deleted.
+      Californians have a wider right, and people in some other US states may have one.
+    source: https://sense.com/privacy/
+  object_or_limit:
+    answer: some
+    statement: You can opt out of sharing with third parties and of promotional emails. No general right to object or limit
+      use is given.
+    source: https://sense.com/privacy/
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sense.com/privacy/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sense.com/privacy/
+  requests:
+    statement: Email privacy@sense.com or write to the Privacy Officer, Sense Labs, Inc., 485 Massachusetts Avenue, Cambridge,
+      MA 02139. It may check who you are. In some US states you can appeal a refusal.
+    source: https://sense.com/privacy/

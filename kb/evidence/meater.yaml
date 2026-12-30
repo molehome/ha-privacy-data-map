@@ -1,0 +1,71 @@
+domain: meater
+policies:
+  main:
+    controllers.0:
+      section: Overview
+      from: Apption Labs Limited (“Apption Labs”, “we”
+      to: protecting your personal information
+    stated_data:
+      section: Information Collected
+      from: Full name, email address, phone number
+      to: user preferences, customer service communications
+    recipients:
+      section: Data Sharing with Third Parties
+      from: We may share your personal information with our
+      to: providing Services to you
+    regions:
+      section: International Transfers
+      from: Personal information may be accessed by us
+      to: elsewhere in the world
+    transfers:
+      section: International Transfers
+      from: If you are in the European Economic Area
+      to: Standard Contractual Clauses
+    retention.0:
+      section: Data Security & Retention
+      from: Apption Labs will retain your personal information
+      to: required by contract or law
+    retention.1:
+      section: Data Security & Retention
+      from: Anonymous and aggregated information may be stored indefinitely
+    answers.purposes:
+      section: Use of Personal Information
+      from: To provide you with the Services
+      to: laws, rules, and regulations
+    answers.sold:
+      section: Use of Personal Information
+      from: Apption Labs does not provide your personal information
+      to: business and marketing partners
+    answers.advertising:
+      section: Interest-Based Advertising
+      from: We work with digital advertising, marketing
+      to: select third party advertisers
+    answers.automated_decisions:
+      section: 'Relationship-Specific Details: Automated Processing or Profiling'
+      from: Does this product/service/process use automated processing
+      to: affect the rights of data subjects
+    answers.access:
+      section: Your Privacy Rights
+      from: Access the personal information we have obtained
+      to: if any
+    answers.correction:
+      section: Your Privacy Rights
+      from: Correct your personal information
+    answers.deletion:
+      section: Your Privacy Rights
+      from: Delete your personal information
+    answers.object_or_limit:
+      section: Your Privacy Rights
+      from: Object to, restrict, or opt out of
+      to: information to third parties
+    answers.withdraw_consent:
+      section: 'Relationship-Specific Details: Legal Basis for Processing'
+      from: you may withdraw your consent at any time
+      to: privacy@apptionlabs.com
+    answers.complain:
+      section: Your Privacy Rights
+      from: Lodge a complaint with a supervising government authority
+    answers.requests:
+      section: Your Privacy Rights
+      from: To submit a privacy request, click on
+      to: You may also contact us at

@@ -1,0 +1,58 @@
+domain: growatt_server
+policies:
+  main:
+    controllers.0:
+      section: Footer
+      from: © Growatt New Energy All Rights Reserved
+    stated_data:
+      section: I. Collected corporate data and purpose
+      from: The data we collect depends on how
+      to: (account number and password)
+    recipients:
+      section: II. With whom does Growatt share your company information?
+      from: Our group companies, or partners who deal
+      to: after obtaining our consent
+    regions:
+      section: VI. How your corporate data is transferred globally
+      from: may be processed in the country where
+      to: accessed from these countries
+    transfers:
+      section: VI. How your corporate data is transferred globally
+      from: we use various legal mechanisms, such as
+      to: prior to cross-border data transfer
+    retention.0:
+      section: VII. Data storage
+      from: We store business information collected from you
+      to: we will delete or anonymize it
+    answers.purposes:
+      section: I. Collected corporate data and purpose
+      from: Collecting this information allows us to better
+      to: performance of our systems and equipment
+    answers.access:
+      section: VIII. Your data protection rights
+      from: You have the right to ask for
+      to: information we hold about you
+    answers.correction:
+      section: VIII. Your data protection rights
+      from: You have the right to correct any
+      to: hold about your data
+    answers.deletion:
+      section: VIII. Your data protection rights
+      from: you may request that the data we
+      to: removed from our records
+    answers.object_or_limit:
+      section: VIII. Your data protection rights
+      from: Under certain conditions, the right to restrict
+      to: such as direct marketing
+    answers.withdraw_consent:
+      section: IX. Agree to this agreement
+      from: You can withdraw your consent at any
+      to: service@ginverter.com
+    answers.complain:
+      section: IV. How to access or modify your corporate data
+      from: you can contact a legal data protection
+      to: data protection agencies can be found
+    answers.requests:
+      section: IV. How to access or modify your corporate data
+      from: If you would like to exercise the
+      to: harmful to the privacy of others

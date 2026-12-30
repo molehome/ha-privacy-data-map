@@ -1,0 +1,82 @@
+domain: switchbot_cloud
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: SWITCHBOT INC (or WONDERLABS
+      to: respect and protect the personal information
+    stated_data:
+      section: 1.2.3 Usage information
+      from: our services will collect various device event
+      to: effective period you set
+    recipients:
+      section: 3. How we share and disclose your information
+      from: We also share personal information among our affiliates
+      to: merge with or be acquired by
+    regions:
+      section: 8. Transfer of personal information
+      from: are stored and processed at our company
+      to: Europe, United States or other countries
+    transfers:
+      section: 8.2 Transfers outside the EEA
+      from: Standard Contractual Clauses (SCCs)
+      to: of the SCCs' commitments
+    retention.0:
+      section: 7.2 Personal information storage
+      from: We will retain your personal information for
+      to: To resolve disputes
+    retention.1:
+      section: 1.2.3 Usage information
+      from: According to your subscription plan
+      to: automatically delete expired videos
+    retention.2:
+      section: 1.2.3 Usage information
+      from: We will keep operation logs
+      to: Previous logs will be overwritten
+    answers.purposes:
+      section: 1.3 How we use personal information
+      from: We primarily use this information to operate
+      to: and providing customer support
+    answers.sold:
+      section: 3. How we share and disclose your information
+      from: We do not sell your personal information
+    answers.advertising:
+      section: 1.3 How we use personal information
+      from: 'Marketing communications: With your consent'
+      to: opt out at any time by contacting us
+    answers.ai_processing:
+      section: 1.2.3 Usage information
+      from: when the AI function is turned on
+      to: third- party platforms for use
+    answers.ai_opt_out:
+      section: 1.2.3 Usage information
+      from: We will only collect your data and
+      to: withdraw your consent at any time
+    answers.access:
+      section: 4. Your right about your information
+      from: You have the right to request access
+      to: personal information pertaining to you
+    answers.correction:
+      section: 4. Your right about your information
+      from: You can access, correct and update certain
+      to: on our sites or Apps
+    answers.deletion:
+      section: 4. Your right about your information
+      from: If you need to delete your account
+      to: delete your personal information at your request
+    answers.object_or_limit:
+      section: 4. Your right about your information
+      from: 'The right to object: You may object'
+      to: outweighs your interests, rights, and freedoms
+    answers.withdraw_consent:
+      section: 4. Your right about your information
+      from: You also have the right to withdraw your
+      to: in accordance with your consent
+    answers.complain:
+      section: 10. Contact
+      from: If you are not satisfied with our response
+      to: to the local competent authorities
+    answers.requests:
+      section: 10. Contact
+      from: please submit a request at
+      to: within the time stipulated by law

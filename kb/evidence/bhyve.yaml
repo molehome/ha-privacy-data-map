@@ -1,0 +1,67 @@
+domain: bhyve
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Orbit Inc. (an affiliate of Husqvarna AB
+      to: to protect your personal information
+    stated_data:
+      section: We Process the following categories of Personal Information
+      from: product identifiers, product name, location data
+      to: use of partner integration
+    recipients:
+      section: How We Use and If We Share Your Information
+      from: We may work with third-party advertisers
+      to: relevant to you
+    regions:
+      section: Personal Information outside your Country of Residence
+      from: the personal information that we collect
+      to: Canada and the United States
+    transfers:
+      section: Personal Information outside your Country of Residence
+      from: we will take steps to protect your information
+      to: in such other third countries
+    retention.0:
+      section: Retention
+      from: Personal information will be retained only
+      to: unless otherwise required by law
+    answers.purposes:
+      section: How We Use and If We Share Your Information
+      from: To provide you with information, products
+      to: may be of interest to you
+    answers.sold:
+      section: How We Use and If We Share Your Information
+      from: Although we do not directly monetize
+      to: under certain privacy laws
+    answers.advertising:
+      section: How We Use and If We Share Your Information
+      from: We may work with third-party advertisers
+      to: interest profile of individual users
+    answers.automated_decisions:
+      section: How We Use and If We Share Your Information
+      from: may also append other data
+      to: interest profile of individual users
+    answers.access:
+      section: Accessing and Correcting Your Information
+      from: You can review the information we have
+      to: request access to or correction
+    answers.correction:
+      section: Accessing and Correcting Your Information
+      from: You can review the information we have
+      to: request access to or correction
+    answers.deletion:
+      section: Your Rights
+      from: Various jurisdictions may provide you
+      to: State Privacy Notices
+    answers.object_or_limit:
+      section: Your Rights
+      from: Various jurisdictions may provide you
+      to: State Privacy Notices
+    answers.withdraw_consent:
+      section: Your Rights
+      from: You may also withdraw your consent
+      to: reasonable prior written notice
+    answers.requests:
+      section: Contact Information
+      from: would like to exercise a data privacy right
+      to: orbit.privacy@husqvarnagroup.com

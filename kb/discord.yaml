@@ -4,22 +4,29 @@ name: Discord
 vendor: Discord
 status: draft
 last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Discord Privacy Policy
   url: https://discord.com/privacy
-  version: Last updated 23 November 2026
+  version: Last updated 23 November 2026, effective 15 December 2026
 scope:
 - global
-controllers:
-- name: Discord Netherlands BV (EEA); Discord Inc. elsewhere
-  country: NL/US
-  role: controller
-  source: https://discord.com/privacy
 categories: []
+controllers:
+- name: Discord Netherlands BV
+  country: NL
+  role: controller for people in the EEA
+  source: https://discord.com/privacy
+- name: Discord Inc.
+  country: US
+  role: controller for everyone else
+  source: https://discord.com/privacy
 stated_data:
-  statement: Content you add to the services, such as messages and voice messages, and information collected automatically.
+  statement: Username, email or phone, birthday; messages, files and voice messages; billing details; friends, servers, apps
+    and bots you use; activity, IP address and device details; advertising ID if you use sponsored content; data from linked
+    accounts, advertisers and data providers.
   source: https://discord.com/privacy
 recipients:
   statement: People who can see the spaces you post in; linked services and server bots; vendors for hosting, security,
@@ -28,15 +35,92 @@ recipients:
     parents or guardians, in some cases; and a buyer of the business.
   source: https://discord.com/privacy
 regions:
-  statement: Servers in the United States, and possibly in other countries.
+  statement: Servers in the United States, and possibly in other countries, which aren't named.
   source: https://discord.com/privacy
 transfers:
-  statement: Outside the EEA, Discord uses standard contractual clauses with UK addendums, and adequacy decisions
-    where they exist.
+  statement: Standard contractual clauses with UK addendums, or adequacy decisions. Discord also says it complies with the
+    EU-US and Swiss-US Data Privacy Frameworks and the UK Extension.
   source: https://discord.com/privacy
-training:
-  statement: Uses information to develop machine learning models that make Discord safer and better to use; settings
-    let you limit some of this.
+retention:
+- data: Personal information
+  period: Until it's no longer needed for its purposes or for legal compliance. Periods are in a separate data retention policy
+  source: https://discord.com/privacy
+answers:
+  purposes:
+    statement: Provide and personalise the service, keep it safe and enforce its rules, give support, estimate age groups,
+      show and measure sponsored content, advertise Discord, contact you, improve and develop features, and follow the law.
+    source: https://discord.com/privacy
+  sold:
+    answer: 'no'
+    statement: It says it doesn't sell your personal information. It does give limited data to advertising platforms and measurement
+      partners.
+    source: https://discord.com/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used to personalise and measure sponsored content, and to advertise Discord elsewhere, with limited data given
+      to ad platforms. Settings limit personalised sponsored content; in some places it needs your consent first. You can
+      unsubscribe from marketing messages.
+    source: https://discord.com/privacy
+  ai_training:
+    answer: 'yes'
+    statement: Used to develop machine-learning models that improve Discord, detect banned content or conduct and estimate
+      age groups. This can include reported or rule-breaking content and widely available content, such as public posts.
+    source: https://discord.com/privacy
+  ai_processing:
+    answer: 'yes'
+    statement: Machine learning may be used for the purposes in the policy. Automated systems also scan content for harm,
+      rank what you see and personalise sponsored content.
+    source: https://discord.com/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discord.com/privacy
+  ai_opt_out:
+    answer: some
+    statement: Settings limit the use of your data, including with machine learning, to improve Discord. No opt-out is given
+      for safety or age-group models.
+    source: https://discord.com/privacy
+  automated_decisions:
+    answer: some
+    statement: Automated systems may detect and act on banned content or conduct, and models help work out a user's age group
+      and what experience they get. It doesn't say whether a person checks.
+    source: https://discord.com/privacy
+  access:
+    answer: 'yes'
+    statement: Any user can request a copy in the "Data & Privacy" settings. It should arrive within 30 days.
+    source: https://discord.com/privacy
+  correction:
+    answer: some
+    statement: Any user can edit information in their account and messages they can still reach. A right to have wrong data
+      corrected applies in certain regions, including the EU and UK.
+    source: https://discord.com/privacy
+  deletion:
+    answer: 'yes'
+    statement: Any user can delete messages they can still reach, or their account. That deletes identifying information and
+      anonymises the rest; some content may be kept, including for legal reasons.
+    source: https://discord.com/privacy
+  object_or_limit:
+    answer: some
+    statement: Settings let users limit use for improving Discord, personalisation and sponsored content, depending on age
+      and place. Rights to object and to limit use apply in certain regions, including the EU and UK.
+    source: https://discord.com/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, mostly in the app. Features that need the data may then stop working.
+    source: https://discord.com/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://discord.com/privacy
+  requests:
+    statement: Use the settings in Discord, or email privacy@discord.com. The data protection officer is at dpo@discord.com.
+      People in the UK can also contact its representative, VeraSafe.
+    source: https://discord.com/privacy
+user_controls:
+- statement: Turn off the use of your data to improve Discord, to personalise it, or to choose sponsored content. What is
+    available can depend on your age and location.
   source: https://discord.com/privacy
 notes:
 - The integration sends notifications from Home Assistant to the Discord channels or users you choose.
+gaps:
+- The data retention policy, the page about local privacy laws and the Cookie Policy are separate and have not been read.

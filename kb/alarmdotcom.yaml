@@ -3,7 +3,8 @@ domain: alarmdotcom
 name: Alarm.com (alarmdotcom, custom)
 vendor: Alarm.com
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft), from a submission by jabone
 reviewed_by: null
 policies:
@@ -15,57 +16,115 @@ policies:
   version: No date shown
 scope:
 - US
-controllers:
-- name: Alarm.com Incorporated
-  country: US
-  role: processor for customers of an Authorized Service Provider (dealer); controller for website visitors
-  source: https://www.alarm.com/legal/privacy
 categories:
 - security
 - images
 - audio
 - location
 - energy
+controllers:
+- name: Alarm.com Incorporated
+  country: US
+  role: processor for customers of an Authorized Service Provider (dealer); controller for website visitors and others who
+    contact it directly
+  source: https://www.alarm.com/legal/privacy
 stated_data:
-  statement: Name, address, phone and email; system setup, IP addresses, device IDs, settings and modes; usage and alert
-    logs, electricity use, heating and cooling data; live and saved video and audio; location if you turn on location features;
-    and face measurements if you turn on facial recognition.
+  statement: Name, address, phone, email; IP addresses, device IDs, settings; usage and alert logs, electricity, heating and
+    cooling data; video and audio; call recordings and chat transcripts; if you use those features, location, connected car
+    data and face measurements (also from some business cameras).
   source: https://www.alarm.com/legal/privacy
 recipients:
   statement: Your dealer; the monitoring station the dealer chose; services you opt in to; suppliers bound to confidentiality;
-    affiliates and subsidiaries; a company it merges with or that buys part of it; and where the law requires or allows.
-    Advertising cookies may count as a sale or sharing under state law.
+    chatbot providers, including Salesforce and ZoomInfo; affiliates; a company it merges with or that buys part of it; and
+    for other lawful business purposes or as the law allows.
   source: https://www.alarm.com/legal/privacy
 regions:
   statement: Servers, the central database, offices and data centres are in the United States.
   source: https://www.alarm.com/legal/privacy
 transfers:
-  statement: For data from the EEA, UK and Switzerland, uses the European Commission's Standard Contractual Clauses and
-    is certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
-  source: https://www.alarm.com/legal/privacy
-training:
-  statement: 'Customer service calls and online chats may be recorded and analysed with AI. It doesn''t say whether
-    your data trains AI models.'
+  statement: For data from the EEA, UK and Switzerland, uses the European Commission's Standard Contractual Clauses and is
+    certified under the EU-US Data Privacy Framework, its UK Extension and the Swiss-US framework.
   source: https://www.alarm.com/legal/privacy
 retention:
 - data: Personal information
-  period: Not stated in the US policy.
+  period: Not stated in the policy.
   source: https://www.alarm.com/legal/privacy
 - data: Personal information (California residents)
-  period: To achieve the purposes it was collected for, and in some cases longer for legal, tax, accounting or audit purposes
+  period: As long as its purposes need, and in some cases longer for legal, tax, accounting or audit purposes
   source: https://alarm.com/legal/california-privacy-policy
-- data: Video, audio, face and location data
-  period: No separate period stated.
-  source: https://www.alarm.com/legal/privacy
+answers:
+  purposes:
+    statement: Provide and personalise the service, send notices, give support, offer you its own and its affiliates' products,
+      keep systems secure, prevent fraud, run the business, improve and develop products, and follow the law.
+    source: https://www.alarm.com/legal/privacy
+  sold:
+    answer: some
+    statement: Data collected by tracking technologies on its website and apps for interest-based adverts may count as a "sale"
+      or "sharing" under state laws. Face data isn't sold. It doesn't say whether other account or device data is.
+    source: https://www.alarm.com/legal/privacy
+  advertising:
+    answer: 'yes'
+    statement: Used to tell you about its own and affiliates' products, and for adverts based on your interests. You can opt
+      out of interest-based adverts, including by emailing privacy@alarm.com. No opt-out is given for its own product notices.
+    source: https://www.alarm.com/legal/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.alarm.com/legal/privacy
+  ai_processing:
+    answer: some
+    statement: 'For customer service calls and online chats: AI may monitor and analyse them, identify and help callers, and
+      make recommendations. AI isn''t mentioned for camera or device data.'
+    source: https://www.alarm.com/legal/privacy
+  ai_companies:
+    answer: some
+    statement: Data from calls and chats may be shared with the outside suppliers of the tools that handle them, some of which
+      use AI. It doesn't name an AI company.
+    source: https://www.alarm.com/legal/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.alarm.com/legal/privacy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.alarm.com/legal/privacy
+  access:
+    answer: some
+    statement: Customers can see some of their data on the profile and address book pages. A right to see it and get a copy
+      applies only in states with a privacy law, California included.
+    source: https://www.alarm.com/legal/privacy
+  correction:
+    answer: some
+    statement: Customers can update some of their data on the profile and address book pages. A right to correction applies
+      only in states with a privacy law, California included.
+    source: https://www.alarm.com/legal/privacy
+  deletion:
+    answer: some
+    statement: Customers can delete some of their data on the profile and address book pages. A right to deletion applies
+      only in states with a privacy law, California included.
+    source: https://www.alarm.com/legal/privacy
+  object_or_limit:
+    answer: some
+    statement: In states with a privacy law, you can opt out of targeted advertising, of sale and sharing, and of profiling
+      for decisions with legal or similarly significant effects. No general right to object or limit is given.
+    source: https://www.alarm.com/legal/privacy
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.alarm.com/legal/privacy
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.alarm.com/legal/privacy
+  requests:
+    statement: Email privacy@alarm.com for data Alarm.com controls; you can appeal a refusal there. Customers use the profile
+      and address book pages and ask their dealer about other rights. Alarm.com may pass requests on to the dealer.
+    source: https://www.alarm.com/legal/privacy
 user_controls:
-- statement: See, update or delete some of your data on the profile and address book pages, and stop notifications in the
-    app or website.
+- statement: Location is collected if you subscribe to location services and turn on location-based features.
   source: https://www.alarm.com/legal/privacy
-- statement: Depending on your state, ask to see, correct, delete or get a copy of your data. Customers of a dealer should
-    ask the dealer; Alarm.com may pass on requests sent to privacy@alarm.com.
-  source: https://www.alarm.com/legal/privacy
-- statement: Opt out of interest-based advertising with Global Privacy Control or in Cookie Settings. Do Not Track signals
-    are not followed.
+- statement: Stop service notifications in the app or on the website.
   source: https://www.alarm.com/legal/privacy
 by_region:
   EU:
@@ -79,36 +138,98 @@ by_region:
       role: processor for the Authorized Service Provider (dealer), which remains responsible
       source: https://m.alarm.com/legal/eea-policy
     stated_data:
-      statement: Name, address, phone and email; system and device settings, schedules and modes; how monitored devices
-        perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells;
+      statement: Name, address, phone, email; emergency contacts; system and device settings, schedules and modes; how monitored
+        devices perform, usage and alert logs, electricity, heating and cooling data; video and audio from cameras and doorbells;
         location if you turn on location features.
       source: https://m.alarm.com/legal/eea-policy
     recipients:
       statement: Your dealer; the monitoring station the dealer chose; suppliers and partners working for Alarm.com, limited
-        to what they need; others you opt in to; a company it merges with or that buys part of it; and where the law requires
-        or allows.
+        to what they need; others you opt in to; a company it merges with or that buys part of it; and for other lawful business
+        purposes or where the law requires or allows.
       source: https://m.alarm.com/legal/eea-policy
     regions:
       statement: Servers and offices are in the United States, where data is sent, stored or processed.
       source: https://m.alarm.com/legal/eea-policy
     transfers:
-      statement: Data moves to the United States under legal mechanisms that include the European Commission's Standard
-        Contractual Clauses.
+      statement: Data moves to the United States under legal mechanisms that include the European Commission's Standard Contractual
+        Clauses.
       source: https://m.alarm.com/legal/eea-policy
     retention:
     - data: Personal information
-      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement
+      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement.
+        No separate period is given for video or audio
       source: https://m.alarm.com/legal/eea-policy
-    - data: Video and audio recordings
-      period: No separate period stated.
-      source: https://m.alarm.com/legal/eea-policy
+    answers:
+      purposes:
+        statement: Provide and personalise the service, contact you or your dealer, send alerts, keep systems secure, prevent
+          fraud, run and improve the business and service, and follow the law.
+        source: https://m.alarm.com/legal/eea-policy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      advertising:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      automated_decisions:
+        answer: 'no'
+        statement: It says it doesn't make decisions about people by automated means alone that have legal or other significant
+          effects.
+        source: https://m.alarm.com/legal/eea-policy
+      access:
+        answer: 'yes'
+        statement: See some of your data on the profile and address book pages. Ask your dealer for a machine-readable copy.
+        source: https://m.alarm.com/legal/eea-policy
+      correction:
+        answer: 'yes'
+        statement: Update some of your data on the profile and address book pages. Your dealer keeps separate records, so
+          ask it to change those.
+        source: https://m.alarm.com/legal/eea-policy
+      deletion:
+        answer: 'yes'
+        statement: Delete some of your data on the profile and address book pages, or ask your dealer to delete some or all
+          of it.
+        source: https://m.alarm.com/legal/eea-policy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: you can object where the reason is a legitimate interest, and ask your dealer to stop or limit use
+          of your data.'
+        source: https://m.alarm.com/legal/eea-policy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+        source: https://m.alarm.com/legal/eea-policy
+      complain:
+        answer: 'yes'
+        statement: To your local data protection authority.
+        source: https://m.alarm.com/legal/eea-policy
+      requests:
+        statement: Use the profile and address book pages, or contact your dealer to delete, limit or get a copy of your data.
+          Alarm.com's data protection officer is at privacy@alarm.com. You may have to prove your identity.
+        source: https://m.alarm.com/legal/eea-policy
     user_controls:
-    - statement: See, update or delete some of your data on the profile and address book pages of the website.
+    - statement: Location is collected only if you turn on location features.
       source: https://m.alarm.com/legal/eea-policy
-    - statement: Ask your dealer to delete your data, limit or stop its use, or give you a machine-readable copy.
+    - statement: Stop service notifications in the app or on the website.
       source: https://m.alarm.com/legal/eea-policy
-    - statement: Withdraw consent at any time, and complain to your data protection authority.
-      source: https://m.alarm.com/legal/eea-policy
+    settled: '2026-12-30'
   GB:
     policies:
     - title: Privacy Notice to Data Subjects in the EEA, the UK and Switzerland
@@ -120,36 +241,98 @@ by_region:
       role: processor for the Authorized Service Provider (dealer), which remains responsible
       source: https://m.alarm.com/legal/eea-policy
     stated_data:
-      statement: Name, address, phone and email; system and device settings, schedules and modes; how monitored devices
-        perform, usage and alert logs, electricity use and heating and cooling data; video and audio from cameras and doorbells;
+      statement: Name, address, phone, email; emergency contacts; system and device settings, schedules and modes; how monitored
+        devices perform, usage and alert logs, electricity, heating and cooling data; video and audio from cameras and doorbells;
         location if you turn on location features.
       source: https://m.alarm.com/legal/eea-policy
     recipients:
       statement: Your dealer; the monitoring station the dealer chose; suppliers and partners working for Alarm.com, limited
-        to what they need; others you opt in to; a company it merges with or that buys part of it; and where the law requires
-        or allows.
+        to what they need; others you opt in to; a company it merges with or that buys part of it; and for other lawful business
+        purposes or where the law requires or allows.
       source: https://m.alarm.com/legal/eea-policy
     regions:
       statement: Servers and offices are in the United States, where data is sent, stored or processed.
       source: https://m.alarm.com/legal/eea-policy
     transfers:
-      statement: Data moves to the United States under legal mechanisms that include the European Commission's Standard
-        Contractual Clauses.
+      statement: Data moves to the United States under legal mechanisms that include the European Commission's Standard Contractual
+        Clauses.
       source: https://m.alarm.com/legal/eea-policy
     retention:
     - data: Personal information
-      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement
+      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement.
+        No separate period is given for video or audio
       source: https://m.alarm.com/legal/eea-policy
-    - data: Video and audio recordings
-      period: No separate period stated.
-      source: https://m.alarm.com/legal/eea-policy
+    answers:
+      purposes:
+        statement: Provide and personalise the service, contact you or your dealer, send alerts, keep systems secure, prevent
+          fraud, run and improve the business and service, and follow the law.
+        source: https://m.alarm.com/legal/eea-policy
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      advertising:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://m.alarm.com/legal/eea-policy
+      automated_decisions:
+        answer: 'no'
+        statement: It says it doesn't make decisions about people by automated means alone that have legal or other significant
+          effects.
+        source: https://m.alarm.com/legal/eea-policy
+      access:
+        answer: 'yes'
+        statement: See some of your data on the profile and address book pages. Ask your dealer for a machine-readable copy.
+        source: https://m.alarm.com/legal/eea-policy
+      correction:
+        answer: 'yes'
+        statement: Update some of your data on the profile and address book pages. Your dealer keeps separate records, so
+          ask it to change those.
+        source: https://m.alarm.com/legal/eea-policy
+      deletion:
+        answer: 'yes'
+        statement: Delete some of your data on the profile and address book pages, or ask your dealer to delete some or all
+          of it.
+        source: https://m.alarm.com/legal/eea-policy
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: you can object where the reason is a legitimate interest, and ask your dealer to stop or limit use
+          of your data.'
+        source: https://m.alarm.com/legal/eea-policy
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent. Earlier use stays lawful.
+        source: https://m.alarm.com/legal/eea-policy
+      complain:
+        answer: 'yes'
+        statement: To the UK's data protection authority, the Information Commissioner's Office.
+        source: https://m.alarm.com/legal/eea-policy
+      requests:
+        statement: Use the profile and address book pages, or contact your dealer to delete, limit or get a copy of your data.
+          Alarm.com's data protection officer is at privacy@alarm.com. You may have to prove your identity.
+        source: https://m.alarm.com/legal/eea-policy
     user_controls:
-    - statement: See, update or delete some of your data on the profile and address book pages of the website.
+    - statement: Location is collected only if you turn on location features.
       source: https://m.alarm.com/legal/eea-policy
-    - statement: Ask your dealer to delete your data, limit or stop its use, or give you a machine-readable copy.
+    - statement: Stop service notifications in the app or on the website.
       source: https://m.alarm.com/legal/eea-policy
-    - statement: Withdraw consent at any time, and complain to your data protection authority.
-      source: https://m.alarm.com/legal/eea-policy
+    settled: '2026-12-30'
   CA:
     policies:
     - title: Alarm.com's Privacy Policy (Canada - English)
@@ -161,14 +344,14 @@ by_region:
       role: processes personal information on behalf of the Authorized Service Provider (dealer), which remains responsible
       source: https://alarm.com/legal/privacy?culture=en-ca
     stated_data:
-      statement: Name, address, phone, email and payment information; system and device settings, schedules and modes; how
-        monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from
+      statement: Name, address, phone, email, payment information; emergency contacts; system and device settings, schedules
+        and modes; how devices perform, usage and alert logs, electricity, heating and cooling data; video and audio from
         cameras and doorbells; location if you turn on location features.
       source: https://alarm.com/legal/privacy?culture=en-ca
     recipients:
       statement: Your dealer; the monitoring station the dealer chose; suppliers for hosting, cloud services, call centres,
-        marketing and more, limited to set purposes; affiliates; others you opt in to; a company it merges with or that
-        buys part of it; and where the law requires or allows.
+        marketing and more, limited to set purposes; affiliates; others you opt in to; a company it merges with or that buys
+        part of it; and where the law requires or allows.
       source: https://alarm.com/legal/privacy?culture=en-ca
     regions:
       statement: Servers are in the United States, where data is sent, stored or processed. It may be subject to the laws
@@ -179,17 +362,80 @@ by_region:
       source: https://alarm.com/legal/privacy?culture=en-ca
     retention:
     - data: Personal information
-      period: Generally while you have an account, plus any period the law requires. Anonymised data may be kept indefinitely
+      period: Generally while you have an account, plus any period the law requires. Anonymised data may be kept indefinitely.
+        No separate period is given for video or audio
       source: https://alarm.com/legal/privacy?culture=en-ca
-    - data: Video and audio recordings
-      period: No separate period stated.
-      source: https://alarm.com/legal/privacy?culture=en-ca
+    answers:
+      purposes:
+        statement: Provide and personalise the service, answer you, send notices about your account and changes, show you
+          its website, market its services and improve its business.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      advertising:
+        answer: 'yes'
+        statement: Used to market its services. It may promote more products to existing customers, itself or through another
+          company, and your dealer may use data for marketing. No opt-out is given.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      automated_decisions:
+        answer: 'no'
+        statement: It says it doesn't make decisions about people by automated means alone that have legal or other significant
+          effects.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      access:
+        answer: 'yes'
+        statement: Ask to see your data or get a copy, unless that would reveal someone else's data or break the law. In some
+          cases you can have it in a format you can move elsewhere.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      correction:
+        answer: 'yes'
+        statement: Update it at any time on the profile and address book pages. Your dealer keeps separate records, so contact
+          it too.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      deletion:
+        answer: 'yes'
+        statement: You may be able to have it deleted, for example when it's no longer needed or was used unlawfully.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      object_or_limit:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data was collected with your consent. The service may then stop working for you.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-ca
+      requests:
+        statement: Use the profile and address book pages, or contact the privacy officer at privacy@alarm.com or by post.
+          Contact your dealer about its own records.
+        source: https://alarm.com/legal/privacy?culture=en-ca
     user_controls:
-    - statement: See, update or delete data on the profile and address book pages of the website.
+    - statement: Location is collected only if you turn on location features.
       source: https://alarm.com/legal/privacy?culture=en-ca
-    - statement: Ask for a copy, a correction, deletion or a portable copy, or withdraw consent, at privacy@alarm.com. Dealers
-        keep their own records, so contact them too.
+    - statement: Stop service notifications in the app or on the website.
       source: https://alarm.com/legal/privacy?culture=en-ca
+    settled: '2026-12-30'
   AU:
     policies:
     - title: Alarm.com's Privacy Policy (Australia)
@@ -201,41 +447,109 @@ by_region:
       role: Not stated
       source: https://alarm.com/legal/privacy?culture=en-au
     stated_data:
-      statement: Name, address, phone, email and payment information; system and device settings, schedules and modes; how
-        monitored devices perform, usage and alert logs, electricity use and heating and cooling data; video and audio from
-        cameras and doorbells; location if you turn on location features.
+      statement: Name, address, phone, email, payment information; emergency contacts; device settings, schedules, usage and
+        alert logs, electricity, heating and cooling data; video and audio; location if you turn it on; IP address, device
+        ID and type, and how you use the app and website.
       source: https://alarm.com/legal/privacy?culture=en-au
     recipients:
-      statement: Your dealer; the monitoring station the dealer chose; companies working for Alarm.com, limited to what
-        they need; others you opt in to; a company it merges with or that buys part of it; for other business purposes;
-        and where the law requires or allows.
+      statement: Your dealer; the monitoring station the dealer chose; companies working for Alarm.com, limited to what they
+        need; others you opt in to; companies that promote its products; a company it merges with or that buys part of it;
+        for other business purposes; and as the law requires or allows.
       source: https://alarm.com/legal/privacy?culture=en-au
     regions:
-      statement: Servers and the central database are in the United States. Cloud services may also store data in other
-        countries, which aren't named.
+      statement: Servers and the central database are in the United States. Cloud services may also store data in other countries,
+        which aren't named.
       source: https://alarm.com/legal/privacy?culture=en-au
     transfers:
-      statement: Data may go to related companies in the United States. Alarm.com says it takes reasonable steps to make
-        sure overseas recipients don't breach its privacy obligations.
+      statement: Data may go to related companies in the United States. Alarm.com says it takes reasonable steps to make sure
+        overseas recipients don't breach its privacy obligations, and its subcontractors must follow the Australian Privacy
+        Act.
       source: https://alarm.com/legal/privacy?culture=en-au
     retention:
     - data: Personal information
-      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement
+      period: While there is an ongoing legitimate business need, such as providing the service or meeting a legal requirement.
+        No separate period is given for video or audio
       source: https://alarm.com/legal/privacy?culture=en-au
-    - data: Video and audio recordings
-      period: No separate period stated.
-      source: https://alarm.com/legal/privacy?culture=en-au
+    answers:
+      purposes:
+        statement: Provide and personalise the service, send you alerts, promote its products to customers, other business
+          purposes that aren't listed, and what the law requires or allows.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      advertising:
+        answer: 'yes'
+        statement: Used to promote products to existing customers, by Alarm.com or through another company, sometimes without
+          asking first. Every direct marketing message has a way to opt out.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      ai_training:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      ai_processing:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      ai_opt_out:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      automated_decisions:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      access:
+        answer: 'yes'
+        statement: Ask to see what it holds about you, or view it on the profile and address book pages. Asking is free, but
+          you may have to pay reasonable costs for getting it.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      correction:
+        answer: 'yes'
+        statement: Ask for a correction, or update it on the profile and address book pages. Your dealer keeps separate records,
+          so contact it too.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      deletion:
+        answer: 'yes'
+        statement: Delete your data on the profile and address book pages. Your dealer keeps separate records, so contact
+          it too.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      object_or_limit:
+        answer: some
+        statement: 'Only direct marketing: you can choose to get no more of it. There''s no wider right to object or limit
+          use.'
+        source: https://alarm.com/legal/privacy?culture=en-au
+      withdraw_consent:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      complain:
+        answer: 'yes'
+        statement: Complain to Alarm.com first. If you're still not satisfied, it suggests the Office of the Australian Information
+          Commissioner or an independent adviser.
+        source: https://alarm.com/legal/privacy?culture=en-au
+      requests:
+        statement: Email privacy@alarm.com, call +1 (877) 389-4033 or write to its US address. You can also use the profile
+          and address book pages.
+        source: https://alarm.com/legal/privacy?culture=en-au
     user_controls:
-    - statement: See, update or delete your data on the profile and address book pages of the website.
+    - statement: Location is collected only if you turn on location features.
       source: https://alarm.com/legal/privacy?culture=en-au
-    - statement: Ask for access or a correction at privacy@alarm.com. Access may carry a reasonable cost.
+    - statement: Stop notifications in the app or on the website.
       source: https://alarm.com/legal/privacy?culture=en-au
-    - statement: Opt out of direct marketing messages.
-      source: https://alarm.com/legal/privacy?culture=en-au
+    settled: '2026-12-30'
 notes:
 - custom integration
 - uses an unofficial API
 - Your alarm dealer (Authorized Service Provider) has its own privacy policy, which also applies.
+- The California notice also lists age, gender, income level, browsing and search history and videos viewed, and says marketing
+  companies and credit reporting agencies may receive data. It says the right to limit use of sensitive data doesn't apply
+  to how Alarm.com uses it.
 gaps:
 - The Data Privacy Framework notice and the Cookie Policy have not been read.
 - Only the English-language versions for these regions were read.

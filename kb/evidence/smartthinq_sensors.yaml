@@ -1,0 +1,91 @@
+domain: smartthinq_sensors
+policies:
+  main:
+    controllers.0:
+      section: 1. Who is responsible for your Personal Information?
+      from: LGE is considered responsible for the operation
+      to: through said other Services
+    controllers.1:
+      section: 1. Who is responsible for your Personal Information?
+      from: Your local LG entity is responsible for operating
+      to: provide directly to it
+    controllers.2:
+      section: 1. Who is responsible for your Personal Information?
+      from: your local LG entity and LG Electronics Deutschland
+      to: for the purpose of profiling
+    stated_data:
+      section: '2. Personal Information We Collect: electronic devices linked to ThinQ'
+      from: including device registration information
+      to: including voice recordings, voiceprints
+    recipients:
+      section: 4. Sharing Information
+      from: We transfer or disclose your information to
+      to: more relevant advertising to you
+    regions:
+      section: 9. International Transfer of Information
+      from: Your use of our Services will involve
+      to: Republic of Korea, United States
+    transfers:
+      section: 9. International Transfer of Information
+      from: European Union Law recognises the Republic
+      to: other safeguards in place
+    retention.0:
+      section: 5. Retention of Personal Information
+      from: at least for the duration for which
+      to: subject to appropriate safeguards
+    retention.1:
+      section: 5. Retention of Personal Information
+      from: If you delete your entire LG
+      to: required under applicable law
+    retention.2:
+      section: 5. Retention of Personal Information
+      from: We also keep a record of
+      to: respect your request in future
+    answers.purposes:
+      section: 3. How We Use this Information
+      from: Improve our services and customer care
+      to: carbon credits on your behalf
+    answers.advertising:
+      section: '4. Sharing Information: Advertising partners'
+      from: We share personal information including how
+      to: you with offers or advertisements
+    answers.ai_processing:
+      section: '3. How We Use this Information: AI and Automated Decision-Making'
+      from: We use artificial intelligence
+      to: environmental conditions to optimize functionality
+    answers.ai_companies:
+      section: '4. Sharing Information: Service Providers'
+      from: providers of artificial intelligence
+      to: provide AI-related services
+    answers.automated_decisions:
+      section: '3. How We Use this Information: AI and Automated Decision-Making'
+      from: We use artificial intelligence
+      to: where applicable by law
+    answers.access:
+      section: 7. Your Rights
+      from: you can ask your local LG
+      to: data to another controller
+    answers.correction:
+      section: 7. Your Rights
+      from: You can also ask us to
+      to: correct any inaccuracies
+    answers.deletion:
+      section: 7. Your Rights
+      from: You can also ask us to
+      to: compelling legitimate interests in keeping
+    answers.object_or_limit:
+      section: 7. Your Rights
+      from: to restrict or limit the processing
+      to: profiling relating to direct marketing
+    answers.withdraw_consent:
+      section: '3. How We Use this Information: Your consent'
+      from: When we rely on your consent
+      to: before you withdrew your consent
+    answers.complain:
+      section: 11. Contact Us
+      from: you have the right to complain
+      to: data protection laws has taken place
+    answers.requests:
+      section: 11. Contact Us
+      from: If you wish to exercise your
+      to: please visit privacy.lg.com

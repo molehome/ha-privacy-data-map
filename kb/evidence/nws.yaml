@@ -1,0 +1,35 @@
+domain: nws
+policies:
+  main:
+    controllers.0:
+      section: Privacy Policy
+      from: provided as a public service by NOAA's
+      to: National Weather Service
+    stated_data:
+      section: Site Management Data
+      from: the date and time
+      to: pages visited
+    recipients:
+      section: Conditions under which the information may be shared
+      from: NWS may share information received from its
+      to: homeland security officials
+    retention.0:
+      section: Site Management Data
+      from: The logs may be preserved indefinitely and
+      to: data on our servers
+    retention.1:
+      section: How long information is retained
+      from: We destroy the information we collect when
+      to: statute, policy or both
+    retention.2:
+      section: The use of "cookies"
+      from: We will retain data the technology makes
+      to: records schedule as applicable
+    answers.purposes:
+      section: Site Management Data
+      from: We use the information that we collect
+      to: more useful to visitors
+    answers.requests:
+      section: Dispute Resolution
+      from: please notify the National Weather Service Office
+      to: nws.webfeedback@noaa.gov

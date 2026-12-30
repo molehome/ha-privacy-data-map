@@ -3,7 +3,8 @@ domain: wyzeapi
 name: Wyze (custom)
 vendor: Wyze
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,34 +13,128 @@ policies:
   version: Effective 19 May 2026
 scope:
 - global
-controllers:
-- name: Wyze Labs, Inc.
-  country: US
-  role: controller
-  source: https://www.wyze.com/policies/privacy-policy
 categories:
 - images
 - occupancy
 - audio
+controllers:
+- name: Wyze Labs, Inc.
+  country: US
+  role: controller; processor for video, audio, images and health data from devices used in the UK, EEA and Switzerland
+  source: https://www.wyze.com/policies/privacy-policy
 stated_data:
-  statement: Information from your use of Wyze products and services, including device and network data; video according
-    to your storage settings.
+  statement: Name, email, address, phone; camera video, images and sound; device logs and sensor events; device, network and
+    app use; purchases; approximate location, and precise if you consent; faces if you turn on Friendly Faces; body, heart
+    rate and fitness data from its scale, watch and band.
   source: https://www.wyze.com/policies/privacy-policy
 recipients:
-  statement: 'Service providers for hosting, delivery, payments, support, marketing and advertising; Wyze affiliates;
-    services you connect; and authorities or others for legal and safety reasons.'
+  statement: Suppliers for hosting, delivery, payments, fraud prevention, support, analytics, marketing and generative AI;
+    ad networks and social networks; Wyze affiliates; services you connect; and authorities or others for legal and safety
+    reasons.
   source: https://www.wyze.com/policies/privacy-policy
 regions:
-  statement: 'The United States and other countries.'
+  statement: The United States and other countries, which aren't named.
   source: https://www.wyze.com/policies/privacy-policy
 transfers:
-  statement: Transfers rely on consent, European Commission adequacy decisions or Standard Contractual Clauses,
-    as applicable law requires.
+  statement: 'Where the law requires it: your consent, European Commission adequacy decisions or Standard Contractual Clauses,
+    and the UK''s equivalent agreements.'
   source: https://www.wyze.com/policies/privacy-policy
-training:
-  statement: Descriptive Alerts use generative AI models to describe activity in your videos; videos you choose
-    to submit may be used to improve the services.
+retention:
+- data: Account data
+  period: While the account is active; deleted within 180 days of closing it, or after three years of inactivity
   source: https://www.wyze.com/policies/privacy-policy
+- data: Facial data (Friendly Faces)
+  period: 30 days if you don't name the face; otherwise deleted within 180 days of ending the service
+  source: https://www.wyze.com/policies/privacy-policy
+- data: Camera video
+  period: According to your storage settings; no period is given
+  source: https://www.wyze.com/policies/privacy-policy
+- data: Person detection data from videos you submit
+  period: No more than 3 years after you submit the video
+  source: https://www.wyze.com/policies/privacy-policy
+- data: Other personal data
+  period: As long as needed for the purposes it was collected for and other business purposes
+  source: https://www.wyze.com/policies/privacy-policy
+answers:
+  purposes:
+    statement: Provide, maintain and improve devices and services, develop new ones, train algorithms and AI models, fulfil
+      purchases, send notices, market its own and others' products, target adverts, prevent fraud and follow the law.
+    source: https://www.wyze.com/policies/privacy-policy
+  sold:
+    answer: some
+    statement: Under US state laws it says it "sells" and "shares" identifiers and online activity with ad networks, data
+      analytics providers and social networks, among others. Facial and other biometric data isn't sold, rented or leased.
+    source: https://www.wyze.com/policies/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing and for targeted adverts on Wyze and elsewhere. Opt out through "Your Privacy Choices" on
+      its website or a web form; stop marketing emails by unsubscribing or emailing privacy@wyze.com.
+    source: https://www.wyze.com/policies/privacy-policy
+  ai_training:
+    answer: 'yes'
+    statement: It may use the data it collects to train algorithms and machine-learning models, and may buy personal data
+      from others for its AI. For Descriptive Alert, videos and descriptions are used for this only if you consent.
+    source: https://www.wyze.com/policies/privacy-policy
+  ai_processing:
+    answer: some
+    statement: If you turn on Descriptive Alert, generative AI describes what happens in your videos. Person detection and
+      Friendly Faces also analyse video if turned on, but it doesn't call those AI.
+    source: https://www.wyze.com/policies/privacy-policy
+  ai_companies:
+    answer: some
+    statement: For services that use it, audio and visual data goes to service providers for generative AI models and technologies.
+      None is named.
+    source: https://www.wyze.com/policies/privacy-policy
+  ai_opt_out:
+    answer: some
+    statement: Descriptive Alert works only if you turn it on, and its videos train AI only if you consent. It gives no specific
+      opt-out for AI training on other data.
+    source: https://www.wyze.com/policies/privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.wyze.com/policies/privacy-policy
+  access:
+    answer: some
+    statement: In the UK, EEA and Switzerland, Canada, and US states with a privacy law. Some data can be seen in your Wyze
+      account.
+    source: https://www.wyze.com/policies/privacy-policy
+  correction:
+    answer: some
+    statement: Anyone can correct certain account data by logging in. A wider right applies in the UK, EEA and Switzerland,
+      Canada, and US states with a privacy law.
+    source: https://www.wyze.com/policies/privacy-policy
+  deletion:
+    answer: some
+    statement: In the UK, EEA and Switzerland, and in US states with a privacy law. Some data can be deleted in your Wyze
+      account.
+    source: https://www.wyze.com/policies/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Object to or restrict some uses, depending on where you live; the UK, EEA and Switzerland have both. In US
+      states with a privacy law, opt out of targeted adverts, sharing and sale.
+    source: https://www.wyze.com/policies/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: 'Depends on where you live: it names the UK, EEA and Switzerland, and Canada. Withdrawing may mean some services
+      stop.'
+    source: https://www.wyze.com/policies/privacy-policy
+  complain:
+    answer: some
+    statement: 'UK, EEA and Switzerland: your data protection authority. US states with a privacy law: the state attorney
+      general, if you''re unhappy with the result of an appeal.'
+    source: https://www.wyze.com/policies/privacy-policy
+  requests:
+    statement: Email privacy@wyze.com or call (844) 999-3226. Some data can be seen, corrected or deleted on the account page.
+      Wyze may check who you are, and you can appeal a refusal by email.
+    source: https://www.wyze.com/policies/privacy-policy
 user_controls:
-- statement: Wyze says it does not sell or share facial data or other biometric information.
+- statement: Turn Friendly Faces, person detection and Descriptive Alert on or off.
   source: https://www.wyze.com/policies/privacy-policy
+- statement: Stop precise location at any time in your phone's settings.
+  source: https://www.wyze.com/policies/privacy-policy
+notes:
+- 'Its notice for the UK, EEA and Switzerland covers four products only: Wyze Cam v4, Wyze Scale Ultra, Wyze Duo Cam Doorbell
+  and Wyze Solar Cam Pan.'
+gaps:
+- Wyze has a separate Consumer Health Privacy page, which has not been read.

@@ -5,6 +5,7 @@
 // (HMAC-SHA-256) is stored, to stop duplicate reviews.
 
 import { cleanupStatements, leads, share, summary } from "./share.js";
+import { makeFingerprint, withManage } from "./manage-hook.js"; // off by default: docs/MANAGE.md
 
 const CONFIRM_WINDOW_MS = 30 * 60 * 1000;
 const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
@@ -14,7 +15,7 @@ const MAX_PER_ADDRESS_PER_DAY = 3; // unclicked confirmation links to one addres
 const MAX_EMAILS_PER_DAY = 150; // site-wide, below Cloudflare's 200/day allowance
 const MIN_REVIEW_MS = 60 * 1000;
 const GOLD_MIN_NETWORKS = 3;
-const MAX_BODY = 64 * 1024;
+const MAX_BODY = 128 * 1024; // about 30 statements, each with MAX_QUOTE of pasted text
 const MAX_COMMENT = 5000; // Also in site/build.py.
 const MAX_QUOTE = 2000; // Also in site/build.py.
 const MAX_PER_IP_PER_HOUR = 10;
@@ -304,7 +305,7 @@ async function submitReview(request, env, ctx) {
       return json(429, { error: "Too many reviews from your network today. Please try again tomorrow." });
   }
   const dup = await env.DB.prepare(
-    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
+    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND carried_from IS NULL",
   ).bind(body.domain, entry.hash, reviewer).first();
   if (dup) return json(409, { error: "That email address has already reviewed this version of the entry. Thank you." });
 
@@ -390,7 +391,7 @@ async function confirmReview(request, env) {
   }
 
   const dup = await env.DB.prepare(
-    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held')",
+    "SELECT 1 FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND carried_from IS NULL",
   ).bind(row.domain, row.entry_hash, row.reviewer_hash).first();
   if (dup) {
     await env.DB.prepare("DELETE FROM reviews WHERE id = ?").bind(row.id).run();
@@ -399,6 +400,12 @@ async function confirmReview(request, env) {
   // Decide and record in one transaction, so links confirmed at the same moment can't both count.
   try {
     await env.DB.batch([
+      // This person's review of the old questions makes way for the one of the new questions, so that they never
+      // count twice. First, because the unique index allows one, and so that it doesn't hold its own successor.
+      env.DB.prepare(
+        `DELETE FROM reviews WHERE domain = ?2 AND entry_hash = ?3 AND reviewer_hash = ?4 AND carried_from IS NOT NULL
+           AND EXISTS (SELECT 1 FROM reviews p WHERE p.id = ?1 AND p.status = 'pending')`,
+      ).bind(row.id, row.domain, row.entry_hash, row.reviewer_hash),
       // One counted review per network per entry version: a second (a partner, an office) waits for a person.
       // So do bursts, and more disputes in a day than one person is likely to find.
       env.DB.prepare(
@@ -430,6 +437,7 @@ async function confirmReview(request, env) {
 // A workflow in this repository (.github/workflows/kb-review.yml) posts each review
 // issue here with a GitHub Actions OIDC token. Only that workflow, on main, in
 // this repository, can mint a token these checks accept, so no shared secret exists.
+// .github/workflows/review-merged.yml does the same for merged review files (reviews/).
 const GH_ISSUER = "https://token.actions.githubusercontent.com";
 const GH_REPO = "molehome/ha-privacy-data-map";
 const GH_WORKFLOW = `${GH_REPO}/.github/workflows/kb-review.yml@refs/heads/main`;
@@ -452,6 +460,7 @@ const b64urlDecode = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_
 
 export const POLICY_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/policy-submissions.yml@refs/heads/main` };
 export const LEADS_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/share-leads.yml@refs/heads/main` };
+export const FILES_TOKEN = { events: ["push"], workflow: `${GH_REPO}/.github/workflows/review-merged.yml@refs/heads/main` };
 export const HELD_TOKEN = { events: ["schedule", "workflow_dispatch"], workflow: `${GH_REPO}/.github/workflows/held-reviews.yml@refs/heads/main` };
 
 export async function verifyGithubToken(token, audience, now = Date.now(), expect = { events: ["issues"], workflow: GH_WORKFLOW }) {
@@ -478,32 +487,47 @@ export async function verifyGithubToken(token, audience, now = Date.now(), expec
   return claims;
 }
 
+// A merged review file: <domain>/<region or main>/<login>.yaml under reviews/. Also in scripts/review_file.py.
+const REVIEW_PATH_RE = /^([a-z0-9][a-z0-9_]{0,63})\/(main|eu|gb|us|ca|au)\/([a-z0-9](?:-?[a-z0-9]){0,38})\.yaml$/;
+const SERVER_VERDICTS = new Set(["fits", "doesnt_fit", "cant_tell"]);
+const MAX_SERVER_NOTE = 1000; // Also in reviews/schema.json.
+
+// Whether an entry's checked_by says this account wrote it. Also in scripts/review_file.py.
+export function isAuthor(checkedBy, login) {
+  const m = /(?:^@|\bsubmission by @?)([a-z0-9-]+)$/i.exec(String(checkedBy || "").trim());
+  return Boolean(m) && m[1].toLowerCase() === String(login).toLowerCase();
+}
+
+// What the reviewer said about the servers in the code, as stored. For the maintainer only: never published.
+function serversVerdict(raw) {
+  if (!raw || typeof raw !== "object" || !SERVER_VERDICTS.has(raw.verdict) || !/^[0-9a-f]{16}$/.test(raw.version)) return null;
+  return JSON.stringify({ verdict: raw.verdict, version: raw.version, note: typeof raw.note === "string" ? raw.note.slice(0, MAX_SERVER_NOTE) : "" });
+}
+
 async function githubReview(request, env) {
   const auth = request.headers.get("authorization") || "";
+  const body = parseObject(await readText(request, MAX_BODY));
+  // Each workflow can only send its own kind: one with a path has to come from review-merged.yml.
+  const isFile = body !== null && Object.hasOwn(body, "path");
   try {
-    await verifyGithubToken(auth.replace(/^Bearer\s+/i, ""), env.SITE_ORIGIN);
+    await verifyGithubToken(auth.replace(/^Bearer\s+/i, ""), env.SITE_ORIGIN, Date.now(), isFile ? FILES_TOKEN : undefined);
   } catch (err) {
     console.warn("github review rejected:", err.message);
     return json(401, { error: "Not a token from this repository's review workflow." });
   }
-  const body = parseObject(await readText(request, MAX_BODY));
-  if (!body || !Number.isInteger(body.issue) || !Number.isInteger(body.user_id))
-    return json(400, { status: "rejected", reason: "The workflow sent an incomplete review." });
+  const incomplete = () => json(400, { status: "rejected", reason: "The workflow sent an incomplete review." });
+  if (isFile) {
+    const path = REVIEW_PATH_RE.exec(typeof body.path === "string" ? body.path : "");
+    if (!path) return incomplete();
+    const [, domain, region, login] = path;
+    return await reviewFile(body, { ref: `github:reviews/${body.path}`, domain: region === "main" ? domain : `${domain}@${region}`, login }, env, incomplete);
+  }
+  if (!body || !Number.isInteger(body.issue) || !Number.isInteger(body.user_id)) return incomplete();
   const ref = `github:#${body.issue}`;
 
   const reviewer = await hmac(env.PEPPER, `github:${body.user_id}`);
   if (body.action === "withdraw") {
-    // Remember it, so that editing the closed issue doesn't bring the review back. When a
-    // maintainer withdrew it, a new issue from the same account doesn't either.
-    await env.DB.batch([
-      env.DB.prepare(
-        `INSERT INTO withdrawn (ref, domain, entry_hash, reviewer_hash, by_maintainer, withdrawn_at)
-         SELECT ?1, (SELECT domain FROM reviews WHERE ref = ?1), (SELECT entry_hash FROM reviews WHERE ref = ?1), ?2, ?3, ?4
-         WHERE true ON CONFLICT(ref) DO UPDATE SET domain = COALESCE(excluded.domain, domain), entry_hash = COALESCE(excluded.entry_hash, entry_hash),
-           by_maintainer = MAX(by_maintainer, excluded.by_maintainer), withdrawn_at = excluded.withdrawn_at`,
-      ).bind(ref, reviewer, body.by_maintainer ? 1 : 0, Date.now()),
-      env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref),
-    ]);
+    await withdrawReview(env, ref, reviewer, body.by_maintainer);
     return json(200, { status: "withdrawn" });
   }
   // Only reopening the issue brings a withdrawn review back. GitHub doesn't let an author
@@ -511,73 +535,138 @@ async function githubReview(request, env) {
   if (body.reopened) await env.DB.prepare("DELETE FROM withdrawn WHERE ref = ?").bind(ref).run();
   else if (await env.DB.prepare("SELECT 1 FROM withdrawn WHERE ref = ?").bind(ref).first()) return json(200, { status: "withdrawn" });
 
-  const entries = await kb(env, env.SITE_ORIGIN);
-  const entry = own(entries, body.domain);
-  const reject = async (reason) => {
-    await env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref).run();
-    return json(200, { status: "rejected", reason });
-  };
+  const entry = own(await kb(env, env.SITE_ORIGIN), body.domain);
+  const reject = rejecter(env, ref);
   if (!entry) return reject(`There is no entry called \`${String(body.domain || "").slice(0, 60)}\`. Use the integration domain shown on its page.`);
   if (!body.checked_all || !body.not_author) return reject("Both confirmation boxes need ticking.");
-  const ageDays = (Date.now() - Date.parse(body.account_created_at)) / 86400000;
+  const answers = body.all_match ? Object.fromEntries(entry.statements.map((id) => [id, "yes"])) : { github: "no" };
+  return await storeGithubReview(env, { ref, reviewer, domain: body.domain, entry, login: body.login, created: body.account_created_at, answers,
+    comment: String(body.details || "").slice(0, MAX_COMMENT), servers: "", reject });
+}
+
+// A review file that was merged into main, changed there or deleted.
+async function reviewFile(body, { ref, domain, login }, env, incomplete) {
+  if (body.action === "withdraw") {
+    // The account may be gone by now, so its fingerprint can come from the review itself.
+    const stored = await env.DB.prepare("SELECT reviewer_hash FROM reviews WHERE ref = ?1 UNION ALL SELECT reviewer_hash FROM withdrawn WHERE ref = ?1").bind(ref).first();
+    if (stored) await withdrawReview(env, ref, stored.reviewer_hash, body.by_maintainer);
+    return json(200, { status: "withdrawn" });
+  }
+  const servers = serversVerdict(body.servers);
+  if (body.action !== "upsert" || !Number.isInteger(body.user_id) || String(body.login).toLowerCase() !== login || !servers) return incomplete();
+  const entry = own(await kb(env, env.SITE_ORIGIN), domain);
+  // Nothing is changed: the site may be about to get the version this review is of.
+  if (!entry || body.entry_version !== entry.hash) return json(200, { status: "stale" });
+
+  const reject = rejecter(env, ref);
+  if (body.confirmed_by_person !== true || body.not_author !== true) return reject("The reviewer has to confirm the answers, and that they didn't write the entry.");
+  const sent = body.answers && typeof body.answers === "object" ? body.answers : {};
+  if (Object.keys(sent).length !== entry.statements.length || !entry.statements.every((id) => ANSWERS.has(own(sent, id))))
+    return reject("Every statement needs an answer.");
+  const answers = Object.fromEntries(entry.statements.map((id) => [id, sent[id]]));
+  const reviewer = await hmac(env.PEPPER, `github:${body.user_id}`);
+  const comment = typeof body.comment === "string" ? body.comment.slice(0, MAX_COMMENT) : "";
+  // Sent again unchanged, as when a workflow is run again: don't undo what the maintainer did with it.
+  const now = await env.DB.prepare("SELECT * FROM reviews WHERE ref = ?").bind(ref).first();
+  if (now && now.domain === domain && now.entry_hash === entry.hash && now.reviewer_hash === reviewer && now.comment === comment
+    && now.servers === servers && now.answers === JSON.stringify(answers)) return await reviewStatus(env, ref, domain);
+  // The reviewer deleted it before and is back. What a maintainer withdrew is refused below.
+  await env.DB.prepare("DELETE FROM withdrawn WHERE ref = ? AND by_maintainer = 0").bind(ref).run();
+  return await storeGithubReview(env, { ref, reviewer, domain, entry, login, created: body.account_created_at, answers, comment, servers, reject });
+}
+
+const rejecter = (env, ref) => async (reason) => {
+  await env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref).run();
+  return json(200, { status: "rejected", reason });
+};
+
+// Remember it, so that editing the closed issue doesn't bring the review back. When a
+// maintainer withdrew it, a new issue or file from the same account doesn't either.
+async function withdrawReview(env, ref, reviewer, byMaintainer) {
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO withdrawn (ref, domain, entry_hash, reviewer_hash, by_maintainer, withdrawn_at)
+       SELECT ?1, (SELECT domain FROM reviews WHERE ref = ?1), (SELECT entry_hash FROM reviews WHERE ref = ?1), ?2, ?3, ?4
+       WHERE true ON CONFLICT(ref) DO UPDATE SET domain = COALESCE(excluded.domain, domain), entry_hash = COALESCE(excluded.entry_hash, entry_hash),
+         by_maintainer = MAX(by_maintainer, excluded.by_maintainer), withdrawn_at = excluded.withdrawn_at`,
+    ).bind(ref, reviewer, byMaintainer ? 1 : 0, Date.now()),
+    env.DB.prepare("DELETE FROM reviews WHERE ref = ?").bind(ref),
+  ]);
+}
+
+// The rules every GitHub review has to meet, however it was sent, and the review itself.
+async function storeGithubReview(env, { ref, reviewer, domain, entry, login, created, answers, comment, servers, reject }) {
+  const ageDays = (Date.now() - Date.parse(created)) / 86400000;
   if (!(ageDays >= MIN_ACCOUNT_AGE_DAYS)) return reject(`GitHub accounts need to be at least ${MIN_ACCOUNT_AGE_DAYS} days old to review.`);
-  if (entry.author && entry.author.toLowerCase() === `@${String(body.login).toLowerCase()}`)
-    return reject("Authors can't review their own entry.");
-  if (body.domain === OWN_DOMAIN && String(body.login).toLowerCase() === GH_REPO.split("/")[0])
+  if (isAuthor(entry.author, login)) return reject("Authors can't review their own entry.");
+  if (domain.split("@")[0] === OWN_DOMAIN && String(login).toLowerCase() === GH_REPO.split("/")[0])
     return reject("This entry is about this project's own policy, so its maintainer can't review it.");
 
   const blocked = await env.DB.prepare(
     "SELECT 1 FROM withdrawn WHERE reviewer_hash = ? AND domain = ? AND entry_hash = ? AND by_maintainer = 1",
-  ).bind(reviewer, body.domain, entry.hash).first();
+  ).bind(reviewer, domain, entry.hash).first();
   if (blocked) return reject("A maintainer withdrew your earlier review of this version of the entry.");
   const other = await env.DB.prepare(
-    "SELECT ref FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND (ref IS NULL OR ref != ?)",
-  ).bind(body.domain, entry.hash, reviewer, ref).first();
+    "SELECT ref FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND status IN ('confirmed','held') AND carried_from IS NULL AND (ref IS NULL OR ref != ?)",
+  ).bind(domain, entry.hash, reviewer, ref).first();
   if (other) return reject("You've already reviewed this version of the entry.");
 
-  const answers = body.all_match
-    ? Object.fromEntries(entry.statements.map((id) => [id, "yes"]))
-    : { github: "no" };
+  const disputes = Object.values(answers).some((v) => v !== "yes");
+  // Servers that don't fit are a question for the maintainer, not a statement the policy contradicts.
+  const holdServers = !disputes && servers !== "" && JSON.parse(servers).verdict === "doesnt_fit";
   const now = Date.now();
   try {
-    await env.DB.prepare(
-      `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, held_reason, created_at, confirmed_at, ref)
-       SELECT ?1, ?2, ?3, 'github', ?4, ?5, ?6, CASE WHEN h.over THEN 'held' ELSE 'confirmed' END, CASE WHEN h.over THEN 'disputes' END, ?7, ?7, ?8
-       FROM (SELECT ?9 AND (SELECT COUNT(*) FROM reviews r WHERE r.reviewer_hash = ?4 AND r.status = 'confirmed' AND r.confirmed_at > ?10
-         AND ${isDispute("r")} AND r.ref IS NOT ?8) >= ?11 AS over) h
-       WHERE true ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
-         reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, status = excluded.status,
-         held_reason = excluded.held_reason, confirmed_at = excluded.confirmed_at`,
-    ).bind(crypto.randomUUID(), body.domain, entry.hash, reviewer, JSON.stringify(answers), String(body.details || "").slice(0, MAX_COMMENT), now, ref,
-      body.all_match ? 0 : 1, now - DAY_MS, MAX_DISPUTES_PER_DAY).run();
+    await env.DB.batch([
+      // As for email: the same account's carried review makes way for this one.
+      env.DB.prepare(
+        "DELETE FROM reviews WHERE domain = ? AND entry_hash = ? AND reviewer_hash = ? AND carried_from IS NOT NULL AND ref IS NOT ?",
+      ).bind(domain, entry.hash, reviewer, ref),
+      env.DB.prepare(
+        `INSERT INTO reviews (id, domain, entry_hash, source, reviewer_hash, answers, comment, status, held_reason, created_at, confirmed_at, ref, servers)
+         SELECT ?1, ?2, ?3, 'github', ?4, ?5, ?6, CASE WHEN h.over OR ?13 THEN 'held' ELSE 'confirmed' END,
+           CASE WHEN h.over THEN 'disputes' WHEN ?13 THEN 'servers' END, ?7, ?7, ?8, ?12
+         FROM (SELECT ?9 AND (SELECT COUNT(*) FROM reviews r WHERE r.reviewer_hash = ?4 AND r.status = 'confirmed' AND r.confirmed_at > ?10
+           AND ${isDispute("r")} AND r.ref IS NOT ?8) >= ?11 AS over) h
+         WHERE true ON CONFLICT(ref) WHERE ref IS NOT NULL DO UPDATE SET domain = excluded.domain, entry_hash = excluded.entry_hash,
+           reviewer_hash = excluded.reviewer_hash, answers = excluded.answers, comment = excluded.comment, status = excluded.status,
+           held_reason = excluded.held_reason, confirmed_at = excluded.confirmed_at, servers = excluded.servers, carried_from = NULL`,
+      ).bind(crypto.randomUUID(), domain, entry.hash, reviewer, JSON.stringify(answers), comment, now, ref,
+        disputes ? 1 : 0, now - DAY_MS, MAX_DISPUTES_PER_DAY, servers, holdServers ? 1 : 0),
+    ]);
   } catch (err) {
     if (!isUniqueError(err)) throw err;
     return reject("You've already reviewed this version of the entry.");
   }
-  const { status } = await env.DB.prepare("SELECT status FROM reviews WHERE ref = ?").bind(ref).first();
-  if (status === "held") return json(200, { status: "held" });
-  const medal = (await medalsData(env))[body.domain];
-  return json(200, { status: body.all_match ? "counted" : "disputed", medal: medal.medal, points: medal.points });
+  return await reviewStatus(env, ref, domain);
 }
 
-export function medalFor(points, disputed, broad = true) {
+async function reviewStatus(env, ref, domain) {
+  const { status, answers } = await env.DB.prepare("SELECT status, answers FROM reviews WHERE ref = ?").bind(ref).first();
+  // Not why: the workflow's log is public.
+  if (status === "held") return json(200, { status: "held" });
+  const medal = (await medalsData(env))[domain];
+  return json(200, { status: Object.values(JSON.parse(answers)).every((v) => AGREES.has(v)) ? "counted" : "disputed", medal: medal.medal, points: medal.points });
+}
+
+// Bronze: two separate AI readings, settled (kb/<domain>.yaml, `settled`). Silver and Gold: people.
+export function medalFor(points, disputed, broad = true, settled = false) {
   if (disputed) return "disputed";
   if (points >= 5 && broad) return "gold";
-  if (points >= 2) return "silver";
-  if (points >= 1) return "bronze";
+  if (points >= 1) return "silver";
+  if (settled) return "bronze";
   return "none";
 }
 
 async function medalsData(env) {
   const entries = await kb(env, env.SITE_ORIGIN);
   const { results } = await env.DB.prepare(
-    "SELECT id, domain, entry_hash, source, answers, net_hash FROM reviews WHERE status = 'confirmed'",
+    "SELECT id, domain, entry_hash, source, answers, net_hash, carried_from FROM reviews WHERE status = 'confirmed'",
   ).all();
   const held = (await env.DB.prepare("SELECT domain, COUNT(*) AS n FROM reviews WHERE status = 'held' GROUP BY domain").all()).results;
   const out = {};
   const nets = {};
   for (const [domain] of Object.entries(entries)) {
-    out[domain] = { points: 0, reviewers: 0, disputed: false, held: 0, github: false };
+    out[domain] = { points: 0, reviewers: 0, disputed: false, held: 0, github: false, carried: 0 };
     nets[domain] = new Set();
   }
   for (const h of held) if (out[h.domain]) out[h.domain].held = h.n;
@@ -592,12 +681,13 @@ async function medalsData(env) {
     }
     o.points += POINTS[r.source] || 0;
     o.reviewers += 1;
+    if (r.carried_from) o.carried += 1;
     if (r.source === "github") o.github = true;
     else nets[r.domain].add(r.net_hash || r.id); // hashes older than 90 days are cleared: count each as its own network
   }
   for (const [domain, o] of Object.entries(out)) {
     o.networks = nets[domain].size;
-    o.medal = medalFor(o.points, o.disputed, o.github || o.networks >= GOLD_MIN_NETWORKS);
+    o.medal = medalFor(o.points, o.disputed, o.github || o.networks >= GOLD_MIN_NETWORKS, entries[domain].settled === true);
   }
   return out;
 }
@@ -618,6 +708,8 @@ async function medals(env) {
   // Public view: the held count and GitHub flag stay private.
   for (const [domain, o] of Object.entries(await medalsData(env))) {
     entries[domain] = { medal: o.medal, points: o.points, reviewers: o.reviewers, networks: o.networks, disputed: o.disputed };
+    // Every review behind this medal was of the entry before the fixed questions.
+    if (!o.disputed && o.reviewers && o.carried === o.reviewers) entries[domain].carried = true;
   }
   return { generated: new Date().toISOString(), entries };
 }
@@ -728,7 +820,9 @@ const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 export async function signedMedals(levels, key, now = new Date()) {
   const entries = {};
   for (const domain of Object.keys(levels).sort()) {
-    if (levels[domain] !== "none") entries[domain] = { medal: levels[domain] };
+    // Not Bronze. Homes with 0.1.x say that people checked every medal, and Bronze comes from AI alone. Later versions
+    // know which entries have it from their own copy of the knowledge base.
+    if (!["none", "bronze"].includes(levels[domain])) entries[domain] = { medal: levels[domain] };
   }
   const etag = `"${(await sha256(JSON.stringify(entries))).slice(0, 32)}"`;
   const payload = enc.encode(JSON.stringify({ as_of: now.toISOString(), entries }));
@@ -874,6 +968,8 @@ async function cleanup(env) {
   ]);
 }
 
+export const manageFingerprint = makeFingerprint(hmac); // for the management dashboard, off by default
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -884,11 +980,11 @@ export default {
       }
       if (url.pathname === "/api/confirm") {
         if (request.method !== "POST") return Response.redirect(`${env.SITE_ORIGIN}/review/expired/`, 303);
-        return await confirmReview(request, env);
+        return await withManage(request, env, ctx, confirmReview);
       }
       if (url.pathname === "/api/github-review") {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
-        return await githubReview(request, env);
+        return await withManage(request, env, ctx, githubReview);
       }
       if (url.pathname === "/api/held") {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });

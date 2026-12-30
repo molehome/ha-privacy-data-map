@@ -1,0 +1,71 @@
+domain: honeywell
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Resideo Technologies, Inc.
+      to: pursuant to this Privacy Statement
+    stated_data:
+      section: Our collection of information
+      from: Identity data
+      to: browser type and capabilities
+    recipients:
+      section: Disclosure of information
+      from: We may share your personal information
+      to: the personal safety of any individual
+    regions:
+      section: International transfers
+      from: collected in, transferred to and accessed
+      to: the United States, Mexico and India
+    transfers:
+      section: 'International transfers: Users Located in the European Economic Area (EEA)'
+      from: appropriate safeguards with our group companies
+      to: EU Standard Contractual Clauses
+    retention.0:
+      section: How long we keep information
+      from: personal information needed to provide you
+      to: customer of the Company
+    retention.1:
+      section: How long we keep information
+      from: for marketing purposes until you
+      to: further direct marketing communications
+    retention.2:
+      section: How long we keep information
+      from: In all other cases, we store
+      to: deleted or destroyed
+    answers.purposes:
+      section: Our use of information
+      from: We may use your personal information
+      to: measure the effectiveness of the advertising
+    answers.advertising:
+      section: 'Our use of information: Marketing'
+      from: inform you of products or services
+      to: other types of marketing communications
+    answers.access:
+      section: Your rights
+      from: You may have the right to
+      to: notifying us of any change
+    answers.correction:
+      section: Your rights
+      from: You may have the right to
+      to: you provided the information
+    answers.deletion:
+      section: Your rights
+      from: You may be entitled to request
+      to: for which they were collected
+    answers.object_or_limit:
+      section: Your rights
+      from: rights described below may apply to
+      to: laws of your country of residence
+    answers.withdraw_consent:
+      section: Your rights
+      from: may have the right to withdraw
+      to: in any of our marketing emails
+    answers.complain:
+      section: Your rights
+      from: you can make a complaint
+      to: in your jurisdiction
+    answers.requests:
+      section: Your rights
+      from: you can submit a privacy information
+      to: PrivacyInformationRequestForm

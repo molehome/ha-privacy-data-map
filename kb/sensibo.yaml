@@ -3,43 +3,125 @@ domain: sensibo
 name: Sensibo
 vendor: Sensibo
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Sensibo Privacy Policy
   url: https://sensibo.com/pages/privacy-policy
-  version: Not dated
+  version: Last updated 17 June 2026
 scope:
 - global
-controllers:
-- name: Sensibo Inc.
-  country: Not stated
-  role: controller
-  source: https://sensibo.com/pages/privacy-policy
 categories:
 - occupancy
 - energy
+controllers:
+- name: Sensibo Inc.
+  country: Not stated
+  role: controller; Prighter Group in Vienna, Austria is its EU representative
+  source: https://sensibo.com/pages/privacy-policy
 stated_data:
-  statement: Account and device data; with the Indoor Climate Assistant or other AI features, text prompts, voice
-    recordings, transcripts, instructions and device context.
+  statement: Name, email, password; orders; temperature, humidity, air quality, motion and occupancy, energy use, AC settings;
+    device IDs; home location, Wi-Fi name and comings and goings if you use geofencing; AI assistant prompts and voice recordings;
+    app use; IP address; support messages.
   source: https://sensibo.com/pages/privacy-policy
 recipients:
-  statement: 'Service providers including Amazon Web Services, Shopify, Mailgun, Klaviyo, Google, Sentry and OpenAI;
-    advertising and affiliate partners; smart home services you connect; and others for legal reasons or in
-    a sale.'
+  statement: AWS, Shopify, Mailgun, Klaviyo, Google, Apple, Sentry, OpenAI, Plain, Slack, OpenWeather, Cloudflare; ad, social
+    media and affiliate partners; resellers; smart home and energy programmes you join; people you share with; Fujitsu General
+    (anywAiR users); authorities; a buyer of the business.
   source: https://sensibo.com/pages/privacy-policy
 regions:
-  statement: Data is stored and processed in Amazon Web Services (AWS) data centres certified to ISO 27001.
+  statement: Amazon Web Services data centres, in countries it doesn't name. Suppliers, staff and partners may be in Israel,
+    the United States, the European Union, India and Ukraine.
   source: https://sensibo.com/pages/privacy-policy
 transfers:
-  statement: Transfers rely on an adequacy decision or other lawful transfer mechanisms.
-  source: https://sensibo.com/pages/privacy-policy
-training:
-  statement: 'OpenAI and similar providers process your prompts and voice transcripts to run its AI assistant. It
-    doesn''t say whether your data trains AI models.'
+  statement: The European Commission's Standard Contractual Clauses, an adequacy decision, or other lawful means.
   source: https://sensibo.com/pages/privacy-policy
 retention:
 - data: Personal data
-  period: While your account is active and as needed to provide the services, then as legally required
+  period: While your account is active and as needed for the service, then as needed for the law, disputes and agreements.
+    Then deleted or made anonymous
   source: https://sensibo.com/pages/privacy-policy
+- data: Device measurements
+  period: 'Live readings: a short period, not given. Aggregated or past readings: may be kept longer'
+  source: https://sensibo.com/pages/privacy-policy
+answers:
+  purposes:
+    statement: Run your devices and automations, manage accounts and orders, power the AI assistant, give support, send marketing,
+      measure adverts, study and improve the service, prevent fraud and follow the law.
+    source: https://sensibo.com/pages/privacy-policy
+  sold:
+    answer: some
+    statement: It says it doesn't sell personal data for money. Identifiers, online activity, purchases, rough location and
+      inferences may go to advertising and social media partners in ways California law may call "sharing".
+    source: https://sensibo.com/pages/privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for marketing emails and texts, with consent where required, and shared with ad, social media and affiliate
+      partners. Unsubscribe in the message; California residents can opt out of ad sharing by link or by emailing privacy@sensibo.com.
+    source: https://sensibo.com/pages/privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://sensibo.com/pages/privacy-policy
+  ai_processing:
+    answer: some
+    statement: 'If you use its AI assistant or other AI features: prompts, voice recordings, transcripts and device context
+      are used to answer, make suggestions and run your devices. AI features also suggest schedules and energy savings.'
+    source: https://sensibo.com/pages/privacy-policy
+  ai_companies:
+    answer: some
+    statement: 'For its AI assistant and AI suggestions: OpenAI and similar companies receive prompts, voice transcripts and
+      related context.'
+    source: https://sensibo.com/pages/privacy-policy
+  ai_opt_out:
+    answer: some
+    statement: AI assistant content is collected if you use it, and you can take away the app's microphone access. No opt-out
+      from other AI features is given.
+    source: https://sensibo.com/pages/privacy-policy
+  automated_decisions:
+    answer: some
+    statement: Advertising and social media partners may use your data to put people into groups and personalise adverts.
+      No other automated decisions are described.
+    source: https://sensibo.com/pages/privacy-policy
+  access:
+    answer: some
+    statement: Depending on where you live. California is named.
+    source: https://sensibo.com/pages/privacy-policy
+  correction:
+    answer: some
+    statement: Depending on where you live. California is named.
+    source: https://sensibo.com/pages/privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Email privacy@sensibo.com to ask for your account and its data to be deleted. The legal right to deletion depends
+      on where you live.
+    source: https://sensibo.com/pages/privacy-policy
+  object_or_limit:
+    answer: some
+    statement: Both, for certain uses, depending on where you live. California residents can opt out of sale and sharing and
+      limit some uses of sensitive data.
+    source: https://sensibo.com/pages/privacy-policy
+  withdraw_consent:
+    answer: some
+    statement: Depending on where you live, at any time, for example for marketing, texts, location or microphone access.
+      The section for the EEA and UK says so too.
+    source: https://sensibo.com/pages/privacy-policy
+  complain:
+    answer: some
+    statement: Depending on where you live, to your local data protection authority.
+    source: https://sensibo.com/pages/privacy-policy
+  requests:
+    statement: Email privacy@sensibo.com. For GDPR matters you can also contact its EU representative, Prighter, at info@prighter.com.
+      Some settings can be changed in the app.
+    source: https://sensibo.com/pages/privacy-policy
+user_controls:
+- statement: Turn geofencing off at any time in the app and in your phone settings.
+  source: https://sensibo.com/pages/privacy-policy
+- statement: Manage notifications and device sharing in the app.
+  source: https://sensibo.com/pages/privacy-policy
+- statement: Allow or refuse Bluetooth, camera, location, microphone and other app permissions in your phone settings.
+  source: https://sensibo.com/pages/privacy-policy
+notes:
+- For users of the anywAiR and myanywAiR Next apps, Fujitsu General may be a joint or separate controller.

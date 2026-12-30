@@ -1,0 +1,33 @@
+name: Merged reviews
+
+# Sends review files that reached main to privacydatamap.org. The site trusts only this file, by its name, on
+# main: don't rename it. If a run fails because the site was down, use "Re-run failed jobs".
+on:
+  push:
+    branches: [main]
+    paths: ["reviews/**"]
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read         # the files, and which pull request they came from
+      id-token: write        # proves to privacydatamap.org that this workflow sent the review
+      pull-requests: write   # posts the result on the pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main        # as it is now, so a slow run can't put an older review back
+          fetch-depth: 0   # to see what the push changed
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/review-requirements.txt
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python .github/scripts/review_merged.py

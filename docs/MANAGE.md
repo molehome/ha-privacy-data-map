@@ -1,0 +1,253 @@
+# The management dashboard
+
+**Built on 30 December 2026 for 0.3.0. NOT LIVE.** Nothing here is deployed, no secret exists, and the old PDM Management page and the
+scheduled tasks still do the work. What turns it on is in [Launch](#launch).
+
+`manage.privacydatamap.org` will be where a small team runs Privacy Data Map: disputes, comments, held reviews, pull requests, new entries.
+It replaces the PDM Management page and, step by step, the scheduled Claude tasks.
+
+## How it works
+
+```
+website (a review)  ─┐                                     ┌─> approved ─> GitHub workflow ─> kb/ ─> website
+GitHub (issue, PR)  ─┼─> queue ─> Claude prepares (if on) ─┤
+nightly check       ─┘          └─> a person decides ──────┘─> settled here (reject, dismiss, held)
+```
+
+| Part | Where |
+| --- | --- |
+| Worker: routes and the one place that checks origin, session and role | `manage/worker/index.js` |
+| Who may do what, conflicts, our own policy | `manage/worker/roles.js` |
+| Invitations, passkeys, sessions | `manage/worker/auth.js`, with `@simplewebauthn/server` 14.2.1 |
+| Authenticator app and emailed codes | `manage/worker/codes.js`, `manage/worker/totp.js` |
+| The queue, claims, leases, tries | `manage/worker/queue.js` |
+| Decisions, two-person rule, undo, overruling | `manage/worker/decide.js` |
+| GitHub's messages | `manage/worker/github.js` |
+| Claude, its limit, reading pages | `manage/worker/ai.js`, `manage/prompts/`, [READING-POLICIES.md](READING-POLICIES.md) |
+| Rules for an analysis or a new entry, whoever wrote it | `manage/worker/check.js`; again before publishing: `scripts/disputes.py`, `scripts/build_kb.py` |
+| Publishing | `manage/worker/publish.js`, `.github/workflows/publish-decisions.yml`, `.github/scripts/publish_decisions.py` |
+| Tables, in the site's EU database | `manage/schema.sql` |
+| The site's side, off | `site/worker/manage-hook.js` |
+| Pages and design | `manage/worker/pages.js`, `manage/src/` |
+
+Items go `new → preparing → needs_decision → approved → publishing → done`. A person can decide in any of the first three, so nothing ever waits
+for Claude. A machine that stops half-way loses its lease; after three tries the item is with a person.
+
+Analyses and accepted wording stay in `dispute_analysis`, exactly as the old page and the daily task keep them. That is what makes moving
+and going back safe. **But never let both publish:** see step 9.
+
+### Roles
+
+| | Helper | Editor | Owner |
+| --- | --- | --- | --- |
+| See the queue, claim, add notes, recommend with wording | Yes | Yes | Yes |
+| Settle disputes, comments, held reviews, new entries | No | Yes | Yes |
+| Approve first pull requests, trust reviewers with a good record | No | Yes | Yes |
+| Say that servers don't fit a policy | No | Two different people | Two different people |
+| Disputes about our own policy | No | Yes | Only while there is no editor |
+| Overrule the owner on our own policy | No | Yes | No |
+| Homes sharing | No | No | Yes |
+| Team, settings | No | No | Yes |
+
+- **An editor** counts once they have joined, not when invited.
+- **Overruling:** the owner's published reason stays, the editor's is published beside it, and the statements go back in the queue.
+- **Bug and security reports never come here.** Only issues labelled `knowledge-base` do, and none that also has a label with "bug", "security" or "vulnerab" in it.
+- Every decision is kept with person, time and reason. The database refuses to change or delete one.
+
+### Nobody decides on their own review
+
+The site stores a keyed fingerprint with each review: of `email:<address, normalised>` or `github:<account number>`. When someone is invited, the
+same fingerprint is made of their address and kept; the address isn't. On "You", people add other addresses and their GitHub account the same
+way. The queue compares fingerprints, in the page and again inside the database change.
+
+- The fingerprints are made by the site's Worker, which alone has the secret (`PEPPER`). This Worker asks it over a private binding.
+- They are deleted when the person is removed.
+- **What it can't see:** a review sent from an address the person never told us about. It rests on their word, like "I didn't write this entry".
+
+Companies people work for are compared with the entry's companies, name and domain. People can add one for themselves. Only the owner can take one off.
+Only the owner and that person see it.
+
+### Trusting a reviewer
+
+We know only their public GitHub name and what they have sent. So trust is offered on Reviewers, never on a pull request, and only after three accepted reviews with none
+turned down. An open dispute doesn't count yet. If something of theirs is turned down later, we look at everything of theirs again.
+
+Trust never makes a review count for more, and has nothing to do with medals. It puts "trusted reviewer" on their pull requests. With Health → "Trusted reviewers' files" on
+(it is off), their own review files are approved without waiting for a person, once every check has passed.
+
+## Signing in
+
+**There are no passwords, and two factors are mandatory for everyone, the owner too.** There are two ways in, and each is two factors by itself:
+
+| Way in | First factor | Second factor |
+| --- | --- | --- |
+| **Passkey** (recommended) | Something you have: your device, or a password manager such as 1Password | Your fingerprint, face or PIN. A passkey made or used without it is refused |
+| **Authenticator app** | An eight-digit code we email you: one browser, ten minutes, one use | The six digits from an app, such as 1Password. Each works once |
+
+- This isn't a setting. The server looks at every request, not only when you sign in: someone with neither a passkey nor an app gets nothing, whatever cookie they have.
+- A passkey is safer, because a fake website can't use it. Codes can be typed into a fake website. That is why the passkey comes first on every page.
+- Keep two ways in. The last one can't be removed. Removing one signs you out everywhere else.
+- Changing people, ways in or settings always asks again, whenever you signed in: the passkey, or the app's six digits. That browser then has a second cookie for ten minutes. A copied session cookie isn't enough.
+- Sign-in codes go only to the exact address someone was invited with, or one they proved is theirs. `hal+x@` isn't `hal@` here. No two people can share one.
+- An address under "Your own reviews" is proven with a code too. Otherwise anyone on the team could type in someone's address and see which reviews are theirs.
+- The app's secret is encrypted in the database. The key is the Worker's secret `TOTP_KEY`. Without that secret, this way in is off, addresses can't be proven, and passkeys go on working.
+- "You" shows your last sign-ins and wrong codes. They are deleted after 90 days.
+
+If `TOTP_KEY` is lost or changed, every app stops working: people sign in with a passkey, or get a new link.
+
+**A second lock, if you want one:** Cloudflare Access can stand in front of the whole address, so that a stranger never even sees our sign-in page. Two paths must stay
+open for machines, `/hooks/github` and `/api/publish/*`; both check a signature themselves. Not set up: it means signing in twice, and keeping the list of people in two places.
+
+## Threats, and what stops them
+
+| Threat | What stops it |
+| --- | --- |
+| Someone guesses or steals a password | There are none. See [Signing in](#signing-in) |
+| Someone reads a member's email | They have one factor. They also need the app's six digits. They can keep an app-only member out by typing wrong ones, so everyone should have a passkey too: after five wrong ones codes stop for an hour, after ten for four hours, then for a day at a time. The person and the owner see the count |
+| Someone knows a member's address | The page says the same for every address. They can't lock anyone out: wrong tries count only with the emailed code. They can cause five emails in ten minutes, twenty a day. A browser that someone has signed in with before has its own allowance, so they still get theirs. Only someone who has no passkey and is on a new browser has to wait |
+| A code is seen or copied | The emailed one works only in the browser that asked. The app's works once. **A fake website that passes both on at once still works**: only a passkey stops that |
+| Someone reads the database | Sessions and invitations are hashes, emailed codes are keyed with a secret that isn't there, app secrets are encrypted, passkeys are only the public part |
+| Someone has a copy of a session cookie | They can do what that person can for up to 12 hours, but not change people, ways in or settings. With wrong codes they can stop that person's app from working: a passkey still does. "Sign out other browsers" ends it |
+| An editor turns bad | Remove them, or make them a helper: whatever they approved and isn't published yet goes back to the queue. What is being published at that moment can still go out. Check who they trusted on Reviewers |
+| A helper claims everything | Five at once, for a day at a time. Editors can take over a helper's claim |
+| One enormous decision blocks the rest | A decision has a largest size, and a run takes only what fits |
+| An invitation is read by someone else | Works once, for three days; only a hash is stored. Opening the link does nothing, so mail scanners don't use it up. **Whoever uses it first is in**: the owner sees "joined" in the history |
+| A copied passkey | A sign count that doesn't go up is refused. Passkeys that sync always say 0, so this can't help there |
+| A stolen session | Cookie is `__Host-`, HttpOnly, Secure, SameSite=Strict; an hour unused or 12 hours in all. People, ways in and settings need the passkey or the app again, every time. Removing someone ends theirs at once |
+| Another site presses our buttons | Exact `Origin` on every POST, `Sec-Fetch-Site`, SameSite=Strict. A link never changes anything |
+| Hostile text in a review, issue or page | Always escaped; CSP allows only our own script and style files, none inline; links only if https |
+| A page or review tells Claude what to do | Kept apart from the instructions and marked as information. Claude has no tools. Its answer has to pass the checks: its quotes must be on the page we fetched. A person decides |
+| Claude costs too much | The most a question can cost is set aside **before** it is asked, in one database step. A broken-off call counts in full. Off and $0 until the owner changes it |
+| Someone makes the server fetch things | Only https pages with public names, checked again at each redirect; size and time limits |
+| False or repeated GitHub messages | HMAC signature; a copy is recognised by its body; nothing older than 7 days; an older version never replaces a newer one |
+| Something else asks for the decisions, or reports | GitHub's OIDC token, only from `publish-decisions.yml` on `main` |
+| A pull request changes after approval | The approved commit is given to GitHub, and only the sender's own review files are allowed |
+| The dashboard is taken over | Wrong wording in `kb/`, which is public, in git and can be reverted. **That wording also reaches homes, with the next automatic data release.** It could reply on and close issues labelled `knowledge-base` or `kb-review`, and close pull requests that change only `reviews/` and `kb/`: the workflow checks that itself. It can't write to GitHub, touch bugs or security reports, or start a feature release. It would see addresses while someone types them in |
+| Publishing starts a feature release | No job in the workflow has `actions: write`. See also step 2 |
+
+**Not solved:** the owner can invite a second account for themselves and be "two people", or make every editor a helper and then decide about our own policy; the history shows both. Someone with Cloudflare access to
+the account can read and change everything. The per-connection limits are approximate, by Cloudflare's design.
+
+## Launch
+
+In this order. "You" is the maintainer. Claude does the rest in a session and says when it is your turn. **The website with the fixed questions has to be live first.** 0.2.0 needn't be (maintainer,
+30 December): steps 1 to 8 can come before it, with publishing and Claude off. Step 9 waits until both pages have been used side by side for about a week.
+
+| # | Who | What | How you know it worked |
+| --- | --- | --- | --- |
+| 1 | Claude | Merge this with the branches for the 21 questions and review files, run every check, and show you the result. Read [Not built](#not-built) together | All green |
+| 2 | You, then Claude | **Feature releases need your approval.** GitHub → repository Settings → Environments → New environment `feature-release` → Required reviewers: yourself → untick "Allow administrators to bypass". Then a second one, `data-release`, with nothing set. Claude changes `release.yml` as in [below](#release-approval) | Actions → Release on a test branch stops and waits for you |
+| 3 | You | Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
+| 4 | Claude, with your yes | Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
+| 5 | Claude, with your yes | Deploy the site's Worker with `MANAGE_HOOK` `"on"` in `site/wrangler.jsonc`, but without the binding `MANAGE`. Then make the Worker `privacydatamap-manage`: root `manage`, build `pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0 && npm ci && python3 build_data.py`, deploy `npx wrangler deploy`, from `main` | `manage.privacydatamap.org/signin` opens |
+| 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, a second random code as Secret `TOTP_KEY`. It is needed for authenticator apps and for proving addresses. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
+| 7 | Claude, with your yes | Add the binding `MANAGE` (service `privacydatamap-manage`, entrypoint `intake`) to the site's Worker. Run the nightly check once | Health: "Nightly check" today. The queue shows the same reviews as the old page |
+| 8 | You | GitHub → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, type `application/json`, a new random secret, only "Issues" and "Pull requests". Put the same secret in Cloudflare as `WEBHOOK_SECRET` | GitHub shows a green tick |
+| 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish | It is on the website and says "done" here |
+| 10 | Claude | Take the old page's buttons away ([below](#moving-from-the-old-page)) | Only one place to decide |
+| 11 | You | Optional: a Claude API key from [platform.claude.com](https://platform.claude.com), in a project of its own **with its own monthly limit there too**. Secret `ANTHROPIC_API_KEY`. Then Health → Settings → On, a model and a limit | "Claude" on Health shows a cost |
+| 12 | You | Invite the first editor. From then on they decide about our own policy | They are on Team |
+
+Don't put any code or key in a chat, not even with Claude.
+
+### Release approval
+
+`release.yml` starts from a tag or by hand, and `share-leads.yml` starts it for data releases. Those must keep working by themselves, so a job before
+`release` works out which it is, and the job asks for the matching environment:
+
+```yaml
+  kind:            # "data" only if nothing in the integration but kb.json, endpoints.json and the last version number changed
+    outputs: { environment: "${{ steps.kind.outputs.environment }}" }
+  release:
+    needs: [checks, kind]
+    environment: ${{ needs.kind.outputs.environment }}   # feature-release waits for the maintainer; data-release doesn't
+```
+
+`scripts/shared_answers.py` (`why_not`) has the rule already. When in doubt it is `feature-release`. Not done here, because the file is live.
+Until it is done, **don't create `GITHUB_DISPATCH_TOKEN`**: a token that can start `publish-decisions.yml` can start `release.yml` too. Without it, publishing
+starts every hour, or from Actions → Publish decisions → Run workflow.
+
+### Privacy notice
+
+It has to change before step 5. In short, for `site/src/privacy.html`:
+
+- Reviews are read by a small team, not only the maintainer. They see answers, comments and pasted text, and the GitHub name for GitHub reviews. Never an email address.
+- When a dispute about our own policy is turned down, the reviewer's fingerprint is kept for up to 90 days with that decision, so that they can't be the one to overrule it.
+- If Claude is on: a review's answers, comment and pasted text, our entry and the policy's page are sent to Anthropic's API to prepare an analysis. No fingerprint, address or GitHub name is sent. Say where Anthropic processes it and how long it keeps it, from its current terms.
+- Team members: name, role, passkey (public part), the authenticator app's secret (encrypted), sign-ins and wrong codes for 90 days, a cookie that recognises their browser for 180 days, companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
+
+### Moving from the old page
+
+The old page is `workers/pdm-management` in the maintainer's private repository. After step 9 has gone well for two weeks, Claude:
+
+1. makes it read-only: remove its `post`, and link to `manage.privacydatamap.org`;
+2. keeps the figures that aren't here: **downloads of the release and the beta**, which come from another database;
+3. updates that repository's docs, its project register and its public projects page.
+
+### Switching the scheduled tasks off
+
+One at a time. Pause, don't delete, for a month.
+
+| Task | When | Before you pause it |
+| --- | --- | --- |
+| Daily disputes | Step 9, **before** `PDM_MANAGE_ENABLED` | Look at the old page: nothing "accepted, waiting to be published". If there is, let the task run once more. If both publish, one of them fails safely, but an item can come back to you with "the entry has changed" |
+| Fortnightly sweep | After 0.2.0, once [its replacement](#replacing-the-fortnightly-sweep) is built | Both have run side by side for a month |
+| `held-reviews.yml`, `kb-requests.yml`, `policy-submissions.yml` | They can stay | They only keep issues up to date |
+
+With Claude off, analyses stop when the daily task does. People can settle everything without one.
+
+### Going back
+
+| Trouble | Do this |
+| --- | --- |
+| Wrong wording published | Correct it as always, or revert the commit. Nothing special |
+| Publishing misbehaves | Set `PDM_MANAGE_ENABLED` to `false`. Nothing else is needed; approved items wait |
+| Claude misbehaves | Health → Settings → Off |
+| The site misbehaves | Set `MANAGE_HOOK` to `"off"`. The site works as before |
+| Someone shouldn't be in | Team → Remove. At once |
+| Everything | `PDM_MANAGE_ENABLED` `false`, `MANAGE_HOOK` `"off"`, start the daily task again, use the old page. It finds analyses and accepted wording where it expects them. Things accepted here but not published are published by the daily task. Leave the tables |
+| You lost every way in | Another owner sends you a link. If there is none: Claude, with your yes, deletes the setting `bootstrap_used`, sets your row in `people` to `removed`, and deletes your rows in `passkeys`, `totp`, `sessions` and `person_identities`. Then you do step 6 again, with a new `BOOTSTRAP_TOKEN`. That is why Cloudflare itself needs strong two-factor sign-in: whoever gets in there gets in here |
+
+## Not built
+
+- **Merging pull requests by itself** is written, but off (`PDM_MERGE_REVIEWS`). A merge made by a workflow starts no other, so `review-merged.yml` wouldn't
+  run and the review wouldn't reach the website. It needs to be callable from this run, and the site has to accept that. Until then an approved
+  pull request comes back saying that it can be merged on GitHub.
+- **"Answer has changed"** has its page, decision and publishing, but nothing re-reads policies yet. Whatever does calls `intake()`.
+- **"Doesn't fit"** is kept here once two people agree. Nothing shows it publicly: where and how is a decision to make.
+- **Changing a whole entry**, or adding a region to one. Only new worldwide or single-region entries, and corrections of statements. A link to a policy for an entry
+  that exists is shown, and settled by hand.
+- **A new entry's servers** aren't scanned. Its file says so, and the next sweep fills it in.
+- **The Claude API was never called.** Requests follow its documentation as read on 30 December 2026. Pages that need a browser, PDFs and very long policies go to a person.
+- **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"
+  until someone runs `scripts/readings.py`.
+- **No emails** about new work.
+
+## Replacing the fortnightly sweep
+
+**Agreed on 30 December 2026, not started. After 0.2.0**, so that the project doesn't depend on one person's Claude account. In this order:
+
+1. **Rescan of servers.** A scheduled GitHub workflow with the scripts we have (`scan_endpoints.py`, `curate_endpoints.py`, `build_endpoints.py`). The job that downloads
+   other people's code can't write to the repository, and never runs that code.
+2. **New servers to decide on.** A new kind of item in the queue. Claude suggests, a person confirms, and it is written to `endpoints/decisions.yaml`.
+3. **Finding a policy** when nobody sent a link: web search through the API, with checks that it is the right company, service and country.
+4. **Adding a region** to an entry that exists.
+5. **Bronze for new entries**: write the record that [AI-REVIEW.md](AI-REVIEW.md) asks for from the two readings.
+6. **"DNS lookup" issues**: reply and close, as for new entries.
+
+It changes two things. A person approves every new entry, which the sweep publishes by itself today. And it costs more of the API limit: each new policy is read twice.
+Search has its own price, so it goes under the same monthly limit.
+
+## Working on it
+
+```bash
+cd manage && npm ci
+python3 build_data.py                 # needs pyyaml and jsonschema
+node --test test/*.test.mjs
+node dev.mjs                          # http://localhost:8788/dev, with made-up data
+```
+
+- `test/access.test.mjs` has a table of every route and who may use it, written by hand. A new route fails until it is there.
+- Changing a prompt or a rule in `check.js`? Change `scripts/disputes.py` or `scripts/build_kb.py` as well, and the other way round.
+- `site/worker/index.js` exports what this Worker reuses: `normaliseEmail`, `verifyGithubToken`, `readText`, `DOMAIN_RE`. The fingerprints match only
+  because both use the same `normaliseEmail`.

@@ -1,0 +1,66 @@
+domain: ntfy
+policies:
+  main:
+    controllers.0:
+      section: Contact
+      from: ntfy LLC operates the ntfy.sh service
+      to: data controller for the personal information
+    stated_data:
+      section: Information we collect
+      from: Username
+      to: Subscription status and billing period
+    recipients:
+      section: When we share your information
+      from: with the
+      to: data needed to act on the report
+    retention.0:
+      section: Data retention
+      from: 12 hours (configurable by server operators)
+    retention.1:
+      section: Data retention
+      from: 3 hours (configurable by server operators)
+    retention.2:
+      section: Data retention
+      from: Until you delete your account
+    retention.3:
+      section: Data retention
+      from: Until the app unregisters or FCM reports
+      to: 30 days of inactivity
+    retention.4:
+      section: Data retention
+      from: 60 days of inactivity, then automatically removed
+    retention.5:
+      section: Logs and backups
+      from: are kept for up to 60 days
+      to: and then deleted
+    retention.6:
+      section: Logs and backups
+      from: are taken hourly and kept for up
+      to: and then deleted
+    answers.purposes:
+      section: Logs and backups
+      from: We keep server logs and backups
+      to: restore the service after a failure
+    answers.sold:
+      section: When we share your information
+      from: We do not sell your information
+      to: for advertising or marketing
+    answers.advertising:
+      section: When we share your information
+      from: We do not sell your information
+      to: for advertising or marketing
+    answers.access:
+      section: Your rights
+      from: View your account information and data
+    answers.deletion:
+      section: Your rights
+      from: Delete your account and associated data via
+      to: expire as described in
+    answers.object_or_limit:
+      section: Your rights
+      from: Object to processing based on our legitimate
+      to: logging for abuse prevention
+    answers.requests:
+      section: Your rights
+      from: To delete your account, use the account
+      to: or contact us

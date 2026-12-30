@@ -3,7 +3,8 @@ domain: xtend_tuya
 name: Xtend Tuya (custom)
 vendor: Tuya
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,38 +13,116 @@ policies:
   version: Data centres as of June 2025
 - title: Tuya platform privacy policy
   url: https://protect.console.tuya.com/auth/policies/privacy
-  version: Effective 2024-08-29
+  version: Effective 29 August 2024
 scope:
 - global
-controllers:
-- name: Tuya GmbH
-  country: DE
-  role: controller (EEA/UK, platform policy)
-  source: https://protect.console.tuya.com/auth/policies/privacy
 categories:
 - occupancy
 - energy
+controllers:
+- name: Tuya Global Inc., its affiliates and subsidiaries
+  country: US
+  role: responsible for its sites, IoT platform and cloud; handles data from other brands' apps and Tuya's APIs on their behalf
+  source: https://protect.console.tuya.com/auth/policies/privacy
+- name: Tuya GmbH
+  country: DE
+  role: controller for customers in the EEA and UK
+  source: https://protect.console.tuya.com/auth/policies/privacy
 stated_data:
-  statement: Device ID, IP address, wireless connection information, smart-device data, usage and log data.
+  statement: Name, email, address, phone, login and payment details; support sessions; device ID, IP address, wireless connection
+    details and system version; smart-device data; usage and log data; pictures and videos if you buy cloud storage; data
+    from partners and other users.
   source: https://protect.console.tuya.com/auth/policies/privacy
 recipients:
-  statement: 'Cloud, support and other service providers; the brands and business partners that supply your devices;
-    Tuya subsidiaries and affiliates; others with your consent or for legal reasons; and a buyer of the
-    business.'
+  statement: Cloud, support and other suppliers; the brands and business partners that supply your devices; Tuya subsidiaries
+    and affiliates; others with your consent or for legal, safety or fraud reasons; and a buyer of the business.
   source: https://protect.console.tuya.com/auth/policies/privacy
 regions:
-  statement: Seven data centres, including Central Europe (AWS Frankfurt) and Western Europe (Eemshaven, optional;
-    AWS is the default). The page's FAQ names Azure, not Google Cloud, for the Netherlands.
+  statement: 'Seven data centres. By default: Frankfurt for Europe, including the UK, and Australia; Oregon for the US, Canada
+    and New Zealand; Singapore, Mumbai and Shanghai for parts of Asia. A Dutch and a Virginia centre are optional.'
   source: https://tuya.com/privacy
 transfers:
-  statement: May be processed outside the country of collection; non-adequate countries under Standard Contractual
-    Clauses.
+  statement: 'Data may be stored and used outside your country. For the EEA, UK and Switzerland: European Commission adequacy
+    decisions, or its standard contractual clauses for other countries.'
   source: https://protect.console.tuya.com/auth/policies/privacy
 retention:
-- data: General
-  period: Minimum period necessary
+- data: Personal data
+  period: 'No fixed period: the minimum its purposes need, unless the law requires longer. It stops keeping it when you ask
+    for removal; if that isn''t technically possible, it prevents further use'
   source: https://protect.console.tuya.com/auth/policies/privacy
-gaps:
-- The platform policy may not govern the Tuya Smart / Smart Life consumer apps directly.
+answers:
+  purposes:
+    statement: Provide and improve services, control devices, manage accounts, give support, send marketing and service messages,
+      research and develop products, analyse trends, prevent fraud and follow the law.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  sold:
+    answer: 'no'
+    statement: Says it never sells customer or service data to third parties.
+    source: https://tuya.com/privacy
+  advertising:
+    answer: some
+    statement: Used to tell you about its services only with your consent; opt out by email or as each message explains. An
+      advertising partner uses browsing activity for adverts, with a separate opt-out. Not given to others for their own marketing
+      without consent.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  automated_decisions:
+    answer: 'no'
+    statement: Says it doesn't use automated decision-making on personal data in its services, as of the policy's last update.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data, free of charge. Where it's used with consent or for a contract, you can also have it
+      sent to you or someone else electronically.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  correction:
+    answer: 'yes'
+    statement: Ask it to correct data that's inaccurate or incomplete, free of charge.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  deletion:
+    answer: 'yes'
+    statement: Ask it to delete your data, free of charge.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Both: ask it to limit use of your data for a time or for good, and object where the reason is your consent
+      or a legitimate interest.'
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, by emailing privacy@tuya.com.
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  complain:
+    answer: some
+    statement: 'Only India''s regulator is mentioned: the Data Protection Board of India, if Tuya''s answer doesn''t satisfy
+      you. Anyone can use a free US-based dispute service.'
+    source: https://protect.console.tuya.com/auth/policies/privacy
+  requests:
+    statement: Use the request form linked from the policy or email privacy@tuya.com; it may check who you are. It answers
+      within 15 business days or 30 calendar days, depending on the law.
+    source: https://protect.console.tuya.com/auth/policies/privacy
 notes:
 - This custom integration extends the Tuya integration and uses the same Tuya cloud account.
+- Tuya's privacy page says the companies that build on its platform decide how personal data is used, and Tuya handles it
+  for them. So the brand behind your device or app may have its own policy.
+- 'Tuya''s page contradicts itself about the optional Dutch and Virginia data centres: the list says Google Cloud, the questions
+  and answers say Microsoft Azure.'
+- In the app you can also make a request under Me, Help Center, Frequently Asked Questions and Feedback.
+gaps:
+- The platform policy may not govern the Tuya Smart / Smart Life consumer apps directly.
+- The California Privacy Notice and the list of third parties Tuya shares data with have not been read.

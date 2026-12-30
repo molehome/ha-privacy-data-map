@@ -1,0 +1,79 @@
+domain: hacs
+policies:
+  main:
+    controllers.0:
+      section: GitHub Privacy Statement
+      from: GitHub, Inc. or GitHub B.V., processes as
+      to: Data Controller
+    stated_data:
+      section: From You
+      from: 'Account Data: We collect certain information when'
+      to: payment information and transaction information
+    recipients:
+      section: Sharing of Personal Data
+      from: 'Affiliates: Personal Data may be shared with'
+      to: technical support, legal and compliance obligations
+    regions:
+      section: International data transfers
+      from: GitHub stores and processes Personal Data in
+      to: subprocessors have operations
+    transfers:
+      section: International data transfers
+      from: we generally rely on the standard contractual
+      to: published by the European Commission
+    retention.0:
+      section: Security and Retention
+      from: retain your Personal Data as long as
+      to: resolve disputes, and enforce agreements
+    answers.purposes:
+      section: 'Processing Purposes: How We Use Your Personal Data'
+      from: 'Business Operations: We use Personal Data for'
+      to: billing, accounting, and compensation
+    answers.sold:
+      section: 'California: Mandatory Disclosures'
+      from: We shared each category to or with
+      to: analytics providers, and social networks
+    answers.advertising:
+      section: 'California: Mandatory Disclosures'
+      from: purpose of sharing personal information is to
+      to: advertising, and audience measurement
+    answers.ai_training:
+      section: 'Processing Purposes: How We Use Your Personal Data'
+      from: 'Product Development and Improvement: We use Personal'
+      to: artificial intelligence and machine learning technologies
+    answers.ai_processing:
+      section: From You
+      from: such as code, inputs, AI outputs
+      to: images, or feedback
+    answers.automated_decisions:
+      section: Colorado/Connecticut/Virginia
+      from: GitHub does not engage in such profiling
+      to: as defined by Colorado law
+    answers.access:
+      section: Your Privacy Rights
+      from: The right to access the data collected
+      to: about you
+    answers.correction:
+      section: 'US State Specific Information: Privacy Rights'
+      from: You can also access and edit basic
+      to: information in your settings
+    answers.deletion:
+      section: Your Privacy Rights
+      from: The right to erase or limit the
+      to: under specific conditions
+    answers.object_or_limit:
+      section: Your Privacy Rights
+      from: The right to object to the processing
+      to: allowed by applicable law
+    answers.withdraw_consent:
+      section: Lawful Bases for Processing Personal Data
+      from: you have the right to withdraw your
+      to: processing at any time
+    answers.complain:
+      section: Your Privacy Rights
+      from: Depending on your region, you have the
+      to: local Data Protection Authority
+    answers.requests:
+      section: Your Privacy Rights
+      from: To exercise these rights, please send an
+      to: follow the instructions provided

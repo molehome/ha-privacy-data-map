@@ -1,0 +1,79 @@
+domain: skoda
+policies:
+  main:
+    controllers.0:
+      section: Who does control how your data is used?
+      from: We are the company Škoda Auto
+      to: 293 01 Mladá Boleslav
+    stated_data:
+      section: What data do we use?
+      from: 'identification data: such as name'
+      to: network identifiers
+    recipients:
+      section: Who do we share your data with?
+      from: We may disclose your data to CARIAD
+      to: D04 Y3X9 Dublin 4, Ireland
+    regions:
+      section: Transfer to third countries
+      from: We will send your personal data to
+      to: to servers located there
+    transfers:
+      section: Transfer to third countries
+      from: This only happens if you grant us
+      to: certified under EU-US Data Privacy Framework
+    retention.0:
+      section: For how long do we retain your data?
+      from: Generally, we will retain your data until
+      to: delete all your personal data
+    retention.1:
+      section: For how long do we retain your data?
+      from: in order to comply with legal obligations
+      to: stored for up to 10 years
+    retention.2:
+      section: Automatic deletion after long-term inactivity
+      from: In case of your inactivity for any
+      to: within 1 year after its creation
+    answers.purposes:
+      section: What do we need your data for?
+      from: Our use of your data is necessary
+      to: emergency call and other safety functions
+    answers.advertising:
+      section: Data collected from website browsing and use of applications
+      from: If you log into your Škoda ID
+      to: better tailor our offers to you
+    answers.ai_companies:
+      section: Your use of a third-party service
+      from: we engage Cerence Inc., seated at
+      to: “Online Voice Control” service
+    answers.automated_decisions:
+      section: Right to no fully automated decision-making
+      from: Unless otherwise specified for a particular digital
+      to: when we make our decisions
+    answers.access:
+      section: Access to your personal data
+      from: You have the right to know if
+      to: we will let you know
+    answers.correction:
+      section: Verify and seek rectification
+      from: You have the right to verify the
+      to: the data we currently use
+    answers.deletion:
+      section: Your choice of deletion
+      from: You can delete your Škoda ID through
+      to: relevant purpose will have been accomplished
+    answers.object_or_limit:
+      section: Restrict our use of your personal data
+      from: in certain situations, to restrict our use
+      to: or stop the processing
+    answers.withdraw_consent:
+      section: Withdraw your consent at any time
+      from: You have the right to withdraw consent
+      to: withdrew the consent anymore
+    answers.complain:
+      section: Lodging a complaint
+      from: you can lodge a complaint with the
+      to: 170 00 Prague 7
+    answers.requests:
+      section: How can you exercise your rights?
+      from: If you have any questions about our
+      to: unfounded or excessive considering connected administrative

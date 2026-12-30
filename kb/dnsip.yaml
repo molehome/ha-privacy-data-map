@@ -3,7 +3,7 @@ domain: dnsip
 name: DNS IP
 vendor: Cisco OpenDNS (default resolver)
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,16 +12,89 @@ policies:
   version: Not dated
 scope:
 - global
-controllers: []
 categories: []
+controllers:
+- name: OpenDNS by default, or whoever runs the resolver you choose
+  country: Not stated
+  role: Not stated
+  source: https://www.home-assistant.io/integrations/dnsip/
 stated_data:
-  statement: 'Sent by the integration: by default a lookup of myip.opendns.com to OpenDNS nameservers, which reveals
-    your public IP address, every two minutes.'
+  statement: 'Sent by the integration: by default a lookup of myip.opendns.com to OpenDNS nameservers, which reveals your
+    public IP address, every two minutes.'
+  source: https://www.home-assistant.io/integrations/dnsip/
+recipients:
+  statement: OpenDNS by default. If you set another resolver, whoever runs that one.
   source: https://www.home-assistant.io/integrations/dnsip/
 regions:
-  statement: Not stated.
+  statement: Not stated in the policy.
   source: https://www.home-assistant.io/integrations/dnsip/
-retention: []
+transfers:
+  statement: Not stated in the policy.
+  source: https://www.home-assistant.io/integrations/dnsip/
+retention:
+- data: DNS lookups
+  period: Not stated in the policy.
+  source: https://www.home-assistant.io/integrations/dnsip/
+answers:
+  purposes:
+    statement: 'To look up an IP address: by default your own public one, or that of a hostname you choose. What OpenDNS
+      uses lookups for hasn''t been checked.'
+    source: https://www.home-assistant.io/integrations/dnsip/
+  sold:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  advertising:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  ai_training:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  ai_processing:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  ai_companies:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  ai_opt_out:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  automated_decisions:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  access:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  correction:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  deletion:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  object_or_limit:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  withdraw_consent:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  complain:
+    answer: not_checked
+    statement: OpenDNS's own privacy policy hasn't been read. The integration's documentation doesn't cover this.
+    source: https://www.home-assistant.io/integrations/dnsip/
+  requests:
+    statement: Not stated in the policy.
+    source: https://www.home-assistant.io/integrations/dnsip/
 notes:
 - The resolver and hostname can be changed; with a custom hostname it is an ordinary DNS lookup.
 gaps:

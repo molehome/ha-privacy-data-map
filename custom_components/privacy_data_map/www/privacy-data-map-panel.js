@@ -76,7 +76,7 @@ function simpleMarkdown(text) {
 const MEDAL_LABELS = { gold: "★ Gold", silver: "★ Silver", bronze: "★ Bronze", disputed: "Disputed" };
 
 function medalLabel(kb) {
-  return MEDAL_LABELS[kb.medal] || "Needs review";
+  return MEDAL_LABELS[kb.medal] || "No medal yet";
 }
 
 // The medal pill doubles as the link to review the entry on privacydatamap.org.
@@ -96,11 +96,13 @@ function kbBadge(kb) {
   if (kb.medal && MEDAL_LABELS[kb.medal]) {
     const title = kb.medal === "disputed"
       ? `A reviewer found a statement the source doesn't support.${asOf}`
-      : `Checked by people against the sources.${asOf}`;
+      : kb.medal === "bronze"
+        ? "Read twice by AI, with the differences settled. No person has checked it yet. Not a guarantee."
+        : `Checked by people against the sources. Not a guarantee.${asOf}`;
     badges.push(medalPill(`medal-${esc(kb.medal)}`, MEDAL_LABELS[kb.medal], title, kb.review_url));
   } else {
-    badges.push(medalPill("kb-draft", "Needs review",
-      "Drafted from the vendor's own published policy. No person has checked it yet.", kb.review_url));
+    badges.push(medalPill("kb-draft", "No medal yet",
+      "The policy couldn't be read, or hasn't been read twice.", kb.review_url));
   }
   if (kb.status === "incomplete") badges.push(`<span class="pill kb-warn">Incomplete</span>`);
   if (kb.overdue) badges.push(`<span class="pill kb-warn">Check overdue</span>`);
@@ -143,6 +145,64 @@ function kbCell(kb) {
     ${kb.region ? `<div class="small muted">${esc(regionNote(kb))}</div>` : ""}
     <div class="small">${kbBadge(kb)} <span class="muted">Checked ${esc(kb.last_checked)}</span>${link}${review}</div>
     ${kb.own ? `<div class="small"><strong>This is us:</strong> we wrote both the policy and this summary, so please check it.</div>` : ""}`;
+}
+
+// The fixed questions shown here, in the words of kb/_questions.yaml (a test compares them).
+const QUESTIONS = [
+  ["Selling and advertising", [
+    ["sold", "Is your data sold?"],
+    ["advertising", "Is it used or shared for marketing or advertising, and can you opt out?"],
+  ]],
+  ["AI", [
+    ["ai_training", "Is your data used to train AI models?"],
+    ["ai_processing", "Is AI used to process your data?"],
+    ["ai_companies", "Is your data sent to an outside AI company?"],
+    ["ai_opt_out", "Can you refuse or opt out of AI use?"],
+    ["automated_decisions", "Are automated decisions made about you?"],
+  ]],
+  ["Your rights", [
+    ["access", "Can you see or get a copy of your data?"],
+    ["correction", "Can you correct it?"],
+    ["deletion", "Can you delete it?"],
+    ["object_or_limit", "Can you object to or limit its use?"],
+    ["withdraw_consent", "Can you withdraw consent?"],
+    ["complain", "Can you complain to a regulator?"],
+    ["requests", "How do you make a request?"],
+  ]],
+];
+
+const ANSWER_LABELS = {
+  yes: "Yes",
+  no: "No",
+  some: "Only in some cases",
+  not_checked: "Couldn't check",
+  not_applicable: "Doesn't apply",
+};
+
+// What the policy for this home's region says about selling, AI and rights.
+function kbAnswers(kb) {
+  const said = kb.answers || {};
+  const line = ([id, question]) => {
+    const a = said[id];
+    if (!a) return "";
+    const label = ANSWER_LABELS[a.answer];
+    const text = `${label ? `<strong>${label}.</strong> ` : ""}${esc(a.statement)}`;
+    const source = a.source
+      ? ` <a href="${esc(a.source)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`Source: ${question}`)}">Source</a>`
+      : "";
+    return `<div><dt>${esc(question)}</dt><dd>${text}${source}</dd></div>`;
+  };
+  const group = ([title, questions]) => {
+    const waiting = questions.filter(([id]) => !said[id]);
+    const rest = waiting.length === questions.length ? "" : waiting.map(([, q]) => esc(q)).join(" ");
+    return `<section><h3>${title}</h3><dl>${questions.map(line).join("")}${
+      waiting.length ? `<div class="muted"><dt>Not yet asked</dt>${rest ? `<dd>${rest}</dd>` : ""}</div>` : ""
+    }</dl></section>`;
+  };
+  return `<div class="answers">${QUESTIONS.map(group).join("")}</div>
+    <p class="small muted">${kb.region ? `${esc(regionNote(kb)).replace(/\.$/, "")}. ` : ""}“Not stated” means the policy doesn't say. It doesn't mean you lack the right: the law where you live may give it to you anyway.${
+      kb.entry_url ? ` <a href="${esc(kb.entry_url)}" target="_blank" rel="noopener noreferrer">See the whole entry</a>` : ""
+    }</p>`;
 }
 
 function kbText(kb) {
@@ -299,6 +359,8 @@ class PrivacyDataMapPanel extends HTMLElement {
     } else if (action === "share-cancel") {
       this._consent = null;
       this._render();
+    } else if (action === "close-needs-review") {
+      this._fetch("needs_review_close");
     } else if (action === "close-summary") {
       this._fetch("dns_close_summary");
     } else if (action === "toggle") {
@@ -306,6 +368,9 @@ class PrivacyDataMapPanel extends HTMLElement {
       if (this._open.has(key)) this._open.delete(key);
       else this._open.add(key);
       this._render();
+      // Drawn again, so give the keyboard its place back.
+      const again = [...this.shadowRoot.querySelectorAll('[data-action="toggle"]')].find((b) => b.dataset.value === key);
+      if (again) again.focus({ preventScroll: true });
     }
   }
 
@@ -492,6 +557,46 @@ class PrivacyDataMapPanel extends HTMLElement {
     )}${button("internet", "Goes to the internet")}</div>`;
   }
 
+  // Only where the vendor's policy is what applies: see the cell it sits in.
+  _hasDetails(i) {
+    return Boolean(i.kb && i.connection === "cloud" && i.leaves_home !== false && !["likely", "told"].includes(i.evidence));
+  }
+
+  _detailsButton(i) {
+    const key = `kb:${i.domain}`;
+    const open = this._open.has(key);
+    return `<button class="link small" data-action="toggle" data-value="${esc(key)}" aria-expanded="${open}" aria-label="${esc(
+      `${open ? "Hide" : "Show"} what ${i.name} says about selling, AI and your rights`
+    )}">${open ? "Hide" : "Selling, AI and your rights"}</button>`;
+  }
+
+  // From the medals already here. Most entities first.
+  _renderNeedsReview(rows) {
+    if (!rows.length) return "";
+    const open = this._open.has("needs-review");
+    const some = 6;
+    const shown = open ? rows : rows.slice(0, some);
+    return `<section class="card needs-review" aria-labelledby="needs-review-h">
+      <div class="learned-head"><h2 id="needs-review-h">${
+        rows.length === 1 ? "1 integration you use hasn't been checked by a person" : `${rows.length} integrations you use haven't been checked by a person`
+      }</h2><button data-action="close-needs-review" ${this._busy ? "disabled" : ""}>Not now</button></div>
+      <p class="small muted">AI has read most of these policies twice. A review by a person takes an entry from Bronze to Silver. It takes five to ten minutes on privacydatamap.org.
+        If you close this, it comes back only when there is a new one.</p>
+      <ul>${shown
+        .map(
+          (r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(
+            `Review ${r.name} on privacydatamap.org`
+          )}">${esc(r.name)}</a></li>`
+        )
+        .join("")}</ul>
+      ${
+        rows.length > some
+          ? `<button class="link small" data-action="toggle" data-value="needs-review" aria-expanded="${open}">${open ? "Show fewer" : `Show all ${rows.length}`}</button>`
+          : ""
+      }
+    </section>`;
+  }
+
   _renderRecord(report) {
     const labels = report.category_labels || {};
     const rows = report.integrations.filter(
@@ -539,7 +644,7 @@ class PrivacyDataMapPanel extends HTMLElement {
             : `${i.evidence === "likely" ? "Probably stays in your home" : "Stays in your home"}${i.note ? `<div class="small">${esc(i.note)}</div>` : ""}${
                 i.kb ? `<div class="small">Vendor: ${esc(i.kb.vendor)}</div>` : ""
               }`
-        }${this._addresses(i.domain)}${this._answer(i)}</td>
+        }${this._hasDetails(i) ? this._detailsButton(i) : ""}${this._addresses(i.domain)}${this._answer(i)}</td>
         <td><span class="pill ev-${esc(i.evidence)}" title="${esc(EVIDENCE_HELP[i.evidence] || "")}">${esc(
           EVIDENCE_LABELS[i.evidence] || i.evidence
         )}</span>${
@@ -550,10 +655,15 @@ class PrivacyDataMapPanel extends HTMLElement {
             : ""
         }</td>
         <td class="num">${i.entity_count}</td>
-      </tr>`
+      </tr>${
+        this._hasDetails(i) && this._open.has(`kb:${i.domain}`)
+          ? `<tr class="details"><td colspan="6"><div class="details-in">${kbAnswers(i.kb)}</div></td></tr>`
+          : ""
+      }`
       )
       .join("");
-    return `<section class="card flush record">
+    return `${this._renderNeedsReview((this._data && this._data.needs_review) || [])}
+    <section class="card flush record">
       <div class="section-head">
         <h2>Record of processing</h2>
         <div class="chips">${chip("all", `All ${report.integrations.length}`)}${chip(
@@ -1001,7 +1111,7 @@ class PrivacyDataMapPanel extends HTMLElement {
           ${this._renderCustomDays(medals)}
           <div class="small helps">${medals ? `On. Fetched ${esc(everyDays(medals.days))}.` : "Off. New medals come with the next release."}</div>
           ${medals ? `<div class="small">${esc(medalStatus(medals))}</div>` : ""}
-          <div class="small">Fetches the review medals (Bronze, Silver, Gold) shown beside each integration. It can change nothing else.${
+          <div class="small">Fetches the review medals (Silver, Gold, Disputed) shown beside each integration. It can change nothing else.${
             medals ? " Turn it off and new medals come with the next release instead." : ""
           } You can see the latest at any time <a href="${esc(s.kb_url)}" target="_blank" rel="noopener noreferrer">on the website</a>.</div>
           <div class="small"><strong>Nothing about your home is sent.</strong> It asks for one file, the same one for everybody. As with any web
@@ -1666,6 +1776,23 @@ const STYLES = `
   .learned h3 { margin-top: 16px; font-size: 15px; }
   .learned ul { margin: 6px 0 0; padding-left: 20px; }
   .learned li { overflow-wrap: anywhere; }
+  .needs-review h2, .needs-review p { margin: 0; }
+  .needs-review p { margin-top: 4px; max-width: 80ch; }
+  .needs-review ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .needs-review li a { display: block; padding: 8px 14px; border: 1px solid var(--divider-color); border-radius: 8px; color: var(--primary-color); text-decoration: none; }
+  .needs-review li a:hover { text-decoration: underline; }
+  .needs-review li a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  .details td { background: var(--secondary-background-color); }
+  .details a { color: var(--primary-color); }
+  .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px 32px; }
+  .answers h3 { margin: 4px 0 6px; font-size: 14px; }
+  .answers dl { margin: 0; }
+  .answers dl > div { padding: 6px 0; border-top: 1px solid var(--divider-color); font-size: 13px; }
+  .answers dt { color: var(--secondary-text-color); }
+  .answers dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+  .answers + p { margin-top: 10px; max-width: 90ch; }
+  /* The table scrolls sideways on a phone. This stays in view. */
+  @media (max-width: 870px) { .details-in { position: sticky; left: 16px; width: calc(100vw - 68px); } }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
   .tile { display: flex; flex-direction: column; gap: 4px; }
   .label { font-size: 13px; color: var(--secondary-text-color); font-weight: 500; }

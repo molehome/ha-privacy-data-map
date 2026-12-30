@@ -1,0 +1,90 @@
+domain: litterrobot
+policies:
+  main:
+    controllers.0:
+      section: 14. Contact Us
+      from: Automated Pet Care Products, LLC, 1080 W.
+      to: Auburn Hills, MI 48326
+    stated_data:
+      section: 1. What Information We Collect
+      from: We collect your name, email address, shipping
+      to: username and password
+    recipients:
+      section: 3. Sale or Sharing of Personal Information
+      from: We share information with third-party vendors who
+      to: services we ask them to perform
+    regions:
+      section: 11. International Data Transfers
+      from: We are based in the United States
+      to: and other countries
+    transfers:
+      section: 11. International Data Transfers
+      from: we use Standard Contractual Clauses or equivalent
+      to: information remains protected
+    retention.0:
+      section: 10. Data Security and Retention
+      from: On the free membership tier, recordings are
+      to: rolling thirty (30) day basis
+    retention.1:
+      section: 8. Sensitive Information (Including Biometrics)
+      from: Biometric information is retained only as long
+      to: when no longer required
+    retention.2:
+      section: 10. Data Security and Retention
+      from: We retain personal information only as long
+      to: maintaining business records
+    answers.purposes:
+      section: 2. How We Use Your Information
+      from: To operate, maintain, and enhance our Products
+      to: sending you notifications
+    answers.sold:
+      section: 3. Sale or Sharing of Personal Information
+      from: We do not sell your personal information for
+      to: '"sharing" of personal information'
+    answers.advertising:
+      section: 2. How We Use Your Information
+      from: To send you marketing communications about our
+      to: through available controls
+    answers.ai_training:
+      section: 2. How We Use Your Information
+      from: With your consent or as legally permitted
+      to: artificial intelligence models
+    answers.ai_processing:
+      section: 7. Artificial Intelligence and Machine Learning
+      from: These models are used to recognize pets
+      to: generative AI on camera recordings
+    answers.ai_companies:
+      section: 7. Artificial Intelligence and Machine Learning
+      from: Some of this data may be shared with
+      to: data processing obligations
+    answers.ai_opt_out:
+      section: 7. Artificial Intelligence and Machine Learning
+      from: You may control the collection and use
+      to: or by submitting a request
+    answers.automated_decisions:
+      section: 2. How We Use Your Information
+      from: we do not use video, audio, or other
+      to: as required by law
+    answers.access:
+      section: 9. Your Privacy Rights and Choices
+      from: Request information about the categories and specific
+      to: copy of your personal information
+    answers.correction:
+      section: 9. Your Privacy Rights and Choices
+      from: Request that we correct inaccurate personal information
+    answers.deletion:
+      section: 9. Your Privacy Rights and Choices
+      from: Request deletion of personal information we have
+      to: subject to certain exceptions
+    answers.object_or_limit:
+      section: 9. Your Privacy Rights and Choices
+      from: Where required by law, limit our use
+      to: necessary to provide our services
+    answers.withdraw_consent:
+      section: 8. Sensitive Information (Including Biometrics)
+      from: You may exercise additional rights or withdraw
+      to: using your account settings
+    answers.requests:
+      section: 9. Your Privacy Rights and Choices
+      from: If these rights are applicable to you
+      to: you can exercise them using our

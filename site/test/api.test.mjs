@@ -4,18 +4,22 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import worker, { connectionKey } from "../worker/index.js";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import worker, { connectionKey, isAuthor } from "../worker/index.js";
 
 const SITE = "https://privacydatamap.org";
 const REPO = "molehome/ha-privacy-data-map";
 const SCHEMA = readFileSync(new URL("../schema.sql", import.meta.url), "utf8");
 const KB = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`entry${i}`, { name: `Entry ${i}`, hash: `h${i}`, statements: ["stated_data", "regions"], author: "x" }]));
+KB.entry9.author = "Claude (AI draft), from a submission by u30";
 KB.privacy_data_map = { name: "Us", hash: "own", statements: ["stated_data", "regions"], author: "x" };
 const FILES = { "/data/kb.json": JSON.stringify(KB), "/data/disposable-domains.txt": "mailinator.com\n",
   "/data/integrations.json": JSON.stringify({ tibber: ["Tibber", 1, "core"] }), "/data/no-policy.json": "[]" };
 
 const tick = () => new Promise((r) => setTimeout(r, 2)); // D1 is a network call: let requests interleave
 let db, sent, queries, env, cached, waiting;
+let api = worker;
 function d1() {
   const bound = (sql, args) => {
     const go = (how) => {
@@ -70,7 +74,7 @@ beforeEach(() => {
 });
 
 async function call(path, body, headers = {}) {
-  const res = await worker.fetch(new Request(SITE + path, {
+  const res = await api.fetch(new Request(SITE + path, {
     method: body === undefined ? "GET" : "POST", headers: { origin: SITE, "content-type": "application/json", ...headers },
     body: body === undefined || typeof body === "string" ? body : JSON.stringify(body),
   }), env, { waitUntil: (p) => waiting.push(p) });
@@ -89,7 +93,7 @@ const medal = async (domain) => { cached.clear(); return (await call("/api/medal
 const rows = (where) => db.prepare(`SELECT COUNT(*) AS n FROM reviews WHERE ${where}`).get().n;
 
 test("a body over the limit is refused without being read to its end", async () => {
-  for (const [path, limit] of [["/api/reviews", 65536], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
+  for (const [path, limit] of [["/api/reviews", 131072], ["/api/requests", 4096], ["/api/policy-submissions", 4096], ["/api/share/answer", 2048]]) {
     let pulled = 0;
     const body = new ReadableStream({ pull(c) { pulled += 1024; c.enqueue(new Uint8Array(1024).fill(97)); if (pulled > 5e6) c.close(); } });
     const res = await worker.fetch(new Request(SITE + path, { method: "POST", body, duplex: "half", headers: { origin: SITE, "content-type": "application/json" } }), env, { waitUntil() {} });
@@ -102,7 +106,7 @@ test("an email review counts once confirmed, and stores no address", async () =>
   assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
   assert.equal(await medal("entry0"), "none");
   await confirm(sent[0]);
-  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry0"), "silver");
   assert.ok(!JSON.stringify(db.prepare("SELECT * FROM reviews").all()).includes("example.com"));
   await confirm(sent[0]);
   assert.equal(rows("status = 'confirmed'"), 1, "a link works once");
@@ -122,7 +126,7 @@ test("a review whose dispute was fixed counts, and its notes go with it", async 
   await confirm(sent[0]);
   assert.equal(await medal("entry0"), "disputed");
   db.exec("UPDATE reviews SET answers = replace(answers, '\"no\"', '\"fixed\"')");
-  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry0"), "silver");
   db.exec("INSERT INTO dispute_analysis (review_id, review_at, entry_hash, analysis, written_at) VALUES ('gone', 1, 'h0', '{}', 1)");
   await worker.scheduled({ scheduledTime: Date.now() }, env, { waitUntil: (p) => waiting.push(p) });
   await Promise.all(waiting);
@@ -158,7 +162,7 @@ test("one person confirming two links at the same moment counts once", async () 
   await review("bob@example.com", "203.0.113.1");
   await Promise.all(sent.map(confirm));
   assert.equal(rows("status = 'confirmed'"), 1);
-  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry0"), "silver");
 });
 
 test("two people on one network at the same moment: one counts, one is held", async () => {
@@ -260,4 +264,208 @@ test("the daily clean-up runs against the schema", async () => {
   await worker.scheduled({}, env, { waitUntil: (p) => waiting.push(p) });
   await Promise.all(waiting);
   assert.equal(rows("1"), 1);
+});
+
+// What scripts/carry_reviews.py prints for one entry, run here against the real schema.
+const carry = (key, oldHash, newHash) => {
+  const sql = execFileSync("python3", [fileURLToPath(new URL("../../scripts/carry_reviews.py", import.meta.url)), "-"],
+    { input: JSON.stringify([{ key, old_hash: oldHash, new_hash: newHash }]), encoding: "utf8" });
+  db.exec(sql);
+};
+const OLD = "0123456789abcdef";
+const NEW = "fedcba9876543210";
+const publish = (hash) => { KB.entry0.hash = hash; FILES["/data/kb.json"] = JSON.stringify(KB); };
+const entry0 = async () => { cached.clear(); return (await call("/api/medals")).body.entries.entry0; };
+// A worker with its own copy of the knowledge base: it reads the file once.
+const again = async () => { api = (await import(`../worker/index.js?v=${(copies += 1)}`)).default; };
+let copies = 0;
+
+async function afterCarrying(before) {
+  publish(OLD);
+  await again();
+  await before();
+  publish(NEW);
+  await again();
+  assert.equal((await entry0()).medal, "none", "a new version starts again");
+  carry("entry0", OLD, NEW);
+}
+
+test("a carried review counts as before, and says so", async () => {
+  await afterCarrying(async () => {
+    await review("a@example.com", "198.51.100.1");
+    await confirm(sent[0]);
+    await review("b@example.com", "203.0.113.1", "entry0", "no");
+    await confirm(sent[1]);
+  });
+  const got = await entry0();
+  assert.deepEqual([got.medal, got.points, got.carried], ["silver", 1, true], "the dispute stays behind");
+  carry("entry0", NEW, OLD);
+  assert.equal(rows(`entry_hash = '${NEW}'`), 1, "once only");
+  await review("c@example.com", "192.0.2.1");
+  await confirm(sent.at(-1));
+  const now = await entry0();
+  assert.deepEqual([now.medal, now.points, now.carried], ["silver", 2, undefined]);
+});
+
+test("the same person's new review replaces the carried one, by email", async () => {
+  await afterCarrying(async () => {
+    await review("a@example.com", "198.51.100.1");
+    await confirm(sent[0]);
+  });
+  assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
+  assert.equal((await entry0()).points, 1, "still the carried one until the link is clicked");
+  assert.equal((await review("a@example.com", "198.51.100.1")).status, 202);
+  await Promise.all(sent.slice(1).map(confirm));
+  const got = await entry0();
+  assert.deepEqual([got.medal, got.points, got.reviewers, got.carried], ["silver", 1, 1, undefined]);
+  assert.equal(rows("held_reason IS NOT NULL"), 0, "not held because of their own older review");
+  assert.equal((await review("a@example.com", "198.51.100.1")).status, 409, "and only once");
+});
+
+test("the same account's new review replaces the carried one, on GitHub", async () => {
+  await afterCarrying(() => github(1, 7, "entry0", true));
+  assert.equal((await entry0()).carried, true);
+  assert.equal(await github(2, 7, "entry0", true), "counted", "from a new issue");
+  assert.deepEqual([(await entry0()).points, (await entry0()).carried], [2, undefined]);
+  assert.equal(await github(3, 7, "entry0", true), "rejected");
+  assert.equal(rows("1"), 1);
+});
+
+test("editing the old issue reviews the new version", async () => {
+  await afterCarrying(() => github(1, 7, "entry0", true));
+  assert.equal(await github(1, 7, "entry0", false), "disputed");
+  const got = await entry0();
+  assert.deepEqual([got.medal, got.carried, rows("1")], ["disputed", undefined, 1]);
+});
+
+// ---------------------------------------------------------------- review files
+const signed = async (claims) => {
+  const head = `${b64(JSON.stringify({ alg: "RS256", kid: "k" }))}.${b64(JSON.stringify({ iss: "https://token.actions.githubusercontent.com", aud: SITE,
+    exp: Math.floor(Date.now() / 1000) + 600, repository: REPO, ref: "refs/heads/main", event_name: "push",
+    job_workflow_ref: `${REPO}/.github/workflows/review-merged.yml@refs/heads/main`, ...claims }))}`;
+  return `${head}.${b64(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", keys.privateKey, new TextEncoder().encode(head)))}`;
+};
+const filesToken = await signed({});
+const V = "0123456789abcdef";
+const fileBody = (user, domain, extra = {}) => ({
+  action: "upsert", path: `${domain}/main/u${user}.yaml`, user_id: user, login: `U${user}`, account_created_at: "2020-01-01", entry_version: KB[domain]?.hash,
+  confirmed_by_person: true, not_author: true, answers: { stated_data: "yes", regions: "yes" }, comment: "", servers: { verdict: "fits", version: V, note: "" }, ...extra });
+const sendFile = (user, domain, extra, token = filesToken) => call("/api/github-review", fileBody(user, domain, extra), { authorization: `Bearer ${token}` });
+const file = (...args) => sendFile(...args).then((r) => r.body.status);
+const row = () => db.prepare("SELECT * FROM reviews").get();
+
+test("a merged review file counts for 2 points", async () => {
+  assert.deepEqual((await sendFile(7, "entry0")).body, { status: "counted", medal: "silver", points: 2 });
+  assert.equal(row().ref, "github:reviews/entry0/main/u7.yaml");
+  assert.deepEqual(JSON.parse(row().servers), { verdict: "fits", version: V, note: "" });
+  assert.equal(row().source, "github");
+});
+
+test("each workflow's token opens only its own way in", async () => {
+  assert.equal((await sendFile(7, "entry0", {}, oidc)).status, 401, "the issue workflow can't send a file");
+  assert.equal((await call("/api/github-review", { action: "upsert", issue: 1, user_id: 7, login: "u7", account_created_at: "2020-01-01", domain: "entry0", all_match: true, checked_all: true, not_author: true },
+    { authorization: `Bearer ${filesToken}` })).status, 401, "the file workflow can't send an issue");
+  for (const claims of [{ repository: "mallory/ha-privacy-data-map" }, { ref: "refs/heads/evil" }, { ref: "refs/pull/1/merge" }, { event_name: "pull_request_target" }, { event_name: "workflow_dispatch" },
+    { job_workflow_ref: `${REPO}/.github/workflows/review-pr.yml@refs/heads/main` }, { job_workflow_ref: `${REPO}/.github/workflows/review-merged.yml@refs/heads/x` },
+    { aud: "https://example.com" }, { exp: 1 }, { iss: "https://evil.example" }])
+    assert.equal((await sendFile(7, "entry0", {}, await signed(claims))).status, 401, JSON.stringify(claims));
+  assert.equal((await sendFile(7, "entry0", {}, `${filesToken.slice(0, -8)}AAAAAAAA`)).status, 401);
+  assert.equal(rows("1"), 0);
+});
+
+test("one statement that differs or isn't found is a dispute", async () => {
+  assert.equal(await file(7, "entry0", { answers: { stated_data: "yes", regions: "missing" }, comment: "regions: not there" }), "disputed");
+  assert.deepEqual(JSON.parse(row().answers), { stated_data: "yes", regions: "missing" });
+  assert.equal(await medal("entry0"), "disputed");
+  assert.equal(await file(7, "entry0"), "counted", "the same file, changed");
+  assert.equal(rows("1"), 1);
+});
+
+test("servers that don't fit are held, never a dispute, and never published", async () => {
+  const servers = { verdict: "doesnt_fit", version: V, note: "Only a US address." };
+  const answer = await sendFile(7, "entry0", { servers });
+  assert.deepEqual(answer.body, { status: "held" }, "the workflow's log is public, so it isn't told why");
+  assert.equal(row().held_reason, "servers");
+  assert.equal(await medal("entry0"), "none");
+  cached.clear();
+  assert.ok(!/servers|US address|held/.test(JSON.stringify((await call("/api/medals")).body)));
+  // The maintainer releases it. Running the workflow again doesn't undo that, and a changed file is looked at again.
+  db.exec("UPDATE reviews SET status = 'confirmed', held_reason = NULL");
+  assert.equal(await file(7, "entry0", { servers }), "counted");
+  assert.equal(await file(7, "entry0", { servers: { ...servers, note: "Another." } }), "held");
+  // Beside a real dispute, the dispute shows.
+  assert.equal(await file(7, "entry0", { servers, answers: { stated_data: "no", regions: "yes" } }), "disputed");
+  assert.equal(JSON.parse(row().servers).verdict, "doesnt_fit");
+  assert.equal(await file(8, "entry1", { servers: { verdict: "cant_tell", version: V } }), "counted");
+});
+
+test("a file of another version changes nothing", async () => {
+  await file(7, "entry0");
+  assert.equal(await file(7, "entry0", { entry_version: "old", answers: { stated_data: "no", regions: "no" } }), "stale");
+  assert.equal(await file(7, "constructor"), "stale");
+  assert.equal(await medal("entry0"), "silver");
+});
+
+test("every statement needs one of the three answers", async () => {
+  for (const answers of [undefined, "yes", {}, { stated_data: "yes" }, { stated_data: "yes", regions: "fixed" }, { stated_data: "yes", regions: "yes", more: "yes" }, { stated_data: "yes", constructor: "yes" }])
+    assert.equal(await file(7, "entry0", { answers }), "rejected", JSON.stringify(answers));
+  assert.equal(await file(7, "entry0", { confirmed_by_person: false }), "rejected");
+  assert.equal(await file(7, "entry0", { not_author: "yes" }), "rejected");
+  assert.equal(rows("1"), 0);
+});
+
+test("a path, a name or a servers answer that doesn't fit is refused", async () => {
+  for (const extra of [{ path: "../entry0/main/u7.yaml" }, { path: "entry0/main/u8.yaml" }, { path: "entry0/mars/u7.yaml" }, { path: "entry0/main/u7.yaml\n" }, { path: 7 }, { path: null },
+    { login: undefined }, { user_id: "7" }, { action: "drop" }, { servers: undefined }, { servers: { verdict: "maybe", version: V } }, { servers: { verdict: "fits", version: "x" } }])
+    assert.equal((await sendFile(7, "entry0", extra)).status, 400, JSON.stringify(extra));
+});
+
+test("the same limits as reviews by issue", async () => {
+  assert.equal(await file(7, "entry0", { account_created_at: new Date(Date.now() - 6 * 864e5).toISOString() }), "rejected", "a new account");
+  assert.equal(await file(7, "entry0", { account_created_at: undefined }), "rejected");
+  assert.equal(await file(30, "entry9"), "rejected", "who sent the draft in");
+  assert.equal(isAuthor(KB.entry9.author, "U30"), true);
+  assert.equal(isAuthor("Claude (AI draft)", "draft"), false);
+  assert.equal(isAuthor("@u7", "u7"), true);
+  assert.equal(isAuthor(KB.entry9.author, "30"), false);
+  assert.equal(await file(1, "privacy_data_map", { path: "privacy_data_map/main/molehome.yaml", login: "MoleHome" }), "rejected", "the maintainer, on our own entry");
+  assert.equal(await github(1, 9, "entry0", true), "counted");
+  assert.equal(await file(9, "entry0"), "rejected", "one review per person and version, however it was sent");
+  const got = [];
+  for (let i = 2; i < 9; i += 1) got.push(await file(20, `entry${i}`, { answers: { stated_data: "no", regions: "yes" } }));
+  assert.deepEqual(got, [...Array(5).fill("disputed"), "held", "held"]);
+});
+
+test("deleting the file withdraws the review", async () => {
+  const gone = (by_maintainer) => file(7, "entry0", { action: "withdraw", by_maintainer, user_id: undefined });
+  assert.equal(await gone(false), "withdrawn", "nothing was recorded");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM withdrawn").get().n, 0);
+  await file(7, "entry0");
+  assert.equal(await gone(false), "withdrawn");
+  assert.equal(rows("1"), 0);
+  assert.equal(await file(7, "entry0"), "counted", "its author can bring it back");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM withdrawn").get().n, 0);
+  await gone(true);
+  assert.equal(await file(7, "entry0"), "rejected", "but not after a maintainer withdrew it");
+  assert.equal(await github(5, 7, "entry0", true), "rejected", "nor as an issue");
+  assert.equal(await file(8, "entry0"), "counted", "someone else still can");
+});
+
+test("Bronze needs no review, gives way to people's, and stays out of what installed versions download", async () => {
+  const before = JSON.stringify(KB);
+  KB.entry0.settled = true;
+  FILES["/data/kb.json"] = JSON.stringify(KB);
+  await again();
+  assert.equal(await medal("entry0"), "bronze");
+  assert.equal(await medal("entry1"), "none");
+  assert.equal((await entry0()).points, 0);
+  await review("a@example.com", "198.51.100.1", "entry0", "no");
+  await confirm(sent[0]);
+  assert.equal(await medal("entry0"), "disputed");
+  await review("b@example.com", "203.0.113.1", "entry2");
+  await confirm(sent[1]);
+  assert.equal(await medal("entry2"), "silver", "a person's review doesn't have to wait for Bronze");
+  FILES["/data/kb.json"] = before;
+  delete KB.entry0.settled;
+  await again();
 });

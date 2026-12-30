@@ -1,0 +1,63 @@
+domain: bring
+policies:
+  main:
+    controllers.0:
+      section: General information
+      from: The data controller is
+      to: CH-8045 Zürich
+    stated_data:
+      section: (b) Creating an app account and using other functions
+      from: Information about your user account, i.e.
+      to: Social account information
+    recipients:
+      section: Amazon Web Services
+      from: We use Amazon Web Services, provided by
+      to: processed on AWS servers
+    regions:
+      section: International data transfer
+      from: Our servers are located in
+      to: the USA
+    transfers:
+      section: International data transfer
+      from: we possess or have secured suitable guarantees
+      to: execution of standard agreement clauses
+    retention.0:
+      section: Data storage, duration of storage
+      from: We store your personal data as long
+      to: Statutory retention obligations remain unaffected
+    answers.purposes:
+      section: What do we do with your personal data?
+      from: to make available, service and protect our app
+      to: to answer your inquiries
+    answers.advertising:
+      section: What do we do with your personal data?
+      from: to provide you with relevant advertising
+      to: on our app and website
+    answers.access:
+      section: Your rights
+      from: If you want information about your personal data
+      to: rectified, updated or deleted
+    answers.correction:
+      section: Your rights
+      from: If you want information about your personal data
+      to: rectified, updated or deleted
+    answers.deletion:
+      section: Your rights
+      from: If you want information about your personal data
+      to: rectified, updated or deleted
+    answers.object_or_limit:
+      section: Your rights
+      from: If you are domiciled in the European Union
+      to: processing of your personal data
+    answers.withdraw_consent:
+      section: Your rights
+      from: You may also revoke your consent
+      to: personal data with your consent
+    answers.complain:
+      section: Your rights
+      from: You have the right to file
+      to: any data protection authority
+    answers.requests:
+      section: How to contact us
+      from: you may raise them at any time
+      to: feedback@bringlabs.com

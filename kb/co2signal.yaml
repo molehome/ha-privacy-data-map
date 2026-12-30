@@ -3,7 +3,8 @@ domain: co2signal
 name: Electricity Maps
 vendor: Electricity Maps
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
@@ -12,33 +13,107 @@ policies:
   version: Last updated 2 February 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Electricity Maps ApS (Copenhagen)
   country: DK
   role: controller
   source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
-categories:
-- location
 stated_data:
-  statement: Data collected when browsing the website and to create and manage user accounts, including connection
-    logs.
+  statement: Name, email, phone, company and job title, login and payment details; IP address, browser, operating system,
+    pages and connection logs; and a CV if you apply for a job. Location sent through the API isn't mentioned.
   source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
 recipients:
-  statement: Authorised Electricity Maps staff, technical service providers, analytics providers, advertising providers,
-    and legal counsel when necessary.
+  statement: Authorised staff, technical service providers, analytics providers, advertising providers, and legal counsel
+    when necessary.
   source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
 regions:
   statement: Not stated in the policy.
   source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
 transfers:
-  statement: Data may be transferred outside the EU with appropriate safeguards under Article 46 GDPR.
-  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
-training:
-  statement: Not stated in the policy.
+  statement: May go outside the EU with appropriate safeguards under Article 46 of the GDPR. It doesn't say which.
   source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
 retention:
 - data: Connection logs
-  period: Between 90 days and 1 year, depending on the service
+  period: 90 days to 1 year, depending on the service
   source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+- data: Account data
+  period: Up to 90 days after the account is deleted
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+- data: Contact requests
+  period: Up to 2 years after you send them
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+- data: Job applications
+  period: 1 year after the application is handled
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+- data: Client and prospect data
+  period: 3 years after the contract ends or the last contact
+  source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+answers:
+  purposes:
+    statement: Run the website and accounts, handle requests, take payments, give support, send newsletters and marketing,
+      manage clients and disputes, review job applications, prevent fraud and measure use.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  advertising:
+    answer: 'yes'
+    statement: Used for newsletters and marketing, and shared with advertising providers. It gives no separate opt-out, but
+      you can object or withdraw consent.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  access:
+    answer: 'yes'
+    statement: Ask to see your data. A copy or a portable file isn't mentioned.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  correction:
+    answer: 'yes'
+    statement: Ask for wrong data to be corrected.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  deletion:
+    answer: 'yes'
+    statement: Ask for your data to be erased.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  object_or_limit:
+    answer: 'yes'
+    statement: Object only. Limiting use isn't mentioned.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  withdraw_consent:
+    answer: 'yes'
+    statement: It lists this as a right, without saying how.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  complain:
+    answer: 'yes'
+    statement: To the Danish data protection authority, Datatilsynet.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
+  requests:
+    statement: Email the address in the Contact section or write to Electricity Maps ApS, Bragesgade 8B, 2200 Copenhagen N,
+      Denmark.
+    source: https://help.electricitymaps.com/en/articles/11513950-privacy-policy
 notes:
 - The integration sends your home's coordinates or country code with your API key.
+gaps:
+- Read through a web reader on 30 December 2026, not from a saved copy.
+- The web reader hid the contact email address, so it isn't given here.

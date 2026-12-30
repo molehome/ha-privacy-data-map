@@ -1,0 +1,99 @@
+domain: midea_auto_cloud
+policies:
+  main:
+    controllers.0:
+      section: Introduction
+      from: Shenzhen Shuzhi Scene Positioning Technology Co., Ltd.
+      to: to collectively as "Midea" or "we"
+    stated_data:
+      section: 1.2 Scope of personal information collection
+      from: When you use bonded and controlled devices
+      to: events and device operation records
+    recipients:
+      section: 3.1 Sharing of personal information
+      from: When we share your information with our staff
+      to: Public Community Content Moderation Service
+    regions:
+      section: 8. Storage of Personal Information
+      from: We currently have data centers located
+      to: servers located in the United States
+    transfers:
+      section: 9. Cross-border Transmission
+      from: For cross-border data transfers, we will adopt
+      to: EU Standard Contractual Clauses
+    retention.0:
+      section: 5. Limitation Period
+      from: We will continue to save your personal
+      to: until you withdraw the consent
+    retention.1:
+      section: 5. Limitation Period
+      from: Your user-generated content will be retained
+      to: for 5 years
+    retention.2:
+      section: 5. Limitation Period
+      from: Community browsing and interaction logs
+      to: stored for 180 days
+    retention.3:
+      section: 1.2 AI Assistant
+      from: the original audio files will be deleted
+      to: completion of the transcription
+    retention.4:
+      section: 11.2 Withdraw Consent and Cancel Account
+      from: we will retain your relevant information
+      to: after the account is cancelled
+    answers.purposes:
+      section: 2.4 Purposes and methods
+      from: We will use your information for the following
+      to: imposed by governmental authorities
+    answers.sold:
+      section: 15.2 Categories of Personal Data
+      from: shared for cross-context behavioral advertising
+      to: not sold any personal information
+    answers.advertising:
+      section: 1.2 Marketing notifications
+      from: we may send you marketing push notifications
+      to: disable marketing push notifications
+    answers.ai_training:
+      section: 1.2 AI Assistant
+      from: the information collected by the AI Assistant
+      to: not used for AI model training
+    answers.ai_processing:
+      section: 1.2 AI Assistant
+      from: When you use the AI Assistant, we collect
+      to: categories of your inquiries
+    answers.ai_opt_out:
+      section: 1.2 AI Assistant
+      from: features of the AI Assistant may be restricted
+      to: basic functionality of the App
+    answers.automated_decisions:
+      section: 10. User Portraits and Automated Decision
+      from: We will not use your data to conduct
+      to: any fully automated decision
+    answers.access:
+      section: 11.1 Your rights
+      from: request to provide a copy
+      to: information we hold about you
+    answers.correction:
+      section: 11.1 Your rights
+      from: request to correct the information containing errors
+      to: the expired information
+    answers.deletion:
+      section: 11.1 Your rights
+      from: request to cancel your account or delete
+      to: personal information we hold
+    answers.object_or_limit:
+      section: 11.1 Your rights
+      from: request to restrict processing should you dispute
+      to: commercial information for direct marketing
+    answers.withdraw_consent:
+      section: 11.1 Your rights
+      from: withdraw consent at any time
+      to: rely to process the data
+    answers.complain:
+      section: 11.1 Your rights
+      from: file a complaint on the processing
+      to: member state that processes your data
+    answers.requests:
+      section: 13. Contact Us
+      from: please send an email to our Data Protection
+      to: within one month of receipt

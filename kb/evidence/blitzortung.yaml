@@ -1,0 +1,23 @@
+domain: blitzortung
+policies:
+  main:
+    controllers.0:
+      section: What data we store
+      from: We store any information you enter on
+      to: or by email
+    stated_data:
+      section: What data we store
+      from: We store any information you enter on
+      to: supported languages
+    recipients:
+      section: What other services and third-party software we use
+      from: a program run by Google to serve
+      to: forum software
+    answers.purposes:
+      section: Why we store data
+      from: to compute lightning and thunderstorm areas
+      to: to comply with law
+    answers.advertising:
+      section: What other services and third-party software we use
+      from: a program run by Google to serve
+      to: automatic advertisements

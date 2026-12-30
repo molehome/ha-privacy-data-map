@@ -3,29 +3,31 @@ domain: ntfy
 name: ntfy
 vendor: ntfy
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: ntfy.sh privacy policy
   url: https://docs.ntfy.sh/privacy/
-  version: Not dated
+  version: Last updated 23 December 2026
 scope:
 - global
+categories: []
 controllers:
 - name: ntfy LLC
-  country: US
+  country: Not stated
   role: controller (for ntfy.sh)
   source: https://docs.ntfy.sh/privacy/
-categories: []
 stated_data:
-  statement: Topic names you publish or subscribe to, the messages themselves, optional account details, and server
-    logs with your IP address, time and requested URL.
+  statement: 'Messages, attachments and topic names; IP address, time, requested address and app or browser type in server
+    logs; phone app registration and push tokens. With an account: user name, password (hashed), access tokens, and email,
+    phone number and Stripe billing ID if you use those features.'
   source: https://docs.ntfy.sh/privacy/
 recipients:
-  statement: 'Service providers used to deliver the service, including Google Firebase for push, Twilio for phone
-    calls and Amazon for email; law enforcement or others with valid legal process; and providers or police
-    when investigating abuse. Says it doesn''t sell information or share it for advertising.'
+  statement: Google Firebase and Apple for app notifications; browser makers for web notifications; Twilio for calls; Amazon
+    for email; Stripe for payments; law enforcement and others with valid legal process; and police or providers when it reports
+    abuse.
   source: https://docs.ntfy.sh/privacy/
 regions:
   statement: Not stated in the policy.
@@ -33,12 +35,96 @@ regions:
 transfers:
   statement: Not stated in the policy.
   source: https://docs.ntfy.sh/privacy/
-training:
-  statement: Not stated in the policy.
-  source: https://docs.ntfy.sh/privacy/
 retention:
-- data: Published messages
-  period: Cached on ntfy's servers, by default for 12 hours, then deleted
+- data: Messages
+  period: 12 hours by default
+  source: https://docs.ntfy.sh/privacy/
+- data: Attachments
+  period: 3 hours by default
+  source: https://docs.ntfy.sh/privacy/
+- data: Account, access tokens, email and phone number
+  period: Until you remove them or delete your account
+  source: https://docs.ntfy.sh/privacy/
+- data: Phone app registrations
+  period: Until the app unregisters or is uninstalled. Those still using Firebase topics go after 30 days without activity
+  source: https://docs.ntfy.sh/privacy/
+- data: Web notification subscriptions
+  period: 60 days without activity
+  source: https://docs.ntfy.sh/privacy/
+- data: Server logs
+  period: Up to 60 days, longer for a legal request or abuse case
+  source: https://docs.ntfy.sh/privacy/
+- data: Backups, including accounts and cached messages
+  period: Up to 14 days, longer for a legal request or abuse case
+  source: https://docs.ntfy.sh/privacy/
+answers:
+  purposes:
+    statement: Deliver messages, notifications, calls and emails; run accounts and payments; limit excessive use; detect,
+      investigate and prevent abuse; keep the service secure; and restore it after a failure.
+    source: https://docs.ntfy.sh/privacy/
+  sold:
+    answer: 'no'
+    statement: It says it will never sell your information or make money from it.
+    source: https://docs.ntfy.sh/privacy/
+  advertising:
+    answer: 'no'
+    statement: It says it doesn't share your information for advertising or marketing.
+    source: https://docs.ntfy.sh/privacy/
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  automated_decisions:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  access:
+    answer: 'yes'
+    statement: View your account information and data. Messages can be exported through the API while they are cached.
+    source: https://docs.ntfy.sh/privacy/
+  correction:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  deletion:
+    answer: 'yes'
+    statement: Delete your account and its data in the web app, or ask. It leaves the live service right away, and backups
+      when they expire.
+    source: https://docs.ntfy.sh/privacy/
+  object_or_limit:
+    answer: 'yes'
+    statement: 'Object only: to use based on its legitimate interests, such as logging to prevent abuse. It may carry on if
+      it has compelling reasons. Limiting use isn''t mentioned.'
+    source: https://docs.ntfy.sh/privacy/
+  withdraw_consent:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  complain:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://docs.ntfy.sh/privacy/
+  requests:
+    statement: Use the account settings in the web app, or email privacy@mail.ntfy.sh.
+    source: https://docs.ntfy.sh/privacy/
+user_controls:
+- statement: Delete your account, and remove your email address, phone number or access tokens.
+  source: https://docs.ntfy.sh/privacy/
+- statement: To avoid Google's Firebase, use the F-Droid version of the Android app with your own server.
   source: https://docs.ntfy.sh/privacy/
 notes:
-- If you self-host an ntfy server, nothing goes to ntfy.sh.
+- If you run your own ntfy server, nothing is shared with ntfy.sh or others unless you turn on those connections.
+- You can use ntfy.sh without an account.
+- Server logs don't hold message text, unless it was sent in the web address itself.

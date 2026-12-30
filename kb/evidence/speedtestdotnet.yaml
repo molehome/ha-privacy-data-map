@@ -1,0 +1,66 @@
+domain: speedtestdotnet
+policies:
+  main:
+    controllers.0:
+      section: Ookla Privacy Policy
+      from: Ookla, LLC, its other affiliates and its
+      to: and the rights you have
+    stated_data:
+      section: Data Processing and Retention
+      from: Device Information and Device ID
+      to: Google Advertising ID
+    recipients:
+      section: Third Party Enterprise Customers
+      from: For Speedtest and Sensorly, Ookla collects consent
+      to: or transferred to third parties
+    regions:
+      section: Information We Share with Third Parties
+      from: Third party Processors
+      to: located anywhere in the world
+    transfers:
+      section: International Transfers of Information
+      from: Ookla participates in the E.U.-U.S. Data Privacy
+      to: basis of standard contractual clauses
+    retention.0:
+      section: Data Processing and Retention
+      from: Life of the account + legally compliant period
+      to: thereafter
+    retention.1:
+      section: Data Processing and Retention
+      from: In accordance with applicable laws
+    answers.purposes:
+      section: Information We Collect, Receive and Create about You
+      from: Speedtest or Sensorly results may be used
+      to: to its business customers
+    answers.sold:
+      section: Your Rights With Respect to Your Personal Information
+      from: Under some circumstances we may sell
+      to: emailing privacy@ookla.com
+    answers.advertising:
+      section: Behavioral Advertising
+      from: Ookla and third parties, subject to your
+      to: you can change your preferences
+    answers.access:
+      section: Your Rights With Respect to Your Personal Information
+      from: You can request a copy of the
+      to: collected about you from us
+    answers.correction:
+      section: Your Rights With Respect to Your Personal Information
+      from: If you find that any of your
+      to: to have your information corrected
+    answers.deletion:
+      section: Your Rights With Respect to Your Personal Information
+      from: You can request us to delete all
+      to: associated with it
+    answers.object_or_limit:
+      section: Your Rights With Respect to Your Personal Information
+      from: You can object to our processing of
+      to: processed for commercial purposes
+    answers.withdraw_consent:
+      section: Your Rights With Respect to Your Personal Information
+      from: Where you are requested to consent
+      to: withdraw your consent at any time
+    answers.requests:
+      section: Your Rights With Respect to Your Personal Information
+      from: In order to make privacy requests please
+      to: can give effect to these rights

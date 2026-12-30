@@ -3,42 +3,115 @@ domain: tankerkoenig
 name: Tankerkönig
 vendor: Tankerkönig
 status: draft
-last_checked: '2026-12-24'
+last_checked: '2026-12-30'
+settled: '2026-12-30'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: Tankerkönig Datenschutzerklärung (German)
   url: https://www.tankerkoenig.de/datenschutz
-  version: Not dated
+  version: July 2026
 scope:
 - global
+categories:
+- location
 controllers:
 - name: Tankerkönig UG (haftungsbeschränkt), Nesselwang
   country: DE
   role: controller
   source: https://www.tankerkoenig.de/datenschutz
-categories:
-- location
 stated_data:
-  statement: When you access the service, the IP address, date and time of access and the requested resource are
-    logged by the hosting provider.
+  statement: IP address, date and time, what was requested, referring page, browser and operating system; your search, such
+    as place, radius and fuel type; your location if you allow it; station error reports; and your contact details and message
+    if you get in touch.
   source: https://www.tankerkoenig.de/datenschutz
 recipients:
-  statement: Hosting by Hetzner Online GmbH as processor.
+  statement: Hetzner Online GmbH, which hosts the website for it. It says no outside supplier is involved in the price search,
+    the map service doesn't get your IP address, and contact messages aren't passed on.
   source: https://www.tankerkoenig.de/datenschutz
 regions:
-  statement: Hosted by Hetzner Online GmbH in Germany.
+  statement: 'Germany: its search service and the map service run there. Its hosting company is also in Germany.'
   source: https://www.tankerkoenig.de/datenschutz
 transfers:
-  statement: 'Says data is not transferred outside the EU and EEA.'
-  source: https://www.tankerkoenig.de/datenschutz
-training:
-  statement: Not stated in the policy.
+  statement: It says data isn't sent outside the EU or the European Economic Area.
   source: https://www.tankerkoenig.de/datenschutz
 retention:
-- data: Log data
-  period: Deleted after 14 days
+- data: Server logs
+  period: 14 days
   source: https://www.tankerkoenig.de/datenschutz
+- data: Location used for a nearby search
+  period: Used for that search only and not stored permanently
+  source: https://www.tankerkoenig.de/datenschutz
+- data: Station error reports
+  period: Until dealt with. The IP address isn't stored
+  source: https://www.tankerkoenig.de/datenschutz
+- data: Everything else
+  period: As long as its purposes need or the law requires
+  source: https://www.tankerkoenig.de/datenschutz
+answers:
+  purposes:
+    statement: Deliver the website and keep it secure and stable, show fuel stations and prices for your search, show maps,
+      correct station data, and answer messages.
+    source: https://www.tankerkoenig.de/datenschutz
+  sold:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tankerkoenig.de/datenschutz
+  advertising:
+    answer: 'no'
+    statement: It says it shows no adverts, does no direct marketing and passes on no data for advertising.
+    source: https://www.tankerkoenig.de/datenschutz
+  ai_training:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tankerkoenig.de/datenschutz
+  ai_processing:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tankerkoenig.de/datenschutz
+  ai_companies:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tankerkoenig.de/datenschutz
+  ai_opt_out:
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://www.tankerkoenig.de/datenschutz
+  automated_decisions:
+    answer: 'no'
+    statement: It says it doesn't build profiles or make automated decisions.
+    source: https://www.tankerkoenig.de/datenschutz
+  access:
+    answer: 'yes'
+    statement: Ask what data it holds about you. You can also have it moved elsewhere.
+    source: https://www.tankerkoenig.de/datenschutz
+  correction:
+    answer: 'yes'
+    statement: Ask to have wrong data corrected.
+    source: https://www.tankerkoenig.de/datenschutz
+  deletion:
+    answer: 'yes'
+    statement: Ask to have it deleted, within the limits of the law.
+    source: https://www.tankerkoenig.de/datenschutz
+  object_or_limit:
+    answer: 'yes'
+    statement: Both. You can object to use based on legitimate interests because of your situation, unless it has compelling
+      reasons or needs the data for legal claims.
+    source: https://www.tankerkoenig.de/datenschutz
+  withdraw_consent:
+    answer: 'yes'
+    statement: At any time, for future use.
+    source: https://www.tankerkoenig.de/datenschutz
+  complain:
+    answer: 'yes'
+    statement: To a data protection authority. The one responsible for it is the Bavarian authority (BayLDA) in Ansbach.
+    source: https://www.tankerkoenig.de/datenschutz
+  requests:
+    statement: Email info@tankerkoenig.de.
+    source: https://www.tankerkoenig.de/datenschutz
 notes:
 - The policy is in German.
 - The integration sends the coordinates and radius you set to find fuel stations.
+gaps:
+- The policy is written for the website. It names the Open Data API as a separate service with its own terms, and no separate
+  privacy policy for the API has been read.
