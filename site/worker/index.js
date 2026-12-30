@@ -5,6 +5,7 @@
 // (HMAC-SHA-256) is stored, to stop duplicate reviews.
 
 import { cleanupStatements, leads, share, summary } from "./share.js";
+import { makeFingerprint, withManage } from "./manage-hook.js"; // off by default: docs/MANAGE.md
 
 const CONFIRM_WINDOW_MS = 30 * 60 * 1000;
 const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
@@ -964,6 +965,8 @@ async function cleanup(env) {
   ]);
 }
 
+export const manageFingerprint = makeFingerprint(hmac); // for the management dashboard, off by default
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -974,11 +977,11 @@ export default {
       }
       if (url.pathname === "/api/confirm") {
         if (request.method !== "POST") return Response.redirect(`${env.SITE_ORIGIN}/review/expired/`, 303);
-        return await confirmReview(request, env);
+        return await withManage(request, env, ctx, confirmReview);
       }
       if (url.pathname === "/api/github-review") {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });
-        return await githubReview(request, env);
+        return await withManage(request, env, ctx, githubReview);
       }
       if (url.pathname === "/api/held") {
         if (request.method !== "POST") return json(405, { error: "Use POST." }, { allow: "POST" });

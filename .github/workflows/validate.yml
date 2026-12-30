@@ -55,5 +55,12 @@ jobs:
         run: python site/build.py
       - name: Site Worker tests
         run: node --test site/test/*.test.mjs
+      # Built, not deployed: docs/MANAGE.md. --ignore-scripts: nothing a package brings along is run.
+      - name: Management dashboard tests
+        working-directory: manage
+        run: |
+          npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+          python build_data.py
+          node --test test/*.test.mjs
       - name: Tests
         run: python -m pytest -q

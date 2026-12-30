@@ -53,6 +53,7 @@ python scripts/build_endpoints.py --check
 python scripts/review_file.py check
 python site/build.py
 node --test site/test/*.test.mjs
+(cd manage && npm ci --ignore-scripts --omit=dev && python build_data.py && node --test test/*.test.mjs)
 timeout 900 pytest -q </dev/null
 ```
 

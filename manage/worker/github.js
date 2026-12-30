@@ -1,0 +1,126 @@
+// What GitHub tells us: issues and pull requests. Signed with a secret that only GitHub and this Worker have.
+import { intake } from "./queue.js";
+import { DAY, fingerprint, hmacHex, isHttps, line, logStatement, newId, REPO, setting, sha256 } from "./util.js";
+import { DOMAIN_RE, readText } from "../../site/worker/index.js";
+
+const MAX_BODY = 1024 * 1024;
+const MAX_AGE_MS = 7 * DAY;
+// Bugs and security reports are handled on GitHub. An issue gets in only with a label from ISSUE_LABELS and none of these.
+const NEVER = /bug|security|vulnerab/i;
+const ISSUE_LABELS = ["knowledge-base"];
+
+// The value under a heading of an issue form.
+export function formField(body, title) {
+  for (const block of String(body || "").split(/^### /m).slice(1)) {
+    const at = block.indexOf("\n");
+    if (at > 0 && block.slice(0, at).trim() === title) {
+      const value = block.slice(at + 1).trim();
+      return value === "_No response_" ? "" : value;
+    }
+  }
+  return "";
+}
+
+const labels = (thing) => (thing.labels || []).map((l) => String(l.name || ""));
+
+export async function webhook(request, env, now = Date.now()) {
+  const reply = (status, text) => new Response(text, { status });
+  if (!env.WEBHOOK_SECRET || String(env.WEBHOOK_SECRET).length < 32) return reply(503, "Not set up.");
+  const body = await readText(request, MAX_BODY);
+  if (body === null) return reply(413, "Too long.");
+  const bytes = new TextEncoder().encode(body);
+  const want = `sha256=${await hmacHex(env.WEBHOOK_SECRET, bytes)}`;
+  const got = request.headers.get("x-hub-signature-256") || "";
+  // Hashed first, so the comparison takes as long whatever was sent.
+  if ((await sha256(want)) !== (await sha256(got))) return reply(401, "Bad signature.");
+  let event;
+  try {
+    event = JSON.parse(body);
+  } catch {
+    return reply(400, "Not JSON.");
+  }
+  if (event?.repository?.full_name !== REPO) return reply(202, "Another repository.");
+  // The delivery id isn't signed, so a copy is recognised by the body itself, and an old one by its date.
+  const hash = await sha256(bytes);
+  if (await env.DB.prepare("SELECT 1 FROM webhook_seen WHERE hash = ?").bind(hash).first()) return reply(200, "Seen before.");
+  const thing = event.issue || event.pull_request;
+  const at = Date.parse(thing?.updated_at);
+  if (!thing || !(at > now - MAX_AGE_MS)) return reply(202, "Nothing to do.");
+  const name = request.headers.get("x-github-event");
+  // The header isn't signed either: what the body holds decides.
+  const done = event.pull_request && !event.issue && name === "pull_request" ? await pull(env, event, at, now)
+    : event.issue && !event.issue.pull_request && name === "issues" ? await issue(env, event, at, now) : false;
+  // Only now: if something above failed, GitHub's "Redeliver" still works.
+  await env.DB.prepare("INSERT INTO webhook_seen (hash, at) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(hash, now).run();
+  return reply(done ? 201 : 202, done ? "Queued." : "Nothing to do.");
+}
+
+const close = (env, source, ref, now) => env.DB.prepare(
+  "UPDATE work_items SET state = 'done', claimed_by = NULL, updated_at = ?3 WHERE source = ?1 AND ref = ?2 AND state IN ('new', 'preparing', 'needs_decision', 'failed')").bind(source, ref, now).run();
+
+async function issue(env, event, at, now) {
+  const it = event.issue;
+  const names = labels(it);
+  const ref = String(Number(it.number));
+  if (event.action === "closed" || event.action === "deleted" || names.some((l) => NEVER.test(l))) {
+    await close(env, "issue", ref, now); // also when a "bug" label is added later
+    return false;
+  }
+  if (!["opened", "edited", "reopened", "labeled"].includes(event.action)) return false;
+  if (!names.some((l) => ISSUE_LABELS.includes(l)) || it.user?.type === "Bot") return false;
+  const domain = formField(it.body, "Integration domain").replace(/`/g, "").trim().toLowerCase();
+  const url = line(formField(it.body, "Link to the vendor's privacy policy"), 300);
+  return intake(env, {
+    kind: "new_entry", source: "issue", ref, version: at, domain: DOMAIN_RE.test(domain) ? domain : "",
+    subject: await fingerprint(env, `github:${Number(it.user.id)}`),
+    // Their text stays on GitHub. We keep a link.
+    payload: { issue: Number(it.number), title: line(it.title, 200), ...(isHttps(url) ? { url } : {}) },
+  }, now);
+}
+
+const LOGIN = /^[A-Za-z0-9-]{1,39}$/;
+async function pull(env, event, at, now) {
+  const pr = event.pull_request;
+  const ref = String(Number(pr.number));
+  if (event.action === "closed" || labels(pr).some((l) => NEVER.test(l))) {
+    await close(env, "pull", ref, now);
+    return false;
+  }
+  if (!["opened", "reopened", "synchronize", "ready_for_review"].includes(event.action) || pr.draft || pr.user?.type === "Bot") return false;
+  if (pr.base?.ref !== "main" || !/^[0-9a-f]{40}$/.test(pr.head?.sha) || !LOGIN.test(pr.user?.login)) return false;
+  const files = await changedFiles(ref);
+  // A pull request that changes code is looked at on GitHub. If GitHub didn't answer, it is queued and says so.
+  if (files && !files.some((f) => /^(reviews|kb)\//.test(f))) return false;
+  const review = files && /^reviews\/([a-z0-9_]+)\/(main|eu|gb|us|ca|au)\/[a-z0-9-]+\.yaml$/.exec(files[0]);
+  const subject = await fingerprint(env, `github:${Number(pr.user.id)}`);
+  const trusted = await env.DB.prepare("SELECT 1 FROM trusted_reviewers WHERE hash = ?").bind(subject).first();
+  const queued = await intake(env, {
+    kind: "first_pr", source: "pull", ref, version: at, subject, domain: review ? (review[2] === "main" ? review[1] : `${review[1]}@${review[2]}`) : "",
+    payload: { pr: Number(pr.number), title: line(pr.title, 200), login: pr.user.login, head: pr.head.sha, files: files && files.slice(0, 30), trusted: Boolean(trusted) },
+  }, now);
+  // Off unless the owner turns it on. publish-decisions.yml still checks the files, the commit and the checks.
+  if (queued && trusted && files?.every((f) => reviewOf(f, pr.user.login)) && (await setting(env, "trusted_go_ahead", "off")) === "on") {
+    const op = newId();
+    await env.DB.batch([
+      env.DB.prepare("UPDATE work_items SET state = 'approved', op = ?3, result = ?4 WHERE source = 'pull' AND ref = ?1 AND version = ?2 AND state = 'new'").bind(ref, at, op, JSON.stringify({ action: "approve", head: pr.head.sha })),
+      logStatement(env, { kind: "first_pr", domain: "", action: "trusted_reviewer", op, at: now }),
+    ]);
+  }
+  return queued;
+}
+export const reviewOf = (path, login) => new RegExp(`^reviews/[a-z0-9_]+/(main|eu|gb|us|ca|au)/${login.toLowerCase()}\\.yaml$`).test(path);
+
+// Public information, asked without an account, so it can be refused when many ask at once.
+async function changedFiles(number) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/pulls/${number}/files?per_page=100`, {
+      headers: { accept: "application/vnd.github+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    const list = await res.json();
+    // A list cut off at 100 can't be trusted to be all of it.
+    return list.length < 100 ? list.map((f) => String(f.filename)) : null;
+  } catch {
+    return null;
+  }
+}
