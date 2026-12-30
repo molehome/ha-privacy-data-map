@@ -1,28 +1,18 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-30. v0.1.2 is the latest release; 0.2.0b26 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
+Last updated: 2026-12-30. v0.1.2 is the latest release; 0.2.0b27 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## Waiting for the maintainer
 
-The fixed questions, the new review page, reviews by pull request and the panel's new parts are built. To put them live, in this order,
-each with his yes:
+**The website, the fixed questions and the new medals went live on 30 December 2026.** Ten reviews were carried across (nine, and Discord's), all Silver. Rollback
+points: Worker version `85579ee2`, and D1 time travel to just before 20:16 UTC that day. The detailed history is in the branch `next`; `main` takes no merge commits.
 
-1. **`discord`:** the dispute is settled. The daily run publishes the correction on `main` in the old format. Merge `main`, and make the same correction
-   in the new entry by hand. Its review moves to the version on `main`, so it is carried across with the rest.
-1. **Done, 30 December:** the maintainer confirmed what the new privacy notice promises. Model training is off in the Claude account that reads reviews, he
-   deletes those sessions, answers requests within a month, and reads corrections sent by email himself. If one stops being true, change the notice and
-   `kb/privacy_data_map.yaml`. If the notice goes live on another day, change "Last updated" in both.
-2. **Read what changed on the entries people had confirmed**: `aarlo`, `airthings`, `aladdin_connect`, `alexa_devices`, `anthropic`, `cloud`,
-   `dnsip`, `overkiz` and `alarmdotcom@eu`. Compare with `git diff 8aceb21 -- kb/<domain>.yaml`.
-3. **Live database, first:** `ALTER TABLE reviews ADD COLUMN servers TEXT NOT NULL DEFAULT '';` and
-   `ALTER TABLE reviews ADD COLUMN carried_from TEXT;`. Without them, medals and GitHub reviews fail.
-4. **Push to `main`**, which deploys the site.
-5. **Carry the medals at once:** `python scripts/carry_reviews.py pairs <old kb.json> <new kb.json> > list.json`, with the site's
-   `/data/kb.json` saved before and after, then `python scripts/carry_reviews.py list.json` and run what it prints. Between 4 and 5 those medals show
-   Bronze. Check them on the site then run `refresh-medals.yml` by hand.
-6. **One real review by pull request** from a second account.
-7. **0.2.0b27** straight after the website, for the maintainer's own home (agreed 30 December). Then 0.2.0 in early January. Before each, upgrade from every published version again.
+Still to do, in this order:
+
+1. **The management dashboard**, with publishing and Claude off: [launch steps](MANAGE.md#launch).
+2. **One real review by pull request** from a second account.
+3. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again.
 
 ## State
 
