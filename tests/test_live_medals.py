@@ -101,6 +101,22 @@ def test_effective_medal_prefers_newer_live() -> None:
     assert kb_module.effective_medal(entry, old)[2] == "release"
 
 
+def test_a_download_from_before_bronze_changed() -> None:
+    """Until 30 December 2026, Bronze in the file meant one person's review."""
+    entry = {
+        "domain": "hive",
+        "settled": "2026-12-30",
+        "_medal": {"medal": "silver", "as_of": "2026-12-30"},
+    }
+    old = {
+        "as_of": "2026-12-30T17:46:56+00:00",
+        "entries": {"hive": {"medal": "bronze"}},
+    }
+    assert kb_module.effective_medal(entry, old) == ("silver", "2026-12-30", "live")
+    # Without a person's review, Bronze still comes from the entry.
+    assert kb_module.effective_medal(entry, {**old, "entries": {}})[0] == "bronze"
+
+
 async def test_options_flow_defaults_off(hass: HomeAssistant, loaded) -> None:
     """The option starts off and can be turned on."""
     result = await hass.config_entries.options.async_init(loaded.entry_id)

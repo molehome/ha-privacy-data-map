@@ -36,6 +36,8 @@ and queue; this page has what you need first.
 
 ## Known, and expected
 
+- **0.2.0b27 can show Bronze where people have reviewed**, if its last medal download was on 30 December before the new website. The next download corrects it.
+  Fixed on `main` after b27: Bronze in a downloaded file is read as Silver, because only old files have it.
 - **First run of 0.2.0b3 on the live system:** 58 rows, of which 41 are certain (31 matched, 10 Home Assistant itself), 6
   are "one of" several, 9 likely and 2 not identified. 19 of the 27 integrations that send data show Observed. No alerts.
 - **ZHA doesn't raise "says it's local", though it does use the internet.** zigpy, a library it needs, downloads Zigbee

@@ -238,6 +238,10 @@ def effective_medal(
     medal, as_of, source = bundled.get("medal"), bundled.get("as_of"), "release"
     if live and str(live.get("as_of") or "")[:10] >= str(as_of or ""):
         medal = (live.get("entries", {}).get(key) or {}).get("medal")
+        if medal == "bronze":
+            # A file from before 30 December 2026, when one person's review was Bronze. That is Silver now.
+            # Newer files never say Bronze: it isn't given by people.
+            medal = "silver"
         as_of, source = str(live["as_of"])[:10], "live"
     if medal in PEOPLE_MEDALS:
         return medal, as_of, source
