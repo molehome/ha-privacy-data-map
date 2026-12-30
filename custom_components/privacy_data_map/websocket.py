@@ -31,6 +31,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_acknowledge)
     websocket_api.async_register_command(hass, ws_connection_answer)
     websocket_api.async_register_command(hass, ws_exposure_accept)
+    websocket_api.async_register_command(hass, ws_needs_review_close)
     websocket_api.async_register_command(hass, ws_automations_review)
     websocket_api.async_register_command(hass, ws_automations_clear)
     websocket_api.async_register_command(hass, ws_sharing_preview)
@@ -57,6 +58,7 @@ def _payload(coordinator: PrivacyDataMapCoordinator) -> dict[str, Any]:
         # diagnostics, and this describes what one home does.
         "automations": coordinator.automations.view(),
         "exposures": coordinator.exposures(),
+        "needs_review": coordinator.needs_review(),
         # Also beside it: hosts can say a lot about a home.
         "addresses": coordinator.addresses(),
         # None unless the user added a DNS server.
@@ -152,6 +154,22 @@ async def ws_exposure_accept(
     if not await coordinator.async_accept_exposure(msg["key"], msg["accepted"]):
         connection.send_error(msg["id"], "not_found", "That exposure is off now")
         return
+    connection.send_result(msg["id"], _payload(coordinator))
+
+
+@websocket_api.websocket_command(
+    {probatio.Required("type"): f"{DOMAIN}/needs_review_close"}
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_needs_review_close(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Close the card that asks for reviews."""
+    if (coordinator := _coordinator(hass)) is None:
+        connection.send_error(msg["id"], "not_loaded", "Privacy Data Map is not loaded")
+        return
+    await coordinator.async_close_needs_review()
     connection.send_result(msg["id"], _payload(coordinator))
 
 
