@@ -1,0 +1,430 @@
+"""Publish what the team decided on manage.privacydatamap.org (docs/MANAGE.md).
+
+    publish_decisions.py claim                 fetch approved decisions, as one line of JSON
+    publish_decisions.py apply <work> <out>    put them into kb/, one at a time; write what became of each
+    publish_decisions.py github <work> <out>   reply on issues and close them, look at pull requests
+    publish_decisions.py report <work> <out>   wait for the website, then tell the dashboard
+
+Runs in publish-decisions.yml. It proves who it is with the workflow's OIDC token, so no secret is stored. Decisions are
+data: they are never put into a shell command, and everything is checked again here by the same scripts as always.
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+MANAGE = "https://manage.privacydatamap.org"
+SITE = "https://privacydatamap.org"
+KB = ROOT / "kb"
+KEY_RE = re.compile(r"[a-z0-9_]{1,64}(@(eu|gb|us|ca|au))?")
+ID_RE = re.compile(r"[0-9a-f-]{36}")
+HASH_RE = re.compile(r"[0-9a-f]{16}")
+NOT_STATED = "Not stated in the policy."
+WAIT_SECONDS = 20 * 60
+# What a merged review file can be, and nothing else. Its author's own.
+REVIEW_FILE = r"reviews/[a-z0-9_]+/(main|eu|gb|us|ca|au)/{}\.yaml"
+
+
+class Problem(Exception):
+    """This one goes back to a person, with these words."""
+
+
+def module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    out = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(out)
+    return out
+
+
+# ---------------------------------------------------------------- the dashboard
+def http(method: str, url: str, token: str | None = None, data: dict | None = None):
+    body = json.dumps(data).encode() if data is not None else None
+    req = urllib.request.Request(url, method=method, data=body)
+    if token:
+        req.add_header("authorization", f"Bearer {token}")
+    req.add_header("content-type", "application/json")
+    req.add_header("user-agent", "privacydatamap-publish-decisions")
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return json.loads(res.read())
+
+
+def oidc() -> str:
+    url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + MANAGE
+    return http("GET", url, os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"])["value"]
+
+
+def claim() -> dict:
+    work = http("POST", f"{MANAGE}/api/publish/claim", oidc(), {})
+    good = [
+        d
+        for d in work["decisions"]
+        if ID_RE.fullmatch(d["id"]) and (not d["key"] or KEY_RE.fullmatch(d["key"]))
+    ]
+    return {"lease": work["lease"], "decisions": good}
+
+
+# ---------------------------------------------------------------- the knowledge base
+def snapshot() -> dict[Path, bytes]:
+    paths = [
+        *KB.glob("*.yaml"),
+        *(KB / "evidence").glob("*.yaml"),
+        *(KB / "endpoints").glob("*.yaml"),
+    ]
+    return {p: p.read_bytes() for p in paths}
+
+
+def restore(before: dict[Path, bytes]) -> None:
+    for path in snapshot():
+        if path not in before:
+            path.unlink()
+    for path, content in before.items():
+        if path.read_bytes() != content:
+            path.write_bytes(content)
+
+
+def correct(decision: dict, disputes) -> str:
+    """Put accepted wording into an entry. Returns its new version."""
+    key, wording = decision["key"], decision["wording"]
+    try:
+        view = disputes.load(key)[2]
+        if view["hash"] != decision["entry_hash"]:
+            # An earlier run may have got this far and then stopped. Additions can't be
+            # recognised, so those go back to a person.
+            if all(
+                disputes.current(view, sid) == fields for sid, fields in wording.items()
+            ):
+                return view["hash"]
+            raise Problem("The entry has changed since this was accepted.")
+        item = {
+            "review_id": decision["id"],
+            "key": key,
+            "entry_hash": decision["entry_hash"],
+            "wording": wording,
+        }
+        return disputes.apply([item])[0]["new_hash"]
+    except disputes.Refused as err:
+        raise Problem(str(err)) from err
+
+
+def sourced(item: dict, url: str, answer: bool = False) -> dict:
+    out = {"answer": item["answer"]} if answer else {}
+    return {**out, "statement": item["statement"], "source": url}
+
+
+def add_entry(decision: dict, disputes) -> str:
+    """Write a new entry from the dashboard's draft. Returns its version."""
+    domain, draft = decision["key"], decision["draft"]
+    if not domain or not draft or "@" in domain:
+        raise Problem("It doesn't say which integration this is.")
+    path = KB / f"{domain}.yaml"
+    if path.exists():
+        view = disputes.load(domain)[2]
+        if (
+            view["data"].get("vendor") == draft["vendor"]
+            and view["data"]["policies"][0]["url"] == (draft["policy"]["url"])
+        ):
+            return view["hash"]  # an earlier run got this far
+        raise Problem("There is an entry for this already.")
+    known = json.loads((ROOT / "site" / "data" / "integrations.json").read_text())
+    if domain not in known:
+        raise Problem("Home Assistant's lists have no integration with that domain.")
+    url = draft["policy"]["url"]
+    questions = yaml.safe_load((KB / "_questions.yaml").read_text())
+    kinds = {
+        q["field"][8:]: q["kind"]
+        for q in questions
+        if q["field"].startswith("answers.")
+    }
+    entry = {
+        "domain": domain,
+        "name": known[domain][0],
+        "vendor": draft["vendor"],
+        "status": "draft",
+        "last_checked": datetime.now(UTC).date().isoformat(),
+        "checked_by": "Privacy Data Map team",
+        "reviewed_by": None,
+        "scope": [draft["scope"]],
+        "policies": [draft["policy"]],
+        "controllers": [{**c, "source": url} for c in draft["controllers"]],
+        **{
+            f: sourced(draft[f], url)
+            for f in ("stated_data", "recipients", "regions", "transfers")
+        },
+        "retention": [{**r, "source": url} for r in draft["retention"]],
+        "answers": {
+            k: sourced(draft["answers"][k], url, kind == "standard")
+            for k, kind in kinds.items()
+        },
+    }
+
+    def dump(value: dict) -> str:
+        return yaml.safe_dump(value, sort_keys=False, allow_unicode=True, width=110)
+
+    path.write_text(dump(entry))
+    evidence = KB / "evidence" / f"{domain}.yaml"
+    evidence.parent.mkdir(exist_ok=True)
+    evidence.write_text(
+        dump({"domain": domain, "policies": {"main": draft["evidence"]}})
+    )
+    # Every entry has a list of servers. This one says that nobody has looked yet; the next scan fills it in.
+    servers = {
+        "domain": domain,
+        "checked": entry["last_checked"],
+        "coverage": "none",
+        "note": "The code hasn't been scanned for servers yet.",
+        "vendor_domains": [],
+        "hosts": [],
+    }
+    (KB / "endpoints" / f"{domain}.yaml").write_text(dump(servers))
+    about = KB / "_about.yaml"
+    text = {domain: {"text": draft["about"], "source": draft["about_source"]}}
+    about.write_text(about.read_text().rstrip("\n") + "\n\n" + dump(text))
+    if found := module("evidence", ROOT / "scripts" / "evidence.py").problems(domain):
+        raise Problem("; ".join(found[:3]))
+    return disputes.load(domain)[2]["hash"]
+
+
+def apply(work: dict) -> list[dict]:
+    """Each decision by itself, so that one that can't be published doesn't hold up the rest."""
+    disputes = module("disputes", ROOT / "scripts" / "disputes.py")
+    build_kb = module("build_kb", ROOT / "scripts" / "build_kb.py")
+    out = []
+    for d in work["decisions"]:
+        before = snapshot()
+        result = {"id": d["id"], "ok": True}
+        try:
+            if d["action"] == "accept" and d.get("wording") is not None:
+                result["new_hash"] = correct(d, disputes)
+            elif d["action"] == "accept" and d["kind"] == "new_entry":
+                result["new_hash"] = add_entry(d, disputes)
+            build_kb.load_entries()  # stops if an entry breaks a rule
+        except Problem as err:
+            restore(before)
+            result = {"id": d["id"], "ok": False, "problem": str(err)[:300]}
+        except (SystemExit, KeyError, TypeError, ValueError) as err:
+            restore(before)
+            result = {"id": d["id"], "ok": False, "problem": f"Checks: {err}"[:300]}
+        out.append(result)
+    # Two decisions about one entry: the version that ends up on the site is the last one.
+    for d, r in zip(work["decisions"], out, strict=True):
+        if r.get("new_hash"):
+            r["new_hash"] = disputes.load(d["key"])[2]["hash"]
+    if any(r.get("new_hash") for r in out):
+        build_kb.OUT.write_text(
+            build_kb.render(build_kb.load_entries(), build_kb.load_medals())
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "build_endpoints.py")],
+            check=True,
+            stdout=sys.stderr,
+        )
+    return out
+
+
+# ---------------------------------------------------------------- GitHub
+def gh(*args: str, stdin: str | None = None) -> str:
+    return subprocess.run(
+        ["gh", *args], check=True, capture_output=True, text=True, input=stdin
+    ).stdout.strip()
+
+
+STANDARD = {
+    "accept": "Thank you. We checked this against the policy and corrected the entry. The website shows it within a few minutes.",
+    "new_entry": "Thank you. The entry is published. The website shows it within a few minutes.",
+    "reject": "Thank you for looking. We read this and decided not to change anything.",
+}
+
+
+def settle_issue(d: dict, repo: str) -> None:
+    """Reply once, then close. Safe to run again."""
+    number = str(int(d["issue"]))
+    issue = json.loads(gh("api", f"repos/{repo}/issues/{number}"))
+    if issue["state"] == "closed":
+        return
+    marker = f"<!-- decision:{d['id']} -->"
+    comments = gh(
+        "api", "--paginate", f"repos/{repo}/issues/{number}/comments", "-q", ".[].body"
+    )
+    if marker not in comments:
+        usual = (
+            "new_entry"
+            if d["kind"] == "new_entry" and d["action"] == "accept"
+            else d["action"]
+        )
+        # @ is broken up, so that a reply never sends anyone a notification by accident.
+        text = (d["reply"] or STANDARD[usual]).replace("@", "@\u200b")
+        gh(
+            "issue",
+            "comment",
+            number,
+            "-R",
+            repo,
+            "--body-file",
+            "-",
+            stdin=f"{text}\n\n{marker}",
+        )
+    reason = "completed" if d["action"] == "accept" else "not planned"
+    gh("issue", "close", number, "-R", repo, "--reason", reason)
+
+
+def why_not_merge(pr: dict, d: dict) -> str | None:
+    """Why this pull request can't be merged as approved, or None."""
+    login = str(d["login"])
+    if not re.fullmatch(r"[A-Za-z0-9-]{1,39}", login):
+        return "We don't know who sent it."
+    if (
+        pr["state"] != "OPEN"
+        or pr["isDraft"]
+        or pr["baseRefName"] != "main"
+        or pr["author"]["login"] != login
+    ):
+        return "It isn't open for merging into main any more."
+    if pr["headRefOid"] != d["head"]:
+        return "Something was pushed to it after it was approved. Look again."
+    own = re.compile(REVIEW_FILE.format(re.escape(login.lower())))
+    files = [f["path"] for f in pr["files"]]
+    if (
+        not files
+        or len(files) >= 100
+        or pr["changedFiles"] != len(files)
+        or not all(own.fullmatch(f) for f in files)
+    ):
+        return "It changes more than the sender's own review files, so look at it on GitHub."
+    checks = pr["statusCheckRollup"]
+    results = {c.get("conclusion") or c.get("state") for c in checks}
+    if not checks or results - {"SUCCESS", "SKIPPED", "NEUTRAL"}:
+        return "Its checks haven't all passed."
+    return None
+
+
+PR_FIELDS = (
+    "state,isDraft,baseRefName,author,headRefOid,files,changedFiles,statusCheckRollup"
+)
+
+
+def settle_pull(d: dict, repo: str) -> dict:
+    number = str(int(d["pr"]))
+    if d["action"] == "reject":
+        text = (d["reply"] or STANDARD["reject"]).replace("@", "@\u200b")
+        if (
+            json.loads(gh("pr", "view", number, "-R", repo, "--json", "state"))["state"]
+            == "OPEN"
+        ):
+            gh("pr", "close", number, "-R", repo, "--comment", text)
+        return {"id": d["id"], "ok": True}
+    pr = json.loads(gh("pr", "view", number, "-R", repo, "--json", PR_FIELDS))
+    if pr["state"] == "MERGED":
+        return {"id": d["id"], "ok": True}
+    problem = why_not_merge(pr, d)
+    # A merge made here starts no other workflow, so the review wouldn't reach the website yet:
+    # docs/MANAGE.md, "Not built".
+    if not problem and os.environ.get("MERGE_REVIEWS") != "true":
+        problem = "Everything checks out, but merging by itself is off. Merge it on GitHub and this goes away."
+    if problem:
+        return {"id": d["id"], "ok": False, "problem": problem}
+    gh(
+        "pr",
+        "merge",
+        number,
+        "-R",
+        repo,
+        "--squash",
+        "--match-head-commit",
+        str(d["head"]),
+    )
+    return {"id": d["id"], "ok": True}
+
+
+def github(work: dict, results: list[dict]) -> list[dict]:
+    repo = os.environ["GITHUB_REPOSITORY"]
+    done = {r["id"]: r for r in results}
+    for d in work["decisions"]:
+        if not done[d["id"]]["ok"]:
+            continue
+        try:
+            if d.get("pr"):
+                done[d["id"]] = settle_pull(d, repo)
+            elif d.get("issue"):
+                settle_issue(d, repo)
+        except (
+            subprocess.CalledProcessError,
+            KeyError,
+            TypeError,
+            ValueError,
+        ) as err:
+            print(f"{d['id']}: GitHub: {type(err).__name__}", file=sys.stderr)
+            done[d["id"]] = {
+                "id": d["id"],
+                "ok": False,
+                "retry": True,
+                "problem": "GitHub didn't do what we asked.",
+            }
+    return list(done.values())
+
+
+# ---------------------------------------------------------------- reporting
+def wait_for_site(work: dict, results: list[dict]) -> None:
+    keys = {d["id"]: d["key"] for d in work["decisions"]}
+    want = {keys[r["id"]]: r["new_hash"] for r in results if r.get("new_hash")}
+    end = time.monotonic() + WAIT_SECONDS
+    while want and time.monotonic() < end:
+        live = http("GET", f"{SITE}/data/kb.json")
+        want = {k: h for k, h in want.items() if live.get(k, {}).get("hash") != h}
+        if want:
+            time.sleep(20)
+
+
+def report(work: dict, results: list[dict] | None) -> None:
+    if not results:  # a job before this one failed
+        text = "The checks failed, or main changed meanwhile."
+        results = [
+            {"id": d["id"], "ok": False, "retry": True, "problem": text}
+            for d in work["decisions"]
+        ]
+    else:
+        wait_for_site(work, results)
+    answer = http(
+        "POST",
+        f"{MANAGE}/api/publish/report",
+        oidc(),
+        {"lease": work["lease"], "results": results},
+    )
+    print(json.dumps(answer))
+
+
+def load(text: str):
+    return json.loads(text) if text.strip() else None
+
+
+def main(args: list[str]) -> int:
+    if args == ["claim"]:
+        print(json.dumps(claim()))
+        return 0
+    if len(args) != 3 or args[0] not in {"apply", "github", "report"}:
+        print(__doc__)
+        return 2
+    work = json.loads(Path(args[1]).read_text())
+    out = Path(args[2])
+    if args[0] == "apply":
+        out.write_text(json.dumps(apply(work)))
+    elif args[0] == "github":
+        out.write_text(json.dumps(github(work, json.loads(out.read_text()))))
+    else:
+        report(work, load(out.read_text()) if out.exists() else None)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

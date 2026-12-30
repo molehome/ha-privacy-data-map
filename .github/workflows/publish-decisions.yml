@@ -1,0 +1,178 @@
+name: Publish decisions
+
+# Publishes what the team decided on manage.privacydatamap.org: corrections, new entries, replies on issues. docs/MANAGE.md.
+#
+# DOES NOTHING until the repository variable PDM_MANAGE_ENABLED is 'true'.
+#
+# It can't release anything. No job here has `actions: write`, so none can start release.yml, and it changes only kb/ and
+# the two files built from it. Homes get those with the next data release (share-leads.yml), as before.
+#
+# The job that installs packages and runs the tests can't write here. The dashboard accepts a request only from this file
+# on main: renaming it needs a change in manage/worker/publish.js.
+on:
+  schedule:
+    - cron: "49 * * * *" # hourly, in case nothing started it sooner
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-decisions
+  cancel-in-progress: false
+
+jobs:
+  ask:
+    if: vars.PDM_MANAGE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write   # proves to the dashboard that this workflow is asking
+    outputs:
+      work: ${{ steps.ask.outputs.work }}
+      any: ${{ steps.ask.outputs.any }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install the one package it needs, by its hash
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/publish-requirements.txt
+      - id: ask
+        run: |
+          python .github/scripts/publish_decisions.py claim > "${RUNNER_TEMP}/work.json"
+          echo "work=$(cat "${RUNNER_TEMP}/work.json")" >> "$GITHUB_OUTPUT"
+          if [ "$(jq '.decisions | length' "${RUNNER_TEMP}/work.json")" -gt 0 ]; then echo "any=true" >> "$GITHUB_OUTPUT"; fi
+
+  test:
+    needs: ask
+    if: needs.ask.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.apply.outputs.changed }}
+      results: ${{ steps.apply.outputs.results }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: python -m pip install --quiet -r requirements_test.txt
+      - id: apply
+        env:
+          WORK: ${{ needs.ask.outputs.work }}
+        run: |
+          printf '%s' "${WORK}" > "${RUNNER_TEMP}/work.json"
+          python .github/scripts/publish_decisions.py apply "${RUNNER_TEMP}/work.json" "${RUNNER_TEMP}/results.json"
+          echo "results=$(cat "${RUNNER_TEMP}/results.json")" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Every check
+        if: steps.apply.outputs.changed == 'true'
+        run: |
+          python scripts/build_kb.py --check
+          python scripts/build_endpoints.py --check
+          python site/build.py
+          node --test site/test/*.test.mjs
+          python -m pytest -q
+
+  publish:
+    needs: [ask, test]
+    if: needs.test.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # commits the entries to main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install what the scripts need, by hash
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/publish-decisions-requirements.txt
+      - name: Commit
+        env:
+          WORK: ${{ needs.ask.outputs.work }}
+          TESTED: ${{ needs.test.outputs.results }}
+        run: |
+          printf '%s' "${WORK}" > "${RUNNER_TEMP}/work.json"
+          python .github/scripts/publish_decisions.py apply "${RUNNER_TEMP}/work.json" "${RUNNER_TEMP}/results.json"
+          # Exactly what was tested, or nothing.
+          printf '%s' "${TESTED}" | cmp - "${RUNNER_TEMP}/results.json"
+          git config user.name "privacydatamap-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kb custom_components/privacy_data_map/kb.json custom_components/privacy_data_map/endpoints.json
+          test -z "$(git diff --name-only)"
+          # Never says who reviewed or who decided.
+          names=$(git diff --cached --name-only -- 'kb/*.yaml' ':!kb/_*' ':!kb/evidence' ':!kb/endpoints' | sed 's|kb/||; s|\.yaml||' | paste -sd, - | sed 's/,/, /g')
+          git commit -m "Corrections from reviews: ${names}"
+          # Fails if main moved since; the dashboard then hands it out again.
+          git push
+
+  github:
+    needs: [ask, test, publish]
+    if: always() && needs.test.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # merges approved review files, once PDM_MERGE_REVIEWS is 'true'
+      issues: write          # replies and closes
+      pull-requests: write
+      checks: read
+      statuses: read
+    outputs:
+      results: ${{ steps.settle.outputs.results }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install the one package it needs, by its hash
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/publish-requirements.txt
+      - id: settle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_REVIEWS: ${{ vars.PDM_MERGE_REVIEWS }}
+          WORK: ${{ needs.ask.outputs.work }}
+          RESULTS: ${{ needs.test.outputs.results }}
+        run: |
+          printf '%s' "${WORK}" > "${RUNNER_TEMP}/work.json"
+          printf '%s' "${RESULTS}" > "${RUNNER_TEMP}/results.json"
+          python .github/scripts/publish_decisions.py github "${RUNNER_TEMP}/work.json" "${RUNNER_TEMP}/results.json"
+          echo "results=$(cat "${RUNNER_TEMP}/results.json")" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: [ask, test, publish, github]
+    if: always() && needs.ask.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write   # proves to the dashboard that this workflow is reporting
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install the one package it needs, by its hash
+        run: |
+          pip install --quiet --require-hashes --only-binary :all: -r .github/publish-requirements.txt
+      - env:
+          WORK: ${{ needs.ask.outputs.work }}
+          RESULTS: ${{ needs.github.outputs.results }}
+        run: |
+          printf '%s' "${WORK}" > "${RUNNER_TEMP}/work.json"
+          printf '%s' "${RESULTS}" > "${RUNNER_TEMP}/results.json"
+          python .github/scripts/publish_decisions.py report "${RUNNER_TEMP}/work.json" "${RUNNER_TEMP}/results.json"

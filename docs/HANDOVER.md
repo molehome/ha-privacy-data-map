@@ -114,6 +114,7 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | Sharing: what is sent and why it is safe | [SHARING.md](SHARING.md), `sharing.py`, `site/worker/share.js` |
 | Which integration was it | `endpoints.py`, `code_search.py` |
 | The panel | `www/privacy-data-map-panel.js` |
+| The management dashboard for 0.3.0: built, **not live**. Never deploy it, apply `manage/schema.sql` or set `PDM_MANAGE_ENABLED` outside its launch steps | [MANAGE.md](MANAGE.md), `manage/` |
 | Disputed reviews, and the daily run that publishes corrections | [DISPUTES.md](DISPUTES.md), `scripts/disputes.py` |
 | Why something is the way it is | [DECISIONS.md](DECISIONS.md) |
 | The website, including the [privacy policy guide](https://privacydatamap.org/policy-guide/) | [site/README.md](../site/README.md) |
