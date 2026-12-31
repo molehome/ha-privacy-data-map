@@ -10,12 +10,21 @@ and queue; this page has what you need first.
 | Latest release | **v0.2.0 (31 December, 17:55 UTC).** b29's code but for the version number. [What it brings](releases/v0.2.0.md) |
 | Next release | Data releases (0.2.1, 0.2.2…) start by themselves. The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
 | Latest beta | v0.2.0b29, now behind the release |
-| Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
+| Running at | The maintainer's own Home Assistant (b29 when this was written), reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
 
 ## What to do next
 
-Written on 30 December 2026, and brought up to date for the dashboard on the afternoon of the 31st. The website, the 21 questions, the new medals and 0.2.0b27 went out that day.
+Brought up to date on the evening of 31 December 2026, after 0.2.0 went out.
+
+**If the maintainer says "pick up where we left off", start here.** Everything below is pushed and live. Nothing is half done.
+
+1. **Look first, change nothing:** open issues and pull requests, the checks on `main`, and our name in his Home Assistant's log. Ask whether he has updated it: at 18:00 on the 31st it still ran b29, which is the same code.
+2. **Compare the queues** ([below](#1-1-january-finish-launching-the-management-dashboard)), any time after 02:23 UTC on 1 January.
+3. **If the review by pull request has arrived,** check it before he merges it ([how](#3-020-is-out-the-days-after)).
+4. Tell him what you found. Then ask what he wants next: [the panel](NEXT.md#the-panel-in-the-next-feature-version), the [morning email](MANAGE.md#morning-email), or [the entries with no medal](#go-back-through-every-entry-with-no-medal).
+
+Two small things are his: switch off the daily task "Learning results and 0.2.0 readiness", and perhaps untick "Pushes" on the GitHub webhook. The dashboard ignores them.
 
 **Questions waiting for the maintainer:**
 
@@ -138,7 +147,8 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 
 - Use both pages side by side. The old page doesn't show the analysis of a review held for its servers, and gives the wrong reason. The new one does it properly.
 - Build the [morning email](MANAGE.md#morning-email), ready before the switch.
-- Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on. Claude comes later, with a monthly limit and the notice changed first.
+- Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on.
+- **Claude in the dashboard, suggested for the same day** and not decided: the analyses stop when the daily task does. The privacy notice changes first, with his yes. Then he makes the API key, with its own monthly limit. Try it on one real dispute: this code has never called the API.
 
 ### 3. 0.2.0 is out: the days after
 
