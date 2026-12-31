@@ -15,7 +15,7 @@ and queue; this page has what you need first.
 
 ## What to do next
 
-Written on the evening of 30 December 2026. The website, the 21 questions, the new medals and 0.2.0b27 went out that day.
+Written on 30 December 2026, and brought up to date for the dashboard on the afternoon of the 31st. The website, the 21 questions, the new medals and 0.2.0b27 went out that day.
 
 **Questions waiting for the maintainer:**
 
@@ -26,20 +26,31 @@ Written on the evening of 30 December 2026. The website, the 21 questions, the n
 
 The dashboard comes first, and none of these hold it up.
 
-### 1. 31 December: the management dashboard goes live
+### 1. 1 January: finish launching the management dashboard
 
-Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launch): do 2 to 8, and stop before 9. Checked on 30 December: nothing of it is live. There was no Worker
-`privacydatamap-manage`, no address and none of its tables. The tables came on 31 December.
+**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude off.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. **Do the rest of 7, then 8, and stop
+before 9.** Each step that touches the live database, Cloudflare or a secret gets its own yes.
 
-1. **The privacy notice: done.** Agreed and published on 31 December ([what it covers, and what to keep to](MANAGE.md#privacy-notice)). Cloudflare's "Email preview" was turned off the same
-   day: it kept a copy of every confirmation email for about 7 days, while we said that the address was discarded. Copies from before then go by about 7 January.
-2. **The approval step for feature releases: done.** 31 December ([how it works](MANAGE.md#release-approval)). Tried on a test branch: it stopped and waited, and nothing was published. **The tables: done**, 08:08 UTC the same day: 17, empty, the same as `manage/schema.sql`. To go back, restore D1 to just before then; that also undoes reviews sent since. **Step 5, the two Workers: done**, 13:24 UTC the same day. `/signin` opens, `/setup` says "Not here" until there is a `BOOTSTRAP_TOKEN`. Its timers run already, so the
-   nightly check (02:23 UTC) starts filling the queue from the site's database, before step 7. **Step 6, the first sign-in: done** the same day, with a passkey and an app. Check that the secret
-   `BOOTSTRAP_TOKEN` is deleted. **Step 7: the site has the binding `MANAGE`.** The nightly check can't be started by hand. **Next: after 02:23 UTC on 1 January, compare the queue with the old page.** Then step 8, the webhook, which is the maintainer's.
-3. **Tables, Workers, first sign-in, webhook**, in that order. He has agreed to launching the dashboard this way, but each step that touches the live database, Cloudflare or a secret gets its own yes.
-4. **Secrets:** he types them into Cloudflare himself. Never in a chat.
-5. Afterwards, compare its queue with the old page, and look at it on a phone and on a computer. Before anyone is invited, check the live site again for security.
-6. It is a new project part: update the project register in the maintainer's private repository, by that repository's own rules.
+| # | Who | What | How you know it worked |
+| --- | --- | --- | --- |
+| 1 | Claude, reading only. The maintainer says "compare the queues" | After 02:23 UTC, the first nightly check has filled the queue. It has no button. Compare the queue with the old PDM Management page: the same disputes, comments and held reviews | Health shows "Nightly check" today, and both pages list the same reviews. The setting `ran_nightly` exists |
+| 2 | The maintainer | On "You": every address he reviews with, and his GitHub name. On 31 December, soon after the first sign-in, only one of them was there | "Your own reviews" lists both kinds. In `person_identities`: one `email` or more, and one `github` |
+| 3 | The maintainer | **Step 8, the webhook.** Make a random code of 40 characters or more in the password manager. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Secret `WEBHOOK_SECRET`. **Then** GitHub → this repository → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, `application/json`, the same code, "Let me select individual events": only Issues and Pull requests, not Pushes | GitHub shows a green tick. Health: "GitHub sent a message" |
+| 4 | The maintainer | Look at the dashboard on a phone and on a computer | Nothing cut off or hard to use |
+| 5 | Claude | Correct whatever step 1 found, and update this page, [MANAGE.md](MANAGE.md) and [NEXT.md](NEXT.md) | Steps 7 and 8 say "Done" |
+
+**Until step 9:**
+
+- **Decide on the old page.** Both pages use the same records, so the daily task can publish what is accepted on the new one.
+- Never set `PDM_MANAGE_ENABLED`. The old page and the daily task carry on for about a week, side by side with the new one.
+- He types secrets into Cloudflare himself. Never in a chat. `TOTP_KEY` stays: if it is lost or changed, every authenticator app has to be set up again.
+- Before anyone is invited, check the live site again for security.
+
+**To undo the connection:** `MANAGE_HOOK` `"off"` in `site/wrangler.jsonc`, and push. More in [Going back](MANAGE.md#going-back).
+
+**Done on 31 December:** the privacy notice ([what to keep to](MANAGE.md#privacy-notice)); Cloudflare's "Email preview" off (copies from before go by about 7 January); approval for feature releases
+([how](MANAGE.md#release-approval)); the 17 tables, 08:08 UTC (restoring D1 to before then also undoes reviews sent since); both Workers, 13:24 UTC; the first sign-in, with a passkey and an app, and `BOOTSTRAP_TOKEN` deleted; the
+binding `MANAGE`; the maintainer's project register.
 
 ### Go back through every entry with no medal
 
