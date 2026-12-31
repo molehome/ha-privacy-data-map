@@ -8,6 +8,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Goes with pytest-homeassistant: raise it by hand to what that Home Assistant release pins.
+      - dependency-name: home-assistant-frontend
   - package-ecosystem: npm
     directory: /site
     schedule:
