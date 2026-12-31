@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.privacy_data_map.dns_source import SOURCES
 from custom_components.privacy_data_map.sharing import HEALTH_FIELDS

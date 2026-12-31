@@ -24,7 +24,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     MockModule,
     mock_integration,
@@ -910,7 +910,7 @@ async def test_new_domains_alert_once(
 
     # Confirming the repair marks both as expected, for good.
     flow = await async_create_fix_flow(hass, "dns_new_lookups", None)
-    flow.hass, flow.issue_id, flow.handler = hass, "dns_new_lookups", DOMAIN
+    flow.hass, flow.handler = hass, DOMAIN
     await flow.async_step_confirm({})
     assert issue_text(issue_registry, "dns_new_lookups") is None
     telltale.look_up("first-unknown-example.com", dt_util.utcnow())

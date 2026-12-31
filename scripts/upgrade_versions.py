@@ -24,7 +24,7 @@ import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PYTEST = '[tool.pytest.ini_options]\nasyncio_mode = "auto"\nasyncio_default_fixture_loop_scope = "function"\n'
+PYTEST = '[tool.pytest.ini_options]\nasyncio_mode = "auto"\nasyncio_default_fixture_loop_scope = "function"\naddopts = "-p no:respx"\npythonpath = ["."]\n'
 OFF = {"data": {}, "options": {}}
 MEDALS = {"data": {}, "options": {"live_medals": True}}
 # From 0.2.0b21: one switch for sharing, and a DNS server. Port 9 answers nothing, and the tests open no connection.

@@ -1,8 +1,7 @@
-pytest-homeassistant-custom-component==0.13.375
-home-assistant-frontend==20261223.0
+# Home Assistant's own test package. Its version is the Home Assistant the tests run on: raise it for each new one,
+# with the frontend that release pins. [bluetooth] brings aiohasupervisor, which the Analytics test needs.
+pytest-homeassistant[bluetooth]==2026.12.4
+home-assistant-frontend==20261125.7
 ruff==0.17.8
 jsonschema==4.26.0
 tldextract==5.4.0
-# Pinned to what Home Assistant 2026.10 pins; newer releases break its test harness.
-habluetooth==7.1.2
-bluetooth-auto-recovery==1.6.4

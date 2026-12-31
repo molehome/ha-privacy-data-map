@@ -50,6 +50,8 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+# Written by pytest-homeassistant
+tests/testing_config/
 cover/
 
 # Translations

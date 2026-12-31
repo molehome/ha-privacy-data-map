@@ -183,7 +183,7 @@ Inputs (config entries and manifests, entity registry, exposure settings, option
 | Knowledge base goes stale or wrong | Dated statements, staleness flags, review medals that reset when an entry changes, Unknown over guesses |
 | Vendors object to how they are described | Quote or closely paraphrase published policy, always linked; no ratings |
 | Read as legal advice | Clear disclaimer; no compliance language |
-| HA internal APIs change | Minimum HA version, internals kept in one adapter module, automated tests on 2026.10 with newer releases checked on a running instance, degrade to Unknown |
+| HA internal APIs change | Minimum HA version, internals kept in one adapter module, automated tests on the newest release with betas checked on a running instance, degrade to Unknown |
 | Copycat forks | Releases published only by this repository's public workflow, no-network guarantee anyone can check in the code and tests |
 | Maintainer workload | Anyone can review; medals replace maintainer sign-off; automation flags changes |
 | A hostile pull request | The check runs with read rights only, on data read through GitHub's API: sizes, YAML features, links, submodules and paths are limited, and it opens only pages `main`'s entry cites, over https, on public addresses. A second job, which reads nothing from the pull request, posts plain text. Nothing is merged by itself |

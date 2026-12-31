@@ -1,7 +1,7 @@
 """Run this checkout in a throwaway Home Assistant with an invented home.
 
-The test suite is tied to an older Home Assistant. This shows what the newest one makes
-of us: deprecation warnings, moved internals, and how the panel looks.
+The test suite runs on one released version. This shows what any other makes of us, a beta
+included: deprecation warnings, moved internals, and how the panel looks.
 
     python3.14 -m venv ha && ha/bin/pip install homeassistant home-assistant-frontend
     ha/bin/python scripts/demo_home.py /tmp/demo          # prepare, twice (see below)
