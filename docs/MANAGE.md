@@ -1,6 +1,6 @@
 # The management dashboard
 
-**Built on 30 December 2026 for 0.3.0. NOT LIVE.** Nothing here is deployed, no secret exists, and the old PDM Management page and the
+**Built on 30 December 2026 for 0.3.0. NOT LIVE.** Launch began on 31 December: steps 2 to 4 are done, so its tables exist and are empty. No Worker is deployed, no secret exists, and the old PDM Management page and the
 scheduled tasks still do the work. What turns it on is in [Launch](#launch).
 
 `manage.privacydatamap.org` will be where a small team runs Privacy Data Map: disputes, comments, held reviews, pull requests, new entries.
@@ -138,7 +138,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | 1 | Claude | Merge this with the branches for the 21 questions and review files, run every check, and show you the result. Read [Not built](#not-built) together | All green |
 | 2 | You, then Claude | **Done, 31 December. Feature releases need your approval.** GitHub → repository Settings → Environments → New environment `feature-release` → Required reviewers: yourself → untick "Allow administrators to bypass". Then a second one, `data-release`, with nothing set. Claude changes `release.yml` as in [below](#release-approval) | Actions → Release on a test branch stops and waits for you |
 | 3 | You | **Done, 31 December.** Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
-| 4 | Claude, with your yes | Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
+| 4 | Claude, with your yes | **Done, 31 December, 08:08 UTC.** Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
 | 5 | Claude, with your yes | Deploy the site's Worker with `MANAGE_HOOK` `"on"` in `site/wrangler.jsonc`, but without the binding `MANAGE`. Then make the Worker `privacydatamap-manage`: root `manage`, build `pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0 && npm ci && python3 build_data.py`, deploy `npx wrangler deploy`, from `main` | `manage.privacydatamap.org/signin` opens |
 | 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, a second random code as Secret `TOTP_KEY`. It is needed for authenticator apps and for proving addresses. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
 | 7 | Claude, with your yes | Add the binding `MANAGE` (service `privacydatamap-manage`, entrypoint `intake`) to the site's Worker. Run the nightly check once | Health: "Nightly check" today. The queue shows the same reviews as the old page |

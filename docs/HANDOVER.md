@@ -29,12 +29,12 @@ The dashboard comes first, and none of these hold it up.
 
 ### 1. 31 December: the management dashboard goes live
 
-Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launch): do 2 to 8, and stop before 9. Checked on 30 December: nothing of it is live. There is no Worker
-`privacydatamap-manage`, no address and none of its tables.
+Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launch): do 2 to 8, and stop before 9. Checked on 30 December: nothing of it is live. There was no Worker
+`privacydatamap-manage`, no address and none of its tables. The tables came on 31 December.
 
 1. **The privacy notice: done.** Agreed and published on 31 December ([what it covers, and what to keep to](MANAGE.md#privacy-notice)). Cloudflare's "Email preview" was turned off the same
    day: it kept a copy of every confirmation email for about 7 days, while we said that the address was discarded. Copies from before then go by about 7 January.
-2. **The approval step for feature releases: done.** 31 December ([how it works](MANAGE.md#release-approval)). Tried on a test branch: it stopped and waited, and nothing was published. **Next is step 4 in MANAGE.md: the tables.**
+2. **The approval step for feature releases: done.** 31 December ([how it works](MANAGE.md#release-approval)). Tried on a test branch: it stopped and waited, and nothing was published. **The tables: done**, 08:08 UTC the same day: 17, empty, the same as `manage/schema.sql`. To go back, restore D1 to just before then; that also undoes reviews sent since. **Next is step 5 in MANAGE.md: the two Workers.**
 3. **Tables, Workers, first sign-in, webhook**, in that order. He has agreed to launching the dashboard this way, but each step that touches the live database, Cloudflare or a secret gets its own yes.
 4. **Secrets:** he types them into Cloudflare himself. Never in a chat.
 5. Afterwards, compare its queue with the old page, and look at it on a phone and on a computer. Before anyone is invited, check the live site again for security.
@@ -262,7 +262,7 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | The panel | `www/privacy-data-map-panel.js` |
 | What Bronze takes, and its records | [AI-REVIEW.md](AI-REVIEW.md), `scripts/readings.py`, `kb/readings.json` |
 | Reviews by pull request | [reviews/README.md](../reviews/README.md), `scripts/review_file.py`, `.github/scripts/review_pr.py`, `review_merged.py` |
-| The management dashboard for 0.3.0: built, **not live**. Never deploy it, apply `manage/schema.sql` or set `PDM_MANAGE_ENABLED` outside its launch steps | [MANAGE.md](MANAGE.md), `manage/` |
+| The management dashboard for 0.3.0: built, **not live**. Never deploy it or set `PDM_MANAGE_ENABLED` outside its launch steps | [MANAGE.md](MANAGE.md), `manage/` |
 | Disputed reviews, and the daily run that publishes corrections | [DISPUTES.md](DISPUTES.md), `scripts/disputes.py` |
 | Why something is the way it is | [DECISIONS.md](DECISIONS.md) |
 | The website, including the [privacy policy guide](https://privacydatamap.org/policy-guide/) | [site/README.md](../site/README.md) |

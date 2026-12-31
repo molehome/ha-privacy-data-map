@@ -1,5 +1,5 @@
 -- The management dashboard's own tables, in the same EU database as site/schema.sql. Additive only: nothing there changes.
--- NOT LIVE. Apply it only at launch: docs/MANAGE.md.
+-- LIVE since 31 December 2026, 08:08 UTC, and empty until the dashboard is. A change here has to be made in the live database by hand, before the code that needs it.
 -- No email address is stored, and no token: only hashes.
 
 CREATE TABLE IF NOT EXISTS people (
