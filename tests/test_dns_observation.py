@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator, Callable
 from datetime import UTC, datetime, timedelta
 import json
 from typing import Any
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 from aiohttp import web
 from aiohttp.test_utils import TestServer
@@ -16,9 +16,11 @@ from homeassistant.config_entries import (
     SIGNAL_CONFIG_ENTRY_CHANGED,
     ConfigEntryChange,
     ConfigEntryState,
+    ConfigSubentryData,
 )
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er, issue_registry as ir
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.setup import async_setup_component
@@ -30,6 +32,7 @@ from pytest_homeassistant.common import (
     mock_integration,
 )
 
+from custom_components.privacy_data_map import adapters
 from custom_components.privacy_data_map.const import (
     CONF_DNS,
     DATA_DNS_TOKEN,
@@ -799,11 +802,89 @@ async def test_address_change_raises_a_repair(
     entry = await setup_dns()
     detected[:] = ["192.168.1.9"]
     await step(entry, freezer, minutes=15)
-    issue = issue_registry.async_get_issue(DOMAIN, "dns_address_changed")
-    assert issue.translation_placeholders == {"before": HA, "now": "192.168.1.9"}
+    assert issue_registry.async_get_issue(DOMAIN, "dns_address_changed")
+    # The options screen says which.
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    for choice in ("dns", "dns_telltale"):
+        flow = await hass.config_entries.options.async_configure(
+            flow["flow_id"], {"next_step_id": choice}
+        )
+    assert flow["description_placeholders"]["detected"] == "192.168.1.9"
     detected[:] = [HA]
     await step(entry, freezer, minutes=15)
     assert issue_registry.async_get_issue(DOMAIN, "dns_address_changed") is None
+
+
+@pytest.mark.usefixtures("home")
+async def test_address_repair_names_no_address(
+    hass: HomeAssistant, setup_dns, detected, hass_ws_client, hass_admin_user
+) -> None:
+    """Anyone with an account can read a repair, administrator or not."""
+    assert await async_setup_component(hass, "repairs", {})
+    entry = await setup_dns()
+    detected[:] = ["192.168.1.9"]
+    await entry.runtime_data.dns._async_check_addresses()
+    hass_admin_user.groups = []
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": "repairs/list_issues"})
+    answer = json.dumps((await client.receive_json())["result"])
+    assert "dns_address_changed" in answer
+    assert "192.168.1." not in answer
+
+
+async def test_every_setting_counts_as_personal(hass: HomeAssistant, setup_dns) -> None:
+    """Sharing leaves out what is anywhere in the user's settings, not only in the entry."""
+    entry = await setup_dns()
+    MockConfigEntry(
+        domain="hue",
+        title="Hue at title-home.org",
+        unique_id="jane@unique-home.org",
+        data={"url": "https://data-home.org"},
+        options={"more": ["options-home.org"]},
+        subentries_data=[
+            ConfigSubentryData(
+                data={"base_url": "https://ai.sub-home.org/v1"},
+                subentry_type="conversation",
+                title="At sub-title-home.org",
+                unique_id="sub@sub-unique-home.org",
+            )
+        ],
+    ).add_to_hass(hass)
+    adapters.forget_yaml(hass)
+    yaml = {
+        "rest_command": {"tell": {"url": "https://hook.yaml-home.org/{{ x }}"}},
+        # Not running, and in a list: still the user's own.
+        "other": [{"note": "mail to jane@yaml-list-home.org"}],
+    }
+    with patch(
+        "homeassistant.config.async_hass_config_yaml", AsyncMock(return_value=yaml)
+    ):
+        installed = await entry.runtime_data.dns._async_installed()
+    assert installed.all_read
+    suffixes = entry.runtime_data.dns._matcher.suffixes
+    assert {
+        "title-home.org",
+        "unique-home.org",
+        "data-home.org",
+        "options-home.org",
+        "sub-home.org",
+        "sub-title-home.org",
+        "sub-unique-home.org",
+        "yaml-home.org",
+        "yaml-list-home.org",
+    } <= {suffixes.registrable(host) for host in installed.personal}
+
+
+async def test_unread_settings_are_noticed(hass: HomeAssistant, setup_dns) -> None:
+    """A broken configuration.yaml may hold anything, so nothing is shared until it is read."""
+    entry = await setup_dns()
+    adapters.forget_yaml(hass)
+    with patch(
+        "homeassistant.config.async_hass_config_yaml",
+        AsyncMock(side_effect=HomeAssistantError("broken")),
+    ):
+        installed = await entry.runtime_data.dns._async_installed()
+    assert not installed.all_read
 
 
 async def test_listed_in_its_own_map_and_diagnostics(

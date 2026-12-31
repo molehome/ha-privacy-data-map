@@ -35,7 +35,7 @@ from .const import (
     EVIDENCE_LIKELY,
     EVIDENCE_UNKNOWN,
 )
-from .endpoints import PublicSuffixes, normalise
+from .endpoints import PublicSuffixes, normalise, personal_in
 from .self_hosted import host_of, is_home_address
 
 _LOGGER = logging.getLogger(__name__)
@@ -315,6 +315,8 @@ class YamlSetup:
     found: dict[str, Found] = field(default_factory=dict)
     # Those that only bring data in.
     read_only: set[str] = field(default_factory=set)
+    # Every public domain anywhere in it, running or not. Sharing leaves them out.
+    names: set[str] = field(default_factory=set)
 
     @property
     def domains(self) -> set[str]:
@@ -341,7 +343,7 @@ def read_yaml(
     config: Mapping[str, Any], running: set[str], places: Places
 ) -> YamlSetup:
     """Read the configuration, keeping only what the classes above hold."""
-    setup = YamlSetup()
+    setup = YamlSetup(names=personal_in(config, places.suffixes))
     sends: set[str] = set()
     for domain, where, value in _used(config):
         if domain not in running:

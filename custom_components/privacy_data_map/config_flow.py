@@ -267,6 +267,7 @@ class PrivacyDataMapOptionsFlow(OptionsFlowWithReload):
                 "days": str(DNS_LEARNING_DAYS),
                 "example": _EXAMPLES[server],
                 "server": SOURCES[server].name,
+                "detected": ", ".join(detected) or "-",
                 "app_address": "http://127.0.0.1:45158",
                 "app_client": _SUPERVISOR_DNS,
             },

@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-31 | **Beta 29, with two privacy fixes, before 0.2.0.** Sharing also leaves out domains in subentries, unique IDs and `configuration.yaml`, and shares nothing learned while that file can't be read. The repair about a changed address no longer names it | Maintainer, after a security review of all the code. The consent text says that anything in the user's own settings is left out, and SECURITY.md that others than administrators see names and counts only. Both were not quite true |
 | 2026-12-31 | **A small beta 28 before 0.2.0** | Maintainer. `main` had code that no beta had carried; 0.2.0 should be what has run in a real home |
 | 2026-12-31 | **Tests run on Home Assistant's own test package, `pytest-homeassistant`, on 2026.12.4** (was 2026.10.4, through `pytest-homeassistant-custom-component`) | Maintainer. The old package has had no release since October, so the tests ran on a version few homes have. The new one starts at 2026.11, so 2026.10, still our minimum, is no longer tested by itself: it passed all tests on the day of the change |
 | 2026-12-31 | **GitHub holds every feature release, betas included, until the maintainer approves it.** Data releases still go out by themselves. Anything unclear counts as a feature release | Maintainer. The dashboard will publish decisions, and must never be able to start a feature release |

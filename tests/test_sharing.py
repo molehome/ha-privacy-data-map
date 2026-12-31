@@ -544,6 +544,11 @@ def test_anything_personal_is_left_out() -> None:
     installed = SimpleNamespace(
         personal=personal_in(settings, matcher.suffixes),
         domains={"hue", "hive", "my_private_thing"},
+        all_read=True,
     )
     observer._find_shareable(installed, data)
     assert observer.shareable == {"good-vendor.com|hue", "good-vendor.co.uk|hive"}
+    # Settings that couldn't be read may hold any of them.
+    installed.all_read = False
+    observer._find_shareable(installed, data)
+    assert observer.shareable == set()

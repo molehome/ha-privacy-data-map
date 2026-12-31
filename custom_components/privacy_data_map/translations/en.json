@@ -66,7 +66,7 @@
     },
     "dns_address_changed": {
       "title": "Home Assistant's address has changed",
-      "description": "Privacy Data Map reads DNS lookups made by Home Assistant's own address. When you set it up that was {before}; it is now {now}, so new lookups may be missed.\n\nGo to **Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**, check the addresses and save."
+      "description": "Privacy Data Map reads DNS lookups made by Home Assistant's own address. That address is different from when you set it up, so new lookups may be missed.\n\nAn administrator can put it right: go to **Settings → Devices & services → Privacy Data Map → Configure → DNS lookups**, which shows the address it has now, correct the list and save."
     },
     "dns_says_local": {
       "title": "An integration that says it is local looked up its vendor ({count})",
@@ -143,7 +143,7 @@
         "data_description": {
           "url": "For example {example}. Use https if your server offers it: over http the token crosses your network unencrypted.",
           "token": "Leave blank to keep the one already saved.",
-          "addresses": "Separate several with commas. Only lookups from these addresses are read.",
+          "addresses": "Separate several with commas. Only lookups from these addresses are read. Found on this Home Assistant now: {detected}.",
           "verify_ssl": "Turn off only if your server uses a self-signed certificate.",
           "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
         }
@@ -163,7 +163,7 @@
           "url": "For example {example}. Use https if your server offers it: over http the password crosses your network unencrypted.",
           "username": "Leave empty if AdGuard Home doesn't ask you to sign in.",
           "password": "Leave empty to keep the one already saved.",
-          "addresses": "Separate several with commas. Only lookups from these addresses are read.",
+          "addresses": "Separate several with commas. Only lookups from these addresses are read. Found on this Home Assistant now: {detected}.",
           "verify_ssl": "Turn off only if your server uses a self-signed certificate.",
           "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
         }
@@ -181,7 +181,7 @@
         "data_description": {
           "url": "For example {example}. Prefer https: over http the password crosses your network unencrypted.",
           "password": "Leave empty to keep the one already saved, or if your Pi-hole has no password.",
-          "addresses": "Separate several with commas. Only lookups from these addresses are read.",
+          "addresses": "Separate several with commas. Only lookups from these addresses are read. Found on this Home Assistant now: {detected}.",
           "verify_ssl": "Turn off if Pi-hole uses the certificate it made for itself, which is the default.",
           "learn_from_history": "Uses up to {days} days of lookups the server already has, so results appear sooner. Only applies the first time."
         }

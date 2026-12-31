@@ -213,6 +213,8 @@ class _Installed:
     own_hosts: dict[str, str]
     # Domains in the user's own settings, which may name them. Never shared.
     personal: set[str]
+    # Whether configuration.yaml could be read too. If not, personal may lack some.
+    all_read: bool
 
 
 @dataclass(slots=True)
@@ -605,6 +607,8 @@ class DnsObserver:
         if not detected or not before or detected == before:
             ir.async_delete_issue(self.hass, DOMAIN, ISSUE_DNS_ADDRESS)
             return
+        # Anyone with an account can read a repair, so it doesn't say which address. The
+        # options screen does.
         ir.async_create_issue(
             self.hass,
             DOMAIN,
@@ -612,10 +616,6 @@ class DnsObserver:
             is_fixable=False,
             severity=ir.IssueSeverity.WARNING,
             translation_key=ISSUE_DNS_ADDRESS,
-            translation_placeholders={
-                "before": ", ".join(before),
-                "now": ", ".join(detected),
-            },
         )
 
     # Alerts and the user's choices
@@ -913,6 +913,10 @@ class DnsObserver:
     def _find_shareable(self, installed: _Installed, data: Stored) -> None:
         """Answers only this home could find, with anything personal left out."""
         assert self._matcher is not None
+        if not installed.all_read:
+            # Something of the user's own could be in what we couldn't read.
+            self.shareable = set()
+            return
         suffixes = self._matcher.suffixes
         personal = {suffixes.registrable(h) or h for h in installed.personal}
         found: set[str] = set()
@@ -986,8 +990,18 @@ class DnsObserver:
         personal: set[str] = set()
         domains = {c for c in self.hass.config.components if "." not in c}
         for entry in self.hass.config_entries.async_entries():
-            # Even if turned off: it is still the user's own.
-            personal |= personal_in([entry.data, entry.options, entry.title], suffixes)
+            # Even if turned off: it is still the user's own. Its parts too, such as
+            # one AI agent of several.
+            for part in (entry, *entry.subentries.values()):
+                personal |= personal_in(
+                    [
+                        part.data,
+                        getattr(part, "options", None),
+                        part.title,
+                        part.unique_id,
+                    ],
+                    suffixes,
+                )
             if entry.disabled_by is not None or entry.source == SOURCE_IGNORE:
                 continue
             domains.add(entry.domain)
@@ -1015,6 +1029,9 @@ class DnsObserver:
             if url and (host := urlsplit(url).hostname)
         }
         personal |= own_hosts.keys()
+        in_yaml = await adapters.yaml_setup(self.hass)
+        if in_yaml is not None:
+            personal |= in_yaml.names
         # Live medals and sharing: it must not leave its own lookups out.
         own_hosts[str(urlsplit(LIVE_MEDALS_URL).hostname)] = DOMAIN
         if self._names.keys() != names.keys():
@@ -1024,7 +1041,13 @@ class DnsObserver:
             self._searched.clear()
         self._names = names
         self._installed = _Installed(
-            domains, names, code, settings, own_hosts, personal
+            domains,
+            names,
+            code,
+            settings,
+            own_hosts,
+            personal,
+            all_read=in_yaml is not None,
         )
         return self._installed
 

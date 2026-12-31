@@ -80,7 +80,8 @@ be there to answer them, and GitHub's rules forbid bulk automated activity.
 
 Left out before hashing, because a hash can be guessed:
 
-- any domain found anywhere in the user's settings, including email addresses, longer text and entry titles;
+- any domain found anywhere in the user's settings, including email addresses, longer text and titles. That is every integration's entry, its parts (subentries), the
+  account it is for (unique ID), and all of `configuration.yaml`. If that file can't be read, nothing learned is shared until it can (since 0.2.0b29);
 - names under a shared or dynamic DNS service, such as `myhouse.duckdns.org` or a storage bucket;
 - integrations that aren't built in and aren't in `public_integrations.txt` (25 or more installs in Home Assistant's
   public analytics; `scripts/build_integration_list.py`);
