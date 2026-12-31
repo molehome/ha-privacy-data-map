@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-31 | **A small beta 28 before 0.2.0** | Maintainer. `main` had code that no beta had carried; 0.2.0 should be what has run in a real home |
 | 2026-12-31 | **Tests run on Home Assistant's own test package, `pytest-homeassistant`, on 2026.12.4** (was 2026.10.4, through `pytest-homeassistant-custom-component`) | Maintainer. The old package has had no release since October, so the tests ran on a version few homes have. The new one starts at 2026.11, so 2026.10, still our minimum, is no longer tested by itself: it passed all tests on the day of the change |
 | 2026-12-31 | **GitHub holds every feature release, betas included, until the maintainer approves it.** Data releases still go out by themselves. Anything unclear counts as a feature release | Maintainer. The dashboard will publish decisions, and must never be able to start a feature release |
 | 2026-12-31 | **The privacy notice covers the dashboard**: who reads what people send, what the team sees about reviewers on GitHub, and a section only for people on the team. Someone who leaves can ask for their name to be replaced in the history; the history itself stays | Maintainer, before anything of the dashboard goes live. He wanted visitors and the team clearly apart |

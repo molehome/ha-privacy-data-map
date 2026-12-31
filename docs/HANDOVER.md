@@ -9,7 +9,7 @@ and queue; this page has what you need first.
 | --- | --- |
 | Latest release | v0.1.2 (29 December): v0.1.1 with new install steps in its README, nothing else. v0.1.1 (same day) was the privacy and safety fixes, on v0.1.0's code. Both made from a temporary branch, because `main` holds 0.2.0 |
 | Next release | **0.2.0, in early January. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
-| Latest beta | v0.2.0b27 (b26 plus the 21 fixed questions, AI-read Bronze, and what still needs a review in the panel). Before it, b26 (b25 plus an end-of-learning card that lists its findings by name, and says when an integration that isn't installed was removed), 0.2.0 but for its number (feature freeze from b18 to 30 December: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest beta | v0.2.0b28 (b27 plus fixes: old medal downloads, "Depends on your setup", three entries out). Before it, b27 (b26 plus the 21 fixed questions, AI-read Bronze, and what still needs a review in the panel). Before it, b26 (b25 plus an end-of-learning card that lists its findings by name, and says when an integration that isn't installed was removed), 0.2.0 but for its number (feature freeze from b18 to 30 December: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
 
@@ -22,8 +22,7 @@ Written on the evening of 30 December 2026. The website, the 21 questions, the n
 1. Feedparser out, and SMTP into the Waste Collection plan? ([facts](#smtp-and-feedparser-waiting-for-his-answer))
 2. The [plan for Waste Collection Schedule](#waste-collection-schedule-needs-a-plan): does he agree?
 3. The sites that don't allow automated readers: who reads them? ([list](#go-back-through-every-entry-with-no-medal))
-4. A small beta 28 before 0.2.0? ([why](#3-before-020))
-5. A form for a missing region's policy: he gets [a plan](#also-asked-for-a-missing-regions-policy-without-github) first.
+4. A form for a missing region's policy: he gets [a plan](#also-asked-for-a-missing-regions-policy-without-github) first.
 
 The dashboard comes first, and none of these hold it up.
 
@@ -131,9 +130,9 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 
 ### 3. Before 0.2.0
 
-1. **Small beta 28?** Suggested on 30 December, not decided. `main` has code that no beta had: old medal downloads ([below](#known-and-expected)), "Depends on your setup" for integrations with no entry, and the phone rule moved out of the knowledge base. A beta with it means that what is released is what was tested.
+1. **Beta 28: agreed and prepared on 31 December.** It carries the code that no beta had, so that what is released is what was tested. The maintainer runs Actions → Release and approves it. Anything but data added after it needs another beta, or a good reason.
 2. **The latest beta runs well** on the maintainer's own system. Look for false alerts.
-3. **Upgrade from every published version again**: `python scripts/upgrade_versions.py /tmp/upgrades`. Also on Home Assistant 2027.1 once it is out, with `scripts/demo_home.py`. Its first beta, 2027.1.0b0, was tried on 31 December with `main`: the tests, the demo home, an upgrade from 2026.12.4, and six published versions (0.1.0, 0.1.1, 0.1.2, b21, b26, b27) had no problems. **Still to do on the final 2027.1:** all of that again, and open the DNS lookups and Sharing tabs, which were not opened on the beta. They show only when a DNS server is set up.
+3. **Upgrade from every published version again**: `python scripts/upgrade_versions.py /tmp/upgrades`. Also on Home Assistant 2027.1 once it is out, with `scripts/demo_home.py`. Its first beta, 2027.1.0b0, was tried on 31 December with `main`: the tests, the demo home, an upgrade from 2026.12.4, and the update to b28's code from each of the 30 versions published by then (also on 2026.12.4) had no problems. **Still to do on the final 2027.1:** all of that again, and open the DNS lookups and Sharing tabs, which were not opened on the beta. They show only when a DNS server is set up.
 4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
 5. **Build it only when the maintainer says so**, in early January. Set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
    the README, and "which isn't out yet" out of the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
@@ -161,7 +160,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 ## Known, and expected
 
 - **0.2.0b27 can show Bronze where people have reviewed**, if its last medal download was on 30 December before the new website. The next download corrects it.
-  Fixed on `main` after b27: Bronze in a downloaded file is read as Silver, because only old files have it.
+  Fixed in b28: Bronze in a downloaded file is read as Silver, because only old files have it.
 - **First run of 0.2.0b3 on the live system:** 58 rows, of which 41 are certain (31 matched, 10 Home Assistant itself), 6
   are "one of" several, 9 likely and 2 not identified. 19 of the 27 integrations that send data show Observed. No alerts.
 - **ZHA doesn't raise "says it's local", though it does use the internet.** zigpy, a library it needs, downloads Zigbee

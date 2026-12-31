@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-30. v0.1.2 is the latest release; 0.2.0b27 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
+Last updated: 2026-12-31. v0.1.2 is the latest release; 0.2.0b28 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## Waiting for the maintainer
@@ -13,7 +13,7 @@ Still to do, in this order, with the detail in [HANDOVER.md](HANDOVER.md#what-to
 1. **The management dashboard**, with publishing and Claude off: [launch steps](MANAGE.md#launch).
 2. **[Every entry with no medal](HANDOVER.md#go-back-through-every-entry-with-no-medal)**, checked again: did we do the right thing?
 3. **One real review by pull request** from a second account.
-4. **0.2.0 in early January**, after 0.2.0b27 has run on the maintainer's own home. Before it, upgrade from every published version again (`scripts/upgrade_versions.py`), and decide whether to put out a beta 28 first.
+4. **0.2.0 in early January**, after 0.2.0b28 has run on the maintainer's own home. Before it, upgrade from every published version again (`scripts/upgrade_versions.py`).
 
 Also asked for: [sending a missing region's policy on this site](HANDOVER.md#also-asked-for-a-missing-regions-policy-without-github), not only on GitHub.
 
