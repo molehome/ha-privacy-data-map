@@ -755,6 +755,12 @@ def installs_html(count: int) -> str:
     return f"{count:,}" if count else "no figure"
 
 
+def house_name(name: str) -> str:
+    """A name under its house. A long word may break between its parts, never inside one."""
+    name = re.sub(r" \(.*\)$", "", name)
+    return re.sub(r"(?<=[a-z])(?=[A-Z])|(?<=\w)(?=\.\w)", "<wbr>", e(name))
+
+
 def top_html(ranked: list[tuple[dict, int]]) -> str:
     """The most used integrations as a street of houses, and what to review next.
 
@@ -763,7 +769,7 @@ def top_html(ranked: list[tuple[dict, int]]) -> str:
     """
     houses = "".join(
         f"""<li><a href="/kb/{e(x["domain"])}/" data-house="{e(" ".join(v["key"] for v in x["_views"]))}">
-{HOUSE}<span class="house-name">{e(re.sub(r" \(.*\)$", "", x["name"]))}</span><span class="sr" data-house-state></span></a></li>"""
+{HOUSE}<span class="house-name">{house_name(x["name"])}</span><span class="sr" data-house-state></span></a></li>"""
         for x, _ in ranked[:TOP]
     )
     todo = "".join(

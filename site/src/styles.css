@@ -264,12 +264,12 @@ h3.group + .fine { margin: -0.4rem 0 0.9rem; }
 .top-head h2 { margin: 0; }
 .top-says { margin: 0; font-size: 1.1rem; color: var(--ink-2); }
 .street { list-style: none; padding: 0; margin: 1.4rem 0 0.8rem; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 1.2rem; }
-.street a { display: block; padding: 0 0.35rem; text-align: center; color: var(--ink-2); text-decoration: none; }
+.street a { display: block; padding: 0 0.08rem; text-align: center; color: var(--ink-2); text-decoration: none; }
 .street a:hover .house-name { text-decoration: underline; }
 .house { display: block; width: 3.4rem; margin-inline: auto; fill: var(--surface); stroke: var(--silver); stroke-width: 7; stroke-linejoin: round; overflow: visible; }
 .reviewed .house, .top-key .house { fill: var(--sky); stroke: var(--sky); }
 .reviewed .door, .top-key .door { fill: var(--amber); stroke: none; }
-.house-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 0.55rem; padding-top: 0.5rem; font-size: 0.86rem; line-height: 1.25; overflow-wrap: break-word; }
+.house-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 0.55rem; padding-top: 0.5rem; font-size: 0.86rem; line-height: 1.25; overflow-wrap: break-word; }
 .street li { position: relative; }
 /* The ground they stand on. */
 .street li::before { content: ""; position: absolute; left: 0; right: 0; top: 4.43rem; border-top: 2px solid var(--ink); }
@@ -304,16 +304,16 @@ h3.group + .fine { margin: -0.4rem 0 0.9rem; }
 .btn.small { padding: 0.6rem 0.9rem; font-size: 0.92rem; }
 html:has(.progress) { scroll-padding-bottom: 5rem; }
 
+/* Ten in a row only where the names fit. */
+@media (max-width: 1190px) { .street { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .view .stmt { grid-template-columns: minmax(0, 1fr); }
-  .street { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .next-up ol { grid-template-columns: 1fr; }
   .register.kb-register thead th:nth-child(4), .register.kb-register td:nth-child(4) { display: table-cell; }
   .register.kb-register .cats { display: none; }
 }
 @media (max-width: 600px) {
   .street { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .street a { padding-inline: 0.1rem; }
   .house-name { font-size: 0.8rem; }
   /* One card for each integration: a table this wide doesn't fit. */
   .kb-register thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -325,6 +325,7 @@ html:has(.progress) { scroll-padding-bottom: 5rem; }
   .register.kb-register td.used { padding: 0; grid-column: 2; grid-row: 1; }
   .register.kb-register td.state { grid-column: 1 / -1; margin-top: 0.4rem; }
 }
+@media (max-width: 470px) { .street { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* How reviews work: the fixed questions */
 .questions { list-style: none; padding: 0; margin: 1.2rem 0; columns: 2 20rem; column-gap: 3rem; }
