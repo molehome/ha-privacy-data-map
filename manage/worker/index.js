@@ -1,4 +1,4 @@
-// manage.privacydatamap.org: where the team runs Privacy Data Map. NOT DEPLOYED: docs/MANAGE.md.
+// manage.privacydatamap.org: where the team runs Privacy Data Map. How it works and how it is launched: docs/MANAGE.md.
 //
 // Every request goes through handle(): one table of routes, one place that checks the origin, the session and the role.
 import { connectionKey, readText } from "../../site/worker/index.js";

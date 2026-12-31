@@ -1,5 +1,5 @@
 {
-  // NOT DEPLOYED. The launch steps, in order, are in docs/MANAGE.md.
+  // Deployed from main by Workers Builds. The launch steps, in order, are in docs/MANAGE.md.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "privacydatamap-manage",
   "main": "worker/index.js",
