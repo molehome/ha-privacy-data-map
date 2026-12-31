@@ -28,15 +28,15 @@ The dashboard comes first, and none of these hold it up.
 
 ### 1. 1 January: finish launching the management dashboard
 
-**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude off.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. Step 8 is done too. **Do the rest of 7, and stop
+**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude off.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. Step 8 is done too, and so are 2, 3 and 4 below. **Left: compare the queues (1), then 5. Stop
 before 9.** Each step that touches the live database, Cloudflare or a secret gets its own yes.
 
 | # | Who | What | How you know it worked |
 | --- | --- | --- | --- |
 | 1 | Claude, reading only. The maintainer says "compare the queues" | After 02:23 UTC, the first nightly check has filled the queue. It has no button. Compare the queue with the old PDM Management page: the same disputes, comments and held reviews | Health shows "Nightly check" today, and both pages list the same reviews. The setting `ran_nightly` exists |
-| 2 | The maintainer | On "You": every address he reviews with, and his GitHub name. On 31 December, soon after the first sign-in, only one of them was there | "Your own reviews" lists them all. Two addresses and one GitHub name were added before the page could show them: added again, they appear. In `person_identities`: one `email` or more, and one `github` |
+| 2 | The maintainer | **Done, 31 December.** On "You": every address he reviews with, and his GitHub name. On 31 December, soon after the first sign-in, only one of them was there | "Your own reviews" lists them all. Two addresses and one GitHub name were added before the page could show them: added again, they appear. In `person_identities`: one `email` or more, and one `github` |
 | 3 | The maintainer | **Step 8, the webhook: done, 31 December, 16:09 UTC.** Make a random code of 40 characters or more in the password manager. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Secret `WEBHOOK_SECRET`. **Then** GitHub → this repository → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, `application/json`, the same code, "Let me select individual events": only Issues and Pull requests, not Pushes | GitHub shows a green tick. Health: "GitHub sent a message" |
-| 4 | The maintainer | Look at the dashboard on a phone and on a computer | Nothing cut off or hard to use |
+| 4 | The maintainer | **Done, 31 December: all fine.** Look at the dashboard on a phone and on a computer | Nothing cut off or hard to use |
 | 5 | Claude | Correct whatever step 1 found, and update this page, [MANAGE.md](MANAGE.md) and [NEXT.md](NEXT.md) | Steps 7 and 8 say "Done" |
 
 **Until step 9:**
@@ -145,7 +145,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 1. **Beta 29: released on 31 December**, the same day as b28, after a security review of all the code ([what it fixes](releases/v0.2.0b29.md)). So that what is released is what was tested, anything but data added after it needs another beta, or a good reason.
 2. **The latest beta runs well** on the maintainer's own system. Look for false alerts.
 3. **Upgrade from every published version again**: `python scripts/upgrade_versions.py /tmp/upgrades`. Done for beta 29's code on 31 December: no problems. **0.2.0 comes out before Home Assistant 2027.1** (maintainer, 31 December), so the final 2027.1 is tested after the release. Its first beta, 2027.1.0b0, was tried on 31 December with `main`: the tests, the demo home, an upgrade from 2026.12.4, and the update to b28's code from each of the 30 versions published by then (also on 2026.12.4) had no problems. **Once the final 2027.1 is out, after 0.2.0:** all of that again with `scripts/demo_home.py`, and open the DNS lookups and Sharing tabs, which were not opened on the beta. They show only when a DNS server is set up.
-4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
+4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). The maintainer is asking someone (31 December). When it arrives, check the comment and the dashboard's queue before he merges it, and the website after. A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
 5. **Build it only when the maintainer says so**, in early January. Set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
    the README, and "which isn't out yet" out of the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
    runs Actions → Release and approves it. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
