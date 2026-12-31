@@ -44,7 +44,7 @@ Version numbers are `first.second.last`.
 
 | | Who | What |
 | --- | --- | --- |
-| First and second number (`0.2.0`, `0.3.0`), and every beta | **The maintainer only** | Features and code. Set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, then run Actions → Release. A version like `0.2.0b1` goes out as a pre-release |
+| First and second number (`0.2.0`, `0.3.0`), and every beta | **The maintainer only** | Features and code. Set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, then run Actions → Release and approve it on the run's page ([why](MANAGE.md#release-approval)). A version like `0.2.0b1` goes out as a pre-release |
 | Last number (`0.2.1`, `0.2.2`) | Automatic: `share-leads.yml`, Saturdays 14:41 UTC | Data only: `kb.json` and `endpoints.json` |
 
 An automatic release happens when all of these hold (`scripts/shared_answers.py`):

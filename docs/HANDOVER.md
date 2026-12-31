@@ -33,8 +33,8 @@ Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launc
 `privacydatamap-manage`, no address and none of its tables.
 
 1. **The privacy notice: done.** Agreed and published on 31 December ([what it covers, and what to keep to](MANAGE.md#privacy-notice)). Cloudflare's "Email preview" was turned off the same
-   day: it kept a copy of every confirmation email for about 7 days, while we said that the address was discarded. Copies from before then go by about 7 January. **Next is step 2.**
-2. **The approval step for feature releases.** He makes the two environments on GitHub. A Claude session may not be able to see or make them.
+   day: it kept a copy of every confirmation email for about 7 days, while we said that the address was discarded. Copies from before then go by about 7 January.
+2. **The approval step for feature releases: done.** 31 December ([how it works](MANAGE.md#release-approval)). Tried on a test branch: it stopped and waited, and nothing was published. **Next is step 4 in MANAGE.md: the tables.**
 3. **Tables, Workers, first sign-in, webhook**, in that order. He has agreed to launching the dashboard this way, but each step that touches the live database, Cloudflare or a secret gets its own yes.
 4. **Secrets:** he types them into Cloudflare himself. Never in a chat.
 5. Afterwards, compare its queue with the old page, and look at it on a phone and on a computer. Before anyone is invited, check the live site again for security.
@@ -136,7 +136,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
 5. **Build it only when the maintainer says so**, in early January. Set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
    the README, and "which isn't out yet" out of the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
-   runs Actions → Release. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
+   runs Actions → Release and approves it. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
 
 ### 4. After 0.2.0
 
@@ -243,7 +243,7 @@ before the release, change it too. The release workflow uses the file named afte
 ## How to work on it
 
 Standing instructions for Claude are in [CLAUDE.md](../CLAUDE.md). Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
-`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release. It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
+`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release, and approve it on the run's page (Review deployments). It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
 version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use an older one. `scripts/upgrade_versions.py` updates an invented home from every published version, and back: run it before a normal release. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.

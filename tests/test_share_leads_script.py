@@ -210,6 +210,49 @@ def test_unfinished_code_is_never_released(repo: Repo) -> None:
     assert repo.version == "0.2.0"
 
 
+def test_only_new_data_goes_out_without_approval(repo: Repo) -> None:
+    now = datetime.now(UTC).date()
+    repo.publish("0.2.0")
+    assert "first of its kind" in answers.not_data()
+    repo.new_entry("first")
+    assert answers.release(now) == "0.2.1"
+    repo.git("add", "-A")
+    repo.git("commit", "-qm", "data")
+    assert answers.not_data() == ""
+
+    # Code, what the Marketplace installs, or another setting in the manifest.
+    for name in (f"{answers.COMPONENT}/code.py", "hacs.json"):
+        (repo.path / name).write_text("two\n")
+        repo.git("add", "-A")
+        assert name in answers.not_data()
+        repo.git("reset", "-q", "--hard")
+    path = repo.path / answers.MANIFEST
+    path.write_text(json.dumps({**json.loads(path.read_text()), "requirements": ["x"]}))
+    assert "More than the version" in answers.not_data()
+
+
+@pytest.mark.parametrize("version", ["0.2.0b3", "0.3.0", "0.2.2", "0.2.1rc1"])
+def test_anything_unclear_waits_for_approval(repo: Repo, version: str) -> None:
+    """A beta, a new x.y.0, or a number that skips one."""
+    repo.publish("0.2.0")
+    path = repo.path / answers.MANIFEST
+    path.write_text(json.dumps({**json.loads(path.read_text()), "version": version}))
+    assert answers.not_data()
+
+
+def test_the_release_asks_for_approval_unless_it_is_clearly_data() -> None:
+    import yaml
+
+    jobs = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]
+    assert set(jobs["release"]["needs"]) == {"checks", "kind"}
+    assert jobs["release"]["environment"] == (
+        "${{ needs.kind.outputs.kind == 'data' && 'data-release' || 'feature-release' }}"
+    )
+    # Nothing before the approval can publish.
+    assert jobs["kind"]["permissions"] == {"contents": "read"}
+    assert jobs["checks"]["permissions"] == {"contents": "read"}
+
+
 def test_the_workflow_opens_no_issue_and_the_tests_cannot_write() -> None:
     import yaml
 

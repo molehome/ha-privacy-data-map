@@ -136,7 +136,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | # | Who | What | How you know it worked |
 | --- | --- | --- | --- |
 | 1 | Claude | Merge this with the branches for the 21 questions and review files, run every check, and show you the result. Read [Not built](#not-built) together | All green |
-| 2 | You, then Claude | **Feature releases need your approval.** GitHub → repository Settings → Environments → New environment `feature-release` → Required reviewers: yourself → untick "Allow administrators to bypass". Then a second one, `data-release`, with nothing set. Claude changes `release.yml` as in [below](#release-approval) | Actions → Release on a test branch stops and waits for you |
+| 2 | You, then Claude | **Done, 31 December. Feature releases need your approval.** GitHub → repository Settings → Environments → New environment `feature-release` → Required reviewers: yourself → untick "Allow administrators to bypass". Then a second one, `data-release`, with nothing set. Claude changes `release.yml` as in [below](#release-approval) | Actions → Release on a test branch stops and waits for you |
 | 3 | You | **Done, 31 December.** Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
 | 4 | Claude, with your yes | Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
 | 5 | Claude, with your yes | Deploy the site's Worker with `MANAGE_HOOK` `"on"` in `site/wrangler.jsonc`, but without the binding `MANAGE`. Then make the Worker `privacydatamap-manage`: root `manage`, build `pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0 && npm ci && python3 build_data.py`, deploy `npx wrangler deploy`, from `main` | `manage.privacydatamap.org/signin` opens |
@@ -152,20 +152,15 @@ Don't put any code or key in a chat, not even with Claude.
 
 ### Release approval
 
-`release.yml` starts from a tag or by hand, and `share-leads.yml` starts it for data releases. Those must keep working by themselves, so a job before
-`release` works out which it is, and the job asks for the matching environment:
+**Live since 31 December 2026.** `release.yml` has a job `kind` that works out what is being released, with `not_data` in `scripts/shared_answers.py`:
 
-```yaml
-  kind:            # "data" only if nothing in the integration but kb.json, endpoints.json and the last version number changed
-    outputs: { environment: "${{ steps.kind.outputs.environment }}" }
-  release:
-    needs: [checks, kind]
-    environment: ${{ needs.kind.outputs.environment }}   # feature-release waits for the maintainer; data-release doesn't
-```
+- **Data:** the last version number went up by one, that earlier version was released, and nothing in the integration has changed since but `kb.json`, `endpoints.json` and the version. It goes out by itself.
+- **Everything else is a feature release**, betas included, and so is anything unclear. It waits until the maintainer approves it: Actions → the run → Review deployments.
 
-`scripts/shared_answers.py` (`why_not`) has the rule already. When in doubt it is `feature-release`. Not done here, because the file is live.
-Until it is done, **don't create `GITHUB_DISPATCH_TOKEN`**: a token that can start `publish-decisions.yml` can start `release.yml` too. Without it, publishing
-starts every hour, or from Actions → Publish decisions → Run workflow.
+The two environments are on GitHub, under Settings → Environments. `feature-release` has the maintainer as required reviewer, and administrators can't bypass it. "Prevent self-review" is off,
+because he starts the releases himself. `data-release` has no rules. **Deleting `feature-release` takes the approval away**: GitHub makes a missing environment again, without rules.
+
+`GITHUB_DISPATCH_TOKEN` can now be made, so that publishing starts at once. It isn't needed: without it, publishing starts every hour, or from Actions → Publish decisions → Run workflow.
 
 ### Privacy notice
 

@@ -2,8 +2,10 @@
 
     python scripts/shared_answers.py update leads.json   write endpoints/observed.json
     python scripts/shared_answers.py release             prepare a data-only release, if one is due
+    python scripts/shared_answers.py kind                "data" or "feature": what is about to be released
 
-share-leads.yml runs both every Saturday. Only the last of the three version numbers is
+share-leads.yml runs the first two every Saturday. release.yml asks the last: a feature
+release waits for the maintainer's approval. Only the last of the three version numbers is
 ever raised here: the maintainer sets the first two, and betas are never made here.
 
 Answers can be faked, so what this can do is
@@ -218,6 +220,25 @@ def release(today: date | None = None) -> str | None:
     return following
 
 
+def not_data() -> str:
+    """Why what is about to be released isn't data only, or "" if it is. Anything unclear isn't."""
+    here = json.loads((ROOT / MANIFEST).read_text())
+    version = here["version"]
+    match = re.fullmatch(r"(\d+\.\d+\.)([1-9]\d*)", version)
+    if match is None:
+        return f"{version} is a beta or the first of its kind."
+    tag = f"v{match[1]}{int(match[2]) - 1}"
+    if tag not in git("tag", "--list", tag).split():
+        return f"There is no {tag} to compare it with."
+    # hacs.json tells the Marketplace what to install, so it counts as well.
+    changed = set(git("diff", "--name-only", tag, "--", COMPONENT, "hacs.json").split())
+    if other := sorted(changed - DATA - {MANIFEST}):
+        return f"More than data has changed since {tag}: {', '.join(other)}"
+    if json.loads(git("show", f"{tag}:{MANIFEST}")) | {"version": version} != here:
+        return f"More than the version has changed in {MANIFEST} since {tag}."
+    return ""
+
+
 def main() -> int:
     if sys.argv[1:2] == ["update"] and len(sys.argv) == 3:
         changed = update(json.loads(Path(sys.argv[2]).read_text()))
@@ -225,6 +246,11 @@ def main() -> int:
         return 0
     if sys.argv[1:] == ["release"]:
         print(release() or "")
+        return 0
+    if sys.argv[1:] == ["kind"]:
+        if reason := not_data():
+            print(reason, file=sys.stderr)
+        print("feature" if reason else "data")
         return 0
     print(__doc__)
     return 2

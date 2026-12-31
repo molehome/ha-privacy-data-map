@@ -12,6 +12,10 @@ name: Release
 # A version such as 0.2.0b1 (a, b, rc or dev) is published as a pre-release: only people
 # who turned on beta versions are offered it. Worked out from the version, so a beta can't
 # go out as a normal release by mistake.
+#
+# A feature release waits until the maintainer approves it, on the run's own page. A data
+# release doesn't. scripts/shared_answers.py (not_data) tells them apart. The rule itself
+# is on GitHub, not here: Settings > Environments > feature-release.
 on:
   push:
     tags: ["v*.*.*"]
@@ -27,8 +31,28 @@ jobs:
     permissions:
       contents: read
 
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      kind: ${{ steps.kind.outputs.kind }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0   # with the tags, to compare with the last release
+      - id: kind
+        run: |
+          kind=$(python3 scripts/shared_answers.py kind)
+          echo "This is a ${kind} release."
+          echo "kind=${kind}" >> "$GITHUB_OUTPUT"
+
   release:
-    needs: checks
+    needs: [checks, kind]
+    # Anything but a clear "data" waits. Never write the output here directly: empty would mean no environment, and no approval.
+    environment: ${{ needs.kind.outputs.kind == 'data' && 'data-release' || 'feature-release' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
