@@ -36,7 +36,7 @@ Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work 
 | Disputed reviews | A daily scheduled task analyses each one for the maintainer and publishes the corrections he accepts ([how](DISPUTES.md)), since 2026-12-25 |
 | Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, deployed 2026-12-31, **with publishing and Claude off** (next: compare its queue with the old page, then launch step 8, the webhook): [launch steps and what isn't built](MANAGE.md#launch). After the website, with publishing off. After 0.2.0 it [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep) |
 | DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, three of them without an entry, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
-| CI | Green. Tests run on HA 2026.12.4 with the official `pytest-homeassistant`. 2026.10, the oldest version we support, is no longer tested by itself. CodeQL scans everything except `tests/` and `site/test/` |
+| CI | Green. Tests run on HA 2026.12.4 with the official `pytest-homeassistant`. 2026.10, the oldest version we support, is no longer tested by itself. Tried by hand on 31 December with beta 29's code: every test passed on 2026.10.4 and 2026.11.3. CodeQL scans everything except `tests/` and `site/test/` |
 
 ## Releases
 
