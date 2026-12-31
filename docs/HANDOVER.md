@@ -28,14 +28,14 @@ The dashboard comes first, and none of these hold it up.
 
 ### 1. 1 January: finish launching the management dashboard
 
-**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude off.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. **Do the rest of 7, then 8, and stop
+**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude off.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. Step 8 is done too. **Do the rest of 7, and stop
 before 9.** Each step that touches the live database, Cloudflare or a secret gets its own yes.
 
 | # | Who | What | How you know it worked |
 | --- | --- | --- | --- |
 | 1 | Claude, reading only. The maintainer says "compare the queues" | After 02:23 UTC, the first nightly check has filled the queue. It has no button. Compare the queue with the old PDM Management page: the same disputes, comments and held reviews | Health shows "Nightly check" today, and both pages list the same reviews. The setting `ran_nightly` exists |
 | 2 | The maintainer | On "You": every address he reviews with, and his GitHub name. On 31 December, soon after the first sign-in, only one of them was there | "Your own reviews" counts both kinds. It can't show which, because only fingerprints are kept. In `person_identities`: one `email` or more, and one `github` |
-| 3 | The maintainer | **Step 8, the webhook.** Make a random code of 40 characters or more in the password manager. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Secret `WEBHOOK_SECRET`. **Then** GitHub → this repository → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, `application/json`, the same code, "Let me select individual events": only Issues and Pull requests, not Pushes | GitHub shows a green tick. Health: "GitHub sent a message" |
+| 3 | The maintainer | **Step 8, the webhook: done, 31 December, 16:09 UTC.** Make a random code of 40 characters or more in the password manager. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Secret `WEBHOOK_SECRET`. **Then** GitHub → this repository → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, `application/json`, the same code, "Let me select individual events": only Issues and Pull requests, not Pushes | GitHub shows a green tick. Health: "GitHub sent a message" |
 | 4 | The maintainer | Look at the dashboard on a phone and on a computer | Nothing cut off or hard to use |
 | 5 | Claude | Correct whatever step 1 found, and update this page, [MANAGE.md](MANAGE.md) and [NEXT.md](NEXT.md) | Steps 7 and 8 say "Done" |
 
