@@ -10,7 +10,7 @@ a Cloudflare Worker serves them and runs the review API.
 | `src/` | Styles, page script, headers, redirects, privacy notice, panel screenshots, self-hosted fonts (OFL) |
 | `src/policy-guide.html` | `/policy-guide/`: how to write a privacy policy for an integration, with a template. Advice, not legal advice |
 | `worker/index.js` | The API: reviews, medals, live medals, integration requests, policy links; daily clean-up |
-| `worker/manage-hook.js` | Tells the management dashboard about reviews. Off: [docs/MANAGE.md](../docs/MANAGE.md) |
+| `worker/manage-hook.js` | Tells the management dashboard about reviews, once the binding `MANAGE` exists, and makes fingerprints for it: [docs/MANAGE.md](../docs/MANAGE.md) |
 | `worker/share.js` | Opt-in sharing from Home Assistant: weekly totals, answers, names, the Monday summary ([design](../docs/SHARING.md)) |
 | `schema.sql` | D1 schema (`privacydatamap-reviews-eu`) |
 | `data/integrations.json` | Integrations that can be requested |

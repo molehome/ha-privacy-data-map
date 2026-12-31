@@ -1,5 +1,5 @@
-// The site's side of the management dashboard (manage/, docs/MANAGE.md). OFF: it does nothing until the site's Worker has
-// both the binding MANAGE and the variable MANAGE_HOOK set to "on".
+// The site's side of the management dashboard (manage/, docs/MANAGE.md). It tells the dashboard nothing until the site's
+// Worker has both the binding MANAGE and the variable MANAGE_HOOK set to "on". The fingerprints need only the variable.
 
 const isOn = (env) => env.MANAGE_HOOK === "on";
 

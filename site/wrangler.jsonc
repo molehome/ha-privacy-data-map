@@ -24,7 +24,9 @@
     // Forwards to the maintainer. Gets the weekly summary of shared health reports.
     "SUMMARY_ADDRESS": "privacy@privacydatamap.org",
     "SITE_ORIGIN": "https://privacydatamap.org",
-    "TURNSTILE_HOSTNAME": "privacydatamap.org"
+    "TURNSTILE_HOSTNAME": "privacydatamap.org",
+    // Lets the management dashboard ask for fingerprints. It is told about reviews only once the binding MANAGE exists too: docs/MANAGE.md
+    "MANAGE_HOOK": "on"
   },
   "triggers": { "crons": ["17 3 * * *"] },
   // Automatic per-request logs are off: no log of visitors' or Home Assistant
