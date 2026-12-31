@@ -1,4 +1,5 @@
 // The pages. Everything from outside goes through esc(), and the CSP allows no script or style but our own files.
+import { accepted, canClose, POINTS } from "./accepted.js";
 import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
 import { ACTIONS, editable, loadItem, MAX_REASON, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
@@ -84,6 +85,7 @@ export const messagePage = (title, text) => outside(title, `<h1>${esc(title)}</h
 const KIND = {
   dispute: ["Disputed answer", "red"], comment: ["Comment on a review", "blue"], held: ["Review held back", "grey"], servers: ["Servers may not fit the policy", "amber"],
   first_pr: ["First pull request", "blue"], changed_answer: ["Answer has changed", "grey"], overruled: ["Our own policy, looked at again", "red"], new_entry: ["New entry", "blue"],
+  accepted: ["Review accepted on GitHub", "blue"], // only in the history
 };
 const kindOf = (item, payload = parse(item.payload)) => (item.kind === "dispute" && isOwn(item.domain) ? ["Dispute about our own policy", "red"] : item.kind === "first_pr" && payload.trusted ? ["Pull request, trusted reviewer", "blue"] : KIND[item.kind]);
 const nameOf = (item, data) => {
@@ -103,6 +105,22 @@ function rowState(item, user) {
   return [how, who].filter(Boolean).join(". ");
 }
 
+// Reviews from GitHub that count already. Nothing to decide, but good to know, and their issues stay open until someone closes them.
+async function acceptedReviews(env, user, data) {
+  const list = await accepted(env);
+  if (!list.length) return "";
+  const [able, decides] = [await canClose(env), user.role !== "helper"];
+  const row = (r) => {
+    const there = r.issue ? link(`https://github.com/${REPO}/issues/${r.issue}`, `issue #${r.issue}`) : r.file ? link(`https://github.com/${REPO}/blob/main/${r.file}`, `review file by ${r.login}`) : "GitHub";
+    const does = (what, text, cls = "") => `<form method="post" action="/accepted/${esc(r.id)}">${button(text, { name: "do", value: what, cls })}</form>`;
+    const close = !r.issue ? "" : r.closing ? '<span class="muted">Closes at the next run, within the hour</span>' : able ? does("close", "Close on GitHub", "go") : "";
+    return `<li><span><strong>${esc(nameOf(r, data))}</strong><span class="sub">${POINTS} points${["gold", "silver", "bronze", "disputed"].includes(r.medal) ? `. The entry is ${MEDAL[r.medal]} now` : ""}. Sent ${esc(when(r.at))}, ${there}${r.failed ? ". <strong>GitHub couldn’t close it: do it there</strong>" : ""}</span></span>${decides ? `<span class="btns">${close}${does("seen", "Seen")}</span>` : ""}</li>`;
+  };
+  // Closed when it is long, so that it doesn’t push the decisions away.
+  return `<details class="card accepted"${list.length <= 3 ? " open" : ""}><summary><h2>${many(list.length, "review", "reviews")} accepted on GitHub</h2></summary><ul class="ways">${list.map(row).join("")}</ul>
+${list.some((r) => r.issue) ? `<p class="muted">${able ? "Close on GitHub thanks them and closes the issue as completed, so the review keeps counting." : "To close an issue, open it on GitHub and choose “Close as completed”: “not planned” would withdraw the review. It then leaves this list by itself."}</p>` : ""}</details>`;
+}
+
 export async function needsYou(env, user, url) {
   const data = await kbData(env);
   const { results } = await env.DB.prepare(`SELECT w.*, p.name AS claimed_name, EXISTS (SELECT 1 FROM dispute_analysis a WHERE a.review_id = w.ref AND a.review_at = w.version AND a.analysis <> '') AS ready
@@ -120,7 +138,7 @@ export async function needsYou(env, user, url) {
   const tab = (key, text) => `<a class="chip" href="/?show=${key}"${key === show ? ' aria-current="true"' : ""}>${text} ${sets[key].length}</a>`;
   const n = results.length;
   return `<header class="top"><h1>${n ? `${many(n, "thing needs", "things need")} a decision` : "Nothing needs a decision"}</h1><div class="chips" role="group" aria-label="Show">${tab("all", "All")}${tab("mine", "Mine")}${tab("free", "Unclaimed")}</div></header>
-<div class="split${asked ? " picked" : ""}"><section class="queue" aria-label="Queue"><ul>${sets[show].map(row).join("") || '<li class="empty">Nothing here.</li>'}</ul>
+${await acceptedReviews(env, user, data)}<div class="split${asked ? " picked" : ""}"><section class="queue" aria-label="Queue"><ul>${sets[show].map(row).join("") || '<li class="empty">Nothing here.</li>'}</ul>
 ${going.length ? `<h2>Waiting to be published</h2><ul>${going.map((g) => row({ ...g, problem: null })
     .replace(/<span class="sub">[^<]*/, `<span class="sub">${g.state === "publishing" ? "Being published now" : "At the next run, within the hour"}`)).join("")}</ul>` : ""}</section>
 ${d?.item ? await itemArticle(env, user, d, data) : asked ? '<article class="item" id="item"><p>That isn’t in the queue any more.</p></article>' : ""}</div>`;
@@ -285,6 +303,7 @@ const DID = {
   overruled: "overruled the owner on", published: "Published", prepared: "Claude prepared", trusted_reviewer: "Approved, from a trusted reviewer:", policy_link: "added the policy’s link for",
   invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", passkey_removed: "removed one of their passkeys", totp_added: "added an authenticator app", totp_removed: "removed their authenticator app", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",
   trusted: "trusted reviewer", untrusted: "stopped trusting reviewer", settings: "changed the settings",
+  seen: "saw", close_asked: "asked to close on GitHub:", closed: "Closed on GitHub:", close_failed: "Couldn’t be closed on GitHub:",
 };
 function historyList(rows, data, names = {}, user = null) {
   return `<ol class="history">${rows.map((r) => {
@@ -454,7 +473,7 @@ export async function team(env, user, now = Date.now()) {
   const data = await kbData(env);
   const owner = user.role === "owner";
   const [people, companies, log] = await Promise.all([
-    env.DB.prepare(`SELECT p.*, (SELECT COUNT(DISTINCT item_id) FROM decisions d WHERE d.person_id = p.id AND d.at > ?1 AND d.kind NOT IN ('team', 'settings') AND d.action NOT IN ('claimed', 'passed_on', 'noted', 'recommended', 'policy_link')) AS decided,
+    env.DB.prepare(`SELECT p.*, (SELECT COUNT(DISTINCT item_id) FROM decisions d WHERE d.person_id = p.id AND d.at > ?1 AND d.kind NOT IN ('team', 'settings', 'accepted') AND d.action NOT IN ('claimed', 'passed_on', 'noted', 'recommended', 'policy_link')) AS decided,
       (SELECT COUNT(DISTINCT item_id) FROM decisions d WHERE d.person_id = p.id AND d.at > ?1 AND d.action = 'recommended') AS prepared, (SELECT MAX(expires_at) FROM invitations i WHERE i.person_id = p.id) AS invite,
       (SELECT COUNT(*) FROM passkeys k WHERE k.person_id = p.id) AS keys, (SELECT COUNT(*) FROM totp t WHERE t.person_id = p.id) AS app, (SELECT COUNT(*) FROM signins s WHERE s.person_id = p.id AND s.how = 'code_refused' AND s.at > ?1) AS refused
       FROM people p WHERE p.status <> 'removed' ORDER BY CASE p.role WHEN 'owner' THEN 0 WHEN 'editor' THEN 1 ELSE 2 END, p.created_at`).bind(now - 30 * DAY).all(),

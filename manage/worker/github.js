@@ -1,4 +1,5 @@
 // What GitHub tells us: issues and pull requests. Signed with a secret that only GitHub and this Worker have.
+import { closedThere } from "./accepted.js";
 import { intake, recordOf } from "./queue.js";
 import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, Refused, REPO, setting, sha256 } from "./util.js";
 import { DOMAIN_RE, readText } from "../../site/worker/index.js";
@@ -64,6 +65,7 @@ async function issue(env, event, at, now) {
   const ref = String(Number(it.number));
   if (event.action === "deleted" || it.state === "closed" || event.action === "closed" || names.some((l) => NEVER.test(l))) {
     await close(env, "issue", ref, now); // also when a "bug" label is added later
+    if (event.action === "closed" && names.includes("kb-review")) await closedThere(env, it.number, now);
     return false;
   }
   if (!["opened", "edited", "reopened", "labeled"].includes(event.action)) return false;

@@ -257,6 +257,7 @@ STANDARD = {
     "accept": "Thank you. We checked this against the policy and corrected the entry. The website shows it within a few minutes.",
     "new_entry": "Thank you. The entry is published. The website shows it within a few minutes.",
     "reject": "Thank you for looking. We read this and decided not to change anything.",
+    "close": "Thank you for your review. It is recorded and counts, so this issue is closed. To change it, reopen the issue first and then edit it.",
 }
 
 
@@ -303,7 +304,8 @@ def settle_issue(d: dict, repo: str) -> None:
             "-",
             stdin=f"{text}\n\n{marker}",
         )
-    reason = "completed" if d["action"] == "accept" else "not planned"
+    # "not planned" would withdraw a review that counts.
+    reason = "completed" if d["action"] in {"accept", "close"} else "not planned"
     gh("issue", "close", number, "-R", repo, "--reason", reason)
 
 

@@ -267,6 +267,26 @@ def test_replies_once_and_mentions_nobody(script, monkeypatch) -> None:
     assert "@everyone" not in said[0]
 
 
+def test_a_review_that_counts_is_closed_as_completed(script, monkeypatch) -> None:
+    """Closed as "not planned", it would be withdrawn."""
+    calls = []
+
+    def gh(*args, stdin=None):
+        calls.append((args, stdin))
+        if args[0] == "api" and "--paginate" not in args:
+            return json.dumps({"state": "open", "labels": [{"name": "kb-review"}]})
+        return ""
+
+    monkeypatch.setattr(script, "gh", gh)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "someone/thing")
+    one = {"id": ID.format(1), "kind": "accepted", "action": "close", "key": "thing"}
+    work = {"decisions": [{**one, "issue": 5, "reply": ""}]}
+    [out] = script.github(work, script.apply(work))
+    assert out == {"id": ID.format(1), "ok": True}
+    assert calls[-1][0][-2:] == ("--reason", "completed")
+    assert "reopen the issue first" in calls[-2][1]
+
+
 @pytest.mark.parametrize("labels", [[], ["bug"], ["knowledge-base", "Security"]])
 def test_never_touches_other_issues(script, monkeypatch, labels) -> None:
     """Even if the dashboard asks: a bug or a security report isn't its business."""

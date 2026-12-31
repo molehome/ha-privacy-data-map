@@ -148,6 +148,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 - Use both pages side by side. The old page doesn't show the analysis of a review held for its servers, and gives the wrong reason. The new one does it properly.
 - Build the [morning email](MANAGE.md#morning-email), ready before the switch.
 - Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on.
+- After the switch, check that **Close on GitHub** has appeared beside reviews from GitHub, and try it once ([how it works](MANAGE.md#reviews-accepted-on-github)). It is built and tested, but has never closed a real issue.
 - **Claude in the dashboard, suggested for the same day** and not decided: the analyses stop when the daily task does. The privacy notice changes first, with his yes. Then he makes the API key, with its own monthly limit. Try it on one real dispute: this code has never called the API.
 
 ### 3. 0.2.0 is out: the days after

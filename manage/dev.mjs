@@ -64,6 +64,7 @@ insert(env, "recommendations", { id: uuid(), item_id: item, version: now - 3 * D
 for (const [who, action, reason, back, domain] of [["helper", "recommended", "", 0.5, a], ["editor", "accept", "The policy names it in section 4", 1.2, c], ["owner", "claimed", "", 0.1, b]])
   insert(env, "decisions", { id: uuid(), at: now - back * DAY, person_id: people[who].id, item_id: item, kind: "dispute", domain, action, reason });
 insert(env, "decisions", { id: uuid(), at: now - 2 * DAY, person_id: people.owner.id, kind: "team", action: "invited", detail: JSON.stringify({ who: people.helper.id, role: "helper" }) });
+for (const [i, ref] of ["github:#19", `github:reviews/${b}/main/rita-reviewer.yaml`].entries()) addReview(env, { domain: names[30 + i][0], source: "github", ref, answers: JSON.stringify({ recipients: "yes" }), confirmed_at: now - (i + 1) * DAY });
 insert(env, "trusted_reviewers", { hash: finger("github:4242"), login: "rita-reviewer", trusted_by: people.editor.id, at: now - DAY });
 env.medals = Object.fromEntries(Object.keys(entries).map((k, i) => [k, { medal: k === a ? "disputed" : i % 9 === 4 ? "bronze" : i % 31 === 7 ? "silver" : "none", disputed: k === a }]));
 const monday = new Date(now - 7 * DAY - ((new Date(now).getUTCDay() + 6) % 7) * DAY).toISOString().slice(0, 10);

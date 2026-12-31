@@ -1,6 +1,7 @@
 // Handing decisions to .github/workflows/publish-decisions.yml, and hearing back. The workflow proves who it is with
 // GitHub's OIDC, so there is no secret, and nothing here can write to GitHub.
 import { verifyGithubToken, readText } from "../../site/worker/index.js";
+import { closeReport, toClose } from "./accepted.js";
 import { asciiSize } from "./decide.js";
 import { MAX_ATTEMPTS, PUBLISH_LEASE_MS } from "./queue.js";
 import { logStatement, newId, own, parse, REPO, siteJson } from "./util.js";
@@ -52,6 +53,7 @@ export async function claimApproved(env, now = Date.now()) {
     else if (w.kind === "new_entry") out.push({ ...base, issue: payload.issue || null, title: payload.title || "", draft: result.draft || null });
     else out.push({ ...base, wording: result.wording, entry_hash: result.entry_hash, issue: null });
   }
+  out.push(...(await toClose(env, AT_ONCE - out.length, now)));
   // What doesn't fit waits for the next run. The first always fits: decide.js limits each.
   let size = 0;
   const now_ = out.filter((d, i) => { size += asciiSize(JSON.stringify(d)) * 1.1; return i === 0 || size <= MAX_WORK; });
@@ -80,7 +82,7 @@ export async function report(request, env, now = Date.now()) {
   const out = {};
   for (const r of body.results) {
     const w = await env.DB.prepare("SELECT * FROM work_items WHERE id = ? AND lease = ? AND state = 'publishing'").bind(String(r.id), body.lease).first();
-    if (!w) { out[r.id] = "unknown"; continue; }
+    if (!w) { out[r.id] = await closeReport(env, r, now); continue; }
     const result = parse(w.result);
     const changesEntry = result.action === "accept";
     if (r.ok === true && changesEntry && (!/^[0-9a-f]{16}$/.test(r.new_hash) || own(live, w.domain)?.hash !== r.new_hash)) out[r.id] = await again(env, w, "The website doesn't show the new version yet.", now);

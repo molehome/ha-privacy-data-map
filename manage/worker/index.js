@@ -3,6 +3,7 @@
 // Every request goes through handle(): one table of routes, one place that checks the origin, the session and the role.
 import { connectionKey, readText } from "../../site/worker/index.js";
 import { DEFAULT_MODEL, MODELS, runOne } from "./ai.js";
+import { handle as handleAccepted } from "./accepted.js";
 import * as auth from "./auth.js";
 import * as codes from "./codes.js";
 import { codesOn, lockShown, SAVE_SHOWN } from "./totp.js";
@@ -46,7 +47,7 @@ const NOTES = {
   accept: "Accepted. It’s published at the next run.", counted: "Accepted. The review counts now.", release: "Released. It stays here until it’s settled.", reject: "Rejected.", dismiss: "Comment dismissed. The review stays as it was.",
   undo: "Taken back. Nothing was published.", approve: "Approved. It’s merged at the next run.", first: "Noted, and the review counts. “Doesn’t fit” itself needs a second person who agrees.", settled: "Settled.", claimed: "It’s yours for a day.", passed: "Passed on. Anyone can take it.",
   way: "Removed. You were signed out everywhere else.", app: "Your authenticator app is ready.", others: "You’re signed out everywhere else.",
-  taken: "Someone else was quicker.", noted: "Added.", link: "Link saved.", invited: "Invitation sent.", sent: "New link sent.", role: "Role changed.", removed: "Removed. They were signed out everywhere.", saved: "Saved.", trusted: "Trusted.", untrusted: "No longer trusted.", overruled: "It’s back in the queue, and your reason is published.",
+  taken: "Someone else was quicker.", seen: "Marked as seen. The review counts as before.", closing: "It’s closed on GitHub at the next run, within the hour.", noted: "Added.", link: "Link saved.", invited: "Invitation sent.", sent: "New link sent.", role: "Role changed.", removed: "Removed. They were signed out everywhere.", saved: "Saved.", trusted: "Trusted.", untrusted: "No longer trusted.", overruled: "It’s back in the queue, and your reason is published.",
 };
 const note = (url) => (Object.hasOwn(NOTES, url.searchParams.get("done") || "") ? NOTES[url.searchParams.get("done")] : "");
 const page = (title, path, build) => async (c) => html(await pages.shell(c.env, c.user, { title, path, note: note(c.url), body: await build(c) }));
@@ -214,6 +215,12 @@ export const ROUTES = [
     return at(c.id, "link");
   }),
   R("POST", "/items/:id/decide", "editor", decided),
+  R("POST", "/accepted/:id", "editor", async (c) => {
+    const what = String(c.form.get("do"));
+    await handleAccepted(c.env, c.user, c.id, what);
+    if (what === "close") c.ctx.waitUntil(startPublishing(c.env));
+    return go(`/?done=${what === "close" ? "closing" : "seen"}`);
+  }),
   R("POST", "/decisions/:id/overrule", "editor-only", async (c) => at(await overrule(c.env, c.user, c.id, c.form.get("reason")), "overruled")),
   R("POST", "/reviewers/trust", "editor", (c) => trust(c, true)),
   R("POST", "/reviewers/untrust", "editor", (c) => trust(c, false)),

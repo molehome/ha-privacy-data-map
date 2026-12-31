@@ -67,6 +67,15 @@ way. The address or name itself is kept too, encrypted with `TOTP_KEY` and bound
 Companies people work for are compared with the entry's companies, name and domain. People can add one for themselves. Only the owner can take one off.
 Only the owner and that person see it.
 
+### Reviews accepted on GitHub
+
+"Needs you" lists reviews from GitHub that count, with their medal and a link (`manage/worker/accepted.js`). There is nothing to decide, so they aren't in the queue or its number.
+
+- **Seen** takes one off the list. So does closing its issue on GitHub. If the sender changes the review, it is back.
+- **Close on GitHub** thanks them and closes the issue as completed, at the next run of `publish-decisions.yml`. The button is there only if that job asked for work in the last six hours, so **it appears by itself after step 9**.
+- What was done is in the history, under the review's id. No table of its own.
+- An issue doesn't say here who sent it, because the database doesn't hold the name. The link does.
+
 ### Trusting a reviewer
 
 We know only their public GitHub name and what they have sent. So trust is offered on Reviewers, never on a pull request, and only after three accepted reviews with none
@@ -143,7 +152,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | 6 | You | **Done, 31 December.** Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, a second random code as Secret `TOTP_KEY`. It is needed for authenticator apps and for proving addresses. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
 | 7 | Claude, with your yes | **The binding: done, 31 December. Still to do: compare the queue with the old page after the first nightly check**, 02:23 UTC. It has no button. Add the binding `MANAGE` (service `privacydatamap-manage`, entrypoint `intake`) to the site's Worker. Run the nightly check once | Health: "Nightly check" today. The queue shows the same reviews as the old page |
 | 8 | You | **Done, 31 December, 16:09 UTC.** GitHub → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, type `application/json`, a new random secret, only "Issues" and "Pull requests". Put the same secret in Cloudflare as `WEBHOOK_SECRET` | GitHub shows a green tick |
-| 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish | It is on the website and says "done" here |
+| 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish. Then close the issue of a review with "Close on GitHub", and check that the review still counts | It is on the website and says "done" here |
 | 10 | Claude | Take the old page's buttons away ([below](#moving-from-the-old-page)) | Only one place to decide |
 | 11 | You | Optional: a Claude API key from [platform.claude.com](https://platform.claude.com), in a project of its own **with its own monthly limit there too**. Secret `ANTHROPIC_API_KEY`. Then Health → Settings → On, a model and a limit | "Claude" on Health shows a cost |
 | 12 | You | Invite the first editor. From then on they decide about our own policy | They are on Team |
