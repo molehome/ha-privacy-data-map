@@ -26,9 +26,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The hash below is for this Python.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
       - name: Sync policy-link issues
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip install --quiet pyyaml==6.0.3
+          pip install --quiet --require-hashes --only-binary :all: -r .github/publish-requirements.txt
           python3 .github/scripts/policy_submissions.py

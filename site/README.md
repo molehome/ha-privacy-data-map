@@ -29,7 +29,7 @@ TURNSTILE_SITEKEY=1x00000000000000000000AA npm run dev
 
 ## Production
 
-- Deployed by Cloudflare Workers Builds from `main` (root `site`, build `pip install --quiet pyyaml==6.0.3 && python3 build.py`, deploy `npx wrangler deploy`).
+- Deployed by Cloudflare Workers Builds from `main` (root `site`, build `pip install --quiet --require-hashes --only-binary :all: -r build-requirements.txt && python3 build.py`, deploy `npx wrangler deploy`). Packages are installed by hash, and none may run a script of its own (`.npmrc`).
 - Secrets on the Worker: `TURNSTILE_SECRET`, `PEPPER`, `MEDALS_SIGNING_KEY`. `PEPPER` keys every fingerprint; rotating it resets duplicate detection.
 - No email address is ever stored. See `src/privacy.html`.
 - The database, `privacydatamap-reviews-eu`, was created with `--jurisdiction eu`, so Cloudflare only runs it and stores its data in the EU. This
