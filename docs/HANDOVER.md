@@ -155,7 +155,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 - Automatic data releases start by themselves.
 - The dashboard [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep).
 - What else the dashboard can't do yet: [Not built](MANAGE.md#not-built).
-- Find someone who runs AdGuard Home, and someone who runs Pi-hole. Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
+- Find someone who runs AdGuard Home, and someone who runs Pi-hole. 0.2.0 doesn't wait for this (maintainer, 31 December). Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
 - Turn every unidentified domain into a data fix: `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`, then `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`.
 - Delete the branch `next`, with the maintainer's yes. It only holds the detailed history of 30 December.
 
