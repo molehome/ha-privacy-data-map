@@ -18,6 +18,8 @@
     // database, so any replacement must be created with it too. The privacy notice relies on this.
     { "binding": "DB", "database_name": "privacydatamap-reviews-eu", "database_id": "6472216e-9263-4416-bb65-7607f15e882c" }
   ],
+  // Tells the management dashboard which review was confirmed or changed: only its number. Off with MANAGE_HOOK "off". docs/MANAGE.md
+  "services": [{ "binding": "MANAGE", "service": "privacydatamap-manage", "entrypoint": "intake" }],
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["review@privacydatamap.org"] }],
   "vars": {
     "FROM_ADDRESS": "review@privacydatamap.org",
@@ -25,7 +27,7 @@
     "SUMMARY_ADDRESS": "privacy@privacydatamap.org",
     "SITE_ORIGIN": "https://privacydatamap.org",
     "TURNSTILE_HOSTNAME": "privacydatamap.org",
-    // Lets the management dashboard ask for fingerprints. It is told about reviews only once the binding MANAGE exists too: docs/MANAGE.md
+    // "on": the management dashboard is told about reviews, and may ask for fingerprints. "off" stops both: docs/MANAGE.md
     "MANAGE_HOOK": "on"
   },
   "triggers": { "crons": ["17 3 * * *"] },
