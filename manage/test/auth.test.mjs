@@ -113,14 +113,14 @@ test("someone else's key can't be used with your name on it", async () => {
   assert.equal((await new Browser(env).signin(new Authenticator())).status, 403);
 });
 
-test("an invitation: hashed, no address kept, works once, expires", async () => {
+test("an invitation: hashed, the address encrypted, works once, expires", async () => {
   const owner = await addPerson(env, "owner");
   const res = await post(env, owner, "/team/invite", { name: "Hal Helper", email: "Hal.Helper+x@gmail.com", role: "helper" });
   assert.equal(res.status, 303);
   assert.equal(env.sent[0].to, "Hal.Helper+x@gmail.com");
   const token = inviteLink();
   const everything = JSON.stringify(["people", "invitations", "person_identities", "decisions"].map((t) => rows(`SELECT * FROM ${t}`))).toLowerCase();
-  assert.ok(!everything.includes(token.toLowerCase()) && !everything.includes("gmail"), "no token and no address in the database");
+  assert.ok(!everything.includes(token.toLowerCase()) && !everything.includes("gmail"), "no token, and no address that can be read, in the database");
   assert.equal(rows("SELECT hash FROM person_identities")[0].hash, finger("email:halhelper@gmail.com"), "the same fingerprint as the site makes");
   assert.match(await (await call(env, `/join?t=${token}`)).text(), /Hello Hal Helper/);
   assert.equal(rows("SELECT status FROM people WHERE name = 'Hal Helper'")[0].status, "invited", "opening the link changes nothing");

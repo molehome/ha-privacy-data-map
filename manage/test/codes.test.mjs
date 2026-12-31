@@ -104,6 +104,33 @@ test("nobody can tell from outside who is on the team", async () => {
   assert.equal((await new Browser(env).send("/auth/code/start", { email: "hal@example.com" })).status, 200, "not even when the email fails");
 });
 
+test("people see the addresses and GitHub names they added, and nobody else does", async () => {
+  const { b, id } = await member();
+  const page = async (who) => (await (await get(env, who, "/account")).text());
+  assert.ok((await page(b)).includes("<li>hal@example.com</li>"), "the one they were invited or enrolled with");
+  await b.send("/auth/address/start", { email: "Other+x@example.com" });
+  await b.send("/auth/address/verify", { mail: mailed() });
+  const before = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ id: 77 });
+  try { assert.equal((await post(env, b, "/account/identity", { who: "@Rita" })).status, 303); } finally { globalThis.fetch = before; }
+  const mine = await page(b);
+  for (const text of ["Other+x@example.com", "Rita"]) assert.ok(mine.includes(`<li>${text}</li>`), text);
+  const owner = await addPerson(env, "owner", "Olive");
+  for (const path of ["/account", "/team", "/", "/health", "/reviewers"]) assert.ok(!/other\+x|>Rita</i.test(await (await get(env, owner, path)).text()), path);
+  const stored = JSON.stringify(rows("SELECT * FROM person_identities")) + JSON.stringify(rows("SELECT * FROM challenges")) + JSON.stringify(rows("SELECT * FROM decisions"));
+  assert.ok(!/example\.com|rita/i.test(stored), "encrypted in the database");
+  // Moved to someone else's row, it can't be read.
+  env.DB.raw.prepare("INSERT INTO person_identities (person_id, hash, kind, shown) SELECT ?, hash, kind, shown FROM person_identities WHERE person_id = ?").run(owner.id, id);
+  assert.ok(!/other\+x|>Rita</i.test(await page(owner)));
+  // One from before we kept them says so, and adding it again shows it.
+  env.DB.raw.exec("UPDATE person_identities SET shown = NULL");
+  assert.ok((await page(b)).includes("Add it again to see it here."));
+  await b.send("/auth/address/start", { email: "Other+x@example.com" });
+  await b.send("/auth/address/verify", { mail: mailed() });
+  assert.ok((await page(b)).includes("<li>Other+x@example.com</li>"));
+  assert.equal(rows("SELECT 1 FROM person_identities WHERE person_id = ?", id).length, 3, "and doesn't add a second");
+});
+
 test("an address they only review with never gets sign-in codes", async () => {
   const { b, key, id } = await member();
   assert.equal((await post(env, b, "/account/identity", { who: "other@example.com" })).status, 400, "an address has to be proven");

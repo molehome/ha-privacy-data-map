@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS person_identities (
   person_id TEXT NOT NULL,
   hash      TEXT NOT NULL,                  -- HMAC of "email:<normalised>" or "github:<id>", made by the site's Worker
   kind      TEXT NOT NULL CHECK (kind IN ('email', 'github')),
+  shown     TEXT,                           -- the address or GitHub name itself, encrypted. Only that person is shown it. NULL: added before 31 December 2026
   PRIMARY KEY (person_id, hash)
 ) WITHOUT ROWID;
 -- Companies they work for: no decisions about those. Deleted when they leave.
@@ -91,6 +92,7 @@ CREATE TABLE IF NOT EXISTS challenges (
   mail_hash  TEXT,                          -- of the flow cookie and the emailed code, with a key that isn't in the database
   email_hash TEXT,                          -- 'totp' and 'address': fingerprint of the address being proven, as in reviews
   login_hash TEXT,                          -- 'totp': the same, of the exact address
+  shown      TEXT,                          -- 'totp' and 'address': the address, encrypted, for person_identities.shown
   tries      INTEGER NOT NULL DEFAULT 0,
   expires_at INTEGER NOT NULL
 );

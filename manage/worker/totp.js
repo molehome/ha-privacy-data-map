@@ -61,6 +61,16 @@ export async function unlock(env, person, text) {
   return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv, additionalData: enc.encode(person) }, await boxKey(env), box));
 }
 
+// The addresses and GitHub names people added, so that they can see their own. Bound to the person and the fingerprint.
+const owner = (person, hash) => `identity:${person}:${hash}`;
+export const lockShown = async (env, person, hash, text) => (codesOn(env) ? lock(env, owner(person, hash), enc.encode(text)) : null);
+export async function readShown(env, person, { hash, shown }) {
+  if (!shown || !codesOn(env)) return null;
+  return unlock(env, owner(person, hash), shown).then((bytes) => new TextDecoder().decode(bytes), () => null);
+}
+// Added again: what was typed last is shown. COALESCE, so that one we could show never goes blank.
+export const SAVE_SHOWN = "ON CONFLICT(person_id, hash) DO UPDATE SET shown = COALESCE(excluded.shown, person_identities.shown)";
+
 // What an authenticator app reads, and the same as a picture. The picture is made here: no other service sees the secret.
 export function setupLink(secret, name) {
   const label = encodeURIComponent(`Privacy Data Map:${name}`);

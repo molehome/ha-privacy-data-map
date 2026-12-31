@@ -3,6 +3,7 @@ import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
 import { ACTIONS, editable, loadItem, MAX_REASON, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
 import { aiSettings, MODELS } from "./ai.js";
+import { readShown } from "./totp.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
 
 const LOGO = '<svg width="38" height="38" viewBox="0 0 256 256" aria-hidden="true"><path fill="#4fb3e6" fill-rule="evenodd" d="M73 72 140 145.9V240A8 8 0 0 1 132 248H14A8 8 0 0 1 6 240V145.9ZM53 248V186A20 20 0 0 1 93 186V248Z"/><g fill="#e39a1c"><circle cx="150" cy="214" r="13"/><circle cx="200.5" cy="187.8" r="13"/><circle cx="212.9" cy="144.3" r="13"/><path fill-rule="evenodd" d="M212 129.5 178 60.9A38 38 0 1 1 246 60.9ZM212 29A15 15 0 1 0 212 59 15 15 0 1 0 212 29Z"/></g></svg>';
@@ -469,7 +470,7 @@ ${works(p.id).map((c) => `<form method="post" action="/team/${esc(p.id)}/company
 <form method="post" action="/team/${esc(p.id)}/link">${box("email", "", "Lost their way in? Email address", 254)}${button("Send a new link")}</form>
 <form method="post" action="/team/${esc(p.id)}/remove">${p.id === user.id ? "" : button(`Remove ${p.name} now`, { cls: "no" })}</form></div></details>`;
   return `<header class="top"><h1>Team</h1></header>${owner && !user.change ? '<p><a class="btn" href="/signin?again=/team">Invite, change or remove people</a></p>' : owner ? `<details class="card invite"><summary class="btn go">Invite someone</summary><form method="post" action="/team/invite" class="stack">${box("name", "", "Their name, as the team will see it", 60)}<label>Email address<input name="email" type="email" maxlength="254" required></label>${roleSelect("helper")}
-<p class="muted">They get a link that works once, for three days. We never write the address to our database, only a fingerprint of it, so that they can’t decide on their own reviews.</p>${button("Send the invitation", { cls: "go" })}</form></details>` : ""}
+<p class="muted">They get a link that works once, for three days. We keep the address encrypted, and only they can see it afterwards.</p>${button("Send the invitation", { cls: "go" })}</form></details>` : ""}
 <div class="scroll"><table class="wide"><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Last active</th>${owner ? '<th scope="col">Signs in with</th>' : ""}<th scope="col">Decisions, 30 days</th>${owner ? '<th scope="col">Works for</th><th scope="col">Access</th>' : ""}</tr></thead><tbody>
 ${people.results.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${ROLE[p.role]}</td><td>${p.status === "invited" ? (p.invite > now ? "Invited, not signed in" : "Invitation expired") : p.id === user.id ? "Now" : esc(ago(p.last_at, now))}</td>${owner ? `<td>${[p.keys ? many(p.keys, "passkey", "passkeys") : "", p.app ? "app" : ""].filter(Boolean).join(", ") || "Nothing yet"}${p.refused ? `<br><strong class="red">${many(p.refused, "wrong code", "wrong codes")}, 30 days</strong>` : ""}</td>` : ""}<td>${p.role === "helper" ? `Prepared ${p.prepared}` : p.decided}</td>${owner ? `<td>${works(p.id).map((c) => esc(c.company)).join(", ") || '<span class="muted">None given</span>'}</td><td>${manage(p)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
 <section><h2>What each role can do</h2><div class="scroll"><table class="wide"><thead><tr><th scope="col">Task</th><th scope="col">Helper</th><th scope="col">Editor</th><th scope="col">Owner</th></tr></thead><tbody>${CAN.map(([t, ...c]) => `<tr><th scope="row">${esc(t)}</th>${c.map((x) => `<td${x === "No" ? ' class="muted"' : ""}>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
@@ -484,22 +485,24 @@ export async function account(env, user, codes = false) {
     env.DB.prepare("SELECT created_at, used_at FROM totp WHERE person_id = ?").bind(user.id).first(),
     env.DB.prepare("SELECT at, how FROM signins WHERE person_id = ? ORDER BY at DESC LIMIT 10").bind(user.id).all(),
     env.DB.prepare("SELECT COUNT(*) AS n FROM sessions WHERE person_id = ? AND hash <> ? AND seen_at > ?").bind(user.id, user.session, Date.now() - 3600000).first(),
-    env.DB.prepare("SELECT kind, COUNT(*) AS n FROM person_identities WHERE person_id = ? GROUP BY kind").bind(user.id).all(),
+    env.DB.prepare("SELECT hash, kind, shown FROM person_identities WHERE person_id = ? ORDER BY kind, hash").bind(user.id).all(),
     env.DB.prepare("SELECT company FROM person_conflicts WHERE person_id = ? ORDER BY company").bind(user.id).all(),
   ]);
-  const n = Object.fromEntries(ids.results.map((i) => [i.kind, i.n]));
+  const mine = (await Promise.all(ids.results.map(async (i) => ({ kind: i.kind, text: await readShown(env, user.id, i) })))).sort((a, b) => a.kind.localeCompare(b.kind) || (a.text || "~").localeCompare(b.text || "~"));
+  const list = (kind, title, old) => `<h3>${title}</h3><ul class="ways">${mine.filter((i) => i.kind === kind).map((i) => `<li>${i.text ? esc(i.text) : `<span class="muted">${old}</span>`}</li>`).join("") || "<li>None yet.</li>"}</ul>`;
   const many2 = keys.results.length + (app ? 1 : 0) > 1;
   const again = (text) => `<a class="btn" href="/signin?again=/account">${text}</a>`;
   return `<header class="top"><h1>You</h1></header><section class="card"><h2>How you sign in</h2><p>You always need two things. Keep at least two ways in, so that losing one doesn’t lock you out.</p>
 <h3>Passkeys</h3><ul class="ways">${keys.results.map((k) => `<li><span>Made ${esc(when(k.created_at))}${k.used_at ? `, last used ${esc(when(k.used_at))}` : ""}</span>${many2 ? `<form method="post" action="/account/passkey/remove">${hidden("key", k.id)}${button("Remove", { cls: "no" })}</form>` : ""}</li>`).join("") || "<li>None yet.</li>"}</ul>
 ${user.change ? '<button class="btn" data-passkey="register">Add a passkey</button>' : again("Add a passkey")}
 ${codes || app ? `<h3>Authenticator app</h3><ul class="ways"><li><span>${app ? `Set up ${esc(when(app.created_at))}${app.used_at ? `, last used ${esc(when(app.used_at))}` : ""}` : "None yet."}</span>${app && many2 ? `<form method="post" action="/account/app/remove">${button("Remove", { cls: "no" })}</form>` : ""}</li></ul>
-${!codes ? "" : user.change ? `<form data-enrol-mail class="stack">${box("email", "", "The address your sign-in codes should go to", 254)}<button class="btn">${app ? "Replace my app" : "Add an authenticator app"}</button></form><p class="muted">We email it a code now, to check that it’s yours. We keep only its fingerprint.</p>${appSetup(true)}` : again(app ? "Replace my app" : "Add an authenticator app")}` : ""}
+${!codes ? "" : user.change ? `<form data-enrol-mail class="stack">${box("email", "", "The address your sign-in codes should go to", 254)}<button class="btn">${app ? "Replace my app" : "Add an authenticator app"}</button></form><p class="muted">We email it a code now, to check that it’s yours.</p>${appSetup(true)}` : again(app ? "Replace my app" : "Add an authenticator app")}` : ""}
 ${app && !keys.results.length ? "<p><strong>Add a passkey as well.</strong> Someone who reads your email could keep your codes from working. A passkey always does.</p>" : ""}
 <p class="note bad" id="problem" role="alert" hidden></p></section>
 <section class="card"><h2>Your last sign-ins</h2><ul class="ways">${signins.results.map((x) => `<li${x.how === "code_refused" ? ' class="red"' : ""}>${esc(when(x.at))}: ${HOW[x.how]}</li>`).join("") || "<li>None yet.</li>"}</ul>
 <p class="muted">Something you don’t recognise? Remove that way in, and tell the owner.</p>${others.n ? `<form method="post" action="/account/signout-others">${button(`Sign out ${many(others.n, "other browser", "other browsers")}`)}</form>` : ""}</section>
-<section class="card"><h2>Your own reviews</h2><p>You can’t decide on reviews you sent. We recognise them by a fingerprint of the address or account they came from: ${many(n.email || 0, "email address", "email addresses")} and ${many(n.github || 0, "GitHub account", "GitHub accounts")} so far. Add every one you review with. We keep only the fingerprint.</p>
+<section class="card"><h2>Your own reviews</h2><p>You can’t decide on reviews you sent. Add every email address and GitHub account you review with. Only you can see this list.</p>
+${list("email", "Email addresses", "One you added before we could show it. Add it again to see it here.")}${list("github", "GitHub accounts", "One you added before we could show it. Add it again to see it here.")}
 ${codes ? `<form data-prove class="stack">${box("email", "", "An email address you review with", 254)}<button class="btn">Email me a code</button></form>
 <form data-code="address" class="stack" hidden>${eight}<button class="btn go">Add this address</button></form>` : ""}
 <form method="post" action="/account/identity" class="stack">${box("who", "", "Your GitHub user name", 40)}${button("Add")}</form></section>

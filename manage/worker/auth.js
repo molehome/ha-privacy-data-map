@@ -2,6 +2,7 @@
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from "@simplewebauthn/server";
 import { b64url, fingerprint, logStatement, newId, randomToken, Refused, sameSecret, setting, sha256, unb64url, line, esc } from "./util.js";
 import { normaliseEmail } from "../../site/worker/index.js";
+import { lockShown, SAVE_SHOWN } from "./totp.js";
 
 export const IDLE_MS = 60 * 60 * 1000;
 export const ABSOLUTE_MS = 12 * 60 * 60 * 1000;
@@ -79,12 +80,12 @@ export async function rememberBrowser(env, request, person, now) {
 export const signOut = (env, user) => env.DB.prepare("DELETE FROM sessions WHERE hash = ?").bind(user.session).run();
 
 // ---------------------------------------------------------------- challenges
-export async function startFlow(env, { challenge, purpose, person = null, via = null, name = null, flow = randomToken(), secret = null, mail = null, email = null, login = null, ms = CHALLENGE_MS }, now) {
+export async function startFlow(env, { challenge, purpose, person = null, via = null, name = null, flow = randomToken(), secret = null, mail = null, email = null, login = null, shown = null, ms = CHALLENGE_MS }, now) {
   // No limit for everybody together: one computer could fill it and keep everyone out. Each connection has its own (index.js).
   await env.DB.batch([
     env.DB.prepare("DELETE FROM challenges WHERE expires_at <= ?").bind(now),
-    env.DB.prepare("INSERT INTO challenges (hash, flow_hash, purpose, person_id, via, name, secret, mail_hash, email_hash, login_hash, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(await sha256(challenge), await sha256(flow), purpose, person, via, name, secret, mail, email, login, now + ms),
+    env.DB.prepare("INSERT INTO challenges (hash, flow_hash, purpose, person_id, via, name, secret, mail_hash, email_hash, login_hash, shown, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(await sha256(challenge), await sha256(flow), purpose, person, via, name, secret, mail, email, login, shown, now + ms),
   ]);
   return flowCookie(flow, ms);
 }
@@ -315,7 +316,7 @@ export async function invite(env, by, { name, email, role, person = null }, now 
   const address = readAddress(email);
   const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM decisions WHERE kind = 'team' AND action IN ('invited', 'new_link') AND at > ?").bind(now - 86400000).first();
   if (n >= MAX_INVITES_PER_DAY) throw new Refused("That's enough invitations for one day.", 429);
-  // So that they can't decide on a review sent from this address. Only the fingerprint is kept.
+  // So that they can't decide on a review sent from this address.
   const hash = await fingerprint(env, `email:${address.normalised}`);
   const login = await loginHash(env, address);
   if (await env.DB.prepare("SELECT 1 FROM people WHERE login_hash = ?1 AND id <> ?2 UNION SELECT 1 FROM invitations WHERE login_hash = ?1 AND person_id <> ?2 AND expires_at > ?3").bind(login, person || "", now).first())
@@ -337,7 +338,7 @@ export async function invite(env, by, { name, email, role, person = null }, now 
   }
   await DB.batch([
     ...steps,
-    DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, 'email') ON CONFLICT DO NOTHING").bind(id, hash),
+    DB.prepare(`INSERT INTO person_identities (person_id, hash, kind, shown) VALUES (?, ?, 'email', ?) ${SAVE_SHOWN}`).bind(id, hash, await lockShown(env, id, hash, address.address)),
     DB.prepare("DELETE FROM invitations WHERE person_id = ?").bind(id),
     DB.prepare("INSERT INTO invitations (token_hash, person_id, replaces, login_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)").bind(await sha256(token), id, person ? 1 : 0, login, now, now + INVITE_MS),
     logStatement(env, { person: by.id, kind: "team", action: person ? "new_link" : "invited", detail: { who: id, ...(person ? {} : { role }) }, at: now }),
@@ -348,9 +349,9 @@ export async function invite(env, by, { name, email, role, person = null }, now 
       to: address.address, from: { email: env.FROM_ADDRESS, name: "Privacy Data Map" },
       subject: person ? "A new sign-in link for Privacy Data Map" : `${by.name} invited you to help run Privacy Data Map`,
       text: `Hello ${shown},\n\n${person ? "Use this link to make a new way in. Your old passkeys and authenticator app stop working when you do." : `${by.name} would like you to help run Privacy Data Map, as ${role === "helper" ? "a helper" : role === "editor" ? "an editor" : "an owner"}.`}\n\n` +
-        `Open this on the device you'll use (it works once, for three days):\n${link}\n\nIf you didn't expect it, ignore it.\n\nWe never write your email address to our database. The email service's delivery log keeps it for 31 days.\n${env.SITE_ORIGIN}/privacy/#team\n`,
+        `Open this on the device you'll use (it works once, for three days):\n${link}\n\nIf you didn't expect it, ignore it.\n\nWe keep your email address encrypted, and only you can see it on the page. The email service's delivery log keeps it for 31 days.\n${env.SITE_ORIGIN}/privacy/#team\n`,
       html: `<p>Hello ${esc(shown)},</p><p>${person ? "Use this link to make a new way in. Your old passkeys and authenticator app stop working when you do." : `${esc(by.name)} would like you to help run Privacy Data Map.`}</p>` +
-        `<p><a href="${esc(link)}">Choose how you'll sign in</a></p><p>Open it on the device you'll use. It works once, for three days. If you didn't expect it, ignore it. We never write your email address to our database. The email service’s delivery log keeps it for 31 days.</p>`,
+        `<p><a href="${esc(link)}">Choose how you'll sign in</a></p><p>Open it on the device you'll use. It works once, for three days. If you didn't expect it, ignore it. We keep your email address encrypted, and only you can see it on the page. The email service’s delivery log keeps it for 31 days.</p>`,
     });
   } catch (err) {
     console.error("invitation email failed", err && err.code);

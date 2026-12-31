@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-31 | **People on the team see the email addresses and GitHub names they added to the dashboard**, each only their own. Kept encrypted. *Replaces "only the fingerprint is kept", for the team only: a reviewer's address is still never stored* | Maintainer: someone signed in needs to see what is recorded about them. A count didn't say which were missing |
 | 2026-12-31 | **0.2.0 comes out before Home Assistant 2027.1, and doesn't wait for a test on it.** The oldest version we support stays 2026.10 | Maintainer, who would also have accepted 2026.11. It wasn't needed: beta 29's code passes every test on 2026.10.4, 2026.11.3 and 2026.12.4. The first beta of 2027.1 showed no problems with beta 28's code |
 | 2026-12-31 | **0.2.0 doesn't wait for someone to try AdGuard Home or Pi-hole at home.** The release notes say that they haven't been, and ask people to report anything odd | Maintainer. Both readers pass against the real servers, and DNS lookups are off until someone turns them on |
 | 2026-12-31 | **Builds install packages by hash, and no npm package may run a script.** Both builds at Cloudflare, and the hourly policy-link workflow | Maintainer, after the security review. The builds hold a token that can deploy the site and the dashboard, so one bad package could have changed either |

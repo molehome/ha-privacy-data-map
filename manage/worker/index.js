@@ -5,7 +5,7 @@ import { connectionKey, readText } from "../../site/worker/index.js";
 import { DEFAULT_MODEL, MODELS, runOne } from "./ai.js";
 import * as auth from "./auth.js";
 import * as codes from "./codes.js";
-import { codesOn } from "./totp.js";
+import { codesOn, lockShown, SAVE_SHOWN } from "./totp.js";
 import { decide, loadItem, overrule, recommend, setPolicy, whyBlocked } from "./decide.js";
 import { accountNumber, webhook } from "./github.js";
 import * as pages from "./pages.js";
@@ -103,7 +103,7 @@ async function addIdentity({ env, user, form }) {
   const number = await accountNumber(login);
   const hash = await fingerprint(env, `github:${number}`);
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, hash, "github"),
+    env.DB.prepare(`INSERT INTO person_identities (person_id, hash, kind, shown) VALUES (?, ?, 'github', ?) ${SAVE_SHOWN}`).bind(user.id, hash, await lockShown(env, user.id, hash, login)),
     logStatement(env, { person: user.id, kind: "team", action: "identity_added" }),
   ]);
   return go("/account?done=saved");

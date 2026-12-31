@@ -57,8 +57,8 @@ and going back safe. **But never let both publish:** see step 9.
 ### Nobody decides on their own review
 
 The site stores a keyed fingerprint with each review: of `email:<address, normalised>` or `github:<account number>`. When someone is invited, the
-same fingerprint is made of their address and kept; the address isn't. On "You", people add other addresses and their GitHub account the same
-way. The queue compares fingerprints, in the page and again inside the database change.
+same fingerprint is made of their address. On "You", people add other addresses and their GitHub account the same
+way. The address or name itself is kept too, encrypted with `TOTP_KEY` and bound to that person, so that "You" can list them. Only that person sees them. The queue compares fingerprints, in the page and again inside the database change.
 
 - The fingerprints are made by the site's Worker, which alone has the secret (`PEPPER`). This Worker asks it over a private binding.
 - They are deleted when the person is removed.
@@ -238,7 +238,7 @@ How, as proposed to the maintainer:
 - **What it says:** how many of each kind, the oldest one's age, and a link to the dashboard. No reviewer's words, no names, and no link that signs anyone in.
 - **When:** once a day, about 07:30 UK time, summer and winter. Never twice for one day, and one failed email doesn't stop the others.
 - **Off until someone turns it on**, on "You". Only an owner sees who has it on, and nobody can turn it on for someone else.
-- **It needs an address, and today none is kept**, only fingerprints. So: keep one proven address per person who turns it on, encrypted, and delete it when they turn it off or leave. The [privacy notice](#privacy-notice) has to say so first. For public reviewers nothing changes: only a fingerprint is kept.
+- **It needs an address.** The ones on "You" are kept for showing them to that person, not for this. So: keep one proven address per person who turns it on, encrypted, and delete it when they turn it off or leave. The [privacy notice](#privacy-notice) has to say so first. For public reviewers nothing changes: only a fingerprint is kept.
 - Turning it on, or changing the address, needs the second check, as other changes to an account do. The email says how to turn it off.
 
 ## Replacing the fortnightly sweep

@@ -2,7 +2,7 @@
 // their own address, and the six digits from the app. A number alone would be one thing, and one that can be guessed.
 import * as auth from "./auth.js";
 import { DAY, esc, fingerprint, logStatement, randomToken, Refused, sameSecret, sha256 } from "./util.js";
-import { base32, codesOn, digits, lock, mailCode, mailHash, newSecret, picture, setupLink, stepOf, unlock } from "./totp.js";
+import { base32, codesOn, digits, lock, lockShown, mailCode, mailHash, newSecret, picture, SAVE_SHOWN, setupLink, stepOf, unlock } from "./totp.js";
 
 const CODE_MS = 10 * 60 * 1000;
 const TRIES = 5; // for one emailed code, and for one new secret
@@ -130,14 +130,14 @@ export async function addressStart(env, user, body, now = Date.now()) {
   const flow = randomToken();
   const email = await fingerprint(env, `email:${address.normalised}`);
   const mail = await sendProof(env, user, address, flow, "Here is the code to add this address to your account:", now);
-  return { body: { ok: true }, cookies: [await auth.startFlow(env, { challenge: randomToken(), purpose: "address", person: user.id, via: "signed-in", flow, mail, email, ms: CODE_MS }, now)] };
+  return { body: { ok: true }, cookies: [await auth.startFlow(env, { challenge: randomToken(), purpose: "address", person: user.id, via: "signed-in", flow, mail, email, shown: await lockShown(env, user.id, email, address.address), ms: CODE_MS }, now)] };
 }
 export async function addressVerify(request, env, user, body, now = Date.now()) {
   if (!codesOn(env)) throw off();
   const c = await useTry(request, env, "address", now);
   if (c.person_id !== user.id || !(await sameSecret(await mailHash(env, c.flow, digits(body.mail, 8) || ""), c.mail_hash))) throw new Refused("That code isn’t right. Check it and try again.", 403);
   await env.DB.batch([
-    env.DB.prepare("INSERT INTO person_identities (person_id, hash, kind) SELECT ?1, ?2, 'email' WHERE EXISTS (SELECT 1 FROM people WHERE id = ?1 AND status = 'active') ON CONFLICT DO NOTHING").bind(user.id, c.email_hash),
+    env.DB.prepare(`INSERT INTO person_identities (person_id, hash, kind, shown) SELECT ?1, ?2, 'email', ?3 WHERE EXISTS (SELECT 1 FROM people WHERE id = ?1 AND status = 'active') ${SAVE_SHOWN}`).bind(user.id, c.email_hash, c.shown),
     env.DB.prepare("DELETE FROM challenges WHERE hash = ?").bind(c.hash),
     logStatement(env, { person: user.id, kind: "team", action: "identity_added", at: now }),
   ]);
@@ -157,12 +157,13 @@ export async function enrolStart(request, env, user, body, now = Date.now()) {
   } else if (user) {
     if (!user.change) throw new Refused("Check it’s you again first.", 403);
     const address = auth.readAddress(body.email);
-    who = { id: user.id, name: user.name, via: "signed-in", email: await fingerprint(env, `email:${address.normalised}`), login: await auth.loginHash(env, address) };
+    const email = await fingerprint(env, `email:${address.normalised}`);
+    who = { id: user.id, name: user.name, via: "signed-in", email, shown: await lockShown(env, user.id, email, address.address), login: await auth.loginHash(env, address) };
     mail = await sendProof(env, user, address, flow, "Here is the code to finish adding your authenticator app:", now);
   } else throw new Refused("Sign in first.", 401);
   const secret = newSecret();
   const link = setupLink(secret, who.name);
-  const set = await auth.startFlow(env, { challenge: randomToken(), purpose: "totp", person: who.id, via: who.via, flow, secret: await lock(env, who.id, secret), mail, email: who.email, login: who.login, ms: CODE_MS }, now);
+  const set = await auth.startFlow(env, { challenge: randomToken(), purpose: "totp", person: who.id, via: who.via, flow, secret: await lock(env, who.id, secret), mail, email: who.email, shown: who.shown, login: who.login, ms: CODE_MS }, now);
   return { body: { key: base32(secret), picture: picture(link) }, cookies: [set] };
 }
 
@@ -179,7 +180,7 @@ export async function enrolVerify(request, env, user, body, now = Date.now()) {
   if (!step) throw wrong();
   const { DB } = env;
   const steps = signedIn ? [
-    DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, 'email') ON CONFLICT DO NOTHING").bind(c.person_id, c.email_hash),
+    DB.prepare(`INSERT INTO person_identities (person_id, hash, kind, shown) VALUES (?, ?, 'email', ?) ${SAVE_SHOWN}`).bind(c.person_id, c.email_hash, c.shown),
     DB.prepare("UPDATE people SET login_hash = ?2 WHERE id = ?1 AND status = 'active'").bind(c.person_id, c.login_hash),
   ] : await auth.joinSteps(env, c, now);
   const token = randomToken();
