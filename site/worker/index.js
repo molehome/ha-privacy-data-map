@@ -1,7 +1,8 @@
 // privacydatamap.org Worker: serves the static site and runs the review API.
 //
 // Privacy design: the reviewer's email address is used to send one confirmation
-// message and is never written anywhere. Only a keyed one-way fingerprint
+// message and is never written to our database. Cloudflare's delivery log keeps
+// it for 31 days. Only a keyed one-way fingerprint
 // (HMAC-SHA-256) is stored, to stop duplicate reviews.
 
 import { cleanupStatements, leads, share, summary } from "./share.js";
@@ -336,13 +337,13 @@ async function submitReview(request, env, ctx) {
         `Thanks for reviewing ${entry.name} on Privacy Data Map.\n\n` +
         `Confirm your review here (the link works once, for 30 minutes):\n${link}\n\n` +
         `If you didn't send a review, ignore this email and nothing will be counted.\n\n` +
-        `We don't keep your email address. This is the only message you'll get from us.\n` +
+        `We never write your email address to our database. The email service's delivery log keeps it for 31 days.\nThis is the only message you'll get from us.\n` +
         `${url.origin}/privacy/\n`,
       html:
         `<p>Thanks for reviewing <strong>${escapeHtml(entry.name)}</strong> on Privacy Data Map.</p>` +
         `<p><a href="${link}">Confirm your review</a></p>` +
         `<p>The link works once, for 30 minutes. If you didn't send a review, ignore this email and nothing will be counted.</p>` +
-        `<p style="color:#5a6780">We don't keep your email address. This is the only message you'll get from us. ` +
+        `<p style="color:#5a6780">We never write your email address to our database. The email service's delivery log keeps it for 31 days. This is the only message you'll get from us. ` +
         `<a href="${url.origin}/privacy/">Privacy notice</a></p>`,
     });
   } catch (err) {
@@ -350,7 +351,7 @@ async function submitReview(request, env, ctx) {
     console.error("email send failed", err && err.code);
     return json(502, { error: "We couldn't send the confirmation email. Check the address and try again." });
   }
-  // email.address goes out of scope here; it is never stored.
+  // email.address goes out of scope here; we never store it. Cloudflare's delivery log does, for 31 days.
   return json(202, { ok: true });
 }
 

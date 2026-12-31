@@ -348,9 +348,9 @@ export async function invite(env, by, { name, email, role, person = null }, now 
       to: address.address, from: { email: env.FROM_ADDRESS, name: "Privacy Data Map" },
       subject: person ? "A new sign-in link for Privacy Data Map" : `${by.name} invited you to help run Privacy Data Map`,
       text: `Hello ${shown},\n\n${person ? "Use this link to make a new way in. Your old passkeys and authenticator app stop working when you do." : `${by.name} would like you to help run Privacy Data Map, as ${role === "helper" ? "a helper" : role === "editor" ? "an editor" : "an owner"}.`}\n\n` +
-        `Open this on the device you'll use (it works once, for three days):\n${link}\n\nIf you didn't expect it, ignore it.\n\nWe don't keep your email address.\n${env.SITE_ORIGIN}/privacy/\n`,
+        `Open this on the device you'll use (it works once, for three days):\n${link}\n\nIf you didn't expect it, ignore it.\n\nWe never write your email address to our database. The email service's delivery log keeps it for 31 days.\n${env.SITE_ORIGIN}/privacy/#team\n`,
       html: `<p>Hello ${esc(shown)},</p><p>${person ? "Use this link to make a new way in. Your old passkeys and authenticator app stop working when you do." : `${esc(by.name)} would like you to help run Privacy Data Map.`}</p>` +
-        `<p><a href="${esc(link)}">Choose how you'll sign in</a></p><p>Open it on the device you'll use. It works once, for three days. If you didn't expect it, ignore it. We don't keep your email address.</p>`,
+        `<p><a href="${esc(link)}">Choose how you'll sign in</a></p><p>Open it on the device you'll use. It works once, for three days. If you didn't expect it, ignore it. We never write your email address to our database. The email service’s delivery log keeps it for 31 days.</p>`,
     });
   } catch (err) {
     console.error("invitation email failed", err && err.code);

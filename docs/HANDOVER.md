@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2026-12-30, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2026-12-31, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -32,10 +32,8 @@ The dashboard comes first, and none of these hold it up.
 Publishing and Claude stay **off**. The steps are in [MANAGE.md](MANAGE.md#launch): do 2 to 8, and stop before 9. Checked on 30 December: nothing of it is live. There is no Worker
 `privacydatamap-manage`, no address and none of its tables.
 
-1. **Start with the privacy notice.** Draft the whole text with the changes marked, and wait for the maintainer's yes. What it has to say: [here](MANAGE.md#privacy-notice). He asked for:
-   - visitors and public reviewers **clearly apart** from people invited to the dashboard. The team gets one section of its own;
-   - the encrypted address for the [morning email](MANAGE.md#morning-email), which he agreed to;
-   - nothing yet about Claude's API, because Claude is off. That text comes before Claude is turned on.
+1. **The privacy notice: done.** Agreed and published on 31 December ([what it covers, and what to keep to](MANAGE.md#privacy-notice)). Cloudflare's "Email preview" was turned off the same
+   day: it kept a copy of every confirmation email for about 7 days, while we said that the address was discarded. Copies from before then go by about 7 January. **Next is step 2.**
 2. **The approval step for feature releases.** He makes the two environments on GitHub. A Claude session may not be able to see or make them.
 3. **Tables, Workers, first sign-in, webhook**, in that order. He has agreed to launching the dashboard this way, but each step that touches the live database, Cloudflare or a secret gets its own yes.
 4. **Secrets:** he types them into Cloudflare himself. Never in a chat.
@@ -111,8 +109,18 @@ Asked for by the maintainer on 30 December. Not started. When an entry has no po
 
 - It should be a form on this site. `/api/policy-submissions` does nearly the same already, for integrations with no policy at all: bot check, https only, a limit per network. It needs a region, and to accept entries that have a policy.
 - `policy_submissions` gets a column for the region: add it to the live database before the Worker that uses it. `policy-submissions.yml`, the sweep and the dashboard have to understand it.
-- The [privacy notice](https://privacydatamap.org/privacy/#policy-links) has to cover it, so put it in the same draft as the dashboard's text.
+- The [privacy notice](https://privacydatamap.org/privacy/#policy-links) has to cover it. The maintainer has seen this text, but it waits for the form: "On the No privacy policy found page, or on an entry that has no policy
+  for your region, you can send us the link to a service's privacy policy. We keep the link and the region you say it is for, which is published in a public GitHub issue so the change can be tracked, until 90 days after we have dealt with it."
 - Keep GitHub as the second choice. Show the maintainer the plan and wait for his yes first: it is a new feature and stores something new.
+
+### Also asked for: the privacy policy guide has to match the 21 questions
+
+Asked for by the maintainer on 31 December. Not started. [How to write a great privacy policy](https://privacydatamap.org/policy-guide/) (`site/src/policy-guide.html`) was written before the fixed questions. A policy that follows it should answer all 21.
+
+- Go through `kb/_questions.yaml` one by one: the advice, the template to copy and "A final check" each have to cover every question.
+- An integration that sends nothing out still needs a short way to answer them. Don't make its author write 21 paragraphs.
+- Add a test that fails when a question has no place in the guide, so that they stay together.
+- Show the maintainer the text first.
 
 ### 2. The week after
 

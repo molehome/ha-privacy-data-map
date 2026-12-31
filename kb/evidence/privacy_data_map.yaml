@@ -41,7 +41,7 @@ policies:
       to: then deleted
     retention.4:
       section: Reviewing an entry
-      from: Used only while that email is
+      from: Cloudflare, which sends the email
       to: 90 days, then deleted
     retention.5:
       section: Sending a privacy policy link
@@ -88,6 +88,10 @@ policies:
       from: You don't have to give
       to: answer within one month
     retention.6:
+      section: Who reads what you send
+      from: A history of decisions is kept
+      to: which is public
+    retention.7:
       section: Who processes it, and where
       from: Its copy stays in the
       to: deleted within 30 days

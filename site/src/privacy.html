@@ -1,12 +1,14 @@
 <h1>Privacy notice</h1>
 <p class="lede">This site lets people review the knowledge base, request new entries, and, if they choose, keep the
 medals in Home Assistant up to date. Here is exactly what it collects, why, and for how long.
-The short version: we use your email address to send one confirmation link, then we discard it. Requests and medal
+The short version: we use your email address to send one confirmation link, and never write it to our database. The email service's delivery log keeps it for 31 days. Requests and medal
 downloads collect nothing that identifies you, and page loads are counted without cookies.</p>
 <p class="notice"><strong>Check this notice yourself.</strong> Privacy Data Map lists itself like any other service, and anyone can
 review what we say about ourselves. <a href="/review/privacy_data_map/">Review this policy</a>, or
 <a href="/kb/privacy_data_map/">see our entry</a> first.</p>
 
+<p><strong>Invited to help run Privacy Data Map?</strong> What we keep about you is in a section of its own at the end:
+<a href="#team">For people invited to the team</a>. Nothing in it applies to anyone else.</p>
 <h2 id="who-we-are">Who we are</h2>
 <p>privacydatamap.org is run by Oliver Bell, who maintains the open-source
 <a href="https://github.com/molehome/ha-privacy-data-map">Privacy Data Map</a> project and is the data controller for
@@ -30,6 +32,16 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
   We don't receive or keep a log of it: automatic request logging is switched off for this site.</li>
 </ul>
 
+<h2 id="who-reads">Who reads what you send</h2>
+<p>The maintainer, and people he has invited to help, handle reviews, requests and policy links on a private page that needs two-step sign-in.</p>
+<ul>
+  <li><strong>What they see of a review:</strong> your answers, your comment, any text you pasted, what you said about the servers, when it was sent, and why it was
+  held if it was. If you reviewed on GitHub, also your username and a link to it.</li>
+  <li><strong>What that page never shows:</strong> your email address or your network address.</li>
+  <li><strong>Notes they write while deciding</strong> are deleted when your review is, or 90 days after the matter is closed.</li>
+  <li><strong>A history of decisions is kept for good:</strong> which entry, what was decided, when, by whom and their reason. It doesn't record who sent a review.
+  For something sent through GitHub, we also keep its issue or pull request number, which is public.</li>
+</ul>
 <h2 id="reviews">Reviewing an entry</h2>
 <table class="data-table">
   <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
@@ -37,13 +49,13 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     <tr>
       <td>Your email address</td>
       <td>To send you one email with a confirmation link, so we know a real person sent the review.</td>
-      <td>Used only while that email is sent, then discarded. It is <strong>never written to our database</strong>.</td>
+      <td>It is <strong>never written to our database</strong>. Cloudflare, which sends the email, keeps a delivery log for 31 days: your address, the subject, the time and whether it arrived. Only the maintainer can open that log. If the email can't be delivered, or you report it as spam, Cloudflare also keeps your address on a list of addresses not to email, in some cases with no end date. Ask us to take it off at any time.</td>
     </tr>
     <tr>
       <td>A fingerprint of your email address</td>
       <td>To stop the same person reviewing the same entry twice. It is a one-way, keyed code: it can't be turned back
-      into your address, and it can't be matched against other services.</td>
-      <td>As long as your review counts towards a medal. Deleted with your review.</td>
+      into your address, and it can't be matched against other services. We also use it to make sure that nobody on our team decides on their own review.</td>
+      <td>As long as your review counts towards a medal. Deleted with your review, with one exception: a dispute about our own entry, at the end of this table.</td>
     </tr>
     <tr>
       <td>Your answers and optional comment</td>
@@ -53,7 +65,7 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     <tr>
       <td>Text you paste from a policy when you disagree with a statement (optional)</td>
       <td>To check our reading against yours. If you disagree with an entry or leave a comment, an AI assistant (Claude, by Anthropic) compares the policy,
-      the entry, your answers, your comment and this text, and writes notes for the maintainer, who decides. It isn't given your email address or any fingerprint. <a href="#ai">More about AI</a>.</td>
+      the entry, your answers, your comment and this text, and writes notes for the person who decides. It isn't given your email address or any fingerprint. <a href="#ai">More about AI</a>.</td>
       <td>The text: as long as the entry exists. The notes: until your point is settled.</td>
     </tr>
     <tr>
@@ -82,13 +94,18 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     </tr>
     <tr>
       <td>If you dispute <a href="/kb/privacy_data_map/">our own entry</a> and we don't agree: the date, which statements, and our reason</td>
-      <td>We'd be judging our own policy, so we publish why. Not who you are, and not your words.</td>
-      <td>As long as the entry exists. It isn't linked to your review, which is deleted.</td>
+      <td>We'd be judging our own policy, so we publish why. Not who you are, and not your words. If someone on our team later overrules that, we publish their reason too.</td>
+      <td>As long as the entry exists. What we publish isn't linked to your review, which is deleted.</td>
+    </tr>
+<tr>
+      <td>In that case, also the fingerprint of your email address or GitHub account</td>
+      <td>So that the person who sent a dispute can't be the one on our team who overrules the decision.</td>
+      <td>Until 90 days after the matter is closed. It is never published or shown.</td>
     </tr>
   </tbody>
 </table>
 <p>Unconfirmed reviews are deleted by a daily clean-up once they are 24 hours old, so within two days. The other periods
-on this page end the same way, at the next daily clean-up. We never publish your email address or its fingerprint, and we never
+on this page end the same way, at the next daily clean-up. Cloudflare can restore our database to any minute of the last 30 days, so something we delete can still be recovered for up to 30 days. We'd use that only to repair a serious fault. We never publish your email address or its fingerprint, and we never
 send you anything except the one confirmation email you asked for.</p>
 <h3 id="github-reviews">Reviewing on GitHub</h3>
 <p>If you review on GitHub instead, <strong>your review is public, with your GitHub username</strong>, as is anything you post there.
@@ -107,6 +124,13 @@ withdrawn review can't be brought back by editing it. The AI assistant described
 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>
 covers what GitHub does with what you post there.</p>
 
+<p><strong>A pull request with a review or an entry, or an issue that asks for an integration,</strong> also goes on our team's list of work. There we keep its number and title,
+a fingerprint of your GitHub account number, so that nobody decides on something they sent, and for a pull request your username and which files it changes.
+All but the number is deleted 90 days after it is dealt with.</p>
+<p><strong>The team sees a list of people who review on GitHub.</strong> For each username it shows how many reviews we have, how many led to a correction, are in dispute or were
+turned down, and when the last one was. It is worked out from the reviews themselves. After three accepted reviews and none turned down, someone can be marked as a trusted reviewer.
+That tells the team whose files have been reliable. It never makes a review count for more. We keep the username, the fingerprint, who decided and when, until the mark is taken away.
+That it was given or taken away, with the username and the reason, stays in the history of decisions for good.</p>
 <h2 id="requests">Requesting an integration</h2>
 <table class="data-table">
   <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
@@ -133,7 +157,7 @@ covers what GitHub does with what you post there.</p>
 
 <h2 id="policy-links">Sending a privacy policy link</h2>
 <p>On the <a href="/no-policy/">No privacy policy found</a> page you can send us the link to a service's privacy
-policy. We keep the link, which is published in a public GitHub issue so the change can be tracked, for up to 90 days.
+policy. We keep the link, which is published in a public GitHub issue so the change can be tracked, until 90 days after we have dealt with it.
 To stop floods of submissions we also keep a one-way, keyed fingerprint of your network block for 30 days, never the
 address itself. No email address, name or account is collected.</p>
 
@@ -219,7 +243,7 @@ with advertisers, and don't build profiles.</p>
 
 <h2 id="legal-basis">Legal basis</h2>
 <p>For sharing from Home Assistant, we rely on your consent. For everything else, under UK and EU data protection law, we rely on legitimate interests: keeping a public, accurate knowledge base and
-protecting it from abuse. The data involved is minimal and you choose to send it.</p>
+protecting it from abuse. The data involved is minimal and you choose to send it. For people invited to the team, see <a href="#team">their section</a>.</p>
 
 <h2 id="processors">Who processes it, and where</h2>
 <table class="data-table">
@@ -227,9 +251,9 @@ protecting it from abuse. The data involved is minimal and you choose to send it
   <tbody>
     <tr>
       <td>Cloudflare, our processor</td>
-      <td>Hosts the site, stores reviews and requests, and sends the confirmation email.</td>
+      <td>Hosts the site, stores reviews and requests, sends the confirmation email and keeps its delivery log.</td>
       <td><strong>Our database is stored in the European Union.</strong> Cloudflare restricts it to the EU, and it holds the reviews, requests, submitted
-      links and anything shared from Home Assistant. On the way there, and for page delivery, the confirmation email, the bot check and page counts, Cloudflare may process data in the UK, the EU, the US
+      links and anything shared from Home Assistant. On the way there, and for page delivery, the confirmation email and its log, the bot check and page counts, Cloudflare may process data in the UK, the EU, the US
       or wherever its nearest location to you is. Its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing terms</a> protect transfers with
       the EU's Standard Contractual Clauses, the UK Addendum to them, and the EU-US Data Privacy Framework with its UK Extension.</td>
     </tr>
@@ -249,7 +273,7 @@ protecting it from abuse. The data involved is minimal and you choose to send it
     </tr>
   </tbody>
 </table>
-<p>Nobody else receives it, unless the law makes us hand something over.</p>
+<p>The people who help run the project see what is described under <a href="#who-reads">Who reads what you send</a>. Nobody else receives it, unless the law makes us hand something over.</p>
 
 <h2 id="rights">Your rights</h2>
 <p>Email <a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a>. You don't have to give a reason, it costs nothing, and we'll answer within one month. You can ask us to:</p>
@@ -260,12 +284,85 @@ protecting it from abuse. The data involved is minimal and you choose to send it
   <li><strong>stop using it</strong>, because you object;</li>
   <li><strong>limit how we use it</strong>, for example while we look into a complaint. Your review then doesn't count, but isn't deleted.</li>
 </ul>
-<p><strong>For a review sent by email,</strong> we don't keep your address, so tell us the entry you reviewed and the address you used. We'll work out the
+<p><strong>For a review sent by email,</strong> our database doesn't hold your address, so tell us the entry you reviewed and the address you used. We'll work out the
 fingerprint again and find it. <strong>For a review on GitHub,</strong> the public copy has <a href="#github-reviews">limits we can't change</a>.</p>
 <p><strong>For DNS community sharing,</strong> you can withdraw your consent at any time by turning it off. We can't find, correct or delete what was already sent, because nothing
 we hold says which home it came from. It is deleted after the periods above.</p>
 <p><strong>If you're unhappy with us,</strong> tell us at the same address and we'll look into it. You can also complain to a regulator at any time: in the UK, the
 <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>; in the EU or EEA, the data protection authority where you live or work.</p>
 
+<h2 id="team">For people invited to the team</h2>
+<p class="notice"><strong>This section is only for people invited to help run Privacy Data Map</strong> at manage.privacydatamap.org. If you visit this site, send a review or a request,
+or use Privacy Data Map in Home Assistant, none of it applies to you.</p>
+<table class="data-table">
+  <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Your email address, and any other you add</td>
+      <td>To send your invitation and your sign-in codes, and to check that an address is yours.</td>
+      <td>Never written to our database. Cloudflare's delivery log keeps it for 31 days, as for reviewers.</td>
+    </tr>
+    <tr>
+      <td>Your email address, encrypted, only if you turn on the morning email. <strong>That email doesn't exist yet.</strong></td>
+      <td>To tell you when work is waiting for you.</td>
+      <td>Until you turn it off or leave.</td>
+    </tr>
+    <tr>
+      <td>Your name as the team sees it, your role, when you were invited and when you were last active</td>
+      <td>So that the team knows who does what.</td>
+      <td>While you are on the team, and afterwards with the history below.</td>
+    </tr>
+    <tr>
+      <td>Fingerprints of your email addresses and your GitHub account: one-way, keyed codes</td>
+      <td>To send sign-in codes only to an address that is yours, and so that you can't decide on something you sent.</td>
+      <td>Until you leave.</td>
+    </tr>
+    <tr>
+      <td>Your passkeys: the public part, how your device connects, when each was made and last used</td>
+      <td>To sign you in. Your fingerprint, face or PIN never leaves your device.</td>
+      <td>Until you remove it or leave.</td>
+    </tr>
+    <tr>
+      <td>Your authenticator app's secret, encrypted, when it was set up and last used, and a count of wrong codes and of codes emailed</td>
+      <td>To check your codes, and to stop someone guessing them.</td>
+      <td>Until you remove it or leave.</td>
+    </tr>
+    <tr>
+      <td>Your sign-ins: when, which way, and wrong codes. Not where from, or on which device</td>
+      <td>So that you can spot one that wasn't you.</td>
+      <td>90 days.</td>
+    </tr>
+    <tr>
+      <td>Companies you work for, if you or an owner adds them</td>
+      <td>So that you don't decide about them.</td>
+      <td>Until an owner removes it or you leave.</td>
+    </tr>
+    <tr>
+      <td>What you did and when: decisions, reasons, recommendations, and changes to the team or to your ways of signing in</td>
+      <td>So that every decision can be traced and checked.</td>
+      <td>For good. The text of your notes and recommendations goes 90 days after the matter is closed.</td>
+    </tr>
+    <tr>
+      <td>Your invitation, and sign-ins under way: only scrambled codes (hashes) of the link and the one-time codes</td>
+      <td>So that each works once.</td>
+      <td>A link works for 3 days and its record goes a week later. One-time codes work for ten minutes at most and go at the next clean-up. If you never join, your name and
+      fingerprint stay until an owner removes you. Ask, and we'll do it.</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Cookies</h3>
+<p>The dashboard uses four cookies, all needed to sign in safely: one keeps you signed in, for 12 hours at most; one is for a sign-in under way, for up to ten minutes; one shows
+that you have just confirmed it's you, for ten minutes; and one recognises your browser for 180 days, so that a stranger who asks for codes in your name can't use up yours.
+We keep only a hash of each, and delete it at a clean-up soon after the cookie ends. There are no analytics on the dashboard.</p>
+<h3>Who can see it</h3>
+<p>Everyone on the team sees your name, your role, when you were last active, how much you decided or prepared, and the history. Only you and the owners see the companies you work for.
+Owners also see which ways of signing in you have, and how many wrong codes there were in the last 30 days. Only you see your list of sign-ins.
+On the public site and on GitHub, your decisions, published reasons and replies appear without your name.</p>
+<h3>When you leave</h3>
+<p>An owner removes you, and your sign-ins, passkeys, app, fingerprints, companies and any stored address are deleted at once. Your name, role, dates and the history of what you did stay,
+because a history that can be changed can't be trusted. <strong>You can ask us to replace your name in it</strong> with "a former team member".</p>
+<h3>Legal basis, and your rights</h3>
+<p>We rely on legitimate interests: keeping the dashboard secure, and being able to show who decided what. Cloudflare processes this for us, and the database is the same one in the EU:
+see <a href="#processors">Who processes it, and where</a>. You have all the <a href="#rights">rights above</a>.</p>
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 30 December 2026 (new: AI, selling and advertising, where Anthropic processes reviews, how transfers are protected, and all your rights. Also: what a review on GitHub makes public, and how to ask for its removal; if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>
+<p>We'll update this page if anything changes. Last updated 31 December 2026 (new: who reads what you send, and a section for people invited to the team; corrected: our email service keeps a delivery log for 31 days, deleted data can be recovered for up to 30 days, and how long we keep policy links. On 30 December: AI, selling and advertising, where Anthropic processes reviews, how transfers are protected, and all your rights. Also: what a review on GitHub makes public, and how to ask for its removal; if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>

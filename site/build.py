@@ -1150,7 +1150,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
     <fieldset class="confirm">
       <legend>Confirm it's you</legend>
       <p>We'll email you a link. Your review counts once you click it.
-      We use your address to send that one email and then discard it. <a href="/privacy/">How we handle it</a>.</p>
+      We use your address to send that one email, and never write it to our database. The email service's delivery log keeps it for 31 days. <a href="/privacy/">How we handle it</a>.</p>
       <label class="field"><span>Email address</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
       <label class="tick"><input type="checkbox" name="not_author" required> <span>I didn't write this entry or the policy it describes.</span></label>
       <div class="cf-turnstile" data-sitekey="{e(TURNSTILE_SITEKEY)}" data-theme="light"></div>

@@ -24207,9 +24207,12 @@
     }
    ],
    "domain": "privacy_data_map",
-   "last_checked": "2026-12-30",
+   "last_checked": "2026-12-31",
    "name": "Privacy Data Map (optional updates and sharing)",
    "notes": [
+    "An address that can't be reached, or that reported an email as spam, can stay on Cloudflare's list of addresses not to email. You can ask to be taken off.",
+    "Deleted data can still be recovered from Cloudflare's database history for up to 30 days.",
+    "People who help run the project have a section of their own in the policy. It doesn't apply to anyone else.",
     "Live medal updates and DNS community sharing are the only internet connections Privacy Data Map can make. DNS lookups are read from your own server, on your local network.",
     "The downloaded file is signed; the integration ignores anything not signed by the project and can only change medal levels.",
     "The shared codes can't be read directly, but the policy says someone who guessed a domain and integration could check the guess against one.",
@@ -24219,12 +24222,12 @@
     {
      "title": "privacydatamap.org Privacy notice",
      "url": "https://privacydatamap.org/privacy/",
-     "version": "Last updated 30 December 2026"
+     "version": "Last updated 31 December 2026"
     }
    ],
    "recipients": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "Cloudflare, its processor. Anthropic, for reviews that disagree or have a comment. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
+    "statement": "The people who help run it. Cloudflare, its processor. Anthropic, for reviews that disagree or have a comment. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
    },
    "regions": {
     "source": "https://privacydatamap.org/privacy/#processors",
@@ -24253,13 +24256,18 @@
     },
     {
      "data": "Reviews on the site",
-     "period": "As long as the entry exists. The email address is discarded once the confirmation is sent; its fingerprint stays while the review counts. Network fingerprints last 30 or 90 days. Unconfirmed reviews are deleted within two days",
+     "period": "As long as the entry exists. The email address stays in Cloudflare's delivery log for 31 days; its fingerprint stays while the review counts. Network fingerprints last 30 or 90 days. Unconfirmed reviews go within two days",
      "source": "https://privacydatamap.org/privacy/#reviews"
     },
     {
      "data": "Privacy policy links sent on the site",
-     "period": "Up to 90 days, with a keyed network fingerprint kept for 30 days",
+     "period": "Until 90 days after it is dealt with, with a keyed network fingerprint kept for 30 days",
      "source": "https://privacydatamap.org/privacy/#policy-links"
+    },
+    {
+     "data": "History of decisions about reviews and requests",
+     "period": "For good. It doesn't record who sent a review; for one from GitHub it keeps the public issue or pull request number",
+     "source": "https://privacydatamap.org/privacy/#who-reads"
     },
     {
      "data": "Anthropic's copy of a review it read",

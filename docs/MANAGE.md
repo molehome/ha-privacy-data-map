@@ -137,7 +137,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | --- | --- | --- | --- |
 | 1 | Claude | Merge this with the branches for the 21 questions and review files, run every check, and show you the result. Read [Not built](#not-built) together | All green |
 | 2 | You, then Claude | **Feature releases need your approval.** GitHub → repository Settings → Environments → New environment `feature-release` → Required reviewers: yourself → untick "Allow administrators to bypass". Then a second one, `data-release`, with nothing set. Claude changes `release.yml` as in [below](#release-approval) | Actions → Release on a test branch stops and waits for you |
-| 3 | You | Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
+| 3 | You | **Done, 31 December.** Agree to the new text for the privacy notice ([below](#privacy-notice)). Claude publishes it, and checks our own entry against it | It is on the website |
 | 4 | Claude, with your yes | Apply `manage/schema.sql` to the live database. It only adds tables. Take note of the time first: D1 can go back to it (Time Travel, 30 days) | The tables are there and empty |
 | 5 | Claude, with your yes | Deploy the site's Worker with `MANAGE_HOOK` `"on"` in `site/wrangler.jsonc`, but without the binding `MANAGE`. Then make the Worker `privacydatamap-manage`: root `manage`, build `pip install --quiet pyyaml==6.0.3 jsonschema==4.26.0 && npm ci && python3 build_data.py`, deploy `npx wrangler deploy`, from `main` | `manage.privacydatamap.org/signin` opens |
 | 6 | You | Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, a second random code as Secret `TOTP_KEY`. It is needed for authenticator apps and for proving addresses. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
@@ -169,17 +169,16 @@ starts every hour, or from Actions → Publish decisions → Run workflow.
 
 ### Privacy notice
 
-It has to change before step 5. In short, for `site/src/privacy.html`:
+**Agreed by the maintainer and published on 31 December 2026**, before any other step. It is `site/src/privacy.html`: "Who reads what you send", the parts on GitHub reviewers, and "For people invited to the team".
 
-**Keep the two groups clearly apart** (maintainer, 30 December 2026): visitors and public reviewers on one side, people invited to the dashboard on the other. The team gets a section
-of its own, which opens by saying who it is for and that it doesn't apply to anyone else. The visitors' part never mentions passkeys, sign-in logs or stored addresses as if they were theirs.
-In the list below, the first three points are for visitors and reviewers, the rest for the team.
-
-- Reviews are read by a small team, not only the maintainer. They see answers, comments and pasted text, and the GitHub name for GitHub reviews. Never an email address.
-- When a dispute about our own policy is turned down, the reviewer's fingerprint is kept for up to 90 days with that decision, so that they can't be the one to overrule it.
-- If Claude is on: a review's answers, comment and pasted text, our entry and the policy's page are sent to Anthropic's API to prepare an analysis. No fingerprint, address or GitHub name is sent. Say where Anthropic processes it and how long it keeps it, from its current terms.
-- Team members: name, role, passkey (public part), the authenticator app's secret (encrypted), sign-ins and wrong codes for 90 days, a cookie that recognises their browser for 180 days, companies they work for, fingerprints of their addresses and accounts, and what they decided and when. The last stays; the rest goes when they leave, except the name in the history.
-- Team members who turn on the [morning email](#morning-email): their email address, encrypted, until they turn it off or leave. Say that it is only for the team, and that no reviewer's address is kept.
+- **Keep the two groups clearly apart** (maintainer): visitors and public reviewers on one side, the team in a section of its own, which says that it applies to nobody else.
+- It describes what the code does. **Changed what the dashboard stores, shows or how long it keeps it? Change the notice first**, and our own entry with it.
+- **Someone who left asks for their name to be replaced:** set `people.name` to "a former team member" for them, with the maintainer's yes. The history shows names from there. The history itself can't be changed. A reason that someone typed can still hold a name.
+- **Someone invited who never joins** stays in `people`, with a fingerprint, until an owner removes them. Nothing does that by itself.
+- **"Email preview" at Cloudflare stays off.** On, it keeps a copy of every invitation and sign-in code for about 7 days.
+- **Not in it yet: Claude.** Before Claude is turned on, it has to say that a review's answers, comment and pasted text, our entry and the policy's page go to Anthropic's API to prepare an analysis, that no fingerprint, address or GitHub name is sent, and where Anthropic processes it and how long it keeps it, from its current terms.
+- **Before the first person is invited:** if they are outside the UK and the EEA, the notice has to say so. They also need to agree to use what they see for this work only.
+- The morning email is described as not existing yet. Take that remark out when it does.
 
 ### Moving from the old page
 
