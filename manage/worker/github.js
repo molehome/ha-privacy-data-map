@@ -1,6 +1,6 @@
 // What GitHub tells us: issues and pull requests. Signed with a secret that only GitHub and this Worker have.
 import { intake, recordOf } from "./queue.js";
-import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, REPO, setting, sha256 } from "./util.js";
+import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, Refused, REPO, setting, sha256 } from "./util.js";
 import { DOMAIN_RE, readText } from "../../site/worker/index.js";
 
 const MAX_BODY = 1024 * 1024;
@@ -116,6 +116,23 @@ function entryOf(path) {
   return /^kb\/(?:evidence\/|endpoints\/)?([a-z0-9][a-z0-9_]{0,63})\.yaml$/.exec(path)?.[1] || null;
 }
 export const reviewOf = (path, login) => new RegExp(`^reviews/[a-z0-9_]+/(main|eu|gb|us|ca|au)/${login.toLowerCase()}\\.yaml$`).test(path);
+
+// The number behind a GitHub name. GitHub's API allows few questions from one address without an account, and at
+// Cloudflare many sites share an address. The link to someone's picture carries the same number, so ask that next.
+export async function accountNumber(login) {
+  const ask = (url, more) => fetch(url, { headers: { "user-agent": "privacydatamap-manage", ...more }, redirect: "manual", signal: AbortSignal.timeout(8000) }).catch(() => null);
+  const missing = () => new Refused("There’s no GitHub account with that name. Check the spelling.", 404);
+  const api = await ask(`https://api.github.com/users/${login}`, { accept: "application/vnd.github+json" });
+  if (api?.status === 404) throw missing();
+  const id = api?.ok ? (await api.json().catch(() => null))?.id : null;
+  if (Number.isInteger(id)) return id;
+  const picture = await ask(`https://github.com/${login}.png`);
+  if (picture?.status === 404) throw missing();
+  const number = /^https:\/\/avatars\.githubusercontent\.com\/u\/([1-9]\d{0,15})(?:\?|$)/.exec(picture?.headers.get("location") || "")?.[1];
+  if (number) return Number(number);
+  console.warn("GitHub didn't answer about a name", api?.status, picture?.status);
+  throw new Refused("GitHub didn’t answer. The name may be fine: try again in a few minutes.", 502);
+}
 
 // Public information, asked without an account, so it can be refused when many ask at once.
 async function changedFiles(number) {

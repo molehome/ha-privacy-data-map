@@ -3,7 +3,7 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { addPerson, addReview, DATA, DAY, finger, HASH, insert, makeEnv, POLICY } from "./fakes.mjs";
-import { call, get } from "./client.mjs";
+import { call, get, post } from "./client.mjs";
 import { ask, pageText, readPage, runOne } from "../worker/ai.js";
 import { PUBLISH_TOKEN } from "../worker/publish.js";
 import { expireLeases, intake, syncReview } from "../worker/queue.js";
@@ -24,6 +24,38 @@ globalThis.fetch = async (url, init) => {
 test.after(() => { globalThis.fetch = realFetch; });
 beforeEach(() => { env = makeEnv(); files = ["reviews/thing/gb/rita.yaml"]; claude = null; console.warn = () => {}; console.error = () => {}; });
 const rows = (sql, ...a) => env.DB.raw.prepare(sql).all(...a).map((r) => ({ ...r }));
+
+// ---------------------------------------------------------------- your GitHub name
+test("a GitHub name is found by its picture when GitHub's API is busy", async () => {
+  const before = globalThis.fetch;
+  const at = (location) => () => new Response(null, { status: 302, headers: { location } });
+  const picture = at("https://avatars.githubusercontent.com/u/77?v=4");
+  const busy = () => new Response("", { status: 403 });
+  const none = () => new Response("", { status: 404 });
+  const never = () => { throw new Error("not needed"); };
+  try {
+    for (const [api, image, status] of [
+      [() => Response.json({ id: 77 }), never, 303],
+      [busy, picture, 303],
+      [() => { throw new Error("timed out"); }, picture, 303],
+      [none, never, 404],
+      [busy, none, 404],
+      [busy, busy, 502],
+      [busy, at("https://evil.example/u/77?v=4"), 502],
+      [busy, at("https://avatars.githubusercontent.com/in/77?v=4"), 502],
+    ]) {
+      env = makeEnv();
+      const owner = await addPerson(env, "owner", "Olive");
+      globalThis.fetch = async (url) => {
+        if (url === "https://api.github.com/users/rita") return api();
+        if (url === "https://github.com/rita.png") return image();
+        throw new Error(`unexpected request to ${url}`);
+      };
+      assert.equal((await post(env, owner, "/account/identity", { who: "@rita" })).status, status);
+      assert.deepEqual(rows("SELECT hash FROM person_identities WHERE kind = 'github'"), status === 303 ? [{ hash: finger("github:77") }] : []);
+    }
+  } finally { globalThis.fetch = before; }
+});
 
 // ---------------------------------------------------------------- webhook
 const REPO = { full_name: "molehome/ha-privacy-data-map" };

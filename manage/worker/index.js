@@ -7,7 +7,7 @@ import * as auth from "./auth.js";
 import * as codes from "./codes.js";
 import { codesOn } from "./totp.js";
 import { decide, loadItem, overrule, recommend, setPolicy, whyBlocked } from "./decide.js";
-import { webhook } from "./github.js";
+import { accountNumber, webhook } from "./github.js";
 import * as pages from "./pages.js";
 import { claimApproved, fromWorkflow, report, startPublishing } from "./publish.js";
 import { takeBack } from "./publish.js";
@@ -100,10 +100,8 @@ async function addIdentity({ env, user, form }) {
   const login = who.replace(/^@/, "");
   if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Refused("That doesn’t look like a GitHub user name.");
   // Fingerprints are of the account's number, which stays the same when the name changes.
-  const res = await fetch(`https://api.github.com/users/${login}`, { headers: { accept: "application/vnd.github+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(8000) }).catch(() => null);
-  const found = res?.ok ? await res.json() : null;
-  if (!Number.isInteger(found?.id)) throw new Refused("GitHub didn’t find that name, or didn’t answer. Try again later.", 502);
-  const hash = await fingerprint(env, `github:${found.id}`);
+  const number = await accountNumber(login);
+  const hash = await fingerprint(env, `github:${number}`);
   await env.DB.batch([
     env.DB.prepare("INSERT INTO person_identities (person_id, hash, kind) VALUES (?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, hash, "github"),
     logStatement(env, { person: user.id, kind: "team", action: "identity_added" }),
