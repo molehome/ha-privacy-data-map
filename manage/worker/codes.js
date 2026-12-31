@@ -2,7 +2,7 @@
 // their own address, and the six digits from the app. A number alone would be one thing, and one that can be guessed.
 import * as auth from "./auth.js";
 import { DAY, esc, fingerprint, logStatement, randomToken, Refused, sameSecret, sha256 } from "./util.js";
-import { base32, codesOn, digits, lock, lockShown, mailCode, mailHash, newSecret, picture, SAVE_SHOWN, setupLink, stepOf, unlock } from "./totp.js";
+import { base32, codesOn, digits, lock, lockShown, mailCode, mailHash, newSecret, picture, readShown, SAVE_SHOWN, setupLink, stepOf, unlock } from "./totp.js";
 
 const CODE_MS = 10 * 60 * 1000;
 const TRIES = 5; // for one emailed code, and for one new secret
@@ -131,6 +131,13 @@ export async function addressStart(env, user, body, now = Date.now()) {
   const email = await fingerprint(env, `email:${address.normalised}`);
   const mail = await sendProof(env, user, address, flow, "Here is the code to add this address to your account:", now);
   return { body: { ok: true }, cookies: [await auth.startFlow(env, { challenge: randomToken(), purpose: "address", person: user.id, via: "signed-in", flow, mail, email, shown: await lockShown(env, user.id, email, address.address), ms: CODE_MS }, now)] };
+}
+// A code that is still on its way, so that the box for it is there again when the page was opened anew.
+export async function waiting(request, env, user, now = Date.now()) {
+  const flow = auth.cookie(request, auth.FLOW);
+  const row = flow && (await env.DB.prepare("SELECT email_hash AS hash, shown, expires_at FROM challenges WHERE flow_hash = ? AND purpose = 'address' AND person_id = ? AND tries < ? AND expires_at > ?")
+    .bind(await sha256(flow), user.id, TRIES, now).first());
+  return row ? { to: await readShown(env, user.id, row), until: row.expires_at } : null;
 }
 export async function addressVerify(request, env, user, body, now = Date.now()) {
   if (!codesOn(env)) throw off();

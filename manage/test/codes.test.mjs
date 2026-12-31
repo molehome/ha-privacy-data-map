@@ -131,6 +131,21 @@ test("people see the addresses and GitHub names they added, and nobody else does
   assert.equal(rows("SELECT 1 FROM person_identities WHERE person_id = ?", id).length, 3, "and doesn't add a second");
 });
 
+test("the box for an emailed code is still there after the page is opened again", async () => {
+  const { b } = await member();
+  const page = async (who) => (await (await get(env, who, "/account")).text());
+  assert.match(await page(b), /<form data-code="address" class="stack" hidden>/);
+  await b.send("/auth/address/start", { email: "other@example.com" });
+  const html = await page(b);
+  assert.match(html, /<form data-code="address" class="stack">/);
+  assert.ok(html.includes("We emailed a code to <strong>other@example.com</strong>"));
+  assert.equal((await b.send("/auth/address/verify", { mail: mailed() })).status, 200);
+  assert.match(await page(b), /<form data-code="address" class="stack" hidden>/, "gone once used");
+  await b.send("/auth/address/start", { email: "third@example.com" });
+  env.DB.raw.exec("UPDATE challenges SET expires_at = 1");
+  assert.match(await page(b), /<form data-code="address" class="stack" hidden>/, "and once it has run out");
+});
+
 test("an address they only review with never gets sign-in codes", async () => {
   const { b, key, id } = await member();
   assert.equal((await post(env, b, "/account/identity", { who: "other@example.com" })).status, 400, "an address has to be proven");

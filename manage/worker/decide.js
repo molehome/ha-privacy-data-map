@@ -207,8 +207,9 @@ export async function decide(env, user, id, form, now = Date.now()) {
       throw new Refused("You've already said this doesn't fit. Someone else has to agree.", 403);
     } else {
       result = { ...result, verdict: action };
-      also.push(DB.prepare(`UPDATE reviews SET status = 'confirmed', held_reason = NULL WHERE id = ?2 AND status = 'held' AND held_reason = 'servers' AND ${ifDone}`).bind(op, item.ref));
     }
+    // Someone has looked, so the review counts, whatever they said: it did nothing wrong. Only "doesn't fit" itself waits for a second person.
+    also.push(DB.prepare(`UPDATE reviews SET status = 'confirmed', held_reason = NULL WHERE id = ?2 AND status = 'held' AND held_reason = 'servers' AND ${ifDone}`).bind(op, item.ref));
   } else if (item.kind === "first_pr") {
     // Without the list we can't tell whose review it is, or whether it is about our own policy.
     if (action !== "reject" && !d.payload.files) throw new Refused("GitHub didn’t say which files this changes, so it can’t be approved here. Decide on GitHub.", 409);

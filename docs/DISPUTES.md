@@ -44,7 +44,7 @@ date, which statements, and the reason. Never the reviewer or their words. It is
 A review sent as a [pull request](../reviews/README.md) also says whether the servers in the code fit what the policy says. The answer is in `reviews.servers`,
 as `{"verdict", "version", "note"}`. `version` is that of the list of servers.
 
-- `doesnt_fit` with nothing disputed: the review is **held**, with `held_reason` `servers`. It isn't a dispute, and the entry never shows Disputed for it.
+- `doesnt_fit` with nothing disputed: the review is **held**, with `held_reason` `servers`. It isn't a dispute, and the entry never shows Disputed for it. On the dashboard, the first answer from a person lets the review count, also "doesn't fit".
 - `doesnt_fit` beside a disputed statement: the statement is a dispute as usual. The servers are one more thing to look at.
 - `fits` and `cant_tell` change nothing.
 

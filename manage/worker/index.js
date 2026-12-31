@@ -44,7 +44,7 @@ const go = (to, cookies = []) => {
 // What a page says after something was done. By key, so that a link can't put words on the page.
 const NOTES = {
   accept: "Accepted. It’s published at the next run.", counted: "Accepted. The review counts now.", release: "Released. It stays here until it’s settled.", reject: "Rejected.", dismiss: "Comment dismissed. The review stays as it was.",
-  undo: "Taken back. Nothing was published.", approve: "Approved. It’s merged at the next run.", first: "Noted. It needs a second person who agrees.", settled: "Settled.", claimed: "It’s yours for a day.", passed: "Passed on. Anyone can take it.",
+  undo: "Taken back. Nothing was published.", approve: "Approved. It’s merged at the next run.", first: "Noted, and the review counts. “Doesn’t fit” itself needs a second person who agrees.", settled: "Settled.", claimed: "It’s yours for a day.", passed: "Passed on. Anyone can take it.",
   way: "Removed. You were signed out everywhere else.", app: "Your authenticator app is ready.", others: "You’re signed out everywhere else.",
   taken: "Someone else was quicker.", noted: "Added.", link: "Link saved.", invited: "Invitation sent.", sent: "New link sent.", role: "Role changed.", removed: "Removed. They were signed out everywhere.", saved: "Saved.", trusted: "Trusted.", untrusted: "No longer trusted.", overruled: "It’s back in the queue, and your reason is published.",
 };
@@ -194,7 +194,7 @@ export const ROUTES = [
   R("GET", "/requests", "helper", page("Requests", "/requests", (c) => pages.requests(c.env))),
   R("GET", "/health", "helper", page("Health", "/health", (c) => pages.health(c.env, c.user))),
   R("GET", "/team", "helper", page("Team", "/team", (c) => pages.team(c.env, c.user))),
-  R("GET", "/account", "helper", page("You", "/account", (c) => pages.account(c.env, c.user, codesOn(c.env)))),
+  R("GET", "/account", "helper", page("You", "/account", async (c) => pages.account(c.env, c.user, codesOn(c.env), await codes.waiting(c.request, c.env, c.user)))),
   R("POST", "/signout", "helper", async (c) => { await auth.signOut(c.env, c.user); return go("/signin", [auth.clearCookie]); }),
 
   R("POST", "/items/:id/claim", "helper", async (c) => {

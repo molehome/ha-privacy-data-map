@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-31 | **DNS lookups and medal downloads are set up in the panel, not under Configure.** For the next feature version, planned in [NEXT.md](NEXT.md#the-panel-in-the-next-feature-version) | Maintainer. The DNS tab only shows once it is set up, so people never learn that it exists, and the medal switch is in two places |
+| 2026-12-31 | **A review counts as soon as one person has looked at its servers**, also when they say "doesn't fit". That finding still needs a second person | Maintainer. While he is alone nobody could be the second, so the review stayed on hold although its sender did nothing wrong |
 | 2026-12-31 | **0.2.0 comes out on 31 December**, without the couple of days at home that were planned for beta 29. *Amends "early January"* | Maintainer. The Marketplace offers Privacy Data Map by default since 29 December, and new people were seeing 0.1.2. The code is beta 29's but for the version number |
 | 2026-12-31 | **People on the team see the email addresses and GitHub names they added to the dashboard**, each only their own. Kept encrypted. *Replaces "only the fingerprint is kept", for the team only: a reviewer's address is still never stored* | Maintainer: someone signed in needs to see what is recorded about them. A count didn't say which were missing |
 | 2026-12-31 | **0.2.0 comes out before Home Assistant 2027.1, and doesn't wait for a test on it.** The oldest version we support stays 2026.10 | Maintainer, who would also have accepted 2026.11. It wasn't needed: beta 29's code passes every test on 2026.10.4, 2026.11.3 and 2026.12.4. The first beta of 2027.1 showed no problems with beta 28's code |

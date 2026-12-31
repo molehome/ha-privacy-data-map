@@ -256,7 +256,9 @@ test("“doesn't fit” needs two different people", async () => {
   const { review, item } = await queue(servers);
   await decide(ed, item, "doesnt_fit");
   assert.equal(itemOf(review, "servers").state, "needs_decision");
-  assert.equal(one("SELECT status s FROM reviews").s, "held");
+  assert.equal(one("SELECT status s FROM reviews").s, "confirmed", "the review counts at once");
+  await reconcile(env);
+  assert.ok(itemOf(review, "servers").first_by === ed.id && itemOf(review, "servers").state === "needs_decision", "and the finding still waits after the nightly check");
   assert.equal((await decide(ed, item, "doesnt_fit")).status, 403, "the same person again");
   assert.equal((await decide(hal, item, "doesnt_fit")).status, 403, "a helper");
   assert.match(await (await get(env, eve, `/?item=${item.id}`)).text(), /<strong>Ed<\/strong> says it doesn’t fit/);
@@ -270,7 +272,7 @@ test("“doesn't fit” from one person in two tabs at once is still one person"
   const { review, item } = await queue(servers);
   await Promise.all([decide(ed, item, "doesnt_fit"), decide(ed, item, "doesnt_fit"), decide(ed, item, "doesnt_fit")]);
   assert.equal(itemOf(review, "servers").state, "needs_decision");
-  assert.equal(one("SELECT status s FROM reviews").s, "held");
+  assert.equal(one("SELECT COUNT(*) n FROM decisions WHERE action = 'doesnt_fit_first'").n, 1);
 });
 
 test("the second person can disagree, alone", async () => {

@@ -7,9 +7,9 @@ and queue; this page has what you need first.
 
 | | |
 | --- | --- |
-| Latest release | v0.1.2 (29 December): v0.1.1 with new install steps in its README, nothing else. v0.1.1 (same day) was the privacy and safety fixes, on v0.1.0's code. Both made from a temporary branch, because `main` holds 0.2.0 |
-| Next release | **0.2.0, in early January. Don't build it before the maintainer says so.** `main` is prepared: no beta check, no beta wording, notes written. `manifest.json` stays at a beta version until then, so that nothing can publish it by accident |
-| Latest beta | v0.2.0b29 (b28 plus two privacy fixes: what sharing leaves out, and a repair that named an address). Before it, b28 (b27 plus fixes: old medal downloads, "Depends on your setup", three entries out). Before it, b27 (b26 plus the 21 fixed questions, AI-read Bronze, and what still needs a review in the panel). Before it, b26 (b25 plus an end-of-learning card that lists its findings by name, and says when an integration that isn't installed was removed), 0.2.0 but for its number (feature freeze from b18 to 30 December: fixes, data and documentation only, except how often medals are downloaded, one switch for sharing and a countable release file, which the maintainer asked for): where integrations go worked out from [addresses](DESIGN.md#where-an-integration-goes), answers for unknown connections, an Exposures page you can act on, self-hosted services shown as local, the What you send page ([design](DESIGN.md#what-you-send)), integrations set up in YAML, outside AI tools, optional [sharing](SHARING.md), and DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole, with alerts and an Activity entity for automations. Steps 3a to 3c of [the design](DNS-INTEGRATION.md) are done |
+| Latest release | **v0.2.0 (31 December, 17:55 UTC).** b29's code but for the version number. [What it brings](releases/v0.2.0.md) |
+| Next release | Data releases (0.2.1, 0.2.2…) start by themselves. The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
+| Latest beta | v0.2.0b29, now behind the release |
 | Running at | The maintainer's own Home Assistant, reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
 
@@ -140,22 +140,18 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 - Build the [morning email](MANAGE.md#morning-email), ready before the switch.
 - Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on. Claude comes later, with a monthly limit and the notice changed first.
 
-### 3. Before 0.2.0
+### 3. 0.2.0 is out: the days after
 
-1. **Beta 29: released on 31 December**, the same day as b28, after a security review of all the code ([what it fixes](releases/v0.2.0b29.md)). So that what is released is what was tested, anything but data added after it needs another beta, or a good reason.
-2. **The latest beta runs well** on the maintainer's own system. Look for false alerts.
-3. **Upgrade from every published version again**: `python scripts/upgrade_versions.py /tmp/upgrades`. Done for beta 29's code on 31 December: no problems. **0.2.0 comes out before Home Assistant 2027.1** (maintainer, 31 December), so the final 2027.1 is tested after the release. Its first beta, 2027.1.0b0, was tried on 31 December with `main`: the tests, the demo home, an upgrade from 2026.12.4, and the update to b28's code from each of the 30 versions published by then (also on 2026.12.4) had no problems. **Once the final 2027.1 is out, after 0.2.0:** all of that again with `scripts/demo_home.py`, and open the DNS lookups and Sharing tabs, which were not opened on the beta. They show only when a DNS server is set up.
-4. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). The maintainer is asking someone (31 December). When it arrives, check the comment and the dashboard's queue before he merges it, and the website after. A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
-5. **Build it only when the maintainer says so**, in early January. Set `manifest.json` to 0.2.0; take the note at the top and "Which version has what" out of
-   the README, and "which isn't out yet" out of the guide; take "the next version" and both "Coming in version 0.2.0" out of `site/build.py`; run the tests; push; then the maintainer
-   runs Actions → Release and approves it. Afterwards, update "Latest release" here and in [NEXT.md](NEXT.md).
+1. **Watch for reports**: issues on GitHub, and the maintainer's own system, which ran b29 for only three hours before the release. A fix in code is a feature release: he numbers it.
+2. **When the final Home Assistant 2027.1 is out** (planned for 6 January): `python scripts/upgrade_versions.py /tmp/upgrades` and `scripts/demo_home.py` on it. Open the DNS lookups and Sharing tabs too: they show only when a DNS server is set up, and weren't opened on its first beta. That beta showed no problems with b28's code.
+3. **One real review by pull request** from a second account ([why](#reviews-by-pull-request)). The maintainer is asking someone (31 December). When it arrives, check the comment and the dashboard's queue before he merges it, and the website after. A real review through the website form is worth sending too: the bot check stopped the test browser on 30 December.
+4. **[The panel](NEXT.md#the-panel-in-the-next-feature-version)**, for the next feature version.
 
-### 4. After 0.2.0
+### 4. Later
 
-- Automatic data releases start by themselves.
 - The dashboard [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep).
 - What else the dashboard can't do yet: [Not built](MANAGE.md#not-built).
-- Find someone who runs AdGuard Home, and someone who runs Pi-hole. 0.2.0 doesn't wait for this (maintainer, 31 December). Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
+- Find someone who runs AdGuard Home, and someone who runs Pi-hole. 0.2.0 came out without it. Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
 - Turn every unidentified domain into a data fix: `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`, then `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`.
 - Delete the branch `next`, with the maintainer's yes. It only holds the detailed history of 30 December.
 
@@ -166,7 +162,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 | Task | When | State |
 | --- | --- | --- |
 | Disputed reviews | Daily, 19:23 UK | Updated 30 December: also finds reviews held for their servers |
-| Learning results and 0.2.0 readiness | Daily, 10:10 UK | Reads and reports only. Its last open question is settled: ten homes. Switch it off after 0.2.0 |
+| Learning results and 0.2.0 readiness | Daily, 10:10 UK | Reads and reports only. Its last open question is settled: ten homes. **0.2.0 is out: the maintainer can switch it off** |
 | Fortnightly sweep | Saturdays, 09:47 UK | Rewritten 30 December for the 21 questions and two readings, and **not run since**. 2 January only checks access; the first real run is 9 January. Read its report |
 
 ## Known, and expected
@@ -197,7 +193,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 - **Never call `async_should_expose`.** It reads like a question, but saves the answer. A test checks, and another compares settings before and after a scan.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
 - **Only the maintainer changes the first two version numbers or makes a beta.** Automation raises the last number, for data
-  only. Until 0.2.0 is out it releases nothing.
+  only.
 - **Every release must carry `privacy_data_map.zip`.** `hacs.json` tells the Marketplace to install it, so a release without it can't be installed.
   The Release workflow attaches it: never create a release by hand. Never rename the file: the maintainer's dashboard counts it by name.
 - **Never count medal downloads**, not even as a total. The privacy notice says nothing is kept about them.
@@ -249,8 +245,7 @@ Built on 30 December for 0.2.0. People review with Claude Code, Codex or by hand
 
 ## Release notes for 0.2.0
 
-[releases/v0.2.0.md](releases/v0.2.0.md) is ready, and written for people coming from 0.1.1 or 0.1.0 who never saw a beta. If anything changes
-before the release, change it too. The release workflow uses the file named after the version in `manifest.json`.
+[releases/v0.2.0.md](releases/v0.2.0.md), published on 31 December. A change to the file doesn't change the release on GitHub.
 
 ## How to work on it
 

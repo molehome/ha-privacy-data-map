@@ -213,7 +213,7 @@ With Claude off, analyses stop when the daily task does. People can settle every
   run and the review wouldn't reach the website. It needs to be callable from this run, and the site has to accept that. Until then an approved
   pull request comes back saying that it can be merged on GitHub.
 - **"Answer has changed"** has its page, decision and publishing, but nothing re-reads policies yet. Whatever does calls `intake()`.
-- **"Doesn't fit"** is kept here once two people agree. Nothing shows it publicly: where and how is a decision to make.
+- **"Doesn't fit"** is kept here once two people agree. The review itself counts from the first answer, so an owner without a team holds nothing up. Nothing shows it publicly: where and how is a decision to make.
 - **Changing a whole entry**, or adding a region to one. Only new worldwide or single-region entries, and corrections of statements. A link to a policy for an entry
   that exists is shown, and settled by hand.
 - **A new entry's servers** aren't scanned. Its file says so, and the next sweep fills it in.

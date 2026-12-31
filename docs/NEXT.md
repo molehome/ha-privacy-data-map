@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2026-12-31. v0.1.2 is the latest release; 0.2.0b29 is the latest beta, and `main` holds what will be 0.2.0. The maintainer decides when to build it. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
+Last updated: 2026-12-31. **v0.2.0 is the latest release**, out since 17:55 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## Waiting for the maintainer
@@ -13,17 +13,28 @@ Still to do, in this order, with the detail in [HANDOVER.md](HANDOVER.md#what-to
 1. **The management dashboard**, with publishing and Claude off: [launch steps](MANAGE.md#launch).
 2. **[Every entry with no medal](HANDOVER.md#go-back-through-every-entry-with-no-medal)**, checked again: did we do the right thing?
 3. **One real review by pull request** from a second account.
-4. **0.2.0 in early January**, after 0.2.0b29 has run on the maintainer's own home. Before it, upgrade from every published version again (`scripts/upgrade_versions.py`).
+4. **[The panel](#the-panel-in-the-next-feature-version)**, for the next feature version.
 
 Also asked for: [sending a missing region's policy on this site](HANDOVER.md#also-asked-for-a-missing-regions-policy-without-github), not only on GitHub.
 
 Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 
+## The panel in the next feature version
+
+Agreed by the maintainer on 31 December 2026, not started. A beta comes first. No new network calls, and nothing new is stored or sent.
+
+1. **The DNS lookups tab always shows.** Not set up: what it does, that it is off and stays on the local network, and a button **Set up DNS lookups**. Set up: **Change settings** and **Remove**.
+2. **The form stays Home Assistant's own**, because it asks for a password or token. The buttons open it. Check first how a panel can open it directly. If it can't, they go to the integration's page.
+3. **Remove asks first** and says what goes: what was learned, the saved token or password, and DNS community sharing, which can't do without it.
+4. **Medal downloads and DNS community sharing are turned on and off in the panel only**, on one tab, each with what it sends. They leave Configure. Someone who had them on keeps them on.
+5. Configure keeps the DNS form, and says where the rest is. So does the text shown at first setup, the README, the guide, the website and the privacy notice, wherever they mention Configure.
+6. Test on invented homes: nothing set up, only medals, DNS with and without sharing, and updating from 0.2.0 with each of them on.
+
 ## State
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.1.2 released 2026-12-29, after v0.1.1 the same day and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). `main` holds what will be 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: the maintainer builds it in early January |
+| Integration (`custom_components/privacy_data_map`) | v0.2.0 released 2026-12-31, after v0.1.2 and v0.1.1 on 2026-12-29 and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). New in 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: [the panel](#the-panel-in-the-next-feature-version) |
 | Knowledge base (`kb/`) | 206 entries, 246 policies counting each region's, every one asked the [21 fixed questions](../kb/_questions.yaml) on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 18 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. 217 policies are Bronze, each with a record in `kb/readings.json` ([the standard](AI-REVIEW.md)) |
 | What each integration does | A paragraph under the name of all 206 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
@@ -34,7 +45,7 @@ Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work 
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
 | Disputed reviews | A daily scheduled task analyses each one for the maintainer and publishes the corrections he accepts ([how](DISPUTES.md)), since 2026-12-25 |
-| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, deployed 2026-12-31, **with publishing and Claude off** (next: compare its queue with the old page, then launch step 8, the webhook): [launch steps and what isn't built](MANAGE.md#launch). After the website, with publishing off. After 0.2.0 it [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep) |
+| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, deployed 2026-12-31, **with publishing and Claude off** (next: compare its queue with the old page): [launch steps and what isn't built](MANAGE.md#launch). After the website, with publishing off. After 0.2.0 it [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep) |
 | DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, three of them without an entry, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. Tests run on HA 2026.12.4 with the official `pytest-homeassistant`. 2026.10, the oldest version we support, is no longer tested by itself. Tried by hand on 31 December with beta 29's code: every test passed on 2026.10.4 and 2026.11.3. CodeQL scans everything except `tests/` and `site/test/` |
 
@@ -54,10 +65,10 @@ An automatic release happens when all of these hold (`scripts/shared_answers.py`
 - the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
 
 It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
-Expected: 0.2.0 in the first week of January 2027, by the maintainer, then 0.2.1 from 9 January.
+0.2.0 came out on 31 December 2026. Expected: 0.2.1 from 9 January.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
-the next beta or 0.2.0. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.
+the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.
 
 **Downloads** of `privacy_data_map.zip` are the count of homes, from 0.2.0b23 on. Each home fetches a release once, so one release's
 total is roughly the homes that moved to it. Reinstalls and bots add to it, and homes that skip a version are missing from it.

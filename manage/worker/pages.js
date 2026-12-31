@@ -181,7 +181,7 @@ function effect(d) {
     dispute: `Accept: the wording above ${later}, and the review counts.${review?.status === "held" ? " Release: the entry shows Disputed, and this stays here." : " The entry shows Disputed until this is settled."} Reject: the review is deleted for good.${isOwn(item.domain) ? " It is about our own policy, so with Reject your reason is published on our entry: don’t say who they are or quote them." : ""}`,
     comment: `Accept: the wording above ${later}. The entry’s other reviews stop counting. Dismiss: the review stays as it was.`,
     held: "Accept: the review counts now. Reject: it is deleted for good.",
-    servers: "Any answer lets the review count. “Doesn’t fit” needs a second person to agree. It is kept here: the website doesn’t show it.",
+    servers: "Any answer lets the review count at once. “Doesn’t fit” is noted, and waits here for a second person to agree. The website doesn’t show it.",
     first_pr: "Approve: it is merged at the next run, if it holds only the sender’s own review files, nothing was pushed since and every check passed. Until merging by itself is turned on, it comes back saying that someone can merge it on GitHub.",
     changed_answer: `Accept: the wording above ${later}. The entry’s reviews stop counting.`, overruled: `Accept: the wording above ${later}.`,
     new_entry: `Publish: the entry ${later}, without a medal until it has been read twice.`,
@@ -479,7 +479,7 @@ ${people.results.map((p) => `<tr><th scope="row">${esc(p.name)}</th><td>${ROLE[p
 }
 
 const HOW = { passkey: "With a passkey", code: "With an emailed code and the app", code_refused: "Refused: a wrong code from the app" };
-export async function account(env, user, codes = false) {
+export async function account(env, user, codes = false, waiting = null) {
   const [keys, app, signins, others, ids, companies] = await Promise.all([
     env.DB.prepare("SELECT id, created_at, used_at FROM passkeys WHERE person_id = ? ORDER BY created_at").bind(user.id).all(),
     env.DB.prepare("SELECT created_at, used_at FROM totp WHERE person_id = ?").bind(user.id).first(),
@@ -503,8 +503,8 @@ ${app && !keys.results.length ? "<p><strong>Add a passkey as well.</strong> Some
 <p class="muted">Something you don’t recognise? Remove that way in, and tell the owner.</p>${others.n ? `<form method="post" action="/account/signout-others">${button(`Sign out ${many(others.n, "other browser", "other browsers")}`)}</form>` : ""}</section>
 <section class="card"><h2>Your own reviews</h2><p>You can’t decide on reviews you sent. Add every email address and GitHub account you review with. Only you can see this list.</p>
 ${list("email", "Email addresses", "One you added before we could show it. Add it again to see it here.")}${list("github", "GitHub accounts", "One you added before we could show it. Add it again to see it here.")}
-${codes ? `<form data-prove class="stack">${box("email", "", "An email address you review with", 254)}<button class="btn">Email me a code</button></form>
-<form data-code="address" class="stack" hidden>${eight}<button class="btn go">Add this address</button></form>` : ""}
+${codes ? `<form data-code="address" class="stack"${waiting ? "" : " hidden"}>${waiting ? `<p role="status">We emailed a code to ${waiting.to ? `<strong>${esc(waiting.to)}</strong>` : "the address you gave"}. It works until ${esc(when(waiting.until))}.</p>` : ""}${eight}<button class="btn go">Add this address</button></form>
+<form data-prove class="stack">${box("email", "", waiting ? "Another email address, or a new code" : "An email address you review with", 254)}<button class="btn">Email me a code</button></form>` : ""}
 <form method="post" action="/account/identity" class="stack">${box("who", "", "Your GitHub user name", 40)}${button("Add")}</form></section>
 <section class="card"><h2>Companies you work for</h2><p>${companies.results.map((c) => esc(c.company)).join(", ") || "None given."}</p><form method="post" action="/account/company" class="stack">${box("company", "", "A company’s name", 100)}${button("Add")}</form><p class="muted">You won’t be able to decide about it. Only the owner can take one off the list.</p></section>`;
 }
