@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-31 | **0.2.0 comes out on 31 December**, without the couple of days at home that were planned for beta 29. *Amends "early January"* | Maintainer. The Marketplace offers Privacy Data Map by default since 29 December, and new people were seeing 0.1.2. The code is beta 29's but for the version number |
 | 2026-12-31 | **People on the team see the email addresses and GitHub names they added to the dashboard**, each only their own. Kept encrypted. *Replaces "only the fingerprint is kept", for the team only: a reviewer's address is still never stored* | Maintainer: someone signed in needs to see what is recorded about them. A count didn't say which were missing |
 | 2026-12-31 | **0.2.0 comes out before Home Assistant 2027.1, and doesn't wait for a test on it.** The oldest version we support stays 2026.10 | Maintainer, who would also have accepted 2026.11. It wasn't needed: beta 29's code passes every test on 2026.10.4, 2026.11.3 and 2026.12.4. The first beta of 2027.1 showed no problems with beta 28's code |
 | 2026-12-31 | **0.2.0 doesn't wait for someone to try AdGuard Home or Pi-hole at home.** The release notes say that they haven't been, and ask people to report anything odd | Maintainer. Both readers pass against the real servers, and DNS lookups are off until someone turns them on |

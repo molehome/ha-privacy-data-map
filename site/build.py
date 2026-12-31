@@ -618,15 +618,14 @@ def screenshots_section() -> str:
     return f"""
 <section class="wrap shots" aria-labelledby="shots-h">
   <h2 id="shots-h">See it in Home Assistant</h2>
-  <p class="lede">A Privacy page in the sidebar, for administrators. These are from a demo home, not a real one, and show
-  the next version, 0.2.0.</p>
+  <p class="lede">A Privacy page in the sidebar, for administrators. These are from a demo home, not a real one.</p>
   <figure class="shot shot-main">{shot("record", 1240, 1010)}
     <figcaption><strong>Record of processing.</strong> Every integration, whether it reaches a cloud, the personal
     data it handles, and who receives it, with the medal that shows whether people have checked the entry.</figcaption>
   </figure>
   <figure class="shot shot-main">{shot("automations", 1208, 1059)}
     <figcaption><strong>What you send.</strong> What your own automations, scripts, dashboards and AI instructions send,
-    and which company receives it. Coming in version 0.2.0.</figcaption>
+    and which company receives it.</figcaption>
   </figure>
   <div class="shot-pair">
     <figure class="shot">{shot("exposures", 1208, 532)}
@@ -672,7 +671,7 @@ def home(entries: list[dict]) -> str:
       <div><dt>Which integrations reach the internet</dt><dd>Cloud, local or internal, from each integration's own declaration and your settings.</dd></div>
       <div><dt>What personal data is involved</dt><dd>Location, cameras and voice, occupancy, energy use, health and more, read from your entities.</dd></div>
       <div><dt>Who receives it, and where</dt><dd>The company responsible, where it says data is kept and for how long, linked to its own policy.</dd></div>
-      <div><dt>What you send yourself</dt><dd>What your automations, scripts, dashboards and AI instructions send, and which company receives it. Coming in version 0.2.0.</dd></div>
+      <div><dt>What you send yourself</dt><dd>What your automations, scripts, dashboards and AI instructions send, and which company receives it.</dd></div>
       <div><dt>What you have exposed</dt><dd>Voice assistants, AI agents, remote access, off-site backups and companion apps.</dd></div>
       <div><dt>When something new appears</dt><dd>A repair notice and an event the first time a new integration starts sending data out.</dd></div>
     </dl>
@@ -684,8 +683,8 @@ def home(entries: list[dict]) -> str:
   <ul>
     <li><strong>Change your setup.</strong> It only reads.</li>
     <li><strong>Make network calls you didn't ask for.</strong> The knowledge base ships inside the integration.
-    The exceptions are optional and off by default: <a href="/reviews/#live-medals">live medal updates</a> and, from
-    version 0.2.0, reading your own DNS server and <a href="/privacy/#sharing">DNS community sharing</a>.</li>
+    The exceptions are optional and off by default: <a href="/reviews/#live-medals">live medal updates</a>,
+    reading your own DNS server and <a href="/privacy/#sharing">DNS community sharing</a>.</li>
     <li><strong>Store your data.</strong> It keeps labels, counts and the names of automations and
     the like that send data out, on your own Home Assistant. Never values, messages or locations.</li>
   </ul>
