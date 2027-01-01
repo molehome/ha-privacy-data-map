@@ -419,7 +419,11 @@ class Scan:
         if domain == "input_text":
             self._named.add(state.name if state else entity_id)
             return {HELPER}
-        category = categorise(EntityFacts(entity_id, device_class))
+        category = categorise(
+            adapters.entity_facts(self.entities, entry, device_class)
+            if entry
+            else EntityFacts(entity_id, device_class)
+        )
         return ({category} if category else set()) | self._from_sources(
             entity_id, entry
         )

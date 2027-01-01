@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-01 | **A weight is health data only when something points to a body** ([DESIGN.md](DESIGN.md#data-category-rules)): the sensor's own name or key, or another sensor on its device. Before, every weight was | A user's 3D printer was listed as health data, because it weighs filament. Special category has to mean something. The price: a plain scale for people with nothing in its name is missed |
 | 2027-01-01 | **Nobody on GitHub gets a no without a reason.** Every no thanks the sender, says why and says how to try again. The dashboard refuses a rejection without it ([MANAGE.md](MANAGE.md#what-the-sender-is-told-on-github)) | Maintainer: "blind rejection is never good". The message was one flat sentence |
 | 2027-01-01 | **The dashboard keeps to the list of policy pages too.** What it publishes is added to `kb/_pages.yaml`, a page marked `person` is never opened, and `robots.txt` is read before any page ([MANAGE.md](MANAGE.md#pages-that-claude-may-open)) | The session that made the list asked for it. A page that isn't there fails a test, and would hold up everything published in the same run |
 | 2027-01-01 | **Under the dashboard's buttons, a coloured box says what each one posts on GitHub**, and what it closes ([MANAGE.md](MANAGE.md#what-the-sender-is-told-on-github)) | Maintainer. The message is public, and nobody could see it before pressing |

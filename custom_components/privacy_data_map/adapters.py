@@ -33,6 +33,7 @@ from homeassistant.loader import (
 )
 
 from .addresses import Found, Places, Reader, YamlSetup, hosts_in_code, read_yaml
+from .categories import WEIGHT, EntityFacts, measures_body
 from .endpoints import load_suffixes
 
 _LOGGER = logging.getLogger(__name__)
@@ -62,6 +63,35 @@ async def integrations(
             f"{__package__} integration lookup",
         )
     )
+
+
+def entity_facts(
+    entities: er.EntityRegistry,
+    entity: er.RegistryEntry,
+    device_class: str | None = None,
+) -> EntityFacts:
+    """Gather what the category rules need to know about a registered entity.
+
+    Only a weight needs more than the entity itself: what else its device measures
+    tells a person's scale from a parcel's. Switched-off sensors count, because the
+    device measures them all the same.
+    """
+    device_class = device_class or entity.device_class or entity.original_device_class
+    if device_class != WEIGHT:
+        return EntityFacts(entity.entity_id, device_class)
+    beside_body = entity.device_id is not None and any(
+        other.domain == "sensor"
+        and measures_body((other.entity_id.partition(".")[2], *_keys(other)))
+        for other in er.async_entries_for_device(
+            entities, entity.device_id, include_disabled_entities=True
+        )
+    )
+    return EntityFacts(entity.entity_id, device_class, _keys(entity), beside_body)
+
+
+def _keys(entity: er.RegistryEntry) -> tuple[str, ...]:
+    """Names an integration gives a sensor, the same in every language."""
+    return tuple(str(key) for key in (entity.translation_key, entity.unique_id) if key)
 
 
 @dataclass(slots=True)

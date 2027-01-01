@@ -28,6 +28,14 @@ Backlog for the dashboard: a reply to people whose review file is rejected after
 
 Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
 
+**In `main`, not released (1 January 2027):** [a weight is health data only when it is a body's](DECISIONS.md). The maintainer wants no release for now. Code on `main` [holds up data releases](#releases), so 0.2.1 waits until he numbers the next release. It needs a line in those release notes.
+
+Backlog for the data categories, from the same report (1 January 2027), none decided:
+
+- Every `camera` and `image` is "Images of people". A 3D printer's picture of the model to print is one too. It needs a rule that holds for any integration.
+- "Sleep" and "steps" in a name count as health. Machines have a sleep mode too, such as a litter box.
+- A user's ideas for the downloaded report: one table for local and one for cloud, and a risk score by policy, such as GDPR.
+
 ## The panel in the next feature version
 
 Agreed by the maintainer on 31 December 2026, not started. A beta comes first. No new network calls, and nothing new is stored or sent.

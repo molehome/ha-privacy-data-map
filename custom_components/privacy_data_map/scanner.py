@@ -25,7 +25,6 @@ from . import adapters, kb as kb_module
 from .addresses import Found, judge_addresses
 from .categories import (
     CATEGORY_LABELS,
-    EntityFacts,
     categorise,
     sort_categories,
 )
@@ -287,12 +286,7 @@ async def async_scan(  # noqa: PLR0912, PLR0915
         if entity.config_entry_id:
             entities_by_entry[entity.config_entry_id].append(entity.entity_id)
         entity_count_by_domain[entity.platform] += 1
-        category = categorise(
-            EntityFacts(
-                entity_id=entity.entity_id,
-                device_class=entity.device_class or entity.original_device_class,
-            )
-        )
+        category = categorise(adapters.entity_facts(entity_reg, entity))
         if category:
             categories_by_domain[entity.platform].add(category)
 

@@ -62,7 +62,11 @@ A field with no evidence shows **Unknown**. Connections are shown as Cloud, Loca
 | `climate`, `water_heater`; door, window, motion and presence `binary_sensor` | Occupancy patterns |
 | Energy, power, gas and water sensors | Energy and utility use |
 | `lock`, `alarm_control_panel` | Home security state |
-| Weight sensors, and sensors named for health data such as sleep, steps, heart rate or blood pressure | Health (special category) |
+| Sensors named for health data such as sleep, steps, heart rate or blood pressure | Health (special category) |
+| A weight sensor, if its own name or key says body or health, or its device also measures a body (BMI, body fat, impedance, heart rate) | Health (special category) |
+
+Any other weight gets no category. Filament, parcels, pet food and gas bottles are weighed too, and the unit doesn't tell them apart. **Known gap:** a scale for people that
+reports only a weight, with nothing in its name, isn't recognised.
 
 **Mismatch flag (Phase 3, only with DNS lookups on):** a lookup of a vendor domain by an integration declared `local_*` raises a repair. After a quiet learning period, a new domain that isn't a known host of a cloud integration raises an alert. See [DNS-INTEGRATION.md](DNS-INTEGRATION.md).
 

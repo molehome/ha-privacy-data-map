@@ -6,8 +6,13 @@ keeps the rules easy to test and to review.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
+import re
 from typing import Final
+
+WEIGHT: Final = "weight"
+_SEPARATORS: Final = re.compile(r"[^a-z0-9]+")
 
 LOCATION: Final = "location"
 IMAGES: Final = "images"
@@ -63,8 +68,6 @@ _SENSOR_ENERGY: Final = frozenset(
     {"current", "energy", "gas", "power", "volume_flow_rate", "water"}
 )
 
-_SENSOR_HEALTH: Final = frozenset({"weight"})
-
 # Words in an entity_id that suggest health data. Matched on whole
 # underscore-separated tokens so "sleep" matches "sleep_score" but
 # "weight" does not match "lightweight".
@@ -86,6 +89,29 @@ _HEALTH_PHRASES: Final = (
     ("oxygen", "saturation"),
 )
 
+# A weight is only health data when it is a body's. Filament, parcels, pet food
+# and gas bottles are weighed too, in the same units. So something else has to
+# point to a body: the sensor's own name, or another sensor on its device that
+# measures one. "Sleep" and "steps" aren't here: machines have those too.
+_BODY_WEIGHT_TOKENS: Final = frozenset({"body", "health"})
+_BODY_TOKENS: Final = frozenset(
+    {"bmi", "glucose", "heartrate", "hrv", "impedance", "spo2"}
+)
+_BODY_PHRASES: Final = (
+    *_HEALTH_PHRASES,
+    ("basal", "metabolic"),
+    ("basal", "metabolism"),
+    ("body", "mass"),
+    ("body", "water"),
+    ("bone", "mass"),
+    ("fat", "mass"),
+    ("fat", "ratio"),
+    ("heart", "pulse"),
+    ("lean", "mass"),
+    ("muscle", "mass"),
+    ("visceral", "fat"),
+)
+
 
 @dataclass(frozen=True, slots=True)
 class EntityFacts:
@@ -93,6 +119,10 @@ class EntityFacts:
 
     entity_id: str
     device_class: str | None = None
+    # Its names that don't depend on the user's language.
+    keys: tuple[str, ...] = ()
+    # Another sensor on the same device measures a body.
+    beside_body: bool = False
 
 
 def categorise(facts: EntityFacts) -> str | None:
@@ -107,7 +137,9 @@ def categorise(facts: EntityFacts) -> str | None:
         return OCCUPANCY
 
     if domain == "sensor":
-        if device_class in _SENSOR_HEALTH or _looks_like_health(object_id):
+        if _looks_like_health(object_id):
+            return HEALTH
+        if device_class == WEIGHT and _is_body_weight(facts, object_id):
             return HEALTH
         if device_class in _SENSOR_ENERGY:
             return ENERGY
@@ -115,13 +147,34 @@ def categorise(facts: EntityFacts) -> str | None:
     return None
 
 
+def measures_body(names: Iterable[str]) -> bool:
+    """Say whether any of a sensor's names is a measurement of a body."""
+    return any(_names_any(name, _BODY_TOKENS, _BODY_PHRASES) for name in names)
+
+
+def _is_body_weight(facts: EntityFacts, object_id: str) -> bool:
+    names = (object_id, *facts.keys)
+    return (
+        facts.beside_body
+        or measures_body(names)
+        or any(_names_any(name, _BODY_WEIGHT_TOKENS, ()) for name in names)
+    )
+
+
 def _looks_like_health(object_id: str) -> bool:
-    tokens = object_id.lower().split("_")
-    if _HEALTH_TOKENS.intersection(tokens):
+    return _names_any(object_id, _HEALTH_TOKENS, _HEALTH_PHRASES)
+
+
+def _names_any(
+    name: str, words: frozenset[str], phrases: tuple[tuple[str, ...], ...]
+) -> bool:
+    """Look for whole words, or words in a row, in a name or key."""
+    tokens = [token for token in _SEPARATORS.split(name.lower()) if token]
+    if words.intersection(tokens):
         return True
     return any(
-        tokens[i : i + len(phrase)] == list(phrase)
-        for phrase in _HEALTH_PHRASES
+        tuple(tokens[i : i + len(phrase)]) == phrase
+        for phrase in phrases
         for i in range(len(tokens))
     )
 

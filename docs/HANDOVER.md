@@ -9,6 +9,7 @@ and queue; this page has what you need first.
 | --- | --- |
 | Latest release | **v0.2.0 (31 December, 17:55 UTC).** b29's code but for the version number. [What it brings](releases/v0.2.0.md) |
 | Next release | Data releases (0.2.1, 0.2.2…) start by themselves. The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
+| Waiting in `main` | A fix in code: [whose weight is health data](NEXT.md#waiting-for-the-maintainer). Not to be released until the maintainer says so, and **it holds up data releases until then** |
 | Latest beta | v0.2.0b29, now behind the release |
 | Running at | The maintainer's own Home Assistant (b29 when this was written), reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
