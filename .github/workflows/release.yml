@@ -13,9 +13,9 @@ name: Release
 # who turned on beta versions are offered it. Worked out from the version, so a beta can't
 # go out as a normal release by mistake.
 #
-# A feature release waits until the maintainer approves it, on the run's own page. A data
-# release doesn't. scripts/shared_answers.py (not_data) tells them apart. The rule itself
-# is on GitHub, not here: Settings > Environments > feature-release.
+# Every release waits until the maintainer approves it, on the run's own page: data releases
+# too, whoever or whatever started them. The rule itself is on GitHub, not here: Settings >
+# Environments > feature-release. The job "kind" only tells him which of the two it is.
 on:
   push:
     tags: ["v*.*.*"]
@@ -46,13 +46,13 @@ jobs:
       - id: kind
         run: |
           kind=$(python3 scripts/shared_answers.py kind)
-          echo "This is a ${kind} release."
+          echo "This is a ${kind} release." | tee -a "$GITHUB_STEP_SUMMARY"
           echo "kind=${kind}" >> "$GITHUB_OUTPUT"
 
   release:
     needs: [checks, kind]
-    # Anything but a clear "data" waits. Never write the output here directly: empty would mean no environment, and no approval.
-    environment: ${{ needs.kind.outputs.kind == 'data' && 'data-release' || 'feature-release' }}
+    # Never work this out from anything: an empty name would mean no environment, and no approval.
+    environment: feature-release
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

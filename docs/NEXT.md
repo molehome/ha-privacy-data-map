@@ -28,7 +28,7 @@ Backlog for the dashboard: a reply to people whose review file is rejected after
 
 Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
 
-**In `main`, not released (1 January 2027):** [a weight is health data only when it is a body's](DECISIONS.md). The maintainer is happy for it to go out with the release expected on 9 January. Code on `main` [holds up data releases](#releases), so that one **won't start by itself**: after the sweep that morning, confirm the version number with him, write the notes with a line on this fix, start the Release workflow, and he approves it.
+**In `main`, not released (1 January 2027):** [a weight is health data only when it is a body's](DECISIONS.md). The maintainer is happy for it to go out with the release expected on 9 January. Code on `main` [holds up data releases](#releases), so that one **won't start by itself**: after the sweep that day, a one-time Claude task sets the version to **0.2.1** (his choice), writes the notes with a line on this fix, and starts the Release workflow. He approves it.
 
 Backlog for the data categories, from the same report (1 January 2027), none decided:
 
@@ -73,16 +73,16 @@ Version numbers are `first.second.last`.
 | | Who | What |
 | --- | --- | --- |
 | First and second number (`0.2.0`, `0.3.0`), and every beta | **The maintainer only** | Features and code. Set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, then run Actions → Release and approve it on the run's page ([why](MANAGE.md#release-approval)). A version like `0.2.0b1` goes out as a pre-release |
-| Last number (`0.2.1`, `0.2.2`) | Automatic: `share-leads.yml`, Saturdays 14:41 UTC | Data only: `kb.json` and `endpoints.json` |
+| Last number (`0.2.1`, `0.2.2`) | Prepared and started by `share-leads.yml`, Saturdays 14:41 UTC. **Waits for the maintainer's approval**, like every release | Data only: `kb.json` and `endpoints.json`. One exception: 0.2.1 has a fix in code |
 
-An automatic release happens when all of these hold (`scripts/shared_answers.py`):
+A data release is started when all of these hold (`scripts/shared_answers.py`):
 
 - the version in `manifest.json` is a normal one and already released, so never during a beta;
 - nothing in the integration but those two files has changed since. **Code on `main` holds up data releases until it is released**;
 - the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
 
 It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
-0.2.0 came out on 31 December 2026. Expected: 0.2.1 from 9 January.
+0.2.0 came out on 31 December 2026. Expected: 0.2.1 on 9 January.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.

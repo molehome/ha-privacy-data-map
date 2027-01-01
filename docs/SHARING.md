@@ -70,7 +70,7 @@ repair for an integration that says it is local. No knowledge-base entry changes
 A home that learned a pair itself keeps answering every 90 days, so a wrong listing can be outvoted. No code check is
 needed: homes already search the installed integration's code, and only answer when that finds nothing.
 
-**Releases.** The same workflow publishes data every two weeks: see [Releases](NEXT.md#releases). While the version is a
+**Releases.** The same workflow prepares a data release every two weeks, which the maintainer approves: see [Releases](NEXT.md#releases). While the version is a
 beta, the data is committed and waits for the maintainer's next release.
 
 **We don't contact other projects.** An earlier plan was to ask developers to document an address at 50 homes. Nobody would

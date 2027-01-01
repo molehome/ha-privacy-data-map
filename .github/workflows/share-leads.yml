@@ -2,8 +2,8 @@ name: Shared answers and data releases
 
 # Every Saturday afternoon, after the fortnightly knowledge-base sweep: adds the addresses
 # that ten or more homes agree on (opt-in sharing) to the data. Then, every two weeks at
-# most, publishes a release if the knowledge base or address data has changed and nothing
-# else has. It only raises the last of the three version numbers, and never makes or
+# most, prepares a release if the knowledge base or address data has changed and nothing
+# else has. The maintainer approves it before it goes out (release.yml). It only raises the last of the three version numbers, and never makes or
 # follows a beta. scripts/shared_answers.py holds the rules.
 #
 # Three jobs, so that the one that installs packages and runs the tests can't write here.

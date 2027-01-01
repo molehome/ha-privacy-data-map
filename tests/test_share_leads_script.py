@@ -240,14 +240,13 @@ def test_anything_unclear_waits_for_approval(repo: Repo, version: str) -> None:
     assert answers.not_data()
 
 
-def test_the_release_asks_for_approval_unless_it_is_clearly_data() -> None:
+def test_every_release_asks_for_approval() -> None:
+    """A fixed name: nothing that is worked out can lead around the approval."""
     import yaml
 
     jobs = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]
     assert set(jobs["release"]["needs"]) == {"checks", "kind"}
-    assert jobs["release"]["environment"] == (
-        "${{ needs.kind.outputs.kind == 'data' && 'data-release' || 'feature-release' }}"
-    )
+    assert jobs["release"]["environment"] == "feature-release"
     # Nothing before the approval can publish.
     assert jobs["kind"]["permissions"] == {"contents": "read"}
     assert jobs["checks"]["permissions"] == {"contents": "read"}

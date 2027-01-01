@@ -8,8 +8,8 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | **v0.2.0 (31 December, 17:55 UTC).** b29's code but for the version number. [What it brings](releases/v0.2.0.md) |
-| Next release | Data releases (0.2.1, 0.2.2…) start by themselves. The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
-| Waiting in `main` | A fix in code: [whose weight is health data](NEXT.md#waiting-for-the-maintainer). Goes out with the release expected on 9 January, which **won't start by itself** because of it: he confirms the number and approves the run |
+| Next release | 0.2.1 on 9 January, with one fix in code. Later data releases (0.2.2…) start by themselves. **Every release waits for the maintainer's approval.** The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
+| Waiting in `main` | A fix in code: [whose weight is health data](NEXT.md#waiting-for-the-maintainer). Goes out with the release expected on 9 January, which **won't start by itself** because of it: a one-time Claude task prepares it as 0.2.1 that afternoon, and he approves the run |
 | Latest beta | v0.2.0b29, now behind the release |
 | Running at | The maintainer's own Home Assistant (b29 when this was written), reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
@@ -241,7 +241,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 - **Changing what sharing sends means changing the consent.** Fields are pinned in `sharing.py`, `site/worker/share.js`, tests,
   the options screen, `docs/SHARING.md` and the privacy notice. Lowering the ten-home mark needs fresh consent too.
 - **Don't add a field to what is shared unless something is decided from it** (maintainer: "I really don't want any data that isn't highly useful").
-- **Nobody handles learned answers.** `share-leads.yml` adds them and releases by itself, so a listed address must stay weak
+- **Nobody handles learned answers.** `share-leads.yml` adds them by itself, and nobody looks at each one before a release, so a listed address must stay weak
   evidence: never Matched, never a "says it's local" repair. Keep that file's name: the site trusts only it.
 - **Name no integration in `addresses.py`.** If one is judged wrongly, fix the rule for all like it. A test checks.
 - **Hosts from the user's setup stay in memory and in the panel.** Beside the report, never in it. A test checks.
@@ -284,7 +284,7 @@ Built on 30 December for 0.2.0. People review with Claude Code, Codex or by hand
 ## How to work on it
 
 Standing instructions for Claude are in [CLAUDE.md](../CLAUDE.md). Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
-`docs/releases/v<version>.md`, push to `main` (pull first: data releases publish themselves on Saturdays), then run Actions → Release, and approve it on the run's page (Review deployments). It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
+`docs/releases/v<version>.md`, push to `main` (pull first: data releases are prepared on Saturdays), then run Actions → Release, and approve it on the run's page (Review deployments). It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
 version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use the version in `requirements_test.txt`, which Dependabot raises. Raise `home-assistant-frontend` by hand in the same change, to what that release pins: Dependabot leaves it alone. `scripts/upgrade_versions.py` updates an invented home from every published version, and back: run it before a normal release. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.

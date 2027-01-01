@@ -1,11 +1,11 @@
-"""Put new data in every home's hands, with nobody in between.
+"""Prepare new data for every home. The maintainer approves each release.
 
     python scripts/shared_answers.py update leads.json   write endpoints/observed.json
     python scripts/shared_answers.py release             prepare a data-only release, if one is due
     python scripts/shared_answers.py kind                "data" or "feature": what is about to be released
 
-share-leads.yml runs the first two every Saturday. release.yml asks the last: a feature
-release waits for the maintainer's approval. Only the last of the three version numbers is
+share-leads.yml runs the first two every Saturday. release.yml asks the last, to tell the
+maintainer what he is approving: every release waits for him. Only the last of the three version numbers is
 ever raised here: the maintainer sets the first two, and betas are never made here.
 
 Answers can be faked, so what this can do is
