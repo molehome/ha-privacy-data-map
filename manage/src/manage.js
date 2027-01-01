@@ -127,6 +127,11 @@ for (const b of document.querySelectorAll("button[data-suggest]")) {
   });
 }
 
+// The message that goes to GitHub, as it is typed.
+document.querySelector('textarea[name="reply"]')?.addEventListener("input", (event) => {
+  for (const el of document.querySelectorAll("[data-standard]")) el.textContent = event.target.value.trim() || el.dataset.standard;
+});
+
 // On a phone the menu scrolls sideways: show where we are.
 document.querySelector(".links [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
 

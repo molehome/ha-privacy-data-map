@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import time
+from urllib.parse import urlsplit
 import urllib.request
 
 import yaml
@@ -131,6 +132,30 @@ def correct(decision: dict, disputes) -> str:
         raise Problem(str(err)) from err
 
 
+def list_page(url: str) -> None:
+    """Put a policy page in kb/_pages.yaml, which has every one that an entry names. A test fails without it."""
+    path = KB / "_pages.yaml"
+    # The explanation at the top stays as it is.
+    top, _, body = path.read_text().partition("\n\n")
+    pages = yaml.safe_load(body) or {}
+    if url in pages:
+        return
+    host = urlsplit(url).hostname
+    closed = [
+        p["why"]
+        for u, p in pages.items()
+        if p["way"] == "person" and urlsplit(u).hostname == host
+    ]
+    # Nobody has compared it in other countries yet. If it can't be downloaded after all, the next check says so.
+    page = {"varies": "unknown", "way": "download"}
+    if closed:
+        page |= {"way": "person", "why": closed[0]}
+    elif urlsplit(url).path.lower().endswith(".pdf"):
+        page |= {"way": "pdf", "why": "A PDF"}
+    text = yaml.safe_dump({**pages, url: page}, sort_keys=True, allow_unicode=True)
+    path.write_text(f"{top}\n\n{text}")
+
+
 NO_PASSAGE = {"not_stated", "not_checked", "not_applicable"}
 
 
@@ -148,6 +173,7 @@ def correct_from_page(decision: dict, disputes) -> str:
     new_page = page["url"] not in [p["url"] for p in block["policies"]]
     if new_page:
         block["policies"].append({k: page[k] for k in ("title", "url", "version")})
+        list_page(page["url"])
         # Nobody has read this one twice, so the policy gives up its Bronze medal (docs/AI-REVIEW.md).
         block.pop("settled", None)
     evidence = KB / "evidence" / f"{domain}.yaml"
@@ -237,6 +263,7 @@ def add_entry(decision: dict, disputes) -> str:
         return yaml.safe_dump(value, sort_keys=False, allow_unicode=True, width=110)
 
     path.write_text(dump(entry))
+    list_page(url)
     evidence = KB / "evidence" / f"{domain}.yaml"
     evidence.parent.mkdir(exist_ok=True)
     evidence.write_text(

@@ -82,10 +82,18 @@ Only the owner and that person see it.
 
 - **What it says:** what has to be decided, what Claude would choose and how sure it is, the best case for and against, and what wasn't checked. Nothing is chosen in advance.
 - **When:** every ten minutes, for items that have none. Disputes, comments and new entries are analysed or drafted first, and the guidance builds on that. Someone's claim doesn't stop it.
-- **A policy that can't be opened is no reason to say nothing.** Then the guidance says so, under "Not checked". A site that the entry says doesn't allow automated readers isn't opened: the words "allow automated readers" in `gaps` decide that.
+- **A policy that can't be opened is no reason to say nothing.** Then the guidance says so, under "Not checked". [Some pages are never opened](#pages-that-claude-may-open).
 - **Pull requests:** it reads the review files, with the sender's GitHub name taken out. Nothing in them is run.
 - **Kept** in the item's `result`, until it is decided. If the entry changes, it is written again. After three failed tries, it tries again the next night.
 - It costs money for each item, under the same monthly limit.
+
+### Pages that Claude may open
+
+The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard keeps to them by itself since 1 January 2027:
+
+- **A page marked `person` in `kb/_pages.yaml` is never opened**, nor anything else on that site. The same goes for a company whose entry says in `gaps` that it doesn't "allow automated readers".
+- **`robots.txt` is read first**, at every address on the way. If it can't be read, the page isn't opened.
+- **A page that gets published is added to the list** (`list_page()` in `publish_decisions.py`), as not compared between countries. A PDF, or a page on a site marked `person`, is marked as such. After that, somebody runs `policy_pages.py save`, or the check says "never saved".
 
 ### Links for an entry that exists
 
@@ -107,6 +115,12 @@ Only the owner and that person see it.
 - Without guidance to build on, greyed out too: no link to a policy, and sites that the entry says don't allow automated readers.
 - Every press costs money, under the same monthly limit, and is in the item's history.
 - Reasons about our own policy can be published, so read those twice.
+
+### What the sender is told on GitHub
+
+**Asked for by the maintainer on 1 January 2027.** For something that came from GitHub, a coloured box under the buttons says what each of them posts there, and what closes. It changes as you type a message. Reasons are never posted.
+
+The words are in `STANDARD`, in `publish.js` and in `publish_decisions.py`. A test compares the two. Which button posts what is `told()` in `publish.js`: change it together with `decide()`.
 
 ### Trusting a reviewer
 

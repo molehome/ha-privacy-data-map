@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { addPerson, addReview, DATA, DAY, finger, HASH, insert, makeEnv, POLICY } from "./fakes.mjs";
 import { call, get, post } from "./client.mjs";
-import { ask, guideOne, pageText, readPage, runOne, suggest } from "../worker/ai.js";
+import { ask, guideOne, pageText, readPage as readPage_, robotsAllow, runOne, suggest } from "../worker/ai.js";
 import { PUBLISH_TOKEN } from "../worker/publish.js";
 import { expireLeases, intake, reconcile, syncReview } from "../worker/queue.js";
 import { forgetData } from "../worker/util.js";
@@ -532,6 +532,8 @@ test("an analysis of another version of the entry is refused", () => {
 });
 
 test("pages: public https only, also after a redirect, and not too long", async () => {
+  // No robots.txt, unless a test says otherwise.
+  const readPage = (url, get) => readPage_(url, async (u, more) => (new URL(u).pathname === "/robots.txt" ? new Response("", { status: 404 }) : get(u, more)));
   const page = (body = PAGE, headers = {}) => new Response(body, { headers: { "content-type": "text/html", ...headers } });
   assert.match(await readPage(POLICY, async () => page()), /hosting company/);
   for (const url of ["http://x.com/", "https://localhost/", "https://127.0.0.1/", "https://[::1]/", "https://10.0.0.1/", "https://x.internal/", "https://x.com:8443/", "https://user:pw@localhost/", "file:///etc/passwd"]) await assert.rejects(readPage(url, async () => assert.fail(`opened ${url}`)), url);
@@ -541,4 +543,39 @@ test("pages: public https only, also after a redirect, and not too long", async 
   await assert.rejects(readPage(POLICY, async () => page("<p>short</p>")), /almost no text/);
   await assert.rejects(readPage(POLICY, async () => page("%PDF", { "content-type": "application/pdf" })), /isn't a web page/);
   assert.equal(pageText("<head><title>x</title></head><p>A&amp;B</p><script>bad()</script><!-- no --><div>&#67;&nbsp;D</div>"), "A&B\nC D");
+});
+
+test("robots.txt: the longest rule wins, and our own name before everyone's", () => {
+  const url = "https://x.com/legal/privacy?a=1";
+  for (const [text, allowed] of [["", true], ["User-agent: *\nDisallow: /", false], ["User-agent: *\nDisallow:", true], ["User-agent: *\nDisallow: /\nAllow: /legal/", true], ["User-agent: *\nDisallow: /legal\nAllow: /legal", true],
+    ["User-agent: bad\nDisallow: /", true], ["User-agent: bad\nUser-agent: *\nDisallow: /", false], ["User-agent: *\nDisallow: /\n\nUser-agent: PrivacyDataMap\nDisallow: /x", true], ["User-agent: *\nDisallow: /*privacy", false],
+    ["User-agent: *\nDisallow: /*privacy$", true], ["User-agent: *\nDisallow: /*a=1$ # why", false], ["<html>no rules</html>", true]]) assert.equal(robotsAllow(text, url), allowed, text);
+});
+
+test("a page isn't opened when robots.txt says no, can't be read, or closes an address on the way", async () => {
+  const opened = [];
+  const site = (robots, pages = {}) => async (u) => { const { host, pathname } = new URL(u); if (pathname === "/robots.txt") return robots[host] ?? new Response("", { status: 404 }); opened.push(u); return pages[u]; };
+  const no = () => new Response("User-agent: *\nDisallow: /");
+  await assert.rejects(readPage_(POLICY, site({ "thing-privacy.com": no() })), /doesn't allow automated readers/);
+  await assert.rejects(readPage_(POLICY, site({ "thing-privacy.com": new Response("", { status: 503 }) })), /couldn't be read/);
+  assert.deepEqual(opened, []);
+  await assert.rejects(readPage_(POLICY, site({ "gate.com": no() }, { [POLICY]: new Response(null, { status: 302, headers: { location: "https://gate.com/id" } }) })), /doesn't allow automated readers/);
+  assert.deepEqual(opened, [POLICY]);
+});
+
+test("a page marked for a person is never opened, for an entry, a link or a new one", async () => {
+  env.data = { ...structuredClone(DATA), person: ["https://thing-privacy.com/another-page"] };
+  forgetData();
+  const shut = async () => assert.fail("opened");
+  try {
+    await dispute();
+    await intake(env, { kind: "new_entry", source: "link", ref: "g", version: 1, domain: "gadget", payload: { url: POLICY } });
+    await intake(env, { kind: "new_entry", source: "link", ref: "t", version: 1, domain: "thing", payload: { url: `${POLICY}-new` } });
+    ai();
+    env.FAKE_AI = async () => assert.fail("asked");
+    for (let i = 0; i < 2; i += 1) assert.equal(await runOne(env, shut), "failed");
+    env.FAKE_AI = async () => answer({ ...ADVICE, decision: "unsure", sure: "low" });
+    for (let i = 0; i < 3; i += 1) assert.equal(await guideOne(env, shut), "done");
+    for (const r of rows("SELECT id FROM work_items")) assert.match(guidance(r.id).unchecked[0], /doesn’t allow automated readers/);
+  } finally { env.data = DATA; forgetData(); }
 });

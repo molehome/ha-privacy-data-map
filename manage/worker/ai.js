@@ -1,6 +1,7 @@
 // Work Claude can do ahead of a person. One interface, three providers: "claude", "none" (the default) and "fake" for tests.
 // To use another company's model, add a provider with the same ask(). Everything it returns is checked by check.js, the
 // same rules as for a person's work, and a person decides. With "none", people do every job from the same pages.
+import { readText } from "../../site/worker/index.js";
 import { ANSWERS, answerKinds, checkAnalysis, compareDrafts, draftProblems, findQuote, FOUND, Invalid, partsOf, SURE, VIEWS } from "./check.js";
 import { kindFor, loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
 import { filesOf } from "./github.js";
@@ -145,12 +146,68 @@ export function pageText(html) {
     .replace(/&amp;/g, "&").replace(/[ \t\r\f\v]+/g, " ").replace(/ *\n\s*/g, "\n").trim();
 }
 
+// Whether a site's robots.txt lets a program open this address: the longest rule that fits wins, and "allow" wins a tie.
+const AGENT = "privacydatamap";
+export function robotsAllow(text, url) {
+  const groups = [];
+  let open = false; // names that follow each other share their rules
+  for (const raw of String(text).split(/\r?\n/)) {
+    const [, key, value] = /^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i.exec(raw.split("#")[0]) || [];
+    if (!key) continue;
+    if (/^user-agent$/i.test(key)) {
+      if (!open) groups.push({ names: [], rules: [] });
+      groups.at(-1).names.push(value.toLowerCase());
+      open = true;
+    } else {
+      open = false;
+      if (/^(dis)?allow$/i.test(key) && value && groups.length) groups.at(-1).rules.push({ allow: /^allow$/i.test(key), path: value });
+    }
+  }
+  const named = groups.filter((g) => g.names.some((n) => n !== "*" && n.split("/")[0] === AGENT));
+  const rules = (named.length ? named : groups.filter((g) => g.names.includes("*"))).flatMap((g) => g.rules);
+  const { pathname, search } = new URL(url);
+  const at = pathname + search;
+  const fits = (rule) => {
+    const end = rule.endsWith("$");
+    const [first, ...rest] = (end ? rule.slice(0, -1) : rule).split("*");
+    if (!at.startsWith(first)) return false;
+    let from = first.length;
+    for (const [i, piece] of rest.entries()) {
+      const last = end && i === rest.length - 1;
+      const found = last ? Math.max(from, at.length - piece.length) : at.indexOf(piece, from);
+      if (found < 0 || (last && !at.startsWith(piece, found))) return false;
+      from = found + piece.length;
+    }
+    return !end || from === at.length;
+  };
+  const best = rules.filter((r) => fits(r.path)).sort((a, b) => b.path.length - a.path.length || b.allow - a.allow)[0];
+  return !best || best.allow;
+}
+
+// Asked at every address on the way, because a page can send its visitors through one that is closed.
+async function mayOpen(url, get) {
+  let at = new URL("/robots.txt", url).toString();
+  for (let hop = 0; hop < 4; hop += 1) {
+    if (!isHttps(at) || !publicHost(new URL(at).hostname) || new URL(at).port) break;
+    const res = await get(at, { redirect: "manual", signal: AbortSignal.timeout(20000), headers: { "user-agent": `${AGENT} policy reader` } });
+    if (res.status >= 300 && res.status < 400 && res.headers.get("location")) { at = new URL(res.headers.get("location"), at).toString(); continue; }
+    if (res.status >= 400 && res.status < 500) return; // there are no rules
+    if (!res.ok) break;
+    const text = await readText(res, 512 * 1024);
+    if (text === null) break;
+    if (!robotsAllow(text, url)) throw new AiError(CLOSED, true);
+    return;
+  }
+  throw new AiError("The site's rules for programs (robots.txt) couldn't be read");
+}
+
 // One public page, as text. Only https, only public names, three redirects at most, and nothing is run or signed in to.
 export async function readPage(url, get = fetch) {
   let at = url;
   for (let hop = 0; hop < 4; hop += 1) {
     if (!isHttps(at) || !publicHost(new URL(at).hostname) || new URL(at).port) throw new AiError("The page's address can't be used", true);
-    const res = await get(at, { redirect: "manual", signal: AbortSignal.timeout(20000), headers: { accept: "text/html, text/plain", "user-agent": "privacydatamap.org policy reader" } });
+    await mayOpen(at, get);
+    const res = await get(at, { redirect: "manual", signal: AbortSignal.timeout(20000), headers: { accept: "text/html, text/plain", "user-agent": `${AGENT} policy reader` } });
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
       at = new URL(res.headers.get("location"), at).toString();
       continue;
@@ -204,14 +261,18 @@ const whatWasSaid = ({ entry, review, answers, payload }) => (review
   : { statements_in_question: payload.statements || [], note: payload.note || "Someone asked for these to be looked at again." });
 const ourEntry = (entry) => [`Our entry, ${entry.name} (${entry.region})`, JSON.stringify(entry.statements.map(({ id, label, source, current }) => ({ id, label, source, current })), null, 1)];
 
-// Whoever tried last wrote it down in the entry. We never look for another way into a page that refuses (docs/AI-REVIEW.md).
-const family = (url) => new URL(url).hostname.split(".").slice(-2).join(".");
-const refuses = (entry, url) => Boolean(entry?.gaps.some((g) => /allow automated readers/i.test(g)) && entry.policies.some((p) => family(p.url) === family(url)));
+// kb/_pages.yaml marks the pages that only a person may open, and an entry can say it in its gaps. We never look for
+// another way into a page that refuses (docs/COLLECTING-POLICIES.md).
+const hostOf = (url) => (URL.canParse(url) ? new URL(url).hostname : "");
+const family = (url) => hostOf(url).split(".").slice(-2).join(".");
+const refuses = ({ entry, person }, url) => person.some((p) => hostOf(p) === hostOf(url))
+  || Boolean(entry?.gaps.some((g) => /allow automated readers/i.test(g)) && entry.policies.some((p) => family(p.url) === family(url)));
+const CLOSED = "This site doesn't allow automated readers, so a person has to read the policy";
 
 const analyse = async (env, d, read, now) => {
   const { entry, item, review, answers } = d;
   if (!entry || !d.current) throw new AiError("The website shows another version of this entry than we have here");
-  if (policyPages(d).some((url) => refuses(entry, url))) throw new AiError("This company's site doesn't allow automated readers, so a person has to read the policy", true);
+  if (policyPages(d).some((url) => refuses(d, url))) throw new AiError(CLOSED, true);
   const pages = {};
   for (const url of policyPages(d)) pages[url] = await read(url);
   const quotes = parse(review?.quotes);
@@ -244,6 +305,7 @@ const draft = async (env, d, read, now) => {
   if (d.entry) throw new AiError("There is an entry for this already", true);
   const { questions } = await kbData(env);
   const url = d.payload.url;
+  if (refuses(d, url)) throw new AiError(CLOSED, true);
   const page = await read(url);
   const question = {
     job: "new_entry", item: d.item.id, schema: draftSchema(questions),
@@ -289,7 +351,7 @@ async function material(env, d, read) {
   } else {
     // An analysis or a draft is based on the pages already, so they are read, and paid for, only without one.
     for (const url of item.kind === "new_entry" ? [payload.url].filter(Boolean) : entry ? policyPages(d) : []) {
-      if (refuses(entry, url)) { missing.push("This company’s site doesn’t allow automated readers, so the policy wasn’t opened. Read it yourself."); continue; }
+      if (refuses(d, url)) { missing.push("This company’s site doesn’t allow automated readers, so the policy wasn’t opened. Read it yourself."); continue; }
       try { parts.push([`The page ${url}`, await read(url)]); } catch (err) { missing.push(`The policy couldn’t be opened (${err instanceof AiError ? err.message : "it didn't answer"}): ${url}`); }
     }
     if (item.kind === "new_entry" && !payload.url) missing.push("Nobody has sent a link to its privacy policy yet.");
@@ -357,7 +419,7 @@ export function whyNoText(d) {
   if (d.work || d.result.draft || guidanceOf(d) || d.item.kind === "first_pr") return ""; // there is something to write from
   if (d.item.kind === "new_entry" ? !d.payload.url : !d.entry) return "There is no policy to read yet.";
   const pages = d.item.kind === "new_entry" ? [d.payload.url] : policyPages(d);
-  return pages.some((url) => refuses(d.entry, url)) ? "This company’s site doesn’t allow automated readers, so a person has to read the policy." : "";
+  return pages.some((url) => refuses(d, url)) ? "This company’s site doesn’t allow automated readers, so a person has to read the policy." : "";
 }
 
 // A reason or a note, when someone asks for one. It only fills a box on the page: the person edits it and presses the

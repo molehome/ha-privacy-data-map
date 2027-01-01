@@ -75,6 +75,22 @@ export function takeBack(env, id, when) {
     env.DB.prepare(`UPDATE work_items SET first_by = NULL WHERE first_by = ?1 AND state <> 'done' AND ${when}`).bind(id),
   ];
 }
+// What publish_decisions.py says on GitHub when nobody wrote a message. The same words as its STANDARD: a test compares them.
+export const STANDARD = {
+  accept: "Thank you. We checked this against the policy and corrected the entry. The website shows it within a few minutes.",
+  new_entry: "Thank you. The entry is published. The website shows it within a few minutes.",
+  reject: "Thank you for looking. We read this and decided not to change anything.",
+  close: "Thank you for your review. It is recorded and counts, so this issue is closed. To change it, reopen the issue first and then edit it.",
+};
+// What someone on GitHub gets for each decision: { text, then } or null for nothing. It follows decide() and claimApproved().
+export function told(d, action) {
+  const { item, review, payload } = d;
+  if (item.kind === "first_pr") return action === "reject" ? { text: STANDARD.reject, then: "the pull request is closed" } : null;
+  const issue = item.source === "review" ? issueOf(review?.ref) : item.kind === "new_entry" ? payload.issue : null;
+  if (!issue || !["accept", "reject"].includes(action) || (item.kind === "held" && action === "accept")) return null;
+  if (action === "reject") return { text: STANDARD.reject, then: "the issue is closed as not planned" };
+  return { text: item.kind === "new_entry" && !d.entry ? STANDARD.new_entry : STANDARD.accept, then: "the issue is closed as completed" };
+}
 const issueOf = (ref) => Number(/^github:#(\d+)$/.exec(ref || "")?.[1]) || null;
 
 // What became of each. Nothing counts as published until the live site shows it.

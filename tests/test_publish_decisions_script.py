@@ -396,6 +396,34 @@ def readings_problems(script, repo: Path) -> list[str]:
     return readings.problems(entries, readings.load(repo / "kb"))
 
 
+def page_list_problems(script, repo: Path) -> list[str]:
+    """Whether every page an entry names is in the list, by the script that the checks use."""
+    shutil.copy(ROOT / ".github/scripts/review_pr.py", repo / ".github/scripts")
+    pages = script.module("policy_pages_copy", repo / "scripts" / "policy_pages.py")
+    return pages.list_problems(pages.listing(), pages.cited())
+
+
+def test_the_list_of_pages(script, repo: Path) -> None:
+    """Each kind of page, once, and the explanation at the top is kept."""
+    path = repo / "kb" / "_pages.yaml"
+    before = path.read_text()
+    listed = yaml.safe_load(before)
+    script.list_page(next(iter(listed)))
+    assert path.read_text() == before
+    closed = next(u for u, p in listed.items() if p["way"] == "person")
+    other = closed.split("/", 3)[0] + "//" + closed.split("/", 3)[2] + "/invented"
+    for url in ("https://example.com/p", "https://example.com/p.PDF", other, other):
+        script.list_page(url)
+    now = yaml.safe_load(path.read_text())
+    assert now["https://example.com/p"] == {"varies": "unknown", "way": "download"}
+    assert now["https://example.com/p.PDF"]["way"] == "pdf"
+    assert now[other]["way"] == "person"
+    assert now[other]["why"]
+    assert len(now) == len(listed) + 3
+    assert path.read_text().split("\n\n")[0] == before.split("\n\n")[0]
+    assert list(now) == sorted(now)
+
+
 def test_changes_from_a_new_page(script, repo: Path) -> None:
     """The page is added and cited, and the policy gives up Bronze until it is read twice."""
     disputes = script.module("disputes", repo / "scripts" / "disputes.py")
@@ -416,6 +444,7 @@ def test_changes_from_a_new_page(script, repo: Path) -> None:
     places = yaml.safe_load((repo / "kb" / "evidence" / f"{key}.yaml").read_text())
     assert places["policies"]["main"]["recipients"] == PASSAGE["recipients"]
     assert readings_problems(script, repo) == []
+    assert page_list_problems(script, repo) == []
     assert script.apply(work) == [result]
 
 

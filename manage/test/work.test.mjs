@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { addPerson, addReview, DATA, DAY, finger, HASH, insert, makeEnv, uuid } from "./fakes.mjs";
 import { get, post } from "./client.mjs";
 import { claim, expireLeases, intake, reconcile, syncReview } from "../worker/queue.js";
-import { claimApproved, report } from "../worker/publish.js";
+import { claimApproved, report, STANDARD } from "../worker/publish.js";
 import { intake as siteIntake, nightly } from "../worker/index.js";
 
 const NEW = "bbbbbbbbbbbbbbbb";
@@ -427,4 +427,25 @@ test("a helper's changes are in the boxes for an editor", async () => {
   const html = await (await get(env, ed, `/?item=${item.id}`)).text();
   assert.match(html, /Its hosting company\./);
   assert.match(html, /value="We share data with"/);
+});
+
+// ---------------------------------------------------------------- what someone on GitHub is told
+test("the page says the same words that are posted", () => {
+  const script = readFileSync(new URL("../../.github/scripts/publish_decisions.py", import.meta.url), "utf8");
+  const block = /^STANDARD = \{\n([\s\S]*?)^\}/m.exec(script)[1];
+  assert.deepEqual(Object.fromEntries([...block.matchAll(/"(\w+)": "([^"]*)",/g)].map((m) => [m[1], m[2]])), STANDARD);
+});
+
+test("for each button: what the sender gets on GitHub, or nothing", async () => {
+  const yes = JSON.stringify({ recipients: "yes", regions: "yes", "retention.0": "yes" });
+  const lines = async (item) => { const html = await (await get(env, ed, `/?item=${item.id}`)).text(); return Object.fromEntries([...(/<div class="told">([\s\S]*?)<\/div>/.exec(html)?.[1] || "").matchAll(/<li><strong>([^<]*):<\/strong> ([\s\S]*?)<\/li>/g)].map((m) => [m[1], m[2].replace(/<[^>]*>/g, "")])); };
+  const gets = (text, then) => `they get “${text}” and ${then}.`;
+  const no = gets(STANDARD.reject, "the issue is closed as not planned");
+  assert.deepEqual(await lines((await queue({ source: "github", ref: "github:#5", status: "held", held_reason: "quick" })).item), { Accept: gets(STANDARD.accept, "the issue is closed as completed"), Release: "nothing is posted.", Reject: no });
+  assert.deepEqual(await lines((await queue({ source: "github", ref: "github:#6", status: "held", held_reason: "quick", answers: yes })).item), { Accept: "nothing is posted.", Reject: no });
+  assert.deepEqual(await lines((await queue({})).item), {}, "sent by email: GitHub has no part in it");
+  await intake(env, { kind: "new_entry", source: "issue", ref: "7", version: 1, domain: "gadget", payload: { issue: 7, title: "x" } });
+  assert.equal((await lines(itemOf("7", "issue")))["Publish this entry"], gets(STANDARD.new_entry, "the issue is closed as completed"));
+  await intake(env, { kind: "first_pr", source: "pull", ref: "8", version: 1, domain: "thing", payload: { pr: 8, title: "x", login: "rita", head: "c".repeat(40), files: [] } });
+  assert.deepEqual(await lines(itemOf("8", "pull")), { Approve: "nothing is posted.", "Close it": gets(STANDARD.reject, "the pull request is closed") });
 });

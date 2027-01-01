@@ -4,6 +4,7 @@ import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
 import { editable, kindFor, loadItem, MAX_REASON, policiesOf, possible, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
 import { aiSettings, guidanceOf, MODELS, whyNoText, whyOff } from "./ai.js";
+import { STANDARD, told } from "./publish.js";
 import { readShown } from "./totp.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
 
@@ -118,7 +119,7 @@ async function acceptedReviews(env, user, data) {
   };
   // Closed when it is long, so that it doesn’t push the decisions away.
   return `<details class="card accepted"${list.length <= 3 ? " open" : ""}><summary><h2>${many(list.length, "review", "reviews")} accepted on GitHub</h2></summary><ul class="ways">${list.map(row).join("")}</ul>
-${list.some((r) => r.issue) ? `<p class="muted">${able ? "Close on GitHub thanks them and closes the issue as completed, so the review keeps counting." : "To close an issue, open it on GitHub and choose “Close as completed”: “not planned” would withdraw the review. It then leaves this list by itself."}</p>` : ""}</details>`;
+${list.some((r) => r.issue) ? `<p class="muted">${able ? `Close on GitHub closes the issue as completed, so the review keeps counting.</p><p class="told"><strong>They get on GitHub:</strong> “${esc(STANDARD.close)}”`  : "To close an issue, open it on GitHub and choose “Close as completed”: “not planned” would withdraw the review. It then leaves this list by itself."}</p>` : ""}</details>`;
 }
 
 export async function needsYou(env, user, url) {
@@ -211,6 +212,15 @@ function effect(d) {
 // Claude writes into the box above it (manage.js). Greyed out, with the reason beside it, while it can't.
 const writer = (what, text, item, off) => `<div class="writer"><button type="button" class="btn" data-suggest="${what}" data-item="${esc(item.id)}" aria-describedby="why-${what}"${off ? " disabled" : ""}>${text}</button><span class="muted" id="why-${what}" role="status">${esc(off)}</span></div>`;
 
+// What the sender gets on GitHub, button by button. manage.js puts in the message someone types.
+function onGithub(d, act) {
+  const rows = act.map((a) => {
+    const t = told(d, a);
+    return `<li><strong>${esc(sayAction(a, kindFor(d)))}:</strong> ${t ? `they get “<span data-standard="${esc(t.text)}">${esc(t.text)}</span>” and ${esc(t.then)}.` : "nothing is posted."}</li>`;
+  }).join("");
+  return `<div class="told"><p><strong>What the sender sees on GitHub</strong></p><ul>${rows}</ul><p>It’s public, and is posted at the next run. A message you write above is posted instead. Your reason isn’t.</p></div>`;
+}
+
 // What Claude makes of it, on every item. Advice: the buttons are below it, and nothing is chosen in advance.
 function guidanceBlock(d, off) {
   const g = guidanceOf(d);
@@ -286,7 +296,7 @@ ${github && decides ? area("reply", "", "A message to post on GitHub (optional, 
     ? `<details class="sure"><summary class="btn">Reject…</summary><p>This can’t be undone.</p>${button(isOwn(item.domain) && item.kind === "dispute" ? "Reject and publish my reason" : "Yes, reject it", { value: a, cls: "no" })}</details>`
     : button(sayAction(a, kind_), { value: a, cls: i ? "" : "go", off: off(a) }))).join("")
     : act.map((a) => `<button class="btn" formaction="/items/${esc(item.id)}/recommend" name="recommend" value="${a}">Recommend: ${esc(sayAction(a, kind_))}</button>`).join("")}</div>
-<p class="muted">${decides ? esc(effect(d)) : "An editor decides. Your recommendation and any wording you changed are shown to them."}</p></section>` : "";
+${github && decides ? onGithub(d, act) : ""}<p class="muted">${decides ? esc(effect(d)) : "An editor decides. Your recommendation and any wording you changed are shown to them."}</p></section>` : "";
   const why = no || (others ? `${item.claimed_name} has this one.` : "");
   const small = (path, text) => `<form method="post" action="/items/${esc(item.id)}/${path}"><button class="btn plain">${text}</button></form>`;
   return `<article class="item" id="item"><p class="back"><a href="/">Back to the queue</a></p><header><div><p class="kind ${colour}">${esc(kind)}</p><h2>${esc(nameOf(item, data))}</h2>

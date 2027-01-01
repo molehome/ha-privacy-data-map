@@ -90,9 +90,12 @@ def main() -> None:
         entry = yaml.safe_load(path.read_text())
         for view in disputes.build.views(entry):
             out[view["key"]] = view_data(entry, view, installs)
+    pages = yaml.safe_load((ROOT / "kb" / "_pages.yaml").read_text())
     data = {
         "entries": out,
         "names": {k: v[:2] for k, v in installs.items()},
+        # Pages on sites that don't allow automated readers. Claude never opens anything there.
+        "person": sorted(u for u, p in pages.items() if p["way"] == "person"),
         "questions": yaml.safe_load((ROOT / "kb" / "_questions.yaml").read_text()),
     }
     (DIST / "data.json").write_text(

@@ -35,7 +35,7 @@ const REVIEW_THERE = "EXISTS (SELECT 1 FROM reviews r WHERE r.id = work_items.re
 export async function loadItem(env, id) {
   const item = await env.DB.prepare("SELECT w.*, p.name AS claimed_name, p.role AS claimed_role, f.name AS first_name FROM work_items w LEFT JOIN people p ON p.id = w.claimed_by LEFT JOIN people f ON f.id = w.first_by WHERE w.id = ?").bind(id).first();
   if (!item) return null;
-  const { entries } = await kbData(env);
+  const { entries, person = [] } = await kbData(env);
   const entry = own(entries, item.domain) || null;
   const fromReview = item.source === "review" || item.source === "servers";
   const [review, analysis, live] = await Promise.all([
@@ -50,7 +50,7 @@ export async function loadItem(env, id) {
   if (item.source === "review") work = analysis?.analysis && analysis.review_at === item.version && (analysis.accepted_at || analysis.entry_hash === entry?.hash) ? parse(analysis.analysis, null) : null;
   else if (result.analysis && result.analysis.entry_hash === entry?.hash) work = result.analysis;
   return {
-    item, entry, review, liveHash, result, work, payload: parse(item.payload),
+    item, entry, review, liveHash, person, result, work, payload: parse(item.payload),
     written: work ? analysis?.written_at || item.updated_at : 0,
     accepted: analysis?.accepted_at ? parse(analysis.wording) : result.wording || null,
     sender: review?.reviewer_hash || item.subject_hash || null,
