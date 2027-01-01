@@ -142,6 +142,30 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 | Contributors | [Contributing](CONTRIBUTING.md) · [Reviewing with an AI tool or by hand](reviews/README.md) · [Knowledge base](kb/README.md) · [Writing a privacy policy for your integration](https://privacydatamap.org/policy-guide/) |
 | Developers | [Design](docs/DESIGN.md) · [DNS lookups design](docs/DNS-INTEGRATION.md) · [Sharing](docs/SHARING.md) · [Decision log](docs/DECISIONS.md) · [Review site](site/README.md) · [Handover](docs/HANDOVER.md) and [status](docs/NEXT.md) |
 
+## Contributors
+
+Thank you to everyone who has helped, with reports, ideas, testing or entries:
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/jabone"><img src="https://avatars.githubusercontent.com/u/206017?v=4&size=80" width="80px" height="80px" alt="jabone"/><br /><sub><b>jabone</b></sub></a><br /><a href="https://github.com/molehome/ha-privacy-data-map/issues?q=author%3Ajabone" title="Bug reports">🐛</a> <a href="#userTesting-jabone" title="User Testing">📓</a> <a href="#data-jabone" title="Data">🔣</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/aflab"><img src="https://avatars.githubusercontent.com/u/2352085?v=4&size=80" width="80px" height="80px" alt="aflab"/><br /><sub><b>aflab</b></sub></a><br /><a href="https://github.com/molehome/ha-privacy-data-map/issues?q=author%3Aaflab" title="Bug reports">🐛</a> <a href="#ideas-aflab" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/BluThunder2k"><img src="https://avatars.githubusercontent.com/u/104277923?v=4&size=80" width="80px" height="80px" alt="BluThunder2k"/><br /><sub><b>BluThunder2k</b></sub></a><br /><a href="https://github.com/molehome/ha-privacy-data-map/issues?q=author%3ABluThunder2k" title="Bug reports">🐛</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This follows the [All Contributors](https://github.com/all-contributors/all-contributors) specification. [How credit works](CONTRIBUTING.md#credit).
+
 ## Licence
 
 Code: [MIT](LICENSE). Knowledge base (`kb/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so other tools can reuse it.
