@@ -36,6 +36,11 @@ Backlog for the data categories, from the same report (1 January 2027), none dec
 - "Sleep" and "steps" in a name count as health. Machines have a sleep mode too, such as a litter box.
 - A user's ideas for the downloaded report: one table for local and one for cloud, and a risk score by policy, such as GDPR.
 
+Backlog for DNS lookups, from a Pi-hole user's questions on Reddit (1 January 2027), none decided:
+
+- **Read more than one DNS server.** Today one server and one sign-in are saved. Two Pi-holes, a main one and a backup, keep separate query logs, so lookups that go to the second are missed. It needs a second server on the setup screen with its own sign-in, both logs read as one, and a clear answer when only one of them can be reached. First find out how often Home Assistant really uses the second. Pi-hole 7.0, in beta, adds clustering: check whether its members share a query log.
+- **Suggest `172.30.32.3` for Pi-hole too.** Setup adds Home Assistant's own DNS service to the list of addresses for AdGuard Home (`_may_share_machine` in `config_flow.py`), but not for Pi-hole, which can also run on the same machine. It can be typed in by hand today. Wait until a user says which address their Pi-hole sees, then add the suggestion, a test, and a row in the [guide](GUIDE.md#dns-lookups-off-by-default).
+
 ## What keeps it useful
 
 Asked for by the maintainer on 1 January 2027: for future releases, find what has lasting value. The report stays at the centre, but it changes slowly. **Ideas, none agreed. Each needs his yes.** None needs a new network call.
