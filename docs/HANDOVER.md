@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2026-12-31, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2027-01-01, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -15,9 +15,26 @@ and queue; this page has what you need first.
 
 ## What to do next
 
-Brought up to date on the evening of 31 December 2026, after 0.2.0 went out.
+Brought up to date on the afternoon of 1 January 2027.
 
-**If the maintainer says "pick up where we left off", start here.** Everything below is pushed and live. Nothing is half done.
+**If the maintainer says "pick up where we left off", start with these three questions.** He stopped here on 1 January and comes back on 2 January. Everything built so far is pushed and live.
+
+### First: three questions about Claude in the dashboard
+
+Asked on 1 January 2027, **not answered yet**. Ask them again, with the recommendation. Nothing in this table is done until he says yes.
+
+| # | Question | Background | After a yes |
+| --- | --- | --- | --- |
+| 1 | **Should Claude process reviews only in the US?** | Anthropic stores them in the US either way, and there is no EU-only choice. US-only costs 10% more. Otherwise it can be in the US, Europe, Asia or Australia. Recommended: US-only, because it is simpler to explain and to check. The draft is written that way | He sets "US" in the Claude Console, under Data residency. Claude raises the prices in `MODELS` (`manage/worker/ai.js`) by 10%. After a no: change that sentence in the draft |
+| 2 | **Does he approve [the privacy notice draft](PRIVACY-NOTICE-CLAUDE.md)?** | Claude can't be connected before it is on the website. People's reviews of our own entry stop counting with the change | Read Anthropic's terms again that day. Publish the notice and our own entry in one push. Then he makes the API key: [step 11](MANAGE.md#launch). It goes into Cloudflare, never into a chat |
+| 3 | **Should we comment on the pull request when a review file is rejected after it was merged?** | Today that person hears nothing, and "nobody gets a no without a reason" is his rule. People who reviewed by email can't be told: we don't keep the address | Build it in `publish_decisions.py`, with the same words as for other rejections ([who hears nothing](MANAGE.md#what-the-sender-is-told-on-github)) |
+
+**When Claude is connected, test it on one real item first.** The code has never called the real service. Anthropic's pages show two ways to send the key (`Authorization: Bearer`, which we use, and `x-api-key`): if the first call
+is refused with 401, try the other.
+
+**Also look at on 2 January:** the nightly check at 02:23 UTC should have cleared the five finished links from the queue.
+
+### Then
 
 1. **Look first, change nothing:** open issues and pull requests, the checks on `main`, and our name in his Home Assistant's log. Ask whether he has updated it: at 18:00 on the 31st it still ran b29, which is the same code.
 2. **Compare the queues** ([below](#1-1-january-finish-launching-the-management-dashboard)), any time after 02:23 UTC on 1 January.
@@ -29,9 +46,9 @@ Two small things are his: switch off the daily task "Learning results and 0.2.0 
 **New on 1 January 2027:** some companies show a different policy in each country, at the same address. Telegram, Sense, Fast.com and Google's 11 entries are split. [What is left](POLICIES-BY-COUNTRY.md): a copy of Telegram's EU policy
 from a reviewer there. He has paused his Telegram review until that is in. **Has a policy changed? `python scripts/policy_pages.py check`.** Feedparser's page has, and isn't read again yet: [he still decides whether it stays](#smtp-and-feedparser-waiting-for-his-answer). **How policies are collected, with every obstacle so far, is in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md): add to it.**
 
-**1 January: the queues were compared from the dashboard's side only.** It held five items, all [links that were dealt with on 30 December](MANAGE.md#links-for-an-entry-that-exists). The old page still has to be looked at. The next nightly check clears them. Also built that day: changing single statements from such a link, and [guidance on everything in the queue](MANAGE.md#claudes-guidance-on-everything), which waits for Claude to be connected. **Before that: the maintainer has to approve [the privacy notice text](PRIVACY-NOTICE-CLAUDE.md).**
+**1 January: the queues were compared from the dashboard's side only.** It held five items, all [links that were dealt with on 30 December](MANAGE.md#links-for-an-entry-that-exists). The old page still has to be looked at. The next nightly check clears them. Also built that day: changing single statements from such a link, [guidance on everything in the queue](MANAGE.md#claudes-guidance-on-everything), which waits for Claude to be connected, and [messages that say why](MANAGE.md#what-the-sender-is-told-on-github).
 
-**Questions waiting for the maintainer:**
+**Other questions waiting for the maintainer, after the three above:**
 
 1. Feedparser out, and SMTP into the Waste Collection plan? ([facts](#smtp-and-feedparser-waiting-for-his-answer))
 2. The [plan for Waste Collection Schedule](#waste-collection-schedule-needs-a-plan): does he agree?
