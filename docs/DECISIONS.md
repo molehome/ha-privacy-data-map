@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-01 | **We lead with the alerts, not the map**: in the README, and in posts. The map stays at the centre of the product | Maintainer. A map is read once and changes slowly. Being told about a change is a reason to keep it installed |
 | 2027-01-01 | **Every release waits for the maintainer's approval, data releases too** ([MANAGE.md](MANAGE.md#release-approval)). They are still prepared and started by themselves | Maintainer: "I never want a release to go out without my approval". Replaces the exception for data of 31 December |
 | 2027-01-01 | **0.2.1 carries one fix in code**, the weight rule, with the data. An exception: the last number stays for data | Maintainer. It is small, and a version of its own would hold the data up |
 | 2027-01-01 | **A weight is health data only when something points to a body** ([DESIGN.md](DESIGN.md#data-category-rules)): the sensor's own name or key, or another sensor on its device. Before, every weight was | A user's 3D printer was listed as health data, because it weighs filament. Special category has to mean something. The price: a plain scale for people with nothing in its name is missed |

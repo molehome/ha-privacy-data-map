@@ -4,7 +4,16 @@
 [![Validate](https://github.com/molehome/ha-privacy-data-map/actions/workflows/validate.yml/badge.svg)](https://github.com/molehome/ha-privacy-data-map/actions/workflows/validate.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**Know what leaves your house.** Privacy Data Map is a Home Assistant integration that shows, integration by integration, what personal data leaves your home, which company receives it, and what that company says it does with it.
+**Know when something new starts sending your data out of your home.** Homes change all the time: a new integration, an edited automation, an update. Privacy Data Map is a Home Assistant integration that maps what personal data leaves your home and which company gets it. Then it keeps watch, and tells you when that changes.
+
+It alerts you once, and only about what is new, when:
+
+- **an integration** you add connects to a company's cloud;
+- **an automation, script or dashboard** you add or edit starts sending something new, such as a camera picture, or sends it somewhere new;
+- **a cloud voice assistant, AI agent or off-site backup** is given access to your home's data;
+- **an integration that says it is local** looks up an internet address (only if you turn on [DNS lookups](docs/GUIDE.md#dns-lookups-off-by-default)).
+
+Behind it is the full map: every integration, the personal data it handles, the company that receives it, and what that company says it does with it.
 
 - **Runs on your Home Assistant.** No account. No telemetry and no network calls, unless you turn them on.
 - **Changes nothing.** It reads your setup. It never edits your integrations or blocks traffic.
@@ -39,10 +48,10 @@ Requires Home Assistant 2026.10 or later.
 
 | | |
 | --- | --- |
+| **[Alerts](docs/GUIDE.md#alerts-and-automations)** | One repair card when something new starts sending data out, then quiet. A ready-made blueprint sends it to your phone, and an Activity entity and the event `privacy_data_map_new_flow` are there for your own automations |
 | **Record of processing** | One row per integration: cloud, local or internal, the kinds of personal data involved, the company responsible, where it says data is kept, and a link to its policy |
 | **[What you send](docs/GUIDE.md#what-you-send)** | What your own automations, scripts, helpers, dashboards, voice commands and AI instructions send, and to whom |
 | **[Exposures](docs/GUIDE.md#exposures-you-can-act-on)** | Settings that send data out or let others in: voice assistants, AI agents and tools, remote access, backups, Companion apps and how long history is kept. How to change each one, or mark it as fine with you |
-| **[Alerts](docs/GUIDE.md#alerts-and-automations)** | A repair card when something new starts sending data out. A ready-made blueprint sends it to your phone, and an Activity entity and the event `privacy_data_map_new_flow` are there for your own automations |
 | **[DNS lookups](docs/GUIDE.md#dns-lookups-off-by-default)** | Optional, off by default. Checks the map against your own TelltaleDNS, AdGuard Home or Pi-hole, on your local network |
 | **Report** | A dated Markdown export of the whole map, with counts but no names of entities, accounts, or anything you named yourself. It does list your integrations |
 | **Sensors** | `sensor.privacy_data_map_cloud_integrations`, `..._integrations_with_unknown_connection`, `..._entities_exposed_to_assistants` and `..._items_to_review` |

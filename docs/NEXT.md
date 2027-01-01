@@ -36,6 +36,22 @@ Backlog for the data categories, from the same report (1 January 2027), none dec
 - "Sleep" and "steps" in a name count as health. Machines have a sleep mode too, such as a litter box.
 - A user's ideas for the downloaded report: one table for local and one for cloud, and a risk score by policy, such as GDPR.
 
+## What keeps it useful
+
+Asked for by the maintainer on 1 January 2027: for future releases, find what has lasting value. The report stays at the centre, but it changes slowly. **Ideas, none agreed. Each needs his yes.** None needs a new network call.
+
+| | Idea | What we have | What is missing |
+| --- | --- | --- | --- |
+| 1 | **A company you use changed its policy.** "It now says it uses your data to train AI. Before, the policy didn't say." Only for integrations in this home | The fixed answers ship with each release, so an update can be compared with the one before. `policy_pages.py check` finds changed pages | A mark in each entry that says whether the company changed something or we corrected ourselves. Without it, our own fixes would look like the company's |
+| 2 | **You removed an integration, but the company still has your data.** What it says about deleting it, and how to ask | Answers 9 (how long), 17 (delete) and 21 (how to ask), by region | Noticing a removal, and a card that isn't an alarm |
+| 3 | **Still connected, but not used.** Cloud integrations whose entities have been unavailable for weeks, or that nothing uses | The list of cloud integrations | A rule that holds in any home. Wrong advice to remove something is worse than none |
+| 4 | **A short summary, monthly or quarterly.** What was added, removed and changed since last time. Silent when nothing has | The baseline keeps dates for some things | A history of changes, kept on the Home Assistant. That is something new to store |
+| 5 | **Look before you install.** What an integration would send, before adding it | The entries on the website, and the addresses in the code | A way to search them from the panel without telling us what is searched for |
+
+Suggested order: 1, 2, then 4, which brings them together. Number 1 first needs the mark in the entries, and the sooner it is there, the sooner there are changes to show.
+
+**How we know it works:** downloads of a new release in its first week, compared with all downloads of the one before. That counts homes that stayed.
+
 ## The panel in the next feature version
 
 Agreed by the maintainer on 31 December 2026, not started. A beta comes first. No new network calls, and nothing new is stored or sent.
