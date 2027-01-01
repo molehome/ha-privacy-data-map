@@ -11465,9 +11465,9 @@
      "statement": "Not stated in the policy."
     },
     "automated_decisions": {
-     "answer": "not_stated",
+     "answer": "some",
      "source": "https://help.netflix.com/legal/privacy",
-     "statement": "Not stated in the policy."
+     "statement": "Netflix works out things about you, such as which adverts you may prefer, and uses that to choose adverts. No other decisions about you are described."
     },
     "complain": {
      "answer": "yes",
@@ -11542,9 +11542,9 @@
        "statement": "Not stated in the policy."
       },
       "automated_decisions": {
-       "answer": "not_stated",
+       "answer": "some",
        "source": "https://help.netflix.com/legal/privacy",
-       "statement": "Not stated in the policy."
+       "statement": "Netflix works out things about you, such as which adverts you may prefer, and uses that to choose adverts. No other decisions about you are described."
       },
       "complain": {
        "answer": "yes",
@@ -11619,6 +11619,7 @@
        "source": "https://help.netflix.com/legal/privacy"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://help.netflix.com/legal/privacy",
       "statement": "IP address, general location worked out from it, device and network details, unique IDs, performance data and cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs, messages to support, and advertising data and likely interests."
@@ -11661,9 +11662,9 @@
        "statement": "Not stated in the policy."
       },
       "automated_decisions": {
-       "answer": "not_stated",
+       "answer": "some",
        "source": "https://help.netflix.com/legal/privacy",
-       "statement": "Not stated in the policy."
+       "statement": "Netflix works out things about you, such as which adverts you may prefer, and uses that to choose adverts. No other decisions about you are described."
       },
       "complain": {
        "answer": "yes",
@@ -11738,6 +11739,7 @@
        "source": "https://help.netflix.com/legal/privacy"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://help.netflix.com/legal/privacy",
       "statement": "IP address, general location worked out from it, device and network details, unique IDs, performance data and cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs, messages to support, and advertising data and likely interests."
@@ -13323,9 +13325,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -13395,14 +13397,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -13491,6 +13493,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -13541,9 +13544,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -13642,6 +13645,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -13692,9 +13696,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -13793,6 +13797,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -13945,6 +13950,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14034,6 +14040,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -14101,9 +14108,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -14173,14 +14180,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -14269,6 +14276,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Voice and audio, including a few seconds before an activation command such as \"Hey Google\"; name, password and other account details; content you create or receive; device details and IP address; activity; and location."
@@ -14319,9 +14327,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -14420,6 +14428,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Voice and audio, including a few seconds before an activation command such as \"Hey Google\"; name, password and other account details; content you create or receive; device details and IP address; activity; and location."
@@ -14470,9 +14479,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -14571,6 +14580,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Voice and audio, including a few seconds before an activation command such as \"Hey Google\"; name, password and other account details; content you create or receive; device details and IP address; activity; and location."
@@ -14723,6 +14733,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Voice and audio, including a few seconds before an activation command such as \"Hey Google\"; name, password and other account details; content you create or receive; device details and IP address; activity; and location."
@@ -14814,6 +14825,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Voice and audio, including a few seconds before an activation command such as \"Hey Google\"; name, password and other account details; content you create or receive; device details and IP address; activity; and location."
@@ -15045,9 +15057,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -15117,14 +15129,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -15213,6 +15225,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -15263,9 +15276,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -15364,6 +15377,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -15414,9 +15428,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -15515,6 +15529,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -15667,6 +15682,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -15757,6 +15773,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -15969,9 +15986,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -16041,14 +16058,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -16137,6 +16154,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -16187,9 +16205,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -16288,6 +16306,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -16338,9 +16357,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -16439,6 +16458,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -16591,6 +16611,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -16680,6 +16701,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -16747,9 +16769,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -16819,14 +16841,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -16915,6 +16937,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -16965,9 +16988,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -17066,6 +17089,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -17116,9 +17140,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -17217,6 +17241,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -17369,6 +17394,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -17458,6 +17484,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -17525,9 +17552,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -17597,14 +17624,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -17693,6 +17720,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -17743,9 +17771,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -17844,6 +17872,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -17894,9 +17923,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -17995,6 +18024,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -18147,6 +18177,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -18236,6 +18267,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -18303,9 +18335,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -18375,14 +18407,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -18471,6 +18503,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -18521,9 +18554,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -18622,6 +18655,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -18672,9 +18706,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -18773,6 +18807,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -18925,6 +18960,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -19014,6 +19050,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -19046,9 +19083,9 @@
   "google_translate": {
    "answers": {
     "access": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "See and export what's in your Google Account at any time."
+     "statement": "You can see and export what is in a Google Account. Nothing is described for use without one, as here."
     },
     "advertising": {
      "answer": "yes",
@@ -19061,14 +19098,14 @@
      "statement": "Not stated in the policy."
     },
     "ai_opt_out": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "You can turn off Search services personalisation, which AI answers based on your account use. No way to refuse AI training is described."
+     "statement": "Not stated in the policy."
     },
     "ai_processing": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Services such as Search can give AI answers based on your account. Text-to-speech isn't mentioned."
+     "statement": "Not stated in the policy."
     },
     "ai_training": {
      "answer": "some",
@@ -19081,19 +19118,19 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Update information in your Google Account or the service you use. An organisation that manages your account may restrict this."
+     "statement": "You can update information in a Google Account. Nothing is described for use without one, as here."
     },
     "deletion": {
-     "answer": "yes",
+     "answer": "some",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Delete items, products or your whole account at any time. Some data is kept longer, for example for security or financial records."
+     "statement": "The tools for deleting are for a Google Account. Without one, as here, you can only manage some data kept with your browser or device."
     },
     "object_or_limit": {
      "answer": "some",
@@ -19123,9 +19160,9 @@
     "AU": {
      "answers": {
       "access": {
-       "answer": "yes",
+       "answer": "some",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "See and export what's in your Google Account at any time."
+       "statement": "You can see and export what is in a Google Account. Nothing is described for use without one, as here."
       },
       "advertising": {
        "answer": "yes",
@@ -19138,14 +19175,14 @@
        "statement": "Not stated in the policy."
       },
       "ai_opt_out": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "You can turn off Search services personalisation, which AI answers based on your account use. No way to refuse AI training is described."
+       "statement": "Not stated in the policy."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Services such as Search can give AI answers based on your account. Text-to-speech isn't mentioned."
+       "statement": "Not stated in the policy."
       },
       "ai_training": {
        "answer": "some",
@@ -19153,24 +19190,24 @@
        "statement": "Public information helps train Google's AI models. The policy doesn't say whether your activity is used for that. Samples of saved audio are used to improve speech recognition. Text-to-speech isn't mentioned."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
-       "answer": "yes",
+       "answer": "some",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Update information in your Google Account or the service you use. An organisation that manages your account may restrict this."
+       "statement": "You can update information in a Google Account. Nothing is described for use without one, as here."
       },
       "deletion": {
-       "answer": "yes",
+       "answer": "some",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Delete items, products or your whole account at any time. Some data is kept longer, for example for security or financial records."
+       "statement": "The tools for deleting are for a Google Account. Without one, as here, you can only manage some data kept with your browser or device."
       },
       "object_or_limit": {
        "answer": "some",
@@ -19234,6 +19271,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Unique identifiers, IP address, app, browser and device details, crash reports and request times, even when you're signed out; what you do in its services, including audio; location; what you create or upload; and, with an account, name, phone and payment details."
@@ -19261,14 +19299,14 @@
        "statement": "Not stated in the policy."
       },
       "ai_opt_out": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "You can turn off Search services personalisation, which AI answers based on your account use. No way to refuse AI training is described."
+       "statement": "Not stated in the policy."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "Machine learning is used to estimate whether you're over 18, and services such as Search can give AI answers based on your account. Text-to-speech isn't mentioned."
+       "statement": "Machine learning estimates whether you are over 18, also when you aren't signed in, and Translate looks for patterns in what you enter. Text-to-speech isn't mentioned."
       },
       "ai_training": {
        "answer": "some",
@@ -19352,6 +19390,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Unique identifiers, IP address, app, browser and device details, crash reports and request times, even when you're signed out; what you do in its services, including audio; location; what you create or upload; and, with an account, name, phone and payment details."
@@ -19379,14 +19418,14 @@
        "statement": "Not stated in the policy."
       },
       "ai_opt_out": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "You can turn off Search services personalisation, which AI answers based on your account use. No way to refuse AI training is described."
+       "statement": "Not stated in the policy."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "Machine learning is used to estimate whether you're over 18, and services such as Search can give AI answers based on your account. Text-to-speech isn't mentioned."
+       "statement": "Machine learning estimates whether you are over 18, also when you aren't signed in, and Translate looks for patterns in what you enter. Text-to-speech isn't mentioned."
       },
       "ai_training": {
        "answer": "some",
@@ -19470,6 +19509,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Unique identifiers, IP address, app, browser and device details, crash reports and request times, even when you're signed out; what you do in its services, including audio; location; what you create or upload; and, with an account, name, phone and payment details."
@@ -19482,9 +19522,9 @@
     "US": {
      "answers": {
       "access": {
-       "answer": "yes",
+       "answer": "some",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
-       "statement": "See and export what's in your Google Account at any time. Laws in some US states also give a right to ask for it."
+       "statement": "You can see and export what is in a Google Account. Nothing is described for use without one, as here. Laws in some US states also give a right to ask."
       },
       "advertising": {
        "answer": "yes",
@@ -19497,14 +19537,14 @@
        "statement": "Not stated in the policy."
       },
       "ai_opt_out": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
-       "statement": "You can turn off Search services personalisation, which AI answers based on your account use. No way to refuse AI training is described."
+       "statement": "Not stated in the policy."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
-       "statement": "Services such as Search can give AI answers based on your account. Text-to-speech isn't mentioned."
+       "statement": "Not stated in the policy."
       },
       "ai_training": {
        "answer": "some",
@@ -19522,14 +19562,14 @@
        "statement": "Not stated in the policy."
       },
       "correction": {
-       "answer": "yes",
+       "answer": "some",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
-       "statement": "Update information in your Google Account or the service you use. Laws in some US states also give a right to ask for it."
+       "statement": "You can update information in a Google Account. Nothing is described for use without one, as here. Laws in some US states also give a right to ask."
       },
       "deletion": {
-       "answer": "yes",
+       "answer": "some",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
-       "statement": "Delete items, products or your whole account at any time. Some data is kept longer, for example for security or financial records."
+       "statement": "The tools for deleting are for a Google Account. Without one, as here, you can only manage some data kept with your browser or device. Laws in some US states also give a right to ask."
       },
       "object_or_limit": {
        "answer": "some",
@@ -19589,6 +19629,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Unique identifiers, IP address, app, browser and device details, crash reports and request times, even when you're signed out; what you do in its services, including audio; location; what you create or upload; and, with an account, name, phone and payment details."
@@ -19648,6 +19689,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Unique identifiers, IP address, app, browser and device details, crash reports and request times, even when you're signed out; what you do in its services, including audio; location; what you create or upload; and, with an account, name, phone and payment details."
@@ -19697,9 +19739,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -19769,14 +19811,14 @@
        "statement": "Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your account, or your activity, is used for that."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -19866,6 +19908,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -19916,9 +19959,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -20018,6 +20061,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -20068,9 +20112,9 @@
        "statement": "You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned."
       },
       "ai_processing": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
-       "statement": "With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data."
+       "statement": "Machine learning estimates from your activity whether you are over 18. Automated systems also analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it."
       },
       "ai_training": {
        "answer": "some",
@@ -20170,6 +20214,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -20323,6 +20368,7 @@
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=us"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://policies.google.com/privacy?hl=en-gb&gl=us",
       "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -20415,6 +20461,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
     "statement": "Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser and device details, IP address; activity such as searches and who you communicate with; location; and information from partners and public sources."
@@ -26374,9 +26421,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -26446,14 +26493,14 @@
        "statement": "With Gemini for Home and Home History on, your requests help train generative AI models. Video, audio and identifying details are used to improve models only if you agree separately. Unidentified guests' requests don't train them."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -26557,6 +26604,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service use and feedback."
@@ -26603,9 +26651,9 @@
        "statement": "For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept for up to 24 hours. Video and audio are used to improve models only if you agree."
       },
       "ai_processing": {
-       "answer": "some",
-       "source": "https://support.google.com/googlenest/answer/9415830",
-       "statement": "For Gemini for Home features, Google's generative AI processes activity from eligible devices, which can include audio, video, automations and usage data."
+       "answer": "yes",
+       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
+       "statement": "Machine learning estimates from your activity whether you are over 18. For Gemini for Home features, generative AI processes activity from eligible devices, which can include audio and video."
       },
       "ai_training": {
        "answer": "some",
@@ -26719,6 +26767,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service use and feedback."
@@ -26765,9 +26814,9 @@
        "statement": "For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept for up to 24 hours. Video and audio are used to improve models only if you agree."
       },
       "ai_processing": {
-       "answer": "some",
-       "source": "https://support.google.com/googlenest/answer/9415830",
-       "statement": "For Gemini for Home features, Google's generative AI processes activity from eligible devices, which can include audio, video, automations and usage data."
+       "answer": "yes",
+       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+       "statement": "Machine learning estimates from your activity whether you are over 18. For Gemini for Home features, generative AI processes activity from eligible devices, which can include audio and video."
       },
       "ai_training": {
        "answer": "some",
@@ -26881,6 +26930,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service use and feedback."
@@ -27044,6 +27094,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service use and feedback."
@@ -27149,6 +27200,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://support.google.com/googlenest/answer/9415830",
     "statement": "Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service use and feedback."
@@ -27212,9 +27264,9 @@
      "statement": "Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions about you are described."
     },
     "complain": {
-     "answer": "some",
+     "answer": "not_stated",
      "source": "https://policies.google.com/privacy?hl=en-gb&gl=ca",
-     "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+     "statement": "Not stated in the policy."
     },
     "correction": {
      "answer": "yes",
@@ -27284,14 +27336,14 @@
        "statement": "With Gemini for Home and Home History on, your requests help train generative AI models. Smoke alarm data isn't mentioned."
       },
       "automated_decisions": {
-       "answer": "some",
+       "answer": "yes",
        "source": "https://policies.google.com/privacy/additional?hl=en-gb&gl=au",
-       "statement": "Automated systems help decide on fraud, abuse and security, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
+       "statement": "Automated systems help decide on fraud, abuse, security and content, such as suspending an account, removing content or stopping a payment. They also choose adverts and content."
       },
       "complain": {
-       "answer": "some",
+       "answer": "not_stated",
        "source": "https://policies.google.com/privacy?hl=en-gb&gl=au",
-       "statement": "Google says it works with data protection authorities on complaints about data transfers that it can't settle with you. No other right to complain is mentioned."
+       "statement": "Not stated in the policy."
       },
       "correction": {
        "answer": "yes",
@@ -27385,6 +27437,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement; and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical details."
@@ -27417,9 +27470,9 @@
        "statement": "For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept for up to 24 hours."
       },
       "ai_processing": {
-       "answer": "some",
-       "source": "https://support.google.com/googlenest/answer/9415830",
-       "statement": "For Gemini for Home features, Google's generative AI processes activity from eligible devices, usage data included. It doesn't say whether smoke alarms are among them."
+       "answer": "yes",
+       "source": "https://policies.google.com/privacy?hl=en-gb&gl=ie",
+       "statement": "Machine learning estimates from your activity whether you are over 18. Gemini for Home features use generative AI on activity from eligible devices. It doesn't say whether smoke alarms are among them."
       },
       "ai_training": {
        "answer": "some",
@@ -27523,6 +27576,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement; and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical details."
@@ -27555,9 +27609,9 @@
        "statement": "For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept for up to 24 hours."
       },
       "ai_processing": {
-       "answer": "some",
-       "source": "https://support.google.com/googlenest/answer/9415830",
-       "statement": "For Gemini for Home features, Google's generative AI processes activity from eligible devices, usage data included. It doesn't say whether smoke alarms are among them."
+       "answer": "yes",
+       "source": "https://policies.google.com/privacy?hl=en-gb&gl=uk",
+       "statement": "Machine learning estimates from your activity whether you are over 18. Gemini for Home features use generative AI on activity from eligible devices. It doesn't say whether smoke alarms are among them."
       },
       "ai_training": {
        "answer": "some",
@@ -27661,6 +27715,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement; and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical details."
@@ -27800,6 +27855,7 @@
        "source": "https://support.google.com/googlenest/answer/9415830"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://support.google.com/googlenest/answer/9415830",
       "statement": "Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement; and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical details."
@@ -27882,6 +27938,7 @@
    "scope": [
     "global"
    ],
+   "settled": "2027-01-01",
    "stated_data": {
     "source": "https://support.google.com/googlenest/answer/9415830",
     "statement": "Home address or ZIP code and where the alarm is; smoke and CO levels, temperature, humidity, light and movement; and, on the 2nd generation, its own test sounds through a microphone. As for all Nest devices, also device use and technical details."
@@ -33523,7 +33580,7 @@
      ],
      "recipients": {
       "source": "https://sense.com/gdpr/",
-      "statement": "Suppliers and its own group; marketing agencies, if you agree; energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a buyer of the business."
+      "statement": "Suppliers and its own group; Shopify or PayPal for payments; marketing agencies, if you agree; energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a buyer of the business."
      },
      "regions": {
       "source": "https://sense.com/gdpr/",
@@ -33536,6 +33593,7 @@
        "source": "https://sense.com/gdpr/"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://sense.com/gdpr/",
       "statement": "Detailed electricity use and guesses at which devices are running, partly sent to its servers; name, address, email, phone, username and password; details of your appliances and connected devices; location; app use and crashes; and orders. Card details go straight to the payment company."
@@ -33647,7 +33705,7 @@
      ],
      "recipients": {
       "source": "https://sense.com/gdpr/",
-      "statement": "Suppliers and its own group; marketing agencies, if you agree; energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a buyer of the business."
+      "statement": "Suppliers and its own group; Shopify or PayPal for payments; marketing agencies, if you agree; energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a buyer of the business."
      },
      "regions": {
       "source": "https://sense.com/gdpr/",
@@ -33660,6 +33718,7 @@
        "source": "https://sense.com/gdpr/"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://sense.com/gdpr/",
       "statement": "Detailed electricity use and guesses at which devices are running, partly sent to its servers; name, address, email, phone, username and password; details of your appliances and connected devices; location; app use and crashes; and orders. Card details go straight to the payment company."
@@ -39121,7 +39180,7 @@
      ],
      "recipients": {
       "source": "https://telegram.org/privacy/gb",
-      "statement": "People you message and the developers of bots you use; group companies in the British Virgin Islands and Dubai; Google or Microsoft for translation and Google for voice-to-text, if you use them; and authorities, who may get a crime suspect's IP address and phone number under a valid order."
+      "statement": "People you message and the developers of bots you use; payment companies and sellers, if you buy through a bot; group companies in the British Virgin Islands and Dubai; Google or Microsoft for translation and Google for voice-to-text, if you use them; and authorities, who may get a crime suspect's IP address and phone number under a valid order."
      },
      "regions": {
       "source": "https://telegram.org/privacy/gb",
@@ -39149,6 +39208,7 @@
        "source": "https://telegram.org/privacy/gb"
       }
      ],
+     "settled": "2027-01-01",
      "stated_data": {
       "source": "https://telegram.org/privacy/gb",
       "statement": "Phone number, profile name and picture; messages, photos, videos and files in cloud chats; contacts if you sync them; location you share; email for login codes; IP address, devices and username history; and the result of an optional age check. Bots get the public profile, messages and language of people who use them."

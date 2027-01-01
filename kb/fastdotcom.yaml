@@ -75,8 +75,9 @@ answers:
     statement: Not stated in the policy.
     source: https://help.netflix.com/legal/privacy
   automated_decisions:
-    answer: not_stated
-    statement: Not stated in the policy.
+    answer: some
+    statement: Netflix works out things about you, such as which adverts you may prefer, and uses that to choose
+      adverts. No other decisions about you are described.
     source: https://help.netflix.com/legal/privacy
   access:
     answer: 'yes'
@@ -179,8 +180,9 @@ by_region:
         statement: Not stated in the policy.
         source: https://help.netflix.com/legal/privacy
       automated_decisions:
-        answer: not_stated
-        statement: Not stated in the policy.
+        answer: some
+        statement: Netflix works out things about you, such as which adverts you may prefer, and uses that to choose
+          adverts. No other decisions about you are described.
         source: https://help.netflix.com/legal/privacy
       access:
         answer: 'yes'
@@ -216,6 +218,7 @@ by_region:
       have not been read.
     - Netflix swaps the last section of this page depending on your country. We read the version for the EEA and
       UK, opened from the UK on 1 January 2027, not from the EU.
+    settled: '2027-01-01'
   GB:
     policies:
     - title: Netflix Privacy Statement, as shown in the UK and EEA (fast.com links here)
@@ -280,8 +283,9 @@ by_region:
         statement: Not stated in the policy.
         source: https://help.netflix.com/legal/privacy
       automated_decisions:
-        answer: not_stated
-        statement: Not stated in the policy.
+        answer: some
+        statement: Netflix works out things about you, such as which adverts you may prefer, and uses that to choose
+          adverts. No other decisions about you are described.
         source: https://help.netflix.com/legal/privacy
       access:
         answer: 'yes'
@@ -316,3 +320,4 @@ by_region:
       have not been read.
     - Netflix swaps the last section of this page depending on your country. This is the version for the EEA and
       UK, opened from the UK on 1 January 2027.
+    settled: '2027-01-01'

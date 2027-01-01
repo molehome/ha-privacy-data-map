@@ -130,9 +130,9 @@ by_region:
         app use and crashes; and orders. Card details go straight to the payment company.
       source: https://sense.com/gdpr/
     recipients:
-      statement: Suppliers and its own group; marketing agencies, if you agree; energy, home insurance and home
-        service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a
-        buyer of the business.
+      statement: Suppliers and its own group; Shopify or PayPal for payments; marketing agencies, if you agree;
+        energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect
+        rights and safety; and a buyer of the business.
       source: https://sense.com/gdpr/
     regions:
       statement: Electricity data sent to its servers is stored in the United States. Data may also be stored and
@@ -214,6 +214,7 @@ by_region:
     gaps:
     - Opened from the UK, Sense's privacy link leads to this notice. It also covers the EEA, but we haven't opened
       the link from there (1 January 2027).
+    settled: '2027-01-01'
   GB:
     policies:
     - title: Sense Global Privacy Notice (UK and EEA)
@@ -234,9 +235,9 @@ by_region:
         app use and crashes; and orders. Card details go straight to the payment company.
       source: https://sense.com/gdpr/
     recipients:
-      statement: Suppliers and its own group; marketing agencies, if you agree; energy, home insurance and home
-        service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a
-        buyer of the business.
+      statement: Suppliers and its own group; Shopify or PayPal for payments; marketing agencies, if you agree;
+        energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect
+        rights and safety; and a buyer of the business.
       source: https://sense.com/gdpr/
     regions:
       statement: Electricity data sent to its servers is stored in the United States. Data may also be stored and
@@ -318,3 +319,4 @@ by_region:
     gaps:
     - Opened from the UK, Sense's privacy link leads to this notice. It also covers the EEA, but we haven't opened
       the link from there (1 January 2027).
+    settled: '2027-01-01'

@@ -114,9 +114,8 @@ answers:
     statement: Not stated in the policy.
     source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   complain:
-    answer: some
-    statement: Google says it works with data protection authorities on complaints about data transfers that it
-      can't settle with you. No other right to complain is mentioned.
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   requests:
     statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
@@ -204,10 +203,9 @@ by_region:
           information. Saved voice recordings may be used to develop audio technology, depending on your settings.
         source: https://policies.google.com/privacy?hl=en-gb&gl=ie
       ai_processing:
-        answer: some
-        statement: With Search personalisation on, Search can give AI responses based on information in your Google
-          Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
-          mention AI for other data.
+        answer: 'yes'
+        statement: Machine learning estimates from your activity whether you are over 18. Automated systems also
+          analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it.
         source: https://policies.google.com/privacy?hl=en-gb&gl=ie
       ai_companies:
         answer: not_stated
@@ -265,6 +263,7 @@ by_region:
       source: https://policies.google.com/privacy?hl=en-gb&gl=ie
     gaps:
     - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+    settled: '2027-01-01'
   GB:
     policies:
     - title: Google Privacy Policy (UK)
@@ -328,10 +327,9 @@ by_region:
           information. Saved voice recordings may be used to develop audio technology, depending on your settings.
         source: https://policies.google.com/privacy?hl=en-gb&gl=uk
       ai_processing:
-        answer: some
-        statement: With Search personalisation on, Search can give AI responses based on information in your Google
-          Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
-          mention AI for other data.
+        answer: 'yes'
+        statement: Machine learning estimates from your activity whether you are over 18. Automated systems also
+          analyse your content. Search and Gemini Apps use your account for AI answers only if you allow it.
         source: https://policies.google.com/privacy?hl=en-gb&gl=uk
       ai_companies:
         answer: not_stated
@@ -389,6 +387,7 @@ by_region:
       source: https://policies.google.com/privacy?hl=en-gb&gl=uk
     gaps:
     - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+    settled: '2027-01-01'
   US:
     policies:
     - title: Google Privacy Policy (US)
@@ -516,6 +515,7 @@ by_region:
     gaps:
     - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
     - The pages on how California requests are handled and on consumer health data have not been read.
+    settled: '2027-01-01'
   AU:
     policies:
     - title: Google Privacy Policy (Australia)
@@ -597,9 +597,9 @@ by_region:
           Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
         source: https://policies.google.com/privacy?hl=en-gb&gl=au
       automated_decisions:
-        answer: some
-        statement: Automated systems help decide on fraud, abuse and security, such as suspending an account, removing
-          content or stopping a payment. They also choose adverts and content.
+        answer: 'yes'
+        statement: Automated systems help decide on fraud, abuse, security and content, such as suspending an account,
+          removing content or stopping a payment. They also choose adverts and content.
         source: https://policies.google.com/privacy/additional?hl=en-gb&gl=au
       access:
         answer: 'yes'
@@ -625,9 +625,8 @@ by_region:
         statement: Not stated in the policy.
         source: https://policies.google.com/privacy?hl=en-gb&gl=au
       complain:
-        answer: some
-        statement: Google says it works with data protection authorities on complaints about data transfers that
-          it can't settle with you. No other right to complain is mentioned.
+        answer: not_stated
+        statement: Not stated in the policy.
         source: https://policies.google.com/privacy?hl=en-gb&gl=au
       requests:
         statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
@@ -644,3 +643,5 @@ by_region:
       source: https://policies.google.com/privacy?hl=en-gb&gl=au
     gaps:
     - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+    settled: '2027-01-01'
+settled: '2027-01-01'

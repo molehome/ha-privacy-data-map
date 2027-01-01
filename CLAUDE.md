@@ -68,6 +68,7 @@ Changes to `dns_source.py` or `adapters.py` need more: see [CONTRIBUTING.md](CON
 - **This repository is public.** Nothing about the maintainer's home, network or accounts goes in it, commit messages included.
 - **Bronze needs everything in [docs/AI-REVIEW.md](docs/AI-REVIEW.md)**, and a record made with `scripts/readings.py`. Never write `settled` by hand. If you change
   what an entry says without two new readings, drop it.
+- **Before opening a policy, look it up in `kb/_pages.yaml`.** Never open one marked `person`. [How policies are collected](docs/COLLECTING-POLICIES.md).
 - Every knowledge-base statement needs a link to the vendor's own source and a check date. "Not stated" means the whole policy
   was read. See [kb/README.md](kb/README.md).
 

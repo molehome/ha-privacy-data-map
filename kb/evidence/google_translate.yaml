@@ -33,18 +33,10 @@ policies:
       section: Provide personalised services, including content and ads
       from: Depending on your settings, we may also
       to: My Ad Centre
-    answers.ai_training: &id001
+    answers.ai_training: &id002
       section: publicly accessible sources
       from: we may collect information that's publicly available
       to: help train Google's AI models
-    answers.ai_processing: &id002
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: info in your Google Account
-    answers.ai_opt_out:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: Search services history
     answers.automated_decisions:
       section: sensitive categories
       from: we use topics that we think might
@@ -65,10 +57,6 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: When we receive formal written complaints
-      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and
@@ -110,14 +98,10 @@ policies:
       section: 'Legal bases of processing: To develop new Google services, products and features'
       from: we can save audio recordings of voice
       to: language understanding and factuality
-    answers.ai_processing:
+    answers.ai_processing: &id001
       section: 'Legal bases of processing: To meet any applicable law'
       from: use machine learning technology to determine
       to: likely over 18
-    answers.ai_opt_out:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: Search services history
     answers.automated_decisions:
       section: 'Legal bases of processing: To meet any applicable law'
       from: use machine learning technology to determine
@@ -187,14 +171,7 @@ policies:
       section: 'Legal bases of processing: To develop new Google services, products and features'
       from: we can save audio recordings of voice
       to: language understanding and factuality
-    answers.ai_processing:
-      section: 'Legal bases of processing: To meet any applicable law'
-      from: use machine learning technology to determine
-      to: likely over 18
-    answers.ai_opt_out:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: Search services history
+    answers.ai_processing: *id001
     answers.automated_decisions:
       section: 'Legal bases of processing: To meet any applicable law'
       from: use machine learning technology to determine
@@ -263,12 +240,7 @@ policies:
       section: Provide personalised services, including content and ads
       from: Depending on your settings, we may also
       to: My Ad Centre
-    answers.ai_training: *id001
-    answers.ai_processing: *id002
-    answers.ai_opt_out:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: Search services history
+    answers.ai_training: *id002
     answers.automated_decisions:
       section: US state law requirements
       from: Inferences drawn from the above
@@ -330,12 +302,7 @@ policies:
       section: Provide personalised services, including content and ads
       from: Depending on your settings, we may also
       to: My Ad Centre
-    answers.ai_training: *id001
-    answers.ai_processing: *id002
-    answers.ai_opt_out:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: Search services history
+    answers.ai_training: *id002
     answers.automated_decisions:
       section: How Google uses automated systems to make decisions
       from: We use this information to help make
@@ -356,10 +323,6 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: When we receive formal written complaints
-      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and

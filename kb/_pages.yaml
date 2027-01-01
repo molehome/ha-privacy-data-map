@@ -1,0 +1,751 @@
+# Every page that an entry names as its policy, and how it can be opened. Used by scripts/policy_pages.py.
+#
+# way:      download | browser | pdf | person     what each means is in that file. Only "download" is checked by a program so far
+# varies:   no | address | visitor | unknown      does the page differ by country, and how? "no" was compared in the UK and the US
+# from:     the country that this version was opened from. Needed when varies is "visitor"
+# policies: which policies this version is for, when the same address is used for more than one
+# why:      why it can't simply be downloaded
+#
+# Which entries use a page isn't here: it follows from the entries. A test checks that no page is missing or left over.
+
+https://account.ecoflow.com/agreement/en-us/PrivacyPolicy.html:
+  varies: 'no'
+  way: download
+https://accsmart.panasonic.com/Privacy/privacy.html:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://ai.google.dev/gemini-api/terms:
+  varies: 'no'
+  way: download
+https://alarm.com/legal/california-privacy-policy:
+  varies: unknown
+  way: download
+https://alarm.com/legal/privacy?culture=en-au:
+  varies: unknown
+  way: download
+https://alarm.com/legal/privacy?culture=en-ca:
+  varies: unknown
+  way: download
+https://anovaculinary.com/pages/privacy-policy:
+  varies: unknown
+  way: download
+https://ap-mym.servicesgp.mpsa.com/webview/gdpr/privacy?culture=en-GB:
+  varies: unknown
+  way: download
+https://aqicn.org/privacy/:
+  varies: 'no'
+  way: download
+? https://assets.ctfassets.net/mijf9lz5yt3u/7ok0zVd6ouYYYnURzwOL8j/6c3cb40551f5926c54bb0f579d80359f/Dec26_-Hive-Privacy_v2.7.pdf
+: varies: unknown
+  way: pdf
+  why: A PDF
+https://assets.tractive.com/static/legal/en/privacy-policy.pdf:
+  varies: 'no'
+  way: pdf
+  why: A PDF
+https://august.com/pages/privacy-policy:
+  varies: 'no'
+  way: download
+https://blinkforhome.com/privacy-policy:
+  varies: 'no'
+  way: download
+https://cdn.prod.website-files.com/69d612cef209b014c2f5b1be/69d7bbbb53a4234aa61c45c0_privacybeleid.pdf:
+  varies: unknown
+  way: pdf
+  why: A PDF
+https://cdn.shopify.com/s/files/1/0978/0169/9702/files/Withings_Privacy_Policy_EN-October_2026.pdf:
+  varies: unknown
+  way: pdf
+  why: A PDF
+https://climate-solutions.com/vicare/privacy-policy/GB/en.html:
+  varies: unknown
+  way: browser
+  why: Old encoding or an odd file type
+https://cloud.google.com/terms/cloud-privacy-notice:
+  varies: 'no'
+  way: download
+https://connectlife.io/en/app/connectlife/privacy-policy/v10-0:
+  varies: 'no'
+  way: browser
+  why: It refuses downloads (403)
+https://consent.vwgroup.io/consent/v1/texts/SkodaConnect/gb/en/dataPrivacy/latest/html:
+  varies: unknown
+  way: download
+https://consent.vwgroup.io/consent/v1/texts/WeConnectID/gb/en-GB/dataPrivacy/latest/html:
+  varies: unknown
+  way: download
+https://data.rte-france.com/dcp:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://developer.miele.com/data-protection:
+  varies: 'no'
+  way: download
+https://developers.openai.com/api/docs/guides/your-data:
+  varies: unknown
+  way: download
+https://digitalassets.tesla.com/tesla-contents/image/upload/Data-Provision-Disclosure-EN.pdf:
+  varies: unknown
+  way: pdf
+  why: A PDF
+https://digprjsurvey.amazon.co.uk/csad/help/node/GVP69FUJ48X9DK8V:
+  varies: unknown
+  way: download
+https://digprjsurvey.amazon.co.uk/csad/help/node/GX7NJQ4ZB8MHFRNJ:
+  varies: unknown
+  way: download
+https://discord.com/privacy:
+  varies: 'no'
+  way: download
+https://discover.ariston-net.remotethermo.com/aristonnetprivacypolicy:
+  varies: unknown
+  way: download
+https://doc.yosmart.com/blog/privacy/privacy/:
+  varies: 'no'
+  way: download
+https://docs.api.met.no/doc/TermsOfService:
+  varies: 'no'
+  way: download
+https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement:
+  varies: unknown
+  way: download
+https://docs.ntfy.sh/privacy/:
+  varies: 'no'
+  way: download
+https://dwainscheeren.github.io/dwains-lovelace-dashboard/:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://easee.com/en/privacy/:
+  varies: 'no'
+  way: download
+https://elevenlabs.io/privacy-policy:
+  varies: 'no'
+  way: download
+https://emporiaenergy.com/privacy-policy/:
+  varies: 'no'
+  way: download
+https://en-uk.ring.com/pages/privacy-notice:
+  varies: unknown
+  way: download
+https://en.energinet.dk/about-us/personal-data/privacy-policy/:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://en.growatt.com/privacy-policy:
+  varies: 'no'
+  way: download
+? https://eu-connect.kia.com/content/dam/kia-uvo/global/assets/legal-docs/Kia%20Connect_Privacy%20Notice_CC_Great%20Britain-English.pdf
+: varies: unknown
+  way: pdf
+  why: A PDF
+https://europe.mitsubishielectric.com/en/privacy/:
+  varies: unknown
+  way: download
+https://forecast.solar/about.html:
+  varies: 'no'
+  way: download
+https://github.com/JRascagneres/HA-NationalGrid:
+  varies: unknown
+  way: download
+https://github.com/carbon-intensity/terms:
+  varies: unknown
+  way: download
+https://github.com/custom-components/feedparser:
+  varies: unknown
+  way: download
+https://github.com/mampfes/hacs_waste_collection_schedule:
+  varies: unknown
+  way: download
+https://gl-au-wap.ecovacs.com/content/agreementNewest/PRIVACY/AU/DEFAULT:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://gl-ca-wap.ecovacs.com/content/agreementNewest/PRIVACY/CA/DEFAULT:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://gl-de-wap.ecovacs.com/content/agreementNewest/PRIVACY/IE/DEFAULT:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://gl-uk-wap.ecovacs.com/content/agreementNewest/PRIVACY/UK/DEFAULT:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://gl-us-wap.ecovacs.com/content/agreementNewest/PRIVACY/US/DEFAULT:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://global.roborock.com/pages/privacy-new:
+  varies: 'no'
+  way: download
+https://global.roborock.com/pages/privacy-policy:
+  varies: 'no'
+  way: download
+https://go.he.services/privacy/V3/en_GB/privacy.html:
+  varies: unknown
+  way: browser
+  why: The text appears only when its script runs
+https://help.electricitymaps.com/en/articles/11513950-privacy-policy:
+  varies: 'no'
+  way: browser
+  why: It refuses downloads (403)
+https://help.netflix.com/legal/privacy:
+  from: US
+  policies:
+  - fastdotcom
+  varies: visitor
+  way: download
+https://hivehome.com/privacy:
+  varies: unknown
+  way: download
+https://homematic-ip.com/en/data-protection-app:
+  varies: 'no'
+  way: download
+https://id.worx.com/documents/en/privacy-notice:
+  varies: 'no'
+  way: download
+https://ifttt.ai/terms#privacy-policy:
+  varies: 'no'
+  way: download
+https://legal.corp.life360.com/hc/en-us/articles/16038777217175-Life360-Privacy-Policy:
+  varies: 'no'
+  way: browser
+  why: It refuses downloads (403)
+https://legal.epicgames.com/epicgames/privacy-policy:
+  varies: 'no'
+  way: person
+  why: It sends every visitor through an address that robots.txt closes to programs
+https://legals.netatmo.com/:
+  varies: unknown
+  way: browser
+  why: The text appears only when its script runs
+https://leviton.com/company/footer/privacy-policy:
+  varies: unknown
+  way: download
+https://levoit.com/policies/privacy-policy:
+  varies: 'no'
+  way: download
+https://m.alarm.com/legal/eea-policy:
+  varies: unknown
+  way: download
+https://meater.com/privacy-policy:
+  varies: 'no'
+  way: download
+https://meteofrance.com/politique-de-confidentialite:
+  varies: 'no'
+  way: download
+https://my-vaillant.web.app/vaillant-pp.html:
+  varies: unknown
+  way: browser
+  why: The text appears only when its script runs
+https://myuplink.com/legal/privacy-policy:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://nabucasa.com/privacy/:
+  varies: 'no'
+  way: browser
+  why: It sends downloads on to an address without https
+https://navimow-h5-fra.willand.com/old/#/privacy_policy:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://octopus.energy/privacy/:
+  varies: unknown
+  way: download
+https://open-meteo.com/en/terms:
+  varies: 'no'
+  way: download
+https://openrouter.ai/privacy:
+  varies: 'no'
+  way: download
+https://openweather.co.uk/privacy-policy:
+  varies: 'no'
+  way: download
+https://oss-zjrs.haier.net/agreement/smarthome-privacypolicy.html:
+  varies: 'no'
+  way: download
+https://oss.soliscloud.com/html/odm/solis/privacy/privacy_en.html:
+  varies: unknown
+  way: download
+https://pirate-weather.apiable.io/privacy:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://plantbook.io/privacy-policy-for-plantbook/:
+  varies: 'no'
+  way: download
+https://policies.google.com/privacy/additional?hl=en-gb&gl=au:
+  varies: address
+  way: download
+https://policies.google.com/privacy?hl=en-gb&gl=au:
+  varies: address
+  way: download
+https://policies.google.com/privacy?hl=en-gb&gl=ca:
+  varies: address
+  way: download
+https://policies.google.com/privacy?hl=en-gb&gl=ie:
+  varies: address
+  way: download
+https://policies.google.com/privacy?hl=en-gb&gl=uk:
+  varies: address
+  way: download
+https://policies.google.com/privacy?hl=en-gb&gl=us:
+  varies: address
+  way: download
+https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data:
+  varies: 'no'
+  way: download
+https://privacy.dpgmedia.nl/nl/document/privacy-policy:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://privacy.mi.com/all/en_GB/:
+  varies: 'no'
+  way: download
+https://privacy.nkhome.com/privacy-policy:
+  varies: 'no'
+  way: download
+https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/:
+  varies: 'no'
+  way: download
+https://privacydatamap.org/privacy/:
+  varies: unknown
+  way: download
+https://privacyportal.husqvarnagroup.com/en/privacy-notice/:
+  varies: 'no'
+  way: download
+https://protect.console.tuya.com/auth/policies/privacy:
+  varies: 'no'
+  way: download
+https://pushover.net/privacy:
+  varies: 'no'
+  way: download
+https://qrscan.aiiciot.com/AboutApp/lawPolicy/lawPolicy_en.html:
+  varies: 'no'
+  way: download
+https://ring.com/eu/en/privacy-notice:
+  varies: unknown
+  way: download
+https://ring.com/privacy-notice:
+  varies: unknown
+  way: download
+https://sense.com/gdpr/:
+  varies: unknown
+  way: download
+https://sense.com/privacy/:
+  from: US
+  policies:
+  - sense
+  varies: visitor
+  way: download
+https://sensibo.com/pages/privacy-policy:
+  varies: 'no'
+  way: download
+https://smart.gardena.com/#/signup/legal-document?document=PRIVACY_POLICY:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://solcast.com/privacy-policy:
+  varies: 'no'
+  way: download
+https://somfy.co.uk/privacy-policy:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://static.brillion.geappliances.com/policies/privacy_policy_noneu.html:
+  varies: unknown
+  way: download
+https://store.steampowered.com/privacy_agreement/:
+  varies: 'no'
+  way: download
+https://support.google.com/googlenest/answer/9415830:
+  varies: 'no'
+  way: download
+https://support.google.com/googlenest/answer/9849262:
+  varies: 'no'
+  way: download
+https://support.google.com/waze/answer/12075406:
+  varies: 'no'
+  way: download
+https://support.smartthings.com/hc/en-gb/articles/360051932672-User-Privacy-and-Protection-Regulation:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://tado.com/all-en/privacy-policy:
+  varies: 'no'
+  way: download
+https://tailscale.com/privacy-policy:
+  varies: 'no'
+  way: download
+https://telegram.org/privacy:
+  from: US
+  policies:
+  - telegram_bot
+  varies: visitor
+  way: download
+https://telegram.org/privacy/gb:
+  from: GB
+  policies:
+  - telegram_bot@gb
+  varies: visitor
+  way: download
+https://trust.weather.com/en-GB/privacy/privacy-policy:
+  varies: unknown
+  way: download
+https://trust.weather.com/en-US/privacy/privacy-policy:
+  varies: unknown
+  way: download
+https://tuya.com/privacy:
+  varies: 'no'
+  way: download
+? https://uni005eu5.fusionsolar.huawei.com/dpcloud/privacy/smartpvms_pvms-legal-Europe_en-us_privacy-statement_2026-10-30.html
+: varies: unknown
+  way: download
+https://us.arlo.com/pages/privacy-notice:
+  varies: unknown
+  way: download
+https://us.govee.com/pages/privacy-policy:
+  varies: unknown
+  way: download
+https://us.govee.com/policies/privacy-policy:
+  varies: unknown
+  way: download
+https://wallbox.com/en_uk/privacy-policy:
+  varies: unknown
+  way: download
+? https://www.aemet.es/documentos/es/conocenos/transparencia/institucional-organizativa-planificacion/RegistrodeTratamientodeDatos.pdf
+: varies: unknown
+  way: pdf
+  why: A PDF
+https://www.airthings.com/legal/privacy-notice:
+  varies: 'no'
+  way: download
+https://www.alarm.com/legal/privacy:
+  varies: unknown
+  way: download
+https://www.amazon.ca/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ:
+  varies: unknown
+  way: download
+https://www.amazon.com.au/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ:
+  varies: unknown
+  way: download
+https://www.amazon.de/-/en/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.apple.com/legal/privacy/en-ww/:
+  varies: 'no'
+  way: download
+https://www.audi.co.uk/en/myaudi/legal-ag/privacy/:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.basepowercompany.com/privacy-policy:
+  varies: unknown
+  way: download
+https://www.basepowercompany.com/your-privacy-choices:
+  varies: unknown
+  way: download
+https://www.bbk.bund.de/DE/Service/Datenschutz/datenschutz_node.html:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://www.blitzortung.org/en/contact.php?PrivacyPolicy=1:
+  varies: 'no'
+  way: download
+https://www.bmw.co.uk/en-gb/mybmw/api/policy/download/CARDATA_DPP:
+  varies: unknown
+  way: pdf
+  why: A PDF
+https://www.bmw.co.uk/global/privacy-policy:
+  varies: unknown
+  way: browser
+  why: Its robots.txt didn't answer on 1 January 2027
+https://www.bom.gov.au/privacy:
+  varies: unknown
+  way: download
+https://www.canada.ca/en/transparency/privacy.html:
+  varies: 'no'
+  way: browser
+  why: Its robots.txt didn't answer on 1 January 2027
+https://www.cloudflare.com/privacypolicy/:
+  varies: 'no'
+  way: download
+https://www.coinbase.com/legal/privacy:
+  varies: unknown
+  way: download
+https://www.daikin.eu/en_us/data-protection-policy.html:
+  varies: unknown
+  way: download
+https://www.dreametech.com/pages/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.dreo.com/pages/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.duckdns.org/pp.jsp:
+  varies: 'no'
+  way: download
+https://www.dwd.de/EN/service/dataprotection/dataprotection_node.html:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://www.ecobee.com/legal/:
+  varies: 'no'
+  way: download
+https://www.electroluxgroup.com/privacy/en/:
+  varies: 'no'
+  way: browser
+  why: It gives downloads no answer
+https://www.eufy.com/policies/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.eumetnet.eu/wp-content/uploads/2026/09/EUMETNET_General_Privacy_Notice.pdf:
+  varies: unknown
+  way: pdf
+  why: A PDF
+https://www.ezviz.com/uk/legal/privacy-policy:
+  varies: unknown
+  way: download
+https://www.flightradar24.com/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.ford.com/help/privacy/connected-vehicle-privacy-notice/:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.fordpass.com/content/ford_com/fp_app/en_gb/privacy.html:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.garmin.com/en-GB/privacy/connect/policy/:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://www.geniecompany.com/policy-pages/privacy-terms-and-conditions:
+  varies: unknown
+  way: download
+https://www.getbring.com/en/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.home-assistant.io/integrations/analytics/:
+  varies: unknown
+  way: download
+https://www.home-assistant.io/integrations/dnsip/:
+  varies: unknown
+  way: download
+https://www.home-assistant.io/integrations/marketplace/:
+  varies: unknown
+  way: download
+https://www.home-assistant.io/integrations/smtp/:
+  varies: unknown
+  way: download
+https://www.home-connect.com/gb/en/app-legal/legal/app-data-protection:
+  varies: unknown
+  way: download
+https://www.homedepot.com/privacy/privacy-and-security-statement:
+  varies: unknown
+  way: download
+https://www.hunterirrigation.com/privacy-policy:
+  varies: 'no'
+  way: browser
+  why: It refuses downloads (403)
+https://www.knmi.nl/privacy:
+  varies: 'no'
+  way: download
+https://www.lg.com/uk/privacy/:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.litter-robot.com/legal.html:
+  varies: 'no'
+  way: download
+https://www.mbusa.com/en/legal-notices/privacy-statement:
+  varies: unknown
+  way: download
+https://www.mercedes-benz.co.uk/passengercars/content-pool/tool-pages/legal/privacy-statement.html:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.meross.com/en-gc/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.met.no/en/About-us/privacy:
+  varies: 'no'
+  way: download
+https://www.metoffice.gov.uk/policies/privacy:
+  varies: 'no'
+  way: download
+https://www.microsoft.com/en-gb/privacy/data-collection-xbox:
+  varies: unknown
+  way: download
+https://www.microsoft.com/en-gb/privacy/privacystatement:
+  varies: 'no'
+  way: download
+https://www.myenergi.com/privacy:
+  varies: 'no'
+  way: download
+https://www.nabucasa.com/privacy_policy:
+  varies: 'no'
+  way: download
+https://www.neso.energy/privacy-notice:
+  varies: 'no'
+  way: download
+https://www.nordpoolgroup.com/en/About-us/Terms-and-conditions-for-use/:
+  varies: 'no'
+  way: download
+https://www.openuv.io/kb/privacy:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://www.orbitonline.com/policies/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.petkit.com/pages/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.playstation.com/en-gb/legal/privacy-policy/:
+  varies: unknown
+  way: download
+https://www.rainbird.com/privacy:
+  varies: 'no'
+  way: download
+https://www.renault.co.uk/data-privacy.html:
+  varies: unknown
+  way: download
+https://www.renault.co.uk/renault-connect/connected-services-data.html:
+  varies: unknown
+  way: download
+https://www.resideo.com/us/en/corporate/legal/privacy/en/:
+  varies: unknown
+  way: download
+https://www.rheem.com/legal/:
+  varies: unknown
+  way: download
+https://www.samsung.com/au/info/privacy/:
+  varies: unknown
+  way: download
+https://www.samsung.com/ca/info/privacy/:
+  varies: unknown
+  way: download
+https://www.samsung.com/de/info/privacy/:
+  varies: unknown
+  way: download
+https://www.samsung.com/uk/info/privacy/:
+  varies: unknown
+  way: download
+https://www.samsung.com/us/account/privacy-policy/:
+  varies: unknown
+  way: download
+https://www.schlage.com/en/home/privacy-policy.html:
+  varies: 'no'
+  way: browser
+  why: The text appears only when its script runs
+https://www.sleepnumber.com/pages/legal-privacy-policy:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.sleepnumber.com/pdfs/Sleep%20Number%20Privacy%20Policy%20-%20August%202026%20Printable%20Version.pdf.pdf:
+  varies: unknown
+  way: pdf
+  why: A PDF
+https://www.smartmetertexas.com/:
+  varies: unknown
+  way: browser
+  why: The text appears only when its script runs
+https://www.smhi.se/om-smhi/hantering-av-personuppgifter:
+  varies: 'no'
+  way: download
+https://www.solaredge.com/en/privacy-policy:
+  varies: 'no'
+  way: browser
+  why: It refuses downloads (403)
+https://www.speedtest.net/about/privacy:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.spotify.com/au/legal/privacy-policy/:
+  varies: unknown
+  way: download
+https://www.spotify.com/ca-en/legal/privacy-policy/:
+  varies: unknown
+  way: download
+https://www.spotify.com/ie/legal/privacy-policy/:
+  varies: unknown
+  way: download
+https://www.spotify.com/uk/legal/privacy-policy/?version=1.0.0-GB:
+  varies: unknown
+  way: download
+https://www.spotify.com/us/legal/privacy-policy/:
+  varies: unknown
+  way: download
+https://www.surepetcare.com/en-gb/privacy:
+  varies: unknown
+  way: download
+https://www.switch-bot.com/pages/switchbot-privacy-policy:
+  varies: 'no'
+  way: download
+https://www.tankerkoenig.de/datenschutz:
+  varies: 'no'
+  way: download
+https://www.tesla.com/en_ie/legal/privacy:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.tessie.com/privacy:
+  varies: 'no'
+  way: download
+https://www.tessie.com/privacy/dpa:
+  varies: 'no'
+  way: download
+https://www.tessie.com/privacy/subprocessors:
+  varies: 'no'
+  way: download
+https://www.tibber.com/en/terms/privacy-policy:
+  varies: 'no'
+  way: download
+https://www.todoist.com/privacy:
+  varies: 'no'
+  way: download
+https://www.tomorrow.io/legal/app-privacy-policy/:
+  varies: unknown
+  way: person
+  why: robots.txt closes it to programs
+https://www.verisure.co.uk/privacy-notice:
+  varies: unknown
+  way: download
+https://www.volvocars.com/uk/legal/privacy/privacy-customer-privacy-policy/:
+  varies: unknown
+  way: browser
+  why: It refuses downloads (403)
+https://www.weather.gov/privacy:
+  varies: 'no'
+  way: download
+https://www.withings.com/eu/en/privacy-policy:
+  varies: unknown
+  way: download
+https://www.wyze.com/policies/privacy-policy:
+  varies: 'no'
+  way: download
+? https://www.yalehome.com/global/en/privacy-and-legal-center/user-terms-and-privacy-notice-for-yale-smart-products/europe-english/europe-yale-smart-products-privacy-notice-english
+: varies: unknown
+  way: browser
+  why: The text appears only when its script runs
+https://www.zaptec.com/policies/privacy-policy:
+  varies: 'no'
+  way: browser
+  why: It refuses repeated downloads (429)
+https://www.zonneplan.nl/privacy:
+  varies: unknown
+  way: download
+https://yandex.com/legal/confidential/en/:
+  varies: unknown
+  way: download

@@ -120,9 +120,8 @@ answers:
     statement: Not stated in the policy.
     source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   complain:
-    answer: some
-    statement: Google says it works with data protection authorities on complaints about data transfers that it
-      can't settle with you. No other right to complain is mentioned.
+    answer: not_stated
+    statement: Not stated in the policy.
     source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   requests:
     statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
@@ -204,10 +203,10 @@ by_region:
           alarm data isn't mentioned.
         source: https://support.google.com/googlenest/answer/9415830
       ai_processing:
-        answer: some
-        statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices,
-          usage data included. It doesn't say whether smoke alarms are among them.
-        source: https://support.google.com/googlenest/answer/9415830
+        answer: 'yes'
+        statement: Machine learning estimates from your activity whether you are over 18. Gemini for Home features
+          use generative AI on activity from eligible devices. It doesn't say whether smoke alarms are among them.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
       ai_companies:
         answer: not_stated
         statement: Not stated in the policy.
@@ -255,6 +254,7 @@ by_region:
         source: https://policies.google.com/privacy?hl=en-gb&gl=ie
     gaps:
     - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+    settled: '2027-01-01'
   GB:
     policies:
     - title: Google Privacy Policy (UK)
@@ -321,10 +321,10 @@ by_region:
           alarm data isn't mentioned.
         source: https://support.google.com/googlenest/answer/9415830
       ai_processing:
-        answer: some
-        statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices,
-          usage data included. It doesn't say whether smoke alarms are among them.
-        source: https://support.google.com/googlenest/answer/9415830
+        answer: 'yes'
+        statement: Machine learning estimates from your activity whether you are over 18. Gemini for Home features
+          use generative AI on activity from eligible devices. It doesn't say whether smoke alarms are among them.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
       ai_companies:
         answer: not_stated
         statement: Not stated in the policy.
@@ -372,6 +372,7 @@ by_region:
         source: https://policies.google.com/privacy?hl=en-gb&gl=uk
     gaps:
     - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+    settled: '2027-01-01'
   US:
     policies:
     - title: Google Privacy Policy (US)
@@ -491,6 +492,7 @@ by_region:
     gaps:
     - Linked Google pages on retention periods and data transfer frameworks haven't been read.
     - The pages on how California requests are handled and on consumer health data have not been read.
+    settled: '2027-01-01'
   AU:
     policies:
     - title: Google Privacy Policy (Australia)
@@ -574,9 +576,9 @@ by_region:
           for up to 24 hours.'
         source: https://support.google.com/googlenest/answer/9415830
       automated_decisions:
-        answer: some
-        statement: Automated systems help decide on fraud, abuse and security, such as suspending an account, removing
-          content or stopping a payment. They also choose adverts and content.
+        answer: 'yes'
+        statement: Automated systems help decide on fraud, abuse, security and content, such as suspending an account,
+          removing content or stopping a payment. They also choose adverts and content.
         source: https://policies.google.com/privacy/additional?hl=en-gb&gl=au
       access:
         answer: 'yes'
@@ -602,9 +604,8 @@ by_region:
         statement: Not stated in the policy.
         source: https://policies.google.com/privacy?hl=en-gb&gl=au
       complain:
-        answer: some
-        statement: Google says it works with data protection authorities on complaints about data transfers that
-          it can't settle with you. No other right to complain is mentioned.
+        answer: not_stated
+        statement: Not stated in the policy.
         source: https://policies.google.com/privacy?hl=en-gb&gl=au
       requests:
         statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
@@ -612,3 +613,5 @@ by_region:
         source: https://policies.google.com/privacy?hl=en-gb&gl=au
     gaps:
     - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+    settled: '2027-01-01'
+settled: '2027-01-01'

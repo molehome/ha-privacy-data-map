@@ -153,9 +153,10 @@ by_region:
         them.
       source: https://telegram.org/privacy/gb
     recipients:
-      statement: People you message and the developers of bots you use; group companies in the British Virgin Islands
-        and Dubai; Google or Microsoft for translation and Google for voice-to-text, if you use them; and authorities,
-        who may get a crime suspect's IP address and phone number under a valid order.
+      statement: People you message and the developers of bots you use; payment companies and sellers, if you buy
+        through a bot; group companies in the British Virgin Islands and Dubai; Google or Microsoft for translation
+        and Google for voice-to-text, if you use them; and authorities, who may get a crime suspect's IP address
+        and phone number under a valid order.
       source: https://telegram.org/privacy/gb
     regions:
       statement: For people who signed up in the UK or EEA, data centres in the Netherlands, on servers Telegram
@@ -260,6 +261,7 @@ by_region:
       such as contacts, birthday, call log, delivery details and the channels you follow.
     - The policy never says whether data is sold. It does promise that your data isn't used to target adverts or
       for other commercial purposes.
+    settled: '2027-01-01'
   EU:
     policies:
     - title: Telegram Privacy Policy (EU)

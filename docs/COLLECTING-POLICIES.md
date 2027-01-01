@@ -19,7 +19,7 @@ Related: how to read and answer is in [READING-POLICIES.md](READING-POLICIES.md)
 | 7 | Read it twice, separately | [AI-REVIEW.md](AI-REVIEW.md) | Two AI sessions, then a third to settle |
 | 8 | Say where each answer is | `kb/evidence/`: the section, and the first and last words | `evidence.py` checks |
 | 9 | Check it against the page | Every passage is on the page, from that region | `evidence.py check --pages` |
-| 10 | Notice when it changes | Open it again. Is each passage still there, and is the date the same? | **Nothing does this yet** |
+| 10 | Notice when it changes | `python scripts/policy_pages.py check`. Is each passage still there, is the date the same, and what is new? | `policy_pages.py`, for the 163 of 223 pages that can be downloaded |
 
 ## Finding every version
 
@@ -50,12 +50,40 @@ Tried in this order. Stop at the first that gives the whole text.
 | A person in that country saves it | Telegram in the EU | Ask for the date and the address too |
 
 **Never:** a browser that a program drives on a site whose `robots.txt` says no, a cache or a mirror, signing in, solving a bot check, or accepting more cookies than needed.
-Sites that say no: the German weather service, NINA, RTE and Ecovacs. A person has to read those.
+Sites that say no: the German weather service, NINA, RTE, Ecovacs and Tomorrow.io. A person has to read those.
 
 **Keep the words "allow automated readers" in `gaps` for those sites.** The dashboard (`manage/worker/ai.js`) looks for them, and then won't let Claude open that policy. A field of its own would be
 safer: change both together.
 
 **From which country?** A program in the cloud usually looks American. So far we can open pages from the US and the UK, but not from the EU, Canada or Australia.
+
+## The list and the change check
+
+Since 1 January 2027. [`kb/_pages.yaml`](../kb/_pages.yaml) has every page that an entry names as its policy: how it can be opened, whether it differs by country, and why not if a program can't.
+[`kb/pages.json`](../kb/pages.json) has what each looked like: the number of words, the date on it and a short hash of each sentence. Never the text.
+
+```bash
+python scripts/policy_pages.py check              # open them all and say what changed (4 to 5 minutes)
+python scripts/policy_pages.py check tado ring    # only these
+python scripts/policy_pages.py save tado          # after reading it again: this is how it looks now
+python scripts/policy_pages.py list               # is any page missing from the list?
+```
+
+- **A changed page says what is new,** so that the reader knows where to look. What is gone it can only count.
+- **`save` comes after reading, never instead of it.** It refuses a page that lost a passage we cite.
+- **A page that wasn't opened is named, with the reason.** It never counts as unchanged.
+- It reads `robots.txt` first, waits two seconds between pages of one site, and says who it is.
+- It compares like with like: Telegram's UK page is only checked from the UK.
+- A new entry needs its pages in the list, or a test fails.
+
+| How a page opens | Pages | What happens to it now |
+| --- | --- | --- |
+| `download` | 163 | Checked |
+| `browser` | 40 | Named. Needs a browser that we can run by itself |
+| `pdf` | 10 | Named. Needs its own way to get the text |
+| `person` | 10 | Named. A person has to look |
+
+The first run found one at once: Feedparser's page no longer has the sentence that seven of its answers cite.
 
 ## Signs that a page isn't what it seems
 
@@ -69,11 +97,21 @@ safer: change both together.
 | A sentence "missing" that is on another page | The entry has more than one source. Check each passage on its own page |
 | The page stops early | A reader cut it off. Look for the last section and the contact details |
 | The date is old, but the text is new | Some don't change the date. Compare the text as well |
+| One "sentence" is new on every visit | A long number in Google's help pages. Numbers of seven digits or more are left out |
+| `robots.txt` allows the page, but not the address it sends you through | Epic Games. Treated as a page for a person |
 | The address moved | Nest's help pages moved to Google Home's. The old link still worked |
 | Everything matches, and it is still the wrong policy | It was the right text for another country |
 
 The last one is why passages alone aren't enough: **a check finds what is gone, but not what was added.** Telegram's UK version has an age check that no
 passage pointed at. So also compare the headings, the number of words and the date.
+
+## Proving that a saved copy is exact
+
+Two readings need the whole text, saved. A page that only shows in another country can't be downloaded here. On 1 January this worked for Telegram's and Netflix's UK versions:
+
+1. In the browser there, make a hash of each section, with letters and digits only.
+2. Here, do the same with the version we can download. Most sections match.
+3. Copy over only the sections that differ, and compare the hash of the whole.
 
 ## How the countries were compared on 1 January 2027
 
@@ -87,14 +125,14 @@ passage pointed at. So also compare the headings, the number of words and the da
 
 ## What a repeatable version needs
 
-Not started, and not agreed. Ask the maintainer before building any of it.
+**1, 3 and half of 2 are built** (1 January 2027, agreed by the maintainer). Ask him before building the rest.
 
-1. **A list of addresses, with facts a program can use:** region, the way that works, whether `robots.txt` allows it, and where it was opened from. Today that is spread over `gaps`, in sentences.
-2. **One program that gets a page,** tries the ways above in order, and says which one worked. It must refuse the sites that say no by itself.
-3. **A fingerprint of each page, not its text:** the policy belongs to the company. The headings, the number of words, the date, and a hash of each sentence are enough to see what changed.
+1. **Done. A list of addresses, with facts a program can use:** the way that works, whether it differs by country, and where it was opened from.
+2. **Half done: downloads only. One program that gets a page,** tries the ways above in order, and says which one worked. It must refuse the sites that say no by itself.
+3. **Done. A fingerprint of each page, not its text:** the policy belongs to the company. The headings, the number of words, the date, and a hash of each sentence are enough to see what changed.
 4. **Somewhere to open pages from in each region.** Options: a browser service with a choice of country, or volunteers who run the check at home. What does it cost, is it allowed by the sites, and what does it say about the volunteer?
 5. **A run every two weeks** that compares fingerprints and makes a task for what really changed: "read again", "new version for a region", or "can't be opened any more".
 6. **Two separate AI readings started by the program,** with the comparison, so that Bronze doesn't depend on a chat. It fits the [management dashboard](MANAGE.md), which has the queue.
 7. **Tests on saved invented pages:** one for each sign in the table above.
 
-**First step, when he says go:** 1 and 3. They are useful without the rest, and need nothing new outside this repository.
+**Next, when he says go:** a browser for the 40 pages of 2, then 5 and 6. Number 4 costs money or needs volunteers, so decide it last.

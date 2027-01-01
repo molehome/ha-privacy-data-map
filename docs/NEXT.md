@@ -17,9 +17,9 @@ Still to do, in this order, with the detail in [HANDOVER.md](HANDOVER.md#what-to
 
 Also asked for: [sending a missing region's policy on this site](HANDOVER.md#also-asked-for-a-missing-regions-policy-without-github), not only on GitHub.
 
-Added 1 January 2027: [policies that change with the country](POLICIES-BY-COUNTRY.md). Left: Telegram in the EU, two readings for the new versions (Google's 11 entries lost Bronze), and the pages not checked yet.
+Added 1 January 2027: [policies that change with the country](POLICIES-BY-COUNTRY.md). Left: Telegram in the EU, and the pages not checked yet. Every other new version was read twice.
 
-Added 1 January 2027: **[make collecting policies repeatable](COLLECTING-POLICIES.md#what-a-repeatable-version-needs)**. The maintainer wants it codified at some point. The obstacles are written down. Nothing is built.
+Added 1 January 2027: **[make collecting policies repeatable](COLLECTING-POLICIES.md#what-a-repeatable-version-needs)**. The list of pages and the change check are built. Next: a browser for the 40 pages that need one. Each needs his yes.
 
 Idea from a reviewer, 1 January 2027, **not decided**: keep in the review file which policy the
 reviewer saw: its date, and the country it was opened from. A review already opens the policy fresh, and `review_file.py code` reads the newest code.
@@ -42,7 +42,7 @@ Agreed by the maintainer on 31 December 2026, not started. A beta comes first. N
 | Part | State |
 | --- | --- |
 | Integration (`custom_components/privacy_data_map`) | v0.2.0 released 2026-12-31, after v0.1.2 and v0.1.1 on 2026-12-29 and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). New in 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: [the panel](#the-panel-in-the-next-feature-version) |
-| Knowledge base (`kb/`) | 206 entries, 296 policies counting each region's, every one but Telegram's EU policy asked the [21 fixed questions](../kb/_questions.yaml) on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 18 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. 206 policies are Bronze, each with a record in `kb/readings.json` ([the standard](AI-REVIEW.md)) |
+| Knowledge base (`kb/`) | 206 entries, 296 policies counting each region's, every one but Telegram's EU policy asked the [21 fixed questions](../kb/_questions.yaml) on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 18 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. 266 policies are Bronze, each with a record in `kb/readings.json` ([the standard](AI-REVIEW.md)) |
 | What each integration does | A paragraph under the name of all 206 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |

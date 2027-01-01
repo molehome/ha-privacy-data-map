@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-01 | **Every policy page is in one list, with how it opens, and a fingerprint of how it looked** (`kb/_pages.yaml`, `kb/pages.json`, `scripts/policy_pages.py`). Hashes of sentences, never the text. A page that couldn't be opened never counts as unchanged | Maintainer. Nothing noticed when a policy changed. A check of our passages alone finds what is gone, but not what was added |
+| 2027-01-01 | **The two readings for Bronze can be by two different AI models,** and were for Google, Telegram (UK), Sense and Fast.com | They make different mistakes. Both found errors in the rewrite that one reader had made that day |
 | 2027-01-01 | **A review also reads the integration's newest code**, with `review_file.py code`. It downloads it to a temporary folder, runs none of it, contacts none of the servers, and lists the ones we don't have | Maintainer, after a reviewer's suggestion. Our list comes from a scan every two weeks. The reviewer still decides what it means |
 | 2027-01-01 | **Google's 11 entries have a version each for the EU, the UK, the US and Australia**, and one for elsewhere. They lose Bronze until each is read twice | Maintainer. The same address answers differently by country, and some answers were wrong outside or inside Europe |
 | 2027-01-01 | **Every obstacle in collecting policies is written down** in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md), with what a repeatable version needs | Maintainer: it has to become a process that can be run again, not something worked out each time |

@@ -21,8 +21,12 @@ Checked 1 January 2027: 120 of the 141 other entries that had one policy for eve
 | With more text of their own, **not read** | Brazil, Mexico, Israel, Switzerland |
 
 What was wrong before: the US page says that Google doesn't sell your data, and we had "Not stated". The European one gives a right to object and to complain, and says that what you do with Gemini Apps trains AI models.
-Our answers said there was no general right to object, and that the policy didn't say about training. **All 11 lost Bronze**, and need two readings for each version. The UK and EU ones differ only in who is responsible.
+Our answers said there was no general right to object, and that the policy didn't say about training. The UK and EU ones differ only in who is responsible.
+
+**Read twice the same day,** each version by two different AI models that saw neither our answers nor each other's. That earned Bronze back for all 11, in every region. It also found mistakes in the first rewrite, made by one reader: outside
+Europe there is no right to complain to an authority, Translate's account tools don't help someone without an account, and Australia's page describes real automated decisions. Australia's main text is the same as the one for elsewhere but for a menu link, so both readers compared
+the two and read it once.
 
 **Telegram in the EU** is `not_checked`. It needs a copy saved by someone in the EU. Telegram sends people in the UK to `/privacy/gb`.
 
-**Left from Sense and Fast.com:** opened from the UK, not from the EU. Both pages say that they cover the EEA. None of the new blocks has two readings, so they have no medal. Sense's notice also mentions Australia: which one do people there see?
+**Sense and Fast.com:** opened from the UK, not from the EU. Both pages say that they cover the EEA. Both were read twice, and so was Telegram's UK version: all have Bronze. Sense's notice also mentions Australia: which one do people there see?

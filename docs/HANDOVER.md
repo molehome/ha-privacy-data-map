@@ -26,8 +26,8 @@ Brought up to date on the evening of 31 December 2026, after 0.2.0 went out.
 
 Two small things are his: switch off the daily task "Learning results and 0.2.0 readiness", and perhaps untick "Pushes" on the GitHub webhook. The dashboard ignores them.
 
-**New on 1 January 2027:** some companies show a different policy in each country, at the same address. Telegram, Sense, Fast.com and Google's 11 entries are split. [What is left](POLICIES-BY-COUNTRY.md): two readings for the new versions, and a copy of Telegram's EU policy
-from a reviewer there. He has paused his Telegram review until that is in. **How policies are collected, with every obstacle so far, is in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md): add to it.**
+**New on 1 January 2027:** some companies show a different policy in each country, at the same address. Telegram, Sense, Fast.com and Google's 11 entries are split. [What is left](POLICIES-BY-COUNTRY.md): a copy of Telegram's EU policy
+from a reviewer there. He has paused his Telegram review until that is in. **Has a policy changed? `python scripts/policy_pages.py check`.** Feedparser's page has, and isn't read again yet: [he still decides whether it stays](#smtp-and-feedparser-waiting-for-his-answer). **How policies are collected, with every obstacle so far, is in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md): add to it.**
 
 **1 January: the queues were compared from the dashboard's side only.** It held five items, all [links that were dealt with on 30 December](MANAGE.md#links-for-an-entry-that-exists). The old page still has to be looked at. The next nightly check clears them. Also built that day: changing single statements from such a link, and [guidance on everything in the queue](MANAGE.md#claudes-guidance-on-everything), which waits for Claude to be connected.
 
@@ -90,7 +90,7 @@ For all of them:
 - **No example may come from the maintainer's own setup.** One entry named a real council as its example. Taken out on 30 December, and the entry rewritten to say that there is no single policy. It is still in git history and in released versions.
 - A person's review of an entry like these can't mean much. Decide with him whether the review button stays.
 
-On 30 December a session opened two of the refusing sites (Ecovacs and BBK) in a cloud browser by mistake, before reading the notes in the entries. Nothing from them was saved or used. **Read an entry's `gaps` before opening its policy.**
+On 30 December a session opened two of the refusing sites (Ecovacs and BBK) in a cloud browser by mistake, before reading the notes in the entries. Nothing from them was saved or used. **Read an entry's `gaps` before opening its policy.** It happened again on 1 January with Tomorrow.io, which a sweep opened once in a browser. Nothing was saved or used. Since then `kb/_pages.yaml` says it for each page: **look there first, and open nothing marked `person`.**
 
 **The "top 20" on the website** uses figures from 21 December (`site/data/integrations.json`), and nothing refreshes them. `sonoff` has more installs than most of the 20 but no entry, because its manifest says
 it is local. Its own documentation says it uses eWeLink's cloud too. It needs a look, and so does the rule that trusts the manifest.

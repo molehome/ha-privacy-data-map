@@ -65,6 +65,10 @@ policies:
       section: Your Privacy Rights
       from: For any other requests, or if you
       to: receive a verified request
+    answers.automated_decisions:
+      section: The Categories of Personal Information We Collect
+      from: inferences we make about you or your
+      to: prefer to see
   EU:
     controllers.0:
       section: Contacting Us
@@ -126,6 +130,10 @@ policies:
       section: Your Privacy Rights
       from: For any other requests, or if you
       to: please contact privacy@netflix.com
+    answers.automated_decisions:
+      section: The Categories of Personal Information We Collect
+      from: inferences we make about you or your
+      to: prefer to see
   GB:
     controllers.0:
       section: Contacting Us
@@ -187,3 +195,7 @@ policies:
       section: Your Privacy Rights
       from: For any other requests, or if you
       to: please contact privacy@netflix.com
+    answers.automated_decisions:
+      section: The Categories of Personal Information We Collect
+      from: inferences we make about you or your
+      to: prefer to see

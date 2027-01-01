@@ -90,7 +90,8 @@ First look in [`docs/kb-no-vendor.yaml`](../docs/kb-no-vendor.yaml): integration
 3. Run `python scripts/build_kb.py` to validate against [`schema.json`](schema.json) and rebuild `kb.json`.
 4. Add a paragraph to [`_about.yaml`](_about.yaml) saying what the integration does, in plain language, with a link to its own
    documentation. The website shows it under the name. It isn't part of the entry, so rewording it never resets a medal.
-5. Open a pull request. CI fails if `kb.json` is out of date or an entry breaks the schema.
+5. Add its pages to [`_pages.yaml`](_pages.yaml), and run `python scripts/policy_pages.py save <integration>`.
+6. Open a pull request. CI fails if `kb.json` is out of date or an entry breaks the schema.
 
 ## Entries sent through GitHub issues
 

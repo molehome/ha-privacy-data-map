@@ -2,6 +2,9 @@
 
 Read by the fortnightly scheduled sweep (requests, policy links, entries sent through the GitHub form, DNS address data). It publishes nothing: [data releases](NEXT.md#releases) follow by themselves. It skips a run when the last sweep was under 13 days ago.
 
+**Each run, before the other work: has a policy changed?** Run `python scripts/policy_pages.py check`. For each CHANGED page, read what is new. If an answer changes, or a passage is gone, correct the entry, then `readings.py drop`
+unless it gets two new readings. If nothing we say changes, that is fine. Then `policy_pages.py save <integration>`. Say in the summary what changed, and how many pages couldn't be opened. At most 10 a run, the most used first: name the rest. Open nothing that `kb/_pages.yaml` marks `person`.
+
 last sweep: 2026-12-21
 
 - 2026-12-21: done by hand in chat (needs-you list, top-500 queue); scheduled sweeps run every other Saturday from 2027-01-09.

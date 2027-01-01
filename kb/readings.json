@@ -453,10 +453,28 @@
  },
  "fastdotcom": {
   "agreed": 13,
+  "kept": {
+   "day": "2027-01-01",
+   "why": "One answer corrected from a passage that is the same in every version, read twice on 1 January 2027 in the one for the UK"
+  },
   "of": 13,
   "read": "saved",
   "settled": "2026-12-30",
-  "version": "54601b841464ea55"
+  "version": "00a42910ffb1a4d3"
+ },
+ "fastdotcom@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "7e205c797cb5cc05"
+ },
+ "fastdotcom@gb": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "7d98b96e8c0ce057"
  },
  "flightradar24": {
   "agreed": 13,
@@ -521,12 +539,327 @@
   "settled": "2026-12-30",
   "version": "b0dbf89e74a8d622"
  },
+ "google": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "d5bcddf41491ae14"
+ },
+ "google@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "307f430e721dbab6"
+ },
+ "google@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "548585cb9546a8fb"
+ },
+ "google@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "81bd487ac682b8a0"
+ },
+ "google@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "f9e44c769b597b78"
+ },
+ "google_assistant_sdk": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "a4a769df6933ca78"
+ },
+ "google_assistant_sdk@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "1f638c7a708f8db8"
+ },
+ "google_assistant_sdk@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "1587688de37b1fee"
+ },
+ "google_assistant_sdk@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "fe51459f759963e3"
+ },
+ "google_assistant_sdk@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "a02e806b86d4b5b8"
+ },
  "google_cloud": {
   "agreed": 13,
   "of": 13,
   "read": "saved",
   "settled": "2026-12-30",
   "version": "36c555a712b55564"
+ },
+ "google_drive": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "69137405caddb44c"
+ },
+ "google_drive@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "7697203c7132e9b8"
+ },
+ "google_drive@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "df26693a5252a9f1"
+ },
+ "google_drive@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "0ef3f2f29da8ac5b"
+ },
+ "google_drive@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "167b47e492fef3b6"
+ },
+ "google_home": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "44be86ac33aa3c05"
+ },
+ "google_home@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "9f8cfbf556e48b27"
+ },
+ "google_home@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "73869a80c83f4c0b"
+ },
+ "google_home@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "7e4c826d78a93857"
+ },
+ "google_home@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "aaa2327e6bbd7495"
+ },
+ "google_mail": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "e0d92c8c1e3424e2"
+ },
+ "google_mail@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "4faf6eea4bc622dc"
+ },
+ "google_mail@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "c1714cf0b89a4a82"
+ },
+ "google_mail@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "1491c2a731da8db7"
+ },
+ "google_mail@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "afe508a3871ec00d"
+ },
+ "google_sheets": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "e8b402285fb21035"
+ },
+ "google_sheets@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "50f8b9185158a5d8"
+ },
+ "google_sheets@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "53cb467940b629ef"
+ },
+ "google_sheets@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "d36a6f80569e8e10"
+ },
+ "google_sheets@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "50b3b5d7bc9eca93"
+ },
+ "google_tasks": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "dcac79b019da56e1"
+ },
+ "google_tasks@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "4203781248a393b7"
+ },
+ "google_tasks@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "053af56677be813f"
+ },
+ "google_tasks@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "53a66987aa515af5"
+ },
+ "google_tasks@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "511ac0f6cceb6126"
+ },
+ "google_translate": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "dd8fcc14b9c2fba6"
+ },
+ "google_translate@au": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "06e7ac76bcd212a8"
+ },
+ "google_translate@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "9169aa2a8d7c28a2"
+ },
+ "google_translate@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "de81195de34a6756"
+ },
+ "google_translate@us": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "8435217463531406"
+ },
+ "google_weather": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "3cb52452f2700afa"
+ },
+ "google_weather@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "e87e3a644fd8602e"
+ },
+ "google_weather@eu": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "defd42f510f3f29b"
+ },
+ "google_weather@gb": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "e9f9148abc03cd29"
+ },
+ "google_weather@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "e8684cc783825530"
  },
  "govee": {
   "agreed": 13,
@@ -801,6 +1134,76 @@
   "settled": "2026-12-30",
   "version": "02d510ec6a05148e"
  },
+ "nest": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "e4907367e6ba338b"
+ },
+ "nest@au": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "104771311e3fe3e3"
+ },
+ "nest@eu": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "80e038a6767a4b0c"
+ },
+ "nest@gb": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "5ec48bc94024eca3"
+ },
+ "nest@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "18141f0e0912e79a"
+ },
+ "nest_protect": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "11502f2d797a7c1b"
+ },
+ "nest_protect@au": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "93d1f2ce2c2bc862"
+ },
+ "nest_protect@eu": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "66bd5092713c71e8"
+ },
+ "nest_protect@gb": {
+  "agreed": 10,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "1057fdb93f8673c4"
+ },
+ "nest_protect@us": {
+  "agreed": 11,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "ab20652628332295"
+ },
  "netatmo": {
   "agreed": 13,
   "of": 13,
@@ -1031,6 +1434,20 @@
   "read": "saved",
   "settled": "2026-12-30",
   "version": "6a84bb664b45bfef"
+ },
+ "sense@eu": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "76cc54b9ec838a3c"
+ },
+ "sense@gb": {
+  "agreed": 13,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "76cc54b9ec838a3c"
  },
  "sensibo": {
   "agreed": 11,
@@ -1266,6 +1683,13 @@
   "read": "saved",
   "settled": "2026-12-30",
   "version": "0f26c4bd689e953c"
+ },
+ "telegram_bot@gb": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-01",
+  "version": "0b42b2cebfa38030"
  },
  "tessie": {
   "agreed": 11,

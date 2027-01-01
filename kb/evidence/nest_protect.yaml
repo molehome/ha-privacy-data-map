@@ -78,10 +78,6 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: When we receive formal written complaints
-      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and
@@ -136,10 +132,10 @@ policies:
       section: What does the Home History setting control?
       from: When you turn on Home History, Google
       to: training generative AI models
-    answers.ai_processing:
-      section: How your data will be used
-      from: Activity from eligible devices in your home
-      to: feedback, usage data
+    answers.ai_processing: &id001
+      section: 'Legal bases of processing: To meet any applicable law'
+      from: use machine learning technology to determine
+      to: likely over 18
     answers.ai_opt_out:
       section: How your data will be used
       from: video footage, audio recordings, or personally identifiable
@@ -226,10 +222,7 @@ policies:
       section: What does the Home History setting control?
       from: When you turn on Home History, Google
       to: training generative AI models
-    answers.ai_processing:
-      section: How your data will be used
-      from: Activity from eligible devices in your home
-      to: feedback, usage data
+    answers.ai_processing: *id001
     answers.ai_opt_out:
       section: How your data will be used
       from: video footage, audio recordings, or personally identifiable
@@ -430,10 +423,6 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: When we receive formal written complaints
-      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and

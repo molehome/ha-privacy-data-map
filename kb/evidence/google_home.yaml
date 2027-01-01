@@ -77,10 +77,6 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: When we receive formal written complaints
-      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and
@@ -134,10 +130,10 @@ policies:
       section: To develop new Google services, products and features
       from: We use your interactions with AI models
       to: language understanding and factuality
-    answers.ai_processing:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: info in your Google Account
+    answers.ai_processing: &id001
+      section: 'Legal bases of processing: To meet any applicable law'
+      from: use machine learning technology to determine
+      to: likely over 18
     answers.ai_opt_out:
       section: Provide personalised services, including content and ads
       from: You may choose to allow certain Google
@@ -223,10 +219,7 @@ policies:
       section: To develop new Google services, products and features
       from: We use your interactions with AI models
       to: language understanding and factuality
-    answers.ai_processing:
-      section: Personalisation and Activity controls
-      from: When Search services personalisation is on
-      to: info in your Google Account
+    answers.ai_processing: *id001
     answers.ai_opt_out:
       section: Provide personalised services, including content and ads
       from: You may choose to allow certain Google
@@ -428,10 +421,6 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
-    answers.complain:
-      section: Data transfers
-      from: When we receive formal written complaints
-      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and
