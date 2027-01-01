@@ -26,6 +26,8 @@ reviewer saw: its date, and the country it was opened from. A review already ope
 
 Backlog for the dashboard: boxes for the passage in the form for disputes, [before step 9](MANAGE.md#not-built) (1 January 2027), and a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 
+Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
+
 ## The panel in the next feature version
 
 Agreed by the maintainer on 31 December 2026, not started. A beta comes first. No new network calls, and nothing new is stored or sent.

@@ -100,6 +100,11 @@ async def capture(base: str, tok: dict) -> None:
             panel = page.locator("privacy-data-map-panel")
             await panel.get_by_text("Record of processing").first.wait_for()
             await page.wait_for_timeout(1500)
+            # The card about unchecked entries would push the table out of the picture.
+            close = panel.locator('button[data-action="close-needs-review"]')
+            if await close.count():
+                await close.first.click()
+                await page.wait_for_timeout(1000)
             save(await panel.screenshot(), f"panel-record-{theme}", 1010)
             cats = panel.locator("section.card", has_text="What leaves, by category")
             save(await cats.last.screenshot(), f"panel-categories-{theme}")

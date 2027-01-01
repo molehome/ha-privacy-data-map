@@ -583,10 +583,10 @@ def hero_svg(entries: dict[str, dict]) -> str:
 SHOTS = {
     "record": (
         "The Record of processing in the Privacy panel of a demo home. A banner says new data is leaving the "
-        "home through BavarianData, with a Mark as reviewed button. Summary tiles: 20 integrations, "
-        "10 sending data to a cloud, 6 categories of personal data leaving, 3 active exposures. Below, one row "
-        "per integration, such as BavarianData: cloud, location and home security state, BMW (UK) Limited, "
-        "with its medal and a link to its policy."
+        "home through Ring, with a Mark as reviewed button. Summary tiles: 23 integrations, "
+        "11 sending data to a cloud, 5 categories of personal data leaving, 2 active exposures. Below, one row "
+        "per integration, such as Alexa Devices: cloud, media and listening habits, Amazon, "
+        "with its medal and links to its policy and to review it."
     ),
     "automations": (
         "The What you send tab lists 11 things set up in the demo home. An automation called Who is at the door "
@@ -594,13 +594,12 @@ SHOTS = {
         "push services. Each row says what it sends, who receives it and since when."
     ),
     "exposures": (
-        "The Exposures tab lists three active ones: an AI agent that sees what you send it, outside AI tools that "
-        "can see 47 entities, and one long-lived access token. Each says how to change it and has an "
-        "I'm fine with this button."
+        "The Exposures tab lists two active ones: an AI agent that sees what you send it, and outside AI tools that "
+        "can see 60 entities. Each says how to change it and has an I'm fine with this button."
     ),
     "categories": (
-        "What leaves, by category: location, images of people, occupancy, energy, home security and media "
-        "each leave through one or two cloud integrations. No audio or health data was found leaving."
+        "What leaves, by category: location, images of people, occupancy, home security and media "
+        "each leave through one to three cloud integrations. Energy use stays local. No audio or health data was found."
     ),
 }
 
@@ -628,7 +627,7 @@ def screenshots_section() -> str:
     and which company receives it.</figcaption>
   </figure>
   <div class="shot-pair">
-    <figure class="shot">{shot("exposures", 1208, 532)}
+    <figure class="shot">{shot("exposures", 1208, 433)}
       <figcaption><strong>Exposures.</strong> Voice assistants, AI agents and tools, remote access and backups, and how to
       change each one.</figcaption>
     </figure>
