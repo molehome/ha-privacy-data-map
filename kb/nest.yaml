@@ -3,13 +3,12 @@ domain: nest
 name: Google Nest
 vendor: Google
 status: draft
-last_checked: '2026-12-30'
-settled: '2026-12-30'
+last_checked: '2027-01-01'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Google Privacy Policy (UK)
-  url: https://policies.google.com/privacy?hl=en-gb&gl=uk
+- title: Google Privacy Policy (the version for Canada and most countries outside Europe)
+  url: https://policies.google.com/privacy?hl=en-gb&gl=ca
   version: Effective 10 December 2026
 - title: Google Home & Nest Privacy Hub
   url: https://support.google.com/googlenest/answer/9415830
@@ -25,36 +24,33 @@ categories:
 - audio
 - energy
 controllers:
-- name: Google LLC (UK users)
-  country: US
-  role: controller
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
-- name: Google Ireland Limited (EEA and Swiss users)
-  country: IE
-  role: controller
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+- name: Google LLC and its affiliates
+  country: Not stated
+  role: the policy covers their services; it doesn't say who is the controller
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 stated_data:
-  statement: Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and what's detected
-    in them, including faces if you set that up; heating use and manual changes; IP and MAC address and Wi-Fi details; service
-    use and feedback.
+  statement: Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video and
+    what's detected in them, including faces if you set that up; heating use and manual changes; IP and MAC address
+    and Wi-Fi details; service use and feedback.
   source: https://support.google.com/googlenest/answer/9415830
 recipients:
-  statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed accounts;
-    others with your consent; and authorities or others for legal reasons. Some partners may collect browser or device information
-    for adverts and measurement.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed
+    accounts; others with your consent; and authorities or others for legal reasons. Some partners may collect browser
+    or device information for adverts and measurement.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 regions:
-  statement: Servers around the world, so data may be processed outside the country where you live. No countries are named.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: Servers around the world, so data may be processed outside the country where you live. No countries
+    are named.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 transfers:
-  statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks on data
-    transfer, listed on a separate page.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks
+    on data transfer, listed on a separate page.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 retention:
 - data: Personal information
-  period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you delete your account.
-    Some is kept longer, for example for security, fraud prevention or financial records'
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you delete
+    your account. Some is kept longer, for example for security, fraud prevention or financial records'
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - data: Sensor readings
   period: Deleted when you delete your account
   source: https://support.google.com/googlenest/answer/9849262
@@ -65,12 +61,13 @@ retention:
   period: Your subscription's recording period, for example 5, 10, 30 or 60 days
   source: https://support.google.com/googlenest/answer/9415830
 - data: Gemini for Home requests
-  period: 18 months unless you choose 3 or 36 months or no automatic deletion; up to 24 hours if Home History is off
+  period: 18 months unless you choose 3 or 36 months or no automatic deletion; up to 24 hours if Home History is
+    off
   source: https://support.google.com/googlenest/answer/9415830
 answers:
   purposes:
-    statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe, and tell you
-      about Google products, services and updates.
+    statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe, and
+      tell you about Google products, services and updates.
     source: https://support.google.com/googlenest/answer/9415830
   sold:
     answer: 'no'
@@ -78,64 +75,67 @@ answers:
     source: https://support.google.com/googlenest/answer/9849262
   advertising:
     answer: some
-    statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant can be,
-      as text, and Google may promote its own products based on device use. You can turn off personalised adverts and unsubscribe
-      from emails.
+    statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant
+      can be, as text, and Google may promote its own products based on device use. You can turn off personalised
+      adverts and unsubscribe from emails.
     source: https://support.google.com/googlenest/answer/9415830
   ai_training:
     answer: some
-    statement: With Gemini for Home and Home History on, your requests help train generative AI models. Video, audio and identifying
-      details are used to improve models only if you agree separately. Unidentified guests' requests don't train them.
+    statement: With Gemini for Home and Home History on, your requests help train generative AI models. Video, audio
+      and identifying details are used to improve models only if you agree separately. Unidentified guests' requests
+      don't train them.
     source: https://support.google.com/googlenest/answer/9415830
   ai_processing:
     answer: some
-    statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices, which can include
-      audio, video, automations and usage data.
+    statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices, which
+      can include audio, video, automations and usage data.
     source: https://support.google.com/googlenest/answer/9415830
   ai_companies:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   ai_opt_out:
     answer: some
-    statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept for up to
-      24 hours. Video and audio are used to improve models only if you agree.'
+    statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept
+      for up to 24 hours. Video and audio are used to improve models only if you agree.'
     source: https://support.google.com/googlenest/answer/9415830
   automated_decisions:
     answer: some
-    statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age. Automated
-      systems also choose personalised adverts and content. No other decisions about you are described.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions
+      about you are described.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   access:
     answer: 'yes'
-    statement: See and export what's in your Google Account at any time. The European section adds a right to ask for access.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: See and export what's in your Google Account at any time.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   correction:
     answer: 'yes'
-    statement: Review and update information in your Google Account or the service you use. The European section adds a right
-      to ask for updates.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Update information in your Google Account or the service you use. An organisation that manages your
+      account may restrict this.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   deletion:
     answer: 'yes'
-    statement: Delete items, products or your whole account at any time. Some data is kept longer, for example for security
-      or financial records.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Delete items, products or your whole account at any time. Some data is kept longer, for example for
+      security or financial records.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   object_or_limit:
     answer: some
-    statement: Both, where EU or UK data protection law applies. Everyone can change personalisation, history and advert settings.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: You can turn off personalised adverts and change what activity is saved. No general right to object
+      to or limit use is given.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   withdraw_consent:
-    answer: some
-    statement: The European section gives a right to withdraw consent at any time.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   complain:
     answer: some
-    statement: To your local data protection authority, where EU or UK data protection law applies.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Google says it works with data protection authorities on complaints about data transfers that it
+      can't settle with you. No other right to complain is mentioned.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   requests:
-    statement: Use the privacy controls in your Google Account. For other questions or requests about your rights, contact
-      Google and its data protection office through the link in the policy.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
+      links to. There's also a contact link for questions about the policy.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 user_controls:
 - statement: Review and delete stored video and audio at any time.
   source: https://support.google.com/googlenest/answer/9849262
@@ -144,7 +144,545 @@ user_controls:
 - statement: Turn Home History off, or change how long Gemini for Home requests are kept.
   source: https://support.google.com/googlenest/answer/9415830
 notes:
-- Google's Nest pages say video, audio and sensor readings go to third-party apps and services only if you or someone in your
-  home gives permission.
+- Google's Nest pages say video, audio and sensor readings go to third-party apps and services only if you or someone
+  in your home gives permission.
 gaps:
 - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+- Google adds a section for some countries. We compared 18, and haven't read what it adds for Brazil, Israel, Mexico
+  and Switzerland.
+by_region:
+  EU:
+    policies:
+    - title: Google Privacy Policy (EU and EEA)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      version: Effective 10 December 2026
+    - title: Google Home & Nest Privacy Hub
+      url: https://support.google.com/googlenest/answer/9415830
+      version: Not dated
+    - title: Google Nest commitment to privacy in the home
+      url: https://support.google.com/googlenest/answer/9849262
+      version: Not dated
+    controllers:
+    - name: Google Ireland Limited
+      country: IE
+      role: controller for people in the EEA and Switzerland, and for training AI models used there; Google LLC
+        is the controller for what Search and Maps show
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    stated_data:
+      statement: Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video
+        and what's detected in them, including faces if you set that up; heating use and manual changes; IP and
+        MAC address and Wi-Fi details; service use and feedback.
+      source: https://support.google.com/googlenest/answer/9415830
+    recipients:
+      statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed
+        accounts; others with your consent; and authorities or others for legal reasons. Some partners may collect
+        browser or device information for adverts and measurement.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    regions:
+      statement: Servers around the world, so data may be processed outside the country where you live. No countries
+        are named.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    transfers:
+      statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks
+        on data transfer, listed on a separate page.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    retention:
+    - data: Personal information
+      period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you
+        delete your account. Some is kept longer, for example for security, fraud prevention or financial records'
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - data: Sensor readings
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9849262
+    - data: Use of Nest thermostats, cameras, doorbells, locks and alarms
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Nest camera recordings
+      period: Your subscription's recording period, for example 5, 10, 30 or 60 days
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Gemini for Home requests
+      period: 18 months unless you choose 3 or 36 months or no automatic deletion; up to 24 hours if Home History
+        is off
+      source: https://support.google.com/googlenest/answer/9415830
+    answers:
+      purposes:
+        statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe,
+          and tell you about Google products, services and updates.
+        source: https://support.google.com/googlenest/answer/9415830
+      sold:
+        answer: 'no'
+        statement: Says it will never sell your personal information to anyone.
+        source: https://support.google.com/googlenest/answer/9849262
+      advertising:
+        answer: some
+        statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant
+          can be, as text, and Google may promote its own products based on device use. You can turn off personalised
+          adverts and unsubscribe from emails.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_training:
+        answer: some
+        statement: With Gemini for Home and Home History on, your requests help train generative AI models. Video,
+          audio and identifying details are used to improve models only if you agree separately. Unidentified guests'
+          requests don't train them.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_processing:
+        answer: some
+        statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices,
+          which can include audio, video, automations and usage data.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      ai_opt_out:
+        answer: some
+        statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept
+          for up to 24 hours. Video and audio are used to improve models only if you agree.'
+        source: https://support.google.com/googlenest/answer/9415830
+      automated_decisions:
+        answer: some
+        statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age.
+          Automated systems also choose personalised adverts and content. No other decisions about you are described.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time, and ask Google for access to your information.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use, or ask Google to. An organisation
+          that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      deletion:
+        answer: 'yes'
+        statement: Delete items, products or your whole account at any time. Some data is kept longer, for example
+          for security or financial records.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: you can object to its use, or ask for it to be restricted. You can also change personalisation,
+          history and advert settings.'
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      complain:
+        answer: 'yes'
+        statement: To your local data protection authority.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      requests:
+        statement: Use the privacy controls in your Google Account. For other questions or requests about your rights,
+          contact Google and its data protection office through the links in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    user_controls:
+    - statement: Review and delete stored video and audio at any time.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn a camera or microphone off.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn Home History off, or change how long Gemini for Home requests are kept.
+      source: https://support.google.com/googlenest/answer/9415830
+    gaps:
+    - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+  GB:
+    policies:
+    - title: Google Privacy Policy (UK)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      version: Effective 10 December 2026
+    - title: Google Home & Nest Privacy Hub
+      url: https://support.google.com/googlenest/answer/9415830
+      version: Not dated
+    - title: Google Nest commitment to privacy in the home
+      url: https://support.google.com/googlenest/answer/9849262
+      version: Not dated
+    controllers:
+    - name: Google LLC
+      country: US
+      role: controller for people in the UK
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    stated_data:
+      statement: Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video
+        and what's detected in them, including faces if you set that up; heating use and manual changes; IP and
+        MAC address and Wi-Fi details; service use and feedback.
+      source: https://support.google.com/googlenest/answer/9415830
+    recipients:
+      statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed
+        accounts; others with your consent; and authorities or others for legal reasons. Some partners may collect
+        browser or device information for adverts and measurement.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    regions:
+      statement: Servers around the world, so data may be processed outside the country where you live. No countries
+        are named.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    transfers:
+      statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks
+        on data transfer, listed on a separate page.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    retention:
+    - data: Personal information
+      period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you
+        delete your account. Some is kept longer, for example for security, fraud prevention or financial records'
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - data: Sensor readings
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9849262
+    - data: Use of Nest thermostats, cameras, doorbells, locks and alarms
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Nest camera recordings
+      period: Your subscription's recording period, for example 5, 10, 30 or 60 days
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Gemini for Home requests
+      period: 18 months unless you choose 3 or 36 months or no automatic deletion; up to 24 hours if Home History
+        is off
+      source: https://support.google.com/googlenest/answer/9415830
+    answers:
+      purposes:
+        statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe,
+          and tell you about Google products, services and updates.
+        source: https://support.google.com/googlenest/answer/9415830
+      sold:
+        answer: 'no'
+        statement: Says it will never sell your personal information to anyone.
+        source: https://support.google.com/googlenest/answer/9849262
+      advertising:
+        answer: some
+        statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant
+          can be, as text, and Google may promote its own products based on device use. You can turn off personalised
+          adverts and unsubscribe from emails.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_training:
+        answer: some
+        statement: With Gemini for Home and Home History on, your requests help train generative AI models. Video,
+          audio and identifying details are used to improve models only if you agree separately. Unidentified guests'
+          requests don't train them.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_processing:
+        answer: some
+        statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices,
+          which can include audio, video, automations and usage data.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      ai_opt_out:
+        answer: some
+        statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept
+          for up to 24 hours. Video and audio are used to improve models only if you agree.'
+        source: https://support.google.com/googlenest/answer/9415830
+      automated_decisions:
+        answer: some
+        statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age.
+          Automated systems also choose personalised adverts and content. No other decisions about you are described.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time, and ask Google for access to your information.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use, or ask Google to. An organisation
+          that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      deletion:
+        answer: 'yes'
+        statement: Delete items, products or your whole account at any time. Some data is kept longer, for example
+          for security or financial records.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: you can object to its use, or ask for it to be restricted. You can also change personalisation,
+          history and advert settings.'
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      complain:
+        answer: 'yes'
+        statement: To your local data protection authority.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      requests:
+        statement: Use the privacy controls in your Google Account. For other questions or requests about your rights,
+          contact Google and its data protection office through the links in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    user_controls:
+    - statement: Review and delete stored video and audio at any time.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn a camera or microphone off.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn Home History off, or change how long Gemini for Home requests are kept.
+      source: https://support.google.com/googlenest/answer/9415830
+    gaps:
+    - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+  US:
+    policies:
+    - title: Google Privacy Policy (US)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=us
+      version: Effective 10 December 2026
+    - title: Google Home & Nest Privacy Hub
+      url: https://support.google.com/googlenest/answer/9415830
+      version: Not dated
+    - title: Google Nest commitment to privacy in the home
+      url: https://support.google.com/googlenest/answer/9849262
+      version: Not dated
+    controllers:
+    - name: Google LLC and its affiliates
+      country: Not stated
+      role: the policy covers their services; it doesn't say who is the controller
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    stated_data:
+      statement: Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video
+        and what's detected in them, including faces if you set that up; heating use and manual changes; IP and
+        MAC address and Wi-Fi details; service use and feedback.
+      source: https://support.google.com/googlenest/answer/9415830
+    recipients:
+      statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed
+        accounts; others with your consent; and authorities or others for legal reasons. Some partners may collect
+        browser or device information for adverts and measurement.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    regions:
+      statement: Servers around the world, so data may be processed outside the country where you live. No countries
+        are named.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    transfers:
+      statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks
+        on data transfer, listed on a separate page.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    retention:
+    - data: Personal information
+      period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you
+        delete your account. Some is kept longer, for example for security, fraud prevention or financial records'
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - data: Sensor readings
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9849262
+    - data: Use of Nest thermostats, cameras, doorbells, locks and alarms
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Nest camera recordings
+      period: Your subscription's recording period, for example 5, 10, 30 or 60 days
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Gemini for Home requests
+      period: 18 months unless you choose 3 or 36 months or no automatic deletion; up to 24 hours if Home History
+        is off
+      source: https://support.google.com/googlenest/answer/9415830
+    answers:
+      purposes:
+        statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe,
+          and tell you about Google products, services and updates.
+        source: https://support.google.com/googlenest/answer/9415830
+      sold:
+        answer: 'no'
+        statement: Says it will never sell your personal information to anyone.
+        source: https://support.google.com/googlenest/answer/9849262
+      advertising:
+        answer: some
+        statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant
+          can be, as text, and Google may promote its own products based on device use. You can turn off personalised
+          adverts and unsubscribe from emails.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_training:
+        answer: some
+        statement: With Gemini for Home and Home History on, your requests help train generative AI models. Video,
+          audio and identifying details are used to improve models only if you agree separately. Unidentified guests'
+          requests don't train them.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_processing:
+        answer: some
+        statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices,
+          which can include audio, video, automations and usage data.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      ai_opt_out:
+        answer: some
+        statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept
+          for up to 24 hours. Video and audio are used to improve models only if you agree.'
+        source: https://support.google.com/googlenest/answer/9415830
+      automated_decisions:
+        answer: some
+        statement: Google works out your advert interests from your activity, and automated systems choose adverts
+          and content. No other decisions about you are described.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time. Laws in some US states also give a
+          right to ask for it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use. Laws in some US states also
+          give a right to ask for it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      deletion:
+        answer: 'yes'
+        statement: Delete items, products or your whole account at any time. Some data is kept longer, for example
+          for security or financial records.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      object_or_limit:
+        answer: some
+        statement: Everyone can turn off personalised adverts and change what is saved. Laws in many US states add
+          a right to opt out of targeted adverts and some profiling.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      withdraw_consent:
+        answer: some
+        statement: Only for health information covered by laws in Washington and Nevada.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      requests:
+        statement: Use the privacy controls in your Google Account. For rights under US state laws, you or someone
+          you authorise can contact Google, and you can reply to its email to ask it to reconsider a decision.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    user_controls:
+    - statement: Review and delete stored video and audio at any time.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn a camera or microphone off.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn Home History off, or change how long Gemini for Home requests are kept.
+      source: https://support.google.com/googlenest/answer/9415830
+    gaps:
+    - Linked Google pages on retention periods and data transfer frameworks haven't been read.
+    - The pages on how California requests are handled and on consumer health data have not been read.
+  AU:
+    policies:
+    - title: Google Privacy Policy (Australia)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=au
+      version: Effective 10 December 2026
+    - title: 'Google: additional information for residents of Australia'
+      url: https://policies.google.com/privacy/additional?hl=en-gb&gl=au
+      version: Not dated
+    - title: Google Home & Nest Privacy Hub
+      url: https://support.google.com/googlenest/answer/9415830
+      version: Not dated
+    - title: Google Nest commitment to privacy in the home
+      url: https://support.google.com/googlenest/answer/9849262
+      version: Not dated
+    controllers:
+    - name: Google LLC and its affiliates
+      country: Not stated
+      role: the policy covers their services; it doesn't say who is the controller
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    stated_data:
+      statement: Home address and device names; motion, light, temperature, humidity, CO and smoke; audio, video
+        and what's detected in them, including faces if you set that up; heating use and manual changes; IP and
+        MAC address and Wi-Fi details; service use and feedback.
+      source: https://support.google.com/googlenest/answer/9415830
+    recipients:
+      statement: Affiliates and service providers acting for Google; your organisation's administrator, for managed
+        accounts; others with your consent; and authorities or others for legal reasons. Some partners may collect
+        browser or device information for adverts and measurement.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    regions:
+      statement: Servers around the world, so data may be processed outside the country where you live. No countries
+        are named.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    transfers:
+      statement: The same protections apply wherever data is processed. Says it complies with certain legal frameworks
+        on data transfer, listed on a separate page.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    retention:
+    - data: Personal information
+      period: 'Varies by data and settings: until you delete it, automatically after a set period, or until you
+        delete your account. Some is kept longer, for example for security, fraud prevention or financial records'
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - data: Sensor readings
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9849262
+    - data: Use of Nest thermostats, cameras, doorbells, locks and alarms
+      period: Deleted when you delete your account
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Nest camera recordings
+      period: Your subscription's recording period, for example 5, 10, 30 or 60 days
+      source: https://support.google.com/googlenest/answer/9415830
+    - data: Gemini for Home requests
+      period: 18 months unless you choose 3 or 36 months or no automatic deletion; up to 24 hours if Home History
+        is off
+      source: https://support.google.com/googlenest/answer/9415830
+    answers:
+      purposes:
+        statement: Provide, improve and personalise home services, develop new ones, keep Google's services safe,
+          and tell you about Google products, services and updates.
+        source: https://support.google.com/googlenest/answer/9415830
+      sold:
+        answer: 'no'
+        statement: Says it will never sell your personal information to anyone.
+        source: https://support.google.com/googlenest/answer/9849262
+      advertising:
+        answer: some
+        statement: Video, audio and sensor readings aren't used to personalise adverts. What you say to the Assistant
+          can be, as text, and Google may promote its own products based on device use. You can turn off personalised
+          adverts and unsubscribe from emails.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_training:
+        answer: some
+        statement: With Gemini for Home and Home History on, your requests help train generative AI models. Video,
+          audio and identifying details are used to improve models only if you agree separately. Unidentified guests'
+          requests don't train them.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_processing:
+        answer: some
+        statement: For Gemini for Home features, Google's generative AI processes activity from eligible devices,
+          which can include audio, video, automations and usage data.
+        source: https://support.google.com/googlenest/answer/9415830
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      ai_opt_out:
+        answer: some
+        statement: 'For Gemini for Home: turn Home History off, or turn off a feature. Requests are then still kept
+          for up to 24 hours. Video and audio are used to improve models only if you agree.'
+        source: https://support.google.com/googlenest/answer/9415830
+      automated_decisions:
+        answer: some
+        statement: Automated systems help decide on fraud, abuse and security, such as suspending an account, removing
+          content or stopping a payment. They also choose adverts and content.
+        source: https://policies.google.com/privacy/additional?hl=en-gb&gl=au
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use. An organisation that manages
+          your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      deletion:
+        answer: 'yes'
+        statement: Delete items, products or your whole account at any time. Some data is kept longer, for example
+          for security or financial records.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      object_or_limit:
+        answer: some
+        statement: You can turn off personalised adverts and change what activity is saved. No general right to
+          object to or limit use is given.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      withdraw_consent:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      complain:
+        answer: some
+        statement: Google says it works with data protection authorities on complaints about data transfers that
+          it can't settle with you. No other right to complain is mentioned.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      requests:
+        statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
+          links to. There's also a contact link for questions about the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    user_controls:
+    - statement: Review and delete stored video and audio at any time.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn a camera or microphone off.
+      source: https://support.google.com/googlenest/answer/9849262
+    - statement: Turn Home History off, or change how long Gemini for Home requests are kept.
+      source: https://support.google.com/googlenest/answer/9415830
+    gaps:
+    - Linked Google pages on retention periods and data transfer frameworks haven't been read.

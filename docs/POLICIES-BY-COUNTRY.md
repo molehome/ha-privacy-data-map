@@ -7,13 +7,21 @@ Checked 1 January 2027: 120 of the 141 other entries that had one policy for eve
 | Result | Entries |
 | --- | --- |
 | Same policy (at most spelling, menus or cookie banners differ) | 107 |
-| Different, and fixed the same day | Sense, Fast.com (Netflix). Telegram too |
-| Different, **still to fix** | The 11 entries that cite Google's policy: `google`, `google_assistant_sdk`, `google_drive`, `google_home`, `google_mail`, `google_sheets`, `google_tasks`, `google_translate`, `google_weather`, `nest`, `nest_protect` |
+| Different, and fixed the same day | Sense, Fast.com (Netflix), and the 11 entries that cite Google's policy. Telegram too |
 | **Not checked from the UK** | Yandex (didn't load), Netatmo (showed an empty page), Speedtest.net (not opened), Tomorrow.io (no passages to compare), and OpenAI. The German weather service (4 entries), NINA and RTE don't allow automated readers. Ten cite only documentation or a GitHub page: `analytics`, `dnsip`, `dwains_dashboard`, `feedparser`, `national_grid`, `smtp`, `waste_collection_schedule`, `github`, `hacs`, `marketplace` |
 
-**Google.** We read the page for the UK, which is the same as Ireland's. People in the US, Canada, Australia, Brazil and India get one without the "European requirements" section. Our answers on
-who is responsible, automated decisions, withdrawing consent and complaints come from that section, and for Translate and Nest also some others. They say "UK users" or "where EU or UK law applies", so they
-aren't wrong, but the source doesn't show them there. The US page has its own section on state laws, not read yet. To do: `scope` EU and GB, and blocks for US, CA and AU, each read twice.
+**Google.** One address, and the country is in it (`gl=`). On 1 January 2027 we compared 18 countries:
+
+| Version | Seen for |
+| --- | --- |
+| With "European requirements" | UK, Ireland, Norway |
+| With "US state law requirements" | US |
+| With an extra page on automated decisions | Australia |
+| Neither: the main policy of these entries | Canada, India, New Zealand, South Africa, Singapore, Turkey, United Arab Emirates. Japan and South Korea differ by a few words |
+| With more text of their own, **not read** | Brazil, Mexico, Israel, Switzerland |
+
+What was wrong before: the US page says that Google doesn't sell your data, and we had "Not stated". The European one gives a right to object and to complain, and says that what you do with Gemini Apps trains AI models.
+Our answers said there was no general right to object, and that the policy didn't say about training. **All 11 lost Bronze**, and need two readings for each version. The UK and EU ones differ only in who is responsible.
 
 **Telegram in the EU** is `not_checked`. It needs a copy saved by someone in the EU. Telegram sends people in the UK to `/privacy/gb`.
 

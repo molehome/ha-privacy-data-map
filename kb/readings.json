@@ -521,75 +521,12 @@
   "settled": "2026-12-30",
   "version": "b0dbf89e74a8d622"
  },
- "google": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "6fae77bb074e3fb2"
- },
- "google_assistant_sdk": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "79740102c9d5c35f"
- },
  "google_cloud": {
   "agreed": 13,
   "of": 13,
   "read": "saved",
   "settled": "2026-12-30",
   "version": "36c555a712b55564"
- },
- "google_drive": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "70b067a2a9433d38"
- },
- "google_home": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "ca3855ba6ec9736d"
- },
- "google_mail": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "85021e99ce0251ce"
- },
- "google_sheets": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "091d27fc3a76e6bd"
- },
- "google_tasks": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "887ebc642faadc5b"
- },
- "google_translate": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "cbfbe9b254aea2b3"
- },
- "google_weather": {
-  "agreed": 9,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "1089c64e1f9a6722"
  },
  "govee": {
   "agreed": 13,
@@ -863,20 +800,6 @@
   "read": "saved",
   "settled": "2026-12-30",
   "version": "02d510ec6a05148e"
- },
- "nest": {
-  "agreed": 12,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "037fc808f8806ad6"
- },
- "nest_protect": {
-  "agreed": 12,
-  "of": 13,
-  "read": "saved",
-  "settled": "2026-12-30",
-  "version": "d2a0465bdcfd00d4"
  },
  "netatmo": {
   "agreed": 13,

@@ -1,6 +1,10 @@
 domain: google_weather
 policies:
   main:
+    controllers.0:
+      section: When this policy applies
+      from: This Privacy Policy applies to all of
+      to: Google LLC and its affiliates
     stated_data:
       section: Information that Google collects
       from: We also collect the content that you create
@@ -53,6 +57,10 @@ policies:
       section: Provide personalised services, including content and ads
       from: You may choose to allow certain Google
       to: Workspace apps like Gmail and Drive
+    answers.automated_decisions:
+      section: sensitive categories
+      from: we use topics that we think might
+      to: based on your activity
     answers.access:
       section: Exporting, removing & deleting your information
       from: You can export a copy of content
@@ -69,14 +77,91 @@ policies:
       section: Personalisation and Activity controls
       from: you can adjust history and personalisation controls
       to: personalise your experience
+    answers.complain:
+      section: Data transfers
+      from: When we receive formal written complaints
+      to: resolve with you directly
     answers.requests:
       section: Ways to review & update your information
       from: My Activity allows you to review and
       to: using Google services
+  EU:
+    controllers.0:
+      section: Data controller
+      from: Google Ireland Limited for users of Google
+      to: Dublin 4, Ireland
+    stated_data:
+      section: Information that Google collects
+      from: We also collect the content that you create
+      to: receive from others when using our services
+    recipients:
+      section: When Google shares your information
+      from: We provide personal information to our
+      to: confidentiality and security measures
+    regions:
+      section: Data transfers
+      from: your information may be processed on servers
+      to: the country where you live
+    transfers:
+      section: Data transfers
+      from: Regardless of where your information is processed
+      to: protections described in this policy
+    retention.0:
+      section: Retaining your information
+      from: We’ll keep this data in your Google Account
+      to: choose to have it removed
+    retention.1:
+      section: Retaining your information
+      from: Other data is deleted or anonymised automatically
+      to: set period of time
+    retention.2:
+      section: Retaining your information
+      from: We keep some data until you delete
+      to: how often you use our services
+    retention.3:
+      section: Retaining your information
+      from: And some data we retain for longer
+      to: financial record-keeping
+    answers.purposes:
+      section: Why Google collects data
+      from: We use the information that we collect
+      to: for the following purposes
+    answers.advertising:
+      section: Provide personalised services, including content and ads
+      from: Depending on your settings, we may also
+      to: content from Google services
+    answers.ai_training:
+      section: To develop new Google services, products and features
+      from: We use your interactions with AI models
+      to: language understanding and factuality
+    answers.ai_processing:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: info in your Google Account
+    answers.ai_opt_out:
+      section: Provide personalised services, including content and ads
+      from: You may choose to allow certain Google
+      to: Workspace apps like Gmail and Drive
     answers.automated_decisions:
       section: 'Legal bases of processing: To meet any applicable law'
       from: use machine learning technology to determine
       to: or your phone number
+    answers.access:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: processing of your information
+    answers.correction:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: processing of your information
+    answers.deletion:
+      section: Exporting & deleting your information
+      from: To delete your information, you can
+      to: Delete your entire Google Account
+    answers.object_or_limit:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: object to the processing of your information
     answers.withdraw_consent:
       section: Legal bases of processing
       from: We ask for your consent to process
@@ -85,11 +170,269 @@ policies:
       section: How to exercise your rights and contact Google
       from: you can contact your local data protection
       to: under local law
+    answers.requests:
+      section: How to exercise your rights and contact Google
+      from: If you have additional questions or requests
+      to: our data protection office
+  GB:
     controllers.0:
       section: Data controller
       from: Google LLC for users of Google services
       to: California 94043, USA
-    controllers.1:
-      section: Data controller
-      from: Google Ireland Limited for users of Google
-      to: Dublin 4, Ireland
+    stated_data:
+      section: Information that Google collects
+      from: We also collect the content that you create
+      to: receive from others when using our services
+    recipients:
+      section: When Google shares your information
+      from: We provide personal information to our
+      to: confidentiality and security measures
+    regions:
+      section: Data transfers
+      from: your information may be processed on servers
+      to: the country where you live
+    transfers:
+      section: Data transfers
+      from: Regardless of where your information is processed
+      to: protections described in this policy
+    retention.0:
+      section: Retaining your information
+      from: We’ll keep this data in your Google Account
+      to: choose to have it removed
+    retention.1:
+      section: Retaining your information
+      from: Other data is deleted or anonymised automatically
+      to: set period of time
+    retention.2:
+      section: Retaining your information
+      from: We keep some data until you delete
+      to: how often you use our services
+    retention.3:
+      section: Retaining your information
+      from: And some data we retain for longer
+      to: financial record-keeping
+    answers.purposes:
+      section: Why Google collects data
+      from: We use the information that we collect
+      to: for the following purposes
+    answers.advertising:
+      section: Provide personalised services, including content and ads
+      from: Depending on your settings, we may also
+      to: content from Google services
+    answers.ai_training:
+      section: To develop new Google services, products and features
+      from: We use your interactions with AI models
+      to: language understanding and factuality
+    answers.ai_processing:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: info in your Google Account
+    answers.ai_opt_out:
+      section: Provide personalised services, including content and ads
+      from: You may choose to allow certain Google
+      to: Workspace apps like Gmail and Drive
+    answers.automated_decisions:
+      section: 'Legal bases of processing: To meet any applicable law'
+      from: use machine learning technology to determine
+      to: or your phone number
+    answers.access:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: processing of your information
+    answers.correction:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: processing of your information
+    answers.deletion:
+      section: Exporting & deleting your information
+      from: To delete your information, you can
+      to: Delete your entire Google Account
+    answers.object_or_limit:
+      section: How to exercise your rights and contact Google
+      from: request access to, update
+      to: object to the processing of your information
+    answers.withdraw_consent:
+      section: Legal bases of processing
+      from: We ask for your consent to process
+      to: withdraw your consent at any time
+    answers.complain:
+      section: How to exercise your rights and contact Google
+      from: you can contact your local data protection
+      to: under local law
+    answers.requests:
+      section: How to exercise your rights and contact Google
+      from: If you have additional questions or requests
+      to: our data protection office
+  US:
+    controllers.0:
+      section: When this policy applies
+      from: This Privacy Policy applies to all of
+      to: Google LLC and its affiliates
+    stated_data:
+      section: Information that Google collects
+      from: We also collect the content that you create
+      to: receive from others when using our services
+    recipients:
+      section: When Google shares your information
+      from: We provide personal information to our
+      to: confidentiality and security measures
+    regions:
+      section: Data transfers
+      from: your information may be processed on servers
+      to: the country where you live
+    transfers:
+      section: Data transfers
+      from: Regardless of where your information is processed
+      to: protections described in this policy
+    retention.0:
+      section: Retaining your information
+      from: We’ll keep this data in your Google Account
+      to: choose to have it removed
+    retention.1:
+      section: Retaining your information
+      from: Other data is deleted or anonymised automatically
+      to: set period of time
+    retention.2:
+      section: Retaining your information
+      from: We keep some data until you delete
+      to: how often you use our services
+    retention.3:
+      section: Retaining your information
+      from: And some data we retain for longer
+      to: financial record-keeping
+    answers.purposes:
+      section: Why Google collects data
+      from: We use the information that we collect
+      to: for the following purposes
+    answers.sold:
+      section: US state law requirements
+      from: Google does not sell your personal information
+    answers.advertising:
+      section: Provide personalised services, including content and ads
+      from: Depending on your settings, we may also
+      to: content from Google services
+    answers.ai_training:
+      section: publicly accessible sources
+      from: we may collect information that's publicly available
+      to: help train Google's AI models
+    answers.ai_processing:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: info in your Google Account
+    answers.ai_opt_out:
+      section: Provide personalised services, including content and ads
+      from: You may choose to allow certain Google
+      to: Workspace apps like Gmail and Drive
+    answers.automated_decisions:
+      section: US state law requirements
+      from: Inferences drawn from the above
+      to: ads interest categories
+    answers.access:
+      section: US state law requirements
+      from: And they give you the right to
+      to: delete that information
+    answers.correction:
+      section: US state law requirements
+      from: And they give you the right to
+      to: delete that information
+    answers.deletion:
+      section: Exporting & deleting your information
+      from: To delete your information, you can
+      to: Delete your entire Google Account
+    answers.object_or_limit:
+      section: US state law requirements
+      from: Many of these laws also provide the
+      to: profiling and targeted advertising
+    answers.withdraw_consent:
+      section: US state law requirements
+      from: When you provide health information subject to
+      to: permitted by these laws
+    answers.requests:
+      section: US state law requirements
+      from: If you have questions or requests related
+      to: can also contact Google
+  AU:
+    controllers.0:
+      section: When this policy applies
+      from: This Privacy Policy applies to all of
+      to: Google LLC and its affiliates
+    stated_data:
+      section: Information that Google collects
+      from: We also collect the content that you create
+      to: receive from others when using our services
+    recipients:
+      section: When Google shares your information
+      from: We provide personal information to our
+      to: confidentiality and security measures
+    regions:
+      section: Data transfers
+      from: your information may be processed on servers
+      to: the country where you live
+    transfers:
+      section: Data transfers
+      from: Regardless of where your information is processed
+      to: protections described in this policy
+    retention.0:
+      section: Retaining your information
+      from: We’ll keep this data in your Google Account
+      to: choose to have it removed
+    retention.1:
+      section: Retaining your information
+      from: Other data is deleted or anonymised automatically
+      to: set period of time
+    retention.2:
+      section: Retaining your information
+      from: We keep some data until you delete
+      to: how often you use our services
+    retention.3:
+      section: Retaining your information
+      from: And some data we retain for longer
+      to: financial record-keeping
+    answers.purposes:
+      section: Why Google collects data
+      from: We use the information that we collect
+      to: for the following purposes
+    answers.advertising:
+      section: Provide personalised services, including content and ads
+      from: Depending on your settings, we may also
+      to: content from Google services
+    answers.ai_training:
+      section: publicly accessible sources
+      from: we may collect information that's publicly available
+      to: help train Google's AI models
+    answers.ai_processing:
+      section: Personalisation and Activity controls
+      from: When Search services personalisation is on
+      to: info in your Google Account
+    answers.ai_opt_out:
+      section: Provide personalised services, including content and ads
+      from: You may choose to allow certain Google
+      to: Workspace apps like Gmail and Drive
+    answers.automated_decisions:
+      section: How Google uses automated systems to make decisions
+      from: We use this information to help make
+      to: Terms of Service
+    answers.access:
+      section: Exporting, removing & deleting your information
+      from: You can export a copy of content
+      to: a service outside of Google
+    answers.correction:
+      section: Managing, reviewing, and updating your information
+      from: you can always review and update information
+      to: visiting the services that you use
+    answers.deletion:
+      section: Exporting & deleting your information
+      from: To delete your information, you can
+      to: Delete your entire Google Account
+    answers.object_or_limit:
+      section: Personalisation and Activity controls
+      from: you can adjust history and personalisation controls
+      to: personalise your experience
+    answers.complain:
+      section: Data transfers
+      from: When we receive formal written complaints
+      to: resolve with you directly
+    answers.requests:
+      section: Ways to review & update your information
+      from: My Activity allows you to review and
+      to: using Google services

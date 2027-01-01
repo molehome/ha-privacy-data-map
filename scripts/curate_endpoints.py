@@ -298,15 +298,16 @@ def summarise_sources(hits: list[dict]) -> list[str]:
     return out
 
 
-def curate(domain: str, decisions: dict) -> dict | None:  # noqa: PLR0912
+def curate(domain: str, decisions: dict, raw: dict | None = None) -> dict | None:  # noqa: PLR0912
+    """The sorted list for one integration, from its saved scan or from ``raw``."""
     raw_path = RAW / f"{domain}.json"
     entry_path = KB / f"{domain}.yaml"
     known = entry_path.exists()
-    if not raw_path.exists() or not (
+    if not (raw or raw_path.exists()) or not (
         known or domain in yaml.safe_load(NO_ENTRY.read_text())
     ):
         return None
-    raw = json.loads(raw_path.read_text())
+    raw = raw or json.loads(raw_path.read_text())
     entry = (
         yaml.safe_load(entry_path.read_text())
         if known

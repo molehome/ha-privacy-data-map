@@ -1,10 +1,12 @@
 """Review files: reviews/<integration>/<region or main>/<github login>.yaml.
 
     python scripts/review_file.py show <integration> [region]
+    python scripts/review_file.py code <integration>
     python scripts/review_file.py new <integration> [region] --login NAME [--write] [--into DIR]
     python scripts/review_file.py check [file ...]
 
-"show" lists each question, our answer, its source and the servers in the code. "new" prints a review with
+"show" lists each question, our answer, its source and the servers in the code. "code" downloads the newest
+code, reads it without running it, and says which servers our list doesn't have. "new" prints a review with
 nothing answered. "check" without files checks every review here, and lets old ones be out of date: they
 were right for the version they name. A named file has to be of today's version.
 
@@ -404,6 +406,21 @@ def _pick(args: argparse.Namespace) -> Entry:
     return entry(args.domain, region)
 
 
+def _code(args: argparse.Namespace) -> int:
+    if entry(args.domain) is None:
+        raise SystemExit("There is no entry for that integration in kb/.")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        # Only this command needs it. Everything else here runs with PyYAML and jsonschema.
+        review_code = importlib.import_module("review_code")
+    except ModuleNotFoundError as err:
+        raise SystemExit(
+            f"This needs one more package: pip install {err.name}"
+        ) from err
+    print(review_code.main(args.domain))
+    return 0
+
+
 def _new(args: argparse.Namespace) -> int:
     if not LOGIN.fullmatch(args.login):
         raise SystemExit("That isn't a GitHub login.")
@@ -452,11 +469,14 @@ def main() -> int:
             sub.add_argument("--login", required=True)
             sub.add_argument("--write", action="store_true")
             sub.add_argument("--into", type=Path, default=ROOT)
+    commands.add_parser("code").add_argument("domain", metavar="integration")
     commands.add_parser("check").add_argument("files", nargs="*", type=Path)
     args = parser.parse_args()
     if args.command == "show":
         print(show(_pick(args)))
         return 0
+    if args.command == "code":
+        return _code(args)
     return _new(args) if args.command == "new" else _check(args)
 
 

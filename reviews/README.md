@@ -26,10 +26,11 @@ What it follows is in [PROMPT.md](PROMPT.md). If your tool doesn't find that by 
 
 ## By hand
 
-You need Python 3.13 or later, and `pip install pyyaml jsonschema`.
+You need Python 3.13 or later, and `pip install pyyaml jsonschema tldextract`.
 
 ```bash
 python scripts/review_file.py show ring gb                          # the questions, our answers, the servers
+python scripts/review_file.py code ring                             # servers in the newest code that we don't list
 python scripts/review_file.py new ring gb --login your-name --write # an empty review file
 python scripts/review_file.py check reviews/ring/gb/your-name.yaml  # after filling it in
 ```

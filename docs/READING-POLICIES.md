@@ -1,5 +1,7 @@
 # Reading a policy
 
+Getting the page in the first place, and knowing that it is the right one: [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md).
+
 How to answer the fixed questions ([kb/_questions.yaml](../kb/_questions.yaml)) for one entry. It is the same for a person, Claude or
 any other tool. What an entry looks like otherwise: [kb/README.md](../kb/README.md).
 

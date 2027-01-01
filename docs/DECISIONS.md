@@ -4,6 +4,9 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-01 | **A review also reads the integration's newest code**, with `review_file.py code`. It downloads it to a temporary folder, runs none of it, contacts none of the servers, and lists the ones we don't have | Maintainer, after a reviewer's suggestion. Our list comes from a scan every two weeks. The reviewer still decides what it means |
+| 2027-01-01 | **Google's 11 entries have a version each for the EU, the UK, the US and Australia**, and one for elsewhere. They lose Bronze until each is read twice | Maintainer. The same address answers differently by country, and some answers were wrong outside or inside Europe |
+| 2027-01-01 | **Every obstacle in collecting policies is written down** in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md), with what a repeatable version needs | Maintainer: it has to become a process that can be run again, not something worked out each time |
 | 2027-01-01 | **Reviewers check that they see the version we read, before the first question.** `show` prints its title and date, and a policy that differs by country gets a block for each region | Maintainer, after a reviewer in the Netherlands got another Telegram policy than we had, at the same address. His review would have counted against a page he never sees |
 | 2027-01-01 | **People read "integration", not "domain".** The field stays `domain` in files and code. Forms sent with the old label still work | A reviewer: Home Assistant shows people integrations. We also use "domain" for internet addresses |
 | 2027-01-01 | **The dashboard has buttons for a reason and a team note written by Claude**, greyed out until Claude is connected. They only fill the box: a person reads it, changes it and presses the button ([MANAGE.md](MANAGE.md#a-reason-or-a-note-from-claude)) | Maintainer. Writing these by hand takes time. Claude is to be connected later that week, after the privacy notice says so |

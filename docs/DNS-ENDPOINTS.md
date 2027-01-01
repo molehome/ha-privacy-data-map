@@ -18,6 +18,11 @@ Pi-hole) to the Home Assistant integration that caused them. That feature's desi
 - **Public, not secret.** The files are in the public repository; everything in them is derived from public code
   and documentation.
 
+## In a review
+
+`python scripts/review_file.py code <integration>` scans the newest Home Assistant release, custom repository and libraries, and compares the result with the curated list
+(`scripts/review_code.py`). It saves nothing, and doesn't follow links to see where they redirect. A server that it finds still needs the normal scan, and a decision if no rule sorts it.
+
 ## Layout
 
 | Layer | Path | Content | Shipped |

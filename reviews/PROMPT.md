@@ -36,6 +36,15 @@ python scripts/review_file.py show <integration> <region>
 `<integration>` is its short name in Home Assistant, such as `telegram_bot`. It needs `pyyaml` and `jsonschema`. Regions: `eu`, `gb` (or `uk`), `us`, `ca`, `au`, or leave it out for the main policy. It prints which
 policy we read and its date, then each question with its id, our answer and its source, then the servers. If a region has no policy of its own, it shows the main one: say so.
 
+Then get the newest code, because our list of servers can be two weeks old:
+
+```bash
+python scripts/review_file.py code <integration>
+```
+
+It needs `tldextract` too. It downloads the integration and its libraries into a temporary folder, reads them, says which servers our list doesn't have, and deletes
+them. It runs none of it and contacts none of the servers. If it can't download something, say so, and go on with our list. You'll need the result in step 5.
+
 ## 3. Read the policy
 
 **Open the policy now, from the company's own address.** Never use a saved copy or what you remember: it may have changed since we read it.
@@ -76,6 +85,9 @@ protects it abroad (`transfers`)**. Say these three things:
 - An address shows where a connection goes, not where data is stored.
 - It may be there for customers in other regions.
 - An address in the EU doesn't prove that data stays there.
+
+**If `code` found servers that aren't in our list, show those as well**, with file and line, and say that they are new to us. An unsorted one may be anything: a website, an
+example, or a real connection. Look at that line of code to see what it is for, and say if you can't tell. If one matters, offer to put it in the note of question 22.
 
 Then ask question 22: **"Do the servers in the code fit what the policy says?"** They choose `fits`, `doesnt_fit` or `cant_tell`. "Can't tell" is a good
 answer. If they say it doesn't fit, ask why and keep that as the note. Never look servers up, connect to them or guess who owns them.

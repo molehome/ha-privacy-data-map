@@ -3,137 +3,642 @@ domain: google_mail
 name: Google Mail
 vendor: Google
 status: draft
-last_checked: '2026-12-30'
-settled: '2026-12-30'
+last_checked: '2027-01-01'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
-- title: Google Privacy Policy (UK)
-  url: https://policies.google.com/privacy?hl=en-gb&gl=uk
+- title: Google Privacy Policy (the version for Canada and most countries outside Europe)
+  url: https://policies.google.com/privacy?hl=en-gb&gl=ca
   version: Effective 10 December 2026
 scope:
 - global
 categories: []
 controllers:
-- name: Google LLC (UK users)
-  country: US
-  role: controller
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
-- name: Google Ireland Limited (EEA and Swiss users)
-  country: IE
-  role: controller
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+- name: Google LLC and its affiliates
+  country: Not stated
+  role: the policy covers their services; it doesn't say who is the controller
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 stated_data:
-  statement: Name, password, and phone and payment details if you add them; content you create, upload or receive; app, browser
-    and device details, IP address; activity such as searches and who you communicate with; location; and information from
-    partners and public sources.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: Name, password, and phone and payment details if you add them; content you create, upload or receive;
+    app, browser and device details, IP address; activity such as searches and who you communicate with; location;
+    and information from partners and public sources.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 recipients:
-  statement: Affiliates and service providers working for Google; your organisation's administrator and resellers, for managed
-    accounts; others with your consent; authorities and others for legal reasons; a buyer in a merger or sale. Some partners
-    collect browser or device data for adverts.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: Affiliates and service providers working for Google; your organisation's administrator and resellers,
+    for managed accounts; others with your consent; authorities and others for legal reasons; a buyer in a merger
+    or sale. Some partners collect browser or device data for adverts.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 regions:
-  statement: On servers around the world, which may be outside the country where you live. The policy doesn't name the countries.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: On servers around the world, which may be outside the country where you live. The policy doesn't name
+    the countries.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 transfers:
-  statement: Google says it applies the same protections wherever data is processed and complies with certain legal frameworks
-    for transfers. This page doesn't name them.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  statement: Google says it applies the same protections wherever data is processed and complies with certain legal
+    frameworks for transfers. This page doesn't name them.
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 retention:
 - data: Content and activity saved in your account
   period: Until you delete it, or until it is deleted automatically if you set that up
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - data: Advertising data in server logs
   period: Deleted or anonymised after a set period, which this page doesn't give
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - data: Information such as how often you use its services
   period: Until you delete your Google Account
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - data: Data needed for security, fraud prevention or financial records
   period: Longer, where needed; no period is given
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 answers:
   purposes:
-    statement: Provide, maintain and improve its services, develop new ones, personalise content and adverts, measure how
-      services and adverts perform, contact you, and protect Google, its users and the public from fraud, abuse and security
-      risks.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Provide, maintain and improve its services, develop new ones, personalise content and adverts, measure
+      how services and adverts perform, contact you, and protect Google, its users and the public from fraud, abuse
+      and security risks.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   sold:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   advertising:
     answer: 'yes'
-    statement: Your interests and activity are used to personalise adverts, depending on your settings. You can turn this
-      off in My Ad Centre. Content in Drive, Gmail and Photos isn't used unless you let other services that support personalised
-      adverts use it.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Your interests and activity are used to personalise adverts, depending on your settings. You can
+      turn this off in My Ad Centre. Content in Drive, Gmail and Photos isn't used unless you let other services
+      that support personalised adverts use it.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   ai_training:
     answer: some
-    statement: Publicly available information helps train Google's AI models. The policy doesn't say whether what's in your
-      account, or your activity, is used for that.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Publicly available information helps train Google's AI models. The policy doesn't say whether what's
+      in your account, or your activity, is used for that.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   ai_processing:
     answer: some
-    statement: With Search personalisation on, Search can give AI responses based on information in your Google Account. Gemini
-      Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't mention AI for other data.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: With Search personalisation on, Search can give AI responses based on information in your Google
+      Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
+      mention AI for other data.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   ai_companies:
     answer: not_stated
     statement: Not stated in the policy.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   ai_opt_out:
     answer: some
-    statement: You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini Apps may
-      use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: You can turn off Search personalisation, which AI responses use, and choose whether Search or Gemini
+      Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   automated_decisions:
     answer: some
-    statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age. Automated
-      systems also choose personalised adverts and content. No other decisions about you are described.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Automated systems choose adverts and content, from topics Google thinks interest you. No other decisions
+      about you are described.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   access:
     answer: 'yes'
-    statement: See your information in your Google Account and in each service, and export a copy of your content.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: See and export what's in your Google Account at any time.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   correction:
     answer: 'yes'
-    statement: Review and update your information in your Google Account and in each service. An organisation that manages
-      your account may restrict this.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Update information in your Google Account or the service you use. An organisation that manages your
+      account may restrict this.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   deletion:
     answer: 'yes'
-    statement: Delete single items, your activity, whole Google products or your entire account. Copies may take time to go
-      from backups. An organisation that manages your account may restrict this.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Delete single items, your activity, whole Google products or your entire account. Copies may take
+      time to go from backups. An organisation that manages your account may restrict this.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   object_or_limit:
     answer: some
-    statement: You can turn off personalised adverts and personalisation, and choose what activity is saved. No general right
-      to object to or limit use is mentioned.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: You can turn off personalised adverts and change what activity is saved. No general right to object
+      to or limit use is given.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   withdraw_consent:
-    answer: some
-    statement: The European section gives a right to withdraw consent at any time.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    answer: not_stated
+    statement: Not stated in the policy.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   complain:
     answer: some
-    statement: To your local data protection authority, where EU or UK data protection law applies.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Google says it works with data protection authorities on complaints about data transfers that it
+      can't settle with you. No other right to complain is mentioned.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
   requests:
-    statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy links to.
-      There's also a contact link for questions about the policy.
-    source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
+      links to. There's also a contact link for questions about the policy.
+    source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 user_controls:
 - statement: Set saved activity to be deleted automatically after a set time.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - statement: Choose which activity is saved to your Google Account, and delete part or all of it in My Activity.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - statement: Choose in My Ad Centre whether your information is used to personalise adverts.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 - statement: Review and manage the third-party apps you have given access to your Google Account.
-  source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+  source: https://policies.google.com/privacy?hl=en-gb&gl=ca
 notes:
 - This integration sends email and sets vacation replies through your Gmail account.
 gaps:
 - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+- Google adds a section for some countries. We compared 18, and haven't read what it adds for Brazil, Israel, Mexico
+  and Switzerland.
+by_region:
+  EU:
+    policies:
+    - title: Google Privacy Policy (EU and EEA)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      version: Effective 10 December 2026
+    controllers:
+    - name: Google Ireland Limited
+      country: IE
+      role: controller for people in the EEA and Switzerland, and for training AI models used there; Google LLC
+        is the controller for what Search and Maps show
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    stated_data:
+      statement: Name, password, and phone and payment details if you add them; content you create, upload or receive;
+        app, browser and device details, IP address; activity such as searches and who you communicate with; location;
+        and information from partners and public sources.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    recipients:
+      statement: Affiliates and service providers working for Google; your organisation's administrator and resellers,
+        for managed accounts; others with your consent; authorities and others for legal reasons; a buyer in a merger
+        or sale. Some partners collect browser or device data for adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    regions:
+      statement: On servers around the world, which may be outside the country where you live. The policy doesn't
+        name the countries.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    transfers:
+      statement: Google says it applies the same protections wherever data is processed and complies with certain
+        legal frameworks for transfers. This page doesn't name them.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    retention:
+    - data: Content and activity saved in your account
+      period: Until you delete it, or until it is deleted automatically if you set that up
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - data: Advertising data in server logs
+      period: Deleted or anonymised after a set period, which this page doesn't give
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - data: Information such as how often you use its services
+      period: Until you delete your Google Account
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - data: Data needed for security, fraud prevention or financial records
+      period: Longer, where needed; no period is given
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    answers:
+      purposes:
+        statement: Provide, maintain and improve its services, develop new ones, personalise content and adverts,
+          measure how services and adverts perform, contact you, and protect Google, its users and the public from
+          fraud, abuse and security risks.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      advertising:
+        answer: 'yes'
+        statement: Your interests and activity are used to personalise adverts, depending on your settings. You
+          can turn this off in My Ad Centre. Content in Drive, Gmail and Photos isn't used unless you let other
+          services that support personalised adverts use it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      ai_training:
+        answer: some
+        statement: What you do with AI services such as Gemini Apps is used to train AI models, and so is public
+          information. Saved voice recordings may be used to develop audio technology, depending on your settings.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      ai_processing:
+        answer: some
+        statement: With Search personalisation on, Search can give AI responses based on information in your Google
+          Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
+          mention AI for other data.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      ai_opt_out:
+        answer: some
+        statement: You can turn off Search personalisation, which AI responses use, and choose whether Search or
+          Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      automated_decisions:
+        answer: some
+        statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age.
+          Automated systems also choose personalised adverts and content. No other decisions about you are described.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time, and ask Google for access to your information.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use, or ask Google to. An organisation
+          that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      deletion:
+        answer: 'yes'
+        statement: Delete single items, your activity, whole Google products or your entire account. Copies may
+          take time to go from backups. An organisation that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: you can object to its use, or ask for it to be restricted. You can also change personalisation,
+          history and advert settings.'
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      complain:
+        answer: 'yes'
+        statement: To your local data protection authority.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+      requests:
+        statement: Use the privacy controls in your Google Account. For other questions or requests about your rights,
+          contact Google and its data protection office through the links in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    user_controls:
+    - statement: Set saved activity to be deleted automatically after a set time.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - statement: Choose which activity is saved to your Google Account, and delete part or all of it in My Activity.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - statement: Choose in My Ad Centre whether your information is used to personalise adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    - statement: Review and manage the third-party apps you have given access to your Google Account.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=ie
+    gaps:
+    - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+  GB:
+    policies:
+    - title: Google Privacy Policy (UK)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      version: Effective 10 December 2026
+    controllers:
+    - name: Google LLC
+      country: US
+      role: controller for people in the UK
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    stated_data:
+      statement: Name, password, and phone and payment details if you add them; content you create, upload or receive;
+        app, browser and device details, IP address; activity such as searches and who you communicate with; location;
+        and information from partners and public sources.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    recipients:
+      statement: Affiliates and service providers working for Google; your organisation's administrator and resellers,
+        for managed accounts; others with your consent; authorities and others for legal reasons; a buyer in a merger
+        or sale. Some partners collect browser or device data for adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    regions:
+      statement: On servers around the world, which may be outside the country where you live. The policy doesn't
+        name the countries.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    transfers:
+      statement: Google says it applies the same protections wherever data is processed and complies with certain
+        legal frameworks for transfers. This page doesn't name them.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    retention:
+    - data: Content and activity saved in your account
+      period: Until you delete it, or until it is deleted automatically if you set that up
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - data: Advertising data in server logs
+      period: Deleted or anonymised after a set period, which this page doesn't give
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - data: Information such as how often you use its services
+      period: Until you delete your Google Account
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - data: Data needed for security, fraud prevention or financial records
+      period: Longer, where needed; no period is given
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    answers:
+      purposes:
+        statement: Provide, maintain and improve its services, develop new ones, personalise content and adverts,
+          measure how services and adverts perform, contact you, and protect Google, its users and the public from
+          fraud, abuse and security risks.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      advertising:
+        answer: 'yes'
+        statement: Your interests and activity are used to personalise adverts, depending on your settings. You
+          can turn this off in My Ad Centre. Content in Drive, Gmail and Photos isn't used unless you let other
+          services that support personalised adverts use it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      ai_training:
+        answer: some
+        statement: What you do with AI services such as Gemini Apps is used to train AI models, and so is public
+          information. Saved voice recordings may be used to develop audio technology, depending on your settings.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      ai_processing:
+        answer: some
+        statement: With Search personalisation on, Search can give AI responses based on information in your Google
+          Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
+          mention AI for other data.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      ai_opt_out:
+        answer: some
+        statement: You can turn off Search personalisation, which AI responses use, and choose whether Search or
+          Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      automated_decisions:
+        answer: some
+        statement: Machine learning estimates whether you're over 18, which can lead to a request for proof of age.
+          Automated systems also choose personalised adverts and content. No other decisions about you are described.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time, and ask Google for access to your information.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use, or ask Google to. An organisation
+          that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      deletion:
+        answer: 'yes'
+        statement: Delete single items, your activity, whole Google products or your entire account. Copies may
+          take time to go from backups. An organisation that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      object_or_limit:
+        answer: 'yes'
+        statement: 'Both: you can object to its use, or ask for it to be restricted. You can also change personalisation,
+          history and advert settings.'
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      withdraw_consent:
+        answer: 'yes'
+        statement: At any time, where your data is used with your consent.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      complain:
+        answer: 'yes'
+        statement: To your local data protection authority.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+      requests:
+        statement: Use the privacy controls in your Google Account. For other questions or requests about your rights,
+          contact Google and its data protection office through the links in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    user_controls:
+    - statement: Set saved activity to be deleted automatically after a set time.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - statement: Choose which activity is saved to your Google Account, and delete part or all of it in My Activity.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - statement: Choose in My Ad Centre whether your information is used to personalise adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    - statement: Review and manage the third-party apps you have given access to your Google Account.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=uk
+    gaps:
+    - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+  US:
+    policies:
+    - title: Google Privacy Policy (US)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=us
+      version: Effective 10 December 2026
+    controllers:
+    - name: Google LLC and its affiliates
+      country: Not stated
+      role: the policy covers their services; it doesn't say who is the controller
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    stated_data:
+      statement: Name, password, and phone and payment details if you add them; content you create, upload or receive;
+        app, browser and device details, IP address; activity such as searches and who you communicate with; location;
+        and information from partners and public sources.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    recipients:
+      statement: Affiliates and service providers working for Google; your organisation's administrator and resellers,
+        for managed accounts; others with your consent; authorities and others for legal reasons; a buyer in a merger
+        or sale. Some partners collect browser or device data for adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    regions:
+      statement: On servers around the world, which may be outside the country where you live. The policy doesn't
+        name the countries.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    transfers:
+      statement: Google says it applies the same protections wherever data is processed and complies with certain
+        legal frameworks for transfers. This page doesn't name them.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    retention:
+    - data: Content and activity saved in your account
+      period: Until you delete it, or until it is deleted automatically if you set that up
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - data: Advertising data in server logs
+      period: Deleted or anonymised after a set period, which this page doesn't give
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - data: Information such as how often you use its services
+      period: Until you delete your Google Account
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - data: Data needed for security, fraud prevention or financial records
+      period: Longer, where needed; no period is given
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    answers:
+      purposes:
+        statement: Provide, maintain and improve its services, develop new ones, personalise content and adverts,
+          measure how services and adverts perform, contact you, and protect Google, its users and the public from
+          fraud, abuse and security risks.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      sold:
+        answer: 'no'
+        statement: Google says it doesn't sell your personal information, or "share" it as California's law defines
+          that.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      advertising:
+        answer: 'yes'
+        statement: Your interests and activity are used to personalise adverts, depending on your settings. You
+          can turn this off in My Ad Centre. Content in Drive, Gmail and Photos isn't used unless you let other
+          services that support personalised adverts use it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      ai_training:
+        answer: some
+        statement: Publicly available information helps train Google's AI models. The policy doesn't say whether
+          what's in your account, or your activity, is used for that.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      ai_processing:
+        answer: some
+        statement: With Search personalisation on, Search can give AI responses based on information in your Google
+          Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
+          mention AI for other data.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      ai_opt_out:
+        answer: some
+        statement: You can turn off Search personalisation, which AI responses use, and choose whether Search or
+          Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      automated_decisions:
+        answer: some
+        statement: Google works out your advert interests from your activity, and automated systems choose adverts
+          and content. No other decisions about you are described.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time. Laws in some US states also give a
+          right to ask for it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use. Laws in some US states also
+          give a right to ask for it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      deletion:
+        answer: 'yes'
+        statement: Delete single items, your activity, whole Google products or your entire account. Copies may
+          take time to go from backups. An organisation that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      object_or_limit:
+        answer: some
+        statement: Everyone can turn off personalised adverts and change what is saved. Laws in many US states add
+          a right to opt out of targeted adverts and some profiling.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      withdraw_consent:
+        answer: some
+        statement: Only for health information covered by laws in Washington and Nevada.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      complain:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+      requests:
+        statement: Use the privacy controls in your Google Account. For rights under US state laws, you or someone
+          you authorise can contact Google, and you can reply to its email to ask it to reconsider a decision.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    user_controls:
+    - statement: Set saved activity to be deleted automatically after a set time.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - statement: Choose which activity is saved to your Google Account, and delete part or all of it in My Activity.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - statement: Choose in My Ad Centre whether your information is used to personalise adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    - statement: Review and manage the third-party apps you have given access to your Google Account.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=us
+    gaps:
+    - The pages the policy links to on data retention periods and data transfer frameworks have not been read.
+    - The pages on how California requests are handled and on consumer health data have not been read.
+  AU:
+    policies:
+    - title: Google Privacy Policy (Australia)
+      url: https://policies.google.com/privacy?hl=en-gb&gl=au
+      version: Effective 10 December 2026
+    - title: 'Google: additional information for residents of Australia'
+      url: https://policies.google.com/privacy/additional?hl=en-gb&gl=au
+      version: Not dated
+    controllers:
+    - name: Google LLC and its affiliates
+      country: Not stated
+      role: the policy covers their services; it doesn't say who is the controller
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    stated_data:
+      statement: Name, password, and phone and payment details if you add them; content you create, upload or receive;
+        app, browser and device details, IP address; activity such as searches and who you communicate with; location;
+        and information from partners and public sources.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    recipients:
+      statement: Affiliates and service providers working for Google; your organisation's administrator and resellers,
+        for managed accounts; others with your consent; authorities and others for legal reasons; a buyer in a merger
+        or sale. Some partners collect browser or device data for adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    regions:
+      statement: On servers around the world, which may be outside the country where you live. The policy doesn't
+        name the countries.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    transfers:
+      statement: Google says it applies the same protections wherever data is processed and complies with certain
+        legal frameworks for transfers. This page doesn't name them.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    retention:
+    - data: Content and activity saved in your account
+      period: Until you delete it, or until it is deleted automatically if you set that up
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - data: Advertising data in server logs
+      period: Deleted or anonymised after a set period, which this page doesn't give
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - data: Information such as how often you use its services
+      period: Until you delete your Google Account
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - data: Data needed for security, fraud prevention or financial records
+      period: Longer, where needed; no period is given
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    answers:
+      purposes:
+        statement: Provide, maintain and improve its services, develop new ones, personalise content and adverts,
+          measure how services and adverts perform, contact you, and protect Google, its users and the public from
+          fraud, abuse and security risks.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      sold:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      advertising:
+        answer: 'yes'
+        statement: Your interests and activity are used to personalise adverts, depending on your settings. You
+          can turn this off in My Ad Centre. Content in Drive, Gmail and Photos isn't used unless you let other
+          services that support personalised adverts use it.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      ai_training:
+        answer: some
+        statement: Publicly available information helps train Google's AI models. The policy doesn't say whether
+          what's in your account, or your activity, is used for that.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      ai_processing:
+        answer: some
+        statement: With Search personalisation on, Search can give AI responses based on information in your Google
+          Account. Gemini Apps can use data from services such as Gmail and Drive if you allow it. The policy doesn't
+          mention AI for other data.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      ai_companies:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      ai_opt_out:
+        answer: some
+        statement: You can turn off Search personalisation, which AI responses use, and choose whether Search or
+          Gemini Apps may use data from services such as Gmail and Drive. No opt-out from AI training is mentioned.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      automated_decisions:
+        answer: some
+        statement: Automated systems help decide on fraud, abuse and security, such as suspending an account, removing
+          content or stopping a payment. They also choose adverts and content.
+        source: https://policies.google.com/privacy/additional?hl=en-gb&gl=au
+      access:
+        answer: 'yes'
+        statement: See and export what's in your Google Account at any time.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      correction:
+        answer: 'yes'
+        statement: Update information in your Google Account or the service you use. An organisation that manages
+          your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      deletion:
+        answer: 'yes'
+        statement: Delete single items, your activity, whole Google products or your entire account. Copies may
+          take time to go from backups. An organisation that manages your account may restrict this.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      object_or_limit:
+        answer: some
+        statement: You can turn off personalised adverts and change what activity is saved. No general right to
+          object to or limit use is given.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      withdraw_consent:
+        answer: not_stated
+        statement: Not stated in the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      complain:
+        answer: some
+        statement: Google says it works with data protection authorities on complaints about data transfers that
+          it can't settle with you. No other right to complain is mentioned.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+      requests:
+        statement: Use your Google Account, My Activity, Google Dashboard and the export and delete tools the policy
+          links to. There's also a contact link for questions about the policy.
+        source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    user_controls:
+    - statement: Set saved activity to be deleted automatically after a set time.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - statement: Choose which activity is saved to your Google Account, and delete part or all of it in My Activity.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - statement: Choose in My Ad Centre whether your information is used to personalise adverts.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    - statement: Review and manage the third-party apps you have given access to your Google Account.
+      source: https://policies.google.com/privacy?hl=en-gb&gl=au
+    gaps:
+    - The pages the policy links to on data retention periods and data transfer frameworks have not been read.

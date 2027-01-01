@@ -235,12 +235,15 @@ def kb_domains() -> list[str]:
     return sorted(entries | set(yaml.safe_load(no_entry.read_text())))
 
 
-def core_tree(version: str) -> Path:
+def core_tree(version: str, only: str = "") -> Path:
+    """Home Assistant's integrations at one release, or a single one of them."""
     path = CACHE / f"core-{version}"
     if not (path / "homeassistant" / "components").exists():
         subprocess.run(
             [
                 "git",
+                "-c",
+                "advice.detachedHead=false",
                 "clone",
                 "-q",
                 "--depth",
@@ -261,7 +264,9 @@ def core_tree(version: str) -> Path:
                 str(path),
                 "sparse-checkout",
                 "set",
-                "homeassistant/components",
+                f"homeassistant/components/{only}"
+                if only
+                else "homeassistant/components",
             ],
             check=True,
         )
@@ -467,6 +472,9 @@ def follow_links(hits: list[dict], old: list[dict], domain: str) -> list[dict]:
 def scan_tree(base: Path, rel_root: Path, source: dict, domain: str = "") -> list[dict]:  # noqa: PLR0912
     hits = []
     for f in sorted(base.rglob("*")):
+        # A link could lead out of the download, to this computer's own files.
+        if f.is_symlink() or not f.resolve().is_relative_to(base.resolve()):
+            continue
         if not f.is_file() or f.suffix not in EXTS or f.stat().st_size > MAX_FILE:
             continue
         if f.name in OWN_DATA.get(domain, ()):
@@ -549,7 +557,10 @@ def scan_domain(  # noqa: PLR0912
     core_version: str,
     repos: dict,
     old: list[dict] | None = None,
+    *,
+    follow: bool = True,
 ) -> dict:
+    """Every host in an integration's code. Without ``follow``, no address found is contacted."""
     result = {
         "domain": domain,
         "scanned": datetime.now(UTC).date().isoformat(),
@@ -623,7 +634,8 @@ def scan_domain(  # noqa: PLR0912
                 {"source": "library", "package": parsed[0], "version": lib_version},
                 domain,
             )
-    result["hits"] += follow_links(result["hits"], old or [], domain)
+    if follow:
+        result["hits"] += follow_links(result["hits"], old or [], domain)
     # One hit per host and file, to keep files readable. A use in code beats a mention
     # in a comment or docstring, then the first line wins.
     best: dict[tuple, dict] = {}

@@ -1,0 +1,100 @@
+# Collecting policies: what it takes, and how to make it repeatable
+
+Started 1 January 2027, at the maintainer's request. So far a person and an AI have worked out each problem as it came up. This page writes down
+every one, so that a program can do the same work later. **Met a new one? Add it here in the same push.**
+
+Related: how to read and answer is in [READING-POLICIES.md](READING-POLICIES.md), what earns Bronze in [AI-REVIEW.md](AI-REVIEW.md), what differs by country in
+[POLICIES-BY-COUNTRY.md](POLICIES-BY-COUNTRY.md), and servers in [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md).
+
+## The steps, as they are today
+
+| # | Step | How | Done by |
+| --- | --- | --- | --- |
+| 1 | Does it need an entry? | The manifest's `iot_class`, then the code: some that say "local" aren't, and the other way round. Exceptions in `kb-iot-overrides.yaml`, no single company in `kb-no-vendor.yaml` | `kb_queue.py`, then judgement |
+| 2 | Find the right document | The company's own policy for the service that the integration uses. An app's policy beats a website's | Judgement |
+| 3 | Find every version of it | Each region: EU, UK, US, Canada, Australia ([below](#finding-every-version)) | Partly by hand |
+| 4 | Is it allowed? | `robots.txt` and the entry's `gaps`, before the page is opened | By hand |
+| 5 | Get the whole text | Download it. If that gives no text, open it in a browser | By hand, page by page |
+| 6 | Check that it is whole | [Signs that it isn't](#signs-that-a-page-isnt-what-it-seems) | By hand |
+| 7 | Read it twice, separately | [AI-REVIEW.md](AI-REVIEW.md) | Two AI sessions, then a third to settle |
+| 8 | Say where each answer is | `kb/evidence/`: the section, and the first and last words | `evidence.py` checks |
+| 9 | Check it against the page | Every passage is on the page, from that region | `evidence.py check --pages` |
+| 10 | Notice when it changes | Open it again. Is each passage still there, and is the date the same? | **Nothing does this yet** |
+
+## Finding every version
+
+A company can split its policy in six ways. All six were found in our entries.
+
+| How | Example | How to find it |
+| --- | --- | --- |
+| A page for each country | LG, Ring | The country list on the site, and `/uk/`, `/eu/`, `/us/` in the address |
+| The country is in the address | Google: `gl=uk`, `gl=us` | Change it, and compare. The language (`hl=`) is separate: keep it the same, or every sentence differs |
+| **The same address, by where you are** | Telegram, Sense, Netflix | Open it from each country. Nothing on the page says so. Some send you on (`/privacy/gb`, `/gdpr/`) and send others back |
+| One section is swapped | Netflix, Google | Most of the page is the same, so a quick look misses it. Compare all of it |
+| An extra page for one country | Google in Australia | Links with "additional" or "residents of" |
+| By product | Nest, Xbox | The policy's own list of other notices |
+
+An app's page in the App Store of each country also links to its policy, and that link can differ.
+
+## Getting the text
+
+Tried in this order. Stop at the first that gives the whole text.
+
+| Way | Works for | Watch out |
+| --- | --- | --- |
+| Download the page | 91 of 109 addresses on 1 January 2027 | Says 200 even when the text isn't there. Count the words |
+| A real browser | Text that a script puts there (Garmin, Gardena, Panasonic, myUplink, OpenUV) | Wait for the text, not for the page. Some parts have to be clicked open (Australia's weather bureau) |
+| A web reader that answers questions | When neither works | It can leave things out. Ask one question at a time, and record `"read": "web"` |
+| The site's published code | Terms that only open inside an app (Smart Meter Texas) | Say so in `gaps` |
+| A PDF | Tractive | Needs its own way to get the text |
+| A person in that country saves it | Telegram in the EU | Ask for the date and the address too |
+
+**Never:** a browser that a program drives on a site whose `robots.txt` says no, a cache or a mirror, signing in, solving a bot check, or accepting more cookies than needed.
+Sites that say no: the German weather service, NINA, RTE and Ecovacs. A person has to read those.
+
+**Keep the words "allow automated readers" in `gaps` for those sites.** The dashboard (`manage/worker/ai.js`) looks for them, and then won't let Claude open that policy. A field of its own would be
+safer: change both together.
+
+**From which country?** A program in the cloud usually looks American. So far we can open pages from the US and the UK, but not from the EU, Canada or Australia.
+
+## Signs that a page isn't what it seems
+
+| Sign | What it was |
+| --- | --- |
+| Very few words, with status 200 | The text comes from a script, or it is a bot check |
+| 403 or 429, but fine in a browser | The site blocks downloads, or wants them slower |
+| Many more words in a browser | A cookie window, which can be longer than the policy. Leave it out before comparing |
+| Different numbers of words, same passages | Menus and language lists |
+| A sentence "missing" that is there | British or American spelling, curly quotes, a list marker, or Chinese, which has no spaces. Compare letters and digits only |
+| A sentence "missing" that is on another page | The entry has more than one source. Check each passage on its own page |
+| The page stops early | A reader cut it off. Look for the last section and the contact details |
+| The date is old, but the text is new | Some don't change the date. Compare the text as well |
+| The address moved | Nest's help pages moved to Google Home's. The old link still worked |
+| Everything matches, and it is still the wrong policy | It was the right text for another country |
+
+The last one is why passages alone aren't enough: **a check finds what is gone, but not what was added.** Telegram's UK version has an age check that no
+passage pointed at. So also compare the headings, the number of words and the date.
+
+## How the countries were compared on 1 January 2027
+
+1. List every entry with one policy for everyone, with its addresses and passages.
+2. Download each page in the US. Keep letters and digits only, and look for each passage.
+3. Do the same from the UK in a browser. Wait a second and try again if something is missing. Leave out scripts and cookie windows.
+4. Compare: passages missing on one side, the number of words, and the address it ended at.
+5. Look at each difference by eye. Of the 11 pages with something missing in the UK, three were a different policy: Telegram, Sense and Netflix. The others were spelling, Chinese text, an empty page or a passage from another page.
+6. For those, read all of it, and not only the part that differs.
+7. **Where the address names a country, change it and compare as well.** Steps 1 to 5 missed Google, because both sides asked for the UK page.
+
+## What a repeatable version needs
+
+Not started, and not agreed. Ask the maintainer before building any of it.
+
+1. **A list of addresses, with facts a program can use:** region, the way that works, whether `robots.txt` allows it, and where it was opened from. Today that is spread over `gaps`, in sentences.
+2. **One program that gets a page,** tries the ways above in order, and says which one worked. It must refuse the sites that say no by itself.
+3. **A fingerprint of each page, not its text:** the policy belongs to the company. The headings, the number of words, the date, and a hash of each sentence are enough to see what changed.
+4. **Somewhere to open pages from in each region.** Options: a browser service with a choice of country, or volunteers who run the check at home. What does it cost, is it allowed by the sites, and what does it say about the volunteer?
+5. **A run every two weeks** that compares fingerprints and makes a task for what really changed: "read again", "new version for a region", or "can't be opened any more".
+6. **Two separate AI readings started by the program,** with the comparison, so that Bronze doesn't depend on a chat. It fits the [management dashboard](MANAGE.md), which has the queue.
+7. **Tests on saved invented pages:** one for each sign in the table above.
+
+**First step, when he says go:** 1 and 3. They are useful without the rest, and need nothing new outside this repository.
