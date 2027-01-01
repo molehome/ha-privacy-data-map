@@ -260,7 +260,7 @@ internet address keeps Declared and gets a note, until the user marks it Expecte
 | Added (0.2.0b7) | Alerts as an event entity, a count of open alerts and a blueprint | No hostname reaches an entity |
 | Added (0.2.0b4) | AdGuard Home and Pi-hole | Tests pass on the real servers. Still wanted: a user of each, since the maintainer runs neither |
 | Added (0.2.0b12) | "Not set up here" apart from Not identified; the scan follows redirects | An address left by a removed integration goes by itself |
-| Later | Reading more than one server | Separate decision |
+| Later | Reading more than one server, for AdGuard Home and Pi-hole | Agreed 2027-01-01, not started. See [NEXT.md](NEXT.md#waiting-for-the-maintainer) |
 
 **The trial also measures the evidence.** Record how often steps 4, 5 and 6 are right. If "Possibly X" is mostly wrong,
 drop the step behind it. Every unidentified domain becomes a fix to the hostname data before other users see it.

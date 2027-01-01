@@ -36,10 +36,13 @@ Backlog for the data categories, from the same report (1 January 2027), none dec
 - "Sleep" and "steps" in a name count as health. Machines have a sleep mode too, such as a litter box.
 - A user's ideas for the downloaded report: one table for local and one for cloud, and a risk score by policy, such as GDPR.
 
-Backlog for DNS lookups, from a Pi-hole user's questions on Reddit (1 January 2027), none decided:
+Backlog for DNS lookups, from a Pi-hole user's questions on Reddit (1 January 2027), not started:
 
-- **Read more than one DNS server.** Today one server and one sign-in are saved. Two Pi-holes, a main one and a backup, keep separate query logs, so lookups that go to the second are missed. It needs a second server on the setup screen with its own sign-in, both logs read as one, and a clear answer when only one of them can be reached. First find out how often Home Assistant really uses the second. Pi-hole 7.0, in beta, adds clustering: check whether its members share a query log.
-- **Suggest `172.30.32.3` for Pi-hole too.** Setup adds Home Assistant's own DNS service to the list of addresses for AdGuard Home (`_may_share_machine` in `config_flow.py`), but not for Pi-hole, which can also run on the same machine. It can be typed in by hand today. Wait until a user says which address their Pi-hole sees, then add the suggestion, a test, and a row in the [guide](GUIDE.md#dns-lookups-off-by-default).
+- **Read more than one DNS server, for AdGuard Home and Pi-hole alike.** The maintainer agreed on 1 January 2027 that it should be built for both. No version is set. Today one server and one sign-in are saved. Neither has clustering in its normal releases, so a main server and a backup keep separate query logs, and lookups that go to the second are missed. The tools people use to keep two alike (adguardhome-sync, nebula-sync) copy settings, not logs.
+  - **Needs:** a second server on the setup screen with its own sign-in, both logs read as one, and a clear answer when only one of them can be reached. Build it once for any two servers, not once for each kind.
+  - **Find out first:** how often Home Assistant really uses the second server.
+  - **Check:** Pi-hole 7.0, in beta, adds clustering. If its members share a query log, reading one is enough. TelltaleDNS already answers for its whole cluster.
+- **Suggest `172.30.32.3` for Pi-hole too.** Setup adds Home Assistant's own DNS service to the list of addresses for AdGuard Home (`_may_share_machine` in `config_flow.py`), but not for Pi-hole, which can also run on the same machine. It can be typed in by hand today. Not decided. Wait until a user says which address their Pi-hole sees, then add the suggestion, a test, and a row in the [guide](GUIDE.md#dns-lookups-off-by-default).
 
 ## What keeps it useful
 
