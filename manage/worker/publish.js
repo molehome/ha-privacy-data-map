@@ -49,6 +49,9 @@ export async function claimApproved(env, now = Date.now()) {
     } else if (w.source === "review") {
       const gone = await DB.prepare("SELECT ref FROM withdrawn WHERE by_maintainer = 1 AND ref LIKE 'github:#%' AND domain = ? AND withdrawn_at = ?").bind(w.domain, w.updated_at).first();
       out.push({ ...base, issue: issueOf(gone?.ref) });
+    } else if (w.kind === "new_entry" && result.wording) {
+      // Changes to an entry that exists, perhaps in another region than the link was sent for.
+      out.push({ ...base, key: result.key, wording: result.wording, entry_hash: result.entry_hash, source: result.source, evidence: result.evidence, issue: payload.issue || null });
     } else if (w.kind === "first_pr") out.push({ ...base, pr: payload.pr, login: payload.login, head: result.head });
     else if (w.kind === "new_entry") out.push({ ...base, issue: payload.issue || null, title: payload.title || "", draft: result.draft || null });
     else out.push({ ...base, wording: result.wording, entry_hash: result.entry_hash, issue: null });
@@ -85,7 +88,7 @@ export async function report(request, env, now = Date.now()) {
     if (!w) { out[r.id] = await closeReport(env, r, now); continue; }
     const result = parse(w.result);
     const changesEntry = result.action === "accept";
-    if (r.ok === true && changesEntry && (!/^[0-9a-f]{16}$/.test(r.new_hash) || own(live, w.domain)?.hash !== r.new_hash)) out[r.id] = await again(env, w, "The website doesn't show the new version yet.", now);
+    if (r.ok === true && changesEntry && (!/^[0-9a-f]{16}$/.test(r.new_hash) || own(live, result.key || w.domain)?.hash !== r.new_hash)) out[r.id] = await again(env, w, "The website doesn't show the new version yet.", now);
     else if (r.ok === true) out[r.id] = await finished(env, w, result, r.new_hash, now);
     else if (r.retry === true) out[r.id] = await again(env, w, String(r.problem || "").slice(0, 300), now);
     else out[r.id] = await back(env, w, String(r.problem || "It couldn't be published.").slice(0, 300), now);

@@ -2,7 +2,7 @@
 //
 // Every request goes through handle(): one table of routes, one place that checks the origin, the session and the role.
 import { connectionKey, readText } from "../../site/worker/index.js";
-import { DEFAULT_MODEL, MODELS, runOne, suggest } from "./ai.js";
+import { DEFAULT_MODEL, guideOne, MODELS, runOne, suggest } from "./ai.js";
 import { handle as handleAccepted } from "./accepted.js";
 import * as auth from "./auth.js";
 import * as codes from "./codes.js";
@@ -326,7 +326,11 @@ export default {
 export async function tick(env, now = Date.now()) {
   await expireLeases(env, now);
   await saveSetting(env, "ran_tick", now).run();
-  return runOne(env, undefined, now);
+  const out = await runOne(env, undefined, now);
+  // Then guidance for whatever has none, a few at a time: a run may last a quarter of an hour.
+  const start = Date.now();
+  for (let i = 0; i < 6 && Date.now() - start < 5 * 60 * 1000; i += 1) if (["off", "nothing", "limit"].includes(await guideOne(env))) break;
+  return out;
 }
 export async function nightly(env, now = Date.now()) {
   await reconcile(env, now);

@@ -7,7 +7,7 @@
 //   tick() every ten minutes.
 // WAITS FOR LAUNCH: all of it, because nothing here is deployed. And "changed_answer" has no sender yet: whatever
 //   re-reads the policies should call intake() with it (docs/MANAGE.md, "Not built").
-import { DAY, isHttps, kbData, logStatement, newId, own, parse, sha256, siteJson } from "./util.js";
+import { baseDomain, DAY, isHttps, kbData, logStatement, newId, own, parse, sha256, siteJson } from "./util.js";
 
 export const CLAIM_MS = 24 * 60 * 60 * 1000;
 export const AI_LEASE_MS = 14 * 60 * 1000;
@@ -69,11 +69,16 @@ export async function syncReview(env, id, now = Date.now()) {
     if (changed) await env.DB.prepare("UPDATE dispute_analysis SET wording = NULL, accepted_at = NULL WHERE review_id = ? AND review_at <> ?").bind(id, r.confirmed_at).run();
   } else {
     // Not while its correction is being published: that is what makes a dispute stop being one.
-    await env.DB.prepare(`UPDATE work_items SET state = 'done', updated_at = ?2 WHERE source = 'review' AND ref = ?1 AND state IN ${DECIDABLE}`).bind(id, now).run();
+    await env.DB.prepare(`UPDATE work_items SET state = 'done', result = json_remove(result, '$.guidance'), updated_at = ?2 WHERE source = 'review' AND ref = ?1 AND state IN ${DECIDABLE}`).bind(id, now).run();
   }
   if (serversOf(r)?.verdict === "doesnt_fit") await intake(env, { kind: "servers", source: "servers", ref: id, version: r.confirmed_at, domain: r.domain }, now);
   else await settle(env, "servers", id, "changed", now);
 }
+
+// The same address, whatever the end of it looks like.
+const address = (url) => { try { const u = new URL(url); return `${u.host}${u.pathname.replace(/\/+$/, "")}${u.search}`; } catch { return url; } };
+// Whether we cite this page already, in any region's policy.
+export const cited = (entries, domain, url) => Object.entries(entries).some(([key, e]) => baseDomain(key) === baseDomain(domain) && e.policies.some((p) => address(p.url) === address(url)));
 
 // Nightly: everything there is, compared with what we have. So a missed message costs a day at most.
 export async function reconcile(env, now = Date.now()) {
@@ -90,8 +95,15 @@ export async function reconcile(env, now = Date.now()) {
   }
   const { results: links } = await env.DB.prepare("SELECT domain, url, MIN(created_at) AS at FROM policy_submissions GROUP BY domain, url").all();
   for (const l of links) {
-    if (isHttps(l.url)) await intake(env, { kind: "new_entry", source: "link", ref: `${l.domain}|${(await sha256(l.url)).slice(0, 16)}`, version: l.at, domain: l.domain, payload: { url: l.url } }, now);
+    if (!isHttps(l.url)) continue;
+    const ref = `${l.domain}|${(await sha256(l.url)).slice(0, 16)}`;
+    if (cited(entries, l.domain, l.url)) await settle(env, "link", ref, "published", now); // the entry was made from it
+    else await intake(env, { kind: "new_entry", source: "link", ref, version: l.at, domain: l.domain, payload: { url: l.url } }, now);
   }
+  // Guidance about an entry that has changed since is no use either. And what failed gets another chance each day.
+  const { results: guided } = await env.DB.prepare(`SELECT id, domain, json_extract(result, '$.guidance.entry_hash') AS hash, json_type(result, '$.guidance') AS there FROM work_items
+    WHERE state IN ${DECIDABLE} AND (json_type(result, '$.guidance') IS NOT NULL OR json_extract(result, '$.guide_tries') > 0)`).all();
+  for (const g of guided) if (!g.there || g.hash !== (own(entries, g.domain)?.hash || null)) await env.DB.prepare(`UPDATE work_items SET result = json_remove(result, '$.guidance', '$.guide_tries') WHERE id = ? AND state IN ${DECIDABLE}`).bind(g.id).run();
   // An analysis of an entry that has changed since is no use: write it again.
   const live = await siteJson(env, "/data/kb.json");
   if (live) {
@@ -160,12 +172,25 @@ async function logItem(env, user, id, action, reason, now) {
 
 // ---------------------------------------------------------------- Claude
 // Hands out the oldest piece of new work, once. A person's claim keeps Claude off it.
-export function leaseForAi(env, kinds, now = Date.now()) {
+// `have`: entries that exist. A link for one of those gets guidance only, and no draft of a new entry.
+export function leaseForAi(env, kinds, have, now = Date.now()) {
   return env.DB.prepare(
     `UPDATE work_items SET state = 'preparing', lease = ?1, lease_until = ?2, attempts = attempts + 1
      WHERE id = (SELECT id FROM work_items WHERE state = 'new' AND attempts < ?3 AND claimed_by IS NULL AND kind IN (SELECT value FROM json_each(?4))
-       AND (kind <> 'new_entry' OR json_extract(payload, '$.url') IS NOT NULL) ORDER BY attempts, created_at LIMIT 1) RETURNING *`,
-  ).bind(newId(), now + AI_LEASE_MS, MAX_ATTEMPTS, JSON.stringify(kinds)).first();
+       AND (kind <> 'new_entry' OR (json_extract(payload, '$.url') IS NOT NULL AND domain NOT IN (SELECT value FROM json_each(?5)))) ORDER BY attempts, created_at LIMIT 1) RETURNING *`,
+  ).bind(newId(), now + AI_LEASE_MS, MAX_ATTEMPTS, JSON.stringify(kinds), JSON.stringify(have)).first();
+}
+
+// Hands out the oldest item without guidance, once. Not while an analysis or a draft is still to come, because guidance
+// builds on those. Someone's claim doesn't matter: they are the one who needs it.
+export function leaseForGuidance(env, prepared, have, now = Date.now()) {
+  return env.DB.prepare(
+    `UPDATE work_items SET result = json_set(result, '$.guiding', ?1, '$.guide_tries', COALESCE(json_extract(result, '$.guide_tries'), 0) + 1)
+     WHERE id = (SELECT id FROM work_items WHERE json_type(result, '$.guidance') IS NULL AND COALESCE(json_extract(result, '$.guide_tries'), 0) < ?3 AND COALESCE(json_extract(result, '$.guiding'), 0) <= ?2
+       AND (state IN ('needs_decision', 'failed') OR (state = 'new' AND (kind NOT IN (SELECT value FROM json_each(?4))
+         OR (kind = 'new_entry' AND (json_extract(payload, '$.url') IS NULL OR domain IN (SELECT value FROM json_each(?5)))))))
+       ORDER BY COALESCE(json_extract(result, '$.guide_tries'), 0), created_at LIMIT 1) RETURNING *`,
+  ).bind(now + AI_LEASE_MS, now, MAX_ATTEMPTS, JSON.stringify(prepared), JSON.stringify(have)).first();
 }
 
 // Back in the queue after a failed try, or to a person after the third. `giveUp`: trying again won't help.

@@ -52,6 +52,12 @@ main > section { display: flex; flex-direction: column; gap: 14px; }
 .btn.no { background: var(--red); border-color: var(--red); color: var(--white); }
 .btn.plain { border-color: transparent; background: none; color: var(--link); padding: 8px 4px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.item .guidance { border: 0; padding: 20px 22px; border-radius: 8px; background: var(--wash); border-left: 4px solid var(--sky); }
+.guidance .side-box { background: var(--white); }
+.change { border-top: 1px solid var(--rule); padding-top: 12px; }
+.change .sub { margin-top: 3px; }
+.change[open] { display: flex; flex-direction: column; gap: 12px; }
+.change > *:not(summary) { margin-top: 10px; }
 .writer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

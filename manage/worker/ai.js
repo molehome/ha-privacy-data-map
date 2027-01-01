@@ -2,8 +2,9 @@
 // To use another company's model, add a provider with the same ask(). Everything it returns is checked by check.js, the
 // same rules as for a person's work, and a person decides. With "none", people do every job from the same pages.
 import { ANSWERS, answerKinds, checkAnalysis, compareDrafts, draftProblems, findQuote, FOUND, Invalid, partsOf, SURE, VIEWS } from "./check.js";
-import { loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
-import { aiFailed, leaseForAi } from "./queue.js";
+import { kindFor, loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
+import { filesOf } from "./github.js";
+import { aiFailed, leaseForAi, leaseForGuidance } from "./queue.js";
 import { assetText, isHttps, kbData, line, logStatement, newId, parse, Refused, setting } from "./util.js";
 
 // Millionths of a US dollar per token, in and out. A model that isn't here is refused, because its cost couldn't be limited.
@@ -203,9 +204,14 @@ const whatWasSaid = ({ entry, review, answers, payload }) => (review
   : { statements_in_question: payload.statements || [], note: payload.note || "Someone asked for these to be looked at again." });
 const ourEntry = (entry) => [`Our entry, ${entry.name} (${entry.region})`, JSON.stringify(entry.statements.map(({ id, label, source, current }) => ({ id, label, source, current })), null, 1)];
 
+// Whoever tried last wrote it down in the entry. We never look for another way into a page that refuses (docs/AI-REVIEW.md).
+const family = (url) => new URL(url).hostname.split(".").slice(-2).join(".");
+const refuses = (entry, url) => Boolean(entry?.gaps.some((g) => /allow automated readers/i.test(g)) && entry.policies.some((p) => family(p.url) === family(url)));
+
 const analyse = async (env, d, read, now) => {
   const { entry, item, review, answers } = d;
   if (!entry || !d.current) throw new AiError("The website shows another version of this entry than we have here");
+  if (policyPages(d).some((url) => refuses(entry, url))) throw new AiError("This company's site doesn't allow automated readers, so a person has to read the policy", true);
   const pages = {};
   for (const url of policyPages(d)) pages[url] = await read(url);
   const quotes = parse(review?.quotes);
@@ -255,21 +261,107 @@ const draft = async (env, d, read, now) => {
   return { draft: readings[0], second: readings[1], agreement: compareDrafts(readings[0], readings[1], questions), problems };
 };
 
-// ---------------------------------------------------------------- a reason or a note, when someone asks for one
-// It only fills a box on the page. The person edits it and presses the button, as with their own words.
-const MAX_SUGGEST_OUT = 4000;
+// ---------------------------------------------------------------- guidance, and a reason or a note
+const MAX_ADVICE_OUT = 4000;
 const MAX_NOTE = 2000; // as in decide.js, recommend()
 const OPEN = ["new", "preparing", "needs_decision", "failed"];
+const SENT_BECAUSE = {
+  network: "another review of this version already counts from the same network", burst: "several reviews came from one connection close together", quick: "it was sent less than a minute after the form was opened",
+  no_sources: "it was sent without opening any source link", disputes: "this reviewer or network already has five disputes counted in a day", servers: "the reviewer says the servers don't fit the policy",
+};
+// Guidance is about one version of an entry.
+export const guidanceOf = (d) => (d.result.guidance && d.result.guidance.entry_hash === (d.entry?.hash || null) ? d.result.guidance : null);
 
-// Why there can't be one for this item, in words for the page, or "".
-export function whyNoText(d) {
-  if (d.item.kind === "first_pr") return "Claude can’t read pull requests here.";
-  if (d.work || d.result.draft) return ""; // read already
-  if (d.item.kind === "new_entry" ? !d.payload.url : !d.entry) return "There is no policy to read yet.";
-  // Written down by whoever tried last. We never look for another way into a page that refuses (AI-REVIEW.md).
-  return d.entry?.gaps.some((g) => /allow automated readers/i.test(g)) ? "This company’s site doesn’t allow automated readers, so a person has to read the policy." : "";
+// Everything there is to know about one item, as text for a question. `missing`: what couldn't be had, in words.
+async function material(env, d, read) {
+  const { item, entry, review, work, result, payload } = d;
+  const { entries, names } = await kbData(env);
+  const [parts, missing] = [[], []];
+  if (work) parts.push(["An earlier analysis of this", JSON.stringify(work, null, 1)]);
+  else if (result.draft) parts.push(["A draft of the entry, and where a second reading differs", JSON.stringify({ draft: result.draft, second: result.second, agreement: result.agreement, problems: result.problems }, null, 1)]);
+  else if (item.kind === "first_pr") {
+    const files = payload.files ? await filesOf(payload) : [];
+    for (const f of files) f.text === null ? missing.push(`GitHub didn’t give us ${f.path}.`) : parts.push([`The file ${f.path}`, f.text]);
+    if (!payload.files) missing.push("GitHub didn’t say which files it changes.");
+    else if (payload.files.length > files.length) missing.push(`${payload.files.length - files.length} of its files weren’t read.`);
+    missing.push("The policy itself wasn’t opened. An answer that differs from our entry becomes a dispute of its own once this is merged.");
+    for (const key of (payload.domains || []).slice(0, 3)) if (Object.hasOwn(entries, key)) parts.push(ourEntry(entries[key]));
+  } else {
+    // An analysis or a draft is based on the pages already, so they are read, and paid for, only without one.
+    for (const url of item.kind === "new_entry" ? [payload.url].filter(Boolean) : entry ? policyPages(d) : []) {
+      if (refuses(entry, url)) { missing.push("This company’s site doesn’t allow automated readers, so the policy wasn’t opened. Read it yourself."); continue; }
+      try { parts.push([`The page ${url}`, await read(url)]); } catch (err) { missing.push(`The policy couldn’t be opened (${err instanceof AiError ? err.message : "it didn't answer"}): ${url}`); }
+    }
+    if (item.kind === "new_entry" && !payload.url) missing.push("Nobody has sent a link to its privacy policy yet.");
+  }
+  if (item.kind === "new_entry" && !entry) {
+    const asked = item.source === "request" ? await env.DB.prepare("SELECT count FROM requests WHERE domain = ?").bind(item.ref).first() : null;
+    parts.push(["The integration", JSON.stringify({ domain: item.domain, name: Object.hasOwn(names, item.domain) ? names[item.domain][0] : null, homes_counted: Object.hasOwn(names, item.domain) ? names[item.domain][1] : null, asked_for: asked?.count || 1, title: payload.title })]);
+  }
+  if (!["new_entry", "first_pr"].includes(item.kind)) {
+    parts.push(["What the reviewer said", JSON.stringify({ ...whatWasSaid(d), ...(review?.servers ? { servers: parse(review.servers) } : {}), ...(review?.held_reason ? { held_back_because: SENT_BECAUSE[review.held_reason] || review.held_reason } : {}) }, null, 1)]);
+    if (item.kind === "servers" && entry) parts.push(["The servers in the integration's code. An address shows where a connection goes, not where data is kept", JSON.stringify(entry.servers || [])]);
+  }
+  if (entry && item.kind !== "first_pr") parts.push(ourEntry(entry));
+  return { parts, missing };
 }
 
+const WORK = {
+  dispute: "A review disagrees with our entry. accept: our wording is corrected, and the review counts. release: a review that was held back counts, and the entry shows Disputed. reject: the review is deleted for good.",
+  comment: "A review agrees with the entry but left a comment. accept: our wording changes. dismiss: nothing changes, and the review stays.",
+  held: "A review was held back by an automatic check. accept: it counts. reject: it is deleted for good. Nothing about the answers themselves is in question.",
+  servers: "A reviewer says that the servers in the code don't fit the policy. fits, doesnt_fit or cant_tell. The review counts whatever is decided. doesnt_fit needs a second person.",
+  first_pr: "Someone sent a review as a file on GitHub. approve: it is merged and counts, if it changes only their own review files and every check passed. reject: it is closed. An answer that differs from our entry is not a reason to reject it.",
+  changed_answer: "The policy may say something else than our entry now. accept: our wording changes. reject: it stays.",
+  overruled: "An editor wants a dispute about our own policy looked at again. accept: the wording changes. reject: it stays.",
+  new_entry: "An integration without an entry. accept: a new entry is published, which a person checks first. reject: no entry.",
+  entry_link: "Someone sent a link to a policy for an entry that we have. accept: single statements of our entry are changed. reject: nothing changes. Say first whether it is the right policy: the same company, service and region. Then which statements should change, and to what.",
+};
+const workText = (d, choices) => `The kind of work: ${WORK[kindFor(d)]}${d.item.domain === "privacy_data_map" ? " It is about our own policy." : ""}\nThe possible decisions: ${choices.join(", ")}.`;
+
+// Guidance for one item that has none, if Claude is on. A page that can't be opened is no reason to say nothing: then it says so.
+export async function guideOne(env, read = readPage, now = Date.now()) {
+  if (await whyOff(env)) return "off";
+  const { entries } = await kbData(env);
+  const item = await leaseForGuidance(env, JOBS, Object.keys(entries), now);
+  if (!item) return "nothing";
+  const until = parse(item.result).guiding;
+  const mine = "id = ?1 AND json_extract(result, '$.guiding') = ?2 AND state IN ('new', 'preparing', 'needs_decision', 'failed')";
+  try {
+    const d = await loadItem(env, item.id);
+    const choices = possible(d, { id: null });
+    const { parts, missing } = await material(env, d, read);
+    const raw = await ask(env, {
+      job: "guidance", item: item.id, out: MAX_ADVICE_OUT,
+      schema: obj({ about: str, decision: pick([...choices, "unsure"]), sure: pick(SURE), case_for: str, case_against: str, unchecked: list(str) }),
+      system: `${await assetText(env, "/prompts/guidance.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
+      message: `${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
+    }, now);
+    const said = Object.fromEntries(["about", "case_for", "case_against"].map((k) => [k, typeof raw[k] === "string" ? line(raw[k], 1200) : ""]));
+    if (Object.values(said).includes("") || ![...choices, "unsure"].includes(raw.decision) || !SURE.includes(raw.sure) || !Array.isArray(raw.unchecked)) throw new AiError("Claude's answer couldn't be used");
+    // What we know we didn't give it comes from here, not from the answer.
+    const guidance = { ...said, decision: raw.decision, sure: raw.sure, unchecked: [...missing, ...raw.unchecked.filter((u) => typeof u === "string" && u.trim()).slice(0, 5).map((u) => line(u, 300))], entry_hash: d.entry?.hash || null, at: now };
+    await env.DB.prepare(`UPDATE work_items SET result = json_remove(json_set(result, '$.guidance', json(?3)), '$.guiding', '$.guide_tries') WHERE ${mine}`).bind(item.id, until, JSON.stringify(guidance)).run();
+    return "done";
+  } catch (err) {
+    // No money left isn't this item's fault.
+    await env.DB.prepare(`UPDATE work_items SET result = json_set(json_remove(result, '$.guiding'), '$.guide_tries', json_extract(result, '$.guide_tries') - ?3) WHERE ${mine}`).bind(item.id, until, err.limit ? 1 : 0).run();
+    if (err.limit) return "limit";
+    console.error("guidance failed", item.kind, err && err.message);
+    return "failed";
+  }
+}
+
+// Why there can't be a text for this item, in words for the page, or "".
+export function whyNoText(d) {
+  if (d.work || d.result.draft || guidanceOf(d) || d.item.kind === "first_pr") return ""; // there is something to write from
+  if (d.item.kind === "new_entry" ? !d.payload.url : !d.entry) return "There is no policy to read yet.";
+  const pages = d.item.kind === "new_entry" ? [d.payload.url] : policyPages(d);
+  return pages.some((url) => refuses(d.entry, url)) ? "This company’s site doesn’t allow automated readers, so a person has to read the policy." : "";
+}
+
+// A reason or a note, when someone asks for one. It only fills a box on the page: the person edits it and presses the
+// button, as with their own words.
 export async function suggest(env, user, id, what, read = readPage, now = Date.now()) {
   if (!["reason", "note"].includes(what)) throw new Refused("That can’t be written here.");
   const off = await whyOff(env);
@@ -280,26 +372,23 @@ export async function suggest(env, user, id, what, read = readPage, now = Date.n
   if (no) throw new Refused(no, 403);
   const not = whyNoText(d);
   if (not) throw new Refused(not, 409);
-  const { item, entry, review, work, result, payload } = d;
+  const { item } = d;
   const choices = possible(d, user);
-  const open = (url) => read(url).catch((err) => { throw err instanceof AiError ? err : new AiError("The policy's page didn't open"); });
+  const guidance = guidanceOf(d);
   try {
-    const parts = [];
-    // An analysis or a draft is based on the pages already, so they aren't read and paid for again.
-    if (work) parts.push(["An earlier analysis of this", JSON.stringify(work, null, 1)]);
-    else if (result.draft) parts.push(["A draft of the entry, and where a second reading differs", JSON.stringify({ draft: result.draft, second: result.second, agreement: result.agreement, problems: result.problems }, null, 1)]);
-    else for (const url of item.kind === "new_entry" ? [payload.url] : policyPages(d)) parts.push([`The page ${url}`, await open(url)]);
-    if (item.kind !== "new_entry") parts.push(["What the reviewer said", JSON.stringify({ ...whatWasSaid(d), ...(review?.servers ? { servers: parse(review.servers) } : {}), ...(review?.held_reason ? { held_because: review.held_reason } : {}) }, null, 1)]);
-    if (entry) parts.push(ourEntry(entry));
+    const { parts, missing } = await material(env, d, read);
+    // Without guidance that says what couldn't be read, a text about a policy nobody opened would only mislead.
+    if (!guidance && !d.work && !d.result.draft && item.kind !== "first_pr" && !parts.some(([title]) => title.startsWith("The page "))) throw new AiError("The policy's page didn't open");
+    if (guidance) parts.push(["The guidance that the person has read already", JSON.stringify(guidance, null, 1)]);
     const raw = await ask(env, {
-      job: what, item: item.id, out: MAX_SUGGEST_OUT, schema: obj({ text: str, for: pick(what === "reason" ? choices : [""]) }),
+      job: what, item: item.id, out: MAX_ADVICE_OUT, schema: obj({ text: str, for: pick(what === "reason" ? choices : [""]) }),
       system: `${await assetText(env, "/prompts/suggest.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
-      message: `Write a ${what}.\nThe kind of work: ${item.kind}.${item.kind === "new_entry" && entry ? " Someone sent a link to a policy for an entry we have already. Nothing new can be published from here: compare the policy with our entry, and say what should change, if anything." : ""}\nThe possible decisions: ${choices.join(", ")}.\n\n${untrusted(parts)}`,
+      message: `Write a ${what}.\n${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
     }, now);
     const text = what === "reason" ? line(raw.text, MAX_REASON) : String(raw.text ?? "").trim().slice(0, MAX_NOTE);
     if (typeof raw.text !== "string" || !text || (what === "reason" && !choices.includes(raw.for))) throw new AiError("Claude's answer couldn't be used");
     await logStatement(env, { person: user.id, item: item.id, kind: item.kind, domain: item.domain, action: `asked_${what}`, at: now }).run();
-    return { text, action: what === "reason" ? raw.for : null, kind: item.kind };
+    return { text, action: what === "reason" ? raw.for : null, kind: kindFor(d) };
   } catch (err) {
     if (err instanceof AiError) throw new Refused(`${err.message}.`, 502);
     throw err;
@@ -309,13 +398,13 @@ export async function suggest(env, user, id, what, read = readPage, now = Date.n
 // One piece of work, if there is any and Claude is on. Called every ten minutes.
 export async function runOne(env, read = readPage, now = Date.now()) {
   if (await whyOff(env)) return "off";
-  const item = await leaseForAi(env, JOBS, now);
+  const item = await leaseForAi(env, JOBS, Object.keys((await kbData(env)).entries), now);
   if (!item) return "nothing";
   const { DB } = env;
   const mine = "EXISTS (SELECT 1 FROM work_items WHERE id = ?1 AND lease = ?2 AND state = 'preparing')";
   try {
     const d = await loadItem(env, item.id);
-    const ready = (result) => DB.prepare("UPDATE work_items SET state = 'needs_decision', result = COALESCE(?3, result), lease = NULL, lease_until = NULL, attempts = 0, problem = NULL, updated_at = ?4 WHERE id = ?1 AND lease = ?2 AND state = 'preparing'")
+    const ready = (result) => DB.prepare("UPDATE work_items SET state = 'needs_decision', result = COALESCE(?3, json_remove(result, '$.guidance', '$.guide_tries')), lease = NULL, lease_until = NULL, attempts = 0, problem = NULL, updated_at = ?4 WHERE id = ?1 AND lease = ?2 AND state = 'preparing'")
       .bind(item.id, item.lease, result && JSON.stringify(result), now);
     const log = logStatement(env, { item: item.id, kind: item.kind, domain: item.domain, action: "prepared", at: now });
     if (item.kind === "new_entry") await DB.batch([ready(await draft(env, d, read, now)), log]);

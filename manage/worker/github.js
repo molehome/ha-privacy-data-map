@@ -136,6 +136,21 @@ export async function accountNumber(login) {
   throw new Refused("GitHub didn’t answer. The name may be fine: try again in a few minutes.", 502);
 }
 
+// The files of a pull request as they were when it was queued, for Claude's guidance. Text only, a few, and nothing is run.
+// The sender's GitHub name is taken out. Returns null for a file that GitHub didn't give.
+export async function filesOf({ files, head, login }, max = 4) {
+  const wanted = (files || []).filter((f) => entryOf(f)).slice(0, max);
+  const name = LOGIN.test(login) ? new RegExp(login, "gi") : null;
+  const clean = (text) => (name ? text.replace(name, "(sender)") : text);
+  return Promise.all(wanted.map(async (path) => {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}?ref=${head}`, {
+      headers: { accept: "application/vnd.github.raw+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(8000),
+    }).catch(() => null);
+    const text = res?.ok ? await readText(res, 60000).catch(() => null) : null;
+    return { path: clean(path), text: text === null ? null : clean(text) };
+  }));
+}
+
 // Public information, asked without an account, so it can be refused when many ask at once.
 async function changedFiles(number) {
   try {

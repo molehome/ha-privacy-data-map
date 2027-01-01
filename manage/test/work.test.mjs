@@ -378,3 +378,53 @@ test("the schema only adds: no table or column of the site's is touched", () => 
   assert.ok(!/\b(DROP|ALTER)\b/i.test(sql));
   env.DB.raw.exec(readFileSync(new URL("../schema.sql", import.meta.url), "utf8")); // can be run again
 });
+
+// ---------------------------------------------------------------- a link for an entry that exists
+const LINK = "https://thing-privacy.com/new-policy";
+const sendLink = async (url = LINK, domain = "thing") => { insert(env, "policy_submissions", { domain, url, created_at: 5 }); await reconcile(env); return one("SELECT * FROM work_items WHERE source = 'link'"); };
+const CHANGE = { policy: "thing", policy_version: HASH, from_url: LINK, from_title: "New policy", "w:recipients:statement": "Its hosting company.", "w:regions:statement": "In the EU.", "w:retention.0:data": "Account", "w:retention.0:period": "Two years", "e:recipients:from": "We share data with" };
+
+test("a link that an entry was made from isn't work, in any region, and leaves the queue if it is there", async () => {
+  const url = DATA.entries.thing.policies[0].url;
+  assert.equal(await sendLink(`${url}/`), undefined);
+  insert(env, "work_items", { id: uuid(), kind: "new_entry", source: "link", ref: `thing|${Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${url}/`))).toString("hex").slice(0, 16)}`, version: 5, domain: "thing", state: "new", created_at: 1, updated_at: 1, payload: JSON.stringify({ url }) });
+  await reconcile(env);
+  assert.equal(one("SELECT state FROM work_items").state, "done");
+  env.DB.raw.exec("DELETE FROM work_items");
+  assert.equal((await sendLink()).state, "new", "another page is work");
+});
+
+test("single statements are changed from a link, and only what differs is published", async () => {
+  const item = await sendLink();
+  const page = await text(await get(env, ed, `/?item=${item.id}`));
+  assert.match(page, /Link for an entry we have/);
+  assert.match(page, /Publish the changes/);
+  for (const [change, problem] of [[{ "w:recipients:statement": "Nobody else." }, /same as now/], [{ "e:recipients:from": "" }, /first words of the passage for: Who else/], [{ "e:recipients:from": "one two three four five six seven eight nine" }, /eight words/],
+    [{ from_title: "" }, /title of the new policy/], [{ from_url: "https://evil.example/" }, /which page/], [{ policy: "other" }, /which policy/], [{ policy_version: NEW }, /changed since/]]) assert.match(await text(await decide(ed, item, "accept", { ...CHANGE, ...change })), problem);
+  assert.equal((await decide(hal, item, "accept", CHANGE)).status, 403);
+  assert.equal((await decide(ed, item, "accept", CHANGE)).status, 303);
+  const { lease, decisions } = await claimApproved(env);
+  assert.deepEqual(decisions[0], { id: item.id, kind: "new_entry", action: "accept", key: "thing", reply: "", wording: { recipients: { statement: "Its hosting company." } }, entry_hash: HASH, source: { url: LINK, title: "New policy", version: "No date given" }, evidence: { recipients: { from: "We share data with" } }, issue: null });
+  live(NEW);
+  await publishReport({ lease, results: [{ id: item.id, ok: true, new_hash: NEW }] });
+  assert.equal(one("SELECT state FROM work_items").state, "done");
+});
+
+test("the link can be about another region than the one it was sent for", async () => {
+  const item = await sendLink();
+  assert.match(await text(await get(env, ed, `/?item=${item.id}&policy=thing@gb`)), /Change our entry/);
+  assert.equal((await decide(ed, item, "accept", { ...CHANGE, policy: "thing@gb" })).status, 303);
+  const { lease, decisions } = await claimApproved(env);
+  assert.equal(decisions[0].key, "thing@gb");
+  env.live = Object.fromEntries(Object.keys(DATA.entries).map((k) => [k, { hash: k === "thing@gb" ? NEW : HASH }]));
+  await publishReport({ lease, results: [{ id: item.id, ok: true, new_hash: NEW }] });
+  assert.equal(one("SELECT state FROM work_items").state, "done");
+});
+
+test("a helper's changes are in the boxes for an editor", async () => {
+  const item = await sendLink();
+  assert.equal((await post(env, hal, `/items/${item.id}/recommend`, { ...CHANGE, recommend: "accept", reason: "Read it" })).status, 303);
+  const html = await (await get(env, ed, `/?item=${item.id}`)).text();
+  assert.match(html, /Its hosting company\./);
+  assert.match(html, /value="We share data with"/);
+});

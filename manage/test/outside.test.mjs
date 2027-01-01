@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { addPerson, addReview, DATA, DAY, finger, HASH, insert, makeEnv, POLICY } from "./fakes.mjs";
 import { call, get, post } from "./client.mjs";
-import { ask, pageText, readPage, runOne, suggest } from "../worker/ai.js";
+import { ask, guideOne, pageText, readPage, runOne, suggest } from "../worker/ai.js";
 import { PUBLISH_TOKEN } from "../worker/publish.js";
-import { expireLeases, intake, syncReview } from "../worker/queue.js";
+import { expireLeases, intake, reconcile, syncReview } from "../worker/queue.js";
 import { forgetData } from "../worker/util.js";
 import { checkAnalysis, compareDrafts, draftProblems } from "../worker/check.js";
 
@@ -227,6 +227,88 @@ test("three failed tries, then a person", async () => {
   assert.match(item.problem, /couldn't be read/);
 });
 
+// ---------------------------------------------------------------- guidance
+const ADVICE = { about: "A company may be missing from our list.", decision: "accept", sure: "medium", case_for: "The policy names it.", case_against: "It may mean the website only.", unchecked: ["Whether it is the right country"] };
+const YES = JSON.stringify({ recipients: "yes", regions: "yes", "retention.0": "yes" });
+const guidance = (id) => JSON.parse(rows("SELECT result FROM work_items WHERE id = ?", id)[0].result).guidance;
+
+test("every kind of work gets guidance, whoever has claimed it, and nothing is decided", async () => {
+  ai();
+  const editor = await addPerson(env, "editor");
+  const put = (kind, more = {}) => { const id = crypto.randomUUID(); insert(env, "work_items", { id, kind, source: "x", ref: id, version: 1, domain: "thing", state: "needs_decision", created_at: 1, updated_at: 1, payload: "{}", ...more }); return id; };
+  const pr = put("first_pr", { state: "new", payload: JSON.stringify({ pr: 9, title: "x", login: "Rita-R", head: "c".repeat(40), files: ["reviews/thing/gb/rita-r.yaml"], domains: ["thing@gb"] }) });
+  put("changed_answer"); put("overruled", { domain: "privacy_data_map" });
+  put("new_entry", { state: "new", domain: "gadget" }); put("new_entry", { state: "new", payload: JSON.stringify({ url: "https://new.com/p" }) });
+  for (const more of [{}, { answers: YES, comment: "Hm" }, { answers: YES, status: "held", held_reason: "quick" }, { answers: YES, status: "held", held_reason: "servers", servers: '{"verdict":"doesnt_fit","note":"elsewhere"}' }]) await dispute(more);
+  env.DB.raw.prepare("UPDATE work_items SET state = 'needs_decision' WHERE kind IN ('dispute', 'comment')").run();
+  env.DB.raw.prepare("UPDATE work_items SET claimed_by = ?, lease_until = ?").run(editor.id, Date.now() + DAY);
+  const before = rows("SELECT id, state FROM work_items ORDER BY id");
+  const asked = [];
+  env.FAKE_AI = async (q) => { asked.push(q); return answer({ ...ADVICE, decision: q.schema.properties.decision.enum[0] }); };
+  const plain = globalThis.fetch;
+  globalThis.fetch = async (url) => { assert.ok(String(url).endsWith(`/contents/reviews/thing/gb/rita-r.yaml?ref=${"c".repeat(40)}`)); return new Response("reviewer: RITA-R\nanswers: {recipients: yes}"); };
+  try { for (let i = 0; i < 9; i += 1) assert.equal(await guideOne(env, reader), "done"); assert.equal(await guideOne(env, reader), "nothing"); } finally { globalThis.fetch = plain; }
+  assert.equal(asked.length, 9);
+  assert.ok(rows("SELECT id FROM work_items").every((r) => guidance(r.id).about === ADVICE.about));
+  assert.deepEqual(rows("SELECT id, state FROM work_items ORDER BY id"), before, "nothing moved");
+  const file = asked.find((q) => q.message.includes("The file reviews/"));
+  assert.ok(!/rita/i.test(file.message) && file.message.includes("recipients: yes"), "the sender's name is taken out");
+  assert.ok(guidance(pr).unchecked[0].startsWith("The policy itself wasn’t opened"));
+  const html = await (await get(env, editor, `/?item=${pr}`)).text();
+  assert.match(html, /Claude would choose: Approve/);
+  assert.match(html, /Whether it is the right country/);
+});
+
+test("guidance comes even when the page can't be opened, and says so", async () => {
+  await dispute({ answers: YES, comment: "Hm" });
+  env.DB.raw.prepare("UPDATE work_items SET state = 'needs_decision'").run();
+  ai();
+  env.FAKE_AI = async () => answer({ ...ADVICE, decision: "unsure", sure: "low" });
+  assert.equal(await guideOne(env, async () => { throw new TypeError("no answer"); }), "done");
+  const [{ id }] = rows("SELECT id FROM work_items");
+  assert.match(guidance(id).unchecked[0], /couldn’t be opened/);
+  assert.match(await (await get(env, await addPerson(env, "helper"), "/")).text(), /Claude can’t tell/);
+});
+
+test("a dispute is analysed first, and the guidance builds on that", async () => {
+  await dispute();
+  ai();
+  env.FAKE_AI = async () => answer(GOOD);
+  assert.equal(await guideOne(env, reader), "nothing");
+  await runOne(env, reader);
+  env.FAKE_AI = async (q) => { assert.ok(q.message.includes("An earlier analysis")); return answer(ADVICE); };
+  assert.equal(await guideOne(env, async () => assert.fail("read again")), "done");
+});
+
+test("guidance: three tries, again the next day, and never twice at once", async () => {
+  await dispute({ answers: YES, status: "held", held_reason: "quick" });
+  ai();
+  env.FAKE_AI = async () => answer({ ...ADVICE, case_against: " " });
+  for (let i = 0; i < 3; i += 1) assert.equal(await guideOne(env, reader), "failed");
+  assert.equal(await guideOne(env, reader), "nothing");
+  assert.match(await (await get(env, await addPerson(env, "editor"), "/")).text(), /after three tries/);
+  await reconcile(env);
+  let n = 0;
+  env.FAKE_AI = async () => { n += 1; await new Promise((r) => setTimeout(r, 5)); return answer(ADVICE); };
+  assert.deepEqual((await Promise.all([guideOne(env, reader), guideOne(env, reader)])).sort(), ["done", "nothing"]);
+  assert.equal(n, 1);
+  ai({ ai_monthly_limit: "0.001" });
+  env.DB.raw.prepare("UPDATE work_items SET result = '{}'").run();
+  for (let i = 0; i < 4; i += 1) assert.equal(await guideOne(env, reader), "limit", "no money left uses up no try");
+});
+
+test("guidance about an older version of the entry isn't shown, and is written again", async () => {
+  await dispute({ answers: YES, status: "held", held_reason: "quick" });
+  ai();
+  env.FAKE_AI = async () => answer(ADVICE);
+  await guideOne(env, reader);
+  const [{ id }] = rows("SELECT id FROM work_items");
+  env.DB.raw.prepare("UPDATE work_items SET result = json_set(result, '$.guidance.entry_hash', 'older')").run();
+  assert.ok(!(await (await get(env, await addPerson(env, "editor"), "/")).text()).includes(ADVICE.about));
+  await reconcile(env);
+  assert.equal(guidance(id), undefined);
+});
+
 // ---------------------------------------------------------------- a reason or a note
 const buttons = (html) => [...html.matchAll(/<button type="button"[^>]*data-suggest="(\w+)"[^>]*>/g)].map((m) => [m[1], / disabled/.test(m[0])]);
 const askFor = async (who, what, id = rows("SELECT id FROM work_items")[0].id) => { const res = await call(env, `/items/${id}/suggest`, { method: "POST", cookie: who.cookie, json: { what } }); return { status: res.status, ...(await res.json()) }; };
@@ -284,8 +366,8 @@ test("a link for an entry we have is compared with that entry", async () => {
   let asked;
   env.FAKE_AI = async (q) => { asked = q; return answer({ text: "Nothing to change.", for: "reject" }); };
   assert.equal((await suggest(env, editor, "00000000-0000-4000-9000-000000000001", "reason", reader)).action, "reject");
-  assert.ok(asked.message.includes("an entry we have already") && asked.message.includes("Nobody else.") && asked.message.includes("hosting company"));
-  assert.deepEqual(asked.schema.properties.for.enum, ["reject"]);
+  assert.ok(asked.message.includes("for an entry that we have") && asked.message.includes("Nobody else.") && asked.message.includes("hosting company"));
+  assert.deepEqual(asked.schema.properties.for.enum, ["accept", "reject"]);
 });
 
 test("no text: a site that refuses readers, someone who may not decide, an unusable answer, or no money", async () => {

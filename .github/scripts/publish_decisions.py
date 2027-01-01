@@ -131,6 +131,57 @@ def correct(decision: dict, disputes) -> str:
         raise Problem(str(err)) from err
 
 
+NO_PASSAGE = {"not_stated", "not_checked", "not_applicable"}
+
+
+def correct_from_page(decision: dict, disputes) -> str:
+    """Change single statements from a page that someone sent. Returns the entry's new version.
+
+    The wording goes in as for a dispute. Then each changed statement gets its source and its passage.
+    """
+    key, page = decision["key"], decision["source"]
+    correct(decision, disputes)
+    domain, _, region = key.partition("@")
+    path = KB / f"{domain}.yaml"
+    entry = yaml.safe_load(path.read_text())
+    block = entry["by_region"][region.upper()] if region else entry
+    new_page = page["url"] not in [p["url"] for p in block["policies"]]
+    if new_page:
+        block["policies"].append({k: page[k] for k in ("title", "url", "version")})
+        # Nobody has read this one twice, so the policy gives up its Bronze medal (docs/AI-REVIEW.md).
+        block.pop("settled", None)
+    evidence = KB / "evidence" / f"{domain}.yaml"
+    places = yaml.safe_load(evidence.read_text()) if evidence.exists() else None
+    where = {}
+    if places:
+        name = region.upper() or "main"
+        where = places["policies"][name] = places["policies"].get(name) or {}
+    for sid, fields in decision["wording"].items():
+        field, _, position = sid.partition(".")
+        item = block[field]
+        if position:
+            item = item[int(position) if position.isdecimal() else position]
+        item["source"] = page["url"]
+        text = fields.get("statement", fields.get("period"))
+        if fields.get("answer") in NO_PASSAGE or text == NOT_STATED:
+            where.pop(sid, None)
+        elif sid in decision["evidence"]:
+            where[sid] = decision["evidence"][sid]
+    disputes.write(path, entry)
+    if places:
+        evidence.write_text(
+            yaml.safe_dump(places, sort_keys=False, allow_unicode=True, width=110)
+        )
+    readings = KB / "readings.json"
+    if new_page and readings.exists():
+        records = json.loads(readings.read_text())
+        if records.pop(key, None):
+            text = json.dumps(records, indent=1, sort_keys=True, ensure_ascii=False)
+            readings.write_text(text + "\n")
+    disputes.keep_records(domain, "A person corrected it from the policy")
+    return disputes.load(key)[2]["hash"]
+
+
 def sourced(item: dict, url: str, answer: bool = False) -> dict:
     out = {"answer": item["answer"]} if answer else {}
     return {**out, "statement": item["statement"], "source": url}
@@ -213,20 +264,34 @@ def apply(work: dict) -> list[dict]:
     """Each decision by itself, so that one that can't be published doesn't hold up the rest."""
     disputes = module("disputes", ROOT / "scripts" / "disputes.py")
     build_kb = module("build_kb", ROOT / "scripts" / "build_kb.py")
+    passages = module("evidence", ROOT / "scripts" / "evidence.py").problems
     out = []
     for d in work["decisions"]:
         before = snapshot()
         result = {"id": d["id"], "ok": True}
+        domain = d["key"].partition("@")[0]
         try:
             if d["action"] == "accept" and d.get("wording") is not None:
-                result["new_hash"] = correct(d, disputes)
+                missing = set(passages(domain))
+                change = correct_from_page if d.get("source") else correct
+                result["new_hash"] = change(d, disputes)
+                # Found here, so that it goes back to a person instead of failing the whole run's checks.
+                if found := sorted(set(passages(domain)) - missing):
+                    raise Problem(f"Where it is on the page: {'; '.join(found[:3])}")
             elif d["action"] == "accept" and d["kind"] == "new_entry":
                 result["new_hash"] = add_entry(d, disputes)
             build_kb.load_entries()  # stops if an entry breaks a rule
         except Problem as err:
             restore(before)
             result = {"id": d["id"], "ok": False, "problem": str(err)[:300]}
-        except (SystemExit, AttributeError, KeyError, TypeError, ValueError) as err:
+        except (
+            SystemExit,
+            AttributeError,
+            OSError,
+            LookupError,
+            TypeError,
+            ValueError,
+        ) as err:
             restore(before)
             result = {"id": d["id"], "ok": False, "problem": f"Checks: {err}"[:300]}
         out.append(result)
@@ -290,7 +355,9 @@ def settle_issue(d: dict, repo: str) -> None:
     if marker not in comments:
         usual = (
             "new_entry"
-            if d["kind"] == "new_entry" and d["action"] == "accept"
+            if d["kind"] == "new_entry"
+            and d["action"] == "accept"
+            and not d.get("wording")
             else d["action"]
         )
         text = reply(d, usual)

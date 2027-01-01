@@ -1,9 +1,9 @@
 // Settling one piece of work. Every decision is one transaction: the item moves only if nothing has changed since the
 // page was opened and this person may decide, and everything else happens only if the item moved.
-import { checkFields, draftProblems, Invalid, answerKinds, partsOf } from "./check.js";
+import { checkFields, draftProblems, Invalid, answerKinds, NOT_STATED, partsOf } from "./check.js";
 import { DECIDABLE, disputed, syncReview } from "./queue.js";
 import { blocked, MAY_DECIDE } from "./roles.js";
-import { isOwn, kbData, line, logStatement, newId, own, parse, Refused, same, siteJson } from "./util.js";
+import { baseDomain, isHttps, isOwn, kbData, line, logStatement, newId, own, parse, Refused, same, siteJson } from "./util.js";
 
 export const MIN_OWN_REASON = 15;
 export const MAX_REASON = 600;
@@ -21,7 +21,9 @@ export const ACTIONS = {
   new_entry: ["accept", "reject"],
 };
 // What this person can choose for this item right now.
-export const possible = (d, user) => ACTIONS[d.item.kind].filter((a) => !(d.item.kind === "new_entry" && a === "accept" && d.entry) && (a !== "release" || d.review?.status === "held") && !(a === "doesnt_fit" && d.item.first_by === user.id));
+export const possible = (d, user) => ACTIONS[d.item.kind].filter((a) => (a !== "release" || d.review?.status === "held") && !(a === "doesnt_fit" && d.item.first_by === user.id));
+// A link for an entry that exists is its own kind of work, with words of its own.
+export const kindFor = (d) => (d.item.kind === "new_entry" && d.entry ? "entry_link" : d.item.kind);
 // A helper's claim keeps other helpers away, never someone who can decide.
 export const HELPERS_CLAIM = "EXISTS (SELECT 1 FROM people h WHERE h.id = work_items.claimed_by AND h.role = 'helper')";
 const MAX_DECISION = 60000; // bytes as GitHub gets them: a bigger one couldn't be handed over, and would hold up the rest
@@ -89,6 +91,36 @@ export function wordingFrom(form, statements) {
     if (!same(got, s.current)) out[s.id] = got;
   }
   return out;
+}
+
+// The policies of the same integration that we have: one for each region.
+export const policiesOf = (entries, domain) => Object.entries(entries).filter(([key]) => baseDomain(key) === baseDomain(domain)).map(([, e]) => e);
+
+// Changes to an entry that exists, from a link someone sent: only the statements that differ, where they come from, and
+// where on the page they are. The names of the boxes are made in pages.js.
+export function editFrom(form, d, entries) {
+  const key = String(form.get("policy") || "");
+  const entry = own(entries, key);
+  if (!entry || baseDomain(key) !== baseDomain(d.item.domain)) throw new Refused("Choose which policy this is about.");
+  if (form.get("policy_version") !== entry.hash) throw new Refused("Nothing was published: this entry has changed since you opened it. Look again.", 409);
+  const wording = wordingFrom(form, entry.statements.map((s) => ({ id: s.id, label: s.label, current: s.current, proposed: s.current })));
+  if (!Object.keys(wording).length) throw new Refused("Nothing was published: every statement is the same as now. Change what is wrong, or choose “Nothing to change”.");
+  const url = String(form.get("from_url") || "");
+  const known = entry.policies.some((p) => p.url === url);
+  if (!known && (url !== d.payload.url || !isHttps(url))) throw new Refused("Choose which page the changes come from.");
+  const source = { url, ...(known ? {} : { title: line(form.get("from_title"), 120), version: line(form.get("from_version"), 120) || "No date given" }) };
+  if (!known && !source.title) throw new Refused("Nothing was published: give the title of the new policy.");
+  const evidence = {};
+  const missing = [];
+  for (const [id, fields] of Object.entries(wording)) {
+    const [from, to, section] = ["from", "to", "section"].map((p) => line(form.get(`e:${id}:${p}`), p === "section" ? 120 : 200));
+    const silent = fields.statement === NOT_STATED || fields.period === NOT_STATED || ["not_stated", "not_checked", "not_applicable"].includes(fields.answer);
+    if ([from, to].some((t) => t.split(" ").length > 8)) throw new Refused(`Nothing was published. ${entry.statements.find((s) => s.id === id).label}: eight words at most for where it is on the page.`);
+    if (from) evidence[id] = { ...(section ? { section } : {}), from, ...(to ? { to } : {}) };
+    else if (!silent) missing.push(entry.statements.find((s) => s.id === id).label);
+  }
+  if (missing.length) throw new Refused(`Nothing was published. Give the first words of the passage for: ${missing.slice(0, 6).join(", ")}.`);
+  return { key, entry_hash: entry.hash, wording, source, evidence };
 }
 
 // A new entry, from its form. The names of the boxes are made in pages.js.
@@ -174,11 +206,14 @@ export async function decide(env, user, id, form, now = Date.now()) {
         ON CONFLICT(review_id) DO UPDATE SET review_at = excluded.review_at, entry_hash = excluded.entry_hash, analysis = excluded.analysis, written_at = excluded.written_at,
           wording = excluded.wording, accepted_at = excluded.accepted_at, problem = NULL, settled_at = NULL`)
         .bind(op, item.ref, item.version, d.entry.hash, JSON.stringify(analysis), now, JSON.stringify(wording)));
-    } else result = { ...d.result, ...result, wording, entry_hash: d.entry.hash };
+    } else {
+      const { guidance, guiding, guide_tries, ...kept } = d.result; // it has done its work
+      result = { ...kept, ...result, wording, entry_hash: d.entry.hash };
+    }
   } else if (action === "release") {
     if (review.status !== "held") throw new Refused("That review isn't held.");
     state = "needs_decision"; // it still has to be settled
-    result = {};
+    result = d.result.guidance ? { guidance: d.result.guidance } : {};
     also.push(DB.prepare(`UPDATE reviews SET status = 'confirmed', held_reason = NULL WHERE id = ?2 AND status = 'held' AND ${ifDone}`).bind(op, item.ref));
   } else if (action === "dismiss") {
     also.push(DB.prepare(`INSERT INTO dispute_analysis (review_id, review_at, entry_hash, analysis, written_at, settled_at)
@@ -218,13 +253,19 @@ export async function decide(env, user, id, form, now = Date.now()) {
     state = "approved";
     result = { ...result, action: action === "reject" ? "reject" : "approve", head: d.payload.head };
   } else if (item.kind === "new_entry") {
-    if (action === "accept") {
+    if (action === "accept" && d.entry) {
+      const { entries } = await kbData(env);
+      const edit = editFrom(form, d, entries);
+      const live = await siteJson(env, "/data/kb.json");
+      if (own(live, edit.key)?.hash !== edit.entry_hash) throw new Refused("The website shows another version of this entry than we have here, so nothing can be published right now. Try again in a few minutes.", 409);
+      result = { ...result, ...edit };
+      state = "approved";
+    } else if (action === "accept") {
       const { questions } = await kbData(env);
       const draft = draftFrom(form, questions);
       const problems = draftProblems(draft, questions);
       for (const [k, name] of [["vendor", "who runs it"], ["about", "what it does"], ["about_source", "a link to its documentation"]]) if (!draft[k]) problems.push(`Missing: ${name}`);
       if (problems.length) throw new Refused(`Nothing was published yet. ${problems.slice(0, 6).join(". ")}${problems.length > 6 ? `. And ${problems.length - 6} more` : ""}.`);
-      if (d.entry) throw new Refused("There is an entry for this already. Changing a whole entry can't be done here yet: see docs/MANAGE.md.", 409);
       result = { ...result, draft };
       state = "approved";
     } else if (github) state = "approved";
@@ -307,7 +348,10 @@ export async function recommend(env, user, id, form, now = Date.now()) {
     const no = await whyBlocked(env, user, d);
     if (no && !no.startsWith("This is about our own policy")) throw new Refused(no, 403);
     if (action === "accept" && ["dispute", "comment", "changed_answer", "overruled"].includes(item.kind)) wording = wordingFrom(form, editable(d));
-    if (action === "accept" && item.kind === "new_entry") wording = { draft: draftFrom(form, (await kbData(env)).questions) };
+    if (action === "accept" && item.kind === "new_entry") {
+      const { entries, questions } = await kbData(env);
+      wording = d.entry ? { edit: editFrom(form, d, entries) } : { draft: draftFrom(form, questions) };
+    }
   }
   await env.DB.batch([
     env.DB.prepare("INSERT INTO recommendations (id, item_id, version, person_id, action, text, wording, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")

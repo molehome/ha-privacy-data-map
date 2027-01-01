@@ -365,3 +365,86 @@ def test_the_workflow_can_do_no_more_than_it_should() -> None:
                 assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", step["uses"])
     for name in ("test", "ask", "report"):
         assert jobs[name]["permissions"].get("contents") == "read"
+
+
+def from_page(key: str, version: str, page: dict, evidence: dict) -> dict:
+    return {
+        **correction(key, version, "An invented company."),
+        "kind": "new_entry",
+        "source": page,
+        "evidence": evidence,
+    }
+
+
+PAGE = {
+    "url": "https://example.com/new-policy",
+    "title": "New policy",
+    "version": "1 January 2027",
+}
+PASSAGE = {"recipients": {"section": "Sharing", "from": "We share data with"}}
+
+
+def readings_problems(script, repo: Path) -> list[str]:
+    """What the checks say about Bronze after a change."""
+    readings = script.module("readings", repo / "scripts" / "readings.py")
+    disputes = script.module("disputes", repo / "scripts" / "disputes.py")
+    entries = [
+        yaml.safe_load(p.read_text()) for p in sorted((repo / "kb").glob("[a-z]*.yaml"))
+    ]
+    for entry in entries:
+        entry["_views"] = disputes.build.views(entry)
+    return readings.problems(entries, readings.load(repo / "kb"))
+
+
+def test_changes_from_a_new_page(script, repo: Path) -> None:
+    """The page is added and cited, and the policy gives up Bronze until it is read twice."""
+    disputes = script.module("disputes", repo / "scripts" / "disputes.py")
+    key = "pirateweather"
+    version = disputes.load(key)[2]["hash"]
+    work = {"decisions": [from_page(key, version, PAGE, PASSAGE)]}
+    [result] = script.apply(work)
+    assert result["ok"], result
+    entry = yaml.safe_load((repo / "kb" / f"{key}.yaml").read_text())
+    assert entry["policies"][-1] == PAGE
+    assert entry["recipients"] == {
+        "statement": "An invented company.",
+        "source": PAGE["url"],
+    }
+    assert entry["regions"]["source"] != PAGE["url"]
+    assert "settled" not in entry
+    assert key not in json.loads((repo / "kb" / "readings.json").read_text())
+    places = yaml.safe_load((repo / "kb" / "evidence" / f"{key}.yaml").read_text())
+    assert places["policies"]["main"]["recipients"] == PASSAGE["recipients"]
+    assert readings_problems(script, repo) == []
+    assert script.apply(work) == [result]
+
+
+def test_changes_from_a_page_we_cite_keep_bronze(script, repo: Path) -> None:
+    """Also in another region than the worldwide one."""
+    disputes = script.module("disputes", repo / "scripts" / "disputes.py")
+    key = "ariston@us"
+    view = disputes.load(key)[2]
+    page = {"url": view["data"]["policies"][0]["url"]}
+    [result] = script.apply(
+        {"decisions": [from_page(key, view["hash"], page, PASSAGE)]}
+    )
+    assert result["ok"], result
+    entry = yaml.safe_load((repo / "kb" / "ariston.yaml").read_text())
+    assert entry["by_region"]["US"]["settled"]
+    assert entry["by_region"]["US"]["recipients"]["statement"] == "An invented company."
+    assert entry["recipients"]["statement"] != "An invented company."
+    assert readings_problems(script, repo) == []
+
+
+def test_a_change_without_its_place_goes_back(script, repo: Path) -> None:
+    """Otherwise the checks would fail later, for everything in the same run."""
+    disputes = script.module("disputes", repo / "scripts" / "disputes.py")
+    key = "pirateweather"
+    path = repo / "kb" / f"{key}.yaml"
+    before = path.read_text()
+    bad = correction(key, disputes.load(key)[2]["hash"], "x")
+    bad["wording"] = {"regions": {"statement": "In Canada."}}  # not stated until now
+    [result] = script.apply({"decisions": [bad]})
+    assert not result["ok"]
+    assert "regions: no passage given" in result["problem"]
+    assert path.read_text() == before

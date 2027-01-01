@@ -38,6 +38,15 @@ def statements(view: dict) -> list[dict]:
     return every(view["data"]) if every else view["statements"]
 
 
+def servers(domain: str) -> list[dict]:
+    """The servers in the code, as kb/endpoints/ has them, for Claude's guidance."""
+    path = ROOT / "kb" / "endpoints" / f"{domain}.yaml"
+    if not path.exists():
+        return []
+    hosts = yaml.safe_load(path.read_text()).get("hosts") or []
+    return [{k: h.get(k) for k in ("host", "kind", "region")} for h in hosts]
+
+
 def view_data(entry: dict, view: dict, installs: dict) -> dict:
     data = view["data"]
     known = installs.get(entry["domain"])
@@ -50,6 +59,7 @@ def view_data(entry: dict, view: dict, installs: dict) -> dict:
         "status": entry["status"],
         "asked": "answers" in data,
         "gaps": data.get("gaps") or [],
+        "servers": servers(entry["domain"]),
         "companies": sorted(
             {entry["vendor"], *(c["name"] for c in data.get("controllers") or [])}
         ),

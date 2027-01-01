@@ -2,10 +2,13 @@
 //
 //   python3 manage/build_data.py && node manage/dev.mjs      then open http://localhost:8788/dev
 //
+// Guidance is there for everything that doesn't wait for an analysis, with AI=1.
+//
 // The entries are the real ones, because they are public. /dev signs in as anyone: it exists only in this file.
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import worker, { nightly } from "./worker/index.js";
+import { guideOne } from "./worker/ai.js";
 import { addPerson, addReview, DAY, finger, insert, makeEnv, uuid } from "./test/fakes.mjs";
 
 const PORT = Number(process.env.PORT || 8788);
@@ -15,7 +18,10 @@ env.EMAIL.send = async (m) => console.log(`\nEmail to ${m.to}\n${m.text}`);
 // AI=1: as if Claude were on, with an invented answer. Work without an analysis then opens the real policy's page.
 if (process.env.AI) {
   for (const [key, value] of [["ai_provider", "fake"], ["ai_monthly_limit", "50"]]) insert(env, "settings", { key, value });
-  env.FAKE_AI = async ({ schema }) => ({ usage: { in: 1000, out: 100 }, text: JSON.stringify({ text: "Invented: the policy names a company that measures adverts, and our entry leaves it out.", for: schema.properties.for?.enum[0] }) });
+  env.FAKE_AI = async ({ schema }) => ({ usage: { in: 1000, out: 100 }, text: JSON.stringify(schema.properties.about ? {
+    about: "Invented guidance. The page names a company that measures adverts. Our entry doesn’t list it.", decision: schema.properties.decision.enum[0], sure: "medium", case_for: "An omission counts, even when everything on our list is true.",
+    case_against: "The page may mean the company’s own website, not the service that Home Assistant uses.", unchecked: ["Whether this is the policy for the right country."],
+  } : { text: "Invented: the policy names a company that measures adverts, and our entry leaves it out.", for: schema.properties.for?.enum[0] }) });
 }
 const { entries } = env.data;
 const now = Date.now();
@@ -51,6 +57,7 @@ for (let i = 0; i < 6; i += 1) review(keys[i + 20], { confirmed_at: now - (i + 2
 const names = Object.entries(env.data.names).filter(([k]) => !entries[k]);
 for (const [i, [domain]] of names.slice(40, 46).entries()) insert(env, "requests", { domain, count: 7 - i, first_at: now - 9 * DAY, last_at: now - i * DAY });
 insert(env, "policy_submissions", { domain: "radio_browser", url: "https://example.com/an-invented-privacy-policy", created_at: now - 2 * DAY });
+insert(env, "policy_submissions", { domain: "ariston", url: "https://example.com/another-invented-policy", created_at: now - DAY });
 await nightly(env, now);
 insert(env, "work_items", { id: uuid(), kind: "first_pr", source: "pull", ref: "102", version: 1, domain: b, state: "new", created_at: now - DAY / 4, updated_at: now, subject_hash: finger("github:4343"),
   payload: JSON.stringify({ pr: 102, title: `Review of ${entry(b).name}`, login: "new-reviewer", head: "c".repeat(40), files: [`reviews/${b}/main/new-reviewer.yaml`] }) });
@@ -74,6 +81,8 @@ insert(env, "trusted_reviewers", { hash: finger("github:4242"), login: "rita-rev
 env.medals = Object.fromEntries(Object.keys(entries).map((k, i) => [k, { medal: k === a ? "disputed" : i % 9 === 4 ? "bronze" : i % 31 === 7 ? "silver" : "none", disputed: k === a }]));
 const monday = new Date(now - 7 * DAY - ((new Date(now).getUTCDay() + 6) % 7) * DAY).toISOString().slice(0, 10);
 insert(env, "share_totals", { week: monday, field: "homes", value: "", n: 3 });
+
+if (process.env.AI) while ((await guideOne(env, async () => "Invented page. ".repeat(100))) === "done");
 
 createServer(async (req, res) => {
   const url = new URL(req.url, env.ORIGIN);

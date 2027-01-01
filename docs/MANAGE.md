@@ -76,14 +76,35 @@ Only the owner and that person see it.
 - What was done is in the history, under the review's id. No table of its own.
 - An issue doesn't say here who sent it, because the database doesn't hold the name. The link does.
 
+### Claude's guidance, on everything
+
+**Asked for by the maintainer and built on 1 January 2027. It starts when Claude is turned on** (step 11). He, or another manager, decides from experience and from what is on the page, so every item gets it without anyone asking: `guideOne()` in `manage/worker/ai.js`, `manage/prompts/guidance.md`.
+
+- **What it says:** what has to be decided, what Claude would choose and how sure it is, the best case for and against, and what wasn't checked. Nothing is chosen in advance.
+- **When:** every ten minutes, for items that have none. Disputes, comments and new entries are analysed or drafted first, and the guidance builds on that. Someone's claim doesn't stop it.
+- **A policy that can't be opened is no reason to say nothing.** Then the guidance says so, under "Not checked". A site that the entry says doesn't allow automated readers isn't opened: the words "allow automated readers" in `gaps` decide that.
+- **Pull requests:** it reads the review files, with the sender's GitHub name taken out. Nothing in them is run.
+- **Kept** in the item's `result`, until it is decided. If the entry changes, it is written again. After three failed tries, it tries again the next night.
+- It costs money for each item, under the same monthly limit.
+
+### Links for an entry that exists
+
+**Changed on 1 January 2027.** The first five items in the queue were finished work: links from 29 December that the entries of 30 December were made from.
+
+- **A link that the entry cites already isn't work**, in any region's policy. The nightly check leaves it out, and settles it if it is in the queue.
+- **Any other link** shows our statements in boxes, for the region you choose. Only what you change is published (`editFrom()` in `decide.js`, `correct_from_page()` in `publish_decisions.py`).
+- **Each change says where it comes from:** the page, and the first words of the passage.
+- **A page that is new to the entry** is added to its policies, and that policy gives up Bronze until it has been read twice. With a page we cite already, Bronze stays, as after an accepted dispute.
+- Rewriting a whole entry was considered and left out: it would drop other regions, `gaps` and evidence.
+
 ### A reason or a note from Claude
 
 **Built on 1 January 2027, greyed out until Claude is on** (step 11). "Generate me a reason" and "Generate me a note for the team" stand under the two boxes of every item (`suggest()` in `manage/worker/ai.js`, `manage/prompts/suggest.md`).
 
 - They fill the box. Nothing is saved or decided until the person presses the button that was always there. What someone typed stays.
 - A reason says which decision it is for. Claude picks the one the policy supports best, from those this person can take.
-- Claude gets the analysis or draft if there is one, and otherwise reads the policy, as for an analysis. It gets no names, addresses, fingerprints or team notes.
-- Greyed out too, with the reason beside it: pull requests, no link to a policy, and sites that the entry says don't allow automated readers.
+- Claude gets the guidance, and the analysis or draft if there is one. Otherwise it reads the policy, as for an analysis. It gets no names, addresses, fingerprints or team notes.
+- Without guidance to build on, greyed out too: no link to a policy, and sites that the entry says don't allow automated readers.
 - Every press costs money, under the same monthly limit, and is in the item's history.
 - Reasons about our own policy can be published, so read those twice.
 
@@ -165,7 +186,7 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | 8 | You | **Done, 31 December, 16:09 UTC.** GitHub → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, type `application/json`, a new random secret, only "Issues" and "Pull requests". Put the same secret in Cloudflare as `WEBHOOK_SECRET` | GitHub shows a green tick |
 | 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish. Then close the issue of a review with "Close on GitHub", and check that the review still counts | It is on the website and says "done" here |
 | 10 | Claude | Take the old page's buttons away ([below](#moving-from-the-old-page)) | Only one place to decide |
-| 11 | You | Optional: a Claude API key from [platform.claude.com](https://platform.claude.com), in a project of its own **with its own monthly limit there too**. Secret `ANTHROPIC_API_KEY`. Then Health → Settings → On, a model and a limit | "Claude" on Health shows a cost, and the two "Generate me" buttons are no longer grey |
+| 11 | You | Optional: a Claude API key from [platform.claude.com](https://platform.claude.com), in a project of its own **with its own monthly limit there too**. Secret `ANTHROPIC_API_KEY`. Then Health → Settings → On, a model and a limit | "Claude" on Health shows a cost, guidance appears within twenty minutes, and the two "Generate me" buttons are no longer grey |
 | 12 | You | Invite the first editor. From then on they decide about our own policy | They are on Team |
 
 Don't put any code or key in a chat, not even with Claude.
@@ -191,7 +212,7 @@ because he starts the releases himself. `data-release` has no rules. **Deleting 
 - **Someone who left asks for their name to be replaced:** set `people.name` to "a former team member" for them, with the maintainer's yes. The history shows names from there. The history itself can't be changed. A reason that someone typed can still hold a name.
 - **Someone invited who never joins** stays in `people`, with a fingerprint, until an owner removes them. Nothing does that by itself.
 - **"Email preview" at Cloudflare stays off.** On, it keeps a copy of every invitation and sign-in code for about 7 days.
-- **Not in it yet: Claude.** Before Claude is turned on, it has to say that a review's answers, comment and pasted text, our entry and the policy's page go to Anthropic's API to prepare an analysis, or [a reason or note](#a-reason-or-a-note-from-claude) when someone on the team asks for one, that no fingerprint, address or GitHub name is sent, and where Anthropic processes it and how long it keeps it, from its current terms.
+- **Not in it yet: Claude.** Before Claude is turned on, it has to say that a review's answers, comment and pasted text, our entry, the policy's page and the review files of a pull request go to Anthropic's API to prepare an analysis or [guidance](#claudes-guidance-on-everything), or [a reason or note](#a-reason-or-a-note-from-claude) when someone on the team asks for one, that no fingerprint, address or GitHub name is sent, and where Anthropic processes it and how long it keeps it, from its current terms.
 - **Before the first person is invited:** if they are outside the UK and the EEA, the notice has to say so. They also need to agree to use what they see for this work only.
 - The morning email is described as not existing yet. Take that remark out when it does.
 
@@ -234,28 +255,14 @@ With Claude off, analyses stop when the daily task does. People can settle every
   pull request comes back saying that it can be merged on GitHub.
 - **"Answer has changed"** has its page, decision and publishing, but nothing re-reads policies yet. Whatever does calls `intake()`.
 - **"Doesn't fit"** is kept here once two people agree. The review itself counts from the first answer, so an owner without a team holds nothing up. Nothing shows it publicly: where and how is a decision to make.
-- **Changing a whole entry**, or adding a region to one. Only new worldwide or single-region entries, and corrections of statements. A link to a policy for an entry
-  that exists is shown, and settled by hand.
+- **Changing a whole entry**, or adding a region to one. Only new worldwide or single-region entries, and corrections of statements.
+- **A place for a correction from a dispute** (found 1 January 2027). When a statement goes from "Not stated" to something, it needs the first words of its passage, and the form for disputes has no box for that.
+  It comes back with "no passage given" instead of being published, and somebody has to add it by hand. The form for links has the boxes: use the same ones. **Before step 9.**
 - **A new entry's servers** aren't scanned. Its file says so, and the next sweep fills it in.
 - **The Claude API was never called.** Requests follow its documentation as read on 30 December 2026. Pages that need a browser, PDFs and very long policies go to a person.
 - **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"
   until someone runs `scripts/readings.py`.
 - **No emails** about new work: [next on the list](#morning-email).
-
-## Guidance on everything in the queue
-
-**Asked for by the maintainer on 1 January 2027. Not built; he sees the plan first.** He, or another manager, decides from experience and from the information on the page. So every item needs guidance written by AI, without anyone asking for it.
-
-- **There already, once Claude is on:** disputes, comments, changed answers, overruled ones and new entries are prepared by themselves.
-- **Missing:** held reviews, servers that may not fit, first pull requests, and links for an entry that exists (`draft()` in `ai.js` stops at those).
-- **Proposed:** the same short block on every item: what this is about, what Claude would do and how sure it is, the case for and against, and what it couldn't check. Kept in the item's `result`, so no new table.
-
-## Links for an entry that exists
-
-Found on 1 January 2027, after the first nightly check. **Not changed yet: the maintainer decides.**
-
-- **The first five items in the queue were finished work.** Links sent on 29 December that led to the entries of 30 December. `reconcile()` settles a request once there is an entry, but not a link. Proposed: settle a link when the entry, in any region, cites that address already.
-- **Changing an entry from such an item** isn't possible. Proposed: show the statements we have in boxes, and publish only those that changed, through `correct()` in `publish_decisions.py`, as for a dispute. Rewriting a whole entry from the form for new ones would drop its other regions, its `gaps` and its evidence.
 
 ## Morning email
 

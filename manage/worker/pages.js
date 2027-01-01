@@ -1,9 +1,9 @@
 // The pages. Everything from outside goes through esc(), and the CSP allows no script or style but our own files.
 import { accepted, canClose, POINTS } from "./accepted.js";
 import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
-import { editable, loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
+import { editable, kindFor, loadItem, MAX_REASON, policiesOf, possible, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
-import { aiSettings, MODELS, whyNoText, whyOff } from "./ai.js";
+import { aiSettings, guidanceOf, MODELS, whyNoText, whyOff } from "./ai.js";
 import { readShown } from "./totp.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
 
@@ -84,10 +84,10 @@ export const messagePage = (title, text) => outside(title, `<h1>${esc(title)}</h
 // ---------------------------------------------------------------- Needs you
 const KIND = {
   dispute: ["Disputed answer", "red"], comment: ["Comment on a review", "blue"], held: ["Review held back", "grey"], servers: ["Servers may not fit the policy", "amber"],
-  first_pr: ["First pull request", "blue"], changed_answer: ["Answer has changed", "grey"], overruled: ["Our own policy, looked at again", "red"], new_entry: ["New entry", "blue"],
+  first_pr: ["First pull request", "blue"], changed_answer: ["Answer has changed", "grey"], overruled: ["Our own policy, looked at again", "red"], new_entry: ["New entry", "blue"], entry_link: ["Link for an entry we have", "blue"],
   accepted: ["Review accepted on GitHub", "blue"], // only in the history
 };
-const kindOf = (item, payload = parse(item.payload)) => (item.kind === "dispute" && isOwn(item.domain) ? ["Dispute about our own policy", "red"] : item.kind === "first_pr" && payload.trusted ? ["Pull request, trusted reviewer", "blue"] : KIND[item.kind]);
+const kindOf = (item, data, payload = parse(item.payload)) => (item.kind === "new_entry" && own(data.entries, item.domain) ? KIND.entry_link : item.kind === "dispute" && isOwn(item.domain) ? ["Dispute about our own policy", "red"] : item.kind === "first_pr" && payload.trusted ? ["Pull request, trusted reviewer", "blue"] : KIND[item.kind]);
 const nameOf = (item, data) => {
   const e = own(data.entries, item.domain);
   if (e) return e.region === "Worldwide" ? e.name : `${e.name}, ${e.region}`;
@@ -101,7 +101,7 @@ const HELD = {
 
 function rowState(item, user) {
   const who = item.claimed_by ? (item.claimed_by === user.id ? "Claimed by you" : `Claimed by ${item.claimed_name}`) : "Unclaimed";
-  const how = item.problem ? "Came back with a problem" : item.state === "preparing" ? "Claude is working on it" : item.state === "failed" ? "Couldn’t be published" : item.first_by ? "Needs a second person" : item.kind === "dispute" && item.ready ? "Claude’s analysis is ready" : "";
+  const how = item.problem ? "Came back with a problem" : item.state === "preparing" ? "Claude is working on it" : item.state === "failed" ? "Couldn’t be published" : item.first_by ? "Needs a second person" : item.kind === "dispute" && item.ready ? "Claude’s analysis is ready" : parse(item.result).guidance ? "Claude’s guidance is ready" : "";
   return [how, who].filter(Boolean).join(". ");
 }
 
@@ -132,7 +132,7 @@ export async function needsYou(env, user, url) {
   const chosen = asked || sets[show][0]?.id;
   const d = chosen ? await loadItem(env, chosen) : null;
   const row = (r) => {
-    const [text, colour] = kindOf(r);
+    const [text, colour] = kindOf(r, data);
     return `<li><a class="row" href="/?show=${show}&amp;item=${esc(r.id)}#item"${r.id === chosen ? ' aria-current="true"' : ""}><span class="kind ${colour}">${esc(text)}</span><span class="name">${esc(nameOf(r, data))}</span><span class="sub">${esc(rowState(r, user))}</span></a></li>`;
   };
   const tab = (key, text) => `<a class="chip" href="/?show=${key}"${key === show ? ' aria-current="true"' : ""}>${text} ${sets[key].length}</a>`;
@@ -141,7 +141,7 @@ export async function needsYou(env, user, url) {
 ${await acceptedReviews(env, user, data)}<div class="split${asked ? " picked" : ""}"><section class="queue" aria-label="Queue"><ul>${sets[show].map(row).join("") || '<li class="empty">Nothing here.</li>'}</ul>
 ${going.length ? `<h2>Waiting to be published</h2><ul>${going.map((g) => row({ ...g, problem: null })
     .replace(/<span class="sub">[^<]*/, `<span class="sub">${g.state === "publishing" ? "Being published now" : "At the next run, within the hour"}`)).join("")}</ul>` : ""}</section>
-${d?.item ? await itemArticle(env, user, d, data) : asked ? '<article class="item" id="item"><p>That isn’t in the queue any more.</p></article>' : ""}</div>`;
+${d?.item ? await itemArticle(env, user, d, data, url.searchParams.get("policy")) : asked ? '<article class="item" id="item"><p>That isn’t in the queue any more.</p></article>' : ""}</div>`;
 }
 
 const PART = { statement: "Wording", answer: "Answer", name: "Company", country: "Country", role: "Role", data: "What", period: "How long" };
@@ -186,15 +186,15 @@ ${String(review.comment || "").trim() ? `<h4>Their comment</h4><blockquote class
 }
 
 const SAY = {
-  accept: { dispute: "Accept", comment: "Accept", held: "Accept", changed_answer: "Accept", overruled: "Accept", new_entry: "Publish this entry" },
-  release: "Release", dismiss: "Dismiss comment", reject: { changed_answer: "Leave it as it is", overruled: "Leave it as it is", first_pr: "Close it", new_entry: "No entry" },
+  accept: { dispute: "Accept", comment: "Accept", held: "Accept", changed_answer: "Accept", overruled: "Accept", new_entry: "Publish this entry", entry_link: "Publish the changes" },
+  release: "Release", dismiss: "Dismiss comment", reject: { changed_answer: "Leave it as it is", overruled: "Leave it as it is", first_pr: "Close it", new_entry: "No entry", entry_link: "Nothing to change" },
   approve: "Approve", fits: "Fits", doesnt_fit: "Doesn’t fit", cant_tell: "Can’t tell",
 };
 export const sayAction = (action, kind) => (typeof SAY[action] === "string" ? SAY[action] : own(SAY[action], kind) || "Reject");
 function effect(d) {
   const { item, review, current } = d;
   const later = "is published at the next run, within the hour";
-  if (item.kind === "new_entry" && d.entry) return "No entry: it leaves the queue, and nothing is published.";
+  if (item.kind === "new_entry" && d.entry) return "Publish the changes: they are on the website after the next run, within the hour. Nothing to change: it leaves the queue, and our entry stays as it is.";
   const text = {
     dispute: `Accept: the wording above ${later}, and the review counts.${review?.status === "held" ? " Release: the entry shows Disputed, and this stays here." : " The entry shows Disputed until this is settled."} Reject: the review is deleted for good.${isOwn(item.domain) ? " It is about our own policy, so with Reject your reason is published on our entry: don’t say who they are or quote them." : ""}`,
     comment: `Accept: the wording above ${later}. The entry’s other reviews stop counting. Dismiss: the review stays as it was.`,
@@ -211,9 +211,42 @@ function effect(d) {
 // Claude writes into the box above it (manage.js). Greyed out, with the reason beside it, while it can't.
 const writer = (what, text, item, off) => `<div class="writer"><button type="button" class="btn" data-suggest="${what}" data-item="${esc(item.id)}" aria-describedby="why-${what}"${off ? " disabled" : ""}>${text}</button><span class="muted" id="why-${what}" role="status">${esc(off)}</span></div>`;
 
-async function itemArticle(env, user, d, data) {
+// What Claude makes of it, on every item. Advice: the buttons are below it, and nothing is chosen in advance.
+function guidanceBlock(d, off) {
+  const g = guidanceOf(d);
+  const box = (inner) => `<section class="guidance" aria-label="Claude’s guidance"><h3>Claude’s guidance</h3>${inner}</section>`;
+  if (!g) return box(`<p class="muted">${esc(off || (d.result.guide_tries >= 3 ? "Claude couldn’t write this after three tries. It tries again tonight." : "Not written yet. It is usually here within twenty minutes, and you can decide without it."))}</p>`);
+  const choice = g.decision === "unsure" ? "Claude can’t tell" : `Claude would choose: ${sayAction(g.decision, kindFor(d))}`;
+  return box(`<p>${esc(g.about)}</p><h4>${esc(choice)}${g.decision === "unsure" ? "" : ` <span class="muted">(${esc(SURE[g.sure] || SURE.low)})</span>`}</h4>
+<div class="sides"><div class="side-box"><h4>${g.decision === "unsure" ? "For a change" : "For"}</h4><p>${esc(g.case_for)}</p></div><div class="side-box"><h4>Against</h4><p>${esc(g.case_against)}</p></div></div>
+${g.unchecked.length ? `<h4>Not checked</h4><ul>${g.unchecked.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}<p class="muted">Written ${esc(when(g.at))}. It can be wrong. You decide.</p>`);
+}
+
+// A link for an entry that exists: its statements in boxes. Only what was changed is published.
+function changeEntry(d, data, can, asked, edit) {
+  const { payload, item } = d;
+  const all = policiesOf(data.entries, item.domain);
+  const keyOf = (e) => Object.keys(data.entries).find((k) => data.entries[k] === e);
+  const entry = all.find((e) => keyOf(e) === asked) || all.find((e) => keyOf(e) === edit?.key) || all.find((e) => e.policies.some((p) => p.url === payload.url)) || d.entry;
+  const key = keyOf(entry);
+  const mine = edit?.key === key ? edit : null;
+  const known = entry.policies.some((p) => p.url === payload.url);
+  const intro = `<section><p>Someone sent a link to a policy for an entry we have. ${payload.url ? link(payload.url, "Open the policy they sent") : ""}</p>${known ? '<p class="note">Our entry cites this page already. Unless the page has changed, there is nothing to do.</p>' : ""}</section>`;
+  if (!can) return intro;
+  const chips = all.length > 1 ? `<div class="chips" role="group" aria-label="Which policy">${all.map((e) => `<a class="chip" href="/?item=${esc(item.id)}&amp;policy=${esc(keyOf(e))}#item"${e === entry ? ' aria-current="true"' : ""}>${esc(e.region)}</a>`).join("")}</div>` : "";
+  const from = mine?.source.url || (known || !payload.url ? entry.policies[0].url : payload.url);
+  const pages = [...entry.policies.map((p) => [p.url, p.title]), ...(known || !payload.url ? [] : [[payload.url, "The page they sent"]])];
+  const where = (id) => { const e = own(mine?.evidence, id) || {}; return `<div class="passage">${box(`e:${id}:section`, e.section, "Heading", 120)}${box(`e:${id}:from`, e.from, "First words of the passage")}${box(`e:${id}:to`, e.to, "Last words")}</div>`; };
+  return `${intro}<section class="edit"><h3>Change our entry</h3>${hidden("policy", key)}${hidden("policy_version", entry.hash)}${chips}
+<p class="muted">Open what is wrong and correct it. Only what you change is published. For each change, give the first words of the passage, so that people can find it: eight words at most.</p>
+<label>The changes come from<select name="from_url">${pages.map(([url, title]) => `<option value="${esc(url)}"${url === from ? " selected" : ""}>${esc(title)}</option>`).join("")}</select></label>
+${known || !payload.url ? "" : `<div class="passage two">${box("from_title", mine?.source.title, "Title of the page they sent", 120)}${box("from_version", mine?.source.version, "Its date or version", 120)}</div><p class="muted">A page that is new to the entry costs this policy its Bronze medal, until it has been read twice. People’s reviews stop counting with any change.</p>`}
+${entry.statements.map((s) => `<details class="change"${own(mine?.wording, s.id) ? " open" : ""}><summary>${esc(s.label)}<span class="sub">${esc(said(s.current))}</span></summary>${boxes({ id: s.id, proposed: s.current }, mine?.wording)}${where(s.id)}</details>`).join("")}</section>`;
+}
+
+async function itemArticle(env, user, d, data, asked) {
   const { item, payload, work, result } = d;
-  const [kind, colour] = kindOf(item, payload);
+  const [kind, colour] = kindOf(item, data, payload);
   const [no, notes, history] = await Promise.all([
     whyBlocked(env, user, d),
     env.DB.prepare("SELECT r.*, p.name FROM recommendations r JOIN people p ON p.id = r.person_id WHERE r.item_id = ? ORDER BY r.at").bind(item.id).all(),
@@ -233,7 +266,7 @@ async function itemArticle(env, user, d, data) {
     const list = editable(d);
     middle += `<section class="edit"><h3>Wording to publish</h3><p class="muted">${work ? "Claude suggests no change." : "There is no analysis yet. You can settle it without one: read the policy, then change what is wrong."}</p>${list.map((s) => `<fieldset><legend>${esc(s.label)}</legend>${boxes(s, wording)}${isHttps(d.entry.statements.find((x) => x.id === s.id)?.source) ? link(d.entry.statements.find((x) => x.id === s.id).source, "Open the policy") : ""}</fieldset>`).join("")}</section>`;
   }
-  if (item.kind === "new_entry") middle = newEntry(d, data, can, wording?.draft);
+  if (item.kind === "new_entry") middle = d.entry ? changeEntry(d, data, can, asked, wording?.edit) : newEntry(d, data, can, wording?.draft);
   if (item.kind === "first_pr") middle = `<section><h3>${esc(payload.title)}</h3><p>From ${link(`https://github.com/${payload.login}`, payload.login)}. ${link(`https://github.com/${REPO}/pull/${Number(payload.pr)}/files`, `Read pull request #${Number(payload.pr)}`)}</p>
 ${payload.files ? `<ul class="files">${payload.files.map((f) => `<li><code>${esc(f)}</code></li>`).join("")}</ul>` : "<p><strong>GitHub didn’t say which files it changes.</strong> Look there first.</p>"}</section>`;
   if (item.kind === "servers" && d.entry) middle = `<section><div class="sides">${["regions", "transfers"].map((id) => d.entry.statements.find((s) => s.id === id)).filter(Boolean).map((s) => `<div class="side-box policy"><h4>${esc(s.label)}</h4><p>${esc(said(s.current))}</p>${link(s.source, "Open the policy")}</div>`).join("")}</div>
@@ -242,15 +275,17 @@ ${item.first_by ? `<p><strong>${esc(item.first_name)}</strong> says it doesn’t
 
   const github = item.source === "issue" || item.source === "pull" || /^github:#/.test(d.review?.ref || "");
   const act = possible(d, user);
-  const noText = (await whyOff(env)) || whyNoText(d);
+  const claudeOff = await whyOff(env);
+  const noText = claudeOff || whyNoText(d);
+  const kind_ = kindFor(d);
   const off = (a) => a === "accept" && wantsWording && !d.current;
   const form = can ? `<section class="decide">${area("reason", "", isOwn(item.domain) && item.kind === "dispute" ? "Your reason (published if you reject it)" : "Your reason", MAX_REASON)}
 ${writer("reason", "Generate me a reason", item, noText)}
 ${github && decides ? area("reply", "", "A message to post on GitHub (optional, public)", 1000) : ""}
 <div class="btns">${decides ? act.map((a, i) => (a === "reject" && item.source === "review"
     ? `<details class="sure"><summary class="btn">Reject…</summary><p>This can’t be undone.</p>${button(isOwn(item.domain) && item.kind === "dispute" ? "Reject and publish my reason" : "Yes, reject it", { value: a, cls: "no" })}</details>`
-    : button(sayAction(a, item.kind), { value: a, cls: i ? "" : "go", off: off(a) }))).join("")
-    : act.map((a) => `<button class="btn" formaction="/items/${esc(item.id)}/recommend" name="recommend" value="${a}">Recommend: ${esc(sayAction(a, item.kind))}</button>`).join("")}</div>
+    : button(sayAction(a, kind_), { value: a, cls: i ? "" : "go", off: off(a) }))).join("")
+    : act.map((a) => `<button class="btn" formaction="/items/${esc(item.id)}/recommend" name="recommend" value="${a}">Recommend: ${esc(sayAction(a, kind_))}</button>`).join("")}</div>
 <p class="muted">${decides ? esc(effect(d)) : "An editor decides. Your recommendation and any wording you changed are shown to them."}</p></section>` : "";
   const why = no || (others ? `${item.claimed_name} has this one.` : "");
   const small = (path, text) => `<form method="post" action="/items/${esc(item.id)}/${path}"><button class="btn plain">${text}</button></form>`;
@@ -258,8 +293,8 @@ ${github && decides ? area("reply", "", "A message to post on GitHub (optional, 
 <p class="muted">${esc(d.entry?.region ? `${d.entry.region} policy. ` : "")}Here since ${esc(when(item.created_at))}</p></div><div class="claim">${open && !item.claimed_by && !no ? small("claim", "Claim it") : item.claimed_by === user.id ? small("pass", "Pass to someone else") : ""}</div></header>
 ${item.problem ? `<p class="note bad"><strong>It came back:</strong> ${esc(item.problem)}</p>` : ""}${why && open ? `<p class="note">${esc(why)}</p>` : ""}
 ${item.state === "approved" && result.action !== "reject" ? `<form method="post" action="/items/${esc(item.id)}/decide" class="note"><p>Decided. It’s published at the next run.</p>${decides && !no ? button("Undo", { value: "undo" }) : ""}</form>` : ""}
-<form method="post" action="/items/${esc(item.id)}/decide" data-once>${hidden("version", item.version)}${hidden("written", d.written)}${reviewFacts(d)}${middle}${form}</form>
-<section><h3>Notes</h3>${notes.results.map((r) => `<div class="said"><p><strong>${esc(r.name)}</strong> <span class="muted">${esc(when(r.at))}</span>${r.action ? ` recommends <strong>${esc(sayAction(r.action, item.kind))}</strong>` : ""}</p><p class="pre">${esc(r.text)}</p>${r === used ? '<p class="muted">Their wording is in the boxes above.</p>' : ""}</div>`).join("") || '<p class="muted">None yet.</p>'}
+<form method="post" action="/items/${esc(item.id)}/decide" data-once>${hidden("version", item.version)}${hidden("written", d.written)}${open ? guidanceBlock(d, claudeOff) : ""}${reviewFacts(d)}${middle}${form}</form>
+<section><h3>Notes</h3>${notes.results.map((r) => `<div class="said"><p><strong>${esc(r.name)}</strong> <span class="muted">${esc(when(r.at))}</span>${r.action ? ` recommends <strong>${esc(sayAction(r.action, kind_))}</strong>` : ""}</p><p class="pre">${esc(r.text)}</p>${r === used ? '<p class="muted">Their wording is in the boxes above.</p>' : ""}</div>`).join("") || '<p class="muted">None yet.</p>'}
 ${open ? `<form method="post" action="/items/${esc(item.id)}/note" class="inline">${area("text", "", "Add a note for the team", 2000)}${no ? "" : writer("note", "Generate me a note for the team", item, noText)}${button("Add note")}</form>` : ""}</section>
 ${history.results.length ? `<details><summary>What happened so far</summary>${historyList(history.results, data)}</details>` : ""}</article>`;
 }
@@ -292,7 +327,6 @@ function newEntry(d, data, can, suggested) {
   }).join("");
   const intro = `<section><p>${payload.issue ? `Asked for in ${link(`https://github.com/${REPO}/issues/${Number(payload.issue)}`, `issue #${Number(payload.issue)}`)}. ` : item.source === "request" ? "Asked for on the website. " : "A link to its policy was sent through the website. "}${url ? link(url, "Open the policy") : "Nobody has given a link to its policy yet."}</p>
 ${result.agreement ? `<p><strong>Claude read it twice.</strong> The two readings agree on ${result.agreement.agree} of ${result.agreement.of} questions. Check those marked in colour first.</p>${result.problems?.length ? `<p class="note bad">To fix: ${esc(result.problems.join(". "))}</p>` : ""}` : url ? '<p class="muted">Not read yet. You can fill it in yourself.</p>' : ""}</section>`;
-  if (d.entry) return `${intro}<p class="note">There is an entry for this already, and a whole entry can’t be rewritten here yet (docs/MANAGE.md). Read the policy, say in a note what should change, and settle it once the entry is updated.</p>`;
   if (!can) return intro;
   return `${intro}<div class="link-row">${box("url", url, "Link to the privacy policy", 300)}<button class="btn" formaction="/items/${esc(item.id)}/policy">Save the link</button></div>
 <details class="entry"${result.draft || suggested ? " open" : ""}><summary>The entry</summary><p class="muted">Read the whole policy first. Where it is silent, write exactly “${NOT_STATED}”.</p>

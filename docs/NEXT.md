@@ -24,7 +24,7 @@ Added 1 January 2027: **[make collecting policies repeatable](COLLECTING-POLICIE
 Idea from a reviewer, 1 January 2027, **not decided**: keep in the review file which policy the
 reviewer saw: its date, and the country it was opened from. A review already opens the policy fresh, and `review_file.py code` reads the newest code.
 
-Backlog for the dashboard: [AI guidance on everything in the queue](MANAGE.md#guidance-on-everything-in-the-queue) (1 January 2027), [links for an entry that exists](MANAGE.md#links-for-an-entry-that-exists) (1 January 2027), and a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
+Backlog for the dashboard: boxes for the passage in the form for disputes, [before step 9](MANAGE.md#not-built) (1 January 2027), and a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 
 ## The panel in the next feature version
 
