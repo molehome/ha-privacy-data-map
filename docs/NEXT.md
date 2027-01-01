@@ -28,7 +28,7 @@ Backlog for the dashboard: a reply to people whose review file is rejected after
 
 Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
 
-**In `main`, not released (1 January 2027):** [a weight is health data only when it is a body's](DECISIONS.md). The maintainer wants no release for now. Code on `main` [holds up data releases](#releases), so 0.2.1 waits until he numbers the next release. It needs a line in those release notes.
+**In `main`, not released (1 January 2027):** [a weight is health data only when it is a body's](DECISIONS.md). The maintainer is happy for it to go out with the release expected on 9 January. Code on `main` [holds up data releases](#releases), so that one **won't start by itself**: after the sweep that morning, confirm the version number with him, write the notes with a line on this fix, start the Release workflow, and he approves it.
 
 Backlog for the data categories, from the same report (1 January 2027), none decided:
 
