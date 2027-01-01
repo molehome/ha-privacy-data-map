@@ -70,7 +70,7 @@ async function issue(env, event, at, now) {
   }
   if (!["opened", "edited", "reopened", "labeled"].includes(event.action)) return false;
   if (!names.some((l) => ISSUE_LABELS.includes(l)) || it.user?.type === "Bot") return false;
-  const domain = formField(it.body, "Integration domain").replace(/`/g, "").trim().toLowerCase();
+  const domain = (formField(it.body, "Integration") || formField(it.body, "Integration domain")).replace(/`/g, "").trim().toLowerCase();
   const url = line(formField(it.body, "Link to the vendor's privacy policy"), 300);
   return intake(env, {
     kind: "new_entry", source: "issue", ref, version: at, domain: DOMAIN_RE.test(domain) ? domain : "",

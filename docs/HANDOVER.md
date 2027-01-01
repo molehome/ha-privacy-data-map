@@ -26,6 +26,9 @@ Brought up to date on the evening of 31 December 2026, after 0.2.0 went out.
 
 Two small things are his: switch off the daily task "Learning results and 0.2.0 readiness", and perhaps untick "Pushes" on the GitHub webhook. The dashboard ignores them.
 
+**New on 1 January 2027:** some companies show a different policy in each country, at the same address. Telegram, Sense and Fast.com are fixed. [What is left](POLICIES-BY-COUNTRY.md): Google's 11 entries, and a copy of Telegram's EU policy
+from a reviewer there. He has paused his Telegram review until that is in.
+
 **Questions waiting for the maintainer:**
 
 1. Feedparser out, and SMTP into the Waste Collection plan? ([facts](#smtp-and-feedparser-waiting-for-his-answer))

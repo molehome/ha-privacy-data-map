@@ -1,6 +1,6 @@
 name: Review a knowledge-base entry (the older way)
 description: Still works and counts double. The newer way is a pull request, where an AI tool can do the reading. See reviews/README.md.
-title: "Review: <integration domain>"
+title: "Review: <integration>"
 labels: ["kb-review"]
 body:
   - type: markdown
@@ -15,8 +15,8 @@ body:
   - type: input
     id: domain
     attributes:
-      label: Integration domain
-      description: As shown on the entry page, for example `hive`
+      label: Integration
+      description: Its short name, as shown on the entry page, for example `hive`
     validations:
       required: true
   - type: dropdown

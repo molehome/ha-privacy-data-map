@@ -11508,6 +11508,246 @@
      "statement": "At any time, where your data is used with your consent. Earlier use stays lawful."
     }
    },
+   "by_region": {
+    "EU": {
+     "answers": {
+      "access": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Get or download a copy of your personal information, and see account details on the account page."
+      },
+      "advertising": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Used for Netflix marketing and for adverts. Adverts based on your behaviour need your consent here. You can unsubscribe from messages and turn off those adverts in account settings, where offered."
+      },
+      "ai_companies": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "ai_opt_out": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "ai_processing": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "ai_training": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "automated_decisions": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "complain": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "To a data protection authority. Netflix's main office in the EU is in the Netherlands. It asks you to contact it first."
+      },
+      "correction": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Correct or update wrong or old information, including on the account page."
+      },
+      "deletion": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Ask Netflix to delete the personal information it holds about you."
+      },
+      "object_or_limit": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Both: you can object to its use or ask Netflix to restrict it. You may also have a right not to face solely automated decisions with legal or similarly significant effects."
+      },
+      "purposes": {
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Provide and personalise its service, run the business, research and improve it, work with partners, send marketing, support adverts, keep things secure, prevent fraud and follow the law."
+      },
+      "requests": {
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Email privacy@netflix.com, or use netflix.com/account/getmyinfo for a copy."
+      },
+      "sold": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "withdraw_consent": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "At any time, where your data is used with your consent. Earlier use stays lawful."
+      }
+     },
+     "controllers": [
+      {
+       "country": "Not stated",
+       "name": "Netflix (the responsible entity depends on your country)",
+       "role": "controller",
+       "source": "https://help.netflix.com/legal/privacy"
+      }
+     ],
+     "gaps": [
+      "The linked Netflix pages on international transfers, retention, deletion and which Netflix company is responsible have not been read.",
+      "Netflix swaps the last section of this page depending on your country. We read the version for the EEA and UK, opened from the UK on 1 January 2027, not from the EU."
+     ],
+     "policies": [
+      {
+       "title": "Netflix Privacy Statement, as shown in the UK and EEA (fast.com links here)",
+       "url": "https://help.netflix.com/legal/privacy",
+       "version": "Last updated 10 April 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "Netflix companies; suppliers; partners such as TV makers, internet providers and mobile carriers; marketing providers; advertising companies; partners in offers; a buyer in a merger or sale; and others for safety, fraud prevention or legal reasons."
+     },
+     "regions": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "No storage place is given. Netflix, its suppliers and partners work from various countries, and data may be moved to countries other than yours."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "No fixed period: as long as its purposes and the law need, judged by your relationship with Netflix, the kind of data and legal claims. It is then destroyed or de-identified",
+       "source": "https://help.netflix.com/legal/privacy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "IP address, general location worked out from it, device and network details, unique IDs, performance data and cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs, messages to support, and advertising data and likely interests."
+     },
+     "transfers": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "The European Commission's standard contract clauses, with technical and organisational measures. It links to a separate page for the details."
+     }
+    },
+    "GB": {
+     "answers": {
+      "access": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Get or download a copy of your personal information, and see account details on the account page."
+      },
+      "advertising": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Used for Netflix marketing and for adverts. Adverts based on your behaviour need your consent here. You can unsubscribe from messages and turn off those adverts in account settings, where offered."
+      },
+      "ai_companies": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "ai_opt_out": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "ai_processing": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "ai_training": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "automated_decisions": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "complain": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "To the UK's data protection authority, the ICO. Netflix asks you to contact it first."
+      },
+      "correction": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Correct or update wrong or old information, including on the account page."
+      },
+      "deletion": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Ask Netflix to delete the personal information it holds about you."
+      },
+      "object_or_limit": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Both: you can object to its use or ask Netflix to restrict it. You may also have a right not to face solely automated decisions with legal or similarly significant effects."
+      },
+      "purposes": {
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Provide and personalise its service, run the business, research and improve it, work with partners, send marketing, support adverts, keep things secure, prevent fraud and follow the law."
+      },
+      "requests": {
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Email privacy@netflix.com, or use netflix.com/account/getmyinfo for a copy."
+      },
+      "sold": {
+       "answer": "not_stated",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "Not stated in the policy."
+      },
+      "withdraw_consent": {
+       "answer": "yes",
+       "source": "https://help.netflix.com/legal/privacy",
+       "statement": "At any time, where your data is used with your consent. Earlier use stays lawful."
+      }
+     },
+     "controllers": [
+      {
+       "country": "Not stated",
+       "name": "Netflix (the responsible entity depends on your country)",
+       "role": "controller",
+       "source": "https://help.netflix.com/legal/privacy"
+      }
+     ],
+     "gaps": [
+      "The linked Netflix pages on international transfers, retention, deletion and which Netflix company is responsible have not been read.",
+      "Netflix swaps the last section of this page depending on your country. This is the version for the EEA and UK, opened from the UK on 1 January 2027."
+     ],
+     "policies": [
+      {
+       "title": "Netflix Privacy Statement, as shown in the UK and EEA (fast.com links here)",
+       "url": "https://help.netflix.com/legal/privacy",
+       "version": "Last updated 10 April 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "Netflix companies; suppliers; partners such as TV makers, internet providers and mobile carriers; marketing providers; advertising companies; partners in offers; a buyer in a merger or sale; and others for safety, fraud prevention or legal reasons."
+     },
+     "regions": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "No storage place is given. Netflix, its suppliers and partners work from various countries, and data may be moved to countries other than yours."
+     },
+     "retention": [
+      {
+       "data": "Personal information",
+       "period": "No fixed period: as long as its purposes and the law need, judged by your relationship with Netflix, the kind of data and legal claims. It is then destroyed or de-identified",
+       "source": "https://help.netflix.com/legal/privacy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "IP address, general location worked out from it, device and network details, unique IDs, performance data and cookies. With a Netflix account also name, email, payment details, what you watch and play, searches, voice inputs, messages to support, and advertising data and likely interests."
+     },
+     "transfers": {
+      "source": "https://help.netflix.com/legal/privacy",
+      "statement": "The UK's International Data Transfer Agreement or Addendum, with technical and organisational measures. It links to a separate page for the details."
+     }
+    }
+   },
    "categories": [],
    "checked_by": "Claude (AI draft)",
    "controllers": [
@@ -11522,7 +11762,7 @@
    "gaps": [
     "The linked Netflix pages on international transfers, retention, deletion and which Netflix company is responsible have not been read."
    ],
-   "last_checked": "2026-12-30",
+   "last_checked": "2027-01-01",
    "name": "Fast.com",
    "notes": [
     "The integration runs a speed test against Netflix's fast.com servers, which see your IP address.",
@@ -26650,6 +26890,256 @@
      "statement": "Not stated in the policy."
     }
    },
+   "by_region": {
+    "EU": {
+     "answers": {
+      "access": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Ask for a copy of the personal information it holds about you, or have it sent to someone you choose."
+      },
+      "advertising": {
+       "answer": "some",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Marketing, and sharing with the marketing agencies it works with, only if you agree. Opt out from any message, or email privacy@sense.com."
+      },
+      "ai_companies": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "ai_opt_out": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "ai_processing": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Your electricity use is processed with artificial intelligence, to make a virtual model of your home."
+      },
+      "ai_training": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "automated_decisions": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "complain": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "correction": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Ask for wrong information to be corrected."
+      },
+      "deletion": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Ask for your personal information to be deleted, in certain circumstances."
+      },
+      "object_or_limit": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Both, in certain circumstances. You also have a right not to face automated decisions and profiling."
+      },
+      "purposes": {
+       "source": "https://sense.com/gdpr/",
+       "statement": "Run your account and orders, show your electricity use and compare it with others, find ways to save energy, send the alerts you turn on, improve the app, and send marketing if you agree."
+      },
+      "requests": {
+       "source": "https://sense.com/gdpr/",
+       "statement": "Email privacy@sense.com or write to the Privacy Officer, Sense Labs, Inc., 485 Massachusetts Avenue, Cambridge, MA 02139."
+      },
+      "sold": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "withdraw_consent": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "At any time, where your data is used with your consent."
+      }
+     },
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Sense Labs, Inc. and its subsidiaries",
+       "role": "controller",
+       "source": "https://sense.com/gdpr/"
+      },
+      {
+       "country": "GB",
+       "name": "Sense Labs International Ltd",
+       "role": "UK subsidiary, registered with the UK data protection authority",
+       "source": "https://sense.com/gdpr/"
+      }
+     ],
+     "gaps": [
+      "Opened from the UK, Sense's privacy link leads to this notice. It also covers the EEA, but we haven't opened the link from there (1 January 2027)."
+     ],
+     "policies": [
+      {
+       "title": "Sense Global Privacy Notice (UK and EEA)",
+       "url": "https://sense.com/gdpr/",
+       "version": "Last updated 16 September 2022"
+      }
+     ],
+     "recipients": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Suppliers and its own group; marketing agencies, if you agree; energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a buyer of the business."
+     },
+     "regions": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Electricity data sent to its servers is stored in the United States. Data may also be stored and processed in the UK, the EU, Australia and other countries."
+     },
+     "retention": [
+      {
+       "data": "Personal data",
+       "period": "No fixed period: as long as needed for the reason it was collected, and a reasonable time after you close your account, for legal duties",
+       "source": "https://sense.com/gdpr/"
+      }
+     ],
+     "stated_data": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Detailed electricity use and guesses at which devices are running, partly sent to its servers; name, address, email, phone, username and password; details of your appliances and connected devices; location; app use and crashes; and orders. Card details go straight to the payment company."
+     },
+     "transfers": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Only to countries the EU or UK considers adequate, or under contracts approved by the European Commission or the UK government. Its US servers use the EU's standard contract clauses."
+     }
+    },
+    "GB": {
+     "answers": {
+      "access": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Ask for a copy of the personal information it holds about you, or have it sent to someone you choose."
+      },
+      "advertising": {
+       "answer": "some",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Marketing, and sharing with the marketing agencies it works with, only if you agree. Opt out from any message, or email privacy@sense.com."
+      },
+      "ai_companies": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "ai_opt_out": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "ai_processing": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Your electricity use is processed with artificial intelligence, to make a virtual model of your home."
+      },
+      "ai_training": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "automated_decisions": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "complain": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "correction": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Ask for wrong information to be corrected."
+      },
+      "deletion": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Ask for your personal information to be deleted, in certain circumstances."
+      },
+      "object_or_limit": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Both, in certain circumstances. You also have a right not to face automated decisions and profiling."
+      },
+      "purposes": {
+       "source": "https://sense.com/gdpr/",
+       "statement": "Run your account and orders, show your electricity use and compare it with others, find ways to save energy, send the alerts you turn on, improve the app, and send marketing if you agree."
+      },
+      "requests": {
+       "source": "https://sense.com/gdpr/",
+       "statement": "Email privacy@sense.com or write to the Privacy Officer, Sense Labs, Inc., 485 Massachusetts Avenue, Cambridge, MA 02139."
+      },
+      "sold": {
+       "answer": "not_stated",
+       "source": "https://sense.com/gdpr/",
+       "statement": "Not stated in the policy."
+      },
+      "withdraw_consent": {
+       "answer": "yes",
+       "source": "https://sense.com/gdpr/",
+       "statement": "At any time, where your data is used with your consent."
+      }
+     },
+     "controllers": [
+      {
+       "country": "US",
+       "name": "Sense Labs, Inc. and its subsidiaries",
+       "role": "controller",
+       "source": "https://sense.com/gdpr/"
+      },
+      {
+       "country": "GB",
+       "name": "Sense Labs International Ltd",
+       "role": "UK subsidiary, registered with the UK data protection authority",
+       "source": "https://sense.com/gdpr/"
+      }
+     ],
+     "gaps": [
+      "Opened from the UK, Sense's privacy link leads to this notice. It also covers the EEA, but we haven't opened the link from there (1 January 2027)."
+     ],
+     "policies": [
+      {
+       "title": "Sense Global Privacy Notice (UK and EEA)",
+       "url": "https://sense.com/gdpr/",
+       "version": "Last updated 16 September 2022"
+      }
+     ],
+     "recipients": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Suppliers and its own group; marketing agencies, if you agree; energy, home insurance and home service companies, anonymised or with your consent; authorities, or to protect rights and safety; and a buyer of the business."
+     },
+     "regions": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Electricity data sent to its servers is stored in the United States. Data may also be stored and processed in the UK, the EU, Australia and other countries."
+     },
+     "retention": [
+      {
+       "data": "Personal data",
+       "period": "No fixed period: as long as needed for the reason it was collected, and a reasonable time after you close your account, for legal duties",
+       "source": "https://sense.com/gdpr/"
+      }
+     ],
+     "stated_data": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Detailed electricity use and guesses at which devices are running, partly sent to its servers; name, address, email, phone, username and password; details of your appliances and connected devices; location; app use and crashes; and orders. Card details go straight to the payment company."
+     },
+     "transfers": {
+      "source": "https://sense.com/gdpr/",
+      "statement": "Only to countries the EU or UK considers adequate, or under contracts approved by the European Commission or the UK government. Its US servers use the EU's standard contract clauses."
+     }
+    }
+   },
    "categories": [
     "energy",
     "occupancy"
@@ -26664,7 +27154,7 @@
     }
    ],
    "domain": "sense",
-   "last_checked": "2026-12-30",
+   "last_checked": "2027-01-01",
    "name": "Sense",
    "policies": [
     {
@@ -31878,6 +32368,281 @@
      "statement": "Not stated in the policy."
     }
    },
+   "by_region": {
+    "EU": {
+     "answers": {
+      "access": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "advertising": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "ai_companies": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "ai_opt_out": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "ai_processing": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "ai_training": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "automated_decisions": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "complain": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "correction": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "deletion": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "object_or_limit": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "purposes": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "requests": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "sold": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      },
+      "withdraw_consent": {
+       "answer": "not_checked",
+       "source": "https://telegram.org/privacy",
+       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+      }
+     },
+     "controllers": [
+      {
+       "country": "Not stated",
+       "name": "Not known yet. The EU version hasn't been read",
+       "role": "Not stated",
+       "source": "https://telegram.org/privacy"
+      }
+     ],
+     "gaps": [
+      "The same address shows a different policy depending on your country. We could open the UK version and the one shown elsewhere, but not the EU one (1 January 2027)."
+     ],
+     "notes": [
+      "Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls are end-to-end encrypted."
+     ],
+     "policies": [
+      {
+       "title": "Telegram Privacy Policy (EU)",
+       "url": "https://telegram.org/privacy",
+       "version": "Not read yet. A reader in the EU saw a last change on 11 December 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://telegram.org/privacy",
+      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+     },
+     "regions": {
+      "source": "https://telegram.org/privacy",
+      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+     },
+     "retention": [
+      {
+       "data": "Personal data",
+       "period": "Not known yet. Telegram shows people in the EU a different version, which we haven't read.",
+       "source": "https://telegram.org/privacy"
+      }
+     ],
+     "stated_data": {
+      "source": "https://telegram.org/privacy",
+      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+     },
+     "transfers": {
+      "source": "https://telegram.org/privacy",
+      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+     },
+     "user_controls": []
+    },
+    "GB": {
+     "answers": {
+      "access": {
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Ask for a copy of all the data it stores, which you can also move to another company."
+      },
+      "advertising": {
+       "answer": "no",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "It says it doesn't use your data to target adverts. Adverts in public channels depend only on what the channel is about."
+      },
+      "ai_companies": {
+       "answer": "some",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Only if you use them: text you have translated may go to Google or Microsoft, and voice and video messages you turn into text may go to Google. The policy doesn't call this AI, and says they use it for nothing else."
+      },
+      "ai_opt_out": {
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Not stated in the policy."
+      },
+      "ai_processing": {
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Not stated in the policy."
+      },
+      "ai_training": {
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Not stated in the policy."
+      },
+      "automated_decisions": {
+       "answer": "some",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "An optional face scan, which stays on your device, estimates whether you are over 18. The result decides if you can see some content. The policy doesn't call this an automated decision."
+      },
+      "complain": {
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "To national data protection authorities. Complaints to Telegram itself can go to its UK representative, EDPO UK."
+      },
+      "correction": {
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Ask for wrong or incomplete data to be corrected."
+      },
+      "deletion": {
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Anyone can delete their account, which removes all messages, media and contacts from the cloud. A message deleted only for yourself stays in the other person's history."
+      },
+      "object_or_limit": {
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Both: you can object to its use or ask for it to be restricted."
+      },
+      "purposes": {
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Deliver and sync your chats, build features such as suggested contacts, keep accounts secure, stop spam and abuse, and check whether you are old enough for some content."
+      },
+      "requests": {
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Contact support in the app under Settings > Ask a Question. For UK GDPR requests and complaints, use the form of its UK representative, EDPO UK, at https://edpo.com/uk-gdpr-data-request/."
+      },
+      "sold": {
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Not stated in the policy."
+      },
+      "withdraw_consent": {
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Not stated in the policy."
+      }
+     },
+     "controllers": [
+      {
+       "country": "Not stated",
+       "name": "Telegram Messenger Inc.",
+       "role": "controller; outside the UK, with a UK representative (EDPO UK Ltd, London)",
+       "source": "https://telegram.org/privacy/gb"
+      }
+     ],
+     "notes": [
+      "Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls are end-to-end encrypted.",
+      "Home Assistant uses a bot. Much of what the policy lists belongs to your own account in the Telegram app instead, such as contacts, birthday, call log, delivery details and the channels you follow.",
+      "The policy never says whether data is sold. It does promise that your data isn't used to target adverts or for other commercial purposes."
+     ],
+     "policies": [
+      {
+       "title": "Telegram Privacy Policy (UK)",
+       "url": "https://telegram.org/privacy/gb",
+       "version": "Last change listed 11 December 2026"
+      }
+     ],
+     "recipients": {
+      "source": "https://telegram.org/privacy/gb",
+      "statement": "People you message and the developers of bots you use; group companies in the British Virgin Islands and Dubai; Google or Microsoft for translation and Google for voice-to-text, if you use them; and authorities, who may get a crime suspect's IP address and phone number under a valid order."
+     },
+     "regions": {
+      "source": "https://telegram.org/privacy/gb",
+      "statement": "For people who signed up in the UK or EEA, data centres in the Netherlands, on servers Telegram owns. It doesn't say where other people's data is kept."
+     },
+     "retention": [
+      {
+       "data": "Personal data in general",
+       "period": "As long as needed to provide the service",
+       "source": "https://telegram.org/privacy/gb"
+      },
+      {
+       "data": "Data collected to fight spam and abuse (IP address, devices, username history)",
+       "period": "Up to 12 months",
+       "source": "https://telegram.org/privacy/gb"
+      },
+      {
+       "data": "Inactive accounts and everything in them",
+       "period": "Deleted after 18 months by default; you can change the period",
+       "source": "https://telegram.org/privacy/gb"
+      },
+      {
+       "data": "Deleted and edited messages in supergroups",
+       "period": "48 hours",
+       "source": "https://telegram.org/privacy/gb"
+      }
+     ],
+     "stated_data": {
+      "source": "https://telegram.org/privacy/gb",
+      "statement": "Phone number, profile name and picture; messages, photos, videos and files in cloud chats; contacts if you sync them; location you share; email for login codes; IP address, devices and username history; and the result of an optional age check. Bots get the public profile, messages and language of people who use them."
+     },
+     "transfers": {
+      "source": "https://telegram.org/privacy/gb",
+      "statement": "For its group companies, standard contract clauses approved by the European Commission. Messages also go to the people you write to, who may be outside the EEA."
+     },
+     "user_controls": [
+      {
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Stop syncing contacts or delete them from Telegram's servers in Settings > Privacy & Security > Data Settings."
+      },
+      {
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Turn off \"Suggest Frequent Contacts\" and delete its data in the same place."
+      },
+      {
+       "source": "https://telegram.org/privacy/gb",
+       "statement": "Choose how long your account can be inactive before it is deleted."
+      }
+     ]
+    }
+   },
    "categories": [],
    "checked_by": "Claude (AI draft)",
    "controllers": [
@@ -31889,14 +32654,16 @@
     }
    ],
    "domain": "telegram_bot",
-   "last_checked": "2026-12-30",
+   "last_checked": "2027-01-01",
    "name": "Telegram bot",
    "notes": [
-    "Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls are end-to-end encrypted."
+    "Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls are end-to-end encrypted.",
+    "Home Assistant uses a bot. Much of what the policy lists belongs to your own account in the Telegram app instead, such as contacts, birthday, call log, delivery details and the channels you follow.",
+    "The policy never says whether data is sold. It does promise that private chats and contact lists aren't used for adverts or other commercial purposes, and that data used to choose adverts isn't given to anyone, advertisers included."
    ],
    "policies": [
     {
-     "title": "Telegram Privacy Policy",
+     "title": "Telegram Privacy Policy (the version shown outside the UK and EU)",
      "url": "https://telegram.org/privacy",
      "version": "Last change listed 21 August 2026"
     }

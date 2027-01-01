@@ -13,7 +13,8 @@ body:
   - type: input
     id: domain
     attributes:
-      label: Integration domain
+      label: Integration
+      description: Its short name in Home Assistant
       placeholder: e.g. hive
     validations:
       required: true

@@ -34,11 +34,16 @@ python scripts/review_file.py new ring gb --login your-name --write # an empty r
 python scripts/review_file.py check reviews/ring/gb/your-name.yaml  # after filling it in
 ```
 
+`ring` is the integration's short name in Home Assistant, shown under its name on the website.
+
+**Check the date first.** Some companies show a different policy in each country, at the same address. `show` prints the title and date of the one we
+read. If yours isn't that one, [tell us](https://github.com/molehome/ha-privacy-data-map/issues/new) before you review it.
+
 Read the whole policy first: [how to read one](../docs/READING-POLICIES.md). Then open a pull request with only your review files, 10 at most.
 
 ## The file
 
-`reviews/<domain>/<region>/<your GitHub name>.yaml`, all in lower case. The region is `main` for the entry's main policy, or `eu`, `gb`,
+`reviews/<integration>/<region>/<your GitHub name>.yaml`, all in lower case. The region is `main` for the entry's main policy, or `eu`, `gb`,
 `us`, `ca` or `au` where the entry has a separate one. The form is in [schema.json](schema.json).
 
 ```yaml

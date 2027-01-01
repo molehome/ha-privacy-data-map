@@ -1,7 +1,7 @@
-"""Review files: reviews/<domain>/<region or main>/<github login>.yaml.
+"""Review files: reviews/<integration>/<region or main>/<github login>.yaml.
 
-    python scripts/review_file.py show <domain> [region]
-    python scripts/review_file.py new <domain> [region] --login NAME [--write] [--into DIR]
+    python scripts/review_file.py show <integration> [region]
+    python scripts/review_file.py new <integration> [region] --login NAME [--write] [--into DIR]
     python scripts/review_file.py check [file ...]
 
 "show" lists each question, our answer, its source and the servers in the code. "new" prints a review with
@@ -69,6 +69,7 @@ class Entry(NamedTuple):
     author: str
     servers: list[dict]
     servers_version: str
+    policies: list[dict]
 
 
 def servers(domain: str) -> tuple[list[dict], str]:
@@ -104,6 +105,7 @@ def entry(domain: str, region: str = "main") -> Entry | None:
         str(data.get("checked_by") or ""),
         hosts,
         servers_version,
+        view["data"].get("policies") or [],
     )
 
 
@@ -297,7 +299,7 @@ def check(raw: bytes, path: str, today: date | None = None) -> Result:
         return Result(
             None,
             [
-                "The file isn't at reviews/domain/region/login.yaml, all in lower case, with a "
+                "The file isn't at reviews/integration/region/login.yaml, all in lower case, with a "
                 f"region of {', '.join(REGIONS)}."
             ],
         )
@@ -362,7 +364,18 @@ def show(e: Entry) -> str:
         q["field"]: q["question"]
         for q in yaml.safe_load((KB / "_questions.yaml").read_text())
     }
-    lines = [f"{e.name}, {e.label} (folder: {e.region})", ""]
+    lines = [
+        f"{e.name}, {e.label} (folder: {e.region})",
+        "",
+        "[policies] What we read:",
+    ]
+    for p in e.policies:
+        lines += [f"  {p['title']}. {p['version']}", f"    {p['url']}"]
+    lines += [
+        "  One address can show a different policy in each country. If the title or the date",
+        "  you see isn't the one above, stop: see step 3 of reviews/PROMPT.md.",
+        "",
+    ]
     for s in e.statements:
         question = asked.get(s["id"]) or asked.get(s["id"].split(".")[0]) or s["label"]
         lines += [f"[{s['id']}] {question}", f"  We say: {s['text']}"]
@@ -386,7 +399,7 @@ def _pick(args: argparse.Namespace) -> Entry:
         raise SystemExit(
             f"No policy for that. This entry has: {', '.join(there)}"
             if there
-            else "There is no entry with that domain in kb/."
+            else "There is no entry for that integration in kb/."
         )
     return entry(args.domain, region)
 
@@ -433,7 +446,7 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("show", "new"):
         sub = commands.add_parser(name)
-        sub.add_argument("domain")
+        sub.add_argument("domain", metavar="integration")
         sub.add_argument("region", nargs="?", default="main")
         if name == "new":
             sub.add_argument("--login", required=True)

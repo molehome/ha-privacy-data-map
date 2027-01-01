@@ -61,7 +61,7 @@ test("a GitHub name is found by its picture when GitHub's API is busy", async ()
 const REPO = { full_name: "molehome/ha-privacy-data-map" };
 const nowIso = (ms = 0) => new Date(Date.now() + ms).toISOString();
 const issue = (more = {}, action = "opened") => ({ action, repository: REPO, issue: { number: 5, title: "Add Gadget", updated_at: nowIso(), labels: [{ name: "knowledge-base" }], user: { id: 77, login: "rita", type: "User" },
-  body: "### Integration domain\n\ngadget\n\n### Link to the vendor's privacy policy\n\nhttps://gadget.com/privacy\n", ...more } });
+  body: "### Integration\n\ngadget\n\n### Link to the vendor's privacy policy\n\nhttps://gadget.com/privacy\n", ...more } });
 const pull = (more = {}, action = "opened") => ({ action, repository: REPO, pull_request: { number: 9, title: "Review of thing", updated_at: nowIso(), labels: [], draft: false, user: { id: 77, login: "Rita", type: "User" }, base: { ref: "main" }, head: { sha: "c".repeat(40) }, ...more } });
 const hook = (event, { secret = env.WEBHOOK_SECRET, name = event.pull_request ? "pull_request" : "issues", signature, body = JSON.stringify(event), delivery = "1" } = {}) =>
   call(env, "/hooks/github", { method: "POST", origin: null, body, headers: { "x-github-event": name, "x-github-delivery": delivery, "x-hub-signature-256": signature ?? `sha256=${createHmac("sha256", secret).update(body).digest("hex")}` } });

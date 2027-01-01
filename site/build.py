@@ -1168,7 +1168,7 @@ def review_page(x: dict, v: dict | None = None) -> str:
     </div>
   </form>
   <p class="fine">Prefer GitHub? <a href="{REPO}/issues/new?template=kb_review.yml&amp;title=Review:+{e(v["key"])}">Review it on GitHub</a>
-  (integration domain: <code>{e(v["key"])}</code>).
+  (integration: <code>{e(v["key"])}</code>).
   A review from a GitHub account counts double.</p>
 </article>"""
     return page(

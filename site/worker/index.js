@@ -538,7 +538,7 @@ async function githubReview(request, env) {
 
   const entry = own(await kb(env, env.SITE_ORIGIN), body.domain);
   const reject = rejecter(env, ref);
-  if (!entry) return reject(`There is no entry called \`${String(body.domain || "").slice(0, 60)}\`. Use the integration domain shown on its page.`);
+  if (!entry) return reject(`There is no entry called \`${String(body.domain || "").slice(0, 60)}\`. Use the integration's short name, shown on its page.`);
   if (!body.checked_all || !body.not_author) return reject("Both confirmation boxes need ticking.");
   const answers = body.all_match ? Object.fromEntries(entry.statements.map((id) => [id, "yes"])) : { github: "no" };
   return await storeGithubReview(env, { ref, reviewer, domain: body.domain, entry, login: body.login, created: body.account_created_at, answers,

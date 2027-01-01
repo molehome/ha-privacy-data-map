@@ -1335,10 +1335,14 @@
  },
  "telegram_bot": {
   "agreed": 8,
+  "kept": {
+   "day": "2027-01-01",
+   "why": "Only the title and notes changed: which version this is, and promises that were already in the policy read twice"
+  },
   "of": 13,
   "read": "saved",
   "settled": "2026-12-30",
-  "version": "6c29d262c210c358"
+  "version": "0f26c4bd689e953c"
  },
  "tessie": {
   "agreed": 11,

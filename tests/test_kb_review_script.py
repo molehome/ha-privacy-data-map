@@ -115,3 +115,8 @@ def test_withdrawal_says_who_closed_the_issue() -> None:
 def test_held_review_is_explained() -> None:
     text = kb_review.message("reviewer", "hive", {"status": "held"})
     assert "waits for a maintainer" in text
+
+
+def test_reads_the_label_of_either_form() -> None:
+    new = BODY.replace("### Integration domain", "### Integration")
+    assert kb_review.parse(new) == kb_review.parse(BODY)

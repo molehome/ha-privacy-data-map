@@ -1,6 +1,6 @@
 # Knowledge base
 
-One YAML file per Home Assistant integration domain (`kb/<domain>.yaml`), recording what the vendor itself says happens to data sent to its service. It is bundled into each release as `custom_components/privacy_data_map/kb.json`; the integration never fetches entries. (The only download it can make is opt-in live medal updates, off by default, which change medal levels and nothing else.)
+One YAML file per Home Assistant integration (`kb/<domain>.yaml`), recording what the vendor itself says happens to data sent to its service. It is bundled into each release as `custom_components/privacy_data_map/kb.json`; the integration never fetches entries. (The only download it can make is opt-in live medal updates, off by default, which change medal levels and nothing else.)
 
 ## Rules
 
@@ -43,6 +43,16 @@ Each entry covers what users in each region actually agree to:
 - The website shows every region and guesses the visitor's from their browser. Each region's policy is reviewed
   and earns its medal separately: in reviews and `kb/medals.json` the main block is `domain` and a regional block
   is `domain@us` (lower case).
+
+### One address, several policies
+
+Some companies show a different policy in each country **at the same address**. Found on 1 January 2027, because a reviewer in the Netherlands saw another
+Telegram policy than we had read. So:
+
+- Before `scope: global`, open the page from two places, such as the UK and the US, and check that our passages are on both. An address that names a country
+  (`en-gb`, `gl=uk`) needs its other versions opened too.
+- If they differ, write a block for each region we could open. For a region we know is different but couldn't open, every answer is `not_checked`, and `gaps` says why.
+- What was checked, and what is left: [docs/KB-QUEUE.md](../docs/POLICIES-BY-COUNTRY.md).
 
 ## Reviews and medals
 

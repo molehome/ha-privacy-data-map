@@ -57,3 +57,129 @@ policies:
       section: Questions
       from: If you have any questions about this
       to: Cambridge, MA 02139
+  EU:
+    controllers.0:
+      section: Global Privacy Notice
+      from: Sense is a data controller because we
+      to: when delivering our services
+    controllers.1:
+      section: Global Privacy Notice
+      from: Sense Labs International Ltd, our UK subsidiary
+      to: UK Information Commissioners Office
+    stated_data:
+      section: Product Data
+      from: The Sense monitor collects detailed data about
+      to: servers, where it is stored
+    recipients:
+      section: Sharing of Your Personal Data
+      from: We may share your personal data with third
+      to: business or assets to another company
+    regions:
+      section: Product Data
+      from: These servers are located in the USA
+    transfers:
+      section: International Transfers of Personal Data
+      from: we will only transfer your personal data
+      to: within the EEA and/or UK as applicable
+    retention.0:
+      section: How long do we keep your data for?
+      from: We will only keep your data for
+      to: legal and regulatory obligations
+    answers.purposes:
+      section: Profile Data
+      from: When providing our service to you
+      to: like a stove
+    answers.advertising:
+      section: Direct Marketing Data
+      from: we ask you to set your marketing
+      to: third party marketing agencies we work with
+    answers.ai_processing:
+      section: Profile Data
+      from: process it using artificial intelligence
+      to: virtual model of your home
+    answers.access:
+      section: Your Data Protection Rights
+      from: you can request a copy of
+      to: information we hold on you
+    answers.correction:
+      section: Your Data Protection Rights
+      from: you can request to have it corrected
+    answers.deletion:
+      section: Your Data Protection Rights
+      from: you can ask us to delete your
+      to: information in certain circumstances
+    answers.object_or_limit:
+      section: Your Data Protection Rights
+      from: you may object to our processing of
+      to: in certain circumstances
+    answers.withdraw_consent:
+      section: Your Data Protection Rights
+      from: you can notify us that you want
+      to: withdraw consent any time
+    answers.requests:
+      section: Questions about this Policy
+      from: If you have any questions about this
+      to: Cambridge, MA 02139
+  GB:
+    controllers.0:
+      section: Global Privacy Notice
+      from: Sense is a data controller because we
+      to: when delivering our services
+    controllers.1:
+      section: Global Privacy Notice
+      from: Sense Labs International Ltd, our UK subsidiary
+      to: UK Information Commissioners Office
+    stated_data:
+      section: Product Data
+      from: The Sense monitor collects detailed data about
+      to: servers, where it is stored
+    recipients:
+      section: Sharing of Your Personal Data
+      from: We may share your personal data with third
+      to: business or assets to another company
+    regions:
+      section: Product Data
+      from: These servers are located in the USA
+    transfers:
+      section: International Transfers of Personal Data
+      from: we will only transfer your personal data
+      to: within the EEA and/or UK as applicable
+    retention.0:
+      section: How long do we keep your data for?
+      from: We will only keep your data for
+      to: legal and regulatory obligations
+    answers.purposes:
+      section: Profile Data
+      from: When providing our service to you
+      to: like a stove
+    answers.advertising:
+      section: Direct Marketing Data
+      from: we ask you to set your marketing
+      to: third party marketing agencies we work with
+    answers.ai_processing:
+      section: Profile Data
+      from: process it using artificial intelligence
+      to: virtual model of your home
+    answers.access:
+      section: Your Data Protection Rights
+      from: you can request a copy of
+      to: information we hold on you
+    answers.correction:
+      section: Your Data Protection Rights
+      from: you can request to have it corrected
+    answers.deletion:
+      section: Your Data Protection Rights
+      from: you can ask us to delete your
+      to: information in certain circumstances
+    answers.object_or_limit:
+      section: Your Data Protection Rights
+      from: you may object to our processing of
+      to: in certain circumstances
+    answers.withdraw_consent:
+      section: Your Data Protection Rights
+      from: you can notify us that you want
+      to: withdraw consent any time
+    answers.requests:
+      section: Questions about this Policy
+      from: If you have any questions about this
+      to: Cambridge, MA 02139

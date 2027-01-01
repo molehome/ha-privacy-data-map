@@ -29,7 +29,12 @@ def sections(body: str) -> dict[str, str]:
 
 def parse(body: str) -> dict:
     s = sections(body)
-    domain = s.get("Integration domain", "").strip().strip("`").lower()
+    domain = (
+        (s.get("Integration") or s.get("Integration domain", ""))
+        .strip()
+        .strip("`")
+        .lower()
+    )
     result = s.get("Result", "")
     details = s.get("Details", "")
     boxes = s.get("Confirmation", "")
@@ -111,9 +116,9 @@ def payload_for(event: dict, account_created_at: str | None) -> dict | None:
 def message(login: str, domain: str, result: dict) -> str:
     if result.get("status") == "withdrawn":
         return "This review no longer counts."
-    # Only repeat the domain if it looks like a real integration domain: no markup, no @mentions.
+    # Only repeat the domain if it looks like a real one: no markup, no @mentions.
     if not SAFE_DOMAIN.match(domain or ""):
-        return "Thanks. We couldn't record this review: the integration domain isn't valid. Edit the issue to fix it."
+        return "Thanks. We couldn't record this review: that isn't an integration's short name. Edit the issue to fix it."
     status = result.get("status")
     page = f"{SITE}/kb/{domain}/"
     if status == "counted":

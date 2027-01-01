@@ -24,6 +24,7 @@ This page is the whole standard. A review that misses one point below doesn't co
 
 - The policy the company publishes itself, for the service the integration uses. Not a summary, a news story, another AI's answer or an old copy in an archive.
 - **Each region's policy is a review of its own.** Reading the UK one says nothing about the US one.
+- **The version that region's people see.** The same address can show another one elsewhere. A policy read from the wrong country isn't that region's policy.
 - If the policy covers only the company's website, say so in `gaps`. It can still get Bronze: the medal is for how it was read, not for how good it is.
 - **Documentation isn't a policy.** It can answer what it covers. Everything else is `not_checked`.
 

@@ -4,6 +4,8 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-01 | **Reviewers check that they see the version we read, before the first question.** `show` prints its title and date, and a policy that differs by country gets a block for each region | Maintainer, after a reviewer in the Netherlands got another Telegram policy than we had, at the same address. His review would have counted against a page he never sees |
+| 2027-01-01 | **People read "integration", not "domain".** The field stays `domain` in files and code. Forms sent with the old label still work | A reviewer: Home Assistant shows people integrations. We also use "domain" for internet addresses |
 | 2026-12-31 | **Reviews accepted on GitHub are shown on the dashboard until someone has seen them, and their issues can be closed from there**, always as completed | Maintainer. The issues stayed open and nothing told him about them. "Not planned" would withdraw a review that counts. The button shows only while publishing runs, because that job does the closing: the dashboard itself can't write to GitHub |
 | 2026-12-31 | **DNS lookups and medal downloads are set up in the panel, not under Configure.** For the next feature version, planned in [NEXT.md](NEXT.md#the-panel-in-the-next-feature-version) | Maintainer. The DNS tab only shows once it is set up, so people never learn that it exists, and the medal switch is in two places |
 | 2026-12-31 | **A review counts as soon as one person has looked at its servers**, also when they say "doesn't fit". That finding still needs a second person | Maintainer. While he is alone nobody could be the second, so the review stayed on hold although its sender did nothing wrong |

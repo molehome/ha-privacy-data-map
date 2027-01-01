@@ -303,3 +303,13 @@ def test_reviewers_are_sent_to_the_prompt_first() -> None:
         first = text.split("\n## ")[1]
         assert first.startswith("Are you here to review an entry?"), name
         assert "reviews/PROMPT.md) and nothing below" in first, name
+
+
+def test_show_says_which_policy_was_read() -> None:
+    """One address can show another policy in each country, so a reviewer compares these first."""
+    e = rf.entry("telegram_bot", "gb")
+    text = rf.show(e)
+    for policy in e.policies:
+        for part in ("title", "version", "url"):
+            assert policy[part] in text
+    assert text.index(e.policies[0]["version"]) < text.index("[controllers.0]")

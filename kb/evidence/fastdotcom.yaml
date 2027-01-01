@@ -65,3 +65,125 @@ policies:
       section: Your Privacy Rights
       from: For any other requests, or if you
       to: receive a verified request
+  EU:
+    controllers.0:
+      section: Contacting Us
+      from: Information about the specific Netflix entity
+      to: in certain countries) is available at
+    stated_data:
+      section: The Categories of Personal Information We Collect
+      from: We collect information about your computer or
+      to: and other unique identifiers
+    recipients:
+      section: Who We Disclose Personal Information To
+      from: We share your personal information among the
+      to: to support advertisements
+    regions:
+      section: International Transfers of Personal Information
+      from: Netflix operates from various countries around
+      to: those where you reside
+    transfers:
+      section: Supplemental Privacy Disclosures for EEA/UK
+      from: For transfers from the EEA, these include
+      to: Standard Contractual Clauses
+    retention.0:
+      section: Retention of Personal Information
+      from: Our retention of personal information is based
+      to: when it is no longer required
+    answers.purposes:
+      section: How We Use Your Personal Information
+      from: We use your personal information to provide
+      to: and to communicate with you
+    answers.advertising:
+      section: Supplemental Privacy Disclosures for EEA/UK
+      from: We rely on consent to collect and
+      to: to support Behavioral Advertising
+    answers.access:
+      section: Your Privacy Rights
+      from: You have a right to confirm whether
+      to: we process about you
+    answers.correction:
+      section: Your Privacy Rights
+      from: You may also correct or update out-of-date
+      to: or inaccurate personal information
+    answers.deletion:
+      section: Your Privacy Rights
+      from: request that we delete personal information that
+      to: we hold about you
+    answers.object_or_limit:
+      section: Your Privacy Rights
+      from: You can object to or request that
+      to: processing of your personal information
+    answers.withdraw_consent:
+      section: Your Privacy Rights
+      from: you can withdraw your consent at any
+      to: conducted prior to your withdrawal
+    answers.complain:
+      section: Supplemental Privacy Disclosures for EEA/UK
+      from: You have the right to complain to
+      to: any questions or concerns
+    answers.requests:
+      section: Your Privacy Rights
+      from: For any other requests, or if you
+      to: please contact privacy@netflix.com
+  GB:
+    controllers.0:
+      section: Contacting Us
+      from: Information about the specific Netflix entity
+      to: in certain countries) is available at
+    stated_data:
+      section: The Categories of Personal Information We Collect
+      from: We collect information about your computer or
+      to: and other unique identifiers
+    recipients:
+      section: Who We Disclose Personal Information To
+      from: We share your personal information among the
+      to: to support advertisements
+    regions:
+      section: International Transfers of Personal Information
+      from: Netflix operates from various countries around
+      to: those where you reside
+    transfers:
+      section: Supplemental Privacy Disclosures for EEA/UK
+      from: For transfers from the UK, these include
+      to: International Data Transfer Addendum
+    retention.0:
+      section: Retention of Personal Information
+      from: Our retention of personal information is based
+      to: when it is no longer required
+    answers.purposes:
+      section: How We Use Your Personal Information
+      from: We use your personal information to provide
+      to: and to communicate with you
+    answers.advertising:
+      section: Supplemental Privacy Disclosures for EEA/UK
+      from: We rely on consent to collect and
+      to: to support Behavioral Advertising
+    answers.access:
+      section: Your Privacy Rights
+      from: You have a right to confirm whether
+      to: we process about you
+    answers.correction:
+      section: Your Privacy Rights
+      from: You may also correct or update out-of-date
+      to: or inaccurate personal information
+    answers.deletion:
+      section: Your Privacy Rights
+      from: request that we delete personal information that
+      to: we hold about you
+    answers.object_or_limit:
+      section: Your Privacy Rights
+      from: You can object to or request that
+      to: processing of your personal information
+    answers.withdraw_consent:
+      section: Your Privacy Rights
+      from: you can withdraw your consent at any
+      to: conducted prior to your withdrawal
+    answers.complain:
+      section: Supplemental Privacy Disclosures for EEA/UK
+      from: You have the right to complain to
+      to: any questions or concerns
+    answers.requests:
+      section: Your Privacy Rights
+      from: For any other requests, or if you
+      to: please contact privacy@netflix.com
