@@ -38,10 +38,7 @@ Backlog for the data categories, from the same report (1 January 2027), none dec
 
 Backlog for DNS lookups, from a Pi-hole user's questions on Reddit (1 January 2027), not started:
 
-- **Read more than one DNS server, for AdGuard Home and Pi-hole alike.** The maintainer agreed on 1 January 2027 that it should be built for both. No version is set. Today one server and one sign-in are saved. Neither has clustering in its normal releases, so a main server and a backup keep separate query logs, and lookups that go to the second are missed. The tools people use to keep two alike (adguardhome-sync, nebula-sync) copy settings, not logs.
-  - **Needs:** a second server on the setup screen with its own sign-in, both logs read as one, and a clear answer when only one of them can be reached. Build it once for any two servers, not once for each kind.
-  - **Find out first:** how often Home Assistant really uses the second server.
-  - **Check:** Pi-hole 7.0, in beta, adds clustering. If its members share a query log, reading one is enough. TelltaleDNS already answers for its whole cluster.
+- **Read two DNS servers, in any mix** of TelltaleDNS, AdGuard Home and Pi-hole, such as a Pi-hole with TelltaleDNS as its backup. Agreed by the maintainer on 1 January 2027. **The design is written and waits for his approval, with four questions at the end: [TWO-DNS-SERVERS.md](TWO-DNS-SERVERS.md).** Don't build it before. Still to find out: how often Home Assistant really uses the second server, and whether members of a Pi-hole 7.0 cluster share a query log.
 - **Suggest `172.30.32.3` for Pi-hole too.** Setup adds Home Assistant's own DNS service to the list of addresses for AdGuard Home (`_may_share_machine` in `config_flow.py`), but not for Pi-hole, which can also run on the same machine. It can be typed in by hand today. Not decided. Wait until a user says which address their Pi-hole sees, then add the suggestion, a test, and a row in the [guide](GUIDE.md#dns-lookups-off-by-default).
 
 ## What keeps it useful
@@ -74,7 +71,8 @@ Agreed by the maintainer on 31 December 2026, not started. A beta comes first. N
 3. **Remove asks first** and says what goes: what was learned, the saved token or password, and DNS community sharing, which can't do without it.
 4. **Medal downloads and DNS community sharing are turned on and off in the panel only**, on one tab, each with what it sends. They leave Configure. Someone who had them on keeps them on.
 5. Configure keeps the DNS form, and says where the rest is. So does the text shown at first setup, the README, the guide, the website and the privacy notice, wherever they mention Configure.
-6. Test on invented homes: nothing set up, only medals, DNS with and without sharing, and updating from 0.2.0 with each of them on.
+6. **Leave room for two servers** on the DNS tab ([design](TWO-DNS-SERVERS.md), waiting for approval).
+7. Test on invented homes: nothing set up, only medals, DNS with and without sharing, and updating from 0.2.0 with each of them on.
 
 ## State
 

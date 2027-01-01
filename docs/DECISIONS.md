@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-01 | **DNS lookups will read two servers, in any mix of the kinds we support** ([design](TWO-DNS-SERVERS.md), not approved or built yet) | Maintainer, after a Pi-hole user asked on Reddit. A backup keeps its own log, and it needn't be the same kind as the main one |
 | 2027-01-01 | **People who help are thanked in the README**, with the All Contributors table: reports, ideas, testing and entries, not only code ([how](../CONTRIBUTING.md#credit)). Reviews stay with points and medals. Made with its command-line tool, not its GitHub app | Maintainer. GitHub's own list counts only commits. The app would need write access to the repository |
 | 2027-01-01 | **We lead with the alerts, not the map**: in the README, and in posts. The map stays at the centre of the product | Maintainer. A map is read once and changes slowly. Being told about a change is a reason to keep it installed |
 | 2027-01-01 | **Every release waits for the maintainer's approval, data releases too** ([MANAGE.md](MANAGE.md#release-approval)). They are still prepared and started by themselves | Maintainer: "I never want a release to go out without my approval". Replaces the exception for data of 31 December |
