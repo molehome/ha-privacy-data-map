@@ -105,18 +105,19 @@ document.querySelector("form[data-enrol-mail]")?.addEventListener("submit", (eve
 // Claude writes a reason or a note into the box above the button. Nothing is sent until the person does that.
 for (const b of document.querySelectorAll("button[data-suggest]")) {
   const label = b.textContent;
-  const [says, box] = [document.getElementById(`why-${b.dataset.suggest}`), b.form.elements[b.dataset.suggest === "reason" ? "reason" : "text"]];
+  const [says, box] = [document.getElementById(`why-${b.dataset.suggest}`), b.form.elements[{ reason: "reason", note: "text", reply: "reply" }[b.dataset.suggest]]];
   let last = "";
   b.addEventListener("click", async () => {
     b.disabled = true;
     b.textContent = "Claude is writing…";
     says.textContent = "This can take a minute.";
     try {
-      const out = await post(`/items/${b.dataset.item}/suggest`, { what: b.dataset.suggest });
+      const out = await post(`/items/${b.dataset.item}/suggest`, { what: b.dataset.suggest, ...(b.dataset.suggest === "reply" ? { reason: b.form.elements.reason.value } : {}) });
       // What someone typed stays. Only Claude's own last text is replaced.
       const typed = box.value.trim() && box.value !== last ? `${box.value.trim()}\n\n` : "";
       box.value = (typed + out.text).slice(0, box.maxLength);
       last = typed ? "" : box.value;
+      box.dispatchEvent(new Event("input"));
       says.textContent = `${out.for ? `Written by Claude, for “${out.for}”.` : "Written by Claude."} Check it and change it before you use it.`;
       box.focus();
     } catch (err) {
@@ -127,9 +128,26 @@ for (const b of document.querySelectorAll("button[data-suggest]")) {
   });
 }
 
+// A no needs its reason. Said here too, so that nothing typed is lost on the way to the server and back.
+if (document.querySelector('[data-suggest="reply"]')) {
+  const why = document.querySelector('textarea[name="reply"]');
+  why.addEventListener("input", () => why.setCustomValidity(""));
+  for (const no of document.querySelectorAll('button[value="reject"]')) no.addEventListener("click", (event) => {
+    if (why.value.trim().length >= 15) return;
+    event.preventDefault();
+    why.setCustomValidity("Tell them why, in a sentence or two. Nobody gets a no without a reason.");
+    why.reportValidity();
+  });
+  // Any other button doesn't need one.
+  for (const other of why.form.querySelectorAll('button:not([value="reject"])')) other.addEventListener("click", () => why.setCustomValidity(""));
+}
+
 // The message that goes to GitHub, as it is typed.
 document.querySelector('textarea[name="reply"]')?.addEventListener("input", (event) => {
-  for (const el of document.querySelectorAll("[data-standard]")) el.textContent = event.target.value.trim() || el.dataset.standard;
+  for (const el of document.querySelectorAll("[data-standard]")) {
+    const [words, typed] = [el.dataset.standard, event.target.value.trim()];
+    el.textContent = words.includes("{why}") ? words.replace("{why}", () => typed || "(what you write above)") : typed ? `${words}\n\n${typed}` : words;
+  }
 });
 
 // On a phone the menu scrolls sideways: show where we are.

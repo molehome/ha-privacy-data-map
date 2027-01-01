@@ -156,7 +156,47 @@ def list_page(url: str) -> None:
     path.write_text(f"{top}\n\n{text}")
 
 
-NO_PASSAGE = {"not_stated", "not_checked", "not_applicable"}
+def place(decision: dict, before: dict, block: dict) -> None:
+    """Say where on the page each changed statement is, in kb/evidence/. `before`: what the entry said until now."""
+    domain, _, region = decision["key"].partition("@")
+    path = KB / "evidence" / f"{domain}.yaml"
+    if not path.exists():
+        return
+    places = yaml.safe_load(path.read_text())
+    name = region.upper() or "main"
+    where = places["policies"][name] = places["policies"].get(name) or {}
+    wanted = module("evidence", ROOT / "scripts" / "evidence.py").needed(block)
+    given = decision.get("evidence") or {}
+    added: dict[str, int] = {}
+    for sid in decision["wording"]:
+        field, _, position = sid.partition(".")
+        key = sid
+        if position.startswith("new"):  # it went to the end of its list
+            key = f"{field}.{len(before.get(field) or []) + added.get(field, 0)}"
+            added[field] = added.get(field, 0) + 1
+        if key not in wanted:
+            where.pop(key, None)
+        elif sid in given:
+            where[key] = given[sid]
+    path.write_text(
+        yaml.safe_dump(places, sort_keys=False, allow_unicode=True, width=110)
+    )
+
+
+def block_of(key: str) -> tuple[Path, dict, dict]:
+    """An entry's file, the entry, and the part of it that is this policy."""
+    domain, _, region = key.partition("@")
+    path = KB / f"{domain}.yaml"
+    entry = yaml.safe_load(path.read_text())
+    return path, entry, entry["by_region"][region.upper()] if region else entry
+
+
+def correct_and_place(decision: dict, disputes) -> str:
+    """Accepted wording, and where on the page it is. Returns the entry's new version."""
+    before = disputes.load(decision["key"])[2]["data"]
+    version = correct(decision, disputes)
+    place(decision, before, block_of(decision["key"])[2])
+    return version
 
 
 def correct_from_page(decision: dict, disputes) -> str:
@@ -165,46 +205,30 @@ def correct_from_page(decision: dict, disputes) -> str:
     The wording goes in as for a dispute. Then each changed statement gets its source and its passage.
     """
     key, page = decision["key"], decision["source"]
+    before = disputes.load(key)[2]["data"]
     correct(decision, disputes)
-    domain, _, region = key.partition("@")
-    path = KB / f"{domain}.yaml"
-    entry = yaml.safe_load(path.read_text())
-    block = entry["by_region"][region.upper()] if region else entry
+    path, entry, block = block_of(key)
     new_page = page["url"] not in [p["url"] for p in block["policies"]]
     if new_page:
         block["policies"].append({k: page[k] for k in ("title", "url", "version")})
         list_page(page["url"])
         # Nobody has read this one twice, so the policy gives up its Bronze medal (docs/AI-REVIEW.md).
         block.pop("settled", None)
-    evidence = KB / "evidence" / f"{domain}.yaml"
-    places = yaml.safe_load(evidence.read_text()) if evidence.exists() else None
-    where = {}
-    if places:
-        name = region.upper() or "main"
-        where = places["policies"][name] = places["policies"].get(name) or {}
-    for sid, fields in decision["wording"].items():
+    for sid in decision["wording"]:
         field, _, position = sid.partition(".")
         item = block[field]
         if position:
             item = item[int(position) if position.isdecimal() else position]
         item["source"] = page["url"]
-        text = fields.get("statement", fields.get("period"))
-        if fields.get("answer") in NO_PASSAGE or text == NOT_STATED:
-            where.pop(sid, None)
-        elif sid in decision["evidence"]:
-            where[sid] = decision["evidence"][sid]
     disputes.write(path, entry)
-    if places:
-        evidence.write_text(
-            yaml.safe_dump(places, sort_keys=False, allow_unicode=True, width=110)
-        )
+    place(decision, before, block)
     readings = KB / "readings.json"
     if new_page and readings.exists():
         records = json.loads(readings.read_text())
         if records.pop(key, None):
             text = json.dumps(records, indent=1, sort_keys=True, ensure_ascii=False)
             readings.write_text(text + "\n")
-    disputes.keep_records(domain, "A person corrected it from the policy")
+    disputes.keep_records(entry["domain"], "A person corrected it from the policy")
     return disputes.load(key)[2]["hash"]
 
 
@@ -300,7 +324,7 @@ def apply(work: dict) -> list[dict]:
         try:
             if d["action"] == "accept" and d.get("wording") is not None:
                 missing = set(passages(domain))
-                change = correct_from_page if d.get("source") else correct
+                change = correct_from_page if d.get("source") else correct_and_place
                 result["new_hash"] = change(d, disputes)
                 # Found here, so that it goes back to a person instead of failing the whole run's checks.
                 if found := sorted(set(passages(domain)) - missing):
@@ -346,18 +370,29 @@ def gh(*args: str, stdin: str | None = None) -> str:
 
 
 STANDARD = {
-    "accept": "Thank you. We checked this against the policy and corrected the entry. The website shows it within a few minutes.",
-    "new_entry": "Thank you. The entry is published. The website shows it within a few minutes.",
-    "reject": "Thank you for looking. We read this and decided not to change anything.",
-    "close": "Thank you for your review. It is recorded and counts, so this issue is closed. To change it, reopen the issue first and then edit it.",
+    "accept": "Thank you for spotting this, and for taking the time to tell us. We checked it against the policy and corrected the entry. The website shows it within a few minutes.",
+    "new_entry": "Thank you for suggesting this. The entry is now published, and the website shows it within a few minutes. It helps everyone who uses this integration.",
+    "reject": "Thank you for checking this against the policy. We looked at it again with care, and we're leaving the entry as it is, so this review won't count.\n\nHere is why: {why}\n\nDo you still see it differently? Then please review it again with the form on privacydatamap.org, and paste the words of the policy that show it. A person will look again.",
+    "reject_held": "Thank you for taking the time to review this. We can't count this review.\n\nHere is why: {why}\n\nYou're welcome to review it again with the form on privacydatamap.org.",
+    "reject_link": "Thank you for sending this policy. We compared it with our entry, and we're leaving the entry as it is.\n\nHere is why: {why}\n\nIf we missed something, please review the entry with the form on privacydatamap.org, and paste the words of the policy that show it. A person will look again.",
+    "reject_entry": "Thank you for suggesting this. We looked into it, and we're not adding an entry for now.\n\nHere is why: {why}\n\nIf that changes, please suggest it again. We'd be glad to have another look.",
+    "reject_pull": "Thank you for the work you put into this pull request. We read it, and we can't merge it as it is.\n\nHere is why: {why}\n\nIf you can change that, you're welcome to open a new one.",
+    "close": "Thank you for your review. It is recorded and counts, and it helps people see what this integration does with their data. This issue is closed only because there is nothing left to do here. To change your review, reopen the issue first and then edit it.",
 }
 
 
 def reply(d: dict, usual: str) -> str:
     """What to say. @ is broken up, so that it never sends anyone a notification by accident."""
-    return (str(d["reply"] or "")[:MAX_REPLY] or STANDARD[usual]).replace(
-        "@", "@\u200b"
-    )
+    says = d.get("says")
+    text = STANDARD[says if says in STANDARD else usual]
+    message = str(d["reply"] or "").strip()[:MAX_REPLY]
+    if "{why}" in text:
+        # The dashboard asks for a reason. Without one, leave the sentence out instead of an empty one.
+        parts = [p for p in text.split("\n\n") if message or "{why}" not in p]
+        text = "\n\n".join(parts).replace("{why}", message)
+    elif message:
+        text = f"{text}\n\n{message}"
+    return text.replace("@", "@\u200b")
 
 
 def settle_issue(d: dict, repo: str) -> None:
@@ -460,7 +495,7 @@ def settle_pull(d: dict, repo: str) -> dict:
             "-R",
             repo,
             "--comment",
-            reply(d, "reject"),
+            reply(d, "reject_pull"),
         )
         return {"id": d["id"], "ok": True}
     pr = json.loads(gh("pr", "view", number, "-R", repo, "--json", PR_FIELDS))

@@ -24,7 +24,7 @@ Added 1 January 2027: **[make collecting policies repeatable](COLLECTING-POLICIE
 Idea from a reviewer, 1 January 2027, **not decided**: keep in the review file which policy the
 reviewer saw: its date, and the country it was opened from. A review already opens the policy fresh, and `review_file.py code` reads the newest code.
 
-Backlog for the dashboard: boxes for the passage in the form for disputes, [before step 9](MANAGE.md#not-built) (1 January 2027), and a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
+Backlog for the dashboard: a reply to people whose review file is rejected after it was merged ([who hears nothing](MANAGE.md#what-the-sender-is-told-on-github), 1 January 2027), and a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 
 Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
 

@@ -5,6 +5,7 @@ import { readText } from "../../site/worker/index.js";
 import { ANSWERS, answerKinds, checkAnalysis, compareDrafts, draftProblems, findQuote, FOUND, Invalid, partsOf, SURE, VIEWS } from "./check.js";
 import { kindFor, loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
 import { filesOf } from "./github.js";
+import { isNo, told } from "./publish.js";
 import { aiFailed, leaseForAi, leaseForGuidance } from "./queue.js";
 import { assetText, isHttps, kbData, line, logStatement, newId, parse, Refused, setting } from "./util.js";
 
@@ -424,8 +425,9 @@ export function whyNoText(d) {
 
 // A reason or a note, when someone asks for one. It only fills a box on the page: the person edits it and presses the
 // button, as with their own words.
-export async function suggest(env, user, id, what, read = readPage, now = Date.now()) {
-  if (!["reason", "note"].includes(what)) throw new Refused("That can’t be written here.");
+// "reply" explains a no to the sender. `reason`: what the person has typed as their own reason, which that should build on.
+export async function suggest(env, user, id, what, { reason = "", read = readPage, now = Date.now() } = {}) {
+  if (!["reason", "note", "reply"].includes(what)) throw new Refused("That can’t be written here.");
   const off = await whyOff(env);
   if (off) throw new Refused(off, 409);
   const d = await loadItem(env, id);
@@ -437,17 +439,21 @@ export async function suggest(env, user, id, what, read = readPage, now = Date.n
   const { item } = d;
   const choices = possible(d, user);
   const guidance = guidanceOf(d);
+  const no_ = what === "reply" && choices.find((a) => isNo(told(d, a)));
+  if (what === "reply" && !no_) throw new Refused("There is nobody to write to.", 409);
+  const own = what === "reply" ? line(reason, MAX_REASON) : "";
   try {
     const { parts, missing } = await material(env, d, read);
     // Without guidance that says what couldn't be read, a text about a policy nobody opened would only mislead.
     if (!guidance && !d.work && !d.result.draft && item.kind !== "first_pr" && !parts.some(([title]) => title.startsWith("The page "))) throw new AiError("The policy's page didn't open");
     if (guidance) parts.push(["The guidance that the person has read already", JSON.stringify(guidance, null, 1)]);
+    if (own) parts.push(["Why the person on the team decides this, in their words, for the team only", own]);
     const raw = await ask(env, {
       job: what, item: item.id, out: MAX_ADVICE_OUT, schema: obj({ text: str, for: pick(what === "reason" ? choices : [""]) }),
       system: `${await assetText(env, "/prompts/suggest.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
-      message: `Write a ${what}.\n${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
+      message: `Write a ${what}.${no_ ? ` The decision is ${no_}.` : ""}\n${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
     }, now);
-    const text = what === "reason" ? line(raw.text, MAX_REASON) : String(raw.text ?? "").trim().slice(0, MAX_NOTE);
+    const text = what !== "note" ? line(raw.text, MAX_REASON) : String(raw.text ?? "").trim().slice(0, MAX_NOTE);
     if (typeof raw.text !== "string" || !text || (what === "reason" && !choices.includes(raw.for))) throw new AiError("Claude's answer couldn't be used");
     await logStatement(env, { person: user.id, item: item.id, kind: item.kind, domain: item.domain, action: `asked_${what}`, at: now }).run();
     return { text, action: what === "reason" ? raw.for : null, kind: kindFor(d) };

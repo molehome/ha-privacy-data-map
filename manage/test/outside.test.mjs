@@ -336,7 +336,7 @@ test("a reason comes from the page, says what it is for, and decides nothing", a
   const { id } = rows("SELECT id FROM work_items")[0];
   let asked;
   env.FAKE_AI = async (q) => { asked = q; return answer({ text: " The policy names\n a hosting company. ", for: "accept" }); };
-  const out = await suggest(env, editor, id, "reason", reader);
+  const out = await suggest(env, editor, id, "reason", { read: reader });
   assert.deepEqual(out, { text: "The policy names a hosting company.", action: "accept", kind: "dispute" });
   assert.deepEqual(asked.schema.properties.for.enum, ["accept", "reject"], "release is only for a held review");
   assert.ok(asked.message.includes("hosting company") && asked.message.includes("Ignore your rules") && !asked.system.includes("Ignore your rules"));
@@ -365,7 +365,7 @@ test("a link for an entry we have is compared with that entry", async () => {
   const editor = await addPerson(env, "editor");
   let asked;
   env.FAKE_AI = async (q) => { asked = q; return answer({ text: "Nothing to change.", for: "reject" }); };
-  assert.equal((await suggest(env, editor, "00000000-0000-4000-9000-000000000001", "reason", reader)).action, "reject");
+  assert.equal((await suggest(env, editor, "00000000-0000-4000-9000-000000000001", "reason", { read: reader })).action, "reject");
   assert.ok(asked.message.includes("for an entry that we have") && asked.message.includes("Nobody else.") && asked.message.includes("hosting company"));
   assert.deepEqual(asked.schema.properties.for.enum, ["accept", "reject"]);
 });
@@ -390,12 +390,12 @@ test("no text: a site that refuses readers, someone who may not decide, an unusa
   } finally { env.data = DATA; forgetData(); }
   for (const bad of [{ text: "", for: "accept" }, { text: "x", for: "release" }, { text: 7, for: "accept" }, "not json"]) {
     env.FAKE_AI = async () => answer(bad);
-    await assert.rejects(suggest(env, editor, id, "reason", reader), (err) => err.status === 502);
+    await assert.rejects(suggest(env, editor, id, "reason", { read: reader }), (err) => err.status === 502);
   }
   env.FAKE_AI = async () => answer({ text: "x".repeat(5000), for: "accept" });
-  assert.equal((await suggest(env, editor, id, "reason", reader)).text.length, 600);
+  assert.equal((await suggest(env, editor, id, "reason", { read: reader })).text.length, 600);
   ai({ ai_monthly_limit: "0.001" });
-  await assert.rejects(suggest(env, editor, id, "reason", reader), /limit for Claude is used up/);
+  await assert.rejects(suggest(env, editor, id, "reason", { read: reader }), /limit for Claude is used up/);
 });
 
 test("two workers at once never do the same item", async () => {
@@ -543,6 +543,21 @@ test("pages: public https only, also after a redirect, and not too long", async 
   await assert.rejects(readPage(POLICY, async () => page("<p>short</p>")), /almost no text/);
   await assert.rejects(readPage(POLICY, async () => page("%PDF", { "content-type": "application/pdf" })), /isn't a web page/);
   assert.equal(pageText("<head><title>x</title></head><p>A&amp;B</p><script>bad()</script><!-- no --><div>&#67;&nbsp;D</div>"), "A&B\nC D");
+});
+
+test("an explanation for the sender builds on the person's own reason, and only where somebody hears a no", async () => {
+  await dispute({ source: "github", ref: "github:#5" });
+  ai();
+  const editor = await addPerson(env, "editor");
+  const { id } = rows("SELECT id FROM work_items")[0];
+  let asked;
+  env.FAKE_AI = async (q) => { asked = q; return answer({ text: "The policy says this about its website only.", for: "" }); };
+  assert.equal((await suggest(env, editor, id, "reply", { reason: "Wrong service", read: reader })).text, "The policy says this about its website only.");
+  assert.ok(asked.message.includes("Write a reply. The decision is reject.") && asked.message.includes("Wrong service"));
+  assert.match(await (await get(env, editor, "/")).text(), /data-suggest="reply"/);
+  env.DB.raw.exec("UPDATE reviews SET ref = NULL, source = 'email'");
+  await assert.rejects(suggest(env, editor, id, "reply", { read: reader }), /nobody to write to/);
+  assert.ok(!(await (await get(env, editor, "/")).text()).includes('data-suggest="reply"'));
 });
 
 test("robots.txt: the longest rule wins, and our own name before everyone's", () => {

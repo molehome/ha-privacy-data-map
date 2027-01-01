@@ -38,14 +38,14 @@ export async function claimApproved(env, now = Date.now()) {
   for (const w of results) {
     const result = parse(w.result);
     const payload = parse(w.payload);
-    const base = { id: w.id, kind: w.kind, action: result.action, key: w.domain, reply: result.reply || "" };
+    const base = { id: w.id, kind: w.kind, action: result.action, key: w.domain, reply: result.reply || "", says: result.says || null };
     if (w.source === "review" && result.action === "accept") {
       // Changed or withdrawn since it was accepted: the reviewer has the last word.
       if (!w.wording || w.review_at !== w.confirmed_at) {
         await DB.prepare("UPDATE work_items SET state = ?2, lease = NULL, lease_until = NULL, problem = 'The review changed after this was accepted.' WHERE id = ?1").bind(w.id, w.confirmed_at ? "needs_decision" : "done").run();
         continue;
       }
-      out.push({ ...base, wording: parse(w.wording), entry_hash: w.read_hash, issue: issueOf(w.review_ref) });
+      out.push({ ...base, wording: parse(w.wording), entry_hash: w.read_hash, evidence: result.evidence || {}, issue: issueOf(w.review_ref) });
     } else if (w.source === "review") {
       const gone = await DB.prepare("SELECT ref FROM withdrawn WHERE by_maintainer = 1 AND ref LIKE 'github:#%' AND domain = ? AND withdrawn_at = ?").bind(w.domain, w.updated_at).first();
       out.push({ ...base, issue: issueOf(gone?.ref) });
@@ -54,7 +54,7 @@ export async function claimApproved(env, now = Date.now()) {
       out.push({ ...base, key: result.key, wording: result.wording, entry_hash: result.entry_hash, source: result.source, evidence: result.evidence, issue: payload.issue || null });
     } else if (w.kind === "first_pr") out.push({ ...base, pr: payload.pr, login: payload.login, head: result.head });
     else if (w.kind === "new_entry") out.push({ ...base, issue: payload.issue || null, title: payload.title || "", draft: result.draft || null });
-    else out.push({ ...base, wording: result.wording, entry_hash: result.entry_hash, issue: null });
+    else out.push({ ...base, wording: result.wording, entry_hash: result.entry_hash, evidence: result.evidence || {}, issue: null });
   }
   out.push(...(await toClose(env, AT_ONCE - out.length, now)));
   // What doesn't fit waits for the next run. The first always fits: decide.js limits each.
@@ -77,20 +77,26 @@ export function takeBack(env, id, when) {
 }
 // What publish_decisions.py says on GitHub when nobody wrote a message. The same words as its STANDARD: a test compares them.
 export const STANDARD = {
-  accept: "Thank you. We checked this against the policy and corrected the entry. The website shows it within a few minutes.",
-  new_entry: "Thank you. The entry is published. The website shows it within a few minutes.",
-  reject: "Thank you for looking. We read this and decided not to change anything.",
-  close: "Thank you for your review. It is recorded and counts, so this issue is closed. To change it, reopen the issue first and then edit it.",
+  accept: "Thank you for spotting this, and for taking the time to tell us. We checked it against the policy and corrected the entry. The website shows it within a few minutes.",
+  new_entry: "Thank you for suggesting this. The entry is now published, and the website shows it within a few minutes. It helps everyone who uses this integration.",
+  reject: "Thank you for checking this against the policy. We looked at it again with care, and we're leaving the entry as it is, so this review won't count.\n\nHere is why: {why}\n\nDo you still see it differently? Then please review it again with the form on privacydatamap.org, and paste the words of the policy that show it. A person will look again.",
+  reject_held: "Thank you for taking the time to review this. We can't count this review.\n\nHere is why: {why}\n\nYou're welcome to review it again with the form on privacydatamap.org.",
+  reject_link: "Thank you for sending this policy. We compared it with our entry, and we're leaving the entry as it is.\n\nHere is why: {why}\n\nIf we missed something, please review the entry with the form on privacydatamap.org, and paste the words of the policy that show it. A person will look again.",
+  reject_entry: "Thank you for suggesting this. We looked into it, and we're not adding an entry for now.\n\nHere is why: {why}\n\nIf that changes, please suggest it again. We'd be glad to have another look.",
+  reject_pull: "Thank you for the work you put into this pull request. We read it, and we can't merge it as it is.\n\nHere is why: {why}\n\nIf you can change that, you're welcome to open a new one.",
+  close: "Thank you for your review. It is recorded and counts, and it helps people see what this integration does with their data. This issue is closed only because there is nothing left to do here. To change your review, reopen the issue first and then edit it.",
 };
-// What someone on GitHub gets for each decision: { text, then } or null for nothing. It follows decide() and claimApproved().
+// What someone on GitHub gets for each decision: { key, then } or null for nothing. It follows decide() and claimApproved().
+// Every no has a place for the reason, and decide() asks for one: nobody is turned down without hearing why.
 export function told(d, action) {
   const { item, review, payload } = d;
-  if (item.kind === "first_pr") return action === "reject" ? { text: STANDARD.reject, then: "the pull request is closed" } : null;
+  if (item.kind === "first_pr") return action === "reject" ? { key: "reject_pull", then: "The pull request is closed" } : null;
   const issue = item.source === "review" ? issueOf(review?.ref) : item.kind === "new_entry" ? payload.issue : null;
   if (!issue || !["accept", "reject"].includes(action) || (item.kind === "held" && action === "accept")) return null;
-  if (action === "reject") return { text: STANDARD.reject, then: "the issue is closed as not planned" };
-  return { text: item.kind === "new_entry" && !d.entry ? STANDARD.new_entry : STANDARD.accept, then: "the issue is closed as completed" };
+  if (action === "reject") return { key: item.kind === "held" ? "reject_held" : item.kind !== "new_entry" ? "reject" : d.entry ? "reject_link" : "reject_entry", then: "The issue is closed as not planned" };
+  return { key: item.kind === "new_entry" && !d.entry ? "new_entry" : "accept", then: "The issue is closed as completed" };
 }
+export const isNo = (says) => Boolean(says?.key.startsWith("reject"));
 const issueOf = (ref) => Number(/^github:#(\d+)$/.exec(ref || "")?.[1]) || null;
 
 // What became of each. Nothing counts as published until the live site shows it.

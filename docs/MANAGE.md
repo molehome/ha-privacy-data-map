@@ -103,6 +103,7 @@ The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard
 - **Any other link** shows our statements in boxes, for the region you choose. Only what you change is published (`editFrom()` in `decide.js`, `correct_from_page()` in `publish_decisions.py`).
 - **Each change says where it comes from:** the page, and the first words of the passage.
 - **A page that is new to the entry** is added to its policies, and that policy gives up Bronze until it has been read twice. With a page we cite already, Bronze stays, as after an accepted dispute.
+- **Disputes have the same boxes** for where a correction is on the page, since later that day. They are filled in from Claude's analysis if its words are on the page we cite. They are needed only when we said nothing about it until now.
 - Rewriting a whole entry was considered and left out: it would drop other regions, `gaps` and evidence.
 
 ### A reason or a note from Claude
@@ -118,9 +119,15 @@ The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard
 
 ### What the sender is told on GitHub
 
-**Asked for by the maintainer on 1 January 2027.** For something that came from GitHub, a coloured box under the buttons says what each of them posts there, and what closes. It changes as you type a message. Reasons are never posted.
+**Asked for by the maintainer on 1 January 2027.** For something that came from GitHub, a coloured box under the buttons says what each of them posts there, and what closes. It changes as you type. "Your reason" is never posted.
 
-The words are in `STANDARD`, in `publish.js` and in `publish_decisions.py`. A test compares the two. Which button posts what is `told()` in `publish.js`: change it together with `decide()`.
+- **Nobody gets a no without a reason** (maintainer: "blind rejection is never good"). Rejecting needs "Why not, for the sender". It is posted after "Here is why:", between a thank-you and how to try again.
+- **"Generate me an explanation"** writes it, from your own reason if you typed one, and from the policy. Like the other two buttons, it waits for Claude.
+- **With a yes**, a few words are optional and come after the thank-you.
+- **How to try again is the form on the website.** GitHub doesn't let someone reopen an issue that we closed, and `site/worker/index.js` refuses a second GitHub review of the same version after a rejection.
+- The words are in `STANDARD`, in `publish.js` and in `publish_decisions.py`. A test compares the two. Which button posts what is `told()` in `publish.js`: change it together with `decide()`.
+
+**Who still hears nothing:** people who reviewed by email, because we don't keep the address, and people whose review file is rejected after it was merged. The page says so. For the second, we could comment on their pull request: not built (1 January 2027).
 
 ### Trusting a reviewer
 
@@ -226,7 +233,7 @@ because he starts the releases himself. `data-release` has no rules. **Deleting 
 - **Someone who left asks for their name to be replaced:** set `people.name` to "a former team member" for them, with the maintainer's yes. The history shows names from there. The history itself can't be changed. A reason that someone typed can still hold a name.
 - **Someone invited who never joins** stays in `people`, with a fingerprint, until an owner removes them. Nothing does that by itself.
 - **"Email preview" at Cloudflare stays off.** On, it keeps a copy of every invitation and sign-in code for about 7 days.
-- **Not in it yet: Claude.** Before Claude is turned on, it has to say that a review's answers, comment and pasted text, our entry, the policy's page and the review files of a pull request go to Anthropic's API to prepare an analysis or [guidance](#claudes-guidance-on-everything), or [a reason or note](#a-reason-or-a-note-from-claude) when someone on the team asks for one, that no fingerprint, address or GitHub name is sent, and where Anthropic processes it and how long it keeps it, from its current terms.
+- **Not in it yet: Claude in the dashboard.** [The proposed text](PRIVACY-NOTICE-CLAUDE.md) waits for the maintainer. Before Claude is turned on, it has to say that a review's answers, comment and pasted text, our entry, the policy's page and the review files of a pull request go to Anthropic's API to prepare an analysis or [guidance](#claudes-guidance-on-everything), or [a reason or note](#a-reason-or-a-note-from-claude) when someone on the team asks for one, that no fingerprint, address or GitHub name is sent, and where Anthropic processes it and how long it keeps it, from its current terms.
 - **Before the first person is invited:** if they are outside the UK and the EEA, the notice has to say so. They also need to agree to use what they see for this work only.
 - The morning email is described as not existing yet. Take that remark out when it does.
 
@@ -270,8 +277,6 @@ With Claude off, analyses stop when the daily task does. People can settle every
 - **"Answer has changed"** has its page, decision and publishing, but nothing re-reads policies yet. Whatever does calls `intake()`.
 - **"Doesn't fit"** is kept here once two people agree. The review itself counts from the first answer, so an owner without a team holds nothing up. Nothing shows it publicly: where and how is a decision to make.
 - **Changing a whole entry**, or adding a region to one. Only new worldwide or single-region entries, and corrections of statements.
-- **A place for a correction from a dispute** (found 1 January 2027). When a statement goes from "Not stated" to something, it needs the first words of its passage, and the form for disputes has no box for that.
-  It comes back with "no passage given" instead of being published, and somebody has to add it by hand. The form for links has the boxes: use the same ones. **Before step 9.**
 - **A new entry's servers** aren't scanned. Its file says so, and the next sweep fills it in.
 - **The Claude API was never called.** Requests follow its documentation as read on 30 December 2026. Pages that need a browser, PDFs and very long policies go to a person.
 - **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"

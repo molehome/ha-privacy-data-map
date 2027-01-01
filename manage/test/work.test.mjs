@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { addPerson, addReview, DATA, DAY, finger, HASH, insert, makeEnv, uuid } from "./fakes.mjs";
 import { get, post } from "./client.mjs";
 import { claim, expireLeases, intake, reconcile, syncReview } from "../worker/queue.js";
+import { forgetData } from "../worker/util.js";
 import { claimApproved, report, STANDARD } from "../worker/publish.js";
 import { intake as siteIntake, nightly } from "../worker/index.js";
 
@@ -93,7 +94,7 @@ test("accept, publish, count: a dispute from start to finish, without Claude", a
   assert.equal((await decide(ed, item, "accept", WORDING)).status, 303);
   assert.equal(itemOf(review).state, "approved");
   const { lease, decisions } = await claimApproved(env);
-  assert.deepEqual(decisions, [{ id: item.id, kind: "dispute", action: "accept", key: "thing", reply: "", wording: { recipients: { statement: "Its hosting company." } }, entry_hash: HASH, issue: null }]);
+  assert.deepEqual(decisions, [{ id: item.id, kind: "dispute", action: "accept", key: "thing", reply: "", says: null, wording: { recipients: { statement: "Its hosting company." } }, entry_hash: HASH, evidence: {}, issue: null }]);
   assert.equal((await claimApproved(env)).decisions.length, 0, "handed out once");
   live(HASH);
   assert.equal((await publishReport({ lease, results: [{ id: item.id, ok: true, new_hash: NEW }] }))[item.id], "approved", "not until the live site shows it");
@@ -178,7 +179,7 @@ test("reject deletes the review, and closes a GitHub issue", async () => {
   assert.equal(one("SELECT by_maintainer b FROM withdrawn WHERE ref = 'github:#12'").b, 1);
   await reconcile(env);
   const { lease, decisions } = await claimApproved(env);
-  assert.deepEqual(decisions, [{ id: gh.item.id, kind: "dispute", action: "reject", key: "thing", reply: "Thank you for looking.", issue: 12 }]);
+  assert.deepEqual(decisions, [{ id: gh.item.id, kind: "dispute", action: "reject", key: "thing", reply: "Thank you for looking.", says: "reject", issue: 12 }]);
   assert.equal((await publishReport({ lease, results: [{ id: gh.item.id, ok: true }] }))[gh.item.id], "done");
 });
 
@@ -404,7 +405,7 @@ test("single statements are changed from a link, and only what differs is publis
   assert.equal((await decide(hal, item, "accept", CHANGE)).status, 403);
   assert.equal((await decide(ed, item, "accept", CHANGE)).status, 303);
   const { lease, decisions } = await claimApproved(env);
-  assert.deepEqual(decisions[0], { id: item.id, kind: "new_entry", action: "accept", key: "thing", reply: "", wording: { recipients: { statement: "Its hosting company." } }, entry_hash: HASH, source: { url: LINK, title: "New policy", version: "No date given" }, evidence: { recipients: { from: "We share data with" } }, issue: null });
+  assert.deepEqual(decisions[0], { id: item.id, kind: "new_entry", action: "accept", key: "thing", reply: "", says: null, wording: { recipients: { statement: "Its hosting company." } }, entry_hash: HASH, source: { url: LINK, title: "New policy", version: "No date given" }, evidence: { recipients: { from: "We share data with" } }, issue: null });
   live(NEW);
   await publishReport({ lease, results: [{ id: item.id, ok: true, new_hash: NEW }] });
   assert.equal(one("SELECT state FROM work_items").state, "done");
@@ -433,19 +434,65 @@ test("a helper's changes are in the boxes for an editor", async () => {
 test("the page says the same words that are posted", () => {
   const script = readFileSync(new URL("../../.github/scripts/publish_decisions.py", import.meta.url), "utf8");
   const block = /^STANDARD = \{\n([\s\S]*?)^\}/m.exec(script)[1];
-  assert.deepEqual(Object.fromEntries([...block.matchAll(/"(\w+)": "([^"]*)",/g)].map((m) => [m[1], m[2]])), STANDARD);
+  assert.deepEqual(Object.fromEntries([...block.matchAll(/"(\w+)":\s*("(?:[^"\\]|\\.)*")/g)].map((m) => [m[1], JSON.parse(m[2])])), STANDARD);
+  for (const [key, words] of Object.entries(STANDARD)) {
+    assert.ok(words.startsWith("Thank you for "), key);
+    assert.equal(words.includes("Here is why: {why}"), key.startsWith("reject"), key);
+  }
 });
 
+const YES = JSON.stringify({ recipients: "yes", regions: "yes", "retention.0": "yes" });
 test("for each button: what the sender gets on GitHub, or nothing", async () => {
-  const yes = JSON.stringify({ recipients: "yes", regions: "yes", "retention.0": "yes" });
-  const lines = async (item) => { const html = await (await get(env, ed, `/?item=${item.id}`)).text(); return Object.fromEntries([...(/<div class="told">([\s\S]*?)<\/div>/.exec(html)?.[1] || "").matchAll(/<li><strong>([^<]*):<\/strong> ([\s\S]*?)<\/li>/g)].map((m) => [m[1], m[2].replace(/<[^>]*>/g, "")])); };
-  const gets = (text, then) => `they get “${text}” and ${then}.`;
-  const no = gets(STANDARD.reject, "the issue is closed as not planned");
-  assert.deepEqual(await lines((await queue({ source: "github", ref: "github:#5", status: "held", held_reason: "quick" })).item), { Accept: gets(STANDARD.accept, "the issue is closed as completed"), Release: "nothing is posted.", Reject: no });
-  assert.deepEqual(await lines((await queue({ source: "github", ref: "github:#6", status: "held", held_reason: "quick", answers: yes })).item), { Accept: "nothing is posted.", Reject: no });
+  const lines = async (item) => { const html = await (await get(env, ed, `/?item=${item.id}`)).text(); return Object.fromEntries([...(/<div class="told">([\s\S]*?)<\/div>/.exec(html)?.[1] || "").matchAll(/<li><strong>([^<]*):<\/strong> ([\s\S]*?)<\/li>/g)].map((m) => [m[1], m[2].replace(/<[^>]*>/g, "").replaceAll("&#39;", "'")])); };
+  const gets = (key, then) => `${then}, and they get:${STANDARD[key].replace("{why}", "(what you write above)")}`;
+  const [shut, done] = ["The issue is closed as not planned", "The issue is closed as completed"];
+  assert.deepEqual(await lines((await queue({ source: "github", ref: "github:#5", status: "held", held_reason: "quick" })).item), { Accept: gets("accept", done), Release: "nothing is posted.", Reject: gets("reject", shut) });
+  assert.deepEqual(await lines((await queue({ source: "github", ref: "github:#6", status: "held", held_reason: "quick", answers: YES })).item), { Accept: "nothing is posted.", Reject: gets("reject_held", shut) });
   assert.deepEqual(await lines((await queue({})).item), {}, "sent by email: GitHub has no part in it");
   await intake(env, { kind: "new_entry", source: "issue", ref: "7", version: 1, domain: "gadget", payload: { issue: 7, title: "x" } });
-  assert.equal((await lines(itemOf("7", "issue")))["Publish this entry"], gets(STANDARD.new_entry, "the issue is closed as completed"));
+  assert.deepEqual(await lines(itemOf("7", "issue")), { "Publish this entry": gets("new_entry", done), "No entry": gets("reject_entry", shut) });
+  await intake(env, { kind: "new_entry", source: "issue", ref: "9", version: 1, domain: "thing", payload: { issue: 9, title: "x", url: "https://x.com/p" } });
+  assert.equal((await lines(itemOf("9", "issue")))["Nothing to change"], gets("reject_link", shut));
   await intake(env, { kind: "first_pr", source: "pull", ref: "8", version: 1, domain: "thing", payload: { pr: 8, title: "x", login: "rita", head: "c".repeat(40), files: [] } });
-  assert.deepEqual(await lines(itemOf("8", "pull")), { Approve: "nothing is posted.", "Close it": gets(STANDARD.reject, "the pull request is closed") });
+  assert.deepEqual(await lines(itemOf("8", "pull")), { Approve: "nothing is posted.", "Close it": gets("reject_pull", "The pull request is closed") });
+});
+
+test("nobody on GitHub gets a no without a reason", async () => {
+  const { item } = await queue({ source: "github", ref: "github:#5" });
+  assert.match(await text(await decide(ed, item, "reject")), /Nobody gets a no without a reason/);
+  assert.equal(rows("SELECT 1 FROM reviews").length, 1, "nothing was deleted");
+  assert.equal((await decide(ed, item, "reject", { reply: "The policy means its website here." })).status, 303);
+  const [d] = (await claimApproved(env)).decisions;
+  assert.deepEqual([d.says, d.reply, d.issue], ["reject", "The policy means its website here.", 5]);
+  const mail = await queue({});
+  assert.equal((await decide(ed, mail.item, "reject")).status, 303, "we can't write to someone who reviewed by email");
+});
+
+// ---------------------------------------------------------------- where on the page a correction is
+test("a dispute can say where on the page it is, and has to when we said nothing until now", async () => {
+  env.data = structuredClone(DATA);
+  env.data.entries.thing.statements[1].current = { statement: "Not stated in the policy." };
+  forgetData();
+  try {
+    const { item } = await queue({ answers: JSON.stringify({ recipients: "no", regions: "no", "retention.0": "yes" }) });
+    const now = { "w:recipients:statement": "Its hosting company.", "w:regions:statement": "In Canada." };
+    assert.match(await text(await decide(ed, item, "accept", now)), /first words of the passage for: Where it is kept\./);
+    assert.match(await text(await decide(ed, item, "accept", { ...now, "e:regions:from": "a b c d e f g h i" })), /eight words/);
+    const placed = { ...now, "e:regions:from": "We store data in", "e:regions:section": "Storage" };
+    assert.equal((await post(env, hal, `/items/${item.id}/recommend`, { ...placed, recommend: "accept", reason: "Read it" })).status, 303);
+    assert.match(await (await get(env, ed, `/?item=${item.id}`)).text(), /value="We store data in"/);
+    assert.equal((await decide(ed, item, "accept", placed)).status, 303);
+    assert.deepEqual((await claimApproved(env)).decisions[0].evidence, { regions: { section: "Storage", from: "We store data in" } }, "the place we have for the other one stays");
+  } finally { env.data = DATA; forgetData(); }
+});
+
+test("the place is filled in from the analysis, if its words are on the page we cite", async () => {
+  const { review, item } = await queue({});
+  const s = { id: "recipients", label: "Who", reviewer: "x", quote_found: "none", policy: "we share your data with our hosting company and with nobody else at all", policy_url: DATA.entries.thing.policies[0].url, view: "reviewer_right", sure: "high", reason: "x", against: "x", current: { statement: "Nobody else." }, proposed: { statement: "Its hosting company." } };
+  const save = (statement) => env.DB.raw.prepare("INSERT OR REPLACE INTO dispute_analysis (review_id, review_at, entry_hash, analysis, written_at) VALUES (?, ?, ?, ?, 1)").run(review, item.version, HASH, JSON.stringify({ summary: "x", statements: [statement] }));
+  const page = async () => (await get(env, ed, `/?item=${item.id}`)).text();
+  save(s);
+  assert.match(await page(), /value="we share your data with our"[\s\S]*value="and with nobody else at all"/);
+  save({ ...s, policy_url: "https://thing-privacy.com/another" });
+  assert.ok(!(await page()).includes('value="we share'));
 });

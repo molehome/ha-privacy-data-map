@@ -70,7 +70,7 @@ test("a pull request with unknown files can only be closed", async () => {
   const { env, ed } = await setup();
   await withFiles(null, () => hook(env, { action: "opened", pull_request: PR }));
   assert.equal((await dec(env, ed, item(env, "7"), "approve")).status, 409);
-  assert.equal((await dec(env, ed, item(env, "7"), "reject")).status, 303);
+  assert.equal((await dec(env, ed, item(env, "7"), "reject", { reply: "We can't see what it changes." })).status, 303);
 });
 test("nobody is trusted on a first impression, and trust ends with a bad review", async () => {
   const { env, ed } = await setup(); const hash = finger("github:9");
@@ -89,7 +89,7 @@ test("nobody is trusted on a first impression, and trust ends with a bad review"
   assert.equal(item(env, "7").state, "approved");
   await open(8); env.DB.raw.prepare("UPDATE work_items SET state = 'needs_decision' WHERE ref = '8'").run();
   assert.equal((await dec(env, ed, item(env, "8"), "approve_trust")).status, 400, "that button is gone");
-  assert.equal((await dec(env, ed, item(env, "8"), "reject")).status, 303);
+  assert.equal((await dec(env, ed, item(env, "8"), "reject", { reply: "The answers don't match the policy." })).status, 303);
   await open(10);
   assert.equal(item(env, "10").state, "new", "we look again");
 });

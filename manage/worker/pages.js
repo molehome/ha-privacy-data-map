@@ -1,10 +1,10 @@
 // The pages. Everything from outside goes through esc(), and the CSP allows no script or style but our own files.
 import { accepted, canClose, POINTS } from "./accepted.js";
 import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
-import { editable, kindFor, loadItem, MAX_REASON, policiesOf, possible, whyBlocked } from "./decide.js";
+import { editable, hasPlace, kindFor, loadItem, MAX_REASON, policiesOf, possible, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
 import { aiSettings, guidanceOf, MODELS, whyNoText, whyOff } from "./ai.js";
-import { STANDARD, told } from "./publish.js";
+import { isNo, STANDARD, told } from "./publish.js";
 import { readShown } from "./totp.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
 
@@ -156,6 +156,17 @@ const ANSWERED = { yes: "Matches", no: "Says something different", missing: "Can
 const choose = (name, value, label) => `<label>${esc(label)}<select name="${esc(name)}">${["", ...ANSWERS].map((a) => `<option value="${a}"${a === (value || "") ? " selected" : ""}>${a ? ANSWER[a] : "Choose…"}</option>`).join("")}</select></label>`;
 const area = (name, value, label, max = 400) => `<label>${esc(label)}<textarea name="${esc(name)}" rows="${Math.min(6, Math.ceil(String(value || "").length / 80) || 1)}" maxlength="${max}">${esc(value)}</textarea></label>`;
 const box = (name, value, label, max = 200) => `<label>${esc(label)}<input name="${esc(name)}" value="${esc(value)}" maxlength="${max}"></label>`;
+// Where on the page a statement is. Filled in from Claude's analysis, if that found the words on the page we cite.
+const where = (id, e = {}) => (hasPlace(id) ? `<div class="passage">${box(`e:${id}:section`, e.section, "Heading", 120)}${box(`e:${id}:from`, e.from, "First words of the passage")}${box(`e:${id}:to`, e.to, "Last words")}</div>` : "");
+function placeOf(s, d, wording) {
+  const mine = own(wording?.places, s.id);
+  if (mine) return mine;
+  const source = d.entry?.statements.find((x) => x.id === s.id)?.source || d.entry?.policies[0].url;
+  const words = String(s.policy || "").trim().split(/\s+/);
+  if (!s.policy || s.policy_url !== source || /…|\.\.\.|\[/.test(s.policy)) return {};
+  return words.length <= 8 ? { from: words.join(" ") } : { from: words.slice(0, 6).join(" "), to: words.slice(Math.max(6, words.length - 6)).join(" ") };
+}
+const PLACE = '<p class="muted">Where is it on the page? People who open the policy from our entry land there. Needed if we said nothing about this until now. Eight words at most.</p>';
 const boxes = (s, wording) => Object.entries({ ...s.proposed, ...(own(wording, s.id) || {}) }).map(([part, v]) => (part === "answer" ? choose(`w:${s.id}:${part}`, v, PART[part]) : area(`w:${s.id}:${part}`, v, PART[part]))).join("");
 
 function statementBlock(s, d, edit, wording) {
@@ -165,7 +176,7 @@ function statementBlock(s, d, edit, wording) {
 <div class="side-box theirs"><h4>The reviewer says</h4><p>${esc(s.reviewer)}</p>${quote ? `<blockquote>${esc(quote)}</blockquote>` : ""}<p class="muted">${esc(FOUND[s.quote_found] || "")}</p></div>
 <div class="side-box"><h4>We say</h4><p>${s.current ? esc(said(s.current)) : "Nothing about this."}</p></div></div>
 <h4 class="view">Claude suggests: ${esc(text)}${s.view === "cant_tell" ? "" : ` <span class="muted">(${esc(SURE[s.sure] || SURE.low)})</span>`}</h4><p>${esc(s.reason)}</p><h4>The case against</h4><p>${esc(s.against)}</p>
-${edit ? `<div class="edit"><h4>${s.current ? "Wording to publish" : "Suggested addition. Empty it to leave it out"}</h4>${boxes({ ...s }, wording)}</div>` : ""}</section>`;
+${edit ? `<div class="edit"><h4>${s.current ? "Wording to publish" : "Suggested addition. Empty it to leave it out"}</h4>${boxes({ ...s }, wording)}${hasPlace(s.id) ? PLACE : ""}${where(s.id, placeOf(s, d, wording))}</div>` : ""}</section>`;
 }
 
 function reviewFacts(d) {
@@ -216,9 +227,10 @@ const writer = (what, text, item, off) => `<div class="writer"><button type="but
 function onGithub(d, act) {
   const rows = act.map((a) => {
     const t = told(d, a);
-    return `<li><strong>${esc(sayAction(a, kindFor(d)))}:</strong> ${t ? `they get “<span data-standard="${esc(t.text)}">${esc(t.text)}</span>” and ${esc(t.then)}.` : "nothing is posted."}</li>`;
+    const words = t && STANDARD[t.key];
+    return `<li><strong>${esc(sayAction(a, kindFor(d)))}:</strong> ${t ? `${esc(t.then)}, and they get:<blockquote class="pre" data-standard="${esc(words)}">${esc(words.replace("{why}", "(what you write above)"))}</blockquote>` : "nothing is posted."}</li>`;
   }).join("");
-  return `<div class="told"><p><strong>What the sender sees on GitHub</strong></p><ul>${rows}</ul><p>It’s public, and is posted at the next run. A message you write above is posted instead. Your reason isn’t.</p></div>`;
+  return `<div class="told"><p><strong>What the sender sees on GitHub</strong></p><ul>${rows}</ul><p>It’s public, and is posted at the next run. “Your reason” isn’t posted: it stays in our history.</p></div>`;
 }
 
 // What Claude makes of it, on every item. Advice: the buttons are below it, and nothing is chosen in advance.
@@ -246,12 +258,11 @@ function changeEntry(d, data, can, asked, edit) {
   const chips = all.length > 1 ? `<div class="chips" role="group" aria-label="Which policy">${all.map((e) => `<a class="chip" href="/?item=${esc(item.id)}&amp;policy=${esc(keyOf(e))}#item"${e === entry ? ' aria-current="true"' : ""}>${esc(e.region)}</a>`).join("")}</div>` : "";
   const from = mine?.source.url || (known || !payload.url ? entry.policies[0].url : payload.url);
   const pages = [...entry.policies.map((p) => [p.url, p.title]), ...(known || !payload.url ? [] : [[payload.url, "The page they sent"]])];
-  const where = (id) => { const e = own(mine?.evidence, id) || {}; return `<div class="passage">${box(`e:${id}:section`, e.section, "Heading", 120)}${box(`e:${id}:from`, e.from, "First words of the passage")}${box(`e:${id}:to`, e.to, "Last words")}</div>`; };
   return `${intro}<section class="edit"><h3>Change our entry</h3>${hidden("policy", key)}${hidden("policy_version", entry.hash)}${chips}
 <p class="muted">Open what is wrong and correct it. Only what you change is published. For each change, give the first words of the passage, so that people can find it: eight words at most.</p>
 <label>The changes come from<select name="from_url">${pages.map(([url, title]) => `<option value="${esc(url)}"${url === from ? " selected" : ""}>${esc(title)}</option>`).join("")}</select></label>
 ${known || !payload.url ? "" : `<div class="passage two">${box("from_title", mine?.source.title, "Title of the page they sent", 120)}${box("from_version", mine?.source.version, "Its date or version", 120)}</div><p class="muted">A page that is new to the entry costs this policy its Bronze medal, until it has been read twice. People’s reviews stop counting with any change.</p>`}
-${entry.statements.map((s) => `<details class="change"${own(mine?.wording, s.id) ? " open" : ""}><summary>${esc(s.label)}<span class="sub">${esc(said(s.current))}</span></summary>${boxes({ id: s.id, proposed: s.current }, mine?.wording)}${where(s.id)}</details>`).join("")}</section>`;
+${entry.statements.map((s) => `<details class="change"${own(mine?.wording, s.id) ? " open" : ""}><summary>${esc(s.label)}<span class="sub">${esc(said(s.current))}</span></summary>${boxes({ id: s.id, proposed: s.current }, mine?.wording)}${where(s.id, own(mine?.evidence, s.id))}</details>`).join("")}</section>`;
 }
 
 async function itemArticle(env, user, d, data, asked) {
@@ -274,7 +285,7 @@ async function itemArticle(env, user, d, data, asked) {
   else if (work) middle = `<section><h3>Claude’s analysis</h3><p>${esc(work.summary)}</p></section>`;
   if (wantsWording && !work?.statements.length && can) {
     const list = editable(d);
-    middle += `<section class="edit"><h3>Wording to publish</h3><p class="muted">${work ? "Claude suggests no change." : "There is no analysis yet. You can settle it without one: read the policy, then change what is wrong."}</p>${list.map((s) => `<fieldset><legend>${esc(s.label)}</legend>${boxes(s, wording)}${isHttps(d.entry.statements.find((x) => x.id === s.id)?.source) ? link(d.entry.statements.find((x) => x.id === s.id).source, "Open the policy") : ""}</fieldset>`).join("")}</section>`;
+    middle += `<section class="edit"><h3>Wording to publish</h3><p class="muted">${work ? "Claude suggests no change." : "There is no analysis yet. You can settle it without one: read the policy, then change what is wrong."}</p>${PLACE}${list.map((s) => `<fieldset><legend>${esc(s.label)}</legend>${boxes(s, wording)}${where(s.id, placeOf(s, d, wording))}${isHttps(d.entry.statements.find((x) => x.id === s.id)?.source) ? link(d.entry.statements.find((x) => x.id === s.id).source, "Open the policy") : ""}</fieldset>`).join("")}</section>`;
   }
   if (item.kind === "new_entry") middle = d.entry ? changeEntry(d, data, can, asked, wording?.edit) : newEntry(d, data, can, wording?.draft);
   if (item.kind === "first_pr") middle = `<section><h3>${esc(payload.title)}</h3><p>From ${link(`https://github.com/${payload.login}`, payload.login)}. ${link(`https://github.com/${REPO}/pull/${Number(payload.pr)}/files`, `Read pull request #${Number(payload.pr)}`)}</p>
@@ -291,12 +302,13 @@ ${item.first_by ? `<p><strong>${esc(item.first_name)}</strong> says it doesn’t
   const off = (a) => a === "accept" && wantsWording && !d.current;
   const form = can ? `<section class="decide">${area("reason", "", isOwn(item.domain) && item.kind === "dispute" ? "Your reason (published if you reject it)" : "Your reason", MAX_REASON)}
 ${writer("reason", "Generate me a reason", item, noText)}
-${github && decides ? area("reply", "", "A message to post on GitHub (optional, public)", 1000) : ""}
+${github && decides && act.some((a) => told(d, a)) ? `${area("reply", "", act.some((a) => isNo(told(d, a))) ? "Why not, for the sender (public, and needed if you say no)" : "A few words for the sender (optional, public)", 1000)}
+${act.some((a) => isNo(told(d, a))) ? writer("reply", "Generate me an explanation", item, noText) : ""}` : ""}
 <div class="btns">${decides ? act.map((a, i) => (a === "reject" && item.source === "review"
     ? `<details class="sure"><summary class="btn">Reject…</summary><p>This can’t be undone.</p>${button(isOwn(item.domain) && item.kind === "dispute" ? "Reject and publish my reason" : "Yes, reject it", { value: a, cls: "no" })}</details>`
     : button(sayAction(a, kind_), { value: a, cls: i ? "" : "go", off: off(a) }))).join("")
     : act.map((a) => `<button class="btn" formaction="/items/${esc(item.id)}/recommend" name="recommend" value="${a}">Recommend: ${esc(sayAction(a, kind_))}</button>`).join("")}</div>
-${github && decides ? onGithub(d, act) : ""}<p class="muted">${decides ? esc(effect(d)) : "An editor decides. Your recommendation and any wording you changed are shown to them."}</p></section>` : "";
+${!decides ? "" : github ? onGithub(d, act) : item.source === "review" && act.includes("reject") ? `<p class="told">The sender won’t hear about this. ${/^github:/.test(d.review?.ref || "") ? "They sent a review file, and we can’t reply to those from here yet: write to them on their pull request." : "They reviewed by email, and we don’t keep the address."}</p>` : ""}<p class="muted">${decides ? esc(effect(d)) : "An editor decides. Your recommendation and any wording you changed are shown to them."}</p></section>` : "";
   const why = no || (others ? `${item.claimed_name} has this one.` : "");
   const small = (path, text) => `<form method="post" action="/items/${esc(item.id)}/${path}"><button class="btn plain">${text}</button></form>`;
   return `<article class="item" id="item"><p class="back"><a href="/">Back to the queue</a></p><header><div><p class="kind ${colour}">${esc(kind)}</p><h2>${esc(nameOf(item, data))}</h2>
@@ -347,7 +359,7 @@ ${area("d:about", x.about, "What the integration does, in a sentence or two", 60
 
 // ---------------------------------------------------------------- history
 const DID = {
-  claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to", asked_reason: "asked Claude for a reason for", asked_note: "asked Claude for a note on",
+  claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to", asked_reason: "asked Claude for a reason for", asked_note: "asked Claude for a note on", asked_reply: "asked Claude for an explanation for the sender of",
   approve: "approved", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
   overruled: "overruled the owner on", published: "Published", prepared: "Claude prepared", trusted_reviewer: "Approved, from a trusted reviewer:", policy_link: "added the policy’s link for",
   invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", passkey_removed: "removed one of their passkeys", totp_added: "added an authenticator app", totp_removed: "removed their authenticator app", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",

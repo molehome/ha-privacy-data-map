@@ -1,13 +1,15 @@
 // Settling one piece of work. Every decision is one transaction: the item moves only if nothing has changed since the
 // page was opened and this person may decide, and everything else happens only if the item moved.
-import { checkFields, draftProblems, Invalid, answerKinds, NOT_STATED, partsOf } from "./check.js";
+import { checkFields, draftProblems, Invalid, answerKinds, partsOf } from "./check.js";
 import { DECIDABLE, disputed, syncReview } from "./queue.js";
+import { isNo, told } from "./publish.js";
 import { blocked, MAY_DECIDE } from "./roles.js";
 import { baseDomain, isHttps, isOwn, kbData, line, logStatement, newId, own, parse, Refused, same, siteJson } from "./util.js";
 
 export const MIN_OWN_REASON = 15;
 export const MAX_REASON = 600;
 const MAX_REPLY = 1000;
+const MIN_WHY = 15;
 
 // What can be decided about each kind. The first is the usual one.
 export const ACTIONS = {
@@ -93,6 +95,26 @@ export function wordingFrom(form, statements) {
   return out;
 }
 
+// Where on the page each changed statement is: its heading, and the first and last words. As in scripts/evidence.py, a
+// statement that says nothing has no place, and neither do the product's own settings.
+const SILENT = /^(?:not|none) stated(?: in the policy)?\.?$/i;
+const silent = (f) => SILENT.test(String(f.statement ?? f.period ?? "").trim()) || ["not_stated", "not_checked", "not_applicable"].includes(f.answer);
+export const hasPlace = (id) => !id.startsWith("user_controls");
+function placesFrom(form, wording, statements, { always = false } = {}) {
+  const evidence = {};
+  const missing = [];
+  for (const [id, fields] of Object.entries(wording)) {
+    const s = statements.find((x) => x.id === id);
+    if (!hasPlace(id) || silent(fields)) continue;
+    const [from, to, section] = ["from", "to", "section"].map((p) => line(form.get(`e:${id}:${p}`), p === "section" ? 120 : 200));
+    if ([from, to].some((t) => t.split(" ").length > 8)) throw new Refused(`Nothing was decided. ${s.label}: eight words at most for where it is on the page.`);
+    if (from) evidence[id] = { ...(section ? { section } : {}), from, ...(to ? { to } : {}) };
+    else if (always || !s.current || silent(s.current)) missing.push(s.label); // otherwise the place we have stays
+  }
+  if (missing.length) throw new Refused(`Nothing was decided. Give the first words of the passage for: ${missing.slice(0, 6).join(", ")}.`);
+  return evidence;
+}
+
 // The policies of the same integration that we have: one for each region.
 export const policiesOf = (entries, domain) => Object.entries(entries).filter(([key]) => baseDomain(key) === baseDomain(domain)).map(([, e]) => e);
 
@@ -110,16 +132,7 @@ export function editFrom(form, d, entries) {
   if (!known && (url !== d.payload.url || !isHttps(url))) throw new Refused("Choose which page the changes come from.");
   const source = { url, ...(known ? {} : { title: line(form.get("from_title"), 120), version: line(form.get("from_version"), 120) || "No date given" }) };
   if (!known && !source.title) throw new Refused("Nothing was published: give the title of the new policy.");
-  const evidence = {};
-  const missing = [];
-  for (const [id, fields] of Object.entries(wording)) {
-    const [from, to, section] = ["from", "to", "section"].map((p) => line(form.get(`e:${id}:${p}`), p === "section" ? 120 : 200));
-    const silent = fields.statement === NOT_STATED || fields.period === NOT_STATED || ["not_stated", "not_checked", "not_applicable"].includes(fields.answer);
-    if ([from, to].some((t) => t.split(" ").length > 8)) throw new Refused(`Nothing was published. ${entry.statements.find((s) => s.id === id).label}: eight words at most for where it is on the page.`);
-    if (from) evidence[id] = { ...(section ? { section } : {}), from, ...(to ? { to } : {}) };
-    else if (!silent) missing.push(entry.statements.find((s) => s.id === id).label);
-  }
-  if (missing.length) throw new Refused(`Nothing was published. Give the first words of the passage for: ${missing.slice(0, 6).join(", ")}.`);
+  const evidence = placesFrom(form, wording, entry.statements, { always: true });
   return { key, entry_hash: entry.hash, wording, source, evidence };
 }
 
@@ -174,7 +187,9 @@ export async function decide(env, user, id, form, now = Date.now()) {
   const ifDone = "EXISTS (SELECT 1 FROM work_items WHERE op = ?1)";
   const also = [];
   let state = "done";
-  let result = { action, ...(reply ? { reply } : {}) };
+  const says = told(d, action);
+  if (isNo(says) && reply.length < MIN_WHY) throw new Refused("Nothing was decided. Tell the sender why, in “Why not, for the sender”. Nobody gets a no without a reason.");
+  let result = { action, ...(reply ? { reply } : {}), ...(says ? { says: says.key } : {}) };
   let where = "";
   const fromReview = item.source === "review" || item.source === "servers";
   if (fromReview) {
@@ -192,7 +207,9 @@ export async function decide(env, user, id, form, now = Date.now()) {
     // With no change the dispute would stand, unless the entry was corrected since the review.
     if (!Object.keys(wording).length && !(item.kind === "dispute" && review.entry_hash !== d.entry.hash))
       throw new Refused("Nothing was accepted: the wording is the same as now. Change it first, or choose something else.");
-    if (asciiSize(JSON.stringify({ wording, reply })) > MAX_DECISION) throw new Refused(TOO_LONG);
+    const evidence = placesFrom(form, wording, statements);
+    result.evidence = evidence;
+    if (asciiSize(JSON.stringify({ wording, reply, evidence })) > MAX_DECISION) throw new Refused(TOO_LONG);
     state = "approved";
     if (item.source === "review") {
       const analysis = d.work || {
@@ -347,7 +364,10 @@ export async function recommend(env, user, id, form, now = Date.now()) {
     if (!ACTIONS[item.kind].includes(action)) throw new Refused("That can't be recommended here.");
     const no = await whyBlocked(env, user, d);
     if (no && !no.startsWith("This is about our own policy")) throw new Refused(no, 403);
-    if (action === "accept" && ["dispute", "comment", "changed_answer", "overruled"].includes(item.kind)) wording = wordingFrom(form, editable(d));
+    if (action === "accept" && ["dispute", "comment", "changed_answer", "overruled"].includes(item.kind)) {
+      wording = wordingFrom(form, editable(d));
+      wording.places = placesFrom(form, wording, editable(d));
+    }
     if (action === "accept" && item.kind === "new_entry") {
       const { entries, questions } = await kbData(env);
       wording = d.entry ? { edit: editFrom(form, d, entries) } : { draft: draftFrom(form, questions) };

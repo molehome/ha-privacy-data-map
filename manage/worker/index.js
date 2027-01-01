@@ -209,7 +209,7 @@ export const ROUTES = [
   R("POST", "/items/:id/note", "helper", async (c) => { c.form.delete("recommend"); await recommend(c.env, c.user, c.id, c.form); return at(c.id, "noted"); }),
   // Text for a box on the page. Nothing is decided or saved until the person presses the button under it.
   R("POST", "/items/:id/suggest", "helper", async (c) => {
-    const { text, action, kind } = await suggest(c.env, c.user, c.id, c.json.what);
+    const { text, action, kind } = await suggest(c.env, c.user, c.id, c.json.what, { reason: c.json.reason });
     return json({ text, for: action && pages.sayAction(action, kind) });
   }, { body: "json" }),
   R("POST", "/items/:id/recommend", "helper", async (c) => { await recommend(c.env, c.user, c.id, c.form); return at(c.id, "noted"); }),

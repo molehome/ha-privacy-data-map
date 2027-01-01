@@ -477,3 +477,45 @@ def test_a_change_without_its_place_goes_back(script, repo: Path) -> None:
     assert not result["ok"]
     assert "regions: no passage given" in result["problem"]
     assert path.read_text() == before
+
+
+def test_what_the_sender_is_told(script) -> None:
+    """A no carries its reason. Anything else can carry a few words."""
+    say = script.reply
+    no = say({"says": "reject", "reply": "It means its website, @rita."}, "reject")
+    assert no.startswith("Thank you for checking")
+    assert "Here is why: It means its website, @\u200brita." in no
+    assert "{why}" not in no
+    bare = say({"says": "reject_held", "reply": ""}, "reject")
+    assert "Here is why" not in bare
+    assert "{why}" not in bare
+    yes = say({"says": None, "reply": "Well found!"}, "accept")
+    assert yes.startswith("Thank you for spotting")
+    assert yes.endswith("\n\nWell found!")
+    assert say({"says": "nonsense", "reply": ""}, "close") == script.STANDARD["close"]
+
+
+def test_a_dispute_brings_its_place(script, repo: Path) -> None:
+    """From "not stated" to something, an addition at the end of a list, and back to silence."""
+    disputes = script.module("disputes", repo / "scripts" / "disputes.py")
+    key = "pirateweather"
+    places = repo / "kb" / "evidence" / f"{key}.yaml"
+    count = len(disputes.load(key)[2]["data"]["retention"])
+    found = {"from": "Our servers are in"}
+    one = correction(key, disputes.load(key)[2]["hash"], "x")
+    one["wording"] = {
+        "regions": {"statement": "In Canada."},
+        "retention.new1": {"data": "Invented", "period": "One day"},
+    }
+    one["evidence"] = {"regions": found, "retention.new1": {"from": "We delete it"}}
+    [result] = script.apply({"decisions": [one]})
+    assert result["ok"], result
+    now = yaml.safe_load(places.read_text())["policies"]["main"]
+    assert now["regions"] == found
+    assert now[f"retention.{count}"] == {"from": "We delete it"}
+    assert readings_problems(script, repo) == []
+    back = correction(key, result["new_hash"], "x", 2)
+    back["wording"] = {"regions": {"statement": NOT_STATED}}
+    [result] = script.apply({"decisions": [back]})
+    assert result["ok"], result
+    assert "regions" not in yaml.safe_load(places.read_text())["policies"]["main"]
