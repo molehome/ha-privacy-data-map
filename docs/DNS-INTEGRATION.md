@@ -271,4 +271,7 @@ refused, that rows for other clients are never stored, and that stored data hold
 ## Still open
 
 - **A home with AdGuard Home, and one with Pi-hole.** Both have only been read in tests against the real servers. They go out in 0.2.0, and the guide and release notes say so.
+  - **First report, 1 January 2027 (a comment on Reddit).** Someone with AdGuard Home and several block lists installed Privacy Data Map. It "appears to be fully functional", with no conflicts so far. That shows that the two run side by side.
+    It **doesn't yet show that the reader works**: they didn't say whether DNS lookups are on and reading AdGuard Home, or whether it runs as a Home Assistant app. If they are on, learning ends around 15 January.
+  - Change the guide's "not yet in someone's home" only when someone confirms that lookups are listed.
 - **Starting values.** 14 days, 15 minutes, 10 minutes and 5 domains are guesses, to adjust in the trial.

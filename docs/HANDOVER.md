@@ -185,7 +185,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 
 - The dashboard [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep).
 - What else the dashboard can't do yet: [Not built](MANAGE.md#not-built).
-- Find someone who runs AdGuard Home, and someone who runs Pi-hole. 0.2.0 came out without it. Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody has used them at home. Least certain: AdGuard Home as a Home Assistant app.
+- Find someone who runs AdGuard Home, and someone who runs Pi-hole. 0.2.0 came out without it. Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody is confirmed to have used them at home. Least certain: AdGuard Home as a Home Assistant app. **First sign, 1 January 2027:** [someone runs 0.2.0 beside AdGuard Home](DNS-INTEGRATION.md#still-open). Ask whether they turned DNS lookups on.
 - Turn every unidentified domain into a data fix: `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`, then `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`.
 - Delete the branch `next`, with the maintainer's yes. It only holds the detailed history of 30 December.
 

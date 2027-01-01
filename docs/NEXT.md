@@ -50,6 +50,11 @@ Asked for by the maintainer on 1 January 2027: for future releases, find what ha
 
 Suggested order: 1, 2, then 4, which brings them together. Number 1 first needs the mark in the entries, and the sooner it is there, the sooner there are changes to show.
 
+**What people say they used** (add to this, with the date):
+
+- 1 January 2027, a comment on Reddit: on the day they installed it, a user found many duplicate access tokens that needed removing. That is the **Long-lived access tokens** card on Exposures. They also want to move off the cloud, and use the map to see what can be made local. One person, but both are things to act on, not only to read.
+- 1 January 2027: the Reddit post about 0.2.0 had 198 upvotes, 10 comments and 63,000 views by 19:39 UTC. That is interest, not use: compare it with the downloads.
+
 **How we know it works:** downloads of a new release in its first week, compared with all downloads of the one before. That counts homes that stayed.
 
 ## The panel in the next feature version
