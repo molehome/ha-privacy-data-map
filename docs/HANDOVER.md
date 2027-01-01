@@ -252,6 +252,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 - **Changing what a `kb/<domain>.yaml` entry says resets its medal.** A new check date, or files in `kb/endpoints/`, don't.
 - **Apply `site/schema.sql` changes to the live database before pushing the Worker code that needs them.** `main` deploys at once.
 - **`schema.sql` can't add a column to a live table.** Add it by hand first, as was done for `servers` and `carried_from` on 30 December.
+- **When an issue or pull request is dealt with, suggest a credit** for the README's Contributors table. The maintainer says yes or no before anyone is added ([how](../CONTRIBUTING.md#credit)).
 - **`main` takes no merge commits.** Rebase, or put the work on top as ordinary commits. Never force-push.
 - **Start a workflow once, and wait.** Two "Refresh medals" runs at the same moment: one fails, and the maintainer gets an email.
 - **`scripts/evidence.py` may need nothing but PyYAML.** Cloudflare builds the site with it.

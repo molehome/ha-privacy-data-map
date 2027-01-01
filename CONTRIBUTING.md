@@ -34,6 +34,19 @@ hostnames that contain an account number. Fixes go in `endpoints/decisions.yaml`
 
 Use the [bug report](https://github.com/molehome/ha-privacy-data-map/issues/new?template=bug_report.yml). Say which version you run, and remove anything personal from logs and screenshots. Security problems go through [SECURITY.md](SECURITY.md) instead.
 
+## Credit
+
+Reports and ideas count as much as code. Anyone who sends a useful bug report, idea, test, document or change can be thanked in the README's Contributors table, which follows the
+[All Contributors](https://github.com/all-contributors/all-contributors) specification. Reviews have their own credit, points and medals on the website, so a review alone doesn't put you in the table. Being listed gives no access to the repository. Would you rather not be listed, or under another name? Say so in your issue or pull request, at any time.
+
+The maintainer decides who is added, and for what. The list is `.all-contributorsrc`. Don't edit the table by hand: with Node 22.22 or later, run this and send both files in a pull request.
+
+```bash
+npx @all-contributors/cli@7.2.2 add THEIR-GITHUB-NAME bug,ideas
+```
+
+The [emoji key](https://allcontributors.org/en/project/specification/emoji-key) has the words to use.
+
 ## The site
 
 `site/` holds privacydatamap.org. See [site/README.md](site/README.md). It deploys from `main` automatically.

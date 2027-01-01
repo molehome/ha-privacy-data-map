@@ -1,0 +1,45 @@
+{
+  "projectName": "ha-privacy-data-map",
+  "projectOwner": "molehome",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 80,
+  "contributorsPerLine": 7,
+  "commit": false,
+  "commitConvention": "none",
+  "contributors": [
+    {
+      "login": "jabone",
+      "name": "jabone",
+      "avatar_url": "https://avatars.githubusercontent.com/u/206017?v=4",
+      "profile": "https://github.com/jabone",
+      "contributions": [
+        "bug",
+        "userTesting",
+        "data"
+      ]
+    },
+    {
+      "login": "aflab",
+      "name": "aflab",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2352085?v=4",
+      "profile": "https://github.com/aflab",
+      "contributions": [
+        "bug",
+        "ideas"
+      ]
+    },
+    {
+      "login": "BluThunder2k",
+      "name": "BluThunder2k",
+      "avatar_url": "https://avatars.githubusercontent.com/u/104277923?v=4",
+      "profile": "https://github.com/BluThunder2k",
+      "contributions": [
+        "bug"
+      ]
+    }
+  ]
+}
