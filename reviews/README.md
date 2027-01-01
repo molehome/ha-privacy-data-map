@@ -19,7 +19,7 @@ No GitHub account, or no wish to be named? [Review on the website](https://priva
 
 1. Fork this repository, clone your fork and open it in the tool.
 2. Say which policy, for example: **"Review ring for the UK."**
-3. It reads the policy, shows you each answer with the passage behind it, and asks you about each one.
+3. It reads the integration's code and shows you what personal data it can send, and where. Then it reads the policy, shows you each answer with the passage behind it, and asks you about each one.
 4. It writes the file, checks it, and asks before it opens the pull request.
 
 What it follows is in [PROMPT.md](PROMPT.md). If your tool doesn't find that by itself, say "Follow reviews/PROMPT.md".
@@ -73,7 +73,7 @@ servers:
 | `differs` | The policy says something else, or more that matters |
 | `not_found` | You read all of it and can't find what we say |
 
-`note` is up to 1,000 characters, and 5,000 for all notes together. `location` is optional: the heading, and the first and last few words of
+`note` is up to 1,000 characters, and 5,000 for all notes together, counting each answer's name with its note. `location` is optional: the heading, and the first and last few words of
 the passage, 8 words at most each. Don't paste more of the policy than that: the text belongs to the company.
 
 ### Question 22: do the servers in the code fit what the policy says?

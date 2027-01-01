@@ -33,7 +33,7 @@ Then ask for their GitHub name, and whether they wrote the entry or the policy. 
 python scripts/review_file.py show <integration> <region>
 ```
 
-`<integration>` is its short name in Home Assistant, such as `telegram_bot`. It needs `pyyaml` and `jsonschema`. Regions: `eu`, `gb` (or `uk`), `us`, `ca`, `au`, or leave it out for the main policy. It prints which
+`<integration>` is its short name in Home Assistant, such as `telegram_bot`. It needs Python 3.13 or later, `pyyaml` and `jsonschema`. Regions: `eu`, `gb` (or `uk`), `us`, `ca`, `au`, or leave it out for the main policy. It prints which
 policy we read and its date, then each question with its id, our answer and its source, then the servers. If a region has no policy of its own, it shows the main one: say so.
 
 Then get the newest code, because our list of servers can be two weeks old:
@@ -44,6 +44,25 @@ python scripts/review_file.py code <integration>
 
 It needs `tldextract` too. It downloads the integration and its libraries into a temporary folder, reads them, says which servers our list doesn't have, and deletes
 them. It runs none of it and contacts none of the servers. If it can't download something, say so, and go on with our list. You'll need the result in step 5.
+
+**Then find out what the code can send.** `code` lists servers, not what goes to them. Read the integration's own files (the
+config flow, the actions and each platform) and follow each call that leaves Home Assistant as far as the library call it makes. Read,
+never run. Show the person a table, one row for each kind of personal data:
+
+| Data | Sent to | When | Where in the code |
+| --- | --- | --- | --- |
+| (example) Text of a notification | `api.example.com` | Each time the notify action is used | `<integration>/notify.py:42` |
+
+- **Data** in plain words: message text, photos, camera snapshots, location, file names, ids, tokens, the IP address. Say if it is
+  whatever the user or an automation puts in.
+- **Sent to** a host, or "an address the user gives" for an endpoint, proxy or URL they type in.
+- **When**: always, at setup, with an option on, or when an action is used. Name it.
+- Also list what comes back and stays in Home Assistant, such as incoming messages that become events.
+- Where a library hides what a call sends, say so. Never fill a gap with a guess.
+
+Say that this is what the code **can** send, not what a given home sends, and not what the company does with it. Use the table in step 4
+to show which answers matter most for this integration. It goes on the person's screen, not in the file: a point from it goes in a
+`note`, in their words.
 
 ## 3. Read the policy
 
@@ -73,9 +92,18 @@ For each one, show:
 - any doubt you have, and the best case against your own view.
 
 If you looked for something and didn't find it, say where you looked. Then ask: **"Does our answer match, does it differ, or can't you find it?"**
+Where our answer is "Not stated", ask instead: **"Does the policy say anything about this?"** No is `matches`. People read "can't find it"
+as "the policy is silent", which is `matches` too: `not_found` is for something we say that they can't find.
 A note is welcome with "matches" too, for example which parts apply to Home Assistant. Write down what *they* say, also when you disagree. If our answer is "Not stated" and the policy doesn't say, that matches.
 
 If it differs, offer a short note in their words saying what the policy says. Read it to them before you keep it.
+
+**At `recipients`, compare with the code.** Sort every address that `code` and the table found: **contacted** (the code connects to it),
+**a user's choice** (an endpoint, proxy or URL they type in), or **not contacted** (a link shown to the user, an example, a header's text, a
+comment). Say whether any contacted address belongs to a company other than the ones our answers name, by its domain, without looking it
+up. If one does and the policy doesn't name it, that is something that differs. A user's choice is not the company's recipient: say that
+it is there, and that the policy can't cover it. If our list of servers calls an address `vendor` that is never contacted, offer to put
+that in the note of question 22.
 
 ## 5. The servers
 
@@ -103,6 +131,8 @@ Fill in `reviews/<integration>/<region>/<name>.yaml` ([the form](README.md#the-f
 - `tool`: what you are, for example `claude-code` or `codex`;
 - `verdict` for every answer, `note` and `location` where there is one. A location is a heading, and the first and last 3 to 6 words of the
   passage exactly as on the page, never more than 8;
+- a note is up to 1,000 characters. All of them together are up to 5,000, and `check` counts each question's name and a line break with
+  its note, about 15 characters more a note. Warn the person before the notes get long, rather than shortening them at the end;
 - `not_author: true` only if they said so in step 1;
 - `confirmed_by_person: true` **only if they answered every question themselves**. Ask them to say so, in one last question.
 
@@ -116,7 +146,8 @@ Fix the form if it complains. Never change an answer to make it pass: ask.
 
 Show the whole file. Say that it will be public for good, and ask: **"Shall I open the pull request?"** Only after a yes:
 
-1. Make a branch, and commit only that file.
+1. Pull, and run `check` on the file again: our answers may have changed during the review. If it says so, tell the person and stop.
+   Then make a branch from the newest `main`, and commit only that file. If the branch can't be made, don't commit.
 2. Push it to **their fork**. If they have none, ask before you make one.
 3. Open a pull request to `main` of `molehome/ha-privacy-data-map`, called `Review: <integration>, <region>`. One sentence in it is enough.
 
