@@ -1,9 +1,9 @@
 // The pages. Everything from outside goes through esc(), and the CSP allows no script or style but our own files.
 import { accepted, canClose, POINTS } from "./accepted.js";
 import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
-import { ACTIONS, editable, loadItem, MAX_REASON, whyBlocked } from "./decide.js";
+import { editable, loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
-import { aiSettings, MODELS } from "./ai.js";
+import { aiSettings, MODELS, whyNoText, whyOff } from "./ai.js";
 import { readShown } from "./totp.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
 
@@ -190,7 +190,7 @@ const SAY = {
   release: "Release", dismiss: "Dismiss comment", reject: { changed_answer: "Leave it as it is", overruled: "Leave it as it is", first_pr: "Close it", new_entry: "No entry" },
   approve: "Approve", fits: "Fits", doesnt_fit: "Doesn’t fit", cant_tell: "Can’t tell",
 };
-const sayAction = (action, kind) => (typeof SAY[action] === "string" ? SAY[action] : own(SAY[action], kind) || "Reject");
+export const sayAction = (action, kind) => (typeof SAY[action] === "string" ? SAY[action] : own(SAY[action], kind) || "Reject");
 function effect(d) {
   const { item, review, current } = d;
   const later = "is published at the next run, within the hour";
@@ -207,6 +207,9 @@ function effect(d) {
   const needsEntry = ["dispute", "comment", "changed_answer", "overruled"].includes(item.kind);
   return text + (needsEntry && !current ? " Accept is off: the website shows another version of this entry than we have here, or didn’t answer. Try again in a few minutes." : "");
 }
+
+// Claude writes into the box above it (manage.js). Greyed out, with the reason beside it, while it can't.
+const writer = (what, text, item, off) => `<div class="writer"><button type="button" class="btn" data-suggest="${what}" data-item="${esc(item.id)}" aria-describedby="why-${what}"${off ? " disabled" : ""}>${text}</button><span class="muted" id="why-${what}" role="status">${esc(off)}</span></div>`;
 
 async function itemArticle(env, user, d, data) {
   const { item, payload, work, result } = d;
@@ -238,9 +241,11 @@ ${payload.files ? `<ul class="files">${payload.files.map((f) => `<li><code>${esc
 ${item.first_by ? `<p><strong>${esc(item.first_name)}</strong> says it doesn’t fit: ${esc(result.first_reason)}</p>` : ""}</section>`;
 
   const github = item.source === "issue" || item.source === "pull" || /^github:#/.test(d.review?.ref || "");
-  const act = ACTIONS[item.kind].filter((a) => !(item.kind === "new_entry" && a === "accept" && d.entry) && (a !== "release" || d.review?.status === "held") && !(a === "doesnt_fit" && item.first_by === user.id));
+  const act = possible(d, user);
+  const noText = (await whyOff(env)) || whyNoText(d);
   const off = (a) => a === "accept" && wantsWording && !d.current;
   const form = can ? `<section class="decide">${area("reason", "", isOwn(item.domain) && item.kind === "dispute" ? "Your reason (published if you reject it)" : "Your reason", MAX_REASON)}
+${writer("reason", "Generate me a reason", item, noText)}
 ${github && decides ? area("reply", "", "A message to post on GitHub (optional, public)", 1000) : ""}
 <div class="btns">${decides ? act.map((a, i) => (a === "reject" && item.source === "review"
     ? `<details class="sure"><summary class="btn">Reject…</summary><p>This can’t be undone.</p>${button(isOwn(item.domain) && item.kind === "dispute" ? "Reject and publish my reason" : "Yes, reject it", { value: a, cls: "no" })}</details>`
@@ -255,7 +260,7 @@ ${item.problem ? `<p class="note bad"><strong>It came back:</strong> ${esc(item.
 ${item.state === "approved" && result.action !== "reject" ? `<form method="post" action="/items/${esc(item.id)}/decide" class="note"><p>Decided. It’s published at the next run.</p>${decides && !no ? button("Undo", { value: "undo" }) : ""}</form>` : ""}
 <form method="post" action="/items/${esc(item.id)}/decide" data-once>${hidden("version", item.version)}${hidden("written", d.written)}${reviewFacts(d)}${middle}${form}</form>
 <section><h3>Notes</h3>${notes.results.map((r) => `<div class="said"><p><strong>${esc(r.name)}</strong> <span class="muted">${esc(when(r.at))}</span>${r.action ? ` recommends <strong>${esc(sayAction(r.action, item.kind))}</strong>` : ""}</p><p class="pre">${esc(r.text)}</p>${r === used ? '<p class="muted">Their wording is in the boxes above.</p>' : ""}</div>`).join("") || '<p class="muted">None yet.</p>'}
-${open ? `<form method="post" action="/items/${esc(item.id)}/note" class="inline">${area("text", "", "Add a note for the team", 2000)}${button("Add note")}</form>` : ""}</section>
+${open ? `<form method="post" action="/items/${esc(item.id)}/note" class="inline">${area("text", "", "Add a note for the team", 2000)}${no ? "" : writer("note", "Generate me a note for the team", item, noText)}${button("Add note")}</form>` : ""}</section>
 ${history.results.length ? `<details><summary>What happened so far</summary>${historyList(history.results, data)}</details>` : ""}</article>`;
 }
 
@@ -298,7 +303,7 @@ ${area("d:about", x.about, "What the integration does, in a sentence or two", 60
 
 // ---------------------------------------------------------------- history
 const DID = {
-  claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to",
+  claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to", asked_reason: "asked Claude for a reason for", asked_note: "asked Claude for a note on",
   approve: "approved", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
   overruled: "overruled the owner on", published: "Published", prepared: "Claude prepared", trusted_reviewer: "Approved, from a trusted reviewer:", policy_link: "added the policy’s link for",
   invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", passkey_removed: "removed one of their passkeys", totp_added: "added an authenticator app", totp_removed: "removed their authenticator app", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",

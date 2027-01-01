@@ -22,7 +22,7 @@ Added 1 January 2027: [policies that change with the country](POLICIES-BY-COUNTR
 Ideas from a reviewer, 1 January 2027, **not decided**: when a review starts, also fetch the integration's latest source code from GitHub, and compare its servers with our list. And keep in the review file which policy the
 reviewer saw: its date, and the country it was opened from. Today the review reads the policy fresh, but shows the servers from our last fortnightly scan.
 
-Backlog for the dashboard: a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
+Backlog for the dashboard: [AI guidance on everything in the queue](MANAGE.md#guidance-on-everything-in-the-queue) (1 January 2027), [links for an entry that exists](MANAGE.md#links-for-an-entry-that-exists) (1 January 2027), and a [morning email](MANAGE.md#morning-email) when work is waiting, which each person can turn on or off.
 
 ## The panel in the next feature version
 

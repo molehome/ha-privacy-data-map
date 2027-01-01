@@ -20,6 +20,8 @@ export const ACTIONS = {
   overruled: ["accept", "reject"],
   new_entry: ["accept", "reject"],
 };
+// What this person can choose for this item right now.
+export const possible = (d, user) => ACTIONS[d.item.kind].filter((a) => !(d.item.kind === "new_entry" && a === "accept" && d.entry) && (a !== "release" || d.review?.status === "held") && !(a === "doesnt_fit" && d.item.first_by === user.id));
 // A helper's claim keeps other helpers away, never someone who can decide.
 export const HELPERS_CLAIM = "EXISTS (SELECT 1 FROM people h WHERE h.id = work_items.claimed_by AND h.role = 'helper')";
 const MAX_DECISION = 60000; // bytes as GitHub gets them: a bigger one couldn't be handed over, and would hold up the rest

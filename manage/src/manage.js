@@ -102,6 +102,31 @@ document.querySelector("form[data-enrol-mail]")?.addEventListener("submit", (eve
   step(form, "/auth/totp/start", values(form), (done) => { show(form, false); secret(done); });
 });
 
+// Claude writes a reason or a note into the box above the button. Nothing is sent until the person does that.
+for (const b of document.querySelectorAll("button[data-suggest]")) {
+  const label = b.textContent;
+  const [says, box] = [document.getElementById(`why-${b.dataset.suggest}`), b.form.elements[b.dataset.suggest === "reason" ? "reason" : "text"]];
+  let last = "";
+  b.addEventListener("click", async () => {
+    b.disabled = true;
+    b.textContent = "Claude is writing…";
+    says.textContent = "This can take a minute.";
+    try {
+      const out = await post(`/items/${b.dataset.item}/suggest`, { what: b.dataset.suggest });
+      // What someone typed stays. Only Claude's own last text is replaced.
+      const typed = box.value.trim() && box.value !== last ? `${box.value.trim()}\n\n` : "";
+      box.value = (typed + out.text).slice(0, box.maxLength);
+      last = typed ? "" : box.value;
+      says.textContent = `${out.for ? `Written by Claude, for “${out.for}”.` : "Written by Claude."} Check it and change it before you use it.`;
+      box.focus();
+    } catch (err) {
+      says.textContent = err.message;
+    }
+    b.textContent = label;
+    b.disabled = false;
+  });
+}
+
 // On a phone the menu scrolls sideways: show where we are.
 document.querySelector(".links [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
 

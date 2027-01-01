@@ -29,6 +29,8 @@ Two small things are his: switch off the daily task "Learning results and 0.2.0 
 **New on 1 January 2027:** some companies show a different policy in each country, at the same address. Telegram, Sense and Fast.com are fixed. [What is left](POLICIES-BY-COUNTRY.md): Google's 11 entries, and a copy of Telegram's EU policy
 from a reviewer there. He has paused his Telegram review until that is in.
 
+**1 January: the queues were compared from the dashboard's side only.** It held five items, all [links that were dealt with on 30 December](MANAGE.md#links-for-an-entry-that-exists). The old page still has to be looked at. Two plans wait for his yes: that one, and [guidance on everything in the queue](MANAGE.md#guidance-on-everything-in-the-queue).
+
 **Questions waiting for the maintainer:**
 
 1. Feedparser out, and SMTP into the Waste Collection plan? ([facts](#smtp-and-feedparser-waiting-for-his-answer))
@@ -152,7 +154,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 - Build the [morning email](MANAGE.md#morning-email), ready before the switch.
 - Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on.
 - After the switch, check that **Close on GitHub** has appeared beside reviews from GitHub, and try it once ([how it works](MANAGE.md#reviews-accepted-on-github)). It is built and tested, but has never closed a real issue.
-- **Claude in the dashboard, suggested for the same day** and not decided: the analyses stop when the daily task does. The privacy notice changes first, with his yes. Then he makes the API key, with its own monthly limit. Try it on one real dispute: this code has never called the API.
+- **Claude in the dashboard.** The maintainer wants to connect it in the first week of January (said on 1 January). The buttons for [a reason and a note](MANAGE.md#a-reason-or-a-note-from-claude) are built and wait for it. Also, the analyses stop when the daily task does. The privacy notice changes first, with his yes. Then he makes the API key, with its own monthly limit. Try it on one real dispute: this code has never called the API.
 
 ### 3. 0.2.0 is out: the days after
 

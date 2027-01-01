@@ -2,9 +2,9 @@
 // To use another company's model, add a provider with the same ask(). Everything it returns is checked by check.js, the
 // same rules as for a person's work, and a person decides. With "none", people do every job from the same pages.
 import { ANSWERS, answerKinds, checkAnalysis, compareDrafts, draftProblems, findQuote, FOUND, Invalid, partsOf, SURE, VIEWS } from "./check.js";
-import { loadItem } from "./decide.js";
+import { loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
 import { aiFailed, leaseForAi } from "./queue.js";
-import { assetText, isHttps, kbData, logStatement, newId, parse, setting } from "./util.js";
+import { assetText, isHttps, kbData, line, logStatement, newId, parse, Refused, setting } from "./util.js";
 
 // Millionths of a US dollar per token, in and out. A model that isn't here is refused, because its cost couldn't be limited.
 // From platform.claude.com/docs/en/models/overview, 30 December 2026. Check them when choosing a model.
@@ -34,11 +34,11 @@ const providers = {
   // .../build-with-claude/structured-outputs. Read on 30 December 2026, and never yet run against the real service.
   claude: {
     ready: (env) => Boolean(env.ANTHROPIC_API_KEY),
-    async ask(env, { model, system, message, schema }) {
+    async ask(env, { model, system, message, schema, out }) {
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST", signal: AbortSignal.timeout(5 * 60 * 1000),
         headers: { "content-type": "application/json", authorization: `Bearer ${env.ANTHROPIC_API_KEY}`, "anthropic-version": "2026-10-21" },
-        body: JSON.stringify({ model, max_tokens: MAX_OUT, system, messages: [{ role: "user", content: message }], output_config: { format: { type: "json_schema", schema } } }),
+        body: JSON.stringify({ model, max_tokens: out, system, messages: [{ role: "user", content: message }], output_config: { format: { type: "json_schema", schema } } }),
       });
       if (!res.ok) {
         const err = new AiError(`Claude's service answered ${res.status}`, res.status === 400 || res.status === 401 || res.status === 403);
@@ -56,8 +56,16 @@ const providers = {
   fake: { ready: (env) => typeof env.FAKE_AI === "function", ask: (env, question) => env.FAKE_AI(question) },
 };
 
+// Why Claude can't be asked now, in words for the page, or "".
+export async function whyOff(env) {
+  const { provider, limit } = await aiSettings(env);
+  if (provider !== "fake" && !providers.claude.ready(env)) return "Claude isn’t connected yet.";
+  if (!Object.hasOwn(providers, provider) || !providers[provider].ready(env)) return "Claude is switched off. An owner can turn it on under Health.";
+  return limit > 0 ? "" : "Claude’s monthly limit is $0. An owner can change it under Health.";
+}
+
 // Asks once. The most it can cost is set aside first, in one statement, so two at once can't go over the limit together.
-export async function ask(env, { job, item, system, message, schema }, now = Date.now()) {
+export async function ask(env, { job, item, system, message, schema, out = MAX_OUT }, now = Date.now()) {
   const { provider, model, limit } = await aiSettings(env);
   const p = Object.hasOwn(providers, provider) ? providers[provider] : null;
   if (!p || !p.ready(env)) throw new AiError("Claude is off", true);
@@ -65,7 +73,7 @@ export async function ask(env, { job, item, system, message, schema }, now = Dat
   const [priceIn, priceOut] = MODELS[model];
   // A token is rarely less than two bytes. The schema is sent too.
   const bytes = new TextEncoder().encode(system + message + JSON.stringify(schema)).length;
-  const most = Math.ceil(bytes / 2 + 2000) * priceIn + MAX_OUT * priceOut;
+  const most = Math.ceil(bytes / 2 + 2000) * priceIn + out * priceOut;
   const id = newId();
   const month = new Date(now).toISOString().slice(0, 7);
   const kept = await env.DB.prepare(`INSERT INTO ai_usage (id, at, month, item_id, job, provider, model, cost)
@@ -79,7 +87,7 @@ export async function ask(env, { job, item, system, message, schema }, now = Dat
   const save = (cost, usage, ok) => env.DB.prepare("UPDATE ai_usage SET cost = ?2, tokens_in = ?3, tokens_out = ?4, ok = ?5 WHERE id = ?1").bind(id, cost, usage?.in ?? null, usage?.out ?? null, ok).run();
   let answer;
   try {
-    answer = await p.ask(env, { model, system, message, schema });
+    answer = await p.ask(env, { model, system, message, schema, out });
   } catch (err) {
     // If we can't know what it cost, count the most it could have.
     await save(err.free ? 0 : most, null, 0);
@@ -189,22 +197,25 @@ export function draftSchema(questions) {
 }
 
 // ---------------------------------------------------------------- jobs
+const policyPages = ({ entry, answers }) => [...new Set([...entry.policies.map((p) => p.url), ...entry.statements.filter((s) => ["no", "missing"].includes(answers[s.id])).map((s) => s.source)])].slice(0, 4);
+const whatWasSaid = ({ entry, review, answers, payload }) => (review
+  ? { answers, comment: review.comment, pasted: parse(review.quotes), reviewed_version: review.entry_hash === entry?.hash ? "the current one" : "an older one" }
+  : { statements_in_question: payload.statements || [], note: payload.note || "Someone asked for these to be looked at again." });
+const ourEntry = (entry) => [`Our entry, ${entry.name} (${entry.region})`, JSON.stringify(entry.statements.map(({ id, label, source, current }) => ({ id, label, source, current })), null, 1)];
+
 const analyse = async (env, d, read, now) => {
   const { entry, item, review, answers } = d;
   if (!entry || !d.current) throw new AiError("The website shows another version of this entry than we have here");
   const pages = {};
-  for (const url of new Set([...entry.policies.map((p) => p.url), ...entry.statements.filter((s) => ["no", "missing"].includes(answers[s.id])).map((s) => s.source)].slice(0, 4))) pages[url] = await read(url);
+  for (const url of policyPages(d)) pages[url] = await read(url);
   const quotes = parse(review?.quotes);
-  const said = review
-    ? { answers, comment: review.comment, pasted: quotes, reviewed_version: review.entry_hash === entry.hash ? "the current one" : "an older one" }
-    : { statements_in_question: d.payload.statements || [], note: d.payload.note || "Someone asked for these to be looked at again." };
   const raw = await ask(env, {
     job: "analysis", item: item.id, schema: ANALYSIS_SCHEMA,
     system: `${await assetText(env, "/prompts/analysis.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
     message: untrusted([
       ...Object.entries(pages).map(([url, text]) => [`The page ${url}`, text]),
-      ["What the reviewer said", JSON.stringify(said, null, 1)],
-      [`Our entry, ${entry.name} (${entry.region})`, JSON.stringify(entry.statements.map(({ id, label, source, current }) => ({ id, label, source, current })), null, 1)],
+      ["What the reviewer said", JSON.stringify(whatWasSaid(d), null, 1)],
+      ourEntry(entry),
     ]),
   }, now);
   const byId = Object.fromEntries(entry.statements.map((s) => [s.id, s]));
@@ -244,10 +255,60 @@ const draft = async (env, d, read, now) => {
   return { draft: readings[0], second: readings[1], agreement: compareDrafts(readings[0], readings[1], questions), problems };
 };
 
+// ---------------------------------------------------------------- a reason or a note, when someone asks for one
+// It only fills a box on the page. The person edits it and presses the button, as with their own words.
+const MAX_SUGGEST_OUT = 4000;
+const MAX_NOTE = 2000; // as in decide.js, recommend()
+const OPEN = ["new", "preparing", "needs_decision", "failed"];
+
+// Why there can't be one for this item, in words for the page, or "".
+export function whyNoText(d) {
+  if (d.item.kind === "first_pr") return "Claude can’t read pull requests here.";
+  if (d.work || d.result.draft) return ""; // read already
+  if (d.item.kind === "new_entry" ? !d.payload.url : !d.entry) return "There is no policy to read yet.";
+  // Written down by whoever tried last. We never look for another way into a page that refuses (AI-REVIEW.md).
+  return d.entry?.gaps.some((g) => /allow automated readers/i.test(g)) ? "This company’s site doesn’t allow automated readers, so a person has to read the policy." : "";
+}
+
+export async function suggest(env, user, id, what, read = readPage, now = Date.now()) {
+  if (!["reason", "note"].includes(what)) throw new Refused("That can’t be written here.");
+  const off = await whyOff(env);
+  if (off) throw new Refused(off, 409);
+  const d = await loadItem(env, id);
+  if (!d || !OPEN.includes(d.item.state)) throw new Refused("That isn’t in the queue any more.", 404);
+  const no = await whyBlocked(env, user, d);
+  if (no) throw new Refused(no, 403);
+  const not = whyNoText(d);
+  if (not) throw new Refused(not, 409);
+  const { item, entry, review, work, result, payload } = d;
+  const choices = possible(d, user);
+  const open = (url) => read(url).catch((err) => { throw err instanceof AiError ? err : new AiError("The policy's page didn't open"); });
+  try {
+    const parts = [];
+    // An analysis or a draft is based on the pages already, so they aren't read and paid for again.
+    if (work) parts.push(["An earlier analysis of this", JSON.stringify(work, null, 1)]);
+    else if (result.draft) parts.push(["A draft of the entry, and where a second reading differs", JSON.stringify({ draft: result.draft, second: result.second, agreement: result.agreement, problems: result.problems }, null, 1)]);
+    else for (const url of item.kind === "new_entry" ? [payload.url] : policyPages(d)) parts.push([`The page ${url}`, await open(url)]);
+    if (item.kind !== "new_entry") parts.push(["What the reviewer said", JSON.stringify({ ...whatWasSaid(d), ...(review?.servers ? { servers: parse(review.servers) } : {}), ...(review?.held_reason ? { held_because: review.held_reason } : {}) }, null, 1)]);
+    if (entry) parts.push(ourEntry(entry));
+    const raw = await ask(env, {
+      job: what, item: item.id, out: MAX_SUGGEST_OUT, schema: obj({ text: str, for: pick(what === "reason" ? choices : [""]) }),
+      system: `${await assetText(env, "/prompts/suggest.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
+      message: `Write a ${what}.\nThe kind of work: ${item.kind}.${item.kind === "new_entry" && entry ? " Someone sent a link to a policy for an entry we have already. Nothing new can be published from here: compare the policy with our entry, and say what should change, if anything." : ""}\nThe possible decisions: ${choices.join(", ")}.\n\n${untrusted(parts)}`,
+    }, now);
+    const text = what === "reason" ? line(raw.text, MAX_REASON) : String(raw.text ?? "").trim().slice(0, MAX_NOTE);
+    if (typeof raw.text !== "string" || !text || (what === "reason" && !choices.includes(raw.for))) throw new AiError("Claude's answer couldn't be used");
+    await logStatement(env, { person: user.id, item: item.id, kind: item.kind, domain: item.domain, action: `asked_${what}`, at: now }).run();
+    return { text, action: what === "reason" ? raw.for : null, kind: item.kind };
+  } catch (err) {
+    if (err instanceof AiError) throw new Refused(`${err.message}.`, 502);
+    throw err;
+  }
+}
+
 // One piece of work, if there is any and Claude is on. Called every ten minutes.
 export async function runOne(env, read = readPage, now = Date.now()) {
-  const { provider, limit } = await aiSettings(env);
-  if (provider === "none" || !Object.hasOwn(providers, provider) || !providers[provider].ready(env) || !(limit > 0)) return "off";
+  if (await whyOff(env)) return "off";
   const item = await leaseForAi(env, JOBS, now);
   if (!item) return "nothing";
   const { DB } = env;

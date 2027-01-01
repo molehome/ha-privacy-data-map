@@ -2,7 +2,7 @@
 //
 // Every request goes through handle(): one table of routes, one place that checks the origin, the session and the role.
 import { connectionKey, readText } from "../../site/worker/index.js";
-import { DEFAULT_MODEL, MODELS, runOne } from "./ai.js";
+import { DEFAULT_MODEL, MODELS, runOne, suggest } from "./ai.js";
 import { handle as handleAccepted } from "./accepted.js";
 import * as auth from "./auth.js";
 import * as codes from "./codes.js";
@@ -207,6 +207,11 @@ export const ROUTES = [
   }),
   R("POST", "/items/:id/pass", "helper", async (c) => at(c.id, (await passOn(c.env, c.user, c.id, "")) ? "passed" : "taken")),
   R("POST", "/items/:id/note", "helper", async (c) => { c.form.delete("recommend"); await recommend(c.env, c.user, c.id, c.form); return at(c.id, "noted"); }),
+  // Text for a box on the page. Nothing is decided or saved until the person presses the button under it.
+  R("POST", "/items/:id/suggest", "helper", async (c) => {
+    const { text, action, kind } = await suggest(c.env, c.user, c.id, c.json.what);
+    return json({ text, for: action && pages.sayAction(action, kind) });
+  }, { body: "json" }),
   R("POST", "/items/:id/recommend", "helper", async (c) => { await recommend(c.env, c.user, c.id, c.form); return at(c.id, "noted"); }),
   R("POST", "/items/:id/policy", "helper", async (c) => {
     const url = String(c.form.get("url") || "").trim().slice(0, 300);

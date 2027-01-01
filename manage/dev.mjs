@@ -12,6 +12,11 @@ const PORT = Number(process.env.PORT || 8788);
 const env = makeEnv({ ORIGIN: `http://localhost:${PORT}`, realFiles: true, BOOTSTRAP_TOKEN: "only-for-this-computer-and-not-a-secret" });
 env.data = JSON.parse(readFileSync(new URL("./dist/data.json", import.meta.url)));
 env.EMAIL.send = async (m) => console.log(`\nEmail to ${m.to}\n${m.text}`);
+// AI=1: as if Claude were on, with an invented answer. Work without an analysis then opens the real policy's page.
+if (process.env.AI) {
+  for (const [key, value] of [["ai_provider", "fake"], ["ai_monthly_limit", "50"]]) insert(env, "settings", { key, value });
+  env.FAKE_AI = async ({ schema }) => ({ usage: { in: 1000, out: 100 }, text: JSON.stringify({ text: "Invented: the policy names a company that measures adverts, and our entry leaves it out.", for: schema.properties.for?.enum[0] }) });
+}
 const { entries } = env.data;
 const now = Date.now();
 const entry = (key) => entries[key];
