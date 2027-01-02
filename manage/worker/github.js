@@ -1,7 +1,7 @@
 // What GitHub tells us: issues and pull requests. Signed with a secret that only GitHub and this Worker have.
 import { closedThere } from "./accepted.js";
 import { intake, recordOf } from "./queue.js";
-import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, Refused, REPO, setting, sha256 } from "./util.js";
+import { DAY, fingerprint, hmacHex, isHttps, isOwn, line, logStatement, newId, parse, Refused, REPO, setting, sha256 } from "./util.js";
 import { DOMAIN_RE, readText } from "../../site/worker/index.js";
 
 const MAX_BODY = 1024 * 1024;
@@ -96,12 +96,14 @@ async function pull(env, event, at, now) {
   // Every entry it is about. Our own comes first, so that its stricter rule applies to the whole pull request.
   const domains = [...new Set((files || []).map(entryOf).filter(Boolean))].sort((a, b) => isOwn(b) - isOwn(a));
   const subject = await fingerprint(env, `github:${Number(pr.user.id)}`);
+  const proposal = isProposal(files);
   // Something turned down since then, and we look again.
   const trusted = (await env.DB.prepare("SELECT 1 FROM trusted_reviewers WHERE hash = ?").bind(subject).first()) && (await recordOf(env, subject)).enough;
   const queued = await intake(env, {
     kind: "first_pr", source: "pull", ref, version: at, subject, domain: domains[0] || "",
-    payload: { pr: Number(pr.number), title: line(pr.title, 200), login: pr.user.login, head: pr.head.sha, files: files && files.slice(0, 30), domains, trusted: Boolean(trusted) },
+    payload: { pr: Number(pr.number), title: line(pr.title, 200), login: pr.user.login, head: pr.head.sha, files: files && files.slice(0, 30), domains, trusted: Boolean(trusted) && !proposal, ...(proposal ? { proposal } : {}) },
   }, now);
+  if (queued && proposal) await giveToOwner(env, ref);
   // Off unless the owner turns it on. publish-decisions.yml still checks the files, the commit and the checks.
   if (queued && trusted && files?.every((f) => reviewOf(f, pr.user.login)) && (await setting(env, "trusted_go_ahead", "off")) === "on") {
     const op = newId();
@@ -111,6 +113,38 @@ async function pull(env, event, at, now) {
     ]);
   }
   return queued;
+}
+// A pull request that changes anything but reviews and entries, such as the instructions for reviewers, proposes a change to
+// the project. Nobody decides on that here: it goes to the owner, who answers on GitHub. Its kind in the database stays
+// "first_pr", and kindFor() in decide.js tells them apart.
+const isProposal = (files) => Boolean(files) && files.some((f) => !entryOf(f));
+const FOREVER = 4102444800000; // 2100: unlike a claim, this doesn't run out. The owner can still pass it on
+const giveToOwner = (env, ref) => env.DB.prepare(`UPDATE work_items SET claimed_by = (SELECT id FROM people WHERE role = 'owner' AND status = 'active' ORDER BY created_at LIMIT 1), lease_until = ?2
+  WHERE source = 'pull' AND ref = ?1 AND state = 'new' AND EXISTS (SELECT 1 FROM people WHERE role = 'owner' AND status = 'active')`).bind(ref, FOREVER).run();
+// Those that came in before they were told apart.
+export async function sortProposals(env) {
+  const { results } = await env.DB.prepare("SELECT id, ref, payload FROM work_items WHERE kind = 'first_pr' AND state IN ('new', 'needs_decision', 'failed') AND json_type(payload, '$.proposal') IS NULL").all();
+  for (const w of results.filter((x) => isProposal(parse(x.payload).files))) {
+    await env.DB.prepare("UPDATE work_items SET state = 'new', problem = NULL, payload = json_set(payload, '$.proposal', json('true')), result = json_remove(result, '$.guidance', '$.guide_tries') WHERE id = ? AND state IN ('new', 'needs_decision', 'failed')").bind(w.id).run();
+    await giveToOwner(env, w.ref);
+  }
+}
+// What a proposal says and changes, as text, without the sender's GitHub name. null if GitHub didn't give it.
+const MAX_PROPOSAL = 60000;
+export async function proposalOf({ pr, login }) {
+  const ask = async (path) => {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/pulls/${Number(pr)}${path}`, { headers: { accept: "application/vnd.github+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(8000) });
+    return res.ok ? res.json() : null;
+  };
+  try {
+    const [it, files] = await Promise.all([ask(""), ask("/files?per_page=100")]);
+    if (!it || !Array.isArray(files)) return null;
+    const all = [`Title: ${it.title}`, String(it.body || "No description."), ...files.map((f) => `${f.status} ${f.filename}\n${f.patch || "(GitHub shows no lines for this file)"}`)].join("\n\n");
+    const text = LOGIN.test(login) ? all.replace(new RegExp(login, "gi"), "(sender)") : all;
+    return { text: text.slice(0, MAX_PROPOSAL), cut: text.length > MAX_PROPOSAL };
+  } catch {
+    return null;
+  }
 }
 function entryOf(path) {
   const review = /^reviews\/([a-z0-9_]{1,64})\/(main|eu|gb|us|ca|au)\//.exec(path);
@@ -149,6 +183,41 @@ export async function filesOf({ files, head, login }, max = 4) {
     const text = res?.ok ? await readText(res, 60000).catch(() => null) : null;
     return { path: clean(path), text: text === null ? null : clean(text) };
   }));
+}
+
+// The checks of a pull request's last commit, as GitHub has them: [{ name, state }], or null if it didn't say. The review
+// check is always in the list for a review, because one that never started is easy to miss.
+const REVIEW_CHECK = ".github/workflows/review-pr.yml";
+const CHECK_STATE = { success: "passed", skipped: "passed", neutral: "passed", action_required: "waiting", startup_failure: "blocked" };
+export async function checksOf({ head, files }) {
+  if (!/^[0-9a-f]{40}$/.test(head)) return null;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/actions/runs?head_sha=${head}&per_page=100`, {
+      headers: { accept: "application/vnd.github+json", "user-agent": "privacydatamap-manage" }, signal: AbortSignal.timeout(5000), cf: { cacheTtlByStatus: { "200-299": 60 } },
+    });
+    if (!res.ok) return null;
+    const newest = new Map();
+    for (const r of (await res.json()).workflow_runs) {
+      if (r.path === REVIEW_CHECK && r.event !== "pull_request_target") continue; // only main's own copy of it counts
+      if (!newest.has(r.path) || newest.get(r.path).id < r.id) newest.set(r.path, r);
+    }
+    const list = [...newest.values()].map((r) => ({ name: line(r.name, 60), state: r.status !== "completed" ? "running" : CHECK_STATE[r.conclusion] || "failed" }));
+    if (!newest.has(REVIEW_CHECK) && (files || []).some((f) => f.startsWith("reviews/"))) list.unshift({ name: "Review check", state: "missing" });
+    return list;
+  } catch {
+    return null;
+  }
+}
+export const SAY_CHECK = { passed: "passed", running: "is still running", waiting: "is waiting for someone to let it run on GitHub", blocked: "never started: GitHub blocked it", missing: "hasn’t run", failed: "failed" };
+// What stands between this pull request and a merge, in words. Empty: nothing that we know of. publish_decisions.py has the last word.
+export function inTheWay({ files, login }, checks) {
+  const out = [];
+  if (!files) out.push("GitHub didn’t say which files it changes.");
+  else if (!files.length || !files.every((f) => reviewOf(f, login))) out.push("It changes more than the sender’s own review files, so it has to be dealt with on GitHub.");
+  if (!checks) out.push("GitHub didn’t say whether its checks passed.");
+  else if (!checks.length) out.push("No check has run yet.");
+  else for (const c of checks) if (c.state !== "passed") out.push(`${c.name} ${SAY_CHECK[c.state]}.`);
+  return out;
 }
 
 // Public information, asked without an account, so it can be refused when many ask at once.

@@ -62,6 +62,10 @@ await nightly(env, now);
 insert(env, "work_items", { id: uuid(), kind: "first_pr", source: "pull", ref: "102", version: 1, domain: b, state: "new", created_at: now - DAY / 4, updated_at: now, subject_hash: finger("github:4343"),
   payload: JSON.stringify({ pr: 102, title: `Review of ${entry(b).name}`, login: "new-reviewer", head: "c".repeat(40), files: [`reviews/${b}/main/new-reviewer.yaml`] }) });
 
+insert(env, "work_items", { id: uuid(), kind: "first_pr", source: "pull", ref: "103", version: 1, domain: "", state: "new", created_at: now - DAY / 5, updated_at: now, claimed_by: people.owner.id, lease_until: now + 9999 * DAY, subject_hash: finger("github:4343"),
+  payload: JSON.stringify({ pr: 103, title: "Invented: ask reviewers one more question", login: "new-reviewer", head: "d".repeat(40), files: ["docs/DECISIONS.md", "reviews/PROMPT.md"], proposal: true }),
+  result: JSON.stringify({ guidance: { about: "Invented: it adds a step to the instructions for reviewers.", case_for: "Reviews would say more about what the code sends.", case_against: "A review would take longer, and some people would stop half-way.", reply: "Thank you for the worked example. I like that it shows the line that sends the data.\n\nHow long did the extra step take you?\n\n[your decision]", unchecked: ["Whether the new step fits with the limit on notes"], decision: "unsure", sure: "low", entry_hash: null, at: now } }) });
+
 // A draft that two readings didn't quite agree on.
 const silent = "Not stated in the policy.";
 const reading = (sold) => ({ policy: { url: "https://example.com/an-invented-privacy-policy", title: "Privacy policy", version: "Last updated 1 December 2026" }, vendor: "Example Lighting Ltd", controllers: [{ name: "Example Lighting Ltd", country: "GB", role: "Controller" }],

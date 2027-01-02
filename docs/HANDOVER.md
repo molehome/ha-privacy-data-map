@@ -25,6 +25,10 @@ Brought up to date on the afternoon of 1 January 2027.
 **Left, and his:** [step 11](MANAGE.md#launch). The key goes straight into Cloudflare, never into a chat. Leave data residency in the Claude Console at its default. Until the daily task is paused (step 9), the notice also describes his own Claude account,
 in two places that start with "Until we have finished moving to the above". Take both out then, and the same words in `kb/privacy_data_map.yaml`.
 
+**Claude is connected since the afternoon of 2 January.** It wrote guidance and a reason for real items.
+
+**The review check has never run on a real pull request**, because GitHub blocks `pull_request_target` by default ([more](MANAGE.md#before-a-pull-request-is-approved)). Pull requests 23 and 26 wait. The maintainer has a recommendation and decides.
+
 **One question is still open.** Asked on 1 January, not answered yet:
 
 | Question | Background | After a yes |

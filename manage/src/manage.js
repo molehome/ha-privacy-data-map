@@ -103,10 +103,11 @@ document.querySelector("form[data-enrol-mail]")?.addEventListener("submit", (eve
 });
 
 // Claude writes a reason or a note into the box above the button. Nothing is sent until the person does that.
+const wrote = new Map(); // box: what Claude last put in it
 for (const b of document.querySelectorAll("button[data-suggest]")) {
   const label = b.textContent;
-  const [says, box] = [document.getElementById(`why-${b.dataset.suggest}`), b.form.elements[{ reason: "reason", note: "text", reply: "reply" }[b.dataset.suggest]]];
-  let last = "";
+  const says = document.getElementById(b.getAttribute("aria-describedby"));
+  const box = b.form.elements[{ reason: "reason", note: "text", reply: "reply", thanks: "reply" }[b.dataset.suggest]];
   b.addEventListener("click", async () => {
     b.disabled = true;
     b.textContent = "Claude is writing…";
@@ -114,9 +115,9 @@ for (const b of document.querySelectorAll("button[data-suggest]")) {
     try {
       const out = await post(`/items/${b.dataset.item}/suggest`, { what: b.dataset.suggest, ...(b.dataset.suggest === "reply" ? { reason: b.form.elements.reason.value } : {}) });
       // What someone typed stays. Only Claude's own last text is replaced.
-      const typed = box.value.trim() && box.value !== last ? `${box.value.trim()}\n\n` : "";
+      const typed = box.value.trim() && box.value !== wrote.get(box) ? `${box.value.trim()}\n\n` : "";
       box.value = (typed + out.text).slice(0, box.maxLength);
-      last = typed ? "" : box.value;
+      wrote.set(box, typed ? "" : box.value);
       box.dispatchEvent(new Event("input"));
       says.textContent = `${out.for ? `Written by Claude, for “${out.for}”.` : "Written by Claude."} Check it and change it before you use it.`;
       box.focus();
@@ -127,6 +128,14 @@ for (const b of document.querySelectorAll("button[data-suggest]")) {
     b.disabled = false;
   });
 }
+
+for (const b of document.querySelectorAll("button[data-copy]")) b.addEventListener("click", async () => {
+  const box = document.getElementById(b.dataset.copy);
+  try {
+    await navigator.clipboard.writeText(box.value);
+    b.textContent = "Copied";
+  } catch { box.select(); } // then the person copies it
+});
 
 // The message that goes to GitHub, as it is typed.
 document.querySelector('textarea[name="reply"]')?.addEventListener("input", (event) => {
@@ -142,13 +151,24 @@ document.querySelector(".links [aria-current]")?.scrollIntoView({ block: "neares
 // Every form is sent from here, so that a refusal is shown on this page, beside what it is about, with everything typed still there.
 // Without this script the browser sends the form itself, and the server answers with a page.
 function clearRefusal(form) {
-  for (const el of form.querySelectorAll(".refused")) el.remove();
+  for (const el of form.querySelectorAll(".refused")) {
+    if (!el.dataset.hint) { el.remove(); continue; }
+    el.textContent = el.dataset.was;
+    el.classList.remove("refused");
+    for (const a of ["id", "role"]) el.removeAttribute(a);
+  }
   for (const el of form.querySelectorAll("[aria-invalid]")) { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
 }
 function showRefusal(form, button, { error, field, reload }) {
   clearRefusal(form);
-  const message = document.createElement("p");
-  message.className = "refused";
+  button?.closest("[popover]:popover-open")?.hidePopover();
+  const named = field ? form.elements[field] : null;
+  const box = named instanceof HTMLElement && named.type !== "hidden" ? named : null;
+  // The line under the box changes, so nothing moves. Only a box without one gets a new line.
+  const line = box && form.querySelector(`[data-hint="${field}"]`);
+  const message = line || document.createElement("p");
+  if (line) line.dataset.was = line.textContent;
+  message.classList.add("refused");
   message.id = "refused";
   message.setAttribute("role", "alert");
   message.textContent = error;
@@ -160,10 +180,8 @@ function showRefusal(form, button, { error, field, reload }) {
     again.addEventListener("click", () => location.reload());
     message.append(" ", again);
   }
-  const named = field ? form.elements[field] : null;
-  const box = named instanceof HTMLElement && named.type !== "hidden" ? named : null;
   const place = box ? box.closest("label") || box : button?.closest(".btns") || button;
-  if (place) place.after(message); else form.append(message);
+  if (!line) { if (place) place.after(message); else form.append(message); }
   for (let d = message.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
   if (box) {
     box.setAttribute("aria-invalid", "true");
@@ -171,8 +189,15 @@ function showRefusal(form, button, { error, field, reload }) {
     box.addEventListener("input", () => clearRefusal(form), { once: true });
   } else message.tabIndex = -1;
   (box || message).focus({ preventScroll: true });
-  (box?.closest("label") || message).scrollIntoView({ block: "center" });
+  (box?.closest("label") || message).scrollIntoView({ block: "nearest" });
 }
+// Without a reason there is nothing to confirm yet.
+document.querySelector("button[data-sure]")?.addEventListener("click", (event) => {
+  const b = event.currentTarget;
+  if (b.form.elements.reason.value.trim().length >= 3) return clearRefusal(b.form);
+  event.preventDefault();
+  showRefusal(b.form, b, { error: "Nothing was decided yet. Say why first, in a few words.", field: "reason" });
+});
 function goOn(next) {
   const to = new URL(next, location.href);
   const same = to.pathname === location.pathname && to.search === location.search;

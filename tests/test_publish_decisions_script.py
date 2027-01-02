@@ -186,7 +186,7 @@ PR = {
     "headRefOid": "c" * 40,
     "changedFiles": 1,
     "files": [{"path": "reviews/thing/gb/rita.yaml"}],
-    "statusCheckRollup": [{"conclusion": "SUCCESS"}],
+    "statusCheckRollup": [{"conclusion": "SUCCESS", "workflowName": "Review check"}],
 }
 APPROVED = {"login": "Rita", "head": "c" * 40}
 
@@ -205,6 +205,8 @@ def test_a_pull_request_is_merged_only_as_it_was_approved(script) -> None:
         {"files": [*PR["files"], {"path": "scripts/x.py"}], "changedFiles": 2},
         {"changedFiles": 2},
         {"statusCheckRollup": []},
+        # The review check never started, so GitHub doesn't list it.
+        {"statusCheckRollup": [{"conclusion": "SUCCESS", "workflowName": "Validate"}]},
         {"statusCheckRollup": [{"conclusion": "SUCCESS"}, {"conclusion": "FAILURE"}]},
         {"statusCheckRollup": [{"conclusion": "SUCCESS"}, {"conclusion": None}]},
     ):
@@ -239,6 +241,36 @@ def test_merging_is_off_unless_turned_on(script, monkeypatch) -> None:
     monkeypatch.setenv("MERGE_REVIEWS", "true")
     assert script.github(work, ready)[0]["ok"]
     assert calls[-1][-2:] == ("--match-head-commit", "c" * 40)
+
+
+def test_a_yes_is_thanked_once_and_only_when_it_can_be_merged(
+    script, monkeypatch
+) -> None:
+    said, pr = [], copy.deepcopy(PR)
+
+    def gh(*args, stdin=None):
+        if args[0] == "api":
+            return "\n".join(said)
+        if args[:2] == ("issue", "comment"):
+            said.append(stdin)
+        return json.dumps(pr)
+
+    monkeypatch.setattr(script, "gh", gh)
+    yes = {"id": ID.format(1), "action": "approve", "pr": 9, **APPROVED}
+    yes |= {"says": "approve_pull", "reply": "Your note on servers helped, @all."}
+    pr["statusCheckRollup"] = []
+    assert not script.settle_pull(yes, "someone/thing")["ok"]
+    assert not said
+    pr["statusCheckRollup"] = PR["statusCheckRollup"]
+    for _ in range(2):
+        script.settle_pull(yes, "someone/thing")
+    assert len(said) == 1
+    assert said[0].startswith(script.STANDARD["approve_pull"])
+    assert "Your note on servers" in said[0]
+    assert "@all" not in said[0]
+    # Approved by the trusted-reviewer setting: nobody read it, so nobody says so.
+    script.settle_pull({**yes, "id": ID.format(2), "says": None}, "someone/thing")
+    assert len(said) == 1
 
 
 def test_replies_once_and_mentions_nobody(script, monkeypatch) -> None:

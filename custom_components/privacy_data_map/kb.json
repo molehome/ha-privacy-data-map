@@ -30956,7 +30956,7 @@
     "ai_companies": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#processors",
-     "statement": "Anthropic, for reviews, requests and policy links that wait for a decision. Nothing from Home Assistant goes there."
+     "statement": "Anthropic, for reviews, requests, policy links and proposals that wait for a decision. Nothing from Home Assistant goes there."
     },
     "ai_opt_out": {
      "answer": "some",
@@ -30966,7 +30966,7 @@
     "ai_processing": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#ai",
-     "statement": "Claude reads reviews that disagree, have a comment or were held back, review files on GitHub, requests and policy links, to advise a person. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it."
+     "statement": "Claude reads reviews that disagree, have a comment or were held back, review files and proposals on GitHub, requests and policy links, to advise a person. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it."
     },
     "ai_training": {
      "answer": "no",
@@ -31060,7 +31060,7 @@
    ],
    "recipients": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "The people who help run it. Cloudflare, its processor. Anthropic, also a processor, for reviews, requests and policy links that wait for a decision. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
+    "statement": "The people who help run it. Cloudflare, its processor. Anthropic, also a processor, for reviews, requests, policy links and proposals that wait for a decision. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
    },
    "regions": {
     "source": "https://privacydatamap.org/privacy/#processors",

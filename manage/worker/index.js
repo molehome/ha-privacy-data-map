@@ -8,7 +8,7 @@ import * as auth from "./auth.js";
 import * as codes from "./codes.js";
 import { codesOn, lockShown, SAVE_SHOWN } from "./totp.js";
 import { decide, loadItem, overrule, recommend, setPolicy, whyBlocked } from "./decide.js";
-import { accountNumber, webhook } from "./github.js";
+import { accountNumber, sortProposals, webhook } from "./github.js";
 import * as pages from "./pages.js";
 import { claimApproved, fromWorkflow, report, startPublishing } from "./publish.js";
 import { takeBack } from "./publish.js";
@@ -329,6 +329,7 @@ export default {
 
 export async function tick(env, now = Date.now()) {
   await expireLeases(env, now);
+  await sortProposals(env);
   await saveSetting(env, "ran_tick", now).run();
   const out = await runOne(env, undefined, now);
   // Then guidance for whatever has none, a few at a time: a run may last a quarter of an hour.

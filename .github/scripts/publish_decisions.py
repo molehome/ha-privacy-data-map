@@ -377,6 +377,7 @@ STANDARD = {
     "reject_link": "Thank you for sending this policy. We compared it with our entry, and we're leaving the entry as it is.\n\nHere is why: {why}\n\nIf we missed something, please review the entry with the form on privacydatamap.org, and paste the words of the policy that show it. A person will look again.",
     "reject_entry": "Thank you for suggesting this. We looked into it, and we're not adding an entry for now.\n\nHere is why: {why}\n\nIf that changes, please suggest it again. We'd be glad to have another look.",
     "reject_pull": "Thank you for the work you put into this pull request. We read it, and we can't merge it as it is.\n\nHere is why: {why}\n\nIf you can change that, you're welcome to open a new one.",
+    "approve_pull": "Thank you for the care you put into this review. A person on our team has read it and approved it. The next step is to merge it, and you'll hear from us here once it counts.",
     "close": "Thank you for your review. It is recorded and counts, and it helps people see what this integration does with their data. This issue is closed only because there is nothing left to do here. To change your review, reopen the issue first and then edit it.",
 }
 
@@ -395,6 +396,17 @@ def reply(d: dict, usual: str) -> str:
     return text.replace("@", "@\u200b")
 
 
+def say_once(d: dict, repo: str, number: str, text: str) -> None:
+    """A comment on an issue or pull request, which GitHub keeps together. Safe to run again."""
+    marker = f"<!-- decision:{d['id']} -->"
+    comments = gh(
+        "api", "--paginate", f"repos/{repo}/issues/{number}/comments", "-q", ".[].body"
+    )
+    if marker not in comments:
+        body = f"{text}\n\n{marker}"
+        gh("issue", "comment", number, "-R", repo, "--body-file", "-", stdin=body)
+
+
 def settle_issue(d: dict, repo: str) -> None:
     """Reply once, then close. Safe to run again."""
     number = str(int(d["issue"]))
@@ -410,32 +422,18 @@ def settle_issue(d: dict, repo: str) -> None:
         raise Problem(
             "That issue isn't about the knowledge base, so it was left alone."
         )
-    marker = f"<!-- decision:{d['id']} -->"
-    comments = gh(
-        "api", "--paginate", f"repos/{repo}/issues/{number}/comments", "-q", ".[].body"
+    usual = (
+        "new_entry"
+        if d["kind"] == "new_entry" and d["action"] == "accept" and not d.get("wording")
+        else d["action"]
     )
-    if marker not in comments:
-        usual = (
-            "new_entry"
-            if d["kind"] == "new_entry"
-            and d["action"] == "accept"
-            and not d.get("wording")
-            else d["action"]
-        )
-        text = reply(d, usual)
-        gh(
-            "issue",
-            "comment",
-            number,
-            "-R",
-            repo,
-            "--body-file",
-            "-",
-            stdin=f"{text}\n\n{marker}",
-        )
+    say_once(d, repo, number, reply(d, usual))
     # "not planned" would withdraw a review that counts.
     reason = "completed" if d["action"] in {"accept", "close"} else "not planned"
     gh("issue", "close", number, "-R", repo, "--reason", reason)
+
+
+REVIEW_CHECK = "Review check"  # the name of review-pr.yml
 
 
 def why_not_merge(pr: dict, d: dict) -> str | None:
@@ -463,8 +461,13 @@ def why_not_merge(pr: dict, d: dict) -> str | None:
         return "It changes more than the sender's own review files, so look at it on GitHub."
     checks = pr["statusCheckRollup"]
     results = {c.get("conclusion") or c.get("state") for c in checks}
-    if not checks or results - {"SUCCESS", "SKIPPED", "NEUTRAL"}:
-        return "Its checks haven't all passed."
+    # GitHub leaves out a check that never started, and then the others look like all of them.
+    reviewed = any(
+        c.get("workflowName") == REVIEW_CHECK and c.get("conclusion") == "SUCCESS"
+        for c in checks
+    )
+    if not reviewed or results - {"SUCCESS", "SKIPPED", "NEUTRAL"}:
+        return "Its checks haven't all passed, or the review check didn't run."
     return None
 
 
@@ -502,6 +505,9 @@ def settle_pull(d: dict, repo: str) -> dict:
     if pr["state"] == "MERGED":
         return {"id": d["id"], "ok": True}
     problem = why_not_merge(pr, d)
+    # Only for a person's yes: what a trusted reviewer sends can be approved without one.
+    if not problem and d.get("says") == "approve_pull":
+        say_once(d, repo, number, reply(d, "approve_pull"))
     # A merge made here starts no other workflow, so the review wouldn't reach the website yet:
     # docs/MANAGE.md, "Not built".
     if not problem and os.environ.get("MERGE_REVIEWS") != "true":

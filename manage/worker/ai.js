@@ -4,7 +4,7 @@
 import { readText } from "../../site/worker/index.js";
 import { ANSWERS, answerKinds, checkAnalysis, compareDrafts, draftProblems, findQuote, FOUND, Invalid, partsOf, SURE, VIEWS } from "./check.js";
 import { kindFor, loadItem, MAX_REASON, possible, whyBlocked } from "./decide.js";
-import { filesOf } from "./github.js";
+import { checksOf, filesOf, inTheWay, proposalOf, reviewOf, SAY_CHECK } from "./github.js";
 import { isNo, told } from "./publish.js";
 import { aiFailed, leaseForAi, leaseForGuidance } from "./queue.js";
 import { assetText, isHttps, kbData, line, logStatement, newId, parse, Refused, setting } from "./util.js";
@@ -342,8 +342,16 @@ async function material(env, d, read) {
   const [parts, missing] = [[], []];
   if (work) parts.push(["An earlier analysis of this", JSON.stringify(work, null, 1)]);
   else if (result.draft) parts.push(["A draft of the entry, and where a second reading differs", JSON.stringify({ draft: result.draft, second: result.second, agreement: result.agreement, problems: result.problems }, null, 1)]);
-  else if (item.kind === "first_pr") {
-    const files = payload.files ? await filesOf(payload) : [];
+  else if (payload.proposal) {
+    const said = await proposalOf(payload);
+    if (!said) throw new AiError("GitHub didn't give us the proposal");
+    parts.push(["The proposal, as it is on GitHub: its title, its description and the lines it changes", said.text]);
+    if (said.cut) missing.push("It is long, so only the first part was read.");
+  } else if (item.kind === "first_pr") {
+    const [files, checks] = await Promise.all([payload.files ? filesOf(payload) : [], checksOf(payload)]);
+    const blocking = inTheWay(payload, checks);
+    parts.push(["The state of the pull request right now, from GitHub", JSON.stringify({ files_it_changes: payload.files?.length ?? null, only_the_senders_own_review_files: payload.files ? payload.files.every((f) => reviewOf(f, payload.login)) : null,
+      checks: checks?.map((c) => `${c.name} ${SAY_CHECK[c.state]}`) ?? "GitHub didn’t say", ready_to_approve: !blocking.length, in_the_way: blocking }, null, 1)]);
     for (const f of files) f.text === null ? missing.push(`GitHub didn’t give us ${f.path}.`) : parts.push([`The file ${f.path}`, f.text]);
     if (!payload.files) missing.push("GitHub didn’t say which files it changes.");
     else if (payload.files.length > files.length) missing.push(`${payload.files.length - files.length} of its files weren’t read.`);
@@ -380,7 +388,8 @@ const WORK = {
   new_entry: "An integration without an entry. accept: a new entry is published, which a person checks first. reject: no entry.",
   entry_link: "Someone sent a link to a policy for an entry that we have. accept: single statements of our entry are changed. reject: nothing changes. Say first whether it is the right policy: the same company, service and region. Then which statements should change, and to what.",
 };
-const workText = (d, choices) => `The kind of work: ${WORK[kindFor(d)]}${d.item.domain === "privacy_data_map" ? " It is about our own policy." : ""}\nThe possible decisions: ${choices.join(", ")}.`;
+const PROPOSAL = "Someone proposes a change to the project on GitHub. It isn't decided in this queue: the owner answers there.";
+const workText = (d, choices) => `The kind of work: ${WORK[kindFor(d)] || PROPOSAL}${d.item.domain === "privacy_data_map" ? " It is about our own policy." : ""}\nThe possible decisions: ${choices.join(", ")}.`;
 
 // Guidance for one item that has none, if Claude is on. A page that can't be opened is no reason to say nothing: then it says so.
 export async function guideOne(env, read = readPage, now = Date.now()) {
@@ -394,16 +403,23 @@ export async function guideOne(env, read = readPage, now = Date.now()) {
     const d = await loadItem(env, item.id);
     const choices = possible(d, { id: null });
     const { parts, missing } = await material(env, d, read);
-    const raw = await ask(env, {
+    const proposal = d.payload.proposal;
+    const raw = await ask(env, proposal ? {
+      job: "guidance", item: item.id, out: MAX_ADVICE_OUT, schema: obj({ about: str, case_for: str, case_against: str, reply: str, unchecked: list(str) }),
+      system: await assetText(env, "/prompts/proposal.md"), message: `${PROPOSAL}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
+    } : {
       job: "guidance", item: item.id, out: MAX_ADVICE_OUT,
       schema: obj({ about: str, decision: pick([...choices, "unsure"]), sure: pick(SURE), case_for: str, case_against: str, unchecked: list(str) }),
       system: `${await assetText(env, "/prompts/guidance.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
       message: `${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
     }, now);
+    if (proposal) Object.assign(raw, { decision: "unsure", sure: "low" }); // never a verdict
+    const reply = proposal ? String(raw.reply ?? "").trim().slice(0, MAX_NOTE) : null;
+    if (reply === "") throw new AiError("Claude's answer couldn't be used");
     const said = Object.fromEntries(["about", "case_for", "case_against"].map((k) => [k, typeof raw[k] === "string" ? line(raw[k], 1200) : ""]));
     if (Object.values(said).includes("") || ![...choices, "unsure"].includes(raw.decision) || !SURE.includes(raw.sure) || !Array.isArray(raw.unchecked)) throw new AiError("Claude's answer couldn't be used");
     // What we know we didn't give it comes from here, not from the answer.
-    const guidance = { ...said, decision: raw.decision, sure: raw.sure, unchecked: [...missing, ...raw.unchecked.filter((u) => typeof u === "string" && u.trim()).slice(0, 5).map((u) => line(u, 300))], entry_hash: d.entry?.hash || null, at: now };
+    const guidance = { ...said, ...(reply ? { reply } : {}), decision: raw.decision, sure: raw.sure, unchecked: [...missing, ...raw.unchecked.filter((u) => typeof u === "string" && u.trim()).slice(0, 5).map((u) => line(u, 300))], entry_hash: d.entry?.hash || null, at: now };
     await env.DB.prepare(`UPDATE work_items SET result = json_remove(json_set(result, '$.guidance', json(?3)), '$.guiding', '$.guide_tries') WHERE ${mine}`).bind(item.id, until, JSON.stringify(guidance)).run();
     return "done";
   } catch (err) {
@@ -427,7 +443,7 @@ export function whyNoText(d) {
 // button, as with their own words.
 // "reply" explains a no to the sender. `reason`: what the person has typed as their own reason, which that should build on.
 export async function suggest(env, user, id, what, { reason = "", read = readPage, now = Date.now() } = {}) {
-  if (!["reason", "note", "reply"].includes(what)) throw new Refused("That can’t be written here.");
+  if (!["reason", "note", "reply", "thanks"].includes(what)) throw new Refused("That can’t be written here.");
   const off = await whyOff(env);
   if (off) throw new Refused(off, 409);
   const d = await loadItem(env, id);
@@ -440,7 +456,8 @@ export async function suggest(env, user, id, what, { reason = "", read = readPag
   const choices = possible(d, user);
   const guidance = guidanceOf(d);
   const no_ = what === "reply" && choices.find((a) => isNo(told(d, a)));
-  if (what === "reply" && !no_) throw new Refused("There is nobody to write to.", 409);
+  const yes = what === "thanks" && choices.find((a) => told(d, a) && !isNo(told(d, a)));
+  if ((what === "reply" && !no_) || (what === "thanks" && !yes)) throw new Refused("There is nobody to write to.", 409);
   const own = what === "reply" ? line(reason, MAX_REASON) : "";
   try {
     const { parts, missing } = await material(env, d, read);
@@ -451,7 +468,7 @@ export async function suggest(env, user, id, what, { reason = "", read = readPag
     const raw = await ask(env, {
       job: what, item: item.id, out: MAX_ADVICE_OUT, schema: obj({ text: str, for: pick(what === "reason" ? choices : [""]) }),
       system: `${await assetText(env, "/prompts/suggest.md")}\n\n${await assetText(env, "/prompts/reading-policies.md")}`,
-      message: `Write a ${what}.${no_ ? ` The decision is ${no_}.` : ""}\n${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
+      message: `Write a ${what}.${no_ || yes ? ` The decision is ${no_ || yes}.` : ""}\n${workText(d, choices)}\n${missing.length ? `Not available to you: ${missing.join(" ")}\n` : ""}\n${untrusted(parts)}`,
     }, now);
     const text = what !== "note" ? line(raw.text, MAX_REASON) : String(raw.text ?? "").trim().slice(0, MAX_NOTE);
     if (typeof raw.text !== "string" || !text || (what === "reason" && !choices.includes(raw.for))) throw new AiError("Claude's answer couldn't be used");

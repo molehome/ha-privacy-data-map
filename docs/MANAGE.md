@@ -124,21 +124,40 @@ The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard
 - **What a form can't do is said on the page the person is on**, beside the box or button it is about. What they typed stays.
 - `manage/src/manage.js` sends every form with the header `x-in-place`. The Worker then answers in JSON: `next` (where to go) or `error`. `new Refused(text, status, { field, reload })` can name the box, or offer "Show the latest".
 - It also covers being signed out in the meantime, and getting no answer at all.
-- **Every decision needs "Your reason"**, a yes too. The label says so.
+- **Every decision needs "Your reason"**, a yes too. The line under the box says so, and turns red in place, so that **no button moves** (maintainer, the same day). Reject asks once more in a window on top of the page.
 - Without the script, forms still work, and a refusal is a page of its own.
 - A new form needs nothing extra. A test sends every form route and checks that the answer can be shown in place.
 
 ### What the sender is told on GitHub
 
-**Asked for by the maintainer on 1 January 2027.** For something that came from GitHub, a coloured box under the buttons says what each of them posts there, and what closes. It changes as you type. "Your reason" is never posted.
+**Asked for by the maintainer on 1 January 2027.** For something that came from GitHub, a coloured box under the buttons says what each of them posts there, and what closes. It changes as you type. "Your reason" is for the team and is never posted, except with Reject on a dispute about our own policy.
 
-- **Nobody gets a no without a reason** (maintainer: "blind rejection is never good"). Rejecting needs "Why not, for the sender". It is posted after "Here is why:", between a thank-you and how to try again.
+- **Nobody gets a no without a reason** (maintainer: "blind rejection is never good"). Rejecting needs "Message to the sender". It is posted after "Here is why:", between a thank-you and how to try again.
 - **"Generate me an explanation"** writes it, from your own reason if you typed one, and from the policy. Like the other two buttons, it waits for Claude.
-- **With a yes**, a few words are optional and come after the thank-you.
+- **With a yes**, a few words are optional and come after the thank-you. "Generate me a thank-you" writes them, without your own reason.
+- **An approved pull request is thanked too** (2 January 2027), once, and only if it could be merged. `review-merged.yml` posts a second comment after the merge, which says whether the review counts.
+- What the trusted-reviewer setting approves by itself gets no thank-you, because that says a person has read it.
 - **How to try again is the form on the website.** GitHub doesn't let someone reopen an issue that we closed, and `site/worker/index.js` refuses a second GitHub review of the same version after a rejection.
 - The words are in `STANDARD`, in `publish.js` and in `publish_decisions.py`. A test compares the two. Which button posts what is `told()` in `publish.js`: change it together with `decide()`.
 
 **Who still hears nothing:** people who reviewed by email, because we don't keep the address, and people whose review file is rejected after it was merged. The page says so. For the second, we could comment on their pull request: not built (1 January 2027).
+
+### Before a pull request is approved
+
+Since 2 January 2027 the page says what stands in the way, before anyone presses Approve: files that aren't the sender's own, and every check that failed, waits or never ran (`checksOf()` and `inTheWay()` in `github.js`). Claude gets the same list, so that a generated reason is about this pull request and not "approve if".
+`publish_decisions.py` has the last word. It also wants the review check itself to have passed: GitHub leaves out a check that never started.
+
+**The review check is blocked by GitHub.** Since December 2026 GitHub stops `pull_request_target` in public repositories unless a policy allows it, so `review-pr.yml` has never run on a real pull request. The maintainer decides how to go on.
+
+### Proposals
+
+**Asked for by the maintainer on 2 January 2027.** A pull request that changes `reviews/` or `kb/` and anything other than reviews and entries, such as the instructions for reviewers, proposes a change to the project. Nobody approves that here.
+
+- **It is given to the owner**, and that doesn't run out after a day like a claim. He can pass it on.
+- **It links to GitHub**, where he answers, merges or closes it. Closed or merged there, it leaves the list. "It's dealt with" takes it off sooner, and changes nothing on GitHub.
+- **Claude says what it would change, for and against, and suggests a reply** to copy (`manage/prompts/proposal.md`). It reads the title, the description and the changed lines, without the sender's GitHub name. Nothing is posted.
+- In the database its kind stays `first_pr`, with `proposal` in the payload: the live table only allows the kinds it was made with. `kindFor()` tells them apart. `sortProposals()` sorts out those that came in before, every ten minutes.
+- Pull requests that touch neither folder still don't get in, as before.
 
 ### Trusting a reviewer
 

@@ -4,6 +4,7 @@ import { answerKinds, ANSWERS, NOT_STATED } from "./check.js";
 import { editable, hasPlace, kindFor, loadItem, MAX_REASON, policiesOf, possible, whyBlocked } from "./decide.js";
 import { disputed, serversOf, recordOf, TRUST_AFTER } from "./queue.js";
 import { aiSettings, guidanceOf, MODELS, whyNoText, whyOff } from "./ai.js";
+import { checksOf, inTheWay, reviewOf, SAY_CHECK } from "./github.js";
 import { isNo, STANDARD, told } from "./publish.js";
 import { readShown } from "./totp.js";
 import { baseDomain, DAY, esc, isHttps, isOwn, kbData, own, parse, REPO, setting, siteJson } from "./util.js";
@@ -86,9 +87,10 @@ export const messagePage = (title, text) => outside(title, `<h1>${esc(title)}</h
 const KIND = {
   dispute: ["Disputed answer", "red"], comment: ["Comment on a review", "blue"], held: ["Review held back", "grey"], servers: ["Servers may not fit the policy", "amber"],
   first_pr: ["First pull request", "blue"], changed_answer: ["Answer has changed", "grey"], overruled: ["Our own policy, looked at again", "red"], new_entry: ["New entry", "blue"], entry_link: ["Link for an entry we have", "blue"],
+  proposal: ["Proposal to change the project", "blue"],
   accepted: ["Review accepted on GitHub", "blue"], // only in the history
 };
-const kindOf = (item, data, payload = parse(item.payload)) => (item.kind === "new_entry" && own(data.entries, item.domain) ? KIND.entry_link : item.kind === "dispute" && isOwn(item.domain) ? ["Dispute about our own policy", "red"] : item.kind === "first_pr" && payload.trusted ? ["Pull request, trusted reviewer", "blue"] : KIND[item.kind]);
+const kindOf = (item, data, payload = parse(item.payload)) => (item.kind === "new_entry" && own(data.entries, item.domain) ? KIND.entry_link : item.kind === "dispute" && isOwn(item.domain) ? ["Dispute about our own policy", "red"] : payload.proposal ? KIND.proposal : item.kind === "first_pr" && payload.trusted ? ["Pull request, trusted reviewer", "blue"] : KIND[item.kind]);
 const nameOf = (item, data) => {
   const e = own(data.entries, item.domain);
   if (e) return e.region === "Worldwide" ? e.name : `${e.name}, ${e.region}`;
@@ -200,7 +202,7 @@ ${String(review.comment || "").trim() ? `<h4>Their comment</h4><blockquote class
 const SAY = {
   accept: { dispute: "Accept", comment: "Accept", held: "Accept", changed_answer: "Accept", overruled: "Accept", new_entry: "Publish this entry", entry_link: "Publish the changes" },
   release: "Release", dismiss: "Dismiss comment", reject: { changed_answer: "Leave it as it is", overruled: "Leave it as it is", first_pr: "Close it", new_entry: "No entry", entry_link: "Nothing to change" },
-  approve: "Approve", fits: "Fits", doesnt_fit: "Doesn’t fit", cant_tell: "Can’t tell",
+  approve: "Approve", fits: "Fits", doesnt_fit: "Doesn’t fit", cant_tell: "Can’t tell", handled: "It’s dealt with",
 };
 export const sayAction = (action, kind) => (typeof SAY[action] === "string" ? SAY[action] : own(SAY[action], kind) || "Reject");
 function effect(d) {
@@ -212,7 +214,7 @@ function effect(d) {
     comment: `Accept: the wording above ${later}. The entry’s other reviews stop counting. Dismiss: the review stays as it was.`,
     held: "Accept: the review counts now. Reject: it is deleted for good.",
     servers: "Any answer lets the review count at once. “Doesn’t fit” is noted, and waits here for a second person to agree. The website doesn’t show it.",
-    first_pr: "Approve: it is merged at the next run, if it holds only the sender’s own review files, nothing was pushed since and every check passed. Until merging by itself is turned on, it comes back saying that someone can merge it on GitHub.",
+    first_pr: "Approve: at the next run, if nothing was pushed since and every check passed, the sender is thanked. Merging by itself is off, so it then comes back here until someone merges it on GitHub.",
     changed_answer: `Accept: the wording above ${later}. The entry’s reviews stop counting.`, overruled: `Accept: the wording above ${later}.`,
     new_entry: `Publish: the entry ${later}, without a medal until it has been read twice.`,
   }[item.kind];
@@ -221,7 +223,19 @@ function effect(d) {
 }
 
 // Claude writes into the box above it (manage.js). Greyed out, with the reason beside it, while it can't.
-const writer = (what, text, item, off) => `<div class="writer"><button type="button" class="btn" data-suggest="${what}" data-item="${esc(item.id)}" aria-describedby="why-${what}"${off ? " disabled" : ""}>${text}</button><span class="muted" id="why-${what}" role="status">${esc(off)}</span></div>`;
+const writers = (box, list, item, off) => `<div class="writer">${list.map(([what, text]) => `<button type="button" class="btn" data-suggest="${what}" data-item="${esc(item.id)}" aria-describedby="why-${box}"${off ? " disabled" : ""}>${text}</button>`).join("")}<span class="muted" id="why-${box}" role="status">${esc(off)}</span></div>`;
+// A line under a box that says what it is for. A refusal takes its place (manage.js), so nothing on the page moves.
+const hint = (name, text) => `<p class="hint" data-hint="${name}">${esc(text)}</p>`;
+
+// Whether a pull request can be approved, before anyone presses the button.
+function readiness({ payload }, checks) {
+  const blocking = inTheWay(payload, checks);
+  const row = (good, text) => `<li class="${good ? "yes" : "no"}">${esc(text)}</li>`;
+  const own = payload.files?.length && payload.files.every((f) => reviewOf(f, payload.login));
+  return `<section class="ready"><h3>${blocking.length ? "Not ready to approve" : "Ready to approve"}</h3>
+<ul class="checks">${row(own, own ? "It changes only the sender’s own review files" : blocking[0])}${checks?.length ? checks.map((c) => row(c.state === "passed", `${c.name} ${SAY_CHECK[c.state]}`)).join("") : row(false, checks ? "No check has run yet" : "GitHub didn’t say whether its checks passed. Look there")}</ul>
+<p>${blocking.length ? "If you approve it now, it comes back here and the sender hears nothing." : "Approve thanks the sender at the next run. Then it comes back here, for you to merge on GitHub."} ${link(`https://github.com/${REPO}/pull/${Number(payload.pr)}`, "Open it on GitHub")}</p></section>`;
+}
 
 // What the sender gets on GitHub, button by button. manage.js puts in the message someone types.
 function onGithub(d, act) {
@@ -238,6 +252,9 @@ function guidanceBlock(d, off) {
   const g = guidanceOf(d);
   const box = (inner) => `<section class="guidance" aria-label="Claude’s guidance"><h3>Claude’s guidance</h3>${inner}</section>`;
   if (!g) return box(`<p class="muted">${esc(off || (d.result.guide_tries >= 3 ? "Claude couldn’t write this after three tries. It tries again tonight." : "Not written yet. It is usually here within twenty minutes, and you can decide without it."))}</p>`);
+  if (g.reply) return box(`<p>${esc(g.about)}</p><div class="sides"><div class="side-box"><h4>For</h4><p>${esc(g.case_for)}</p></div><div class="side-box"><h4>Against</h4><p>${esc(g.case_against)}</p></div></div>
+${g.unchecked.length ? `<h4>Not checked</h4><ul>${g.unchecked.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : ""}<label>A reply you could post<textarea id="suggested" rows="7">${esc(g.reply)}</textarea></label>
+<div class="writer"><button type="button" class="btn" data-copy="suggested">Copy the reply</button><span class="muted" role="status">Nothing is posted from here. Change it, copy it, and paste it on GitHub.</span></div><p class="muted">Written ${esc(when(g.at))}. It can be wrong. You decide.</p>`);
   const choice = g.decision === "unsure" ? "Claude can’t tell" : `Claude would choose: ${sayAction(g.decision, kindFor(d))}`;
   return box(`<p>${esc(g.about)}</p><h4>${esc(choice)}${g.decision === "unsure" ? "" : ` <span class="muted">(${esc(SURE[g.sure] || SURE.low)})</span>`}</h4>
 <div class="sides"><div class="side-box"><h4>${g.decision === "unsure" ? "For a change" : "For"}</h4><p>${esc(g.case_for)}</p></div><div class="side-box"><h4>Against</h4><p>${esc(g.case_against)}</p></div></div>
@@ -268,10 +285,11 @@ ${entry.statements.map((s) => `<details class="change"${own(mine?.wording, s.id)
 async function itemArticle(env, user, d, data, asked) {
   const { item, payload, work, result } = d;
   const [kind, colour] = kindOf(item, data, payload);
-  const [no, notes, history] = await Promise.all([
+  const [no, notes, history, checks] = await Promise.all([
     whyBlocked(env, user, d),
     env.DB.prepare("SELECT r.*, p.name FROM recommendations r JOIN people p ON p.id = r.person_id WHERE r.item_id = ? ORDER BY r.at").bind(item.id).all(),
     env.DB.prepare("SELECT d.*, p.name FROM decisions d LEFT JOIN people p ON p.id = d.person_id WHERE d.item_id = ? ORDER BY d.at DESC LIMIT 20").bind(item.id).all(),
+    item.kind === "first_pr" && !payload.proposal ? checksOf(payload) : null,
   ]);
   const open = ["new", "preparing", "needs_decision", "failed"].includes(item.state);
   const others = item.claimed_by && item.claimed_by !== user.id && item.lease_until > Date.now() && (item.claimed_role !== "helper" || user.role === "helper");
@@ -289,7 +307,9 @@ async function itemArticle(env, user, d, data, asked) {
   }
   if (item.kind === "new_entry") middle = d.entry ? changeEntry(d, data, can, asked, wording?.edit) : newEntry(d, data, can, wording?.draft);
   if (item.kind === "first_pr") middle = `<section><h3>${esc(payload.title)}</h3><p>From ${link(`https://github.com/${payload.login}`, payload.login)}. ${link(`https://github.com/${REPO}/pull/${Number(payload.pr)}/files`, `Read pull request #${Number(payload.pr)}`)}</p>
-${payload.files ? `<ul class="files">${payload.files.map((f) => `<li><code>${esc(f)}</code></li>`).join("")}</ul>` : "<p><strong>GitHub didn’t say which files it changes.</strong> Look there first.</p>"}</section>`;
+${payload.files ? `<ul class="files">${payload.files.map((f) => `<li><code>${esc(f)}</code></li>`).join("")}</ul>` : "<p><strong>GitHub didn’t say which files it changes.</strong> Look there first.</p>"}</section>${open ? readiness(d, checks) : ""}`;
+  if (payload.proposal) middle = `<section><h3>${esc(payload.title)}</h3><p>From ${link(`https://github.com/${payload.login}`, payload.login)}. It changes how the project works, so it isn’t decided here: answer, merge or close it on GitHub. Once it’s closed or merged there, it leaves this list by itself.</p>
+<p><a class="btn go" href="https://github.com/${REPO}/pull/${Number(payload.pr)}" target="_blank" rel="noopener noreferrer">Open #${Number(payload.pr)} on GitHub</a></p><details><summary>${many(payload.files.length, "file", "files")} it changes</summary><ul class="files">${payload.files.map((f) => `<li><code>${esc(f)}</code></li>`).join("")}</ul></details></section>`;
   if (item.kind === "servers" && d.entry) middle = `<section><div class="sides">${["regions", "transfers"].map((id) => d.entry.statements.find((s) => s.id === id)).filter(Boolean).map((s) => `<div class="side-box policy"><h4>${esc(s.label)}</h4><p>${esc(said(s.current))}</p>${link(s.source, "Open the policy")}</div>`).join("")}</div>
 <p>${link(`https://github.com/${REPO}/blob/main/kb/endpoints/${baseDomain(item.domain)}.yaml`, "The servers in the code, with file and line")}</p><p class="muted">An address shows where a connection goes, not where data is kept. It may be there for other regions.</p>
 ${item.first_by ? `<p><strong>${esc(item.first_name)}</strong> says it doesn’t fit: ${esc(result.first_reason)}</p>` : ""}</section>`;
@@ -300,12 +320,17 @@ ${item.first_by ? `<p><strong>${esc(item.first_name)}</strong> says it doesn’t
   const noText = claudeOff || whyNoText(d);
   const kind_ = kindFor(d);
   const off = (a) => a === "accept" && wantsWording && !d.current;
-  const form = can ? `<section class="decide">${area("reason", "", isOwn(item.domain) && item.kind === "dispute" ? "Your reason (needed, and published if you reject it)" : "Your reason (needed)", MAX_REASON)}
-${writer("reason", "Generate me a reason", item, noText)}
-${github && decides && act.some((a) => told(d, a)) ? `${area("reply", "", act.some((a) => isNo(told(d, a))) ? "Why not, for the sender (public, and needed if you say no)" : "A few words for the sender (optional, public)", 1000)}
-${act.some((a) => isNo(told(d, a))) ? writer("reply", "Generate me an explanation", item, noText) : ""}` : ""}
+  const published = isOwn(item.domain) && item.kind === "dispute";
+  const tells = github && decides ? act.map((a) => told(d, a)).filter(Boolean) : [];
+  const [nos, yeses] = [tells.some(isNo), tells.some((t) => !isNo(t))];
+  const form = can && payload.proposal ? (decides ? `<section class="decide"><div class="btns">${button("It’s dealt with", { value: "handled" })}</div><p class="muted">Takes it off this list. Nothing changes on GitHub.</p></section>` : "") : can ? `<section class="decide">${area("reason", "", published ? "Your reason (published if you reject it)" : "Your reason (for the team only)", MAX_REASON)}
+${hint("reason", decides ? `Needed for every decision. ${published ? "With Reject, it’s published on our entry." : "It stays in our history and is never posted."}` : "Shown to the editor who decides.")}
+${writers("reason", [["reason", "Generate me a reason"]], item, noText)}
+${tells.length ? `${area("reply", "", "Message to the sender (public)", 1000)}
+${hint("reply", nos && yeses ? "With a no, say why: it’s needed. With a yes, a few words are optional." : nos ? "Say why: it’s needed with a no." : "Optional: a few words that go after the thank-you.")}
+${writers("reply", [...(yeses ? [["thanks", "Generate me a thank-you"]] : []), ...(nos ? [["reply", "Generate me an explanation"]] : [])], item, noText)}` : ""}
 <div class="btns">${decides ? act.map((a, i) => (a === "reject" && item.source === "review"
-    ? `<details class="sure"><summary class="btn">Reject…</summary><p>This can’t be undone.</p>${button(isOwn(item.domain) && item.kind === "dispute" ? "Reject and publish my reason" : "Yes, reject it", { value: a, cls: "no" })}</details>`
+    ? `<button type="button" class="btn" popovertarget="sure" data-sure>Reject…</button><div popover id="sure" class="sure" role="dialog" aria-labelledby="sure-title"><h3 id="sure-title">Reject this review?</h3><p>It’s deleted for good. This can’t be undone.</p><div class="pair">${button(published ? "Reject and publish my reason" : "Yes, reject it", { value: a, cls: "no" })}<button type="button" class="btn" popovertarget="sure" popovertargetaction="hide">Cancel</button></div></div>`
     : button(sayAction(a, kind_), { value: a, cls: i ? "" : "go", off: off(a) }))).join("")
     : act.map((a) => `<button class="btn" formaction="/items/${esc(item.id)}/recommend" name="recommend" value="${a}">Recommend: ${esc(sayAction(a, kind_))}</button>`).join("")}</div>
 ${!decides ? "" : github ? onGithub(d, act) : item.source === "review" && act.includes("reject") ? `<p class="told">The sender won’t hear about this. ${/^github:/.test(d.review?.ref || "") ? "They sent a review file, and we can’t reply to those from here yet: write to them on their pull request." : "They reviewed by email, and we don’t keep the address."}</p>` : ""}<p class="muted">${decides ? esc(effect(d)) : "An editor decides. Your recommendation and any wording you changed are shown to them."}</p></section>` : "";
@@ -317,7 +342,7 @@ ${item.problem ? `<p class="note bad"><strong>It came back:</strong> ${esc(item.
 ${item.state === "approved" && result.action !== "reject" ? `<form method="post" action="/items/${esc(item.id)}/decide" class="note"><p>Decided. It’s published at the next run.</p>${decides && !no ? button("Undo", { value: "undo" }) : ""}</form>` : ""}
 <form method="post" action="/items/${esc(item.id)}/decide" data-once>${hidden("version", item.version)}${hidden("written", d.written)}${open ? guidanceBlock(d, claudeOff) : ""}${reviewFacts(d)}${middle}${form}</form>
 <section><h3>Notes</h3>${notes.results.map((r) => `<div class="said"><p><strong>${esc(r.name)}</strong> <span class="muted">${esc(when(r.at))}</span>${r.action ? ` recommends <strong>${esc(sayAction(r.action, kind_))}</strong>` : ""}</p><p class="pre">${esc(r.text)}</p>${r === used ? '<p class="muted">Their wording is in the boxes above.</p>' : ""}</div>`).join("") || '<p class="muted">None yet.</p>'}
-${open ? `<form method="post" action="/items/${esc(item.id)}/note" class="inline">${area("text", "", "Add a note for the team", 2000)}${no ? "" : writer("note", "Generate me a note for the team", item, noText)}${button("Add note")}</form>` : ""}</section>
+${open ? `<form method="post" action="/items/${esc(item.id)}/note" class="inline">${area("text", "", "Add a note for the team", 2000)}${no ? "" : writers("note", [["note", "Generate me a note for the team"]], item, noText)}${button("Add note")}</form>` : ""}</section>
 ${history.results.length ? `<details><summary>What happened so far</summary>${historyList(history.results, data)}</details>` : ""}</article>`;
 }
 
@@ -359,8 +384,8 @@ ${area("d:about", x.about, "What the integration does, in a sentence or two", 60
 
 // ---------------------------------------------------------------- history
 const DID = {
-  claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to", asked_reason: "asked Claude for a reason for", asked_note: "asked Claude for a note on", asked_reply: "asked Claude for an explanation for the sender of",
-  approve: "approved", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
+  claimed: "claimed", passed_on: "passed on", accept: "accepted", release: "released", reject: "rejected", dismiss: "dismissed the comment on", undone: "took back the decision on", recommended: "made a recommendation on", noted: "added a note to", asked_reason: "asked Claude for a reason for", asked_note: "asked Claude for a note on", asked_reply: "asked Claude for an explanation for the sender of", asked_thanks: "asked Claude for a thank-you for the sender of",
+  approve: "approved", handled: "dealt with", fits: "said the servers fit for", cant_tell: "couldn’t tell about the servers of", doesnt_fit: "agreed the servers don’t fit for", doesnt_fit_first: "said the servers don’t fit for",
   overruled: "overruled the owner on", published: "Published", prepared: "Claude prepared", trusted_reviewer: "Approved, from a trusted reviewer:", policy_link: "added the policy’s link for",
   invited: "invited", new_link: "sent a new link to", joined: "joined", set_up: "set up this dashboard", passkey_added: "added a passkey", passkey_removed: "removed one of their passkeys", totp_added: "added an authenticator app", totp_removed: "removed their authenticator app", role: "changed the role of", removed: "removed", company_added: "added a company for", company_removed: "removed a company for", identity_added: "added an address or account of their own",
   trusted: "trusted reviewer", untrusted: "stopped trusting reviewer", settings: "changed the settings",

@@ -84,13 +84,15 @@ export const STANDARD = {
   reject_link: "Thank you for sending this policy. We compared it with our entry, and we're leaving the entry as it is.\n\nHere is why: {why}\n\nIf we missed something, please review the entry with the form on privacydatamap.org, and paste the words of the policy that show it. A person will look again.",
   reject_entry: "Thank you for suggesting this. We looked into it, and we're not adding an entry for now.\n\nHere is why: {why}\n\nIf that changes, please suggest it again. We'd be glad to have another look.",
   reject_pull: "Thank you for the work you put into this pull request. We read it, and we can't merge it as it is.\n\nHere is why: {why}\n\nIf you can change that, you're welcome to open a new one.",
+  approve_pull: "Thank you for the care you put into this review. A person on our team has read it and approved it. The next step is to merge it, and you'll hear from us here once it counts.",
   close: "Thank you for your review. It is recorded and counts, and it helps people see what this integration does with their data. This issue is closed only because there is nothing left to do here. To change your review, reopen the issue first and then edit it.",
 };
 // What someone on GitHub gets for each decision: { key, then } or null for nothing. It follows decide() and claimApproved().
 // Every no has a place for the reason, and decide() asks for one: nobody is turned down without hearing why.
 export function told(d, action) {
   const { item, review, payload } = d;
-  if (item.kind === "first_pr") return action === "reject" ? { key: "reject_pull", then: "The pull request is closed" } : null;
+  if (payload.proposal) return null;
+  if (item.kind === "first_pr") return action === "reject" ? { key: "reject_pull", then: "The pull request is closed" } : { key: "approve_pull", then: "It’s ready to merge" };
   const issue = item.source === "review" ? issueOf(review?.ref) : item.kind === "new_entry" ? payload.issue : null;
   if (!issue || !["accept", "reject"].includes(action) || (item.kind === "held" && action === "accept")) return null;
   if (action === "reject") return { key: item.kind === "held" ? "reject_held" : item.kind !== "new_entry" ? "reject" : d.entry ? "reject_link" : "reject_entry", then: "The issue is closed as not planned" };

@@ -454,7 +454,7 @@ test("for each button: what the sender gets on GitHub, or nothing", async () => 
   await intake(env, { kind: "new_entry", source: "issue", ref: "9", version: 1, domain: "thing", payload: { issue: 9, title: "x", url: "https://x.com/p" } });
   assert.equal((await lines(itemOf("9", "issue")))["Nothing to change"], gets("reject_link", shut));
   await intake(env, { kind: "first_pr", source: "pull", ref: "8", version: 1, domain: "thing", payload: { pr: 8, title: "x", login: "rita", head: "c".repeat(40), files: [] } });
-  assert.deepEqual(await lines(itemOf("8", "pull")), { Approve: "nothing is posted.", "Close it": gets("reject_pull", "The pull request is closed") });
+  assert.deepEqual(await lines(itemOf("8", "pull")), { Approve: gets("approve_pull", "It’s ready to merge"), "Close it": gets("reject_pull", "The pull request is closed") });
 });
 
 test("nobody on GitHub gets a no without a reason", async () => {

@@ -23,9 +23,9 @@ export const ACTIONS = {
   new_entry: ["accept", "reject"],
 };
 // What this person can choose for this item right now.
-export const possible = (d, user) => ACTIONS[d.item.kind].filter((a) => (a !== "release" || d.review?.status === "held") && !(a === "doesnt_fit" && d.item.first_by === user.id));
+export const possible = (d, user) => (d.payload.proposal ? ["handled"] : ACTIONS[d.item.kind]).filter((a) => (a !== "release" || d.review?.status === "held") && !(a === "doesnt_fit" && d.item.first_by === user.id));
 // A link for an entry that exists is its own kind of work, with words of its own.
-export const kindFor = (d) => (d.item.kind === "new_entry" && d.entry ? "entry_link" : d.item.kind);
+export const kindFor = (d) => (d.payload.proposal ? "proposal" : d.item.kind === "new_entry" && d.entry ? "entry_link" : d.item.kind);
 // A helper's claim keeps other helpers away, never someone who can decide.
 export const HELPERS_CLAIM = "EXISTS (SELECT 1 FROM people h WHERE h.id = work_items.claimed_by AND h.role = 'helper')";
 const MAX_DECISION = 60000; // bytes as GitHub gets them: a bigger one couldn't be handed over, and would hold up the rest
@@ -175,11 +175,11 @@ export async function decide(env, user, id, form, now = Date.now()) {
   const no = await whyBlocked(env, user, d);
   if (no) throw new Refused(no, 403);
   if (action === "undo") return undo(env, user, item, line(form.get("reason"), MAX_REASON), now);
-  if (!ACTIONS[item.kind].includes(action)) throw new Refused("That can't be done with this one.");
+  if (!(d.payload.proposal ? ["handled"] : ACTIONS[item.kind]).includes(action)) throw new Refused("That can't be done with this one.");
   if (String(item.version) !== form.get("version") || String(d.written) !== form.get("written"))
     throw new Refused("Nothing was decided: this has changed since you opened it. Look again.", 409, { reload: true });
   const reason = line(form.get("reason"), MAX_REASON);
-  if (reason.length < 3) throw new Refused("Nothing was decided yet. Say why first, in a few words.", 400, { field: "reason" });
+  if (reason.length < 3 && action !== "handled") throw new Refused("Nothing was decided yet. Say why first, in a few words.", 400, { field: "reason" });
   const reply = String(form.get("reply") || "").trim().slice(0, MAX_REPLY);
 
   const op = newId();
@@ -264,6 +264,7 @@ export async function decide(env, user, id, form, now = Date.now()) {
     }
     // Someone has looked, so the review counts, whatever they said: it did nothing wrong. Only "doesn't fit" itself waits for a second person.
     also.push(DB.prepare(`UPDATE reviews SET status = 'confirmed', held_reason = NULL WHERE id = ?2 AND status = 'held' AND held_reason = 'servers' AND ${ifDone}`).bind(op, item.ref));
+  } else if (d.payload.proposal) { // answered, merged or closed on GitHub: nothing to publish
   } else if (item.kind === "first_pr") {
     // Without the list we can't tell whose review it is, or whether it is about our own policy.
     if (action !== "reject" && !d.payload.files) throw new Refused("GitHub didn’t say which files this changes, so it can’t be approved here. Decide on GitHub.", 409);
