@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2027-01-02. **v0.2.1 is the latest release**, out since 07:57 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
+Last updated: 2027-01-02. **v0.2.2 is the latest release**, out since 11:16 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## Waiting for the maintainer
@@ -30,7 +30,7 @@ Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integr
 
 **0.2.1 came out on 2 January 2027.** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
 
-**0.2.2 is prepared and waits for the maintainer's approval (2 January 2027).** What issue #24 taught us ([notes](releases/v0.2.2.md)):
+**0.2.2 came out on 2 January 2027.** What issue #24 taught us ([notes](releases/v0.2.2.md)):
 
 - In `left.entity`, `entity` is no longer taken for a variable of that name.
 - A scan gives up on one automation after two seconds, whatever the reason, and lets Home Assistant work in between.
@@ -96,7 +96,7 @@ Agreed by the maintainer on 31 December 2026, not started. A beta comes first. N
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.2.1 released 2027-01-02, after v0.2.0 on 2026-12-31, v0.1.2 and v0.1.1 on 2026-12-29 and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). New in 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: [the panel](#the-panel-in-the-next-feature-version) |
+| Integration (`custom_components/privacy_data_map`) | v0.2.2 released 2027-01-02, after v0.2.1 the same day, v0.2.0 on 2026-12-31, v0.1.2 and v0.1.1 on 2026-12-29 and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). New in 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: [the panel](#the-panel-in-the-next-feature-version) |
 | Knowledge base (`kb/`) | 206 entries, 296 policies counting each region's, every one asked the [21 fixed questions](../kb/_questions.yaml), most on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 18 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. 267 policies are Bronze, each with a record in `kb/readings.json` ([the standard](AI-REVIEW.md)) |
 | What each integration does | A paragraph under the name of all 206 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
@@ -132,7 +132,7 @@ Until then, fixes are 0.2.x. He decides every number. Not decided: what the quar
 **To publish:** set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, run Actions → Release, and he approves it on the run's page ([why](MANAGE.md#release-approval)). `python scripts/shared_answers.py notes`, before the version is raised, lists what is new in the data. A version like `1.1.0b1` goes out as a pre-release.
 
 Nothing is released by itself. `share-leads.yml` (Saturdays, 14:41 UTC) and the fortnightly sweep only push data. Entries are on the site at once, and in homes with the next release.
-0.2.0 came out on 31 December 2026, 0.2.1 on 2 January 2027. 0.2.2 was prepared the same day.
+0.2.0 came out on 31 December 2026, 0.2.1 on 2 January 2027. 0.2.2 followed the same day. Next planned: 1.1.0 at the end of March.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.
