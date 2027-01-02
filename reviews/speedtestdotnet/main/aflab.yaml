@@ -1,0 +1,170 @@
+entry_version: 679f5635c12f2c71
+servers_version: 1fd32bc96b5d9ec7
+region: main
+reviewer: aflab
+reviewed: '2027-01-01'
+tool: claude-code
+confirmed_by_person: true
+not_author: true
+answers:
+  controllers.0:
+    verdict: matches
+    note: 'Matches: the opening names Ookla, LLC, its affiliates and subsidiaries. The policy never says "controller", gives
+      no address or country, and names no EU representative. The US is only implied, by the Data Privacy Framework and the
+      FTC''s jurisdiction (section 9). The footer says "an Accenture company". The code contacts only speedtest.net hosts
+      for Ookla; the test servers are run by other companies (see recipients).'
+    location:
+      section: Ookla Privacy Policy
+      from: Ookla, LLC, its other affiliates
+      to: and its subsidiaries (“Ookla”)
+  stated_data:
+    verdict: matches
+    note: 'Matches (section 3 table, section 4). For Home Assistant: the code sends the IP address and a User-Agent naming
+      the OS, kernel, Python and speedtest-cli versions (fits "Device Information… device type, OS"). Ookla returns a latitude,
+      longitude and ISP worked out from the IP. No precise location, device id, Wi-Fi name, IMSI/IMEI, ad id or account is
+      sent. Results aren''t shared back (share() isn''t called); whether test servers report them to Ookla can''t be told
+      from the code.'
+    location:
+      section: 3. Data Processing and Retention
+      from: Location Information (IP address, city/zip
+      to: code)
+  answers.purposes:
+    verdict: matches
+    note: 'Matches. One purpose is left out: processing "for the establishment, exercise or defense of legal rights" (section
+      3). Home Assistant never calls share(), so it doesn''t hand results to Ookla; the policy doesn''t say whether a test
+      against a sponsor''s server counts as one "run through Ookla" (section 8).'
+    location:
+      section: 2. Information We Collect, Receive and Create about You
+      from: Your Speedtest or Sensorly results
+      to: to its business customers
+  recipients:
+    verdict: matches
+    location:
+      section: 8. Information We Share with Third Parties
+      from: for some ISPs and mobile carriers,
+      to: or mobile carrier’s customers upon request
+  answers.sold:
+    verdict: matches
+    note: 'Matches (section 12). Not in our answer: "GeoIP Data and/or Precise Location Data" may be licensed or transferred
+      to third parties (section 8). For Home Assistant, each test sends the IP address and Ookla works out a location from
+      it; neither the code nor the policy says whether that is licensed. Home Assistant has no setting for the opt-out: use
+      the Privacy Portal or privacy@ookla.com.'
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: Under some circumstances we may sell
+      to: align with your interests
+  answers.advertising:
+    verdict: matches
+    location:
+      section: 6. Behavioral Advertising
+      from: Ookla and third parties, subject to
+      to: on other websites and applications
+  regions:
+    verdict: matches
+    note: 'Matches: no storage place is given. Reviewer''s own lookups (1 Jan 2027), a hint, not proof: www and c.speedtest.net
+      point to Cloudflare (AS13335, anycast, so the nearest Cloudflare site answers and forwards to Ookla; no location shown).
+      The policy doesn''t name Cloudflare, but covers data centres "anywhere in the world" (section 8). speedtest.net is registered
+      to Ookla, LLC, WA, US. Test servers come from Ookla''s list: the code picks the 5 nearest to the user.'
+    location:
+      section: 8. Information We Share with Third Parties
+      from: Third party Processors (such as analytic
+      to: located anywhere in the world
+  transfers:
+    verdict: matches
+    location:
+      section: 9. International Transfers of Information
+      from: Where we transfer information from the
+      to: basis of standard contractual clauses
+  retention.0:
+    verdict: matches
+    note: 'Matches (section 3 table, section 11). But Home Assistant uses no account: it signs in to nothing and sends no
+      cookie or id. So "life of the account" has nothing to count from, and for the IP address, User-Agent and tests sent
+      without an account, the policy gives no period beyond "as long as is necessary" (section 11).'
+    location:
+      section: 3. Data Processing and Retention
+      from: Life of the account + legally
+      to: compliant period thereafter
+  retention.1:
+    verdict: matches
+    location:
+      section: 3. Data Processing and Retention
+      from: support communications), Account Info, Sensitive
+      to: In accordance with applicable laws
+  answers.ai_training:
+    verdict: matches
+  answers.ai_processing:
+    verdict: matches
+  answers.ai_companies:
+    verdict: matches
+  answers.ai_opt_out:
+    verdict: matches
+    note: 'Matches: the policy is silent on this. It never mentions AI, so it offers no AI opt-out. Nearby rights are not
+      described as being about AI: objecting to processing for commercial purposes, objecting to automated decision making,
+      and withdrawing consent (section 12).'
+  answers.automated_decisions:
+    verdict: matches
+    note: 'Matches: the policy never says whether Ookla makes automated decisions. It mentions them only as a right: "Right
+      to Object to Automated Processing… for the purposes of automated decision making about you" (section 12). A right to
+      object suggests it may happen, but that isn''t a statement that it does. Home Assistant gets back only speeds, a server
+      and a GeoIP location.'
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: 'Right to Object to Automated Processing:'
+      to: automated decision making about you
+  answers.access:
+    verdict: matches
+    note: 'Matches (sections 12, 13). Not tested. Home Assistant uses no account, so there''s nothing to sign in to: a request
+      is the only way. It sends no id or cookie, so only the IP address and test times could link data to a home. The policy
+      doesn''t say whether Ookla can find data by IP address, or how you''d prove an IP is yours ("you may be required to
+      verify your identity").'
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: 'Right of Access: You can request'
+      to: have collected about you from us
+  answers.correction:
+    verdict: matches
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: If you find that any of
+      to: to have your information corrected
+  answers.deletion:
+    verdict: matches
+    note: Matches (section 12). Not tested. With no account, only the IP address and test times could identify the data, and
+      the policy doesn't say whether Ookla can find it that way, or whether deletion reaches data already given to ISPs or
+      licensed (section 8). Home Assistant tests every hour, so new data keeps arriving unless the integration is turned off.
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: 'Right to Delete/Erase: You can request'
+      to: we have collected about you
+  answers.object_or_limit:
+    verdict: matches
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: 'Right to Object to the Processing:'
+      to: via our privacy portal, under certain circumstances
+  answers.withdraw_consent:
+    verdict: matches
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: 'Right to Withdraw Consent: Where you'
+      to: withdraw your consent at any time
+  answers.complain:
+    verdict: matches
+    note: 'Matches: no right to complain to a regulator is given. The route offered (section 9) is privacy@ookla.com, then
+      TrustArc, a dispute resolution provider, then binding arbitration. The FTC is named as enforcer, not as a place to complain;
+      the EU authorities'' panel is only for employees'' data.'
+    location:
+      section: 9. International Transfers of Information
+      from: Ookla commits to refer unresolved complaints
+      to: an alternative dispute resolution provider
+  answers.requests:
+    verdict: matches
+    location:
+      section: 12. Your Rights With Respect to Your Personal Information
+      from: In order to make privacy requests
+      to: email us at privacy@ookla.com
+servers:
+  verdict: fits
+  note: 'The list''s sources aren''t the real calls: speedtest.net comes from the manifest''s name and is never contacted;
+    www.speedtest.net''s source is a link, but the library calls it. Not listed: c.speedtest.net (plain HTTP fallback, speedtest.py:1254)
+    and the sponsors'' test servers, taken from Ookla''s list at run time, which get the IP address on every test.'
