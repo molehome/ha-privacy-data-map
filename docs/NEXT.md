@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2027-01-01. **v0.2.0 is the latest release**, out since 17:55 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
+Last updated: 2027-01-02. **v0.2.0 is the latest release**, out since 17:55 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## Waiting for the maintainer
@@ -28,7 +28,9 @@ Backlog for the dashboard: a reply to people whose review file is rejected after
 
 Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
 
-**In `main`, not released (1 January 2027):** [a weight is health data only when it is a body's](DECISIONS.md). The maintainer is happy for it to go out with the release expected on 9 January. Code on `main` [holds up data releases](#releases), so that one **won't start by itself**: after the sweep that day, a one-time Claude task sets the version to **0.2.1** (his choice), writes the notes with a line on this fix, and starts the Release workflow. He approves it.
+**0.2.1 is prepared and waits for the maintainer's approval (2 January 2027).** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
+
+Backlog for the scanner, from the same issue (2 January 2027), not decided: in `left.entity`, `entity` is taken for a variable of that name, and a variable set in several branches counts as all of them. What an automation sends can be overstated. A fix changes what people see, and must not set off alerts for things nobody edited.
 
 Backlog for the data categories, from the same report (1 January 2027), none decided:
 
@@ -100,7 +102,7 @@ Version numbers are `first.second.last`.
 | | Who | What |
 | --- | --- | --- |
 | First and second number (`0.2.0`, `0.3.0`), and every beta | **The maintainer only** | Features and code. Set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, then run Actions → Release and approve it on the run's page ([why](MANAGE.md#release-approval)). A version like `0.2.0b1` goes out as a pre-release |
-| Last number (`0.2.1`, `0.2.2`) | Prepared and started by `share-leads.yml`, Saturdays 14:41 UTC. **Waits for the maintainer's approval**, like every release | Data only: `kb.json` and `endpoints.json`. One exception: 0.2.1 has a fix in code |
+| Last number (`0.2.1`, `0.2.2`) | Prepared and started by `share-leads.yml`, Saturdays 14:41 UTC. **Waits for the maintainer's approval**, like every release | Data only: `kb.json` and `endpoints.json`. One exception: 0.2.1 has two fixes in code |
 
 A data release is started when all of these hold (`scripts/shared_answers.py`):
 
@@ -109,7 +111,7 @@ A data release is started when all of these hold (`scripts/shared_answers.py`):
 - the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
 
 It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
-0.2.0 came out on 31 December 2026. Expected: 0.2.1 on 9 January.
+0.2.0 came out on 31 December 2026. 0.2.1 was prepared on 2 January.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.

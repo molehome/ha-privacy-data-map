@@ -1,6 +1,6 @@
 # Handover: start here
 
-Updated 2027-01-01, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
+Updated 2027-01-02, for whoever (person or AI) picks this up next. [NEXT.md](NEXT.md) has the full state, infrastructure
 and queue; this page has what you need first.
 
 ## Where it is
@@ -8,8 +8,8 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | **v0.2.0 (31 December, 17:55 UTC).** b29's code but for the version number. [What it brings](releases/v0.2.0.md) |
-| Next release | 0.2.1 on 9 January, with one fix in code. Later data releases (0.2.2…) start by themselves. **Every release waits for the maintainer's approval.** The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
-| Waiting in `main` | A fix in code: [whose weight is health data](NEXT.md#waiting-for-the-maintainer). Goes out with the release expected on 9 January, which **won't start by itself** because of it: a one-time Claude task prepares it as 0.2.1 that afternoon, and he approves the run |
+| Next release | **0.2.1, prepared on 2 January and waiting for the maintainer's approval**: the [freeze in issue #24](releases/v0.2.1.md), the weight rule and the data on `main`. Later data releases (0.2.2…) start by themselves, two weeks or more after it. **Every release waits for the maintainer's approval.** The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
+| Waiting in `main` | Nothing beyond 0.2.1. The one-time task for 9 January is no longer needed |
 | Latest beta | v0.2.0b29, now behind the release |
 | Running at | The maintainer's own Home Assistant (b29 when this was written), reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |

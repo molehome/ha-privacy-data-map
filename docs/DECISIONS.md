@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-02 | A scan reads each variable once per automation, and gives up on one that needs more than `MAX_LOOKUPS`. Given up means "Couldn't be read", for it and for whatever calls it. Goes out at once as 0.2.1, with the weight rule and the data on `main` | Issue #24: following every route to a shared variable doubled the work each time, and froze Home Assistant. A gap that says so is better than a freeze, or than "sends nothing" |
 | 2027-01-01 | **DNS lookups will read two servers, in any mix of the kinds we support** ([design](TWO-DNS-SERVERS.md), not approved or built yet) | Maintainer, after a Pi-hole user asked on Reddit. A backup keeps its own log, and it needn't be the same kind as the main one |
 | 2027-01-01 | **People who help are thanked in the README**, with the All Contributors table: reports, ideas, testing and entries, not only code ([how](../CONTRIBUTING.md#credit)). Reviews stay with points and medals. Made with its command-line tool, not its GitHub app | Maintainer. GitHub's own list counts only commits. The app would need write access to the repository |
 | 2027-01-01 | **We lead with the alerts, not the map**: in the README, and in posts. The map stays at the centre of the product | Maintainer. A map is read once and changes slowly. Being told about a change is a reason to keep it installed |

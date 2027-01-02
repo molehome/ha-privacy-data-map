@@ -19,7 +19,7 @@ from pytest_homeassistant.common import (
     async_mock_service,
 )
 
-from custom_components.privacy_data_map import adapters
+from custom_components.privacy_data_map import adapters, automation_scan
 from custom_components.privacy_data_map.automation_scan import async_scan_automations
 from custom_components.privacy_data_map.diagnostics import (
     async_get_config_entry_diagnostics,
@@ -754,3 +754,100 @@ def test_recent_changes_come_first() -> None:
     returned = page.rsplit("return `", 1)[1]
     assert returned.startswith("${changes}")
     assert "What you have set up to send" in returned
+
+
+def chained(length: int, first: str) -> dict[str, str]:
+    """Variables that each use every one before them."""
+    variables = {"v0": first}
+    for n in range(1, length):
+        variables[f"v{n}"] = "{{ " + " + ".join(f"v{i}" for i in range(n)) + " }}"
+    return variables
+
+
+def one_message(variables: dict, message: str) -> dict:
+    """An automation with these variables and one notification."""
+    return {
+        "variables": variables,
+        "actions": [
+            {
+                "action": "notify.send_message",
+                "target": {"entity_id": "notify.ann"},
+                "data": {"message": message},
+            }
+        ],
+    }
+
+
+async def test_variables_that_share_variables(hass: HomeAssistant, rooms) -> None:
+    """Issue #24: the work doubled with each variable, and Home Assistant stood still.
+
+    With 60, following every route would take longer than anybody lives.
+    """
+    hass.states.async_set("input_text.note", "x", {"friendly_name": "Note"})
+    first = "{{ states('person.ann') }} {{ states('input_text.note') }}"
+    started = time.monotonic()
+    found = await scan(hass, [one_message(chained(60, first), "{{ v59 }}")])
+    assert time.monotonic() - started < 10
+    send = found["A0"]["mobile_app"]
+    assert send.certain == {"text", "location", "helper"}
+    assert send.helpers == {"Note"}
+
+
+async def test_variables_in_a_circle(hass: HomeAssistant, rooms) -> None:
+    """Whichever one is read first, each gives away what all of them hold."""
+    variables = {
+        "a": "{{ b }}",
+        "b": "{{ c }} {{ states('person.ann') }}",
+        "c": "{{ a }} {{ states('lock.front_door') }}",
+    }
+    found = await scan(
+        hass, [one_message(variables, f"{{{{ {name} }}}}") for name in "abc"]
+    )
+    kinds = [found[f"A{n}"]["mobile_app"].certain for n in range(3)]
+    assert kinds[0] >= {"text", "location"}
+    assert kinds[0] == kinds[1] == kinds[2]
+
+
+async def test_each_step_keeps_its_helpers(hass: HomeAssistant, rooms) -> None:
+    """What is remembered about a variable includes the helpers it names."""
+    hass.states.async_set("input_text.note", "x", {"friendly_name": "Note"})
+    item = one_message({"note": "{{ states('input_text.note') }}"}, "{{ note }}")
+    item["actions"].append(
+        {
+            "action": "telegram_bot.send_photo",
+            "data": {"caption": "{{ note }}"},
+        }
+    )
+    found = await scan(hass, [item])
+    assert found["A0"]["mobile_app"].helpers == {"Note"}
+    assert found["A0"]["telegram_bot"].helpers == {"Note"}
+
+
+async def test_too_complex_is_said_to_be_unread(
+    hass: HomeAssistant, rooms, monkeypatch, caplog
+) -> None:
+    """Past the limit: never shown as sending nothing. The rest is still read."""
+    monkeypatch.setattr(automation_scan, "MAX_LOOKUPS", 20)
+    hard = one_message(chained(30, "{{ states('person.ann') }}"), "{{ v29 }}")
+    assert await async_setup_component(
+        hass,
+        "script",
+        {
+            "script": {
+                "hard": {"variables": hard["variables"], "sequence": hard["actions"]}
+            }
+        },
+    )
+    easy = one_message({}, "{{ states('person.ann') }}")
+    calls = {"actions": [{"action": "script.hard", "data": {"x": "Hi"}}]}
+    items = [
+        {"id": f"id{n}", "alias": f"A{n}", "triggers": [], **item}
+        for n, item in enumerate((hard, easy, calls))
+    ]
+    assert await async_setup_component(hass, "automation", {"automation": items})
+    await hass.async_block_till_done()
+    senders, _ = await async_scan_automations(hass, await async_scan(hass))
+    read = {s.name: s.fingerprint is not None for s in senders}
+    assert read == {"A0": False, "A1": True, "A2": False, "hard": False}
+    assert caplog.text.count("is too complex to read") == 3
+    assert "Traceback" not in caplog.text

@@ -169,6 +169,36 @@ _PICTURE = re.compile(
 )
 _SPEECH = re.compile(r"media-source://tts/([\w.]+)")
 
+# How many variables may be looked at for one automation or script. Everything runs in
+# Home Assistant's own loop, so one that needs more is left unread and said to be. The
+# largest public blueprint we know of, with 216 variables, needs about 7,000.
+MAX_LOOKUPS: Final = 250_000
+
+
+class TooComplexError(Exception):
+    """One automation or script needs more work than a scan may do."""
+
+
+@dataclass(frozen=True, slots=True)
+class _Said:
+    """What a text says, by itself or with the variables it uses."""
+
+    certain: frozenset[str] = frozenset()
+    likely: frozenset[str] = frozenset()
+    # Names of text helpers met on the way.
+    helpers: frozenset[str] = frozenset()
+    # Variables it uses.
+    uses: frozenset[str] = frozenset()
+
+
+def _together(parts: list[_Said]) -> _Said:
+    return _Said(
+        frozenset().union(*(part.certain for part in parts)),
+        frozenset().union(*(part.likely for part in parts)),
+        frozenset().union(*(part.helpers for part in parts)),
+        frozenset().union(*(part.uses for part in parts)),
+    )
+
 
 @dataclass(slots=True)
 class Send:
@@ -287,6 +317,10 @@ class _Item:
             ):
                 self.answers.add(answer)
         self._trigger_categories: set[str] | None = None
+        self._own: dict[str, _Said] = {}
+        self._defined: dict[str, _Said] = {}
+        self._with_variables: dict[str, _Said] = {}
+        self._lookups = 0
 
     def trigger_categories(self) -> set[str]:
         """What the triggers are about."""
@@ -312,28 +346,80 @@ class _Item:
         # Nor is what a helper holds sent because a condition looked at it.
         return found - {IMAGES, HELPER}
 
-    def read(self, text: str, seen: frozenset[str] = frozenset()) -> tuple[set, set]:
-        """Categories in one string: certain, likely."""
-        certain: set[str] = set()
-        likely: set[str] = set()
-        if not _is_template(text):
-            return certain, likely
-        certain |= self.scan.categories_in(text)
-        if _ALL_STATES.search(text):
-            certain.add(EVERYTHING)
-        names = set(_NAME.findall(text))
-        if names & self.answers:
-            certain.add(AI_TEXT)
-        if names & _PLATES:
-            likely.add(VEHICLE)
-        if "trigger" in names and re.search(r"\btrigger\b(?!\.id\b)", text):
-            certain |= self.trigger_categories()
-        for name in (names & self.variables.keys()) - seen:
-            for value in _strings(self.variables[name]):
-                more, maybe = self.read(value, seen | {name})
-                certain |= more
-                likely |= maybe
+    def read(self, text: str) -> tuple[set[str], set[str]]:
+        """Categories in one string, and in every variable it uses: certain, likely."""
+        own = self._read_own(text)
+        certain, likely = set(own.certain), set(own.likely)
+        helpers = set(own.helpers)
+        for name in own.uses:
+            said = self._variable(name)
+            certain |= said.certain
+            likely |= said.likely
+            helpers |= said.helpers
+        self.scan.named |= helpers
         return certain, likely
+
+    def _variable(self, name: str) -> _Said:
+        """What a variable holds, with all it is made from. Worked out once.
+
+        Each variable on the way is visited once, however many others use it.
+        Following every route to it instead takes twice as long per variable added.
+        """
+        if name in self._with_variables:
+            return self._with_variables[name]
+        seen = {name}
+        waiting = [name]
+        parts: list[_Said] = []
+        while waiting:
+            self._lookups += 1
+            if self._lookups > MAX_LOOKUPS:
+                raise TooComplexError
+            part = self._definitions(waiting.pop())
+            parts.append(part)
+            waiting.extend(part.uses - seen)
+            seen |= part.uses
+        said = self._with_variables[name] = _together(parts)
+        return said
+
+    def _definitions(self, name: str) -> _Said:
+        """What a variable says by itself, in all the places that set it. Read once."""
+        if name not in self._defined:
+            self._defined[name] = _together(
+                [self._read_own(text) for text in _strings(self.variables[name])]
+            )
+        return self._defined[name]
+
+    def _read_own(self, text: str) -> _Said:
+        """What one string says by itself. Worked out once."""
+        if not _is_template(text):
+            return _Said()
+        if text in self._own:
+            return self._own[text]
+        # The names of helpers belong to this text, so keep them with it.
+        outer, self.scan.named = self.scan.named, set()
+        try:
+            certain = set(self.scan.categories_in(text))
+            helpers = frozenset(self.scan.named)
+            likely: set[str] = set()
+            if _ALL_STATES.search(text):
+                certain.add(EVERYTHING)
+            names = set(_NAME.findall(text))
+            if names & self.answers:
+                certain.add(AI_TEXT)
+            if names & _PLATES:
+                likely.add(VEHICLE)
+            if "trigger" in names and re.search(r"\btrigger\b(?!\.id\b)", text):
+                certain |= self.trigger_categories()
+        finally:
+            self.scan.named = outer
+        said = _Said(
+            frozenset(certain),
+            frozenset(likely),
+            helpers,
+            frozenset(names & self.variables.keys()),
+        )
+        self._own[text] = said
+        return said
 
 
 def _dicts(node: Any) -> Iterator[dict[str, Any]]:
@@ -356,13 +442,15 @@ class Scan:
         self._templates = templates or {}
         self._derived: dict[str, set[str]] = {}
         # Text helpers met while reading one step.
-        self._named: set[str] = set()
+        self.named: set[str] = set()
         self.hass = hass
         self.entities = er.async_get(hass)
         self.devices = dr.async_get(hass)
         self._scripts: dict[str, adapters.ConfiguredItem] = {}
         self._script_sends: dict[str, dict[str, Send]] = {}
         self._reading: set[str] = set()
+        # Scripts that need too much work. What calls one can't be read either.
+        self._too_complex: set[str] = set()
 
     # --- What it is about ---
 
@@ -417,7 +505,7 @@ class Scan:
         ):
             return {LOCATION}
         if domain == "input_text":
-            self._named.add(state.name if state else entity_id)
+            self.named.add(state.name if state else entity_id)
             return {HELPER}
         category = categorise(
             adapters.entity_facts(self.entities, entry, device_class)
@@ -444,7 +532,7 @@ class Scan:
             self._derived[entity_id] = found - {IMAGES}
         if HELPER in self._derived[entity_id]:
             state = self.hass.states.get(entity_id)
-            self._named.add(state.name if state else entity_id)
+            self.named.add(state.name if state else entity_id)
         return self._derived[entity_id]
 
     # --- Who receives it ---
@@ -581,21 +669,21 @@ class Scan:
         if configured.to:
             return self._instructions(configured)
         item = _Item(self, configured)
-        outer = self._named
+        outer = self.named
         found: dict[str, Send] = {}
         about = item.likely()
         for step in item.steps:
-            self._named = set()
+            self.named = set()
             for to, entry_id, certain, likely, action in self._step(item, step):
                 send = found.setdefault(to, Send(to))
                 send.certain |= certain
                 send.likely |= likely | about
                 send.actions.add(action)
                 if HELPER in certain:
-                    send.helpers |= self._named
+                    send.helpers |= self.named
                 if entry_id:
                     send.entries.add(entry_id)
-        self._named = outer
+        self.named = outer
         for send in found.values():
             send.likely -= send.certain
         return found
@@ -603,7 +691,7 @@ class Scan:
     def _instructions(self, configured: adapters.ConfiguredItem) -> dict[str, Send]:
         """What an AI agent is told with every question, beyond fixed words."""
         item = _Item(self, configured)
-        self._named = set()
+        self.named = set()
         certain: set[str] = set()
         likely: set[str] = set()
         for text in _strings(configured.config):
@@ -618,7 +706,7 @@ class Scan:
                 {TEXT, *certain},
                 likely - certain,
                 {"prompt"},
-                helpers=set(self._named),
+                helpers=set(self.named),
             )
         }
 
@@ -737,11 +825,16 @@ class Scan:
         """What a script sends, worked out once; a script that calls itself adds nothing."""
         if entity_id in self._script_sends:
             return self._script_sends[entity_id]
+        if entity_id in self._too_complex:
+            raise TooComplexError
         if entity_id not in self._scripts or entity_id in self._reading:
             return {}
         self._reading.add(entity_id)
         try:
             found = self.sends(self._scripts[entity_id])
+        except TooComplexError:
+            self._too_complex.add(entity_id)
+            raise
         finally:
             self._reading.discard(entity_id)
         self._script_sends[entity_id] = found
@@ -777,6 +870,11 @@ class Scan:
                     ).items()
                 }
                 sender.fingerprint = fingerprint(item.config)
+            except TooComplexError:
+                _LOGGER.warning(
+                    "%s is too complex to read, so what it sends isn't shown",
+                    item.entity_id or item.key,
+                )
             except Exception:
                 # A gap is better than no report.
                 _LOGGER.exception("Could not read %s", item.entity_id)
