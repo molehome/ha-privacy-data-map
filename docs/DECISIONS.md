@@ -4,6 +4,7 @@ Newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2027-01-02 | **The dashboard publishes corrections, and the daily disputes task is paused**, a week earlier than planned ([launch step 9](MANAGE.md#launch)) | Maintainer. Something he had accepted was waiting, and two publishers side by side get in each other's way |
 | 2027-01-02 | **A proposal to change the project isn't a review to approve.** In the dashboard it is the owner's, with a link to GitHub and a suggested reply to copy ([MANAGE.md](MANAGE.md#proposals)) | Maintainer: a change to the review instructions had come in as a "first pull request" |
 | 2027-01-02 | **Someone whose pull request is approved is thanked**, and the page says what stands in the way before anyone presses Approve. "Your reason" is marked as for the team only | Maintainer: the generated reason read as if it were for the sender, who heard nothing until the merge |
 | 2027-01-02 | **The privacy notice covers Claude in the dashboard, and Claude isn't limited to the US** ([why, and sources](PRIVACY-NOTICE-CLAUDE.md)). Published before Claude is connected. People's reviews of our own entry start again | Maintainer. Anthropic stores the data in the US either way, and US-only costs 10% more |

@@ -61,6 +61,8 @@ it was. If the reviewer edits the review later, it comes back.
 
 ## The daily run
 
+**Paused since 2 January 2027. [The dashboard](MANAGE.md) does this now.** Kept here for [going back](MANAGE.md#going-back).
+
 A scheduled Claude task. The maintainer has agreed that it may open vendors' public pages, write analyses, publish wording he
 accepted and move the accepted review, all without asking. Nothing else.
 

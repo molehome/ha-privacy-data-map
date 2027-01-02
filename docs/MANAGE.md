@@ -1,9 +1,9 @@
 # The management dashboard
 
-**Built on 30 December 2026 for 0.3.0. DEPLOYED ON 31 DECEMBER, PUBLISHING AND CLAUDE OFF.** Launch steps 2 to 6 are done, and so is the binding of step 7: it deploys itself from `main`, has its owner, and hears about reviews from the website, and the old PDM Management page and the
-scheduled tasks still do the work. What turns it on is in [Launch](#launch).
+**Built on 30 December 2026 for 0.3.0, deployed on 31 December, and LIVE SINCE 2 JANUARY 2027, WITH PUBLISHING AND CLAUDE ON.** What is left is in [Launch](#launch): the "Close on GitHub" test, the old page's buttons, and the first editor.
+The fortnightly sweep is still a scheduled Claude task.
 
-`manage.privacydatamap.org` will be where a small team runs Privacy Data Map: disputes, comments, held reviews, pull requests, new entries.
+`manage.privacydatamap.org` is where a small team runs Privacy Data Map: disputes, comments, held reviews, pull requests, new entries.
 It replaces the PDM Management page and, step by step, the scheduled Claude tasks.
 
 ## How it works
@@ -147,7 +147,7 @@ The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard
 Since 2 January 2027 the page says what stands in the way, before anyone presses Approve: files that aren't the sender's own, and every check that failed, waits or never ran (`checksOf()` and `inTheWay()` in `github.js`). Claude gets the same list, so that a generated reason is about this pull request and not "approve if".
 `publish_decisions.py` has the last word. It also wants the review check itself to have passed: GitHub leaves out a check that never started.
 
-**The review check is blocked by GitHub.** Since December 2026 GitHub stops `pull_request_target` in public repositories unless a policy allows it, so `review-pr.yml` didn't run on the first two real pull requests. The maintainer chose to allow it on 2 January 2027: Settings → Actions → Policies, for that one file and that one event.
+**The review check was blocked by GitHub until 2 January 2027, and works now.** Since December 2026 GitHub stops `pull_request_target` in public repositories unless a policy allows it, so `review-pr.yml` didn't run on the first two real pull requests. The maintainer chose to allow it on 2 January 2027: Settings → Actions → Policies, for that one file and that one event.
 It is safe because the workflow runs only main's own code and treats the pull request as text. **One such policy lifts GitHub's block for the whole repository**, by one developer's tests, so a test fails if any other workflow uses `pull_request_target`.
 
 ### Proposals
@@ -236,9 +236,9 @@ In this order. "You" is the maintainer. Claude does the rest in a session and sa
 | 6 | You | **Done, 31 December.** Make a long random code in your password manager, 40 characters or more. Cloudflare → Workers → `privacydatamap-manage` → Settings → Variables and Secrets → Add → Secret `BOOTSTRAP_TOKEN`. In the same place, a second random code as Secret `TOTP_KEY`. It is needed for authenticator apps and for proving addresses. Keep that one in your password manager. Open `manage.privacydatamap.org/setup`, type your name and the code, and make your passkey, in 1Password or on your device. Then on "You": add a second way in (another passkey, or the app), your email addresses and your GitHub name. **Delete the secret `BOOTSTRAP_TOKEN`**, not `TOTP_KEY` | You see "Needs you" |
 | 7 | Claude, with your yes | **The binding: done, 31 December. Still to do: compare the queue with the old page after the first nightly check**, 02:23 UTC. It has no button. Add the binding `MANAGE` (service `privacydatamap-manage`, entrypoint `intake`) to the site's Worker. Run the nightly check once | Health: "Nightly check" today. The queue shows the same reviews as the old page |
 | 8 | You | **Done, 31 December, 16:09 UTC.** GitHub → Settings → Webhooks → Add: `https://manage.privacydatamap.org/hooks/github`, type `application/json`, a new random secret, only "Issues" and "Pull requests". Put the same secret in Cloudflare as `WEBHOOK_SECRET` | GitHub shows a green tick |
-| 9 | You, then Claude | **Switch over, on a quiet day.** See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish. Then close the issue of a review with "Close on GitHub", and check that the review still counts | It is on the website and says "done" here |
+| 9 | You, then Claude | **Done, 2 January, 16:46 UTC, earlier than planned, with the maintainer's yes. Still to do: the "Close on GitHub" test.** Switch over, on a quiet day. See [the scheduled tasks](#switching-the-scheduled-tasks-off). First pause the daily one, then set the repository variable `PDM_MANAGE_ENABLED` to `true` (Settings → Secrets and variables → Actions → Variables). Accept one small thing and watch it publish. Then close the issue of a review with "Close on GitHub", and check that the review still counts | It is on the website and says "done" here |
 | 10 | Claude | Take the old page's buttons away ([below](#moving-from-the-old-page)) | Only one place to decide |
-| 11 | You | Optional: a Claude API key from [platform.claude.com](https://platform.claude.com), in a project of its own **with its own monthly limit there too**. Secret `ANTHROPIC_API_KEY`. Then Health → Settings → On, a model and a limit | "Claude" on Health shows a cost, guidance appears within twenty minutes, and the two "Generate me" buttons are no longer grey |
+| 11 | You | **Done, 2 January.** Optional: a Claude API key from [platform.claude.com](https://platform.claude.com), in a project of its own **with its own monthly limit there too**. Secret `ANTHROPIC_API_KEY`. Then Health → Settings → On, a model and a limit | "Claude" on Health shows a cost, guidance appears within twenty minutes, and the two "Generate me" buttons are no longer grey |
 | 12 | You | Invite the first editor. From then on they decide about our own policy | They are on Team |
 
 Don't put any code or key in a chat, not even with Claude.
@@ -265,7 +265,8 @@ because he starts the releases himself. `data-release` is no longer used and can
 - **Someone invited who never joins** stays in `people`, with a fingerprint, until an owner removes them. Nothing does that by itself.
 - **"Email preview" at Cloudflare stays off.** On, it keeps a copy of every invitation and sign-in code for about 7 days.
 - **Claude in the dashboard is in it since 2 January 2027**, agreed by the maintainer, without US-only processing ([where the facts come from](PRIVACY-NOTICE-CLAUDE.md)). It says what goes to Anthropic's API, what never does, where it is processed and for how long it is kept. **Sending Claude anything else, or choosing a Fable or Mythos model, means changing the notice first**: Anthropic has extra rules for those.
-- **When the daily task is paused (step 9),** take out the two parts that start with "Until we have finished moving to the above", and change our own entry with them.
+- **Two parts start with "Until we have finished moving to the above".** The daily task they describe is paused since 2 January. Before they go, they have to be replaced by what is still true: the fortnightly sweep reads requests, policy links and entries sent through GitHub
+  in the maintainer's own Claude account. They can go altogether once [the sweep is replaced](#replacing-the-fortnightly-sweep). Change our own entry with them.
 - **Before the first person is invited:** if they are outside the UK and the EEA, the notice has to say so. They also need to agree to use what they see for this work only.
 - The morning email is described as not existing yet. Take that remark out when it does.
 
@@ -283,7 +284,7 @@ One at a time. Pause, don't delete, for a month.
 
 | Task | When | Before you pause it |
 | --- | --- | --- |
-| Daily disputes | Step 9, **before** `PDM_MANAGE_ENABLED` | Look at the old page: nothing "accepted, waiting to be published". If there is, let the task run once more. If both publish, one of them fails safely, but an item can come back to you with "the entry has changed" |
+| Daily disputes | **Paused, 2 January.** Step 9, **before** `PDM_MANAGE_ENABLED` | Look at the old page: nothing "accepted, waiting to be published". If there is, let the task run once more. If both publish, one of them fails safely, but an item can come back to you with "the entry has changed" |
 | Fortnightly sweep | After 0.2.0, once [its replacement](#replacing-the-fortnightly-sweep) is built | Both have run side by side for a month |
 | `held-reviews.yml`, `kb-requests.yml`, `policy-submissions.yml` | They can stay | They only keep issues up to date |
 
@@ -310,7 +311,7 @@ With Claude off, analyses stop when the daily task does. People can settle every
 - **"Doesn't fit"** is kept here once two people agree. The review itself counts from the first answer, so an owner without a team holds nothing up. Nothing shows it publicly: where and how is a decision to make.
 - **Changing a whole entry**, or adding a region to one. Only new worldwide or single-region entries, and corrections of statements.
 - **A new entry's servers** aren't scanned. Its file says so, and the next sweep fills it in.
-- **The Claude API was never called.** Requests follow its documentation as read on 30 December 2026. Pages that need a browser, PDFs and very long policies go to a person.
+- **The Claude API is in use since 2 January 2027.** Pages that need a browser, PDFs and very long policies go to a person.
 - **Bronze for new entries.** Two readings are made and compared, but nothing writes the record that [AI-REVIEW.md](AI-REVIEW.md) asks for. New entries start with "No medal yet"
   until someone runs `scripts/readings.py`.
 - **No emails** about new work: [next on the list](#morning-email).

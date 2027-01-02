@@ -18,25 +18,24 @@ and queue; this page has what you need first.
 
 Brought up to date on the afternoon of 1 January 2027.
 
-### First: connect Claude to the dashboard
+### The dashboard is switched on
 
-**The privacy notice and our own entry are published (2 January 2027), so Claude may be turned on.** The maintainer decided that day: no US-only processing, so the prices in `MODELS` stay as they are, and the notice as drafted, with that sentence changed.
+**Since 2 January 2027, 16:46 UTC, the dashboard does the work on disputes.** Claude is connected, the daily task is paused (not deleted), and `PDM_MANAGE_ENABLED` is `true`. The first correction, VeSync, went from Accept to the website, and its review moved with it.
+Trouble? Set the variable to `false` ([Going back](MANAGE.md#going-back)).
 
-**Left, and his:** [step 11](MANAGE.md#launch). The key goes straight into Cloudflare, never into a chat. Leave data residency in the Claude Console at its default. Until the daily task is paused (step 9), the notice also describes his own Claude account,
-in two places that start with "Until we have finished moving to the above". Take both out then, and the same words in `kb/privacy_data_map.yaml`.
+**Left from the launch:**
 
-**Claude is connected since the afternoon of 2 January.** It wrote guidance and a reason for real items.
+- **The privacy notice still has two parts that start with "Until we have finished moving to the above".** Don't just take them out. They describe the daily task, which is paused, but the fortnightly sweep still reads requests, policy links and entries
+  sent through GitHub in the maintainer's own Claude account. The notice has to say that for as long as it is so. He decides on the words. `kb/privacy_data_map.yaml` says the same in three places.
+- The "Close on GitHub" test in [step 9](MANAGE.md#launch), then step 10 after two good weeks, and step 12.
 
-**The review check has never run on a real pull request**, because GitHub blocks `pull_request_target` by default ([more](MANAGE.md#before-a-pull-request-is-approved)). Pull requests 23 and 26 wait. The maintainer has a recommendation and decides.
+**The review check works since 2 January.** GitHub blocks `pull_request_target` by default, so the maintainer's repository has a policy that allows it for `review-pr.yml` only ([more](MANAGE.md#before-a-pull-request-is-approved)). Pull request 26 passed every check.
 
 **One question is still open.** Asked on 1 January, not answered yet:
 
 | Question | Background | After a yes |
 | --- | --- | --- |
 | **Should we comment on the pull request when a review file is rejected after it was merged?** | Today that person hears nothing, and "nobody gets a no without a reason" is his rule. People who reviewed by email can't be told: we don't keep the address | Build it in `publish_decisions.py`, with the same words as for other rejections ([who hears nothing](MANAGE.md#what-the-sender-is-told-on-github)) |
-
-**When Claude is connected, test it on one real item first.** The code has never called the real service. Anthropic's pages show two ways to send the key (`Authorization: Bearer`, which we use, and `x-api-key`): if the first call
-is refused with 401, try the other.
 
 **Also look at on 2 January:** the nightly check at 02:23 UTC should have cleared the five finished links from the queue.
 
@@ -47,7 +46,7 @@ is refused with 401, try the other.
 3. **If the review by pull request has arrived,** check it before he merges it ([how](#3-020-is-out-the-days-after)).
 4. Tell him what you found. Then ask what he wants next: [the panel](NEXT.md#the-panel-in-the-next-feature-version), the [morning email](MANAGE.md#morning-email), or [the entries with no medal](#go-back-through-every-entry-with-no-medal).
 
-Two small things are his: switch off the daily task "Learning results and 0.2.0 readiness", and perhaps untick "Pushes" on the GitHub webhook. The dashboard ignores them.
+One small thing is his: perhaps untick "Pushes" on the GitHub webhook. The dashboard ignores them.
 
 **New on 1 January 2027:** some companies show a different policy in each country, at the same address. Telegram, Sense, Fast.com and Google's 11 entries are split. [What is left](POLICIES-BY-COUNTRY.md).
 Telegram's EU policy is in since 2 January, from a copy that a reviewer there saved: read twice, Bronze. He had paused his Telegram review for it and can go on. **Has a policy changed? `python scripts/policy_pages.py check`.** Feedparser's page has, and isn't read again yet: [he still decides whether it stays](#smtp-and-feedparser-waiting-for-his-answer). **How policies are collected, with every obstacle so far, is in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md): add to it.**
@@ -65,7 +64,7 @@ The dashboard comes first, and none of these hold it up.
 
 ### 1. 1 January: finish launching the management dashboard
 
-**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude off.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. Step 8 is done too, and so are 2, 3 and 4 below. **Left: compare the queues (1), then 5. Stop
+**Live since 31 December at `manage.privacydatamap.org`, with publishing and Claude on since 2 January.** Steps 1 to 6 of [the launch](MANAGE.md#launch) are done, and so is the binding of step 7. Step 8 is done too, and so are 2, 3 and 4 below. **Left: compare the queues (1), then 5. Stop
 before 9.** Each step that touches the live database, Cloudflare or a secret gets its own yes.
 
 | # | Who | What | How you know it worked |
@@ -79,7 +78,7 @@ before 9.** Each step that touches the live database, Cloudflare or a secret get
 **Until step 9:**
 
 - **Decide on the old page.** Both pages use the same records, so the daily task can publish what is accepted on the new one.
-- Never set `PDM_MANAGE_ENABLED`. The old page and the daily task carry on for about a week, side by side with the new one.
+- Step 9 came on 2 January: `PDM_MANAGE_ENABLED` is set and the daily task is paused.
 - He types secrets into Cloudflare himself. Never in a chat. `TOTP_KEY` stays: if it is lost or changed, every authenticator app has to be set up again.
 - Before anyone is invited, check the live site again for security.
 
@@ -200,9 +199,10 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 
 | Task | When | State |
 | --- | --- | --- |
-| Disputed reviews | Daily, 19:23 UK | Updated 30 December: also finds reviews held for their servers |
-| Learning results and 0.2.0 readiness | Daily, 10:10 UK | Reads and reports only. Its last open question is settled: ten homes. **0.2.0 is out: the maintainer can switch it off** |
-| Fortnightly sweep | Saturdays, 09:47 UK | Rewritten 30 December for the 21 questions and two readings, and **not run since**. 2 January only checks access; the first real run is 9 January. Read its report |
+| Disputed reviews | Was daily, 19:23 UK | **Paused on 2 January.** The dashboard does this now. Keep it for a month, then delete it |
+| Learning results and 0.2.0 readiness | Was daily, 10:10 UK | **Off.** 0.2.0 is out |
+| Fortnightly sweep, **the only one left for this project alone** | Saturdays, 09:47 UK | Rewritten 30 December for the 21 questions and two readings, and **not run since**. 2 January only checked access; the first real run is 9 January. Read its report. Its instructions still say that `share-leads.yml` releases data by itself, which stopped on 2 January |
+| Weekly update and security check | Thursdays, 10:52 UK | Covers all the maintainer's repositories, this one included |
 
 ## Known, and expected
 
@@ -308,7 +308,7 @@ To read the live DNS results without exposing anything secret, use the `privacy_
 | The panel | `www/privacy-data-map-panel.js` |
 | What Bronze takes, and its records | [AI-REVIEW.md](AI-REVIEW.md), `scripts/readings.py`, `kb/readings.json` |
 | Reviews by pull request | [reviews/README.md](../reviews/README.md), `scripts/review_file.py`, `.github/scripts/review_pr.py`, `review_merged.py` |
-| The management dashboard for 0.3.0: deployed, **with publishing and Claude off**. `main` deploys it too. Never set `PDM_MANAGE_ENABLED` outside its launch steps | [MANAGE.md](MANAGE.md), `manage/` |
+| The management dashboard for 0.3.0: live, **with publishing and Claude on** since 2 January. `main` deploys it too | [MANAGE.md](MANAGE.md), `manage/` |
 | Disputed reviews, and the daily run that publishes corrections | [DISPUTES.md](DISPUTES.md), `scripts/disputes.py` |
 | Why something is the way it is | [DECISIONS.md](DECISIONS.md) |
 | The website, including the [privacy policy guide](https://privacydatamap.org/policy-guide/) | [site/README.md](../site/README.md) |
