@@ -12,7 +12,7 @@ goes into no download, diagnostics file, sensor or shared message; tests check.
 from __future__ import annotations
 
 import logging
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import issue_registry as ir
@@ -106,6 +106,9 @@ class Stored(TypedDict):
     log: list[LogEntry]
     # Kinds that have had their baseline taken.
     kinds: list[str]
+    # Keys of those that couldn't be read and aren't known. None: stored by 0.2.1 or
+    # earlier, which didn't keep them.
+    unread: NotRequired[list[str] | None]
 
 
 def _joined(categories: list[str]) -> str:
@@ -122,7 +125,13 @@ class AutomationWatch:
         self._store: Store[Stored] = Store(
             hass, STORAGE_VERSION, AUTOMATIONS_STORAGE_KEY, private=True
         )
-        self._data: Stored = {"first": None, "known": {}, "log": [], "kinds": []}
+        self._data: Stored = {
+            "first": None,
+            "known": {},
+            "log": [],
+            "kinds": [],
+            "unread": [],
+        }
         self._senders: list[Sender] | None = None
 
     async def async_load(self) -> None:
@@ -133,6 +142,7 @@ class AutomationWatch:
                 "known": dict(stored.get("known", {})),
                 "log": list(stored.get("log", [])),
                 "kinds": list(stored.get("kinds", _FIRST_KINDS)),
+                "unread": stored.get("unread"),
             }
 
     async def async_remove(self) -> None:
@@ -158,11 +168,18 @@ class AutomationWatch:
         self._carry_over_renamed(senders)
 
         told: list[LogEntry] = []
+        before = self._data.get("unread")
+        unread: list[str] = []
         for sender in senders:
             if sender.fingerprint is None:
-                continue  # Unreadable now; keep what is known.
-            if entry := self._compare(sender, now, sender.kind not in had):
+                # Unreadable now; keep what is known.
+                if sender.key not in self._data["known"]:
+                    unread.append(sender.key)
+                continue
+            late = sender.new_to_us if before is None else sender.key in before
+            if entry := self._compare(sender, now, sender.kind not in had, late):
                 told.append(entry)
+        self._data["unread"] = unread
         self._forget_removed(senders, now)
 
         self._data["kinds"] = sorted(had | read)
@@ -178,9 +195,15 @@ class AutomationWatch:
                 [text for entry in alerts for text in _without_name(entry)],
             )
 
-    def _compare(self, sender: Sender, now: str, first: bool) -> LogEntry | None:
-        """Update what is known about one, and return what to log."""
+    def _compare(
+        self, sender: Sender, now: str, first: bool, late: bool
+    ) -> LogEntry | None:
+        """Update what is known about one, and return what to log.
+
+        First: the baseline of its kind. Late: it was there, but we couldn't read it.
+        """
         known = self._data["known"].get(sender.key)
+        late = late and known is None
         now_sent = {to: sort_sent(send.certain) for to, send in sender.sends.items()}
         edited = known is None or known["fingerprint"] != sender.fingerprint
         before = known["sent"] if known else {}
@@ -190,7 +213,7 @@ class AutomationWatch:
             if to not in before or set(kinds) - set(before[to])
         }
         waiting = known["waiting"] if known else None
-        if edited and not first and new:
+        if edited and not first and not late and new:
             waiting = ADDED if known is None else waiting or CHANGED
         if not new:
             waiting = None
@@ -240,7 +263,7 @@ class AutomationWatch:
             "name": sender.name if sent or now_sent else "",
             "kind": sender.kind,
             "since": now if what or known is None else known["since"],
-            "how": ("baseline" if first else what or ADDED)
+            "how": ("baseline" if first else what or (RECOGNISED if late else ADDED))
             if what or known is None
             else known["how"],
             "waiting": None if what else waiting,

@@ -678,6 +678,36 @@ async def test_renamed_removed_and_unreadable(hass: HomeAssistant, house: Home) 
     assert [(e["what"], e["open"]) for e in await house.scan()] == [("removed", False)]
 
 
+@pytest.mark.parametrize("before", ["0.2.1", "now"])
+async def test_readable_at_last_is_quiet(
+    hass: HomeAssistant, house: Home, before: str
+) -> None:
+    """We got better at reading it. The user did nothing, so there is no alert.
+
+    0.2.1 and earlier couldn't read a mapping with null and words as keys, as in the
+    NSPanel blueprint, and didn't remember which ones they couldn't read.
+    """
+    house.put("lights", TELL)
+    house.put("panel", SHOW, variables={"icons": {None: "a", "blank": "b"}})
+    readable = house.items["panel"].config
+    house.items["panel"].config = None
+    await house.start()
+    assert house.view["unread"] == ["Secret panel"]
+    if before == "0.2.1":
+        del house.watch._data["unread"]
+    house.items["panel"].config = readable
+    log = await house.scan()
+    assert [(e["what"], e["open"]) for e in log] == [("recognised", False)]
+    assert house.view["unread"] == []
+    assert house.watch.open_alerts == 0
+
+    # A new one with such keys does alert, and so does an edit of the first.
+    house.put("second", SHOW, variables={"icons": {None: "a", "blank": "b"}})
+    assert next(e["what"] for e in await house.scan()) == "added"
+    house.put("panel", SHOW, TELL, variables={"icons": {None: "a", "blank": "b"}})
+    assert next(e["what"] for e in await house.scan()) == "changed"
+
+
 async def test_survives_a_reload_and_is_deleted(
     hass: HomeAssistant, house: Home, hass_storage
 ) -> None:

@@ -239,11 +239,26 @@ class Sender:
     sends: dict[str, Send] = field(default_factory=dict)
     # Sends something, but only to integrations that stay in the home.
     stays: bool = False
+    # Version 0.2.1 and earlier couldn't read it.
+    new_to_us: bool = False
+
+
+def _body(config: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in config.items() if k not in ("alias", "description", "id")}
+
+
+def mixed_keys(config: dict[str, Any]) -> bool:
+    """Numbers, null and words as keys side by side, which 0.2.1 couldn't read."""
+    try:
+        json.dumps(_body(config), sort_keys=True, default=str)
+    except TypeError:
+        return True
+    return False
 
 
 def fingerprint(config: dict[str, Any]) -> str:
     """Tells whether a configuration was edited. Its name and notes don't count."""
-    body = {k: v for k, v in config.items() if k not in ("alias", "description", "id")}
+    body = _body(config)
     try:
         text = json.dumps(body, sort_keys=True, default=str)
     except TypeError:
@@ -916,6 +931,7 @@ class Scan:
                 for to, s in sends.items()
             }
             sender.fingerprint = fingerprint(item.config or {})
+            sender.new_to_us = mixed_keys(item.config or {})
         except TooComplexError:
             _LOGGER.warning(
                 "%s is too complex to read, so what it sends isn't shown",

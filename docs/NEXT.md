@@ -34,7 +34,8 @@ Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integr
 
 - A scan gives up on one automation after two seconds, whatever the reason, and lets Home Assistant work in between.
 - One very long word, such as a code for an infrared remote, no longer stalls a scan (20,000 characters took about a second).
-- An automation with numbers and words as keys in one mapping was listed as "Couldn't be read". It is read now.
+- An automation with numbers, `null` and words as keys in one mapping was listed as "Couldn't be read". It is read now. **The NSPanel blueprint is one**: the reporter of issue #24 saw it on 0.2.1, with four panels and no freeze.
+- What becomes readable after an update, or later, is listed as "Newly recognised" without an alert.
 - `tests/test_awkward_input.py`, and `scripts/try_blueprints.py` in the Release workflow.
 
 Backlog for testing, from the same review (2 January 2027), agreed by the maintainer as backlog, not started:
