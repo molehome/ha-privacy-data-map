@@ -5,7 +5,7 @@ name: Publish decisions
 # DOES NOTHING until the repository variable PDM_MANAGE_ENABLED is 'true'.
 #
 # It can't release anything. No job here has `actions: write`, so none can start release.yml, and it changes only kb/ and
-# the two files built from it. Homes get those with the next data release (share-leads.yml), as before.
+# the two files built from it. Homes get those with the next release.
 #
 # The job that installs packages and runs the tests can't write here. The dashboard accepts a request only from this file
 # on main: renaming it needs a change in manage/worker/publish.js.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -107,15 +107,6 @@ def test_only_well_formed_leads_are_used() -> None:
     assert ask.clean([good, *bad]) == [lead()]
 
 
-@pytest.mark.parametrize(
-    ("version", "following"),
-    [("0.2.0", "0.2.1"), ("0.2.9", "0.2.10"), ("1.3.4", "1.3.5"), ("0.2.0b11", None)],
-)
-def test_next_version(version: str, following: str | None) -> None:
-    """Only the last number, and never from a beta."""
-    assert answers.next_version(version) == following
-
-
 class Repo:
     """A small copy of the repository, to release from."""
 
@@ -175,47 +166,31 @@ def repo_fixture(tmp_path: Path, monkeypatch) -> Repo:
     return Repo(tmp_path)
 
 
-def test_data_releases_raise_the_last_number(repo: Repo) -> None:
-    now = datetime.now(UTC).date()
-    repo.publish("0.2.0")
-    assert answers.release(now) is None  # nothing new
+def test_notes_say_what_is_new_in_the_data(repo: Repo) -> None:
+    """Since the last release, for whoever writes the notes of the next one."""
+    repo.publish("0.2.2")
+    assert answers.data_notes().startswith("No new data")
     repo.new_address()
     repo.new_entry("first")
-    # The first one after the maintainer's own release needn't wait two weeks.
-    assert answers.release(now) == repo.version == "0.2.1"
-    assert "- The first" in repo.notes()
-    assert "- `new.com`: `hue`" in repo.notes()
-    # Prepared but not published yet: don't skip a version.
-    assert answers.release(now) is None
-    repo.publish("0.2.1")
+    text = answers.data_notes()
+    assert "- The first" in text
+    assert "- `new.com`: `hue`" in text
+    repo.publish("1.1.0")
     repo.new_entry("second")
-    assert answers.release(now + timedelta(days=7)) is None
-    assert answers.release(now + timedelta(days=14)) == "0.2.2"
-    assert "The second" in repo.notes()
-    assert "The first" not in repo.notes()
+    assert "The second" in answers.data_notes()
+    assert "The first" not in answers.data_notes()
+    assert repo.version == "1.1.0"
 
 
-def test_a_beta_is_left_to_the_maintainer(repo: Repo) -> None:
-    repo.publish("0.2.0b11")
-    repo.new_address()
-    assert answers.release() is None
-    assert repo.version == "0.2.0b11"
-
-
-def test_unfinished_code_is_never_released(repo: Repo) -> None:
-    repo.publish("0.2.0")
-    repo.new_address()
-    (repo.path / answers.COMPONENT / "code.py").write_text("two\n")
-    assert answers.release() is None
-    assert repo.version == "0.2.0"
-
-
-def test_only_new_data_goes_out_without_approval(repo: Repo) -> None:
-    now = datetime.now(UTC).date()
+def test_the_kind_of_release(repo: Repo) -> None:
+    """Only the next last number with nothing but data counts as data."""
     repo.publish("0.2.0")
     assert "first of its kind" in answers.not_data()
     repo.new_entry("first")
-    assert answers.release(now) == "0.2.1"
+    path = repo.path / answers.MANIFEST
+    path.write_text(
+        json.dumps({**json.loads(path.read_text()), "version": "0.2.1"}, indent=2)
+    )
     repo.git("add", "-A")
     repo.git("commit", "-qm", "data")
     assert answers.not_data() == ""
@@ -226,9 +201,21 @@ def test_only_new_data_goes_out_without_approval(repo: Repo) -> None:
         repo.git("add", "-A")
         assert name in answers.not_data()
         repo.git("reset", "-q", "--hard")
-    path = repo.path / answers.MANIFEST
     path.write_text(json.dumps({**json.loads(path.read_text()), "requirements": ["x"]}))
     assert "More than the version" in answers.not_data()
+
+
+def test_nothing_is_released_by_itself() -> None:
+    """Data waits for the quarterly release. No schedule may start one."""
+    for path in (ROOT / ".github/workflows").glob("*.yml"):
+        assert "workflow run release" not in path.read_text(), path.name
+    for name in (
+        ".github/workflows/share-leads.yml",
+        ".github/scripts/apply_answers.sh",
+    ):
+        text = (ROOT / name).read_text()
+        assert "manifest.json" not in text
+        assert "docs/releases" not in text
 
 
 @pytest.mark.parametrize("version", ["0.2.0b3", "0.3.0", "0.2.2", "0.2.1rc1"])

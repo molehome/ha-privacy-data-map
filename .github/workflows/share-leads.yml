@@ -1,10 +1,9 @@
-name: Shared answers and data releases
+name: Shared answers
 
 # Every Saturday afternoon, after the fortnightly knowledge-base sweep: adds the addresses
-# that ten or more homes agree on (opt-in sharing) to the data. Then, every two weeks at
-# most, prepares a release if the knowledge base or address data has changed and nothing
-# else has. The maintainer approves it before it goes out (release.yml). It only raises the last of the three version numbers, and never makes or
-# follows a beta. scripts/shared_answers.py holds the rules.
+# that ten or more homes agree on (opt-in sharing) to the data. It releases nothing, and never
+# touches the version: data reaches homes with the quarterly release, or with a fix that can't
+# wait. See "Releases" in docs/NEXT.md. scripts/shared_answers.py holds the rules.
 #
 # Three jobs, so that the one that installs packages and runs the tests can't write here.
 # The site accepts a request only from this file on main: renaming it needs a change there.
@@ -74,7 +73,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write   # commits the data to main
-      actions: write    # starts the release and the checks
+      actions: write    # starts the checks
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -85,21 +84,17 @@ jobs:
       - name: Install the one package it needs, by its hash
         run: |
           pip install --quiet --require-hashes --only-binary :all: -r .github/publish-requirements.txt
-      - name: Commit, and release if one is due
+      - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}
           LEADS: ${{ needs.ask.outputs.leads }}
         run: |
           bash .github/scripts/apply_answers.sh
-          version=$(cat "${RUNNER_TEMP}/version")
           git config user.name "privacydatamap-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add endpoints/observed.json custom_components/privacy_data_map/endpoints.json \
-            custom_components/privacy_data_map/manifest.json docs/releases
-          if [ -n "${version}" ]; then message="Data release ${version}"; else message="Addresses worked out by homes"; fi
-          git commit -m "${message}"
+          git add endpoints/observed.json custom_components/privacy_data_map/endpoints.json
+          git commit -m "Addresses worked out by homes"
           # Fails if main moved since the tests ran; next week's run picks it up.
           git push
-          # A push made with this token starts no other workflow, so start them here.
+          # A push made with this token starts no other workflow, so start the checks here.
           gh workflow run validate.yml --ref main
-          if [ -n "${version}" ]; then gh workflow run release.yml --ref main; fi

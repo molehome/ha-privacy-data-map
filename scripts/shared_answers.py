@@ -1,12 +1,13 @@
-"""Prepare new data for every home. The maintainer approves each release.
+"""Add what homes worked out to the data, and help with releases.
 
     python scripts/shared_answers.py update leads.json   write endpoints/observed.json
-    python scripts/shared_answers.py release             prepare a data-only release, if one is due
+    python scripts/shared_answers.py notes               what changed in the data since the last release
     python scripts/shared_answers.py kind                "data" or "feature": what is about to be released
 
-share-leads.yml runs the first two every Saturday. release.yml asks the last, to tell the
-maintainer what he is approving: every release waits for him. Only the last of the three version numbers is
-ever raised here: the maintainer sets the first two, and betas are never made here.
+share-leads.yml runs the first every Saturday. It releases nothing: data goes out with the
+quarterly release, or with a fix that can't wait (docs/NEXT.md#releases). The second writes
+the data part of the release notes. release.yml asks the last, to tell the maintainer what
+he is approving.
 
 Answers can be faked, so what this can do is
 limited: a name added here is only ever shown as "Likely", never raises the "says it's
@@ -30,8 +31,6 @@ MANIFEST = f"{COMPONENT}/manifest.json"
 KNOWLEDGE = f"{COMPONENT}/kb.json"
 # Data files. A release made here never carries a change to anything else.
 DATA = {ENDPOINTS, KNOWLEDGE}
-# Two weeks between automatic releases, less a day for a late start.
-BETWEEN = timedelta(days=13)
 
 LISTED_AT = 10  # networks; the consent text says ten, so lowering it needs new consent
 CONFIRMED_AT = 50
@@ -99,28 +98,6 @@ def update(leads: list[dict]) -> bool:
     return text != before
 
 
-def next_version(version: str) -> str | None:
-    """0.2.0 -> 0.2.1. None for a beta: moving on from one is the maintainer's choice."""
-    match = re.fullmatch(r"(\d+\.\d+\.)(\d+)", version)
-    return f"{match[1]}{int(match[2]) + 1}" if match else None
-
-
-def why_not(version: str, changed: set[str], released: date | None, today: date) -> str:
-    """Why a release can't be made here, or "" if one is due."""
-    if next_version(version) is None:
-        return f"{version} is a beta. The maintainer releases until it is over."
-    if released is None:
-        return f"{version} isn't released yet; the data goes with it."
-    if other := sorted(changed - DATA):
-        return f"Other changes are waiting for their own release: {', '.join(other)}"
-    if not changed:
-        return "No new data since the last release."
-    # Straight after one of the maintainer's own (x.y.0), there is nothing to space out.
-    if not version.endswith(".0") and today - released < BETWEEN:
-        return f"{version} is less than two weeks old."
-    return ""
-
-
 def differing(old: dict, new: dict) -> list[str]:
     return sorted(k for k in new if k in old and new[k] != old[k])
 
@@ -130,11 +107,8 @@ def names(items: list[str]) -> str:
 
 
 def notes(old: dict, new: dict) -> str:
-    """Release notes. Each of old and new holds: entries, endpoints and observed."""
-    lines = [
-        "New data only: nothing about how Privacy Data Map works has changed. This release was made automatically.",
-        "",
-    ]
+    """The data part of release notes. Old and new hold: entries, endpoints and observed."""
+    lines: list[str] = []
     entries = new["entries"]
     if added := sorted(entries.keys() - old["entries"].keys()):
         titles = [f"- {entries[d]['name']}" for d in added]
@@ -170,8 +144,8 @@ def notes(old: dict, new: dict) -> str:
         | (new["endpoints"].keys() - old["endpoints"].keys())
     ):
         lines += ["## Address data updated for", "", names(hosts), ""]
-    if len(lines) == 2:
-        lines += ["Review medals are brought up to date.", ""]
+    if not lines:
+        lines = ["No new data, apart from review medals.", ""]
     return "\n".join(lines[:-1]) + "\n"
 
 
@@ -181,20 +155,14 @@ def git(*args: str) -> str:
     ).stdout
 
 
-def release(today: date | None = None) -> str | None:
-    """Set the next version and write its notes. Returns the version, if one is due."""
-    today = today or datetime.now(UTC).date()
-    manifest = (ROOT / MANIFEST).read_text()
-    version = json.loads(manifest)["version"]
+def data_notes() -> str:
+    """What changed in the data since the version in manifest.json was released."""
+    version = json.loads((ROOT / MANIFEST).read_text())["version"]
     tag = f"v{version}"
-    changed: set[str] = set()
-    released = None
-    if tag in git("tag", "--list", tag).split():
-        changed = set(git("diff", "--name-only", tag, "--", COMPONENT).split())
-        released = date.fromisoformat(git("log", "-1", "--format=%cs", tag).strip())
-    if reason := why_not(version, changed, released, today):
-        print(reason, file=sys.stderr)
-        return None
+    if tag not in git("tag", "--list", tag).split():
+        raise SystemExit(
+            f"{version} isn't released yet. Ask before raising the version."
+        )
 
     def at_tag(path: str) -> dict:
         found = git("ls-tree", "--name-only", tag, path).strip()
@@ -211,13 +179,7 @@ def release(today: date | None = None) -> str | None:
         }
         for read in (at_tag, here)
     )
-    following = next_version(version)
-    assert following
-    (ROOT / "docs" / "releases" / f"v{following}.md").write_text(notes(old, new))
-    (ROOT / MANIFEST).write_text(
-        manifest.replace(f'"version": "{version}"', f'"version": "{following}"')
-    )
-    return following
+    return notes(old, new)
 
 
 def not_data() -> str:
@@ -244,8 +206,8 @@ def main() -> int:
         changed = update(json.loads(Path(sys.argv[2]).read_text()))
         print("changed" if changed else "unchanged")
         return 0
-    if sys.argv[1:] == ["release"]:
-        print(release() or "")
+    if sys.argv[1:] == ["notes"]:
+        print(data_notes(), end="")
         return 0
     if sys.argv[1:] == ["kind"]:
         if reason := not_data():

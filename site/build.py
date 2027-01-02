@@ -1376,8 +1376,8 @@ If something matters to you, read the policy: every statement links to it.</p>
 reviews by an entry's own author.</p>
 <h2 id="when-medals-change">When medals change</h2>
 <p><strong>On this site</strong>, within about a minute of a review counting.</p>
-<p><strong>In Home Assistant</strong>, the panel's medals are copied into the integration every two weeks, and only when
-an entry's medal has changed. They appear after you update Privacy Data Map in Marketplace and restart. Out of the
+<p><strong>In Home Assistant</strong>, the panel's medals come with each release, usually once every three months.
+They appear after you update Privacy Data Map in Marketplace and restart. Out of the
 box, the integration never contacts this site.</p>
 <h2 id="live-medals">Live medal updates (optional, off by default)</h2>
 <p>If you want medals sooner, you can turn on <strong>live medal updates</strong> in Privacy Data Map's options in
@@ -1544,7 +1544,7 @@ def main() -> None:
         "review/confirmed/index.html",
         simple(
             "Review confirmed",
-            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p>The medal on this site updates within a minute. Home Assistant picks up medal changes every two weeks, or within a day if you turned on live medal updates. <a href="/reviews/#when-medals-change">How updates work</a>.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
+            '<h1>Thank you. Your review counts.</h1><p class="lede">It now counts towards the entry\'s medal.</p><p>The medal on this site updates within a minute. Home Assistant gets it with the next release, usually within three months, or within a day if you turned on live medal updates. <a href="/reviews/#when-medals-change">How updates work</a>.</p><p><a class="btn" href="/kb/">Review another entry</a></p>',
             "/review/confirmed/",
             "Your review has been confirmed.",
         ),

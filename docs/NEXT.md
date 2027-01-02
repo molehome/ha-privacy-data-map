@@ -30,7 +30,7 @@ Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integr
 
 **0.2.1 came out on 2 January 2027.** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
 
-**In `main`, not released (2 January 2027):** what issue #24 taught us. The maintainer decides when it goes out and its number. Until then it [holds up data releases](#releases).
+**In `main`, not released (2 January 2027):** what issue #24 taught us. It repairs something people see, so it fits a fix release, 0.2.2. The maintainer decides.
 
 - A scan gives up on one automation after two seconds, whatever the reason, and lets Home Assistant work in between.
 - One very long word, such as a code for an infrared remote, no longer stalls a scan (20,000 characters took about a second).
@@ -112,21 +112,26 @@ Agreed by the maintainer on 31 December 2026, not started. A beta comes first. N
 
 ## Releases
 
-Version numbers are `first.second.last`.
+Decided by the maintainer on 2 January 2027, when the knowledge base turned out to change slowly:
 
-| | Who | What |
+- **One planned release a quarter**, at the end of March, June, September and December. New data alone isn't a reason for a release in between.
+- **Fixes don't wait.** A critical bug or a security problem goes out as fast as before, and a lesser bug when he thinks it is worth it. The data on `main` goes with it.
+- **Every release waits for his approval**, as before.
+
+**Version numbers from the end of March 2027: `year.quarter.fix`, starting with 1.1.0.**
+
+| Number | Meaning | Example |
 | --- | --- | --- |
-| First and second number (`0.2.0`, `0.3.0`), and every beta | **The maintainer only** | Features and code. Set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, then run Actions → Release and approve it on the run's page ([why](MANAGE.md#release-approval)). A version like `0.2.0b1` goes out as a pre-release |
-| Last number (`0.2.1`, `0.2.2`) | Prepared and started by `share-leads.yml`, Saturdays 14:41 UTC. **Waits for the maintainer's approval**, like every release | Data only: `kb.json` and `endpoints.json`. One exception: 0.2.1 has two fixes in code |
+| First | The year, counted from 2027, or a major release | 1 in 2027 |
+| Second | The quarter | 1.1.0 at the end of March, 1.2.0 at the end of June |
+| Last | Fixes in between | 1.1.1 |
 
-A data release is started when all of these hold (`scripts/shared_answers.py`):
+Until then, fixes are 0.2.x. He decides every number. Not decided: what the quarters are called after a major release in the middle of a year.
 
-- the version in `manifest.json` is a normal one and already released, so never during a beta;
-- nothing in the integration but those two files has changed since. **Code on `main` holds up data releases until it is released**;
-- the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
+**To publish:** set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, run Actions → Release, and he approves it on the run's page ([why](MANAGE.md#release-approval)). `python scripts/shared_answers.py notes`, before the version is raised, lists what is new in the data. A version like `1.1.0b1` goes out as a pre-release.
 
-It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
-0.2.0 came out on 31 December 2026. 0.2.1 on 2 January 2027. The next data release is due on 16 January at the earliest, if no code is waiting.
+Nothing is released by itself. `share-leads.yml` (Saturdays, 14:41 UTC) and the fortnightly sweep only push data. Entries are on the site at once, and in homes with the next release.
+0.2.0 came out on 31 December 2026, 0.2.1 on 2 January 2027.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.

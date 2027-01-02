@@ -184,7 +184,7 @@ open for machines, `/hooks/github` and `/api/publish/*`; both check a signature 
 | False or repeated GitHub messages | HMAC signature; a copy is recognised by its body; nothing older than 7 days; an older version never replaces a newer one |
 | Something else asks for the decisions, or reports | GitHub's OIDC token, only from `publish-decisions.yml` on `main` |
 | A pull request changes after approval | The approved commit is given to GitHub, and only the sender's own review files are allowed |
-| The dashboard is taken over | Wrong wording in `kb/`, which is public, in git and can be reverted. **That wording also reaches homes, with the next data release**, which the maintainer approves. It could reply on and close issues labelled `knowledge-base` or `kb-review`, and close pull requests that change only `reviews/` and `kb/`: the workflow checks that itself. It can't write to GitHub, touch bugs or security reports, or start a feature release. It would see addresses while someone types them in |
+| The dashboard is taken over | Wrong wording in `kb/`, which is public, in git and can be reverted. **That wording also reaches homes, with the next release**, which the maintainer approves. It could reply on and close issues labelled `knowledge-base` or `kb-review`, and close pull requests that change only `reviews/` and `kb/`: the workflow checks that itself. It can't write to GitHub, touch bugs or security reports, or start a feature release. It would see addresses while someone types them in |
 | Publishing starts a feature release | No job in the workflow has `actions: write`. See also step 2 |
 
 **Not solved:** the owner can invite a second account for themselves and be "two people", or make every editor a helper and then decide about our own policy; the history shows both. Someone with Cloudflare access to
@@ -216,7 +216,7 @@ Don't put any code or key in a chat, not even with Claude.
 
 **Live since 31 December 2026.** `release.yml` holds **every release, data releases included** (since 1 January 2027), until the maintainer approves it: Actions → the run → Review deployments. The job `kind` tells him what he is approving, with `not_data` in `scripts/shared_answers.py`:
 
-- **Data:** the last version number went up by one, that earlier version was released, and nothing in the integration has changed since but `kb.json`, `endpoints.json` and the version. It is prepared and started by itself, and waits too.
+- **Data:** the last version number went up by one, that earlier version was released, and nothing in the integration has changed since but `kb.json`, `endpoints.json` and the version. Rare since releases are quarterly.
 - **Everything else is a feature release**, betas included, and so is anything unclear.
 
 The environment `feature-release` is on GitHub, under Settings → Environments. It has the maintainer as required reviewer, and administrators can't bypass it. "Prevent self-review" is off,

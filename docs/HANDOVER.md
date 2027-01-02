@@ -8,8 +8,8 @@ and queue; this page has what you need first.
 | | |
 | --- | --- |
 | Latest release | **v0.2.1 (2 January, 07:57 UTC).** The [freeze in issue #24](releases/v0.2.1.md), the weight rule and newer data. Issue #24 is answered and stays open until the reporter says it works |
-| Next release | Data releases start by themselves from Saturday 16 January at the earliest, but only once the code in `main` is released. **Every release waits for the maintainer's approval.** The next feature version is the maintainer's to number, and starts with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
-| Waiting in `main` | [A time limit for scans, and two smaller fixes](NEXT.md#waiting-for-the-maintainer) (2 January). **Code, so it holds up data releases** until the maintainer releases it. Nothing is numbered or started |
+| Next release | **1.1.0 at the end of March 2027**, the first of [one a quarter](NEXT.md#releases). Only fixes come out in between. Nothing is released by itself, and **every release waits for the maintainer's approval.** New features start with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
+| Waiting in `main` | [A time limit for scans, and two smaller fixes](NEXT.md#waiting-for-the-maintainer) (2 January). Fits a fix release, 0.2.2. The maintainer decides, nothing is numbered or started |
 | Latest beta | v0.2.0b29, now behind the release |
 | Running at | The maintainer's own Home Assistant (b29 when this was written), reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |
@@ -226,8 +226,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 - **Any signed-in user can read entities, repairs and history.** They may name integrations. Never a hostname, automation, account, or a title someone wrote.
 - **Never call `async_should_expose`.** It reads like a question, but saves the answer. A test checks, and another compares settings before and after a scan.
 - **No hostname in an entity's state or attributes.** The recorder keeps them. A test checks the Activity entity and sensor.
-- **Only the maintainer changes the first two version numbers or makes a beta.** Automation raises the last number, for data
-  only.
+- **Only the maintainer decides a version number or a beta.** Automation never changes the version or starts a release.
 - **Every release must carry `privacy_data_map.zip`.** `hacs.json` tells the Marketplace to install it, so a release without it can't be installed.
   The Release workflow attaches it: never create a release by hand. Never rename the file: the maintainer's dashboard counts it by name.
 - **Never count medal downloads**, not even as a total. The privacy notice says nothing is kept about them.
@@ -285,7 +284,7 @@ Built on 30 December for 0.2.0. People review with Claude Code, Codex or by hand
 ## How to work on it
 
 Standing instructions for Claude are in [CLAUDE.md](../CLAUDE.md). Commands are in [CONTRIBUTING.md](../CONTRIBUTING.md#development). To publish: set the version in `manifest.json`, add
-`docs/releases/v<version>.md`, push to `main` (pull first: data releases are prepared on Saturdays), then run Actions → Release, and approve it on the run's page (Review deployments). It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
+`docs/releases/v<version>.md`, push to `main` (pull first: workflows push data on Saturdays), then run Actions → Release, and approve it on the run's page (Review deployments). It runs every check on that commit first, packs the integration (`scripts/pack_release.py`) and publishes nothing if one fails, so allow about three minutes. It works out whether the
 version is a beta. Try it on the newest Home Assistant with `scripts/demo_home.py`, and look for our name in its log: the tests use the version in `requirements_test.txt`, which Dependabot raises. Raise `home-assistant-frontend` by hand in the same change, to what that release pins: Dependabot leaves it alone. `scripts/upgrade_versions.py` updates an invented home from every published version, and back: run it before a normal release. `tests/test_upgrade.py` updates a home from v0.1.0's stored data. Update its data when a new version is what most homes have.
 
 To install a beta: Marketplace → Privacy Data Map → Redownload, pick the version, then restart Home Assistant.
