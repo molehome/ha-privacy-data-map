@@ -708,6 +708,40 @@ async def test_readable_at_last_is_quiet(
     assert next(e["what"] for e in await house.scan()) == "changed"
 
 
+async def test_a_name_after_a_dot_is_no_variable(hass: HomeAssistant, rooms) -> None:
+    """Issue #24: in left.entity, "entity" has nothing to do with a variable called that."""
+    variables = {
+        "entity": "{{ states('person.ann') }}",
+        "left": {"entity": "{{ states('lock.front_door') }}"},
+    }
+    found = await scan(
+        hass,
+        [
+            one_message(variables, "{{ left.entity }}"),
+            one_message(variables, "{{ left['x'] ~ entity }}"),
+            one_message(variables, "{{entity}}.{{left}}"),
+            one_message({}, "{{ trigger.event.data.plate }}"),
+        ],
+    )
+    first, second, third, plate = (found[f"A{n}"]["mobile_app"] for n in range(4))
+    assert "location" not in first.certain
+    assert len(first.certain) == 2  # The text, and what the lock says.
+    assert second.certain == third.certain == first.certain | {"location"}
+    assert plate.likely == {"vehicle"}  # Said by the name itself, after a dot too.
+
+
+async def test_reading_less_into_one_is_quiet(hass: HomeAssistant, house: Home) -> None:
+    """An update that corrects an overstatement raises nothing, and shows the new answer."""
+    house.put("door", TELL)
+    await house.start()
+    known = house.watch._data["known"]["automation:door"]
+    known["sent"] = {"mobile_app": ["text", "location"], "anthropic": ["text"]}
+    assert await house.scan() == []
+    assert house.watch.open_alerts == 0
+    (row,) = house.view["rows"]
+    assert [(s["to"], s["certain"]) for s in row["sends"]] == [("mobile_app", ["text"])]
+
+
 async def test_survives_a_reload_and_is_deleted(
     hass: HomeAssistant, house: Home, hass_storage
 ) -> None:

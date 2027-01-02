@@ -166,6 +166,8 @@ _ALL_STATES = re.compile(r"\bin\s+states\b(?!\s*[.(\[])")
 # code for an infrared remote, takes four times as long when it is twice the length.
 _CHAIN = re.compile(r"(?<!\w)[A-Za-z_]\w*(?:\.\w+)+")
 _NAME = re.compile(r"[A-Za-z_]\w*")
+# A name that can be a variable: in left.entity, only "left" can.
+_VARIABLE = re.compile(r"(?<![\w.])[A-Za-z_]\w*")
 _PICTURE = re.compile(
     r"media-source://(camera|image)/|/api/(camera|image)_proxy|"
     r"\.(jpe?g|png|gif|webp|heic|mp4|mov|webm)(\?|$)",
@@ -455,7 +457,7 @@ class _Item:
             frozenset(certain),
             frozenset(likely),
             helpers,
-            frozenset(names & self.variables.keys()),
+            frozenset(self.variables.keys() & set(_VARIABLE.findall(text))),
         )
         self._own[text] = said
         return said

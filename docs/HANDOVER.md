@@ -9,7 +9,7 @@ and queue; this page has what you need first.
 | --- | --- |
 | Latest release | **v0.2.1 (2 January, 07:57 UTC).** The [freeze in issue #24](releases/v0.2.1.md), the weight rule and newer data. Issue #24 is answered and stays open until the reporter says it works |
 | Next release | **1.1.0 at the end of March 2027**, the first of [one a quarter](NEXT.md#releases). Only fixes come out in between. Nothing is released by itself, and **every release waits for the maintainer's approval.** New features start with a beta: [the panel](NEXT.md#the-panel-in-the-next-feature-version) comes first |
-| Waiting in `main` | [A time limit for scans, and two smaller fixes](NEXT.md#waiting-for-the-maintainer) (2 January). Fits a fix release, 0.2.2. The maintainer decides, nothing is numbered or started |
+| Waiting in `main` | **0.2.2, prepared on 2 January and waiting for the maintainer's approval**: [fixes only](releases/v0.2.2.md) |
 | Latest beta | v0.2.0b29, now behind the release |
 | Running at | The maintainer's own Home Assistant (b29 when this was written), reading his TelltaleDNS cluster |
 | Marketplace listing | **In the Marketplace by default** since 29 December (hacs/default #16920, merged). Never move a released tag |

@@ -30,8 +30,9 @@ Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integr
 
 **0.2.1 came out on 2 January 2027.** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
 
-**In `main`, not released (2 January 2027):** what issue #24 taught us. It repairs something people see, so it fits a fix release, 0.2.2. The maintainer decides.
+**0.2.2 is prepared and waits for the maintainer's approval (2 January 2027).** What issue #24 taught us ([notes](releases/v0.2.2.md)):
 
+- In `left.entity`, `entity` is no longer taken for a variable of that name.
 - A scan gives up on one automation after two seconds, whatever the reason, and lets Home Assistant work in between.
 - One very long word, such as a code for an infrared remote, no longer stalls a scan (20,000 characters took about a second).
 - An automation with numbers, `null` and words as keys in one mapping was listed as "Couldn't be read". It is read now. **The NSPanel blueprint is one**: the reporter of issue #24 saw it on 0.2.1, with four panels and no freeze.
@@ -45,7 +46,7 @@ Backlog for testing, from the same review (2 January 2027), agreed by the mainta
 3. **The panel in a real browser**, on a phone too, and with very long lists. No test does that.
 4. **Node-RED, Pyscript and AppDaemon.** They do their own sending, which we may not see. The question is what we miss, not speed. Watching live actions was left for later on 24 December.
 
-Backlog for the scanner, from the same issue (2 January 2027), not decided: in `left.entity`, `entity` is taken for a variable of that name, and a variable set in several branches counts as all of them. What an automation sends can be overstated. A fix changes what people see, and must not set off alerts for things nobody edited.
+Backlog for the scanner, from the same issue (2 January 2027), not decided: a variable set in several branches counts as all of them, so what an automation sends can be overstated. A fix has to work out which branch runs, and a mistake there could hide something that is sent.
 
 Backlog for the data categories, from the same report (1 January 2027), none decided:
 
@@ -131,7 +132,7 @@ Until then, fixes are 0.2.x. He decides every number. Not decided: what the quar
 **To publish:** set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, run Actions → Release, and he approves it on the run's page ([why](MANAGE.md#release-approval)). `python scripts/shared_answers.py notes`, before the version is raised, lists what is new in the data. A version like `1.1.0b1` goes out as a pre-release.
 
 Nothing is released by itself. `share-leads.yml` (Saturdays, 14:41 UTC) and the fortnightly sweep only push data. Entries are on the site at once, and in homes with the next release.
-0.2.0 came out on 31 December 2026, 0.2.1 on 2 January 2027.
+0.2.0 came out on 31 December 2026, 0.2.1 on 2 January 2027. 0.2.2 was prepared the same day.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.

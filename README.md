@@ -121,7 +121,7 @@ A test checks that no other module opens a connection. Links in the panel open i
 | File in `.storage` | Holds |
 | --- | --- |
 | `privacy_data_map.baseline` | The data flows you have seen, as keys such as `integration:hive`, with a label and the date of the first scan; where you said an integration goes; the exposures you are fine with (as kinds of entity, never which ones); and fingerprints of addresses and commands, to notice a change |
-| `privacy_data_map.automations` | For each automation, script or other item it reads: its id and a fingerprint. For those that send data out, also the name, recipients, kinds of data and dates |
+| `privacy_data_map.automations` | For each automation, script or other item it reads: its id and a fingerprint. For those that send data out, also the name, recipients, kinds of data and dates. Also the ids of those it couldn't read |
 | `privacy_data_map.dns` | Only with DNS lookups on: the hostnames Home Assistant looked up, the first and last day, the likely integration and your choices |
 | `privacy_data_map.sharing` | Only if you have turned on sharing: a log of everything sent, exactly as it was sent. It stays if you turn sharing off |
 | `privacy_data_map.live_medals` | Only with live medal updates on: the last signed medals file and when the next download is due. Nothing about your home |
