@@ -1,0 +1,13 @@
+# Public blueprints that scripts/try_blueprints.py reads before every release.
+# One GitHub repository a line. They are downloaded for the check, and never copied here.
+# Add any that someone reports a problem with.
+asucrews/ha-blueprints
+Blackymas/NSPanel_HA_Blueprint
+EPMatt/awesome-ha-blueprints
+hvorragend/ha-blueprints
+panhans/HomeAssistant
+pbergman/ha-blueprints
+SgtBatten/HA_blueprints
+SirGoodenough/HA_blueprints
+TheFes/ha-blueprints
+valentinfrlch/ha-llmvision

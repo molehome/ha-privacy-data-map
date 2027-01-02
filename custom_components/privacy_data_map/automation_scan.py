@@ -16,6 +16,7 @@ Never reads meaning into words a person wrote, so it works in any language.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 import hashlib
@@ -23,6 +24,7 @@ from itertools import pairwise
 import json
 import logging
 import re
+import time
 from typing import Any, Final
 
 from homeassistant.core import HomeAssistant
@@ -160,7 +162,9 @@ _NESTED: Final = (
 
 # {% for state in states %}, with no domain named.
 _ALL_STATES = re.compile(r"\bin\s+states\b(?!\s*[.(\[])")
-_CHAIN = re.compile(r"[A-Za-z_]\w*(?:\.\w+)+")
+# Starts at the beginning of a word only. Trying every letter of a long one, such as a
+# code for an infrared remote, takes four times as long when it is twice the length.
+_CHAIN = re.compile(r"(?<!\w)[A-Za-z_]\w*(?:\.\w+)+")
 _NAME = re.compile(r"[A-Za-z_]\w*")
 _PICTURE = re.compile(
     r"media-source://(camera|image)/|/api/(camera|image)_proxy|"
@@ -173,6 +177,11 @@ _SPEECH = re.compile(r"media-source://tts/([\w.]+)")
 # Home Assistant's own loop, so one that needs more is left unread and said to be. The
 # largest public blueprint we know of, with 216 variables, needs about 7,000.
 MAX_LOOKUPS: Final = 250_000
+# Seconds for one automation or script, whatever the reason it is slow. Home Assistant
+# waits that long at most. The slowest public blueprint needs about a tenth of one.
+MAX_SECONDS: Final = 2.0
+# Between two of them, Home Assistant gets its turn after this many seconds.
+TURN_SECONDS: Final = 0.05
 
 
 class TooComplexError(Exception):
@@ -235,8 +244,21 @@ class Sender:
 def fingerprint(config: dict[str, Any]) -> str:
     """Tells whether a configuration was edited. Its name and notes don't count."""
     body = {k: v for k, v in config.items() if k not in ("alias", "description", "id")}
-    text = json.dumps(body, sort_keys=True, default=str)
+    try:
+        text = json.dumps(body, sort_keys=True, default=str)
+    except TypeError:
+        # YAML allows numbers and words as keys side by side. They can't be sorted.
+        text = json.dumps(_word_keys(body), sort_keys=True, default=str)
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _word_keys(node: Any) -> Any:
+    """The same, with every key as text. 1 and "1" stay different."""
+    if isinstance(node, dict):
+        return {repr(key): _word_keys(value) for key, value in node.items()}
+    if isinstance(node, (list, tuple)):
+        return [_word_keys(value) for value in node]
+    return node
 
 
 def _is_template(value: str) -> bool:
@@ -371,6 +393,7 @@ class _Item:
         waiting = [name]
         parts: list[_Said] = []
         while waiting:
+            self.scan.check_time()
             self._lookups += 1
             if self._lookups > MAX_LOOKUPS:
                 raise TooComplexError
@@ -395,6 +418,7 @@ class _Item:
             return _Said()
         if text in self._own:
             return self._own[text]
+        self.scan.check_time()
         # The names of helpers belong to this text, so keep them with it.
         outer, self.scan.named = self.scan.named, set()
         try:
@@ -451,6 +475,12 @@ class Scan:
         self._reading: set[str] = set()
         # Scripts that need too much work. What calls one can't be read either.
         self._too_complex: set[str] = set()
+        self._stop_at = float("inf")
+
+    def check_time(self) -> None:
+        """Give up on this automation or script when it has had its time."""
+        if time.monotonic() > self._stop_at:
+            raise TooComplexError
 
     # --- What it is about ---
 
@@ -673,6 +703,7 @@ class Scan:
         found: dict[str, Send] = {}
         about = item.likely()
         for step in item.steps:
+            self.check_time()
             self.named = set()
             for to, entry_id, certain, likely, action in self._step(item, step):
                 send = found.setdefault(to, Send(to))
@@ -840,45 +871,61 @@ class Scan:
         self._script_sends[entity_id] = found
         return found
 
-    def run(self, items: list[adapters.ConfiguredItem]) -> list[Sender]:
-        """Read them all. One that can't be read has no fingerprint."""
+    async def async_run(self, items: list[adapters.ConfiguredItem]) -> list[Sender]:
+        """Read them all. One that can't be read has no fingerprint.
+
+        Home Assistant gets a turn in between, so a home with a lot of them, or several
+        slow ones, never waits for more than one.
+        """
         self._scripts = {
             i.entity_id: i for i in items if i.kind == "script" and i.config
         }
-        senders: list[Sender] = []
-        for item in items:
-            sender = Sender(
-                item.key, item.kind, item.entity_id, item.name, item.is_on, None
-            )
-            senders.append(sender)
-            if item.config is None:
-                continue
-            try:
-                sender.sends = {
-                    to: Send(
-                        to,
-                        set(s.certain),
-                        set(s.likely),
-                        set(s.actions),
-                        set(s.helpers),
-                        set(s.entries),
-                    )
-                    for to, s in (
-                        self.script_sends(item.entity_id)
-                        if item.kind == "script"
-                        else self.sends(item)
-                    ).items()
-                }
-                sender.fingerprint = fingerprint(item.config)
-            except TooComplexError:
-                _LOGGER.warning(
-                    "%s is too complex to read, so what it sends isn't shown",
-                    item.entity_id or item.key,
-                )
-            except Exception:
-                # A gap is better than no report.
-                _LOGGER.exception("Could not read %s", item.entity_id)
+        senders = [
+            Sender(item.key, item.kind, item.entity_id, item.name, item.is_on, None)
+            for item in items
+        ]
+        # Scripts first: an automation that calls one shouldn't spend its time on it.
+        order = sorted(range(len(items)), key=lambda n: items[n].kind != "script")
+        turn = time.monotonic()
+        for n in order:
+            if items[n].config is not None:
+                self._read(items[n], senders[n])
+            if time.monotonic() - turn > TURN_SECONDS:
+                await asyncio.sleep(0)
+                turn = time.monotonic()
         return senders
+
+    def _read(self, item: adapters.ConfiguredItem, sender: Sender) -> None:
+        """Fill in what one of them sends."""
+        self._stop_at = time.monotonic() + MAX_SECONDS
+        try:
+            sends = (
+                self.script_sends(item.entity_id)
+                if item.kind == "script"
+                else self.sends(item)
+            )
+            sender.sends = {
+                to: Send(
+                    to,
+                    set(s.certain),
+                    set(s.likely),
+                    set(s.actions),
+                    set(s.helpers),
+                    set(s.entries),
+                )
+                for to, s in sends.items()
+            }
+            sender.fingerprint = fingerprint(item.config or {})
+        except TooComplexError:
+            _LOGGER.warning(
+                "%s is too complex to read, so what it sends isn't shown",
+                item.entity_id or item.key,
+            )
+        except Exception:
+            # A gap is better than no report.
+            _LOGGER.exception("Could not read %s", item.entity_id)
+        finally:
+            self._stop_at = float("inf")
 
 
 async def async_scan_automations(
@@ -890,7 +937,7 @@ async def async_scan_automations(
         return None
     templates = adapters.template_entities(hass)
     others, read = await adapters.other_senders(hass, templates)
-    senders = Scan(hass, templates).run([*items, *others])
+    senders = await Scan(hass, templates).async_run([*items, *others])
     records = {r.domain: r for r in report.integrations}
     wanted = {to for s in senders for to in s.sends if to != UNKNOWN}
     integrations = await adapters.integrations(hass, wanted) if wanted else {}

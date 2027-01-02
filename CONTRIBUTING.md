@@ -79,4 +79,12 @@ sh scripts/dns_lab.sh /tmp/dns-lab && . /tmp/dns-lab/env
 pytest -q tests/test_dns_real_servers.py
 ```
 
+Changes to `automation_scan.py` should also be tried on real blueprints that other people wrote. It downloads them, reads them, and fails if one is slow or can't be read. The Release workflow does the same:
+
+```bash
+python scripts/try_blueprints.py /tmp/blueprints
+```
+
+Found one that is slow? Add its repository to `scripts/blueprint_repos.txt`. Don't copy the blueprint here: it is someone else's work.
+
 The tests run on the Home Assistant version that `requirements_test.txt` names, with Home Assistant's own test package, `pytest-homeassistant`. Changes that touch Home Assistant internals (`adapters.py`) should also be checked on a running instance of the newest release: `scripts/demo_home.py` prepares one with an invented home.

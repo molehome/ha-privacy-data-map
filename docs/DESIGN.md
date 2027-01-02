@@ -136,7 +136,7 @@ A Cloudflare Worker in `site/` serves pages built from the knowledge base and ru
 
 `automation_scan.py` reads them; `automations.py` keeps the baseline and alerts.
 
-A scan runs in Home Assistant's own loop, so it must stay short. Each variable is read once per automation or script, however many others use it, and `MAX_LOOKUPS` ends the reading of one that still needs too much. That one, and whatever calls it, is listed as "Couldn't be read", never as sending nothing.
+A scan runs in Home Assistant's own loop, so it must stay short. Each variable is read once per automation or script, however many others use it, and `MAX_LOOKUPS` ends the reading of one that still needs too much. `MAX_SECONDS` (2) does the same by the clock, for reasons we didn't think of, and Home Assistant gets a turn every `TURN_SECONDS` between two of them. Patterns start only at the beginning of a word, so a very long one doesn't take the square of its length. One that is given up, and whatever calls it, is listed as "Couldn't be read", never as sending nothing.
 
 - **Two questions, two pages.** The record describes an integration and can be reviewed by anyone. This page describes one home and can't. An integration that is handed content (AI, notifications, speech) says "Depends on what you send it" in the record. That is decided by the entities or notify actions it provides, never by its name.
 - **What is read.** Each kind becomes the same thing, a list of actions, so one scanner reads them all: automations and scripts; template helpers (`helper`); taps on any dashboard card (`dashboard`); `alert`; `intent_script` (`intent`); and the instructions in AI agents' settings (`agent`), listed only when they hold more than fixed words. The names in brackets are the stored kinds.

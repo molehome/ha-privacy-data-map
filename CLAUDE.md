@@ -58,11 +58,13 @@ node --test site/test/*.test.mjs
 timeout 900 pytest -q </dev/null
 ```
 
-Changes to `dns_source.py` or `adapters.py` need more: see [CONTRIBUTING.md](CONTRIBUTING.md#development).
+Changes to `dns_source.py`, `adapters.py` or `automation_scan.py` need more: see [CONTRIBUTING.md](CONTRIBUTING.md#development).
 
 ## How to build
 
 - **For every Home Assistant home, not the maintainer's.** Fix the rule, never the single case, and test it on invented homes.
+- **Quick matters as much as right.** Scans run in Home Assistant's own loop, so a slow one freezes the home. Test with huge, deep, circular and malformed
+  input too (`tests/test_awkward_input.py`), and with things other people made, not only homes we invented.
 - **No new network calls**, and nothing sent that the user hasn't turned on and can't see.
 - **Unknown is never shown as "none".** Say what couldn't be worked out.
 - **This repository is public.** Nothing about the maintainer's home, network or accounts goes in it, commit messages included.

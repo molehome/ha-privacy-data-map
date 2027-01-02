@@ -245,11 +245,12 @@ def test_every_release_asks_for_approval() -> None:
     import yaml
 
     jobs = yaml.safe_load((ROOT / ".github/workflows/release.yml").read_text())["jobs"]
-    assert set(jobs["release"]["needs"]) == {"checks", "kind"}
+    assert set(jobs["release"]["needs"]) == {"checks", "kind", "blueprints"}
     assert jobs["release"]["environment"] == "feature-release"
     # Nothing before the approval can publish.
     assert jobs["kind"]["permissions"] == {"contents": "read"}
     assert jobs["checks"]["permissions"] == {"contents": "read"}
+    assert jobs["blueprints"]["permissions"] == {"contents": "read"}
 
 
 def test_the_workflow_opens_no_issue_and_the_tests_cannot_write() -> None:

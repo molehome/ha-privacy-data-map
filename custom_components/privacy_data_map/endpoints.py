@@ -39,7 +39,8 @@ STEP_NONE = "none"
 # Kinds that say an integration is expected to call the host.
 _CALLED = frozenset({"vendor", "auth", "telemetry", "optional"})
 
-_NAME_RE = re.compile(r"[a-z0-9_-]+(?:\.[a-z0-9_-]+)+")
+# From the beginning of a word only, or a long one takes very long.
+_NAME_RE = re.compile(r"(?<![a-z0-9_-])[a-z0-9_-]+(?:\.[a-z0-9_-]+)+")
 _HOST_RE = re.compile(r"^(?=.{4,253}$)[a-z0-9_-]{1,63}(\.[a-z0-9_-]{1,63})+$")
 
 

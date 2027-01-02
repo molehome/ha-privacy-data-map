@@ -30,6 +30,20 @@ Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integr
 
 **0.2.1 came out on 2 January 2027.** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
 
+**In `main`, not released (2 January 2027):** what issue #24 taught us. The maintainer decides when it goes out and its number. Until then it [holds up data releases](#releases).
+
+- A scan gives up on one automation after two seconds, whatever the reason, and lets Home Assistant work in between.
+- One very long word, such as a code for an infrared remote, no longer stalls a scan (20,000 characters took about a second).
+- An automation with numbers and words as keys in one mapping was listed as "Couldn't be read". It is read now.
+- `tests/test_awkward_input.py`, and `scripts/try_blueprints.py` in the Release workflow.
+
+Backlog for testing, from the same review (2 January 2027), agreed by the maintainer as backlog, not started:
+
+1. **A real Home Assistant on slow hardware**, loaded with real blueprints, measuring how long we keep it waiting. All times so far are from fast machines. The limit of two seconds should be checked there.
+2. **Home Assistant betas by themselves.** Now by hand only. All tests passed on 2027.1.0b0 on 2 January; the final is expected around 6 January.
+3. **The panel in a real browser**, on a phone too, and with very long lists. No test does that.
+4. **Node-RED, Pyscript and AppDaemon.** They do their own sending, which we may not see. The question is what we miss, not speed. Watching live actions was left for later on 24 December.
+
 Backlog for the scanner, from the same issue (2 January 2027), not decided: in `left.entity`, `entity` is taken for a variable of that name, and a variable set in several branches counts as all of them. What an automation sends can be overstated. A fix changes what people see, and must not set off alerts for things nobody edited.
 
 Backlog for the data categories, from the same report (1 January 2027), none decided:
@@ -111,7 +125,7 @@ A data release is started when all of these hold (`scripts/shared_answers.py`):
 - the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
 
 It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
-0.2.0 came out on 31 December 2026. 0.2.1 on 2 January 2027. Next: 0.2.2, data only, from 16 January at the earliest.
+0.2.0 came out on 31 December 2026. 0.2.1 on 2 January 2027. The next data release is due on 16 January at the earliest, if no code is waiting.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.
