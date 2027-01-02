@@ -99,6 +99,13 @@ def dns_fixture():
         yield
 
 
+@pytest.fixture(autouse=True)
+def midweek_fixture(freezer: FrozenDateTimeFactory) -> None:
+    """Start on a Wednesday. Each calendar week has its own report, so a test of two days
+    that starts at a weekend may rightly see two."""
+    freezer.move_to("2027-01-06 12:00:00+00:00")
+
+
 @pytest.fixture(name="setup")
 async def setup_fixture(hass: HomeAssistant, home) -> Callable:
     """Set up with some options."""
