@@ -430,6 +430,19 @@ def test_the_workflow_never_touches_the_pull_requests_files() -> None:
     assert not re.search(r"head\.(sha|ref|repo)|github\.head_ref|secrets\.", code)
 
 
+def test_no_other_workflow_runs_with_our_rights_on_a_strangers_work() -> None:
+    """GitHub's block on pull_request_target is lifted for the whole repository, not for one file."""
+    found = set()
+    for path in (ROOT / ".github" / "workflows").iterdir():
+        if path.suffix not in {".yml", ".yaml"}:
+            continue
+        on = yaml.safe_load(path.read_text())[True]
+        events = {on} if isinstance(on, str) else set(on)
+        if "pull_request_target" in events:
+            found.add(path.name)
+    assert found == {"review-pr.yml"}
+
+
 def test_the_workflow_after_a_merge() -> None:
     """The site trusts this file by name, so its name and trigger are part of the agreement."""
     path = ROOT / ".github" / "workflows" / "review-merged.yml"

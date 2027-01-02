@@ -147,7 +147,8 @@ The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard
 Since 2 January 2027 the page says what stands in the way, before anyone presses Approve: files that aren't the sender's own, and every check that failed, waits or never ran (`checksOf()` and `inTheWay()` in `github.js`). Claude gets the same list, so that a generated reason is about this pull request and not "approve if".
 `publish_decisions.py` has the last word. It also wants the review check itself to have passed: GitHub leaves out a check that never started.
 
-**The review check is blocked by GitHub.** Since December 2026 GitHub stops `pull_request_target` in public repositories unless a policy allows it, so `review-pr.yml` has never run on a real pull request. The maintainer decides how to go on.
+**The review check is blocked by GitHub.** Since December 2026 GitHub stops `pull_request_target` in public repositories unless a policy allows it, so `review-pr.yml` didn't run on the first two real pull requests. The maintainer chose to allow it on 2 January 2027: Settings → Actions → Policies, for that one file and that one event.
+It is safe because the workflow runs only main's own code and treats the pull request as text. **One such policy lifts GitHub's block for the whole repository**, by one developer's tests, so a test fails if any other workflow uses `pull_request_target`.
 
 ### Proposals
 
