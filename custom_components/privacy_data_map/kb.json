@@ -41133,7 +41133,7 @@
    "gaps": [
     "VeSync's children's privacy policy, its cookie policy and any separate notices for single products have not been read."
    ],
-   "last_checked": "2026-12-30",
+   "last_checked": "2027-01-02",
    "name": "VeSync",
    "notes": [
     "The integration signs in with your VeSync email and password and polls the VeSync cloud every 60 seconds; two-factor authentication must be off: https://www.home-assistant.io/integrations/vesync/"
@@ -41167,7 +41167,7 @@
    "settled": "2026-12-30",
    "stated_data": {
     "source": "https://levoit.com/policies/privacy-policy",
-    "statement": "Email, birth date, gender, orders, preferences; device model and ID, MAC and IP address, Wi-Fi name; history of device use; precise location; support calls and messages; and wellness data, such as weight, heart rate and blood pressure, if you sync or enter it."
+    "statement": "Account, contact, order and payment details, birth date, gender and preferences; phone, browser and smart device details, including model, IDs, MAC and IP address, Wi-Fi name and signal, and network operator; history of use; precise location; what you post; support calls and messages; and wellness data, such as weight, heart rate and blood pressure, if you sync or enter it."
    },
    "status": "draft",
    "transfers": {

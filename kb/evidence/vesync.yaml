@@ -10,9 +10,8 @@ policies:
       from: Legal representative in EEA
       to: PE21 0AH, United Kingdom
     stated_data:
-      section: 2. Information We May Collect
-      from: mobile device data, smart device data and
-      to: network operator, network type
+      from: Technical Data, such as your mobile
+      to: signal quality, network operator, network type
     recipients:
       section: 4. Personal Data Sharing and Disclosures
       from: we may share your personal data with

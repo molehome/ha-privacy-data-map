@@ -1756,10 +1756,14 @@
  },
  "vesync": {
   "agreed": 13,
+  "kept": {
+   "day": "2027-01-02",
+   "why": "A person accepted a reviewer's correction"
+  },
   "of": 13,
   "read": "saved",
   "settled": "2026-12-30",
-  "version": "bb739df35002b451"
+  "version": "42e40ad3ce69db5e"
  },
  "vicare": {
   "agreed": 13,
