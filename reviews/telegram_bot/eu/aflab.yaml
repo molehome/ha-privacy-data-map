@@ -1,0 +1,209 @@
+entry_version: f14925c0924fad05
+servers_version: 743dbc74f9aeec8e
+region: eu
+reviewer: aflab
+reviewed: '2027-01-02'
+tool: claude-code
+confirmed_by_person: true
+not_author: true
+answers:
+  controllers.0:
+    verdict: matches
+    location:
+      section: 1.4. EEA Representative
+      from: the Services are provided by Telegram
+      to: the data controller responsible for your personal data
+  stated_data:
+    verdict: matches
+    note: 'Matches for the Telegram Bot API, which Home Assistant uses: messages, media, public profile, language and IP address
+      are covered. Data only for the app or account (birthday, recovery email, Android call log, shipping details, News feed
+      activity) is left out, which is fine here. The integration can also send a file''s name, which may include a URL''s
+      query string, and on the webhooks platform Home Assistant''s public URL. The policy mentions neither.'
+    location:
+      section: 3.1. Basic Account Data
+      from: You provide your mobile number
+      to: to create a Telegram account
+  answers.purposes:
+    verdict: matches
+    location:
+      section: 5.1. Our Services
+      from: We will process your data
+      to: to any devices of your choosing
+  recipients:
+    verdict: matches
+    note: Matches. The code (Home Assistant 2026.12.4, python-telegram-bot 22.7) contacts only api.telegram.org, on a network
+      RIPE lists as Telegram Messenger Inc, the controller. The domain's owner is hidden by a privacy service. No other company
+      is reached, unless the user sets a proxy, a self-hosted API server or picture URLs. Whoever runs the integration is
+      the bot developer, and gets the names and messages of people who write to the bot.
+    location:
+      section: 8.2. Telegram’s Group Companies
+      from: we may share your personal data
+      to: a group member located in Dubai
+  answers.sold:
+    verdict: matches
+    note: 'Matches: the policy never says whether data is sold. Narrower promises: chat contents and contact lists aren''t
+      used for ad targeting or other commercial purposes (5.6), and ad data can''t be disclosed to third parties, advertisers
+      included (5.6.1). These could go in the entry''s notes.'
+  answers.advertising:
+    verdict: matches
+    note: Matches. Ads may also be chosen by the content's language (5.6.1), which the answer leaves out. Sponsored messages
+      can appear in bots (5.6), so people who get the bot's notifications may see ads. The integration sends nothing to advertisers.
+    location:
+      section: 5.6. No Ads Based on Contents of Chats or Contact Lists
+      from: Telegram Premium users don’t see ads
+      to: News Feed added in December 2026
+  regions:
+    verdict: matches
+    note: 'Matches. api.telegram.org resolved to 149.154.166.110 and 2001:67c:4e8:f004::9, both on Telegram Messenger Inc''s
+      AS62041 and estimated to be in Amsterdam (RIPEstat, 29 December 2026). That fits 4.1. But it is only where Home Assistant
+      hands data over, not proof it stays there: Telegram may move it, keeps encryption keys in other jurisdictions (3.3.1),
+      and doesn''t say where bot chats are kept.'
+    location:
+      section: 4.1. Storing Data
+      from: If you signed up for Telegram
+      to: data centers in the Netherlands
+  transfers:
+    verdict: matches
+    location:
+      section: 8.2. Telegram’s Group Companies
+      from: This will take the form of
+      to: approved by the European Commission
+  retention.0:
+    verdict: matches
+    location:
+      section: 4.3. Retention
+      from: Unless stated otherwise in this
+      to: provision of the Services
+  retention.1:
+    verdict: matches
+    note: Matches. Each request carries Home Assistant's IP address (or the proxy's), which can fall under this rule. The
+      library's User-Agent, 'python-telegram-bot v22.7', may count as 'Telegram apps you've used'. The code sends no device
+      id or machine name. On the webhooks platform only, it sends Home Assistant's public URL, which can include its hostname.
+    location:
+      section: 5.2. Safety and Security
+      from: If collected, this metadata can
+      to: kept for 12 months maximum
+  retention.2:
+    verdict: matches
+    note: Matches. But the policy doesn't say what happens to a bot, or to its chats, when the account that created it is
+      deleted, whether by the 18-month rule or by hand. For Home Assistant, notifications the bot has sent stay in each recipient's
+      chat history until they or their account are deleted.
+    location:
+      section: 10.4. Account Self-Destruction
+      from: By default, if you stop using
+      to: at least 18 months
+  retention.3:
+    verdict: matches
+    note: 'Matches. For Home Assistant this applies when the allowed chat is a group or supergroup: a message the integration
+      deletes or edits stays for 48 hours where admins can see it, so replacing a snapshot doesn''t remove the old one at
+      once. In a one-to-one chat, deleting removes it for both sides, with no 48-hour copy.'
+    location:
+      section: 10.2. Messages
+      from: deleted messages and original versions
+      to: admins' Recent Actions panel
+  retention.4:
+    verdict: matches
+    location:
+      section: 3.2. Your Email Address
+      from: The login email address will
+      to: or the account is deleted
+  answers.ai_training:
+    verdict: matches
+    note: 'Matches: the policy is silent on this point. It never mentions AI, machine learning or training models.'
+  answers.ai_processing:
+    verdict: matches
+    note: The policy never calls anything AI, but says Telegram may use automated algorithms to analyze messages in cloud
+      chats to stop spam and phishing (5.3). Bot chats are cloud chats, so this covers Home Assistant notifications, snapshots
+      and files. In my view such analysis likely relies on machine learning or some form of AI.
+    location:
+      section: 5.3. Spam and Abuse
+      from: We may also use automated
+      to: to stop spam and phishing
+  answers.ai_companies:
+    verdict: matches
+    note: 'Matches. The integration never contacts Google or Microsoft: it reaches only api.telegram.org. But ''if you use
+      them'' means whoever reads the message: a recipient who translates a notification, or converts a voice message to text,
+      sends it to Google or Microsoft, and the Home Assistant user can''t prevent that. The policy doesn''t call this AI.'
+    location:
+      section: 8.4. Translation of Chats, Channels and specific Messages at the Request of the User
+      from: Since Telegram may rely on Google
+      to: to obtain their translated versions
+  answers.ai_opt_out:
+    verdict: matches
+  answers.automated_decisions:
+    verdict: matches
+  answers.access:
+    verdict: matches
+    note: Matches. It has not been tested, so we can't guarantee that a copy of your data includes the bot's messages. The
+      policy doesn't say whether a bot's chats are covered, or only a person's own account.
+    location:
+      section: 9.1. Your Rights
+      from: request a copy of all your
+      to: to another data controller
+  answers.correction:
+    verdict: matches
+    note: Matches. Separately from this right, the integration can edit its own messages (edit_message, edit_caption, edit_message_media).
+      That's a product feature, not the legal right. In supergroups the original version stays for 48 hours where admins can
+      see it (10.2).
+    location:
+      section: 9.1. Your Rights
+      from: correct any inaccurate or incomplete
+      to: personal data we hold on you
+  answers.deletion:
+    verdict: matches
+    note: Matches. It has not been tested. The policy doesn't say what deleting the bot, or the account that created it, does
+      to the bot's chats. The integration can delete its own messages (delete_message), but never does so by itself.
+    location:
+      section: 10.1. Accounts
+      from: Deleting your account removes all
+      to: store in the Telegram cloud
+  answers.object_or_limit:
+    verdict: matches
+    location:
+      section: 9.1. Your Rights
+      from: restrict, or object to, the
+      to: processing of your personal data
+  answers.withdraw_consent:
+    verdict: matches
+  answers.complain:
+    verdict: matches
+    note: Matches. The policy names no particular authority. Telegram has only a representative in the EEA (EDPO, Brussels),
+      so you can complain in your own EU country.
+    location:
+      section: 9.1. Your Rights
+      from: lodge a complaint with national data
+      to: processing of your personal data
+  answers.requests:
+    verdict: matches
+    location:
+      section: 12. Further Information
+      from: contact Telegram's Volunteer Support in-app
+      to: Settings > Ask a Question
+  user_controls.0:
+    verdict: matches
+    location:
+      section: 3.4. Phone Number and Contacts
+      from: You can always stop syncing contacts
+      to: Privacy & Security > Data Settings
+  user_controls.1:
+    verdict: matches
+    location:
+      section: 5.5. Advanced features
+      from: To turn this feature off and
+      to: disable “Suggest Frequent Contacts”
+  user_controls.2:
+    verdict: matches
+    note: Matches. This setting is for a person's account, not the bot's. If the owner rarely comes online, their account
+      could self-destruct, and the policy doesn't say what happens to the bot then.
+    location:
+      section: 10.4. Account Self-Destruction
+      from: You can go to Settings to
+      to: inactive account will self-destruct
+  user_controls.3:
+    verdict: matches
+    location:
+      section: 5.7. News feed
+      from: You can always change your
+      to: channels from the News feed
+servers:
+  verdict: fits
