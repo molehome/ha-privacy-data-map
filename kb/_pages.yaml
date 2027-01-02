@@ -387,6 +387,12 @@ https://telegram.org/privacy:
   - telegram_bot
   varies: visitor
   way: download
+https://telegram.org/privacy/eu:
+  from: EU
+  policies:
+  - telegram_bot@eu
+  varies: visitor
+  way: download
 https://telegram.org/privacy/gb:
   from: GB
   policies:

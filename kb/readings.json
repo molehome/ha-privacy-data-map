@@ -1684,6 +1684,13 @@
   "settled": "2026-12-30",
   "version": "0f26c4bd689e953c"
  },
+ "telegram_bot@eu": {
+  "agreed": 12,
+  "of": 13,
+  "read": "saved",
+  "settled": "2027-01-02",
+  "version": "f14925c0924fad05"
+ },
  "telegram_bot@gb": {
   "agreed": 12,
   "of": 13,

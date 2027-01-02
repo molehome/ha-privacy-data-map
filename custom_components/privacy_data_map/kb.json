@@ -38961,126 +38961,164 @@
     "EU": {
      "answers": {
       "access": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Ask for a copy of all the data it stores, which you can also move to another company."
       },
       "advertising": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Adverts in public channels, bots and search may use your approximate country and city and the channels you follow. Private chats and contacts aren't used, and advertisers get none of it. It gives no switch to opt out. Premium users see none, except perhaps in the News feed."
       },
       "ai_companies": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "some",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Only if you use them: text you have translated may go to Google or Microsoft, and voice and video messages you turn into text may go to Google. The policy doesn't call this AI, and says they use it for nothing else."
       },
       "ai_opt_out": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Not stated in the policy."
       },
       "ai_processing": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Not stated in the policy."
       },
       "ai_training": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Not stated in the policy."
       },
       "automated_decisions": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Not stated in the policy."
       },
       "complain": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "To national data protection authorities."
       },
       "correction": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Ask for wrong or incomplete data to be corrected."
       },
       "deletion": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Anyone can delete their account, which removes all messages, media and contacts from the cloud. A message deleted only for yourself stays in the other person's history."
       },
       "object_or_limit": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "yes",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Both: you can object to its use or ask for it to be restricted."
       },
       "purposes": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Deliver and sync your chats, build features such as suggested contacts and the News feed, keep accounts secure, stop spam and abuse, show adverts, and check whether you are old enough for some content."
       },
       "requests": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Use the form of its EEA representative, EDPO, at https://edpo.com/telegram-gdpr-data-request, or write to EDPO, Avenue Huart Hamoir 71, 1030 Brussels. For other questions, contact support in the app under Settings > Ask a Question."
       },
       "sold": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Not stated in the policy."
       },
       "withdraw_consent": {
-       "answer": "not_checked",
-       "source": "https://telegram.org/privacy",
-       "statement": "Telegram shows people in the EU a different version, which we haven't read yet."
+       "answer": "not_stated",
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Not stated in the policy."
       }
      },
      "controllers": [
       {
        "country": "Not stated",
-       "name": "Not known yet. The EU version hasn't been read",
-       "role": "Not stated",
-       "source": "https://telegram.org/privacy"
+       "name": "Telegram Messenger Inc.",
+       "role": "controller; outside the EEA, with an EEA representative (EDPO, Brussels)",
+       "source": "https://telegram.org/privacy/eu"
       }
      ],
-     "gaps": [
-      "The same address shows a different policy depending on your country. We could open the UK version and the one shown elsewhere, but not the EU one (1 January 2027)."
-     ],
      "notes": [
-      "Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls are end-to-end encrypted."
+      "Bot chats are cloud chats, so what your bot sends and receives is stored on Telegram's servers. Only secret chats and calls are end-to-end encrypted.",
+      "Home Assistant uses a bot. Much of what the policy lists belongs to your own account in the Telegram app instead, such as contacts, birthday, call log, delivery details and the channels you follow.",
+      "The policy never says whether data is sold. It does promise that private chats and contact lists aren't used for adverts or other commercial purposes, and that data used to choose adverts isn't given to anyone, advertisers included.",
+      "Adverts and suggested posts depend on the channels you follow, and algorithms may check cloud chats for spam. The policy doesn't call any of this a profile or an automated decision.",
+      "The policy says two things about adverts for Premium users: that they see none, and that they may see some in the News feed added in December 2026.",
+      "Read from a copy that a person in the EU saved on 1 January 2027. Telegram shows other countries a different version."
      ],
      "policies": [
       {
        "title": "Telegram Privacy Policy (EU)",
-       "url": "https://telegram.org/privacy",
-       "version": "Not read yet. A reader in the EU saw a last change on 11 December 2026"
+       "url": "https://telegram.org/privacy/eu",
+       "version": "Last change listed 11 December 2026"
       }
      ],
      "recipients": {
-      "source": "https://telegram.org/privacy",
-      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+      "source": "https://telegram.org/privacy/eu",
+      "statement": "People you message and the developers of bots you use; payment companies and sellers, if you buy through a bot; group companies in the British Virgin Islands and Dubai; Google or Microsoft, if you translate or transcribe; and authorities, who may get a crime suspect's IP address and phone number."
      },
      "regions": {
-      "source": "https://telegram.org/privacy",
-      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+      "source": "https://telegram.org/privacy/eu",
+      "statement": "For people who signed up in the UK or EEA, data centres in the Netherlands, on servers Telegram owns. The encryption keys are kept in other data centres, in countries it doesn't name."
      },
      "retention": [
       {
-       "data": "Personal data",
-       "period": "Not known yet. Telegram shows people in the EU a different version, which we haven't read.",
-       "source": "https://telegram.org/privacy"
+       "data": "Personal data in general",
+       "period": "As long as needed to provide the service",
+       "source": "https://telegram.org/privacy/eu"
+      },
+      {
+       "data": "Data collected to fight spam and abuse (IP address, devices, username history)",
+       "period": "Up to 12 months",
+       "source": "https://telegram.org/privacy/eu"
+      },
+      {
+       "data": "Inactive accounts and everything in them",
+       "period": "Deleted after 18 months by default; you can change the period",
+       "source": "https://telegram.org/privacy/eu"
+      },
+      {
+       "data": "Deleted and edited messages in supergroups",
+       "period": "48 hours",
+       "source": "https://telegram.org/privacy/eu"
+      },
+      {
+       "data": "Email address for login codes",
+       "period": "Until you change it or delete the account",
+       "source": "https://telegram.org/privacy/eu"
       }
      ],
+     "settled": "2027-01-02",
      "stated_data": {
-      "source": "https://telegram.org/privacy",
-      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+      "source": "https://telegram.org/privacy/eu",
+      "statement": "Phone number, profile name and picture; messages and files in cloud chats; contacts if you sync them; location you share; email for login codes; IP address, devices and username history; channels you follow. Bots get the public profile, messages and language of people who use them."
      },
      "transfers": {
-      "source": "https://telegram.org/privacy",
-      "statement": "Not known yet. Telegram shows people in the EU a different version, which we haven't read."
+      "source": "https://telegram.org/privacy/eu",
+      "statement": "For its group companies, standard contract clauses approved by the European Commission. Messages also go to the people you write to, who may be outside the EEA: it says you instruct that transfer, and that it uses measures such as encryption."
      },
-     "user_controls": []
+     "user_controls": [
+      {
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Stop syncing contacts or delete them from Telegram's servers in Settings > Privacy & Security > Data Settings."
+      },
+      {
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Turn off \"Suggest Frequent Contacts\" and delete its data in the same place."
+      },
+      {
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Choose how long your account can be inactive before it is deleted."
+      },
+      {
+       "source": "https://telegram.org/privacy/eu",
+       "statement": "Choose topics for the News feed, hide posts or remove channels from it."
+      }
+     ]
     },
     "GB": {
      "answers": {

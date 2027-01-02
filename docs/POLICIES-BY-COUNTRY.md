@@ -27,6 +27,14 @@ Our answers said there was no general right to object, and that the policy didn'
 Europe there is no right to complain to an authority, Translate's account tools don't help someone without an account, and Australia's page describes real automated decisions. Australia's main text is the same as the one for elsewhere but for a menu link, so both readers compared
 the two and read it once.
 
-**Telegram in the EU** is `not_checked`. It needs a copy saved by someone in the EU. Telegram sends people in the UK to `/privacy/gb`.
+**Telegram in the EU** was read on 2 January 2027, from a PDF that a reviewer in the EU saved the day before at `/privacy/eu`. Read twice, by two AI models that saw neither each other's answers nor the entry. They agreed on 12 of 13. People in the UK are sent to
+`/privacy/gb`, and we can't open the EU address from there.
+
+| | EU | UK | Elsewhere |
+| --- | --- | --- | --- |
+| Adverts by the channels you follow, and by country and city | Yes | No | Yes |
+| News feed (section 5.7) | Yes | Not compared | Not in it on 2 January |
+| Check of age by a face scan | No | Optional | No |
+| Last change listed | 11 December 2026 | 11 December 2026 | 21 August 2026 |
 
 **Sense and Fast.com:** opened from the UK, not from the EU. Both pages say that they cover the EEA. Both were read twice, and so was Telegram's UK version: all have Bronze. Sense's notice also mentions Australia: which one do people there see?

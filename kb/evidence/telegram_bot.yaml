@@ -146,4 +146,78 @@ policies:
       section: 3.7. Age Estimation
       from: This feature tells us only one thing
       to: likely under or over 18
-  EU: {}
+  EU:
+    controllers.0:
+      section: 1.4. EEA Representative
+      from: the Services are provided by Telegram
+      to: personal data when you use our Services
+    stated_data:
+      section: 3. What Personal Data We Use
+      from: You provide your mobile number and basic
+      to: to create a Telegram account
+    recipients:
+      section: 8. Who Your Personal Data May Be Shared With
+      from: we may share your personal data with
+      to: a group member located in Dubai
+    regions:
+      section: 4.1. Storing Data
+      from: If you signed up for Telegram
+      to: data centers in the Netherlands
+    transfers:
+      section: 8.2. Telegram’s Group Companies
+      from: This will take the form of standard
+      to: our relevant group companies
+    retention.0:
+      section: 4.3. Retention
+      from: will only be stored for as long
+      to: provision of the Services
+    retention.1:
+      section: 5.2. Safety and Security
+      from: If collected, this metadata can be
+      to: 12 months maximum
+    retention.2:
+      section: 10.4. Account Self-Destruction
+      from: do not come online for at least
+      to: your inactive account will self-destruct
+    retention.3:
+      section: 10.2. Messages
+      from: deleted messages and original versions
+      to: for 48 hours after deletion
+    answers.purposes:
+      section: 5. Processing Your Personal Data
+      from: We will process your data to deliver
+      to: to any devices of your choosing
+    answers.advertising:
+      section: 5.6.1. Additional advertising tools
+      from: To keep ads relevant, ads can be
+      to: basis of the channels they follow
+    answers.ai_companies:
+      section: 8.4. Translation
+      from: Telegram may rely on Google LLC
+      to: obtain their translated versions
+    answers.access:
+      section: 9.1. Your Rights
+      from: request a copy of all your personal data
+      to: to another data controller
+    answers.correction:
+      section: 9.1. Your Rights
+      from: correct any inaccurate or incomplete
+      to: data we hold on you
+    answers.deletion:
+      section: 10.1. Accounts
+      from: Deleting your account removes all messages
+      to: store in the Telegram cloud
+    answers.object_or_limit:
+      section: 9.1. Your Rights
+      from: restrict, or object to, the processing
+    answers.complain:
+      section: 9.1. Your Rights
+      from: lodge a complaint with national data
+    answers.requests:
+      section: 12. Further Information
+      from: contact Telegram's Volunteer Support in-app
+      to: GDPR-related request
+    retention.4:
+      section: 3.2. Your Email Address
+      from: The login email address will be stored
+      to: or the account is deleted

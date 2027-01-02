@@ -19,7 +19,7 @@ Related: how to read and answer is in [READING-POLICIES.md](READING-POLICIES.md)
 | 7 | Read it twice, separately | [AI-REVIEW.md](AI-REVIEW.md) | Two AI sessions, then a third to settle |
 | 8 | Say where each answer is | `kb/evidence/`: the section, and the first and last words | `evidence.py` checks |
 | 9 | Check it against the page | Every passage is on the page, from that region | `evidence.py check --pages` |
-| 10 | Notice when it changes | `python scripts/policy_pages.py check`. Is each passage still there, is the date the same, and what is new? | `policy_pages.py`, for the 163 of 223 pages that can be downloaded |
+| 10 | Notice when it changes | `python scripts/policy_pages.py check`. Is each passage still there, is the date the same, and what is new? | `policy_pages.py`, for the 163 of 224 pages that can be downloaded |
 
 ## Finding every version
 
@@ -78,7 +78,7 @@ python scripts/policy_pages.py list               # is any page missing from the
 
 | How a page opens | Pages | What happens to it now |
 | --- | --- | --- |
-| `download` | 163 | Checked |
+| `download` | 164 | Checked, each from its own country. Telegram's EU page can't be yet: we have nowhere in the EU to open it from |
 | `browser` | 40 | Named. Needs a browser that we can run by itself |
 | `pdf` | 10 | Named. Needs its own way to get the text |
 | `person` | 10 | Named. A person has to look |
@@ -112,6 +112,15 @@ Two readings need the whole text, saved. A page that only shows in another count
 1. In the browser there, make a hash of each section, with letters and digits only.
 2. Here, do the same with the version we can download. Most sections match.
 3. Copy over only the sections that differ, and compare the hash of the whole.
+
+**A PDF that a person sent** (Telegram in the EU, 2 January 2027):
+
+1. The address and the date are printed on each page. Look for notes or edits in the file.
+2. Get the text, and take out the address and page number that the browser adds to each page.
+3. Compare it word for word with a version we can download. Every difference should be a real one, such as a new section. Look at those pages as pictures too.
+4. Both readers get that text. Never put the PDF or its text in this repository: it belongs to the company.
+
+In `kb/_pages.yaml` such a page is `download` with `from: EU`, so the change check names it and doesn't open it from elsewhere. **Don't mark it `person`:** the dashboard would then refuse every page of that site.
 
 ## How the countries were compared on 1 January 2027
 
