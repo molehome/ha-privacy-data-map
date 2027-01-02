@@ -300,7 +300,7 @@ ${item.first_by ? `<p><strong>${esc(item.first_name)}</strong> says it doesn’t
   const noText = claudeOff || whyNoText(d);
   const kind_ = kindFor(d);
   const off = (a) => a === "accept" && wantsWording && !d.current;
-  const form = can ? `<section class="decide">${area("reason", "", isOwn(item.domain) && item.kind === "dispute" ? "Your reason (published if you reject it)" : "Your reason", MAX_REASON)}
+  const form = can ? `<section class="decide">${area("reason", "", isOwn(item.domain) && item.kind === "dispute" ? "Your reason (needed, and published if you reject it)" : "Your reason (needed)", MAX_REASON)}
 ${writer("reason", "Generate me a reason", item, noText)}
 ${github && decides && act.some((a) => told(d, a)) ? `${area("reply", "", act.some((a) => isNo(told(d, a))) ? "Why not, for the sender (public, and needed if you say no)" : "A few words for the sender (optional, public)", 1000)}
 ${act.some((a) => isNo(told(d, a))) ? writer("reply", "Generate me an explanation", item, noText) : ""}` : ""}

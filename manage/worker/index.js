@@ -84,7 +84,7 @@ const people = {
   },
   async company({ env, user, form, id }) {
     const company = line(form.get("company"), 100);
-    if (company.length < 2) throw new Refused("Give the company’s name.");
+    if (company.length < 2) throw new Refused("Give the company’s name.", 400, { field: "company" });
     if (!(await env.DB.prepare("SELECT 1 FROM people WHERE id = ? AND status <> 'removed'").bind(id).first())) throw new Refused("That person isn’t on the team.", 404);
     const remove = form.get("do") === "remove" && user.role === "owner";
     await env.DB.batch([
@@ -99,7 +99,7 @@ async function addIdentity({ env, user, form }) {
   const who = line(form.get("who"), 254);
   // Email addresses are proven with a code instead (codes.js). A GitHub name isn't: reviews from GitHub show it to everyone anyway.
   const login = who.replace(/^@/, "");
-  if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Refused("That doesn’t look like a GitHub user name.");
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Refused("That doesn’t look like a GitHub user name.", 400, { field: "who" });
   // Fingerprints are of the account's number, which stays the same when the name changes.
   const number = await accountNumber(login);
   const hash = await fingerprint(env, `github:${number}`);
@@ -113,7 +113,7 @@ async function addIdentity({ env, user, form }) {
 async function trust({ env, user, form }, on) {
   const [hash, login, reason] = [String(form.get("hash")), String(form.get("login")), line(form.get("reason"), 600)];
   if (!/^[0-9a-f]{64}$/.test(hash) || !/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Refused("That reviewer isn’t known.");
-  if (reason.length < 3) throw new Refused("Say why, in a few words.");
+  if (reason.length < 3) throw new Refused("Say why first, in a few words.", 400, { field: "reason" });
   if (await env.DB.prepare("SELECT 1 FROM person_identities WHERE person_id = ? AND hash = ?").bind(user.id, hash).first()) throw new Refused("That’s you, so someone else decides.", 403);
   // The name has to be the one that this account's own review files carry.
   const theirs = on && (await env.DB.prepare("SELECT 1 FROM reviews WHERE reviewer_hash = ? AND ref LIKE ?").bind(hash, `github:reviews/%/${login.toLowerCase()}.yaml`).first());
@@ -215,7 +215,7 @@ export const ROUTES = [
   R("POST", "/items/:id/recommend", "helper", async (c) => { await recommend(c.env, c.user, c.id, c.form); return at(c.id, "noted"); }),
   R("POST", "/items/:id/policy", "helper", async (c) => {
     const url = String(c.form.get("url") || "").trim().slice(0, 300);
-    if (!isHttps(url)) throw new Refused("Enter the full https:// link to the policy.");
+    if (!isHttps(url)) throw new Refused("Enter the full https:// link to the policy.", 400, { field: "url" });
     await setPolicy(c.env, c.user, c.id, url);
     return at(c.id, "link");
   }),
@@ -278,8 +278,12 @@ export async function handle(request, env, ctx) {
   const here = MATCH.filter((r) => r.re.test(url.pathname));
   const route = here.find((r) => r.method === (request.method === "HEAD" ? "GET" : request.method));
   if (!route) return here.length ? new Response("Not that way.", { status: 405, headers: { ...HEADERS, allow: here.map((r) => r.method).join(", ") } }) : html(pages.messagePage("Not here", "That page doesn’t exist."), 404);
-  const wantsJson = route.body === "json" || route.path.startsWith("/api/");
-  const refuse = (text, status) => (wantsJson ? json({ error: text }, status) : html(pages.messagePage(status === 403 ? "You can’t do that" : "That didn’t work", text), status));
+  // Our pages send their forms with this header (manage.js) and show the answer where the person is. Without the script, a
+  // form still works, and a refusal is a page of its own.
+  const inPlace = route.method === "POST" && request.headers.get("x-in-place") === "1";
+  const wantsJson = inPlace || route.body === "json" || route.path.startsWith("/api/");
+  const answer = (res) => (inPlace && res.status === 303 ? json({ next: res.headers.get("location") }, 200, res.headers.getSetCookie()) : res);
+  const refuse = (text, status, more = {}) => (wantsJson ? json({ error: text, ...more }, status) : html(pages.messagePage(status === 403 ? "You can’t do that" : "That didn’t work", text), status));
 
   if (route.machine) return route.run({ request, env, ctx, url });
   // Every change has to come from our own pages. The cookie is SameSite=Strict as well.
@@ -290,19 +294,19 @@ export async function handle(request, env, ctx) {
   const user = await auth.whoIs(request, env);
   if (!allows(user, route.needs)) {
     if (user) return refuse("Your role doesn’t allow that.", 403);
-    return route.method === "GET" ? go("/signin") : refuse("Sign in first.", 401);
+    return route.method === "GET" ? go("/signin") : refuse(route.body === "form" ? "You’ve been signed out, so nothing was saved. Sign in again in another tab, then press the button again." : "Sign in first.", 401);
   }
   if (route.method === "POST") {
     // Fails closed: without the counters, nobody signs in or changes anything.
     const [limiter, key] = route.limit === "signin" ? [env.SIGNIN_LIMIT, connectionKey(request.headers.get("cf-connecting-ip")) || "unknown"] : [env.WRITE_LIMIT, user.id];
     if (!limiter || !(await limiter.limit({ key })).success) return refuse("Too many tries. Wait a minute.", 429);
-    if (route.change && !user.change) return go(`/signin?again=${route.change}`);
+    if (route.change && !user.change) return answer(go(`/signin?again=${route.change}`));
   }
   try {
     const id = route.re.exec(url.pathname)[1];
-    return await route.run({ request, env, ctx, url, user, id, ...(route.method === "POST" ? await readBody(route, request) : {}) });
+    return answer(await route.run({ request, env, ctx, url, user, id, ...(route.method === "POST" ? await readBody(route, request) : {}) }));
   } catch (err) {
-    if (err instanceof Refused) return refuse(err.message, err.status);
+    if (err instanceof Refused) return refuse(err.message, err.status, err.more);
     throw err;
   }
 }

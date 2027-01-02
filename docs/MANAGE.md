@@ -117,6 +117,17 @@ The rules are in [COLLECTING-POLICIES.md](COLLECTING-POLICIES.md). The dashboard
 - Every press costs money, under the same monthly limit, and is in the item's history.
 - Reasons about our own policy can be published, so read those twice.
 
+### When a button says no
+
+**Asked for by the maintainer on 2 January 2027**, after Accept without a reason led to a page that only said "That didn't work".
+
+- **What a form can't do is said on the page the person is on**, beside the box or button it is about. What they typed stays.
+- `manage/src/manage.js` sends every form with the header `x-in-place`. The Worker then answers in JSON: `next` (where to go) or `error`. `new Refused(text, status, { field, reload })` can name the box, or offer "Show the latest".
+- It also covers being signed out in the meantime, and getting no answer at all.
+- **Every decision needs "Your reason"**, a yes too. The label says so.
+- Without the script, forms still work, and a refusal is a page of its own.
+- A new form needs nothing extra. A test sends every form route and checks that the answer can be shown in place.
+
 ### What the sender is told on GitHub
 
 **Asked for by the maintainer on 1 January 2027.** For something that came from GitHub, a coloured box under the buttons says what each of them posts there, and what closes. It changes as you type. "Your reason" is never posted.

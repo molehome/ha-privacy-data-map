@@ -128,20 +128,6 @@ for (const b of document.querySelectorAll("button[data-suggest]")) {
   });
 }
 
-// A no needs its reason. Said here too, so that nothing typed is lost on the way to the server and back.
-if (document.querySelector('[data-suggest="reply"]')) {
-  const why = document.querySelector('textarea[name="reply"]');
-  why.addEventListener("input", () => why.setCustomValidity(""));
-  for (const no of document.querySelectorAll('button[value="reject"]')) no.addEventListener("click", (event) => {
-    if (why.value.trim().length >= 15) return;
-    event.preventDefault();
-    why.setCustomValidity("Tell them why, in a sentence or two. Nobody gets a no without a reason.");
-    why.reportValidity();
-  });
-  // Any other button doesn't need one.
-  for (const other of why.form.querySelectorAll('button:not([value="reject"])')) other.addEventListener("click", () => why.setCustomValidity(""));
-}
-
 // The message that goes to GitHub, as it is typed.
 document.querySelector('textarea[name="reply"]')?.addEventListener("input", (event) => {
   for (const el of document.querySelectorAll("[data-standard]")) {
@@ -153,9 +139,69 @@ document.querySelector('textarea[name="reply"]')?.addEventListener("input", (eve
 // On a phone the menu scrolls sideways: show where we are.
 document.querySelector(".links [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
 
-// One press, one decision. The button's own value is sent before it is switched off.
+// Every form is sent from here, so that a refusal is shown on this page, beside what it is about, with everything typed still there.
+// Without this script the browser sends the form itself, and the server answers with a page.
+function clearRefusal(form) {
+  for (const el of form.querySelectorAll(".refused")) el.remove();
+  for (const el of form.querySelectorAll("[aria-invalid]")) { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+}
+function showRefusal(form, button, { error, field, reload }) {
+  clearRefusal(form);
+  const message = document.createElement("p");
+  message.className = "refused";
+  message.id = "refused";
+  message.setAttribute("role", "alert");
+  message.textContent = error;
+  if (reload) {
+    const again = document.createElement("button");
+    again.type = "button";
+    again.className = "btn plain";
+    again.textContent = "Show the latest";
+    again.addEventListener("click", () => location.reload());
+    message.append(" ", again);
+  }
+  const named = field ? form.elements[field] : null;
+  const box = named instanceof HTMLElement && named.type !== "hidden" ? named : null;
+  const place = box ? box.closest("label") || box : button?.closest(".btns") || button;
+  if (place) place.after(message); else form.append(message);
+  for (let d = message.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+  if (box) {
+    box.setAttribute("aria-invalid", "true");
+    box.setAttribute("aria-describedby", message.id);
+    box.addEventListener("input", () => clearRefusal(form), { once: true });
+  } else message.tabIndex = -1;
+  (box || message).focus({ preventScroll: true });
+  (box?.closest("label") || message).scrollIntoView({ block: "center" });
+}
+function goOn(next) {
+  const to = new URL(next, location.href);
+  const same = to.pathname === location.pathname && to.search === location.search;
+  location.assign(to);
+  if (same) location.reload(); // only the # differs, so the browser would stay on the old page
+}
 for (const form of document.querySelectorAll("form[method=post]")) {
-  form.addEventListener("submit", () => setTimeout(() => form.querySelectorAll("button").forEach((b) => { b.disabled = true; }), 0));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (form.dataset.sending) return;
+    form.dataset.sending = "1";
+    clearRefusal(form);
+    const button = event.submitter;
+    const body = new URLSearchParams(new FormData(form));
+    if (button?.name) body.append(button.name, button.value);
+    // One press, one decision.
+    const pressable = [...form.querySelectorAll("button")].filter((b) => !b.disabled);
+    for (const b of pressable) b.disabled = true;
+    let out = null;
+    try {
+      // Not form.action: a button with that name hides it.
+      const res = await fetch(button?.getAttribute("formaction") || form.getAttribute("action"), { method: "POST", headers: { "x-in-place": "1" }, body });
+      out = await res.json();
+    } catch { /* answered below */ }
+    if (out?.next) return goOn(out.next);
+    for (const b of pressable) b.disabled = false;
+    delete form.dataset.sending;
+    showRefusal(form, button, out?.error ? out : { error: "We didn’t get an answer, so we can’t tell whether this was saved. Look at the latest before you try again.", reload: true });
+  });
 }
 // Back from another page: the browser may show the page as it was left.
 addEventListener("pageshow", (event) => { if (event.persisted) location.reload(); });

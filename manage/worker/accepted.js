@@ -31,7 +31,7 @@ export const canClose = async (env, now = Date.now()) => Number(await setting(en
 export async function handle(env, user, id, what, now = Date.now()) {
   if (!["seen", "close"].includes(what)) throw new Refused("That can’t be done with this one.");
   const one = (await accepted(env, now)).find((r) => r.id === id);
-  if (!one) throw new Refused("Someone else was quicker, or the review has changed. Look again.", 409);
+  if (!one) throw new Refused("Someone else was quicker, or the review has changed. Look again.", 409, { reload: true });
   if (what === "close" && (!one.issue || one.closing || !(await canClose(env, now)))) throw new Refused("That can’t be closed from here now. Close it on GitHub.", 409);
   await logStatement(env, { person: user.id, item: id, kind: "accepted", domain: one.domain, action: what === "seen" ? "seen" : "close_asked", at: now }).run();
 }

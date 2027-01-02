@@ -87,7 +87,7 @@ export function wordingFrom(form, statements) {
     try {
       checkFields(s.id, got, s.current ? partsOf(s) : parts);
     } catch (err) {
-      if (err instanceof Invalid) throw new Refused(`Nothing was decided. ${s.label}: ${err.message.split(": ").slice(1).join(": ")}.`);
+      if (err instanceof Invalid) throw new Refused(`Nothing was decided. ${s.label}: ${err.message.split(": ").slice(1).join(": ")}.`, 400, { field: `w:${s.id}:${parts.find((p) => !got[p]) || parts[0]}` });
       throw err;
     }
     if (!same(got, s.current)) out[s.id] = got;
@@ -107,11 +107,11 @@ function placesFrom(form, wording, statements, { always = false } = {}) {
     const s = statements.find((x) => x.id === id);
     if (!hasPlace(id) || silent(fields)) continue;
     const [from, to, section] = ["from", "to", "section"].map((p) => line(form.get(`e:${id}:${p}`), p === "section" ? 120 : 200));
-    if ([from, to].some((t) => t.split(" ").length > 8)) throw new Refused(`Nothing was decided. ${s.label}: eight words at most for where it is on the page.`);
+    if ([from, to].some((t) => t.split(" ").length > 8)) throw new Refused(`Nothing was decided. ${s.label}: eight words at most for where it is on the page.`, 400, { field: `e:${id}:${from.split(" ").length > 8 ? "from" : "to"}` });
     if (from) evidence[id] = { ...(section ? { section } : {}), from, ...(to ? { to } : {}) };
-    else if (always || !s.current || silent(s.current)) missing.push(s.label); // otherwise the place we have stays
+    else if (always || !s.current || silent(s.current)) missing.push([s.label, id]); // otherwise the place we have stays
   }
-  if (missing.length) throw new Refused(`Nothing was decided. Give the first words of the passage for: ${missing.slice(0, 6).join(", ")}.`);
+  if (missing.length) throw new Refused(`Nothing was decided. Give the first words of the passage for: ${missing.slice(0, 6).map(([label]) => label).join(", ")}.`, 400, { field: `e:${missing[0][1]}:from` });
   return evidence;
 }
 
@@ -124,14 +124,14 @@ export function editFrom(form, d, entries) {
   const key = String(form.get("policy") || "");
   const entry = own(entries, key);
   if (!entry || baseDomain(key) !== baseDomain(d.item.domain)) throw new Refused("Choose which policy this is about.");
-  if (form.get("policy_version") !== entry.hash) throw new Refused("Nothing was published: this entry has changed since you opened it. Look again.", 409);
+  if (form.get("policy_version") !== entry.hash) throw new Refused("Nothing was published: this entry has changed since you opened it. Look again.", 409, { reload: true });
   const wording = wordingFrom(form, entry.statements.map((s) => ({ id: s.id, label: s.label, current: s.current, proposed: s.current })));
   if (!Object.keys(wording).length) throw new Refused("Nothing was published: every statement is the same as now. Change what is wrong, or choose “Nothing to change”.");
   const url = String(form.get("from_url") || "");
   const known = entry.policies.some((p) => p.url === url);
   if (!known && (url !== d.payload.url || !isHttps(url))) throw new Refused("Choose which page the changes come from.");
   const source = { url, ...(known ? {} : { title: line(form.get("from_title"), 120), version: line(form.get("from_version"), 120) || "No date given" }) };
-  if (!known && !source.title) throw new Refused("Nothing was published: give the title of the new policy.");
+  if (!known && !source.title) throw new Refused("Nothing was published: give the title of the new policy.", 400, { field: "from_title" });
   const evidence = placesFrom(form, wording, entry.statements, { always: true });
   return { key, entry_hash: entry.hash, wording, source, evidence };
 }
@@ -177,9 +177,9 @@ export async function decide(env, user, id, form, now = Date.now()) {
   if (action === "undo") return undo(env, user, item, line(form.get("reason"), MAX_REASON), now);
   if (!ACTIONS[item.kind].includes(action)) throw new Refused("That can't be done with this one.");
   if (String(item.version) !== form.get("version") || String(d.written) !== form.get("written"))
-    throw new Refused("Nothing was decided: this has changed since you opened it. Look again.", 409);
+    throw new Refused("Nothing was decided: this has changed since you opened it. Look again.", 409, { reload: true });
   const reason = line(form.get("reason"), MAX_REASON);
-  if (reason.length < 3) throw new Refused("Nothing was decided. Say why, in a few words.");
+  if (reason.length < 3) throw new Refused("Nothing was decided yet. Say why first, in a few words.", 400, { field: "reason" });
   const reply = String(form.get("reply") || "").trim().slice(0, MAX_REPLY);
 
   const op = newId();
@@ -188,12 +188,12 @@ export async function decide(env, user, id, form, now = Date.now()) {
   const also = [];
   let state = "done";
   const says = told(d, action);
-  if (isNo(says) && reply.length < MIN_WHY) throw new Refused("Nothing was decided. Tell the sender why, in “Why not, for the sender”. Nobody gets a no without a reason.");
+  if (isNo(says) && reply.length < MIN_WHY) throw new Refused("Nothing was decided. Tell the sender why, in “Why not, for the sender”. Nobody gets a no without a reason.", 400, { field: "reply" });
   let result = { action, ...(reply ? { reply } : {}), ...(says ? { says: says.key } : {}) };
   let where = "";
   const fromReview = item.source === "review" || item.source === "servers";
   if (fromReview) {
-    if (!review || review.confirmed_at !== item.version) throw new Refused("That review has changed or gone. Look again.", 409);
+    if (!review || review.confirmed_at !== item.version) throw new Refused("That review has changed or gone. Look again.", 409, { reload: true });
     where = ` AND ${REVIEW_THERE}`;
   }
   const github = /^github:#(\d+)$/.exec(review?.ref || "")?.[1] || (item.source === "issue" ? item.ref : null);
@@ -239,7 +239,7 @@ export async function decide(env, user, id, form, now = Date.now()) {
         wording = NULL, accepted_at = NULL, problem = NULL`).bind(op, item.ref, now));
   } else if (item.source === "review" && action === "reject") {
     const publish = item.kind === "dispute" && isOwn(item.domain);
-    if (publish && reason.length < MIN_OWN_REASON) throw new Refused("Nothing was rejected: this is about our own policy, so your reason is published. Write a sentence or two.");
+    if (publish && reason.length < MIN_OWN_REASON) throw new Refused("Nothing was rejected: this is about our own policy, so your reason is published. Write a sentence or two.", 400, { field: "reason" });
     if (publish) also.push(DB.prepare(`INSERT INTO own_decisions (day, statements, reason) SELECT ?2, ?3, ?4 WHERE ${ifDone}`)
       .bind(op, new Date(now).toISOString().slice(0, 10), JSON.stringify(disputed(d.answers)), reason));
     also.push(
@@ -303,7 +303,7 @@ export async function decide(env, user, id, form, now = Date.now()) {
       detail: result.wording || result.own ? { ...(result.own ? { own: result.statements } : {}) } : {} }),
   ]);
   const moved = await DB.prepare("SELECT 1 FROM work_items WHERE id = ? AND op = ?").bind(item.id, op).first();
-  if (!moved) throw new Refused("Nothing was decided: someone else has it, or it has changed since you opened it.", 409);
+  if (!moved) throw new Refused("Nothing was decided: someone else has it, or it has changed since you opened it.", 409, { reload: true });
   if (fromReview && state !== "approved") await syncReview(env, item.ref, now); // a released review may still have a comment to look at
   return { state, action, first };
 }
@@ -328,7 +328,7 @@ export async function overrule(env, user, decisionId, reason, now = Date.now()) 
     WHERE d.id = ? AND d.kind = 'dispute' AND d.action = 'reject' AND d.domain LIKE 'privacy\\_data\\_map%' ESCAPE '\\'`).bind(decisionId).first();
   if (!row || row.role !== "owner") throw new Refused("Only the owner's decisions about our own policy can be overruled.", 404);
   const text = line(reason, MAX_REASON);
-  if (text.length < MIN_OWN_REASON) throw new Refused("Your reason is published, so write a sentence or two.");
+  if (text.length < MIN_OWN_REASON) throw new Refused("Your reason is published, so write a sentence or two.", 400, { field: "reason" });
   // The one who sent the dispute can't be the one who brings it back. After 90 days we no longer know who that was.
   const old = await env.DB.prepare("SELECT subject_hash FROM work_items WHERE id = ?").bind(row.item_id).first();
   if (!old?.subject_hash) throw new Refused("This was too long ago. Ask the reviewer to send it again.", 409);
@@ -358,7 +358,7 @@ export async function recommend(env, user, id, form, now = Date.now()) {
   if (["done", "publishing"].includes(item.state)) throw new Refused("That has been settled.", 409);
   const text = String(form.get("text") || form.get("reason") || "").trim().slice(0, 2000);
   const action = String(form.get("recommend") || "") || null;
-  if (!text) throw new Refused("Write something first.");
+  if (!text) throw new Refused("Write something first.", 400, { field: action ? "reason" : "text" });
   let wording = null;
   if (action) {
     if (!ACTIONS[item.kind].includes(action)) throw new Refused("That can't be recommended here.");

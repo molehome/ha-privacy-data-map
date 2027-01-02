@@ -305,7 +305,7 @@ export const signOutElsewhere = (env, user) => env.DB.prepare("DELETE FROM sessi
 export function readAddress(text) {
   const typed = String(text ?? "").trim().slice(0, 254);
   const address = /^[\x21-\x7e]+$/.test(typed) ? normaliseEmail(typed) : null;
-  if (!address) throw new Refused("That doesn’t look like an email address.");
+  if (!address) throw new Refused("That doesn’t look like an email address.", 400, { field: "email" });
   return address;
 }
 // For signing in, the exact address counts. "hal+x@" is the same reviewer as "hal@", but it can be another mailbox.
@@ -332,7 +332,7 @@ export async function invite(env, by, { name, email, role, person = null }, now 
     shown = found.name;
   } else {
     shown = line(name, 60);
-    if (!shown) throw new Refused("Give a name.");
+    if (!shown) throw new Refused("Give a name.", 400, { field: "name" });
     if (!["helper", "editor", "owner"].includes(role)) throw new Refused("Choose a role.");
     steps.push(DB.prepare("INSERT INTO people (id, name, role, status, created_at) VALUES (?, ?, ?, 'invited', ?)").bind(id, shown, role, now));
   }

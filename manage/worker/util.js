@@ -39,10 +39,12 @@ export async function hmacHex(secret, bytes) {
 }
 
 // Something a person did wrong, or that has changed meanwhile. The text is shown to them.
+// Shown on the page the person is on (manage.js). `field`: the box it is about. `reload`: the page is out of date.
 export class Refused extends Error {
-  constructor(message, status = 400) {
+  constructor(message, status = 400, { field = "", reload = false } = {}) {
     super(message);
     this.status = status;
+    this.more = { ...(field ? { field } : {}), ...(reload ? { reload } : {}) };
   }
 }
 

@@ -50,13 +50,39 @@ for (const [route, allowed] of Object.entries(TABLE)) {
       const who = ROLES[i] === "nobody" ? null : await addPerson(env, ROLES[i]);
       const res = await call(env, real, { method, cookie: who?.cookie, ...(path.startsWith("/auth/") ? { json: { x: 1 } } : method === "POST" ? { form: { x: "1" } } : {}) });
       const text = await res.text();
-      const denied = res.status === 401 && text.includes("Sign in first") && ROLES[i] === "nobody" && (!path.startsWith("/auth/") || answer === "no")
+      const denied = res.status === 401 && /Sign in first|You’ve been signed out/.test(text) && ROLES[i] === "nobody" && (!path.startsWith("/auth/") || answer === "no")
         || res.status === 403 && text.includes("Your role doesn’t allow that") || (res.status === 303 && res.headers.get("location") === "/signin" && path !== "/signout");
       assert.equal(denied, answer === "no", `${ROLES[i]}: ${res.status}`);
       assert.notEqual(res.status, 500, `${ROLES[i]}: ${text.slice(0, 200)}`);
     }
   });
 }
+
+// The maintainer, 2 January 2027: what a form says no to is shown on the page it is on, never on a page of its own.
+test("a form sent from our pages always gets an answer that the page can show", async () => {
+  for (const r of ROUTES.filter((x) => x.method === "POST" && x.body === "form" && !x.machine)) for (const role of ROLES) {
+    const who = role === "nobody" ? null : await addPerson(env, role);
+    const res = await call(env, r.path.replace(":id", uuid()), { method: "POST", cookie: who?.cookie, form: { x: "1" }, headers: { "x-in-place": "1" } });
+    const out = await res.json();
+    assert.ok(res.status === 200 ? out.next?.startsWith("/") : out.error?.length > 5, `${r.path} as ${role}: ${res.status} ${JSON.stringify(out)}`);
+  }
+  // Signing out still clears the cookie.
+  const out = await call(env, "/signout", { method: "POST", cookie: (await addPerson(env, "helper")).cookie, form: {}, headers: { "x-in-place": "1" } });
+  assert.match(out.headers.getSetCookie().join(), /Max-Age=0/i);
+});
+
+test("a decision without a reason says which box it is about, and changes nothing", async () => {
+  const id = addReview(env, { answers: JSON.stringify({ recipients: "no" }) });
+  await syncReview(env, id);
+  const before = env.DB.raw.prepare("SELECT * FROM work_items").get();
+  const editor = await addPerson(env, "editor");
+  const send = (form) => call(env, `/items/${before.id}/decide`, { method: "POST", cookie: editor.cookie, form, headers: { "x-in-place": "1" } });
+  const res = await send({ action: "accept", version: before.version, written: 0, reason: "" });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: "Nothing was decided yet. Say why first, in a few words.", field: "reason" });
+  assert.equal((await (await send({ action: "accept", version: 1, written: 0, reason: "It is right" })).json()).reload, true);
+  assert.deepEqual(env.DB.raw.prepare("SELECT * FROM work_items").get(), before);
+});
 
 test("a removed or invited person's session opens nothing", async () => {
   const who = await addPerson(env, "owner");
