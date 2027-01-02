@@ -36,7 +36,7 @@ python scripts/review_file.py show <integration> <region>
 `<integration>` is its short name in Home Assistant, such as `telegram_bot`. It needs `pyyaml` and `jsonschema`. Regions: `eu`, `gb` (or `uk`), `us`, `ca`, `au`, or leave it out for the main policy. It prints which
 policy we read and its date, then each question with its id, our answer and its source, then the servers. If a region has no policy of its own, it shows the main one: say so.
 
-Then get the newest code, because our list of servers can be two weeks old:
+Then get the newest code, because our list of servers can be some weeks old:
 
 ```bash
 python scripts/review_file.py code <integration>

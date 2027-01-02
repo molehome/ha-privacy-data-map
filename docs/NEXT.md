@@ -103,12 +103,12 @@ Agreed by the maintainer on 31 December 2026, not started. A beta comes first. N
 | Site ([privacydatamap.org](https://privacydatamap.org)) | Live, with a "Request an addition" page, panel screenshots on the home page, live-medals sections in "How reviews work" and the privacy notice, [how to write a privacy policy](https://privacydatamap.org/policy-guide/) |
 | No privacy policy found | `/no-policy/`: 2 integrations, listed in `kb/_no-policy.yaml`. Owners can send a link; `policy-submissions.yml` opens an issue. First five links, all real policies, handled 2026-12-29. Add a service to `kb/_no-policy.yaml` only after a real search |
 | Requests | `/api/requests` (Turnstile, domain allow-list, one per network); `kb-requests.yml` hourly opens one `kb-request` issue per requested integration (threshold 1) |
-| Entries sent in | The GitHub form opens a `knowledge-base` issue. The fortnightly sweep checks every statement, rewrites, credits the sender, replies and closes it ([rules](../kb/README.md#entries-sent-through-github-issues)). First five, from jabone, published 2026-12-24 |
+| Entries sent in | The GitHub form opens a `knowledge-base` issue. The monthly sweep checks every statement, rewrites, credits the sender, replies and closes it ([rules](../kb/README.md#entries-sent-through-github-issues)). First five, from jabone, published 2026-12-24 |
 | Live medals | `/api/live-medals`, Ed25519-signed, edge-cached with ETag. Verified end to end against the shipped public key on 2026-12-21 |
 | Reviews | Email and GitHub both live. GitHub path tested end to end on 2026-12-21 (issue #3, withdrawn); the withdrawal message bug it found is fixed |
 | Disputed reviews | [The dashboard](MANAGE.md) since 2027-01-02: Claude advises, the maintainer decides, a workflow publishes every hour. Before that, a daily scheduled task ([how](DISPUTES.md)), now paused |
-| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, deployed 2026-12-31, **publishing and Claude on since 2027-01-02**: [launch steps and what isn't built](MANAGE.md#launch). Later it [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep) |
-| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, three of them without an entry, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The fortnightly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
+| Management dashboard (`manage/`) | Built 2026-12-30 for 0.3.0, deployed 2026-12-31, **publishing and Claude on since 2027-01-02**: [launch steps and what isn't built](MANAGE.md#launch). Later it [takes over the monthly sweep](MANAGE.md#replacing-the-monthly-sweep) |
+| DNS endpoints | [DNS-ENDPOINTS.md](DNS-ENDPOINTS.md). First deep scan done 2026-12-21: now 899 vendor and sign-in hosts for 206 of 209 integrations, three of them without an entry, every host decided (`endpoints/decisions.yaml`). Bundled as `endpoints.json` for DNS lookups; not on the site. The monthly Saturday task rescans changed integrations, follows their file links to see where they redirect, and decides new hosts, then runs `python scripts/build_endpoints.py` |
 | CI | Green. Tests run on HA 2026.12.4 with the official `pytest-homeassistant`. 2026.10, the oldest version we support, is no longer tested by itself. Tried by hand on 31 December with beta 29's code: every test passed on 2026.10.4 and 2026.11.3. CodeQL scans everything except `tests/` and `site/test/` |
 
 ## Releases
@@ -131,7 +131,7 @@ Until then, fixes are 0.2.x. He decides every number. Not decided: what the quar
 
 **To publish:** set the version in `manifest.json`, add `docs/releases/v<version>.md`, push, run Actions → Release, and he approves it on the run's page ([why](MANAGE.md#release-approval)). `python scripts/shared_answers.py notes`, before the version is raised, lists what is new in the data. A version like `1.1.0b1` goes out as a pre-release.
 
-Nothing is released by itself. `share-leads.yml` (Saturdays, 14:41 UTC) and the fortnightly sweep only push data. Entries are on the site at once, and in homes with the next release.
+Nothing is released by itself. `share-leads.yml` (Saturdays, 14:41 UTC) and the monthly sweep only push data. Entries are on the site at once, and in homes with the next release.
 0.2.0 came out on 31 December 2026, 0.2.1 on 2 January 2027. 0.2.2 followed the same day. Next planned: 1.1.0 at the end of March.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with

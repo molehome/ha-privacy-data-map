@@ -1,6 +1,6 @@
 """The servers in an integration's newest code, beside our list. Used by scripts/review_file.py code.
 
-Our list comes from a scan every two weeks, so a review can be looking at an older version. This downloads
+Our list comes from a scan once a month, so a review can be looking at an older version. This downloads
 the newest Home Assistant release, custom repository and libraries into a temporary folder, reads them and
 deletes them. Nothing downloaded is run, installed or imported, and no server found in it is contacted.
 

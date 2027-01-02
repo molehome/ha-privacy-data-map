@@ -140,7 +140,7 @@ In `kb/_pages.yaml` such a page is `download` with `from: EU`, so the change che
 2. **Half done: downloads only. One program that gets a page,** tries the ways above in order, and says which one worked. It must refuse the sites that say no by itself.
 3. **Done. A fingerprint of each page, not its text:** the policy belongs to the company. The headings, the number of words, the date, and a hash of each sentence are enough to see what changed.
 4. **Somewhere to open pages from in each region.** Options: a browser service with a choice of country, or volunteers who run the check at home. What does it cost, is it allowed by the sites, and what does it say about the volunteer?
-5. **A run every two weeks** that compares fingerprints and makes a task for what really changed: "read again", "new version for a region", or "can't be opened any more".
+5. **A run every month** that compares fingerprints and makes a task for what really changed: "read again", "new version for a region", or "can't be opened any more".
 6. **Two separate AI readings started by the program,** with the comparison, so that Bronze doesn't depend on a chat. It fits the [management dashboard](MANAGE.md), which has the queue.
 7. **Tests on saved invented pages:** one for each sign in the table above.
 

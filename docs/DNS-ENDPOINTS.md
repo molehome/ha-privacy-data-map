@@ -132,7 +132,7 @@ noise is dropped; the rest is judged by hand.
 
 ## Reruns
 
-The fortnightly scheduled task runs the scanner for integrations whose stamps changed, plus new
+The monthly scheduled task runs the scanner for integrations whose stamps changed, plus new
 knowledge-base entries, and decides any new hosts. Curated hosts stay unless their source
 line disappears.
 

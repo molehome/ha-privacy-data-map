@@ -1,7 +1,7 @@
 # The management dashboard
 
 **Built on 30 December 2026 for 0.3.0, deployed on 31 December, and LIVE SINCE 2 JANUARY 2027, WITH PUBLISHING AND CLAUDE ON.** What is left is in [Launch](#launch): the "Close on GitHub" test, the old page's buttons, and the first editor.
-The fortnightly sweep is still a scheduled Claude task.
+The monthly sweep is still a scheduled Claude task.
 
 `manage.privacydatamap.org` is where a small team runs Privacy Data Map: disputes, comments, held reviews, pull requests, new entries.
 It replaces the PDM Management page and, step by step, the scheduled Claude tasks.
@@ -265,8 +265,8 @@ because he starts the releases himself. `data-release` is no longer used and can
 - **Someone invited who never joins** stays in `people`, with a fingerprint, until an owner removes them. Nothing does that by itself.
 - **"Email preview" at Cloudflare stays off.** On, it keeps a copy of every invitation and sign-in code for about 7 days.
 - **Claude in the dashboard is in it since 2 January 2027**, agreed by the maintainer, without US-only processing ([where the facts come from](PRIVACY-NOTICE-CLAUDE.md)). It says what goes to Anthropic's API, what never does, where it is processed and for how long it is kept. **Sending Claude anything else, or choosing a Fable or Mythos model, means changing the notice first**: Anthropic has extra rules for those.
-- **Two parts start with "Until we have finished moving to the above".** The daily task they describe is paused since 2 January. Before they go, they have to be replaced by what is still true: the fortnightly sweep reads requests, policy links and entries sent through GitHub
-  in the maintainer's own Claude account. They can go altogether once [the sweep is replaced](#replacing-the-fortnightly-sweep). Change our own entry with them.
+- **Two parts start with "For now".** They say what the monthly sweep reads in the maintainer's own Claude account: requests, policy links, and entries, corrections and DNS reports sent through GitHub. Agreed by the maintainer on 2 January.
+  They can go once [the sweep is replaced](#replacing-the-monthly-sweep). Change our own entry with them.
 - **Before the first person is invited:** if they are outside the UK and the EEA, the notice has to say so. They also need to agree to use what they see for this work only.
 - The morning email is described as not existing yet. Take that remark out when it does.
 
@@ -285,7 +285,7 @@ One at a time. Pause, don't delete, for a month.
 | Task | When | Before you pause it |
 | --- | --- | --- |
 | Daily disputes | **Paused, 2 January.** Step 9, **before** `PDM_MANAGE_ENABLED` | Look at the old page: nothing "accepted, waiting to be published". If there is, let the task run once more. If both publish, one of them fails safely, but an item can come back to you with "the entry has changed" |
-| Fortnightly sweep | After 0.2.0, once [its replacement](#replacing-the-fortnightly-sweep) is built | Both have run side by side for a month |
+| Monthly sweep | After 0.2.0, once [its replacement](#replacing-the-monthly-sweep) is built | Both have run side by side for a month |
 | `held-reviews.yml`, `kb-requests.yml`, `policy-submissions.yml` | They can stay | They only keep issues up to date |
 
 With Claude off, analyses stop when the daily task does. People can settle everything without one.
@@ -335,7 +335,7 @@ How, as proposed to the maintainer:
 - **It needs an address.** The ones on "You" are kept for showing them to that person, not for this. So: keep one proven address per person who turns it on, encrypted, and delete it when they turn it off or leave. The [privacy notice](#privacy-notice) has to say so first. For public reviewers nothing changes: only a fingerprint is kept.
 - Turning it on, or changing the address, needs the second check, as other changes to an account do. The email says how to turn it off.
 
-## Replacing the fortnightly sweep
+## Replacing the monthly sweep
 
 **Agreed on 30 December 2026, not started. After 0.2.0**, so that the project doesn't depend on one person's Claude account. In this order:
 

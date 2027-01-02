@@ -97,8 +97,8 @@ answers:
     source: https://privacydatamap.org/privacy/#ai
   ai_processing:
     answer: some
-    statement: Claude reads reviews that disagree, have a comment or were held back, review files and proposals on GitHub,
-      requests and policy links, to advise a person. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it.
+    statement: Claude reads reviews that disagree, have a comment or were held back, files and reports sent on GitHub,
+      requests and policy links, to advise a person or draft entries. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it.
     source: https://privacydatamap.org/privacy/#ai
   ai_companies:
     answer: some

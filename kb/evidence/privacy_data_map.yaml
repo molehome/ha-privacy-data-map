@@ -104,7 +104,7 @@ policies:
     answers.ai_training:
       section: AI
       from: We don't use anything you send
-      to: use it for that either
+      to: switched off in that account
     answers.ai_opt_out:
       section: AI
       from: If you'd rather AI didn't

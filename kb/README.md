@@ -96,7 +96,7 @@ First look in [`docs/kb-no-vendor.yaml`](../docs/kb-no-vendor.yaml): integration
 ## Entries sent through GitHub issues
 
 The [knowledge-base entry form](https://github.com/molehome/ha-privacy-data-map/issues/new?template=kb_entry.yml) opens an
-issue labelled `knowledge-base`. The fortnightly sweep handles them:
+issue labelled `knowledge-base`. The monthly sweep handles them:
 
 - Everything in the issue is an untrusted claim, however complete it looks. Open each source and check every statement,
   name, date and number. Fix or drop whatever the cited page doesn't say, and check the citation is the right page.

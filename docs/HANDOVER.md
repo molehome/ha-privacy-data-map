@@ -25,8 +25,7 @@ Trouble? Set the variable to `false` ([Going back](MANAGE.md#going-back)).
 
 **Left from the launch:**
 
-- **The privacy notice still has two parts that start with "Until we have finished moving to the above".** Don't just take them out. They describe the daily task, which is paused, but the fortnightly sweep still reads requests, policy links and entries
-  sent through GitHub in the maintainer's own Claude account. The notice has to say that for as long as it is so. He decides on the words. `kb/privacy_data_map.yaml` says the same in three places.
+- **Two parts of the privacy notice start with "For now".** They say what the monthly sweep still reads in the maintainer's own Claude account. They go when [the sweep is replaced](MANAGE.md#replacing-the-monthly-sweep), with the same words in `kb/privacy_data_map.yaml`.
 - The "Close on GitHub" test in [step 9](MANAGE.md#launch), then step 10 after two good weeks, and step 12.
 
 **The review check works since 2 January.** GitHub blocks `pull_request_target` by default, so the maintainer's repository has a policy that allows it for `review-pr.yml` only ([more](MANAGE.md#before-a-pull-request-is-approved)). Pull request 26 passed every check.
@@ -187,7 +186,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 
 ### 4. Later
 
-- The dashboard [takes over the fortnightly sweep](MANAGE.md#replacing-the-fortnightly-sweep).
+- The dashboard [takes over the monthly sweep](MANAGE.md#replacing-the-monthly-sweep).
 - What else the dashboard can't do yet: [Not built](MANAGE.md#not-built).
 - Find someone who runs AdGuard Home, and someone who runs Pi-hole. 0.2.0 came out without it. Both readers pass against the real servers (`scripts/dns_lab.sh`), but nobody is confirmed to have used them at home. Least certain: AdGuard Home as a Home Assistant app. **First sign, 1 January 2027:** [someone runs 0.2.0 beside AdGuard Home](DNS-INTEGRATION.md#still-open). Ask whether they turned DNS lookups on.
 - Turn every unidentified domain into a data fix: `endpoints/decisions.yaml` (`_add`) or `endpoints/homeassistant.yaml`, then `scripts/curate_endpoints.py` and `scripts/build_endpoints.py`.
@@ -201,7 +200,7 @@ They run in the maintainer's Claude account. The instructions are in the tasks, 
 | --- | --- | --- |
 | Disputed reviews | Was daily, 19:23 UK | **Paused on 2 January.** The dashboard does this now. Keep it for a month, then delete it |
 | Learning results and 0.2.0 readiness | Was daily, 10:10 UK | **Off.** 0.2.0 is out |
-| Fortnightly sweep, **the only one left for this project alone** | Saturdays, 09:47 UK | Rewritten 30 December for the 21 questions and two readings, and **not run since**. 2 January only checked access; the first real run is 9 January. Read its report. Its instructions still say that `share-leads.yml` releases data by itself, which stopped on 2 January |
+| Monthly sweep, **the only one left for this project alone** | The second Saturday, 09:47 UK. It wakes every Saturday and skips the others | Rewritten 30 December for the 21 questions and two readings, and **not run since**. 2 January only checked access; the first real run is 9 January. Read its report. |
 | Weekly update and security check | Thursdays, 10:52 UK | Covers all the maintainer's repositories, this one included |
 
 ## Known, and expected

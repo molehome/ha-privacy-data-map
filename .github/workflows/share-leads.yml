@@ -1,6 +1,6 @@
 name: Shared answers
 
-# Every Saturday afternoon, after the fortnightly knowledge-base sweep: adds the addresses
+# Every Saturday afternoon, after the monthly knowledge-base sweep: adds the addresses
 # that ten or more homes agree on (opt-in sharing) to the data. It releases nothing, and never
 # touches the version: data reaches homes with the quarterly release, or with a fix that can't
 # wait. See "Releases" in docs/NEXT.md. scripts/shared_answers.py holds the rules.
