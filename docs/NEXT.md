@@ -1,6 +1,6 @@
 # Where things stand and what's next
 
-Last updated: 2027-01-02. **v0.2.0 is the latest release**, out since 17:55 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
+Last updated: 2027-01-02. **v0.2.1 is the latest release**, out since 07:57 UTC that day. The feature freeze was lifted on 30 December for the [fixed questions](#waiting-for-the-maintainer) only. New here? Read
 [HANDOVER.md](HANDOVER.md) first.
 
 ## Waiting for the maintainer
@@ -28,7 +28,7 @@ Backlog for the dashboard: a reply to people whose review file is rejected after
 
 Backlog for the screenshots: `scripts/demo_home.py` makes a home with few integrations. Those in the pictures (Ring, Hive, Tado and others) were added by hand on 1 January 2027, with the country set to GB. Put them in the script, so that the pictures can be taken again (1 January 2027).
 
-**0.2.1 is prepared and waits for the maintainer's approval (2 January 2027).** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
+**0.2.1 came out on 2 January 2027.** Brought forward from 9 January because of [issue #24](https://github.com/molehome/ha-privacy-data-map/issues/24): a scan could freeze Home Assistant. It carries that fix, [the weight rule](DECISIONS.md) and the data on `main`.
 
 Backlog for the scanner, from the same issue (2 January 2027), not decided: in `left.entity`, `entity` is taken for a variable of that name, and a variable set in several branches counts as all of them. What an automation sends can be overstated. A fix changes what people see, and must not set off alerts for things nobody edited.
 
@@ -80,7 +80,7 @@ Agreed by the maintainer on 31 December 2026, not started. A beta comes first. N
 
 | Part | State |
 | --- | --- |
-| Integration (`custom_components/privacy_data_map`) | v0.2.0 released 2026-12-31, after v0.1.2 and v0.1.1 on 2026-12-29 and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). New in 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: [the panel](#the-panel-in-the-next-feature-version) |
+| Integration (`custom_components/privacy_data_map`) | v0.2.1 released 2027-01-02, after v0.2.0 on 2026-12-31, v0.1.2 and v0.1.1 on 2026-12-29 and v0.1.0 on 2026-12-21; in the Marketplace by default since 2026-12-29 (hacs/default #16920). New in 0.2.0: What you send, optional DNS lookups from TelltaleDNS, AdGuard Home or Pi-hole ([design](DNS-INTEGRATION.md)) and optional [sharing](SHARING.md), alerts and an Activity entity. Next: [the panel](#the-panel-in-the-next-feature-version) |
 | Knowledge base (`kb/`) | 206 entries, 296 policies counting each region's, every one but Telegram's EU policy asked the [21 fixed questions](../kb/_questions.yaml) on 2026-12-30. Two independent AI readings, with the differences settled from the page ([how](READING-POLICIES.md)). 18 are incomplete: the policy couldn't be opened, stops early or doesn't exist, and their `gaps` say which. 24 were read through a web reader, not a saved copy, and say so. 266 policies are Bronze, each with a record in `kb/readings.json` ([the standard](AI-REVIEW.md)) |
 | What each integration does | A paragraph under the name of all 206 entries on the site, in `kb/_about.yaml` (2026-12-25). A new entry needs one: a test checks |
 | Queue | [KB-QUEUE.md](KB-QUEUE.md): top 500 integrations by installs. Every cloud integration has an entry, except 18 with no single vendor; none need the maintainer. Next: regional policies for the 49 entries whose policy covers only some regions |
@@ -111,7 +111,7 @@ A data release is started when all of these hold (`scripts/shared_answers.py`):
 - the last automatic release is two weeks old. The first after an `x.y.0` needn't wait.
 
 It writes the notes and runs the tests first. The fortnightly sweep (Saturday mornings) only pushes data; it never publishes.
-0.2.0 came out on 31 December 2026. 0.2.1 was prepared on 2 January.
+0.2.0 came out on 31 December 2026. 0.2.1 on 2 January 2027. Next: 0.2.2, data only, from 16 January at the earliest.
 
 **While a beta is in play, there is no normal release**, by hand or automatic. New entries reach the site at once, and homes with
 the next beta or the release after it. There were two exceptions: 0.1.1, fixes only, for the Marketplace review, and 0.1.2, new install steps only, once it was listed.
