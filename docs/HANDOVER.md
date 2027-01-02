@@ -18,17 +18,18 @@ and queue; this page has what you need first.
 
 Brought up to date on the afternoon of 1 January 2027.
 
-**If the maintainer says "pick up where we left off", start with these three questions.** He stopped here on 1 January and comes back on 2 January. Everything built so far is pushed and live.
+### First: connect Claude to the dashboard
 
-### First: three questions about Claude in the dashboard
+**The privacy notice and our own entry are published (2 January 2027), so Claude may be turned on.** The maintainer decided that day: no US-only processing, so the prices in `MODELS` stay as they are, and the notice as drafted, with that sentence changed.
 
-Asked on 1 January 2027, **not answered yet**. Ask them again, with the recommendation. Nothing in this table is done until he says yes.
+**Left, and his:** [step 11](MANAGE.md#launch). The key goes straight into Cloudflare, never into a chat. Leave data residency in the Claude Console at its default. Until the daily task is paused (step 9), the notice also describes his own Claude account,
+in two places that start with "Until we have finished moving to the above". Take both out then, and the same words in `kb/privacy_data_map.yaml`.
 
-| # | Question | Background | After a yes |
-| --- | --- | --- | --- |
-| 1 | **Should Claude process reviews only in the US?** | Anthropic stores them in the US either way, and there is no EU-only choice. US-only costs 10% more. Otherwise it can be in the US, Europe, Asia or Australia. Recommended: US-only, because it is simpler to explain and to check. The draft is written that way | He sets "US" in the Claude Console, under Data residency. Claude raises the prices in `MODELS` (`manage/worker/ai.js`) by 10%. After a no: change that sentence in the draft |
-| 2 | **Does he approve [the privacy notice draft](PRIVACY-NOTICE-CLAUDE.md)?** | Claude can't be connected before it is on the website. People's reviews of our own entry stop counting with the change | Read Anthropic's terms again that day. Publish the notice and our own entry in one push. Then he makes the API key: [step 11](MANAGE.md#launch). It goes into Cloudflare, never into a chat |
-| 3 | **Should we comment on the pull request when a review file is rejected after it was merged?** | Today that person hears nothing, and "nobody gets a no without a reason" is his rule. People who reviewed by email can't be told: we don't keep the address | Build it in `publish_decisions.py`, with the same words as for other rejections ([who hears nothing](MANAGE.md#what-the-sender-is-told-on-github)) |
+**One question is still open.** Asked on 1 January, not answered yet:
+
+| Question | Background | After a yes |
+| --- | --- | --- |
+| **Should we comment on the pull request when a review file is rejected after it was merged?** | Today that person hears nothing, and "nobody gets a no without a reason" is his rule. People who reviewed by email can't be told: we don't keep the address | Build it in `publish_decisions.py`, with the same words as for other rejections ([who hears nothing](MANAGE.md#what-the-sender-is-told-on-github)) |
 
 **When Claude is connected, test it on one real item first.** The code has never called the real service. Anthropic's pages show two ways to send the key (`Authorization: Bearer`, which we use, and `x-api-key`): if the first call
 is refused with 401, try the other.
@@ -49,7 +50,7 @@ Telegram's EU policy is in since 2 January, from a copy that a reviewer there sa
 
 **1 January: the queues were compared from the dashboard's side only.** It held five items, all [links that were dealt with on 30 December](MANAGE.md#links-for-an-entry-that-exists). The old page still has to be looked at. The next nightly check clears them. Also built that day: changing single statements from such a link, [guidance on everything in the queue](MANAGE.md#claudes-guidance-on-everything), which waits for Claude to be connected, and [messages that say why](MANAGE.md#what-the-sender-is-told-on-github).
 
-**Other questions waiting for the maintainer, after the three above:**
+**Other questions waiting for the maintainer:**
 
 1. Feedparser out, and SMTP into the Waste Collection plan? ([facts](#smtp-and-feedparser-waiting-for-his-answer))
 2. The [plan for Waste Collection Schedule](#waste-collection-schedule-needs-a-plan): does he agree?
@@ -172,7 +173,7 @@ Asked for by the maintainer on 31 December. Not started. [How to write a great p
 - Build the [morning email](MANAGE.md#morning-email), ready before the switch.
 - Then [step 9](MANAGE.md#launch): pause the daily task, turn publishing on.
 - After the switch, check that **Close on GitHub** has appeared beside reviews from GitHub, and try it once ([how it works](MANAGE.md#reviews-accepted-on-github)). It is built and tested, but has never closed a real issue.
-- **Claude in the dashboard.** The maintainer wants to connect it in the first week of January (said on 1 January). The buttons for [a reason and a note](MANAGE.md#a-reason-or-a-note-from-claude) are built and wait for it. Also, the analyses stop when the daily task does. The privacy notice changes first, with his yes. Then he makes the API key, with its own monthly limit. Try it on one real dispute: this code has never called the API.
+- **Claude in the dashboard.** The maintainer wants to connect it in the first week of January (said on 1 January). The buttons for [a reason and a note](MANAGE.md#a-reason-or-a-note-from-claude) are built and wait for it. Also, the analyses stop when the daily task does. The privacy notice is published (2 January). He makes the API key, with its own monthly limit. Try it on one real dispute: this code has never called the API.
 
 ### 3. 0.2.0 is out: the days after
 

@@ -7,13 +7,13 @@ domain: privacy_data_map
 name: Privacy Data Map (optional updates and sharing)
 vendor: Privacy Data Map project (privacydatamap.org)
 status: draft
-last_checked: '2026-12-31'
+last_checked: '2027-01-02'
 checked_by: Claude (AI draft)
 reviewed_by: null
 policies:
 - title: privacydatamap.org Privacy notice
   url: https://privacydatamap.org/privacy/
-  version: Last updated 31 December 2026
+  version: Last updated 2 January 2027
 scope:
 - global
 categories: []
@@ -26,23 +26,27 @@ controllers:
   country: Not stated
   role: processor (hosting)
   source: https://privacydatamap.org/privacy/#processors
+- name: Anthropic Ireland, Limited
+  country: Not stated
+  role: processor (AI advice on reviews and requests)
+  source: https://privacydatamap.org/privacy/#processors
 stated_data:
   statement: 'If you turn on sharing: a weekly report (version, DNS server type, errors, counts in bands), codes that say
     your home uses an integration, later its name and domain, and network fingerprints. On the site: review answers, comments,
     your email briefly, and page views with country.'
   source: https://privacydatamap.org/privacy/#sharing
 recipients:
-  statement: The people who help run it. Cloudflare, its processor. Anthropic, for reviews that disagree or have a comment. GitHub, if you review there.
+  statement: The people who help run it. Cloudflare, its processor. Anthropic, also a processor, for reviews, requests and policy links that wait for a decision. GitHub, if you review there.
     A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts,
     requests and policy links.
   source: https://privacydatamap.org/privacy/#processors
 regions:
   statement: The database is restricted to the EU. On the way there, and to deliver pages, Cloudflare may use the UK, the
-    EU, the US or its nearest location to you. Anthropic's servers are in the US, and it may use other countries.
+    EU, the US or its nearest location to you. Anthropic can process in the US, Europe, Asia and Australia, sometimes elsewhere, and stores in the US.
   source: https://privacydatamap.org/privacy/#processors
 transfers:
   statement: 'Cloudflare: Standard Contractual Clauses, the UK Addendum, and the EU-US Data Privacy Framework with its UK
-    Extension. Anthropic: adequacy decisions and Standard Contractual Clauses, or their UK equivalent.'
+    Extension. Anthropic: Standard Contractual Clauses and the UK Addendum; for the maintainer''s own account, also adequacy decisions.'
   source: https://privacydatamap.org/privacy/#processors
 retention:
 - data: Live medal download requests
@@ -68,9 +72,9 @@ retention:
 - data: History of decisions about reviews and requests
   period: For good. It doesn't record who sent a review; for one from GitHub it keeps the public issue or pull request number
   source: https://privacydatamap.org/privacy/#who-reads
-- data: Anthropic's copy of a review it read
-  period: Until the maintainer deletes the session in his Claude account, then up to 30 days. Longer if Anthropic's safety
-    checks flag it
+- data: Anthropic's copy of what it read and answered
+  period: Up to 30 days. If flagged by its safety checks, up to 2 years, and safety scores up to 7. In the maintainer's own
+    account, used for now, until he deletes the session, then up to 30 days
   source: https://privacydatamap.org/privacy/#processors
 answers:
   purposes:
@@ -88,22 +92,22 @@ answers:
     source: https://privacydatamap.org/privacy/#selling
   ai_training:
     answer: 'no'
-    statement: It says nothing you send is used to train AI models, and that training is switched off in the Claude account
-      it uses.
+    statement: It says nothing you send is used to train AI models, that Anthropic's commercial terms rule it out, and that
+      training is switched off in the maintainer's own account.
     source: https://privacydatamap.org/privacy/#ai
   ai_processing:
     answer: some
-    statement: Claude reads the answers, comment and pasted text of a review that disagrees or has a comment, and may read
-      reviews on GitHub. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it.
+    statement: Claude reads reviews that disagree, have a comment or were held back, review files on GitHub, requests and
+      policy links, to advise a person. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it.
     source: https://privacydatamap.org/privacy/#ai
   ai_companies:
     answer: some
-    statement: Anthropic, for reviews that disagree or have a comment. Nothing from Home Assistant goes there.
+    statement: Anthropic, for reviews, requests and policy links that wait for a decision. Nothing from Home Assistant goes there.
     source: https://privacydatamap.org/privacy/#processors
   ai_opt_out:
     answer: some
     statement: Leave the comment empty, or email your correction, which a person then reads. It can correct an entry but doesn't
-      count as a review.
+      count as a review. Claude still reads a review that is held back.
     source: https://privacydatamap.org/privacy/#ai
   automated_decisions:
     answer: 'no'

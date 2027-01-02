@@ -30956,22 +30956,22 @@
     "ai_companies": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#processors",
-     "statement": "Anthropic, for reviews that disagree or have a comment. Nothing from Home Assistant goes there."
+     "statement": "Anthropic, for reviews, requests and policy links that wait for a decision. Nothing from Home Assistant goes there."
     },
     "ai_opt_out": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#ai",
-     "statement": "Leave the comment empty, or email your correction, which a person then reads. It can correct an entry but doesn't count as a review."
+     "statement": "Leave the comment empty, or email your correction, which a person then reads. It can correct an entry but doesn't count as a review. Claude still reads a review that is held back."
     },
     "ai_processing": {
      "answer": "some",
      "source": "https://privacydatamap.org/privacy/#ai",
-     "statement": "Claude reads the answers, comment and pasted text of a review that disagrees or has a comment, and may read reviews on GitHub. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it."
+     "statement": "Claude reads reviews that disagree, have a comment or were held back, review files on GitHub, requests and policy links, to advise a person. It isn't given your email address or a fingerprint. Nothing from Home Assistant goes to it."
     },
     "ai_training": {
      "answer": "no",
      "source": "https://privacydatamap.org/privacy/#ai",
-     "statement": "It says nothing you send is used to train AI models, and that training is switched off in the Claude account it uses."
+     "statement": "It says nothing you send is used to train AI models, that Anthropic's commercial terms rule it out, and that training is switched off in the maintainer's own account."
     },
     "automated_decisions": {
      "answer": "no",
@@ -31031,10 +31031,16 @@
      "name": "Cloudflare",
      "role": "processor (hosting)",
      "source": "https://privacydatamap.org/privacy/#processors"
+    },
+    {
+     "country": "Not stated",
+     "name": "Anthropic Ireland, Limited",
+     "role": "processor (AI advice on reviews and requests)",
+     "source": "https://privacydatamap.org/privacy/#processors"
     }
    ],
    "domain": "privacy_data_map",
-   "last_checked": "2026-12-31",
+   "last_checked": "2027-01-02",
    "name": "Privacy Data Map (optional updates and sharing)",
    "notes": [
     "An address that can't be reached, or that reported an email as spam, can stay on Cloudflare's list of addresses not to email. You can ask to be taken off.",
@@ -31049,16 +31055,16 @@
     {
      "title": "privacydatamap.org Privacy notice",
      "url": "https://privacydatamap.org/privacy/",
-     "version": "Last updated 31 December 2026"
+     "version": "Last updated 2 January 2027"
     }
    ],
    "recipients": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "The people who help run it. Cloudflare, its processor. Anthropic, for reviews that disagree or have a comment. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
+    "statement": "The people who help run it. Cloudflare, its processor. Anthropic, also a processor, for reviews, requests and policy links that wait for a decision. GitHub, if you review there. A domain and integration that ten networks agree on are published, without saying who sent them; so are review counts, requests and policy links."
    },
    "regions": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "The database is restricted to the EU. On the way there, and to deliver pages, Cloudflare may use the UK, the EU, the US or its nearest location to you. Anthropic's servers are in the US, and it may use other countries."
+    "statement": "The database is restricted to the EU. On the way there, and to deliver pages, Cloudflare may use the UK, the EU, the US or its nearest location to you. Anthropic can process in the US, Europe, Asia and Australia, sometimes elsewhere, and stores in the US."
    },
    "retention": [
     {
@@ -31097,8 +31103,8 @@
      "source": "https://privacydatamap.org/privacy/#who-reads"
     },
     {
-     "data": "Anthropic's copy of a review it read",
-     "period": "Until the maintainer deletes the session in his Claude account, then up to 30 days. Longer if Anthropic's safety checks flag it",
+     "data": "Anthropic's copy of what it read and answered",
+     "period": "Up to 30 days. If flagged by its safety checks, up to 2 years, and safety scores up to 7. In the maintainer's own account, used for now, until he deletes the session, then up to 30 days",
      "source": "https://privacydatamap.org/privacy/#processors"
     }
    ],
@@ -31113,7 +31119,7 @@
    "status": "draft",
    "transfers": {
     "source": "https://privacydatamap.org/privacy/#processors",
-    "statement": "Cloudflare: Standard Contractual Clauses, the UK Addendum, and the EU-US Data Privacy Framework with its UK Extension. Anthropic: adequacy decisions and Standard Contractual Clauses, or their UK equivalent."
+    "statement": "Cloudflare: Standard Contractual Clauses, the UK Addendum, and the EU-US Data Privacy Framework with its UK Extension. Anthropic: Standard Contractual Clauses and the UK Addendum; for the maintainer's own account, also adequacy decisions."
    },
    "user_controls": [
     {

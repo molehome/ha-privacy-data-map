@@ -8,6 +8,9 @@ policies:
     controllers.1:
       section: Who processes it, and where
       from: Cloudflare, our processor
+    controllers.2:
+      section: Who processes it, and where
+      from: Anthropic, our processor
     stated_data:
       section: DNS community sharing from Home Assistant
       from: the version of Privacy Data Map
@@ -57,12 +60,12 @@ policies:
       to: don't build profiles
     answers.ai_processing:
       section: AI
-      from: If your review disagrees with
+      from: Claude, an AI assistant by Anthropic
       to: the policy and our entry
     answers.ai_companies:
       section: AI
-      from: If your review disagrees with
-      to: assistant by Anthropic
+      from: Claude, an AI assistant by Anthropic
+      to: for the person who decides
     answers.access:
       section: Your rights
       from: what we hold, and give
@@ -93,8 +96,8 @@ policies:
       to: which is public
     retention.7:
       section: Who processes it, and where
-      from: Its copy stays in the
-      to: deleted within 30 days
+      from: It deletes what it got
+      to: what the law requires
     answers.sold:
       section: Selling and advertising
       from: We never sell personal information

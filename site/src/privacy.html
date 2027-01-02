@@ -41,6 +41,8 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
   <li><strong>Notes they write while deciding</strong> are deleted when your review is, or 90 days after the matter is closed.</li>
   <li><strong>A history of decisions is kept for good:</strong> which entry, what was decided, when, by whom and their reason. It doesn't record who sent a review.
   For something sent through GitHub, we also keep its issue or pull request number, which is public.</li>
+  <li><strong>An AI assistant (Claude, by Anthropic) prepares advice for them</strong> on everything that waits for a decision. <a href="#ai">More about AI</a>.
+  That advice is deleted when the matter is decided. An analysis of a review is deleted when your point is settled.</li>
 </ul>
 <h2 id="reviews">Reviewing an entry</h2>
 <table class="data-table">
@@ -64,7 +66,7 @@ this site. Contact: <a href="mailto:privacy@privacydatamap.org">privacy@privacyd
     </tr>
     <tr>
       <td>Text you paste from a policy when you disagree with a statement (optional)</td>
-      <td>To check our reading against yours. If you disagree with an entry or leave a comment, an AI assistant (Claude, by Anthropic) compares the policy,
+      <td>To check our reading against yours. If you disagree with an entry or leave a comment, or your review is held back, an AI assistant (Claude, by Anthropic) compares the policy,
       the entry, your answers, your comment and this text, and writes notes for the person who decides. It isn't given your email address or any fingerprint. <a href="#ai">More about AI</a>.</td>
       <td>The text: as long as the entry exists. The notes: until your point is settled.</td>
     </tr>
@@ -228,16 +230,19 @@ with advertisers, and don't build profiles.</p>
 
 <h2 id="ai">AI</h2>
 <ul>
-  <li><strong>What AI reads.</strong> If your review disagrees with an entry or has a comment, Claude, an AI assistant by Anthropic, reads your answers, comment and
-  pasted text, and compares them with the policy and our entry. For a review sent through GitHub, it may also read the public issue or file, which shows your username, and
-  what you said about the servers. A review that agrees and has no comment isn't sent to it. Nor is anything from Home Assistant.</li>
-  <li><strong>What it never gets from us:</strong> your email address, your network address or any fingerprint.</li>
-  <li><strong>Training.</strong> We don't use anything you send to train AI models. Model training is switched off in the Claude account we use, so Anthropic
-  doesn't use it for that either.</li>
+  <li><strong>What AI reads.</strong> Claude, an AI assistant by Anthropic, prepares advice for the person who decides. It reads what waits for a decision: a review that
+  disagrees, has a comment or was held back (your answers, comment, pasted text and what you said about the servers, and why it was held), a review file you send on GitHub, and a
+  request or a policy link. It compares them with the policy and our entry. A review that agrees, has no comment and wasn't held back isn't sent to it. Nor is anything from Home Assistant.</li>
+  <li><strong>What it never gets from us:</strong> your email address, your network address or any fingerprint. Before it reads a review file, our software takes out your GitHub
+  username. What you write in the file yourself stays, so leave out your name if you don't want Claude to read it.</li>
+  <li><strong>Training.</strong> We don't use anything you send to train AI models. Anthropic's commercial terms say that it may not do that either.</li>
+  <li><strong>Until we have finished moving to the above,</strong> reviews that disagree or have a comment are also read in the maintainer's own Claude account. There, for a review sent
+  through GitHub, Claude may read the public issue or file, which shows your username. Model training is switched off in that account, so Anthropic doesn't use it for that either.</li>
   <li><strong>A person decides.</strong> Claude only writes notes. We make no automated decisions with legal or similarly important effects. Our software does hold
   some reviews by itself, for example ones sent very quickly, and a person then looks at them.</li>
   <li><strong>If you'd rather AI didn't read it,</strong> leave the comment empty, or email your correction to
-  <a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a>. A person will read it. It can correct the entry, but it won't count as a review.</li>
+  <a href="mailto:privacy@privacydatamap.org">privacy@privacydatamap.org</a>. A person will read it. It can correct the entry, but it won't count as a review.
+  A review can be held back even if it agrees and has no comment, and Claude then reads your answers.</li>
 </ul>
 <p>We also use AI to read companies' policies and draft our entries. That involves only what those companies have published.</p>
 
@@ -258,12 +263,16 @@ protecting it from abuse. The data involved is minimal and you choose to send it
       the EU's Standard Contractual Clauses, the UK Addendum to them, and the EU-US Data Privacy Framework with its UK Extension.</td>
     </tr>
     <tr>
-      <td>Anthropic</td>
-      <td>Claude, for the reviews described under <a href="#ai">AI</a>.</td>
-      <td>Its servers are in the US, and it may use other countries. For people in the EEA, UK and Switzerland, Anthropic Ireland, Limited is responsible, under
-      <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>, which relies on adequacy decisions and Standard Contractual Clauses, or their UK
-      equivalent. Its copy stays in the maintainer's Claude account until he deletes that session, and is then deleted within 30 days. Anthropic keeps it longer
-      if its safety checks flag it.</td>
+      <td>Anthropic, our processor</td>
+      <td>Claude, for what is described under <a href="#ai">AI</a>.</td>
+      <td><p>It can process this in the US, Europe, Asia and Australia, and stores it in the US. For things like a safety review or fixing a fault, it may also be handled in other countries where Anthropic works.
+      Our contract is with Anthropic Ireland, Limited. Its <a href="https://www.anthropic.com/legal/data-processing-addendum">data processing addendum</a> protects transfers with the EU's Standard
+      Contractual Clauses and the UK Addendum to them. It deletes what it got and what it answered within 30 days. If its safety checks flag something as a breach of its usage policy, it can keep that
+      for up to 2 years, and its safety scores for up to 7. It also keeps what the law requires.</p>
+      <p><strong>Until we have finished moving to the above,</strong> what is read in the maintainer's own Claude account is different. For people in the EEA, UK and Switzerland, Anthropic Ireland, Limited is
+      then responsible itself, under <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>, which relies on adequacy decisions and Standard Contractual Clauses, or their UK
+      equivalent. Its servers are in the US, and it may use other countries. That copy stays until the maintainer deletes the session, and is then deleted within 30 days. Anthropic keeps it longer
+      if its safety checks flag it.</p></td>
     </tr>
     <tr>
       <td>GitHub</td>
@@ -343,6 +352,16 @@ or use Privacy Data Map in Home Assistant, none of it applies to you.</p>
       <td>For good. The text of your notes and recommendations goes 90 days after the matter is closed.</td>
     </tr>
     <tr>
+      <td>The reason you typed, if you press "Generate me an explanation"</td>
+      <td>Claude writes the message to the sender from it. Your name isn't sent.</td>
+      <td>Anthropic deletes it within 30 days, with the exceptions under <a href="#processors">Who processes it, and where</a>.</td>
+    </tr>
+    <tr>
+      <td>That you asked Claude for a text, and for which piece of work</td>
+      <td>So that every decision can be traced.</td>
+      <td>For good, with the history.</td>
+    </tr>
+    <tr>
       <td>Your invitation, and sign-ins under way: only scrambled codes (hashes) of the link and the one-time codes</td>
       <td>So that each works once.</td>
       <td>A link works for 3 days and its record goes a week later. One-time codes work for ten minutes at most and go at the next clean-up. If you never join, your name and
@@ -365,4 +384,4 @@ because a history that can be changed can't be trusted. <strong>You can ask us t
 <p>We rely on legitimate interests: keeping the dashboard secure, and being able to show who decided what. Cloudflare processes this for us, and the database is the same one in the EU:
 see <a href="#processors">Who processes it, and where</a>. You have all the <a href="#rights">rights above</a>.</p>
 <h2>Changes</h2>
-<p>We'll update this page if anything changes. Last updated 31 December 2026 (new: who reads what you send, and a section for people invited to the team; corrected: our email service keeps a delivery log for 31 days, deleted data can be recovered for up to 30 days, and how long we keep policy links. On 30 December: AI, selling and advertising, where Anthropic processes reviews, how transfers are protected, and all your rights. Also: what a review on GitHub makes public, and how to ask for its removal; if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>
+<p>We'll update this page if anything changes. Last updated 2 January 2027 (new: Claude prepares advice on everything that waits for a decision, as our processor, where it does so, and how long Anthropic keeps it. On 31 December: who reads what you send, and a section for people invited to the team; corrected: our email service keeps a delivery log for 31 days, deleted data can be recovered for up to 30 days, and how long we keep policy links. On 30 December: AI, selling and advertising, where Anthropic processes reviews, how transfers are protected, and all your rights. Also: what a review on GitHub makes public, and how to ask for its removal; if we turn down a dispute about our own entry, we publish our reason; GitHub counts downloads of each release, from 0.2.0b23; reviews that disagree with an entry or have a comment are compared with the policy by an AI assistant, and can include pasted text; DNS community sharing from Home Assistant sends less, and what its count of unidentified addresses is used for; database now stored in the EU).</p>
